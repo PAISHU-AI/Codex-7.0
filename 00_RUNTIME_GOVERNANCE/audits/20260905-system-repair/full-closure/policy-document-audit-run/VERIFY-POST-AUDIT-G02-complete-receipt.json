@@ -1,0 +1,55 @@
+{
+  "exit_code": 0,
+  "before_revision": 128,
+  "after_revision": 129,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "VERIFY-POST-AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G02"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "VERIFY-POST-AUDIT-G02",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Reassess G02 System Prompts"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-identity-fix/ROOT-APPLY-RECEIPT.json",
+        "policy-document-identity-fix/ROOT-PRODUCER-RESULT.json",
+        "policy-document-identity-fix/ROOT-PREVIEW-RESTORE-RESULT.json",
+        "policy-document-identity-fix/G09-FINAL.json",
+        "final-audit-run/ROOT-THREE-POLICY-DOCUMENT-REVIEW.json",
+        "preferences-lifecycle-review/REVIEW-EVIDENCE.json",
+        "policy-document-audit-run/POST-REMEDIATE-RAW-AUDIT.json",
+        "policy-document-audit-run/exact14-final/RECEIPT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Post-audit re-observation: Fresh runtime version and prompt constants validate6.0.4/compat6.0; package CP raw and scrub bytes are invariant. No prompt slimming or model-quality gain claimed.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "VERIFY-POST-AUDIT-G02"
+    },
+    "status": "SUCCEEDED"
+  }
+}

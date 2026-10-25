@@ -1,0 +1,55 @@
+{
+  "exit_code": 0,
+  "before_revision": 134,
+  "after_revision": 135,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "VERIFY-POST-AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G03"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "VERIFY-POST-AUDIT-G03",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Reassess G03 Rules and AGENTS"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "final-audit-run/POST-REMEDIATE-RAW-AUDIT.json",
+        "final-audit-run/G09-POST-EXACT14.json",
+        "final-audit-run/exact14-final-attempt2/RECEIPT.json",
+        "ROOT-DEFAULT-CEO-VALIDATION.json",
+        "cp-brand-literal-safety/ROOT-EXACT-APPLY-RECEIPT.json",
+        "restore-empty-compensation/APPLY-RECEIPT.json",
+        "preferences-lifecycle-review/REVIEW-EVIDENCE.json",
+        "exact14-stdout-repair/ROOT-APPLY-RECEIPT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Project and canonical rule bytes are consistent with verified platform priority, A1/A2 and source authority. AGENTS has12-node scrub invariance and points to the unique preserved token table.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "VERIFY-POST-AUDIT-G03"
+    },
+    "status": "SUCCEEDED"
+  }
+}

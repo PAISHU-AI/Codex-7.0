@@ -1,0 +1,15 @@
+--- PROMOTE-SOURCE29-EXACT.py
++++ PROMOTE-SOURCE29-EXACT-V2.py
+@@ -38,10 +38,12 @@
+ preflight()
+ for row in v['Source29']:
+  target=Path(row['target_path']);data=Path(row['candidate_path']).read_bytes();ancestors(target)
++ assert hashlib.sha256(data).hexdigest()==row['candidate_sha256']
+  if row['source_pre_sha256']==row['candidate_sha256']:
+   print(json.dumps({'event':'verified_noop','target':str(target),'sha256':H(target)}),flush=True);continue
+  if row['source_pre_sha256']=='missing':
+   fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,row['mode'])
++  os.fchmod(fd,row['mode'])
+   with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+  else:
+   assert H(target)==row['source_pre_sha256']

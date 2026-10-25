@@ -1,0 +1,41 @@
+--- a/tests/test_active_consumer_docs_contract.py
++++ b/tests/test_active_consumer_docs_contract.py
+@@ -175,8 +175,36 @@
+         manifest = read("portable-runtime/MANIFEST.md")
+         adr = read("docs/decisions/portable-runtime-canonical-authority.md")
+         combined = "\n".join((migration, manifest, adr))
+-        self.assertIn("review-live-only", migration)
+-        self.assertIn("mirror-portable-to-live", migration)
++        migration_flat = re.sub(r"\s+", " ", migration)
++        for boundary in (
++            "Host memories are observe-only",
++            "restore never creates, copies, renames or overwrites `$HOME/.codex/memories`",
++            "including when that directory is absent",
++            "`memory_restored=false`",
++            "`host_memory_unchanged=true`",
++            "`restore_scope=code-skills-agents-runtime-prompt`",
++            "A changed observation fails verification",
++            "Keep `CURRENT_PACKAGE_RUNTIME.md` inside the package",
++            "never redirect it into Host memory or rename it into `extensions/ad_hoc/notes`",
++            "not a precondition that triggers memory copying",
++        ):
++            with self.subTest(boundary=boundary):
++                self.assertIn(boundary, migration_flat)
++        for retired_write in (
++            "review-live-only",
++            "mirror-portable-to-live",
++            "memory_restored=true",
++            "host_memory_unchanged=false",
++        ):
++            with self.subTest(retired_write=retired_write):
++                self.assertNotIn(retired_write, migration)
++        # Reject executable Host-memory writes even if the observe-only prose remains.
++        for command in re.findall(r"```(?:bash|sh)\n(.*?)```", migration, re.DOTALL):
++            self.assertNotRegex(
++                command,
++                r"(?m)^.*\b(?:cp|rsync|mv|mkdir|install|tee)\b[^\n]*\.codex/memories",
++            )
++        self.assertIn("Do not refresh Canonical Portable by copying Live back into it", migration_flat)
+         self.assertNotIn("Live wins", combined)
+         self.assertNotIn("Live/Portable union", combined)
+         self.assertNotIn('rsync -a --delete "$HOME/.codex', migration)

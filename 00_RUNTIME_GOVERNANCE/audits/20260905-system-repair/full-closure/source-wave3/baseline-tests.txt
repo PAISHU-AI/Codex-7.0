@@ -1,0 +1,95 @@
+test_append_only_and_cio_index_preserved (__main__.LedgerTests.test_append_only_and_cio_index_preserved) ... ok
+test_empty_inline_metadata_rejected (__main__.MetadataTests.test_empty_inline_metadata_rejected) ... ok
+test_exact_two_registry_entries_accepted (__main__.MetadataTests.test_exact_two_registry_entries_accepted) ... FAIL
+test_inline_metadata_is_accepted (__main__.MetadataTests.test_inline_metadata_is_accepted) ... FAIL
+test_registry_source_drift_rejected (__main__.MetadataTests.test_registry_source_drift_rejected) ... FAIL
+test_unknown_path_and_empty_field_rejected (__main__.MetadataTests.test_unknown_path_and_empty_field_rejected) ... FAIL
+test_actual_audit_same_payload_pipe_and_file (__main__.OutputTests.test_actual_audit_same_payload_pipe_and_file) ... FAIL
+test_child_buffer_accepts_162mb_diagnostic_payload (__main__.OutputTests.test_child_buffer_accepts_162mb_diagnostic_payload) ... FAIL
+test_child_overlimit_has_stable_error_no_raw_output (__main__.OutputTests.test_child_overlimit_has_stable_error_no_raw_output) ... ERROR
+
+======================================================================
+ERROR: test_child_overlimit_has_stable_error_no_raw_output (__main__.OutputTests.test_child_overlimit_has_stable_error_no_raw_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 59, in test_child_overlimit_has_stable_error_no_raw_output
+    result=self.run_child(5*1024*1024);self.assertFalse(result['ok']);self.assertEqual(result['parsed']['error_code'],'ENOBUFS');self.assertNotIn('stdout',result['parsed']);self.assertNotIn('stderr',result['parsed'])
+                                                                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'error_code'
+
+======================================================================
+FAIL: test_exact_two_registry_entries_accepted (__main__.MetadataTests.test_exact_two_registry_entries_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 32, in test_exact_two_registry_entries_accepted
+    self.registry();result=inspect(self.root);self.assertEqual(result['docsWithoutMetadata'],[]);self.assertEqual(result.get('metadataRegistryErrors'),[])
+                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'docs/memory/evidence/audits/202[359 chars]r']}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'path': 'docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-apply-plan-2026-08-02.md', 'missing': ['## Read When', '## Owner', '## Update Trigger']}
+
++ []
+- [{'missing': ['## Read When', '## Owner', '## Update Trigger'],
+-   'path': 'docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-apply-plan-2026-08-02.md'},
+-  {'missing': ['## Read When', '## Owner', '## Update Trigger'],
+-   'path': 'docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-review-2026-08-02.md'}]
+
+======================================================================
+FAIL: test_inline_metadata_is_accepted (__main__.MetadataTests.test_inline_metadata_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 23, in test_inline_metadata_is_accepted
+    (self.root/'docs/INDEX.md').write_text('docs/a.md');self.assertEqual(inspect(self.root)['docsWithoutMetadata'],[])
+                                                        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'docs/a.md', 'missing': ['## Rea[55 chars]n']}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'path': 'docs/a.md', 'missing': ['## Read When', '## Owner', '## Update Trigger', '## Validation']}
+
++ []
+- [{'missing': ['## Read When', '## Owner', '## Update Trigger', '## Validation'],
+-   'path': 'docs/a.md'}]
+
+======================================================================
+FAIL: test_registry_source_drift_rejected (__main__.MetadataTests.test_registry_source_drift_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 34, in test_registry_source_drift_rejected
+    self.registry();p=self.root/REG['entries'][0]['path'];p.write_bytes(p.read_bytes()+b'\n');result=inspect(self.root);self.assertTrue(result.get('metadataRegistryErrors'));self.assertTrue(result['docsWithoutMetadata'])
+                                                                                                                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_unknown_path_and_empty_field_rejected (__main__.MetadataTests.test_unknown_path_and_empty_field_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 37, in test_unknown_path_and_empty_field_rejected
+    self.registry();reg=json.loads(REGTEXT);reg['entries'][0][key]=value;(self.root/'docs/INDEX.md').write_text('```paishu-doc-metadata-v1\n'+json.dumps(reg)+'\n```');self.assertTrue(inspect(self.root).get('metadataRegistryErrors'))
+                                                                                                                                                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_actual_audit_same_payload_pipe_and_file (__main__.OutputTests.test_actual_audit_same_payload_pipe_and_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 48, in test_actual_audit_same_payload_pipe_and_file
+    self.assertEqual(file_run.returncode,pipe_run.returncode);self.assertEqual(expected,pipe_run.stdout);payload=json.loads(pipe_run.stdout);self.assertEqual(len(payload['largeSourceFiles']),8000);self.assertGreater(len(expected),1623552)
+                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'{\n[66790 chars]xxxxxxxxxxxxxxxxxxxxxxx.py",\n      "lines": 1[1661276 chars]n}\n' != b'{\n[66790 chars]xxxxx'
+
+======================================================================
+FAIL: test_child_buffer_accepts_162mb_diagnostic_payload (__main__.OutputTests.test_child_buffer_accepts_162mb_diagnostic_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave3/test_g09_repairs.py", line 57, in test_child_buffer_accepts_162mb_diagnostic_payload
+    result=self.run_child(1623500);self.assertEqual(result['status'],1);self.assertEqual(len(result['parsed']['payload']),1623500)
+                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.261s
+
+FAILED (failures=6, errors=1)

@@ -1,0 +1,46 @@
+{
+  "exit_code": 0,
+  "before_revision": 24,
+  "after_revision": 25,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "depends_on": [
+        "STATUS-NEXT-TASK"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-PREFLIGHT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Freeze audit scope, authority, inventory boundary, and isolated output"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T08:29:48+00:00",
+      "expires_at": "2026-09-05T08:32:48+00:00",
+      "token": "a2f66e58537ca5ceae08ec2149f40a81",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

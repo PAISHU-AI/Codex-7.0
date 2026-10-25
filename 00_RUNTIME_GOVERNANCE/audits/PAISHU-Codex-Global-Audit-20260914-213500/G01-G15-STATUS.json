@@ -1,0 +1,364 @@
+{
+  "schema_version": "paishu-global-audit/status-v1",
+  "audit_id": "audit-20260914-213500",
+  "generated_at": "2026-09-14T22:47:58+08:00",
+  "timezone": "Asia/Shanghai",
+  "phase": "EVIDENCE_ONLY",
+  "mutation_policy": "AUDITED_ASSETS_READ_ONLY",
+  "artifact_write": "ISOLATED_OUTPUT_ONLY",
+  "remediation": "FORBIDDEN_UNTIL_EXPLICITLY_AUTHORIZED",
+  "audited_assets_modified": false,
+  "state_sync_status": "not_updated_read_only_audit",
+  "overall_verdict": "risky",
+  "domains": [
+    {
+      "id": "G01",
+      "name": "Assess G01 Runtime and Paths",
+      "status": "pass",
+      "summary": "Current runtime paths and authority were re-observed after Live6 and exact14. Skills 345/345, Custom Agents 17/17, and Agent Skills 11/11 have zero non-memory mirror differences; memory remains separately report-only.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G02",
+      "name": "Assess G02 System Prompts",
+      "status": "pass",
+      "summary": "Runtime-version 7.0.0, compatibility filename 6.0, display version 7.0, active prompt markers, and prompt source identity pass current validation.",
+      "evidence_ids": [
+        "EV-G02-02"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G03",
+      "name": "Assess G03 Rules and AGENTS",
+      "status": "pass",
+      "summary": "Project and Live AGENTS rules are present, V7 markers are readable in this fresh session, and the Queue preserves the approved Live6 and exact14 lineage without widening authority.",
+      "evidence_ids": [
+        "EV-G03-03"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G04",
+      "name": "Assess G04 Roles and Display",
+      "status": "pass",
+      "summary": "The V7 role-activation source contract is current with sixteen registered roles; Live role-mesh is readable and byte-aligned with Portable.",
+      "evidence_ids": [
+        "EV-G04-04"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G05",
+      "name": "Assess G05 Skills Lifecycle",
+      "status": "pass",
+      "summary": "All 345 Portable Skills are statically valid and byte-identical to Live; 17 Custom Agents and 11 Agent Skills also pass their current inventory and parity checks.",
+      "evidence_ids": [
+        "EV-G05-05"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G06",
+      "name": "Assess G06 Routing",
+      "status": "fail",
+      "summary": "Routing was independently reassessed. The sole active route and compatibility index pass, but the progressive-routing registry currently reports four policy source-hash mismatches and three failing regression tests; this is carried as a new open G06 finding.",
+      "evidence_ids": [
+        "EV-G06-06"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G07",
+      "name": "Assess G07 User Preferences",
+      "status": "pass",
+      "summary": "Live V7 INDEX, routing-core, role-mesh, and runtime manifest are readable in this genuinely fresh post-Live session; communication preferences were not mutated by the continuation.",
+      "evidence_ids": [
+        "EV-G07-07"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G08",
+      "name": "Assess G08 Global Memory",
+      "status": "manual_check",
+      "summary": "Portable and Live durable memory currently differ by fifty inventory lines and have 325 versus 195 files. The difference is report-only here; no Host memory write, union, deletion, or authority claim was made.",
+      "evidence_ids": [
+        "EV-G08-08"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G09",
+      "name": "Assess G09 Project Memory",
+      "status": "fail",
+      "summary": "Project memory and docs are present, but current read-only validation reports one document metadata gap, one Docs Index gap, and multiple stale evidence/KG source hashes. No project-memory repair was authorized in this continuation.",
+      "evidence_ids": [
+        "EV-G09-09"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G10",
+      "name": "Assess G10 Evidence, KG, and Knowledge",
+      "status": "pass",
+      "summary": "Allowlisted handler exited with code 0.",
+      "evidence_ids": [
+        "EV-G10-10"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G11",
+      "name": "Assess G11 Plugins, MCP, Apps, and Tools",
+      "status": "manual_check",
+      "summary": "Installed local runtime surfaces were inventoried without provider calls. Live V7 Agent and user-skill discovery is observable; credential-dependent and remote end-to-end execution remains outside this bounded verification.",
+      "evidence_ids": [
+        "EV-G11-11"
+      ],
+      "critical_runtime": true,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G12",
+      "name": "Assess G12 Automation and Scripts",
+      "status": "fail",
+      "summary": "The canonical Queue/catalog and exact14 handler executed with cleared leases and strict receipts. The full CEO validation ran 889 tests and exposed exactly three progressive-routing registry failures, retained as an open automation regression rather than suppressed.",
+      "evidence_ids": [
+        "EV-G12-12"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G13",
+      "name": "Assess G13 Security and Privacy",
+      "status": "manual_check",
+      "summary": "The independent privacy boundary found zero sensitive-content hits and no raw-session, credential, provider, memory-write, Current-write, cleanup, or deletion action. Twenty-two sensitive-name review hits remain review signals, not disclosed content.",
+      "evidence_ids": [
+        "EV-G13-13"
+      ],
+      "critical_runtime": true,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G14",
+      "name": "Assess G14 Install, Migration, and Recovery",
+      "status": "manual_check",
+      "summary": "The Runtime source and Live mirror are current, but restore verification is correctly deferred until a rebuilt Current exists. No restore apply or target-machine mutation was performed.",
+      "evidence_ids": [
+        "EV-G14-14"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G15",
+      "name": "Assess G15 Sync and Deliverability",
+      "status": "fail",
+      "summary": "Live6 and exact14 are verified, but Current still carries the pre-V7 runtime prompt and no V7 Current approval exists. Current writer coordination remains unresolved because the v5 Queue is still RUNNING in VERIFY and the v8 Queue remains a potential future writer.",
+      "evidence_ids": [
+        "EV-G15-15"
+      ],
+      "critical_runtime": true
+    }
+  ],
+  "maturity_dimensions": [
+    {
+      "id": "authority_resolved",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "discoverable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "loadable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "routable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "invocable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "executable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "verifiable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "reproducible",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "deliverable",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "governed",
+      "status": "manual_check",
+      "summary": "V7 candidate is staged and has not completed fresh-session activation evidence.",
+      "reason": "Formal apply and release verification are outside this audit authorization.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    }
+  ],
+  "authority_map": [
+    {
+      "layer": "project",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:project",
+      "state": "stale",
+      "evidence_ids": [
+        "EV-G03-03"
+      ]
+    },
+    {
+      "layer": "canonical_portable",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:canonical_portable",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G05-05"
+      ]
+    },
+    {
+      "layer": "live_runtime",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:live_runtime",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G13-13"
+      ]
+    },
+    {
+      "layer": "system",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:system",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G02-02"
+      ]
+    },
+    {
+      "layer": "plugin",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:plugin",
+      "state": "ambiguous",
+      "evidence_ids": [
+        "EV-G11-11"
+      ]
+    },
+    {
+      "layer": "overlay",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:overlay",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G07-07"
+      ]
+    },
+    {
+      "layer": "package",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:package",
+      "state": "stale",
+      "evidence_ids": [
+        "EV-G15-15"
+      ]
+    },
+    {
+      "layer": "registry",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:registry",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G06-06"
+      ]
+    },
+    {
+      "layer": "app",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-22f09843e55cef72a37e565c:app",
+      "state": "ambiguous",
+      "evidence_ids": [
+        "EV-G11-11"
+      ]
+    }
+  ],
+  "coverage": {
+    "g01_g15": {
+      "completed": 15,
+      "total": 15,
+      "coverage_percent": 100
+    },
+    "static_inventory": {
+      "inventoried_assets": 9,
+      "statically_validated_assets": 9,
+      "total_assets": 9,
+      "coverage_percent": 100
+    },
+    "safe_runtime": {
+      "tested": 11,
+      "manual_check": 4,
+      "unavailable": 0,
+      "total": 15,
+      "coverage_percent": 100
+    }
+  }
+}

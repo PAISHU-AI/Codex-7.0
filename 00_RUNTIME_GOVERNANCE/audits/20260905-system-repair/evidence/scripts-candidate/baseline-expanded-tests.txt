@@ -1,0 +1,104 @@
+test_closeout_outputs_all_flag_combinations (__main__.RepairTests.test_closeout_outputs_all_flag_combinations) ... ok
+test_closeout_prunes_directories_before_scan (__main__.RepairTests.test_closeout_prunes_directories_before_scan) ... FAIL
+test_custom_agent_policy_receives_untruncated_diffs (__main__.RepairTests.test_custom_agent_policy_receives_untruncated_diffs) ... FAIL
+test_diff_compatibility_and_totals (__main__.RepairTests.test_diff_compatibility_and_totals) ... FAIL
+test_inventory_and_missing_remain_correct (__main__.RepairTests.test_inventory_and_missing_remain_correct) ... ok
+test_precise_candidate_boundary (__main__.RepairTests.test_precise_candidate_boundary) ... FAIL
+test_preservation_fifty_accepted_then_blocking (__main__.RepairTests.test_preservation_fifty_accepted_then_blocking) ... FAIL
+test_prunes_before_enumerating (__main__.RepairTests.test_prunes_before_enumerating) ... FAIL
+
+======================================================================
+FAIL: test_closeout_prunes_directories_before_scan (__main__.RepairTests.test_closeout_prunes_directories_before_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 89, in test_closeout_prunes_directories_before_scan
+    with patch.object(closeout,'PROJECT',root),patch('os.scandir',scan):closeout.collect_targets(False,False)
+                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/scripts/clean_after_delivery.py", line 243, in collect_targets
+    for path in PROJECT.rglob("*"):
+                ~~~~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 501, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 524, in select_recursive_step
+    yield from select_next(entry_path, exists=True)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 454, in select_wildcard
+    entries = self.scandir(path)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 555, in scandir
+    with os.scandir(path) as scandir_it:
+         ~~~~~~~~~~^^^^^^
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 87, in scan
+    if any(p in {'.git','portable-runtime','输出','缓存','output'} for p in parts):raise AssertionError('entered excluded subtree')
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entered excluded subtree
+
+======================================================================
+FAIL: test_custom_agent_policy_receives_untruncated_diffs (__main__.RepairTests.test_custom_agent_policy_receives_untruncated_diffs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 49, in test_custom_agent_policy_receives_untruncated_diffs
+    self.assertIsInstance(assignment.value,ast.Call)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Subscript(value=Call(func=Name(id='run_diff', ctx=Load(...)), args=[Name(id='LIVE_CUSTOM_AGENTS', ctx=Load(...)), Name(id='PORTABLE_CUSTOM_AGENTS', ctx=Load(...))], keywords=[keyword(arg='exclude', value=Name(...))]), slice=Slice(lower=None, upper=Constant(value=50, kind=None), step=None), ctx=Load()) is not an instance of <class 'ast.Call'>
+
+======================================================================
+FAIL: test_diff_compatibility_and_totals (__main__.RepairTests.test_diff_compatibility_and_totals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 39, in test_diff_compatibility_and_totals
+    self.assertIn('diff_summary',fields)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'diff_summary' not found in {'managed_system_boundary': Dict(keys=[Constant(value='authority', kind=None), ..., Constant(value='ok', kind=None)], values=[Constant(value='live Codex-managed .system only', kind=None), ..., UnaryOp(op=Not(), operand=Name(id='portable_system_entries', ctx=Load(...)))]), 'portable_counts': Dict(keys=[Constant(value='codex_skills', kind=None), ..., Constant(value='memory_files', kind=None)], values=[Call(func=Name(id='count_skill_files', ctx=Load(...)), args=[Name(id='PORTABLE_CODEX_SKILLS', ctx=Load(...))], keywords=[]), ..., Call(func=Name(id='count_files', ctx=Load(...)), args=[Name(id='PORTABLE_CODEX_MEMORIES', ctx=Load(...))], keywords=[keyword(arg='exclude_dirs', value=Set(...))])]), 'live_counts': Dict(keys=[Constant(value='codex_skills', kind=None), ..., Constant(value='memory_files', kind=None)], values=[Call(func=Name(id='count_skill_files', ctx=Load(...)), args=[Name(id='LIVE_CODEX_SKILLS', ctx=Load(...))], keywords=[]), ..., Call(func=Name(id='count_files', ctx=Load(...)), args=[Name(id='LIVE_CODEX_MEMORIES', ctx=Load(...))], keywords=[keyword(arg='exclude_dirs', value=Set(...))])]), 'diffs': Dict(keys=[Constant(value='codex_skills', kind=None), ..., Constant(value='agent_skills', kind=None)], values=[Subscript(value=Call(func=Name(...), args=[Name(...), Name(...)], keywords=[keyword(...)]), slice=Slice(lower=None, upper=Constant(...), step=None), ctx=Load()), ..., Subscript(value=Call(func=Name(...), args=[Name(...), Name(...)], keywords=[keyword(...)]), slice=Slice(lower=None, upper=Constant(...), step=None), ctx=Load())]), 'skill_content_parity': Dict(keys=[Constant(value='live_vs_portable', kind=None), Constant(value='authority', kind=None)], values=[Call(func=Name(id='skill_content_parity', ctx=Load(...)), args=[Name(id='LIVE_CODEX_SKILLS', ctx=Load(...)), Name(id='PORTABLE_CODEX_SKILLS', ctx=Load(...))], keywords=[]), Constant(value='portable-runtime/.codex/skills', kind=None)]), 'skill_validation': Dict(keys=[Constant(value='portable_skill_dirs', kind=None), ..., Constant(value='duplicate_frontmatter_names', kind=None)], values=[Call(func=Name(id='len', ctx=Load(...)), args=[Name(id='portable_skill_dirs', ctx=Load(...))], keywords=[]), ..., Name(id='duplicate_names', ctx=Load())]), 'agent_skill_validation': Dict(keys=[Constant(value='portable_skill_dirs', kind=None), ..., Constant(value='ok', kind=None)], values=[Call(func=Name(id='len', ctx=Load(...)), args=[Name(id='portable_agent_skill_dirs', ctx=Load(...))], keywords=[]), ..., Name(id='agent_validation_ok', ctx=Load())]), 'custom_agent_validation': Dict(keys=[Constant(value='authority', kind=None), ..., Constant(value='ok', kind=None)], values=[Constant(value='portable-runtime/.codex/agents', kind=None), ..., Name(id='custom_agent_validation_ok', ctx=Load())]), 'vendor_agent_routing': Call(func=Name(id='audit_vendor_routing_eval', ctx=Load()), args=[], keywords=[]), 'routing': Dict(keys=[Constant(value='routed_skill_count', kind=None), ..., Constant(value='legacy_groups_are_not_routes', kind=None)], values=[Call(func=Name(id='len', ctx=Load(...)), args=[Name(id='routed', ctx=Load(...))], keywords=[]), ..., Compare(left=Constant(value='They are not active routes.', kind=None), ops=[In()], comparators=[Name(id='index_text', ctx=Load(...))])]), 'role_library': Dict(keys=[Constant(value='expected_files', kind=None), ..., Constant(value='missing_portable_files', kind=None)], values=[Call(func=Name(id='len', ctx=Load(...)), args=[Name(id='ROLE_LIBRARY_FILES', ctx=Load(...))], keywords=[]), ..., Name(id='missing_portable_role_files', ctx=Load())]), 'role_activation_contract': Name(id='role_activation_contract', ctx=Load()), 'special_assets': Dict(keys=[Constant(value='brand_visual_skill', kind=None), ..., Constant(value='paishu_cleaner_custom_agent', kind=None)], values=[Call(func=Attribute(value=BinOp(...), attr='exists', ctx=Load(...)), args=[], keywords=[]), ..., Call(func=Attribute(value=BinOp(...), attr='is_file', ctx=Load(...)), args=[], keywords=[])]), 'prompt_constants': Dict(keys=[Constant(value='missing_prompt_files', kind=None), ..., Constant(value='role_activation_contract_ok', kind=None)], values=[Name(id='missing_prompt_files', ctx=Load()), ..., Compare(left=Call(func=Attribute(...), args=[Constant(...)], keywords=[]), ops=[Is()], comparators=[Constant(value=True, kind=None)])]), 'sensitive_name_hits': Call(func=Name(id='scan_for_sensitive_names', ctx=Load()), args=[Name(id='PORTABLE', ctx=Load())], keywords=[keyword(arg='exclude_dirs', value=Set(elts=[Constant(...)]))]), 'sensitive_content_hits': Call(func=Name(id='scan_for_sensitive_content', ctx=Load()), args=[Name(id='PORTABLE', ctx=Load())], keywords=[keyword(arg='exclude_dirs', value=Set(elts=[Constant(...)]))])}
+
+======================================================================
+FAIL: test_precise_candidate_boundary (__main__.RepairTests.test_precise_candidate_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 10, in test_precise_candidate_boundary
+    self.assertTrue(contract.is_current_source_excluded(Path(p).parts),p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 00_RUNTIME_GOVERNANCE/remediation/candidate/staging-tree
+
+======================================================================
+FAIL: test_preservation_fifty_accepted_then_blocking (__main__.RepairTests.test_preservation_fifty_accepted_then_blocking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 64, in test_preservation_fifty_accepted_then_blocking
+    self.assertEqual(accepted,lines[:50]);self.assertEqual(blocked,[lines[50]]);self.assertEqual(errors,[])
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['Files changed and must block']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'Files changed and must block'
+
+- []
++ ['Files changed and must block']
+
+======================================================================
+FAIL: test_prunes_before_enumerating (__main__.RepairTests.test_prunes_before_enumerating)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 32, in test_prunes_before_enumerating
+    freshness.source_contract_inventory(root)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/scripts/audit_asset_pack_freshness.py", line 83, in source_contract_inventory
+    candidates = [source] if source.is_file() else sorted(source.rglob("*"))
+                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 501, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 524, in select_recursive_step
+    yield from select_next(entry_path, exists=True)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 454, in select_wildcard
+    entries = self.scandir(path)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 555, in scandir
+    with os.scandir(path) as scandir_it:
+         ~~~~~~~~~~^^^^^^
+  File "/private/tmp/paishu-system-repair-20260905/scripts-candidate/baseline/tests/test_system_diagnostic_script_repairs.py", line 29, in scan
+    if any(p in {'queues','.git','memories'} for p in rel.parts):raise AssertionError('entered excluded subtree: '+str(rel))
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: entered excluded subtree: docs/.git
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.077s
+
+FAILED (failures=6)

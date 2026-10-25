@@ -1,0 +1,67 @@
+--- a/scripts/restore_on_new_mac.sh
++++ b/scripts/restore_on_new_mac.sh
+@@ -113,7 +113,7 @@
+  print("source_context=package")
+ elif all(x.is_file() for x in workspace_markers):
+  contract=workspace_markers[1];cs=os.lstat(contract)
+- if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb":raise SystemExit("workspace_contract_drift")
++ if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="c21292bbb3d8123966b65598048ac2190176942cafebb077a81e1e20c4a928ef":raise SystemExit("workspace_contract_drift")
+  runtime_path=workspace_markers[2];rs=os.lstat(runtime_path)
+  if stat.S_ISLNK(rs.st_mode) or not stat.S_ISREG(rs.st_mode) or rs.st_nlink!=1:raise SystemExit("workspace_runtime_drift")
+  spec=importlib.util.spec_from_file_location("current_package_contract",contract);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+@@ -155,7 +155,7 @@
+ elif all((project/x).is_file() for x in (".ai_project.md","scripts/current_package_contract.py","00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json")):
+  workspace=True
+  contract=project/"scripts/current_package_contract.py"
+- if contract.is_symlink() or os.lstat(contract).st_nlink!=1 or fh(contract)!="ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb":raise SystemExit("workspace_contract_drift")
++ if contract.is_symlink() or os.lstat(contract).st_nlink!=1 or fh(contract)!="c21292bbb3d8123966b65598048ac2190176942cafebb077a81e1e20c4a928ef":raise SystemExit("workspace_contract_drift")
+  spec=importlib.util.spec_from_file_location("current_package_contract",contract);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);rendered=mod.render_condensed_runtime_memory(json.loads((project/"00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json").read_text())).encode()
+  if len(rendered)!=row["size"] or hashlib.sha256(rendered).hexdigest()!=row["sha256"]:raise SystemExit("workspace_rendered_drift")
+ else:raise SystemExit("unknown_source_context")
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_knowledge_governance.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_knowledge_governance.py
+@@ -10,6 +10,7 @@
+ import tempfile
+ import threading
+ import unittest
++from unittest.mock import patch
+ 
+ 
+ AGENT = Path(__file__).resolve().parents[1]
+@@ -314,5 +315,36 @@
+                 MODULE.request_json(service, "/invalid", None, 2)
+ 
+ 
++class KnowledgeScanPruning(unittest.TestCase):
++ def setUp(self):
++  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name).resolve()
++  self.real=self.root/'knowledge';self.real.mkdir();self.excluded=self.root/'00_RUNTIME_GOVERNANCE/evolution';self.excluded.mkdir(parents=True)
++  marker={'schema_version':MODULE.MARKER_SCHEMA,'id':'real','metadata_globs':['**/metadata.yml'],'exclude_globs':[],'vector_projections':[]}
++  (self.real/MODULE.MARKER_NAME).write_text(json.dumps(marker));(self.excluded/MODULE.MARKER_NAME).write_text(json.dumps(marker))
++ def guard(self):
++  original=os.scandir;blocked=self.excluded
++  def scan(path):
++   if Path(path)==blocked:raise AssertionError('excluded directory enumerated')
++   return original(path)
++  return patch('os.scandir',side_effect=scan)
++ def test_root_discovery_prunes_before_io(self):
++  with self.guard():roots,findings=MODULE.discover_roots(self.root)
++  self.assertEqual(['real'],[r['id'] for r in roots]);self.assertEqual([],findings)
++ def test_unregistered_metadata_prunes_before_io(self):
++  other=self.root/'unregistered';other.mkdir();(other/'metadata.yml').write_text('id: other');(self.excluded/'metadata.yml').write_text('id: excluded')
++  with self.guard():findings=MODULE.find_unregistered_candidates(self.root,[{'root':self.real}])
++  self.assertEqual(['unregistered'],findings[0]['evidence']['candidate_parents'])
++ def test_symlink_directory_not_traversed(self):
++  (self.root/'alias').symlink_to(self.real,target_is_directory=True)
++  roots,findings=MODULE.discover_roots(self.root)
++  self.assertEqual(['real'],[r['id'] for r in roots]);self.assertEqual([],findings)
++ def test_permission_failure_not_success(self):
++  original=os.scandir
++  def scan(path):
++   if Path(path)==self.real:raise PermissionError('fixture denied')
++   return original(path)
++  with patch('os.scandir',side_effect=scan), self.assertRaises(OSError):MODULE.discover_roots(self.root)
++
++
+ if __name__ == "__main__":
+     unittest.main()

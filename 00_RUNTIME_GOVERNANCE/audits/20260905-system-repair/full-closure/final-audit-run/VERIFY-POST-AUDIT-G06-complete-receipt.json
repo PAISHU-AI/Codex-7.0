@@ -1,0 +1,55 @@
+{
+  "exit_code": 0,
+  "before_revision": 140,
+  "after_revision": 141,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "VERIFY-POST-AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "VERIFY-POST-AUDIT-G06",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Reassess G06 Routing"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "final-audit-run/POST-REMEDIATE-RAW-AUDIT.json",
+        "final-audit-run/G09-POST-EXACT14.json",
+        "final-audit-run/exact14-final-attempt2/RECEIPT.json",
+        "ROOT-DEFAULT-CEO-VALIDATION.json",
+        "cp-brand-literal-safety/ROOT-EXACT-APPLY-RECEIPT.json",
+        "restore-empty-compensation/APPLY-RECEIPT.json",
+        "preferences-lifecycle-review/REVIEW-EVIDENCE.json",
+        "exact14-stdout-repair/ROOT-APPLY-RECEIPT.json"
+      ],
+      "outcome": "MANUAL_CHECK",
+      "raw_session_content_included": false,
+      "redacted_summary": "Static routing,12nodes/11edges,14 public tests and actual route reference resolution pass. Real model selection accuracy and bootstrap slimming remain unmeasured; no extra route or permission created.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "VERIFY-POST-AUDIT-G06"
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

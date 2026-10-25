@@ -1,0 +1,63 @@
+{
+  "exit_code": 0,
+  "before_revision": 105,
+  "after_revision": 106,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-INGEST-FINDINGS"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-PLAN",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Create the exact Finding-to-owner, target, pre-hash, fix, verification, and compensation plan"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-identity-fix/ROOT-APPLY-RECEIPT.json",
+        "policy-document-identity-fix/ROOT-PREVIEW-RESTORE-RESULT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Source repairs and real preview restore are complete. Six report-only residuals grant no source targets; execute required exact14 and independent VERIFY/fresh/v3/exact-six Current gates only.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "REMEDIATE-PLAN"
+    },
+    "status": "SUCCEEDED"
+  }
+}

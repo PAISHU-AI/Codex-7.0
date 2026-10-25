@@ -1,0 +1,56 @@
+{
+  "exit_code": 0,
+  "before_revision": 100,
+  "after_revision": 101,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-CLOSEOUT-CANDIDATE-HANDOFF"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Close an AUDIT-target queue without mutating audited state"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T07:19:55+00:00",
+      "expires_at": "2026-09-05T07:22:55+00:00",
+      "token": "d0f6c76fb292b3e66f4dc2d55191e4b6",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

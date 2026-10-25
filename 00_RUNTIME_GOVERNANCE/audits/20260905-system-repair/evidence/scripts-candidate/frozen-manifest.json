@@ -1,0 +1,33 @@
+{
+  "mode": "isolated-candidate",
+  "mutation_authority": false,
+  "targets": [
+    {
+      "path": "scripts/audit_portable_runtime.py",
+      "pre_sha256": "bd91ca63490be804f86163a9eaee25086e7a5ad850f915739b648d06f2d1fc4b"
+    },
+    {
+      "path": "scripts/audit_asset_pack_freshness.py",
+      "pre_sha256": "4db9c78e0a4af75d0894c592d629cf0ce9290e58eaef820da7bb82dca912fc05"
+    },
+    {
+      "path": "scripts/current_package_contract.py",
+      "pre_sha256": "ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb"
+    }
+  ],
+  "reviewed_unchanged": [
+    "scripts/post_delivery_closeout.sh"
+  ],
+  "acceptance": [
+    "diff sample remains capped at 50 with complete total and truncation metadata",
+    "source traversal never descends into excluded directories; included hashes remain equal",
+    "only remediation candidate/staging-tree subtrees gain exclusion; sibling evidence retained"
+  ],
+  "excluded_actions": [
+    "canonical apply",
+    "Live sync",
+    "Current build",
+    "closeout",
+    "cleanup"
+  ]
+}

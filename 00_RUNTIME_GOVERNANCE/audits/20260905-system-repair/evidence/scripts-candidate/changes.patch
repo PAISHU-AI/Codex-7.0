@@ -1,0 +1,110 @@
+--- a/scripts/audit_portable_runtime.py
++++ b/scripts/audit_portable_runtime.py
+@@ -916,7 +916,7 @@
+         LIVE_CUSTOM_AGENTS,
+         PORTABLE_CUSTOM_AGENTS,
+         exclude=DIFF_EXCLUDES,
+-    )[:50]
++    )
+     preservation_contract = load_runtime_preservation_contract()
+     custom_agent_diffs, accepted_custom_agent_diffs, preservation_errors = filter_preserved_custom_agent_diffs(
+         raw_custom_agent_diffs,
+@@ -966,6 +966,14 @@
+     missing_portable_role_files = [name for name in ROLE_LIBRARY_FILES if not (portable_role_root / name).exists()]
+     missing_live_role_files = [name for name in ROLE_LIBRARY_FILES if not (live_role_root / name).exists()]
+     role_activation_contract = audit_role_activation_contract()
++
++    full_diffs = {
++        "codex_skills": run_diff(LIVE_CODEX_SKILLS, PORTABLE_CODEX_SKILLS, exclude=DIFF_EXCLUDES),
++        "codex_memories": run_diff(LIVE_CODEX_MEMORIES, PORTABLE_CODEX_MEMORIES, exclude=DIFF_EXCLUDES),
++        "custom_agents": custom_agent_diffs,
++        "agent_skills": run_diff(LIVE_AGENT_SKILLS, PORTABLE_AGENT_SKILLS, exclude=DIFF_EXCLUDES),
++    }
++
+ 
+     result = {
+         "managed_system_boundary": {
+@@ -986,11 +994,10 @@
+             "agent_skills": count_skill_files(LIVE_AGENT_SKILLS),
+             "memory_files": count_files(LIVE_CODEX_MEMORIES, exclude_dirs={".git"}),
+         },
+-        "diffs": {
+-            "codex_skills": run_diff(LIVE_CODEX_SKILLS, PORTABLE_CODEX_SKILLS, exclude=DIFF_EXCLUDES)[:50],
+-            "codex_memories": run_diff(LIVE_CODEX_MEMORIES, PORTABLE_CODEX_MEMORIES, exclude=DIFF_EXCLUDES)[:50],
+-            "custom_agents": custom_agent_diffs,
+-            "agent_skills": run_diff(LIVE_AGENT_SKILLS, PORTABLE_AGENT_SKILLS, exclude=DIFF_EXCLUDES)[:50],
++        "diffs": {name: lines[:50] for name, lines in full_diffs.items()},
++        "diff_summary": {
++            name: {"total": len(lines), "returned": min(len(lines), 50), "truncated": len(lines) > 50}
++            for name, lines in full_diffs.items()
+         },
+         "skill_content_parity": {
+             "live_vs_portable": skill_content_parity(LIVE_CODEX_SKILLS, PORTABLE_CODEX_SKILLS),
+--- a/scripts/audit_asset_pack_freshness.py
++++ b/scripts/audit_asset_pack_freshness.py
+@@ -6,6 +6,7 @@
+ import argparse
+ import hashlib
+ import json
++import os
+ import stat
+ import sys
+ import zipfile
+@@ -72,6 +73,27 @@
+     }
+ 
+ 
++def included_source_files(source: Path, root: Path):
++    """Prune prefix-closed source exclusions before enumerating descendants."""
++    if not should_include_source_full(source.relative_to(root).parts):
++        return
++    if source.is_file():
++        yield source
++        return
++    def raise_walk_error(error):
++        raise error
++    for directory, directories, files in os.walk(source, followlinks=False, onerror=raise_walk_error):
++        current = Path(directory)
++        directories[:] = sorted(
++            name for name in directories
++            if should_include_source_full((current / name).relative_to(root).parts)
++        )
++        for name in sorted(files):
++            path = current / name
++            if path.is_file() and should_include_source_full(path.relative_to(root).parts):
++                yield path
++
++
+ def source_contract_inventory(root: Path) -> tuple[dict[str, str], list[str]]:
+     inventory: dict[str, str] = {}
+     missing: list[str] = []
+@@ -80,13 +102,9 @@
+         if not source.exists():
+             missing.append(relative)
+             continue
+-        candidates = [source] if source.is_file() else sorted(source.rglob("*"))
+-        for path in candidates:
+-            if not path.is_file():
+-                continue
++        for path in included_source_files(source, root):
+             rel = path.relative_to(root)
+-            if should_include_source_full(rel.parts):
+-                inventory[rel.as_posix()] = sha256_package_brand_scrubbed_file(path)
++            inventory[rel.as_posix()] = sha256_package_brand_scrubbed_file(path)
+     manifest_path = root / "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"
+     runtime = json.loads(manifest_path.read_text(encoding="utf-8"))
+     rendered = render_condensed_runtime_memory(runtime).encode("utf-8")
+--- a/scripts/current_package_contract.py
++++ b/scripts/current_package_contract.py
+@@ -94,6 +94,11 @@
+ 
+ def is_current_source_excluded(parts: tuple[str, ...]) -> bool:
+     """Return whether a project-relative path is outside the Current profile."""
++    if parts[:2] == ("00_RUNTIME_GOVERNANCE", "remediation") and any(
++        parts[index:index + 2] == ("candidate", "staging-tree")
++        for index in range(2, len(parts) - 1)
++    ):
++        return True
+     return any(
+         len(parts) >= len(prefix) and parts[: len(prefix)] == prefix
+         for prefix in CURRENT_PACKAGE_EXCLUDED_SOURCE_PREFIXES

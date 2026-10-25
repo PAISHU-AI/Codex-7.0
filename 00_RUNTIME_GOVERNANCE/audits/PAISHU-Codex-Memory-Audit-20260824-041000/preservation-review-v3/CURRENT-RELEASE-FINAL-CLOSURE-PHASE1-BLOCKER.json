@@ -1,0 +1,75 @@
+{
+  "schema_version": "paishu-rule-governor/current-release-final-closure-phase1-blocker-v1",
+  "status": "BLOCKED_ZERO_WRITE_CANONICAL_INIT_MISMATCH",
+  "overall_completion_percent": 2,
+  "bindings_verified": {
+    "source_blocker_sha256": "af57aa760e9f6ade7287c55f119124dc932dfa92fd0c6b4ba9a58b2608960199",
+    "memory_common_digest": "55485580acb100993791c5bef0434c6e25d9deab4ebffb79f3a676bc3c627b09",
+    "memory_difference_count": 0,
+    "engine_sha256": "65c0406fa70fa59918c01d7d337c0f0b3a5a43c049f17e6975a173d9a2f16555",
+    "catalog_sha256": "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+    "registry_sha256": "080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3",
+    "runtime_sha256": "f18cffb592430ed6452a6868fd9ea38efa949fd3635fb710d28d250d9452243f",
+    "historical_full_proposal_sha256": "cf940bd33925e18bc7830917a21c709b9ac4610660fddff5aaea6d2b9f283622",
+    "historical_full_inventory_digest": "9693e2fe51f656a3c47abf28d24a7af3123b7e99fb14ef5f96b518a42d967f78"
+  },
+  "requested_targets": {
+    "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260824-current-release-final-closure.json",
+    "queue_path_absent": true,
+    "audit_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260824-current-release",
+    "audit_path_absent": true,
+    "post_audit_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Post-Audit-20260824-current-release",
+    "post_audit_path_absent": true,
+    "parents_exist": true
+  },
+  "first_failure": {
+    "phase": "Phase1 canonical Queue creation preflight",
+    "queue_write_started": false,
+    "audit_write_started": false,
+    "authorization_created": false,
+    "rollback_required": false,
+    "rollback_used": false,
+    "reason_1": "Both requested Audit directory basenames violate the current engine contract ^PAISHU-Codex-Global-Audit-\\d{8}-\\d{6}$.",
+    "reason_2": "The public task_queue.py init CLI exposes no --queue-id parameter, so it cannot freeze an exact new Queue ID before publication; silently accepting the engine-generated random ID would violate the approved envelope."
+  },
+  "engine_evidence": {
+    "audit_directory_pattern": "^PAISHU-Codex-Global-Audit-\\d{8}-\\d{6}$",
+    "init_cli_arguments": [
+      "--catalog", "--project-root", "--output", "--run-id",
+      "--target-mode", "--audit-directory", "--post-audit-directory"
+    ],
+    "init_cli_queue_id_supported": false,
+    "internal_init_queue_optional_queue_id_supported": true,
+    "custom_noncanonical_queue_forbidden": true
+  },
+  "unreached": [
+    "Queue rev0 STATUS creation",
+    "fresh STATUS and G01-G15 Audit",
+    "Current six-target build",
+    "restore dry-run",
+    "freshness",
+    "checksum",
+    "release",
+    "CLOSEOUT"
+  ],
+  "protected_state": {
+    "memory_write": false,
+    "current_write": false,
+    "audit_directory_created": false,
+    "queue_created": false,
+    "delete": false,
+    "provider": false,
+    "install": false,
+    "restore_apply": false
+  },
+  "exact_next_boundary": {
+    "requires_corrected_exact_target_authority": true,
+    "proposed_queue_id": "queue-20260824-current-release-final-closure",
+    "queue_path_unchanged": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260824-current-release-final-closure.json",
+    "proposed_audit_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260824-041500",
+    "proposed_post_audit_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260824-041501",
+    "creation_method": "an exact hash-bound wrapper may call the current task_queue.init_queue function with the frozen queue_id; it must not edit the engine or construct Queue JSON independently",
+    "target_mode": "REMEDIATE",
+    "run_id": "run-20260824-current-release-final-closure"
+  }
+}

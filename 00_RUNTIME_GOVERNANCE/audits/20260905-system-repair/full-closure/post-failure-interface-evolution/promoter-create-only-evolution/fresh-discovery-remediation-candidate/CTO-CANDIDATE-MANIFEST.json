@@ -1,0 +1,51 @@
+{
+  "schema_version": "paishu-cto/fresh-discovery-remediation-candidate-v1",
+  "status": "candidate_green_not_applied",
+  "source_evidence": {
+    "path": "00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/queue-task-results-20260913-221859/FRESH-REGISTRY-DISCOVERY.json",
+    "sha256": "404a6415f2ae5b303500a8d474c010471eccf4b73186285d5d99855d2a8815f7"
+  },
+  "formal_targets": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+      "pre_sha256": "39c6f61f97ef6cccccd77689252aa57beed82db4b5b18a6efe812fc0401817b1",
+      "candidate_sha256": "bffbe4e42c022c79d2cec0769bfa9375c9a0a278c3c8fbc5a5b606cd225b4897",
+      "change": "host.bootstrap source_sha256 only: 561cb1d1ed2064385d9b34cc6056b45ea3d1f45c898c0b2ce5897aa3c405e420 -> bb996591ea9fb5d4de0af1ed8c047994ac5feb2e89ff90eacfca23750946a722"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_delegated_current_build_prerequisite.py",
+      "pre_sha256": "a39f04fd43e37f5558617f58f1ba8a7b9d8643dec23fc5f17eea6c48f6017520",
+      "candidate_sha256": "86ba691930ea0c677e2c1c5f4f91dad21915fbaf59cdf19c4dbdf175ccaedcbc",
+      "change": "remove pytest dependency; expose the same eight cases as unittest.TestCase methods"
+    }
+  ],
+  "red": {
+    "registry": "fresh receipt reports source hash mismatch for host.bootstrap and three progressive-routing failures",
+    "test_import": "system Python unittest discovery: ModuleNotFoundError: No module named pytest"
+  },
+  "green": {
+    "candidate_progressive_registry": {
+      "ok": true,
+      "node_count": 12,
+      "edge_count": 11,
+      "cycle_count": 0,
+      "forbidden_edge_count": 0
+    },
+    "anaconda_pytest": "8 passed",
+    "system_python_unittest": "Ran 8 tests; OK",
+    "official_validator_compatibility": "The official validator invokes system-Python unittest discovery; the candidate file imports and runs under that exact mechanism with 8/8 passing. Full validator redirection to a nested candidate AGENT_RESOURCES root is unsupported because existing tests derive PROJECT from their physical Agent path; the attempted redirected run reached 836 tests but failed on absent candidate-root project fixtures, not on pytest import."
+  },
+  "fixture_only_files": [
+    "all copied paishu-ceo-agent resources except the two formal targets",
+    "scripts/current_package_contract.py",
+    "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json",
+    "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"
+  ],
+  "scope_guards": {
+    "formal_source_mutation": false,
+    "queue_mutation": false,
+    "live_mutation": false,
+    "current_mutation": false,
+    "host_memory_mutation": false
+  }
+}

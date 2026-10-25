@@ -1,0 +1,43 @@
+{
+  "exit_code": 0,
+  "before_revision": 123,
+  "after_revision": 124,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-SYNC-LIVE"
+      ],
+      "domains": [
+        "G12",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-SAFE-CLEANUP",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Remove only project-approved known safe junk after synchronization"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T07:41:46+00:00",
+      "expires_at": "2026-09-05T07:44:46+00:00",
+      "token": "bc637a3e76cec238f42f346bc71b22df",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

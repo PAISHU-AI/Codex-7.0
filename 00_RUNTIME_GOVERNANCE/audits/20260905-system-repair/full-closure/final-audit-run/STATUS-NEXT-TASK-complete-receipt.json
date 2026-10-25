@@ -1,0 +1,49 @@
+{
+  "exit_code": 0,
+  "before_revision": 23,
+  "after_revision": 24,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AUTHORITY-DRIFT-FRESHNESS"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-NEXT-TASK",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Publish the exact next READY, WAITING_APPROVAL, manual, or terminal task"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "FINAL-INTEGRATION-SUCCESSOR-RECEIPT.json",
+        "final-audit-run/STATUS-AUTHORITY-DRIFT-FRESHNESS-RESULT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Continue the unique native final-integration AUDIT in the same Queue ID. All ten STATUS collectors finished; no mutation permission follows from route or summary. Next audit preflight and fifteen domains retain current manual signals.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "STATUS-NEXT-TASK"
+    },
+    "status": "SUCCEEDED"
+  }
+}

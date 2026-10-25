@@ -1,0 +1,53 @@
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py
+@@ -278,11 +278,33 @@
+     }
+ 
+ 
++def project_files_named(project: Path, names: set[str]) -> list[Path]:
++    """Find scan inputs without entering already-excluded directory subtrees."""
++    matches: list[Path] = []
++
++    def raise_walk_error(error: OSError) -> None:
++        raise error
++
++    for directory, directories, files in os.walk(
++        project, followlinks=False, onerror=raise_walk_error,
++    ):
++        current = Path(directory)
++        directories[:] = sorted(
++            name for name in directories
++            if not ignored_scan_path(current / name, project)
++        )
++        matches.extend(
++            current / name for name in files
++            if name in names and not ignored_scan_path(current / name, project)
++        )
++    return sorted(matches)
++
++
+ def discover_roots(project: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+     roots: list[dict[str, Any]] = []
+     findings: list[dict[str, Any]] = []
+     ids: set[str] = set()
+-    for marker in sorted(project.rglob(MARKER_NAME)):
++    for marker in project_files_named(project, {MARKER_NAME}):
+         if ignored_scan_path(marker, project):
+             continue
+         try:
+@@ -397,11 +419,10 @@
+     findings: list[dict[str, Any]] = []
+     registered = [root["root"] for root in roots]
+     candidates: set[str] = set()
+-    for name in ("metadata.yml", "metadata.yaml"):
+-        for path in project.rglob(name):
+-            if ignored_scan_path(path, project) or any(inside(path, root) for root in registered):
+-                continue
+-            candidates.add(relative_display(path.parent, project))
++    for path in project_files_named(project, {"metadata.yml", "metadata.yaml"}):
++        if any(inside(path, root) for root in registered):
++            continue
++        candidates.add(relative_display(path.parent, project))
+     if candidates:
+         findings.append(
+             finding(

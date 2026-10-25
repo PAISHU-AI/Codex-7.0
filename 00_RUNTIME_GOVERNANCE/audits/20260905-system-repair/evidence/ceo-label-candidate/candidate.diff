@@ -1,0 +1,21 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md
++++ /private/tmp/paishu-system-repair-20260905/ceo-label-candidate/AGENT_RUNTIME.md
+@@ -211,8 +211,8 @@
+ 
+ Action classes:
+ 
+-The host-facing model is `A0`, `A1`, and `A2`: former A1-A3 work is presented
+-as A1 and former A4 work as A2. The control-plane Queue preserves legacy A3/A4
++The host-facing execution model uses only `A1` and `A2`: former A1-A3 work
++is presented as A1 and former A4 work as A2. `skip` and `reject` are non-execution dispositions, not action classes. The control-plane Queue preserves legacy A3/A4
+ phase records for compatibility. At its only compatibility boundary, a
+ user-facing A1 maps to persisted A3 and a user-facing A2 maps to persisted A4.
+ This label translation never loosens plan-bound authorization, immutable target
+@@ -220,7 +220,6 @@
+ 
+ | Layer | Class | Rule |
+ |---|---|---|
+-| User-facing | `A0` | Do not execute or persist. |
+ | User-facing | `A1` | Former A1-A3 work; auto-progress only through its valid frozen Queue gates. |
+ | User-facing | `A2` | Former A4 work; explicit authorization plus the unchanged platform-permission gate. |
+ | Persisted Queue | `A3` | Legacy Portable/internal phase retained for exact compatibility. |

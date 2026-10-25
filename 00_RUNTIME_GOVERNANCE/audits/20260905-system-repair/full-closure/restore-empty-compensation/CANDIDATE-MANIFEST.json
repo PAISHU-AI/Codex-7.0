@@ -1,0 +1,26 @@
+{
+  "targets": [
+    {
+      "path": "scripts/restore_on_new_mac.sh",
+      "pre_sha256": "31bf6628d214c0fe522b5f8ce8b7e10cca8e4b80de8b2bb4edddaacb0d30a629",
+      "post_sha256": "0b8d82178c04ea8f879e339b76da31d141bbdaf4faed8e4fa9fa5537fa6fbc6b",
+      "source_unchanged": true
+    },
+    {
+      "path": "tests/test_restore_empty_compensation.py",
+      "pre_sha256": null,
+      "post_sha256": "2cb1af721d997da32c1c0cdf7cb60972ad050e61c7b55af193c1a25c5acff5f5",
+      "source_unchanged": true
+    }
+  ],
+  "source_apply": false,
+  "validation": {
+    "candidate": "6/6 pass",
+    "shell_syntax": "bash -n pass",
+    "strict_manifest_validation_body_AST_unchanged": true,
+    "real_script_test": "actual brand-scrubbed restore script executes --dry-run inside isolated materialized Current restore-input fixture; all old portable_realpaths explicitly unavailable, clean HOME remains empty",
+    "limits": "fixture is not a published artifact or full restore verification receipt; related target-only still needs machine-bound matching evidence",
+    "source_apply": false,
+    "baseline": "2/6 pass; 4 failures reproduce unnecessary identity/manifest access and old unconditional compensation guard"
+  }
+}

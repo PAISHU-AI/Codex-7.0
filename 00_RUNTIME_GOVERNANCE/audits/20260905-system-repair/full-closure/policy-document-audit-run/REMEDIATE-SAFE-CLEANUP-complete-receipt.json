@@ -1,0 +1,49 @@
+{
+  "exit_code": 0,
+  "before_revision": 120,
+  "after_revision": 121,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-SYNC-LIVE"
+      ],
+      "domains": [
+        "G12",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-SAFE-CLEANUP",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Remove only project-approved known safe junk after synchronization"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-audit-run/exact14-final/RECEIPT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "No deletion targets; only audited generator-owned temporary staging cleanup occurred. Source/history/memory retained.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "REMEDIATE-SAFE-CLEANUP"
+    },
+    "status": "SUCCEEDED"
+  }
+}

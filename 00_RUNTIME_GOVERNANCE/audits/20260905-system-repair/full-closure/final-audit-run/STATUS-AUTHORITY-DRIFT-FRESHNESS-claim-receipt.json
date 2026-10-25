@@ -1,0 +1,67 @@
+{
+  "exit_code": 0,
+  "before_revision": 20,
+  "after_revision": 21,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AGENT-INTEGRITY",
+        "STATUS-RUNTIME-VERSION",
+        "STATUS-RUNTIME-PARITY",
+        "STATUS-ROLE-ROUTING",
+        "STATUS-SKILL-LIFECYCLE",
+        "STATUS-MEMORY-EVIDENCE",
+        "STATUS-CAPABILITY-SURFACES",
+        "STATUS-USER-PREFERENCES",
+        "STATUS-RESTORE-READINESS",
+        "STATUS-PACKAGE-FRESHNESS"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Synthesize authority, drift, freshness, blockers, and manual checks"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T06:10:14+00:00",
+      "expires_at": "2026-09-05T06:13:14+00:00",
+      "token": "734342189dbfadc85bb43c8cc7ea7e25",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

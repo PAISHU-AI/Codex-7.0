@@ -1,0 +1,71 @@
+{
+  "exit_code": 0,
+  "before_revision": 30,
+  "after_revision": 32,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py",
+        "audit",
+        "--project-root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+        "--service-mode",
+        "auto"
+      ],
+      "exit_code": 0,
+      "finding_signal": false,
+      "handler": "audit-knowledge-governance",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1433,
+      "stdout_sha256": "9b26d51b62547b4f0abb666b761bd1d100e5f37bc7890ba7426cc11f6d8ac5c0"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G10"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-knowledge-governance",
+      "id": "AUDIT-KNOWLEDGE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit knowledge, evidence, KG, and retrieval governance"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-KNOWLEDGE"
+    },
+    "status": "SUCCEEDED"
+  }
+}

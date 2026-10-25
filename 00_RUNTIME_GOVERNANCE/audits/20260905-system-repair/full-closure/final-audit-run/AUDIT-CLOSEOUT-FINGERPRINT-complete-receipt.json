@@ -1,0 +1,46 @@
+{
+  "exit_code": 0,
+  "before_revision": 91,
+  "after_revision": 92,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-VALIDATE-ARTIFACTS"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT-FINGERPRINT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Derive one redacted AUDIT task fingerprint"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "final-audit-run/AUDIT-FINGERPRINT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Created a schema-valid redacted workflow fingerprint with no raw conversation, credentials or user profile. Validation remains partial for system health although the audit artifact contract passes.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-CLOSEOUT-FINGERPRINT"
+    },
+    "status": "SUCCEEDED"
+  }
+}

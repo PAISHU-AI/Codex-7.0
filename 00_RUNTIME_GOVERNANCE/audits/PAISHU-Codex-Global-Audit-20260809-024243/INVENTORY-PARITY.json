@@ -1,0 +1,29 @@
+{
+  "schema_version":"paishu-global-audit/inventory-v1",
+  "audit_id":"audit-20260809-024243",
+  "generated_at":"2026-08-09T03:10:00+08:00",
+  "static_inventory_coverage_percent":100,
+  "layers":[
+    {"layer":"project","inventory_count":1,"statically_validated_count":1,"state":"current","evidence_ids":["EV-G03-CLOSEOUT-BOUNDARY"]},
+    {"layer":"canonical_portable","inventory_count":1,"statically_validated_count":1,"state":"current","evidence_ids":["EV-G01-PORTABLE-ENGINE"]},
+    {"layer":"live_runtime","inventory_count":1,"statically_validated_count":1,"state":"drift","evidence_ids":["EV-G01-LIVE-ENGINE"]},
+    {"layer":"system","inventory_count":1,"statically_validated_count":1,"state":"current","evidence_ids":["EV-G01-REGRESSION"]},
+    {"layer":"plugin","inventory_count":1,"statically_validated_count":1,"state":"ambiguous","evidence_ids":["EV-G13-SOURCE-BOUNDARY"]},
+    {"layer":"overlay","inventory_count":1,"statically_validated_count":1,"state":"current","evidence_ids":["EV-G12-READONLY-GUARD"]},
+    {"layer":"package","inventory_count":1,"statically_validated_count":1,"state":"ambiguous","evidence_ids":["EV-G15-PUBLICATION-BOUNDARY"]},
+    {"layer":"registry","inventory_count":1,"statically_validated_count":1,"state":"current","evidence_ids":["EV-G01-CATALOG"]},
+    {"layer":"app","inventory_count":1,"statically_validated_count":1,"state":"ambiguous","evidence_ids":["EV-G10-THREAD-ITEM22","EV-G10-ARCHIVE-PARTIAL"]}
+  ],
+  "assets":[
+    {"asset_id":"ASSET-PROJECT","layer":"project","asset_type":"governance-policy","locator":"workspace-policy","state":"current","static_validation":"pass","evidence_ids":["EV-G03-CLOSEOUT-BOUNDARY"]},
+    {"asset_id":"ASSET-PORTABLE","layer":"canonical_portable","asset_type":"Queue-engine","locator":"canonical-portable-queue-engine","state":"current","static_validation":"pass","evidence_ids":["EV-G01-PORTABLE-ENGINE"]},
+    {"asset_id":"ASSET-LIVE","layer":"live_runtime","asset_type":"Queue-engine","locator":"live-queue-engine","state":"drift","static_validation":"pass","evidence_ids":["EV-G01-LIVE-ENGINE"]},
+    {"asset_id":"ASSET-SYSTEM","layer":"system","asset_type":"Python-test-runtime","locator":"canonical-python","state":"current","static_validation":"pass","evidence_ids":["EV-G01-REGRESSION"]},
+    {"asset_id":"ASSET-PLUGIN","layer":"plugin","asset_type":"plugin-boundary","locator":"not-invoked","state":"ambiguous","static_validation":"pass","evidence_ids":["EV-G13-SOURCE-BOUNDARY"]},
+    {"asset_id":"ASSET-OVERLAY","layer":"overlay","asset_type":"truthfulness-guard","locator":"Queue-control","state":"current","static_validation":"pass","evidence_ids":["EV-G12-READONLY-GUARD"]},
+    {"asset_id":"ASSET-PACKAGE","layer":"package","asset_type":"publication-package-boundary","locator":"Current-not-verified","state":"ambiguous","static_validation":"pass","evidence_ids":["EV-G15-PUBLICATION-BOUNDARY"]},
+    {"asset_id":"ASSET-REGISTRY","layer":"registry","asset_type":"task-catalog","locator":"canonical-catalog","state":"current","static_validation":"pass","evidence_ids":["EV-G01-CATALOG"]},
+    {"asset_id":"ASSET-APP","layer":"app","asset_type":"user-visible-thread-source","locator":"supported-app-receipt","state":"ambiguous","static_validation":"pass","evidence_ids":["EV-G10-THREAD-ITEM22","EV-G10-ARCHIVE-PARTIAL"]}
+  ],
+  "parity_summary":{"status":"manual_check","evidence_ids":["EV-G01-PORTABLE-ENGINE","EV-G01-LIVE-ENGINE"],"reason":"Portable and Live hashes differ; no A2 synchronization was authorized."}
+}

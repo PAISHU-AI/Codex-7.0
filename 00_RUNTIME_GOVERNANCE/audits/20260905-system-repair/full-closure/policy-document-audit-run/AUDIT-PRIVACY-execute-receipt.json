@@ -1,0 +1,66 @@
+{
+  "exit_code": 0,
+  "before_revision": 34,
+  "after_revision": 36,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py"
+      ],
+      "exit_code": 1,
+      "finding_signal": true,
+      "handler": "audit-portable-runtime",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 32267,
+      "stdout_sha256": "3a70334b978adb73a9e351e58c10fe3419417a7ab98c944e0d9b825748eb2094"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT",
+        "STATUS-RUNTIME-PARITY"
+      ],
+      "domains": [
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-portable-runtime",
+      "id": "AUDIT-PRIVACY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "security-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit secret, sensitive-content, permission, and privacy boundaries"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "MANUAL_CHECK",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-PRIVACY"
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

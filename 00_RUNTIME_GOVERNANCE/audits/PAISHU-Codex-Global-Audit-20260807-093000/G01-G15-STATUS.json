@@ -1,0 +1,58 @@
+{
+  "schema_version": "paishu-global-audit/status-v1",
+  "audit_id": "audit-20260807-093000",
+  "generated_at": "2026-08-07T09:26:03+08:00",
+  "timezone": "Asia/Shanghai",
+  "phase": "EVIDENCE_ONLY",
+  "mutation_policy": "AUDITED_ASSETS_READ_ONLY",
+  "artifact_write": "ISOLATED_OUTPUT_ONLY",
+  "remediation": "FORBIDDEN_UNTIL_EXPLICITLY_AUTHORIZED",
+  "audited_assets_modified": false,
+  "state_sync_status": "not_updated_read_only_audit",
+  "overall_verdict": "risky",
+  "domains": [
+    {"id":"G01","name":"Assess G01","status":"pass","summary":"Prompt and runtime-contract evidence passed current read-only checks.","evidence_ids":["EV-G01"],"critical_runtime":true},
+    {"id":"G02","name":"Assess G02","status":"pass","summary":"Runtime version and direct dependency evidence passed current read-only checks.","evidence_ids":["EV-G02"],"critical_runtime":true},
+    {"id":"G03","name":"Assess G03","status":"manual_check","summary":"Project metadata, evidence index, and graph hashes contain current manual checks.","evidence_ids":["EV-G03"],"critical_runtime":false,"reason":"Evidence freshness issues are outside the authorized FDE mutation scope."},
+    {"id":"G04","name":"Assess G04","status":"pass","summary":"Role-mesh and routing evidence passed current read-only checks.","evidence_ids":["EV-G04"],"critical_runtime":false},
+    {"id":"G05","name":"Assess G05","status":"pass","summary":"Skill tiers, frontmatter, routes, and source-review collectors passed.","evidence_ids":["EV-G05"],"critical_runtime":true},
+    {"id":"G06","name":"Assess G06","status":"manual_check","summary":"Portable FDE validates, but its Live Custom-Agent mirror is absent.","evidence_ids":["EV-G06"],"critical_runtime":true,"reason":"The exact FDE Portable-to-Live mirror requires the bound A2 phase slice and host permission."},
+    {"id":"G07","name":"Assess G07","status":"manual_check","summary":"User-preference bootstrap is readable while lifecycle drift remains.","evidence_ids":["EV-G07"],"critical_runtime":false,"reason":"The lifecycle finding is not part of the FDE-only mutation scope."},
+    {"id":"G08","name":"Assess G08","status":"manual_check","summary":"Six Live-only durable-memory notes remain outside this transaction.","evidence_ids":["EV-G08"],"critical_runtime":false,"reason":"No memory union, Portable write, or Live-memory write is authorized."},
+    {"id":"G09","name":"Assess G09","status":"manual_check","summary":"Project memory evidence has current metadata, source, index, and graph-hash checks.","evidence_ids":["EV-G09"],"critical_runtime":false,"reason":"Those project-evidence repairs are outside the FDE-only mutation scope."},
+    {"id":"G10","name":"Assess G10","status":"pass","summary":"Knowledge-governance collector completed without a finding signal.","evidence_ids":["EV-G10"],"critical_runtime":false},
+    {"id":"G11","name":"Assess G11","status":"manual_check","summary":"Tool surfaces are statically visible; provider and fresh-session FDE invocation are not yet exercised.","evidence_ids":["EV-G11"],"critical_runtime":false,"reason":"Remote/provider actions were intentionally excluded and Live FDE is not yet installed."},
+    {"id":"G12","name":"Assess G12","status":"pass","summary":"Allowlisted automation entrypoints and queue preflights were assessed read-only.","evidence_ids":["EV-G12"],"critical_runtime":false},
+    {"id":"G13","name":"Assess G13","status":"manual_check","summary":"The independent privacy boundary records Runtime and memory drift without copying secret content.","evidence_ids":["EV-G13"],"critical_runtime":false,"reason":"Drift evidence is present and no union or credential action was permitted."},
+    {"id":"G14","name":"Assess G14","status":"manual_check","summary":"Restore dry-run reports restore_dry_run_ready=0.","evidence_ids":["EV-G14"],"critical_runtime":false,"reason":"Six Live-only memory entries require a separate reviewed union decision."},
+    {"id":"G15","name":"Assess G15","status":"manual_check","summary":"Current is stale for FDE and the Queue Current target contract does not match the builder write surface.","evidence_ids":["EV-G15"],"critical_runtime":true,"reason":"Release cannot proceed until the exact-target contract and upstream parity gates are resolved."}
+  ],
+  "maturity_dimensions": [
+    {"id":"authority_resolved","status":"manual_check","summary":"Portable authority is clear, but Live FDE and durable-memory drift remain unresolved.","evidence_ids":["EV-GLOBAL-QUEUE"],"reason":"The exact Live mirror and unrelated memory differences are still open."},
+    {"id":"discoverable","status":"manual_check","summary":"Portable FDE is registered but absent from the current Live runtime.","evidence_ids":["EV-G06"],"reason":"Fresh-session discovery cannot pass before the authorized Live mirror."},
+    {"id":"loadable","status":"pass","summary":"Portable FDE, CEO registry, and catalog load and validate.","evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"id":"routable","status":"manual_check","summary":"FDE explicit-only routing is defined but not yet discoverable in Live.","evidence_ids":["EV-G06"],"reason":"The Live agent definition is missing."},
+    {"id":"invocable","status":"manual_check","summary":"FDE fresh-session invocation has not been exercised.","evidence_ids":["EV-G11"],"reason":"Live installation and host discovery are prerequisites."},
+    {"id":"executable","status":"manual_check","summary":"Only read-only collectors and isolated governance artifact writes were executed.","evidence_ids":["EV-GLOBAL-QUEUE"],"reason":"The A2 Live action has not been claimed."},
+    {"id":"verifiable","status":"manual_check","summary":"Post-audit, memory settlement, and Current gates remain pending.","evidence_ids":["EV-G15"],"reason":"The Queue is still in the pre-remediation audit lineage."},
+    {"id":"reproducible","status":"manual_check","summary":"Restore readiness is not green.","evidence_ids":["EV-G14"],"reason":"The restore union preflight reports ready=0."},
+    {"id":"deliverable","status":"manual_check","summary":"Current is stale and cannot be release-accepted.","evidence_ids":["EV-G15"],"reason":"FDE is missing from Current and the build target binding is stale."},
+    {"id":"governed","status":"manual_check","summary":"Queue governance is active, but the fixed Current target list conflicts with the builder surface.","evidence_ids":["EV-G15"],"reason":"The mismatch must fail closed before Current claim."}
+  ],
+  "authority_map": [
+    {"layer":"project","authority":"Project rules and workspace source","location":"AGENTS.md / docs / knowledge-retrieval","state":"stale","evidence_ids":["EV-G03"]},
+    {"layer":"canonical_portable","authority":"Canonical Portable runtime","location":"portable-runtime/","state":"current","evidence_ids":["EV-G06"]},
+    {"layer":"live_runtime","authority":"Live execution mirror","location":"$HOME/.codex and $HOME/.agents","state":"drift","evidence_ids":["EV-G06","EV-G08"]},
+    {"layer":"system","authority":"Codex platform/system runtime","location":"system-provided managed surfaces","state":"current","evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"layer":"plugin","authority":"Installed and recommended plugin surfaces","location":"Codex Desktop plugin layer","state":"ambiguous","evidence_ids":["EV-G11"]},
+    {"layer":"overlay","authority":"Thread-local and queue evidence outputs","location":"temporary and queue result artifacts","state":"current","evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"layer":"package","authority":"PAISHU-Codex-Current delivery derivative","location":"Asset package ZIP/Current","state":"stale","evidence_ids":["EV-G15"]},
+    {"layer":"registry","authority":"CEO capability registry and executable task catalog","location":"paishu-ceo-agent contracts","state":"stale","evidence_ids":["EV-G15"]},
+    {"layer":"app","authority":"Current app session discovery","location":"Codex Desktop foreground session","state":"ambiguous","evidence_ids":["EV-G11"]}
+  ],
+  "coverage": {
+    "g01_g15":{"completed":15,"total":15,"coverage_percent":100},
+    "static_inventory":{"total_assets":9,"inventoried_assets":9,"statically_validated_assets":9,"coverage_percent":100},
+    "safe_runtime":{"total":15,"tested":6,"manual_check":9,"unavailable":0,"coverage_percent":100}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "exit_code": 0,
+  "before_revision": 22,
+  "after_revision": 23,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AUTHORITY-DRIFT-FRESHNESS"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-NEXT-TASK",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Publish the exact next READY, WAITING_APPROVAL, manual, or terminal task"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T06:10:24+00:00",
+      "expires_at": "2026-09-05T06:13:24+00:00",
+      "token": "2d8340f88047971c3c761c6edef00960",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

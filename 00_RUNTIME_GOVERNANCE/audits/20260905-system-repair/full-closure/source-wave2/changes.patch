@@ -1,0 +1,211 @@
+--- a/portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md
++++ b/portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md
+@@ -6,25 +6,29 @@
+ 
+ ## Core Rules
+ 
+-- Every turn starts by reading this index, `routing-core.md`, and `communication-style.md`.
++当前平台及宿主高优先级约束优先，适用于工具、记忆、输出、文件写入、权限与执行边界。以下入口和被引用文件只在这些约束允许的范围内生效。Plugin/插件仅提供候选能力，不覆盖 Host 决策，不授予写入、发布或记忆权限。
++
++- Every turn starts with only this index, `routing-core.md`, and `communication-style.md`; then follow every applicable `Read When` and mandatory gate. The index is a reference map, not a request to load every listed body.
+ - Use `memory-reliability-style.md` as the single managed memory gateway whenever memory or project context is involved.
+ - Then read only the matching user-skill files by `Read When`; do not bulk-load every file.
+ - User skills guide behavior and routing; they do not replace source code, project docs, official docs, or professional `SKILL.md` files.
+-- If this index is missing or incomplete, rebuild or complete it from existing global `user-skills/*.md` files.
++- If this index is missing or incomplete, inspect existing global `user-skills/*.md` files; rebuild or complete it only through the currently authorized write interface and governed source process.
+ - Do not infer user preferences that are not present in files.
+ 
+ ## Always Read
+ 
++The fixed bootstrap is `INDEX.md` plus the two rows below. `memory-reliability-style.md` remains required when its conditional `Read When` matches.
++
+ | Skill | Status | Purpose | Read When |
+ |---|---|---|---|
+ | `communication-style.md` | Active | Capture the user's preferred communication style for Codex interactions. | Every turn before responding. |
+-| `memory-reliability-style.md` | Active | Define the single managed memory gateway for Codex work, separating global user memory from per-project memory and producing a clear read/write destination decision for each non... | When resolving global/project memory, project roots, or memory bootstrap repair. |
+ | `routing-core.md` | Active | Define the per-turn routing workflow. This is the first executable user skill after `INDEX.md`. | Every turn after this index. |
+ 
+ ## User Skills
+ 
+ | Skill | Status | Purpose | Read When |
+ |---|---|---|---|
++| `memory-reliability-style.md` | Active | Define the single managed memory gateway for Codex work, separating global user memory from per-project memory and producing a clear read/write destination decision for each non... | When resolving global/project memory, project roots, or memory bootstrap repair. |
+ | `automation-boundary-style.md` | Active | Define when Codex should act automatically, suggest, or ask first. | Before actions that write files, update memory, run high-risk commands, or change persistent rules. |
+ | `decision-interaction-style.md` | Active | Define native-choice-first decision cards with a truthful numbered fallback. | When the user must choose a material path or confirm a high-risk action. |
+ | `content-asset-production-style.md` | Active | Make PAISHU content asset rules passively trigger, including the formal operations-plan four-piece execution queue and proposal-grade visual pipeline. | When selected by routing-core.md. |
+@@ -72,3 +76,5 @@
+ | 2026-08-17 | Strengthened `role-host-style.md` to v2.7 and `routing-core.md` to v2.20 with Single-Primary and No-Competition governance. | User explicitly required one decision-making Primary, Primary-owned task derivation, allowed idle slots, and no child task competition. |
+ | 2026-08-17 | Updated `role-host-style.md` to v2.6 with the global Five-Slot Multi-Agent Budget V1. | User explicitly approved global slot admission, allocation, queue, release, and single-final-owner rules. |
+ | 2026-05-30 | Rebuilt user-skills index from existing global user-skill files. | verify-memory-bootstrap.mjs --repair |
++
++<!-- PAISHU_META updated_at=2026-09-05T10:33:44+08:00 last_verified_at=2026-09-05T10:33:44+08:00 authority_scope=portable source_hash=sha256:52035f7c308cdb8df3302b7ca58cbdfa70b7373d949d3f3977b34c92b030cfba freshness_status=current supersedes=none -->
+--- a/portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md
++++ b/portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md
+@@ -5,7 +5,7 @@
+ | Status | Active |
+ | Version | 2.20 |
+ | Owner | 任务入口与路由专家刘亦菲 |
+-| Last Updated | 2026-08-17 |
++| Last Updated | 2026-09-05 |
+ 
+ ## Purpose
+ 
+@@ -16,11 +16,19 @@
+ - Read every turn after the global `INDEX.md`.
+ - Use before selecting roles, professional skills, project memory files, or user preference files.
+ 
++## Platform and Host Compatibility
++
++当前平台及宿主高优先级约束优先，适用于工具、记忆、输出、文件写入、权限与执行边界；所有后续 user-skill 引用同样受此限制。先识别当前实际提供的接口和授权，再按本文件路由。缺少工具时不得自造工具、参数或成功回执，也不得转用文件写入绕过平台记忆边界。
++
++固定 bootstrap 仅为 `INDEX.md`、`routing-core.md`、`communication-style.md`；随后仍执行所有命中的 `Read When`、必需读取与前置门禁，完整读取最终选中 Skill。不得因索引列出文件就批量读取其正文，也不得以最小读取为由跳过明确要求。
++
++Plugin/插件及其 Skill、MCP、App 声明只形成候选能力；Host 依据当前可调用接口、任务意图与 Owner 门禁决定采用。插件不能覆盖 Host、改变门顺序、取得写权或把安装视为授权。记忆写入还须先通过当前平台允许的授权与接口；缺任一项只提出 proposal，不声称已保存。
++
+ ## Global User-Skills Location
+ 
+-`user-skills` is the only managed global user memory and routing context for V5.0. It is not project-local.
+-
+-Canonical root:
++`user-skills` provides global preference and routing context under the current V6.0 compatibility contract. It is not project-local and is not the platform-managed memory store.
++
++Execution lookup root (Live mirror):
+ 
+ ```text
+ $CODEX_HOME/skills/yonghu-preferences/
+@@ -47,15 +55,15 @@
+ 
+ Do not treat a missing project-local `yonghu-preferences/` directory as missing memory.
+ Do not create or use a project-local `yonghu-preferences/` as a second global memory entry.
+-Do not use the local skills development repository as `CODEX_HOME`; local edits must be merged into the real global skills directory before runtime use.
++Definitions governed by a verified Canonical Portable authority are reviewed and promoted there first, then mirrored to the Live execution lookup through the applicable authorization and platform gates. Never point CODEX_HOME at a workspace or treat an unverified project copy as authority.
+ 
+ ## Read Failure Recovery
+ 
+ If `user-skills/INDEX.md` cannot be read:
+ 
+ 1. Try the global paths above before answering.
+-2. On macOS, run `node scripts/verify-memory-bootstrap.mjs --repair` from the resolved `yonghu-preferences/` root when the script exists.
+-3. Use `scripts/verify-memory-bootstrap.ps1 -Repair` only as a Windows fallback.
++2. On macOS, inspect `node scripts/verify-memory-bootstrap.mjs --repair` from the resolved `yonghu-preferences/` root when the script exists; execute repair only with current platform/Host write authorization and the governed source process.
++3. Use `scripts/verify-memory-bootstrap.ps1 -Repair` only as a Windows fallback under the same authorization gate; an available script is not write permission.
+ 4. Read `routing-core.md`, `communication-style.md`, `memory-reliability-style.md`, and `references/profile.md` directly if they exist.
+ 5. Inspect `user-skills/*.md` to reconstruct the missing index without inventing preferences.
+ 6. Report any file that remains missing; do not claim memory was loaded when it was not.
+@@ -129,6 +137,9 @@
+ the only active route.
+ 
+ ## CEO_SCOPE_V1 Automatic Custom-Agent Gate
++
++Signal diagnostic (documentation-only; no machine output extension): for `task_kind=global_control_plane`, missing or empty `g_domains` cannot prove either full G01–G15 coverage or the existing cross-layer threshold. Without another valid match or explicit Agent request, the current policy returns `NARROW_OWNER` with `structured_scope_evidence_is_insufficient_prefer_narrow_owner`. Host should report `g_domains` evidence missing and recheck the bounded task signals against actual scope; do not invent domains, force `delegate`, skip gates or edit `handoff`. An otherwise valid explicit Agent request retains its existing decision. This diagnostic never changes `RouteDecision`, its schema, or the exact four-field handoff.
++
+ 
+ For every substantive task, the host must evaluate the semantic scope before
+ ordinary execution. Use the structured policy at
+@@ -671,4 +682,4 @@
+ | 2026-07-19 | Added the independent `AUDIT_HIGH_RISK` / `REVIEW_HIGH_RISK_SELECTION` channel for Chinese review of possibly stale governed assets. | User requested long memory, project memory, preferences, Live, Current, mechanisms, and other possibly stale assets in a copyable Chinese review format. |
+ | 2026-07-26 | Added `CONTENT_DESIGN_SCOPE_V1` as the automatic B+ Content Design custom-Agent gate after CEO, Cleaner, and Governance Master all miss. | User showed final article transformation did not auto-trigger `paishu-content-design-agent` and requested the route repair. |
+ 
+-<!-- PAISHU_META updated_at=2026-08-17T13:15+08:00 last_verified_at=2026-08-17T13:15+08:00 authority_scope=canonical-portable source_hash=unknown freshness_status=current supersedes=five-slot-budget-v1-implicit-primary -->
++<!-- PAISHU_META updated_at=2026-09-05T10:33:44+08:00 last_verified_at=2026-09-05T10:33:44+08:00 authority_scope=portable source_hash=sha256:f5f5294e49860b5b2438737abcc1dec7467b82989a43fc664bfc1e1ad8395615 freshness_status=current supersedes=none -->
+--- a/portable-runtime/.codex/skills/yonghu-preferences/user-skills/global-memory-capture-style.md
++++ b/portable-runtime/.codex/skills/yonghu-preferences/user-skills/global-memory-capture-style.md
+@@ -5,7 +5,7 @@
+ | Status | Active |
+ | Version | 2.4 |
+ | Owner | 任务入口与路由专家刘亦菲 + 任务编排与交付专家彼得·德鲁克 |
+-| Last Updated | 2026-08-12 |
++| Last Updated | 2026-09-05 |
+ 
+ ## Purpose
+ 
+@@ -19,14 +19,20 @@
+ - Prompt, skills, routing, UI taste, project memory, validation, safety, or workflow expectations change.
+ - Before creating, promoting, or writing any new durable rule, user preference, or long-memory entry.
+ 
++## Current Platform Write Gate
++
++当前平台及宿主高优先级约束优先，适用于记忆、工具、输出与文件写入。先核对当前平台要求的用户授权、实际可用的写入接口和允许的目标，再进行后续分类与治理；偏好明确、重复出现、A1 标签或 Plugin/Skill 声明都不能自行授予写权。
++
++只有上述授权和接口均可用，且本文件其余治理门禁通过时，才可执行持久写入。缺少权限或接口时，只在当前对话提出 proposal；仅当另有明确允许的 proposal 目标及写入接口时才能落盘该 proposal，并标记 `mutation_authority=false`。不得自造 memory tool、参数或成功回执，不得以 CLI、普通文件编辑或其他路径绕过当前平台记忆限制。未写入必须如实报告 proposed / not written。
++
+ ## Memory Modes
+ 
+ | Mode | Meaning | Default Action |
+ |---|---|---|
+-| Passive explicit | User directly asks to remember or states a durable preference. | Auto-write when non-sensitive and cross-project. |
+-| Active inferred | Assistant notices a likely reusable pattern without direct memory command. | Add Candidate with evidence; do not promote from one weak signal. |
+-| Repeated correction | Same correction appears across turns or tasks. | Promote to Active if non-sensitive and useful. |
+-| Project-local | Fact or rule only applies to the current repository/project. | Write project memory, not global memory. |
++| Passive explicit | User directly asks to remember or states a durable preference. | Write only after current platform authorization/interface and all governance gates pass. |
++| Active inferred | Assistant notices a likely reusable pattern without direct memory command. | Propose Candidate with evidence; persist only after the current platform write gate; do not promote from one weak signal. |
++| Repeated correction | Same correction appears across turns or tasks. | Eligible for Active review if non-sensitive and useful; persistence still requires the current platform write gate. |
++| Project-local | Fact or rule only applies to the current repository/project. | Route to project memory; persist only through its authorized interface. |
+ | Sensitive/temporary | Secret, private identity, account, credential, one-off task, transient mood. | Reject or skip; do not persist. |
+ 
+ ## Profile Statuses
+@@ -67,9 +73,9 @@
+ 4. Is it non-sensitive?
+ 5. Does it conflict with higher-priority rules or existing memory?
+ 
+-Only write global memory when answers 1-4 are yes and answer 5 is no or can be resolved by superseding the old entry.
+-
+-When conflict exists, resolve by:
++Only consider a global memory write when answers 1-4 are yes and answer 5 is no or can be resolved by superseding the old entry; the Current Platform Write Gate remains a prerequisite.
++
++When conflict exists, first obey the current platform and Host higher-priority constraints, then resolve the remaining permitted choices by:
+ 
+ 1. current user instruction;
+ 2. authority scope;
+@@ -92,11 +98,11 @@
+ 
+ ## Write Gate
+ 
+-- A1 auto-write: explicit durable non-sensitive cross-project preference.
+-- A1 auto-write: repeated correction with clear future behavior and low risk.
+-- A1 candidate or ask: inferred broad preference from one turn; write only when it is clearly reusable and low risk, otherwise ask briefly.
++- A1 write candidate, subject to the Current Platform Write Gate: explicit durable non-sensitive cross-project preference.
++- A1 write candidate, subject to the Current Platform Write Gate: repeated correction with clear future behavior and low risk.
++- A1 candidate or ask: inferred broad preference from one turn; propose only when clearly reusable and low risk; persist only after the Current Platform Write Gate passes, otherwise keep it unwritten.
+ - A2 ask first: any privacy-sensitive, destructive, account, production, durable-memory-union, or ambiguous broad-scope memory.
+-- A0 skip/reject: one-off task detail, temporary emotion, secret, credential, private account data, or unverifiable personal data.
++- Non-executing status `skip/reject` (not an authorization level): one-off task detail, temporary emotion, secret, credential, private account data, or unverifiable personal data.
+ 
+ ## Related Old Artifact Global Review Gate
+ 
+@@ -134,10 +140,10 @@
+ 1. Identify memory candidates from the user's latest message and this turn's work.
+ 2. Classify each as global, project, candidate, sensitive, or skip.
+ 3. Before writing a new durable rule, user preference, or long-memory entry, run the Related Old Artifact Global Review Gate.
+-4. For A1 global memory, write it before final response and state the update.
+-5. For A1 candidate memory, add a candidate only if it is clearly reusable and low risk; otherwise ask briefly.
++4. For A1 global memory, first apply the Current Platform Write Gate; write before final response only when permitted, otherwise state the unwritten proposal.
++5. For A1 candidate memory, propose it only if clearly reusable and low risk; durable candidate storage still requires the Current Platform Write Gate.
+ 6. For project memory, apply `project-memory-style.md`.
+-7. When a new preference conflicts with an old one, mark the old preference Superseded before adding the new Active entry.
++7. When a new preference conflicts with an old one, propose the supersession; change the old and new entries only within the authorized write scope.
+ 8. In the final answer, report memory updated, candidate, superseded, rejected, intentionally skipped, or terminated because no related old artifact was found.
+ 9. For governed merge, iteration, fusion, cleanup, or integration, preserve unique current preferences and use union-first reconciliation unless an exact supersession record proves replacement.
+ 
+@@ -149,12 +155,12 @@
+ 2. Refuse to store secrets or private sensitive data.
+ 3. If project-local, route to project memory instead of global.
+ 4. If the request creates a new durable rule, user preference, or long-memory entry, run the Related Old Artifact Global Review Gate before writing.
+-5. If global and safe, write immediately only after the gate passes.
+-6. If it should affect behavior, update or create the matching user-skill.
++5. If global and safe, write only after both the Current Platform Write Gate and related-old-artifact review pass; otherwise keep an unwritten proposal.
++6. If it should affect behavior, propose the matching user-skill change; update or create it only through its separately authorized governed source process.
+ 
+ ## Forbidden Behaviors
+ 
+-- Do not wait for a separate "save memory" command when the user already gave an explicit durable preference.
++- Do not require a redundant save command when current platform authorization is already satisfied; an explicit preference alone does not override a platform requirement for separate memory authorization.
+ - Do not silently ignore durable corrections.
+ - Do not write project facts into global profile.
+ - Do not store secrets, credentials, private account data, private identifiers, or one-off emotions.
+@@ -192,4 +198,4 @@
+ | 2026-05-30 | Created active/passive global memory capture rules. | User said global memory cannot automatically or reactively remember and called it a serious defect. |
+ | 2026-05-30 | Upgraded to v2.2 balanced capture statuses and superseding. | User requested a perfect memory loop with correct writing, skipping, invalidation, and verification. |
+ 
+-<!-- PAISHU_META updated_at=2026-08-12T12:02+08:00 last_verified_at=2026-08-12T12:02+08:00 authority_scope=portable source_hash=unknown freshness_status=current supersedes=none -->
++<!-- PAISHU_META updated_at=2026-09-05T10:33:44+08:00 last_verified_at=2026-09-05T10:33:44+08:00 authority_scope=portable source_hash=sha256:8247df8fd9f9efa250918418d4c8f5c92f5730b70a6823622c28072e95570aeb freshness_status=current supersedes=none -->

@@ -1,0 +1,47 @@
+{
+  "exit_code": 0,
+  "before_revision": 93,
+  "after_revision": 94,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-CLOSEOUT-FINGERPRINT"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT-REPETITION-RECORD",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Record the redacted AUDIT fingerprint or report storage unavailable"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "final-audit-run/REPETITION-RECORD-PLAN.json",
+        "final-audit-run/REPETITION-RECORD-OUTPUT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Recorded one validated redacted task fingerprint in the contract-owned execution repetition store; no Host memory or user profile update.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-CLOSEOUT-REPETITION-RECORD"
+    },
+    "status": "SUCCEEDED"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "source-manifest-projection-fix-exact-target-manifest-v1",
+  "created_at": "2026-09-13T13:42:21Z",
+  "mode": "REMEDIATE",
+  "authority_scope": "canonical-portable-source-candidate",
+  "status": "candidate_frozen",
+  "finding_id": "CURRENT-SOURCE-PROFILE-RAW-SELECTED-CONFLATION",
+  "promotion_targets": [
+    {
+      "path": "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json",
+      "pre_sha256": "ae593f7eb34833e9113a431df78c3d656f433ab5b66b3c2d7c804991560e5625",
+      "candidate_sha256": "fdd400aa715b39c9f527a75b7a6ba4195fe3dc4cc7cc275356b4762947478e65",
+      "purpose": "Bind the formal source profile to the raw 340-Skill runtime note."
+    },
+    {
+      "path": "scripts/rights_source_selection.py",
+      "pre_sha256": "09bae6cdd200fd83e23d1ae1d73244dab0dba5776ca591e394703759ba7754b5",
+      "candidate_sha256": "226e358f9e95ce6707855d3048636e4502b2cb928fdd90470667f4cf58abd688",
+      "purpose": "Project the formal raw source profile into the selected 337-Skill package profile."
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "2b651b3b4b8be052ea2a9c5738ebcf105eb029382d957c8032fedb9c513ec17d",
+      "candidate_sha256": "2883526a0ef85d8f77ff8d08010c95b6ef97c53be5ca9b44d30b966c68e2bfc3",
+      "purpose": "Validate the selected projection while binding the raw formal source manifest hash."
+    },
+    {
+      "path": "scripts/restore_on_new_mac.sh",
+      "pre_sha256": "f7ffb38ce8e05e98cacc165ad221453adaf05b8ea290cef542582d045b67134d",
+      "candidate_sha256": "88cdff22f06cd7086a891ef33c821a6bfaf24be9bd07f834891df0978559ebb9",
+      "purpose": "Distinguish raw workspace and selected packaged source profiles during restore verification."
+    },
+    {
+      "path": "tests/test_rights_source_selection.py",
+      "pre_sha256": "02acb9b6eb92edb08203b7633a6f322bfc2292a26338caf5ca22ca87231eaa9e",
+      "candidate_sha256": "3996b45de6f19428931a2ec027baba1d0768c2315aec80ac73d191554d205840",
+      "purpose": "Regression coverage for raw and selected source profiles, v4 binding, build projection and restore contexts."
+    }
+  ],
+  "evaluation_only_files": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py",
+      "formal_sha256": "e113a5ca945efed47100736e50bd5130dd1045e55f0e7b2a372c9eb62c5b8668",
+      "candidate_fixture_sha256": "981b5e02cb9f08f953e928ac33e3c2b69c161030a1a88a25ba2b4f1d74858a90",
+      "promotion_allowed": false,
+      "reason": "The only change injects an isolated candidate source root for evaluation. Formal tests require no change after source promotion."
+    }
+  ],
+  "unchanged_layout_fixtures": [
+    "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json",
+    "scripts/build_asset_pack.py",
+    "scripts/build_current_package.py",
+    "scripts/build_whitelabel_colleague_packs.py",
+    "scripts/current_package_contract.py"
+  ],
+  "red_evidence": {
+    "command": "/opt/anaconda3/bin/python3 -B -m pytest -q -p no:cacheprovider portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py::CurrentProfileMemoryV3Tests",
+    "result": "13 failed",
+    "stable_error": "v3 Current memory member profile drift",
+    "cause": "Formal source manifest row was selected337 while v3 validates the raw340 runtime profile."
+  },
+  "green_evidence": {
+    "candidate_rights_tests": "32 passed",
+    "candidate_v3_tests": "13 passed",
+    "candidate_queue_suite": "318 passed",
+    "raw_note": {
+      "size": 695,
+      "sha256": "6a63e8eeb2fed5932c8d19e41f14919f91d9dbff39345348b41988158a03aa5e"
+    },
+    "selected_note": {
+      "size": 695,
+      "sha256": "d819a9e6d1c13c8965a57439083c215922c1ae141c405f4c0f2bd027a9b7b80f"
+    },
+    "raw_source_manifest_sha256": "fdd400aa715b39c9f527a75b7a6ba4195fe3dc4cc7cc275356b4762947478e65",
+    "projected_source_manifest_sha256": "9debccd7ed04a440d9ae66c5d340b3993d6b3946750d2a210d2dd096485e6302"
+  },
+  "prohibited_targets": [
+    "00_RUNTIME_GOVERNANCE/queues/queue-20260905-global-system-closure.json",
+    "output Current surface",
+    "Host memory",
+    "excluded three local-use-only Skills"
+  ],
+  "source_mutation": false,
+  "live_mutation": false,
+  "current_mutation": false,
+  "host_memory_mutation": false
+}

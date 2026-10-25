@@ -1,0 +1,29 @@
+# Provenance and prospective contribution disposition
+
+Upstream portions derive from obra/superpowers commit
+8ca22dba9a94f28898bbce59f2537ff4d87c747d.
+Upstream copyright: (c) 2025 Jesse Vincent.
+The complete upstream MIT notice is retained in LICENSE.
+
+Task-authored integration changes comprise Host adapters, temporal metadata,
+technical name integration and one debugging namespace mapping, prepared by
+CTO/Primary execution roles for the user-directed task on 2026-10-02.
+Additional repair: SKILL.md setup/ignore-file/refusal boundaries.
+Current follow-up includes result-scope, path-boundary and temporal metadata
+corrections where present; exact file hashes are recorded in the audit manifest.
+CTO/Primary describes execution roles, not verified legal authors or copyright holders.
+
+Root selected prospective MIT treatment for these task-authored integration,
+repair and NOTICE contributions within the user's delegated task scope.
+Root decision: FINAL11-CANDIDATE-EXACT-APPROVAL.json in the role-handoff
+repair audit. It records user-delegated prospective MIT disposition for all
+retained task-authored integration, repair and NOTICE contributions to the
+extent licensable; it does not attest legal title or copyright ownership.
+Final contribution hashes are bound by the audit manifest and independent
+Root receipt. This notice grants neither Source promotion nor full-package publication.
+No additional copyright holder is invented. Original MIT copyright is retained.
+
+No unknown historical local body/adaptation is imported into these candidates.
+Historical intake rights for the replaced local directories remain unknown.
+The public complete-package guard remains fail closed; this notice grants no
+public release permission for the full package or unrelated assets.

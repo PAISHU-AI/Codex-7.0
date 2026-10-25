@@ -1,0 +1,127 @@
+--- a/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs
++++ b/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs
+@@ -523,11 +523,46 @@
+   return files.sort();
+ }
+ 
++function historicalMetadataRegistry(projectRoot, indexText) {
++  const blocks = [...indexText.matchAll(/```paishu-doc-metadata-v1\s*\n([\s\S]*?)\n```/g)];
++  const entries = new Map();
++  const errors = [];
++  if (!blocks.length) return { entries, errors };
++  try {
++    if (blocks.length !== 1) throw new Error("registry_block_count");
++    const registry = JSON.parse(blocks[0][1]);
++    if (Object.keys(registry).sort().join(",") !== "entries,metadata_scope,schema_version" ||
++        registry.schema_version !== "paishu/project-doc-metadata-registry-v1" ||
++        registry.metadata_scope !== "current-retrieval-only" ||
++        !Array.isArray(registry.entries) || registry.entries.length === 0) throw new Error("registry_shape");
++    for (const row of registry.entries) {
++      if (Object.keys(row).sort().join(",") !== "owner,path,read_when,source_hash,update_trigger,validation" ||
++          typeof row.path !== "string" || !row.path.startsWith("docs/") ||
++          row.path.includes("\\") || path.posix.normalize(row.path) !== row.path ||
++          row.path.split("/").some((part) => !part || part === "." || part === "..") ||
++          !row.path.endsWith(".md") || entries.has(row.path)) throw new Error("registry_path");
++      const source = path.resolve(projectRoot, row.path);
++      if (!source.startsWith(path.resolve(projectRoot) + path.sep) ||
++          fs.realpathSync(source) !== source || !fs.statSync(source).isFile() ||
++          !/^sha256:[0-9a-f]{64}$/.test(row.source_hash) || sha256File(source) !== row.source_hash) throw new Error("registry_source_hash");
++      for (const field of ["read_when", "owner", "update_trigger", "validation"]) {
++        if (typeof row[field] !== "string" || !row[field].trim() || /^(unknown|tbd|n\/a|需核实|待补充)$/i.test(row[field].trim())) throw new Error("registry_metadata");
++      }
++      entries.set(row.path, row);
++    }
++  } catch (error) {
++    entries.clear();
++    errors.push("historical_metadata_registry_invalid");
++  }
++  return { entries, errors };
++}
++
+ function inspectDocs(projectRoot) {
+   const docsRoot = path.join(projectRoot, "docs");
+   const indexPath = path.join(docsRoot, "INDEX.md");
+   const indexText = readText(indexPath);
+   const files = docsFiles(projectRoot);
++  const registry = historicalMetadataRegistry(projectRoot, indexText);
+   const docsWithoutMetadata = [];
+   const docsMissingFromIndex = [];
+   const requiredSections = ["## Read When", "## Owner", "## Update Trigger", "## Validation"];
+@@ -537,13 +572,17 @@
+     if (rel === "docs/INDEX.md") continue;
+     if (path.extname(file) === ".md") {
+       const text = readText(file);
+-      const missing = requiredSections.filter((section) => !text.includes(section));
++      const missing = requiredSections.filter((section) => {
++        const label = section.slice(3);
++        const inline = new RegExp(`^${label}:[ \t]*\\S.*$`, "m");
++        return !text.includes(section) && !inline.test(text) && !registry.entries.has(rel);
++      });
+       if (missing.length) docsWithoutMetadata.push({ path: rel, missing });
+     }
+     if (!indexText.includes(rel)) docsMissingFromIndex.push(rel);
+   }
+ 
+-  return { docsWithoutMetadata, docsMissingFromIndex, docsCount: files.length };
++  return { docsWithoutMetadata, docsMissingFromIndex, docsCount: files.length, metadataRegistryErrors: registry.errors };
+ }
+ 
+ function inspectLargeSourceFiles(projectRoot) {
+@@ -789,6 +828,7 @@
+       2
+     )}\n`
+   );
++  await new Promise((resolve) => process.stdout.write("", resolve));
+   process.exit(1);
+ }
+ 
+@@ -819,6 +859,7 @@
+   !projectless &&
+   missingCoreFiles.length === 0 &&
+   docs.docsWithoutMetadata.length === 0 &&
++  docs.metadataRegistryErrors.length === 0 &&
+   docs.docsMissingFromIndex.length === 0 &&
+   memoryEvidence.missing.length === 0 &&
+   memoryEvidence.invalid.length === 0 &&
+@@ -838,6 +879,7 @@
+       missingCoreFiles,
+       missingCoreDirs,
+       docsCount: docs.docsCount,
++      metadataRegistryErrors: docs.metadataRegistryErrors,
+       docsWithoutMetadata: docs.docsWithoutMetadata,
+       docsMissingFromIndex: docs.docsMissingFromIndex,
+       memoryEvidence,
+@@ -849,4 +891,4 @@
+   )}\n`
+ );
+ 
+-process.exit(ok || init ? 0 : 1);
++process.exitCode = ok || init ? 0 : 1;
+--- a/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs
++++ b/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs
+@@ -27,15 +27,16 @@
+   const result = spawnSync(process.execPath, [script, ...extraArgs], {
+     cwd: startDir,
+     env: { ...process.env, CODEX_HOME: codexHome },
+-    encoding: "utf8"
++    encoding: "utf8",
++    maxBuffer: 4 * 1024 * 1024
+   });
+   let parsed = null;
+   try {
+     parsed = JSON.parse(result.stdout);
+   } catch {
+-    parsed = { parseError: true, stdout: result.stdout, stderr: result.stderr };
++    parsed = { parseError: true, error_code: result.error?.code || "CHILD_JSON_INVALID", stdout_bytes: Buffer.byteLength(result.stdout || ""), stderr_bytes: Buffer.byteLength(result.stderr || "") };
+   }
+-  return { ok: result.status === 0, status: result.status, parsed };
++  return { ok: !result.error && result.status === 0 && !parsed?.parseError, status: result.status, parsed };
+ }
+ 
+ function hasAll(root, rels) {
+@@ -126,4 +127,4 @@
+   )}\n`
+ );
+ 
+-process.exit(ok ? 0 : 1);
++process.exitCode = ok ? 0 : 1;

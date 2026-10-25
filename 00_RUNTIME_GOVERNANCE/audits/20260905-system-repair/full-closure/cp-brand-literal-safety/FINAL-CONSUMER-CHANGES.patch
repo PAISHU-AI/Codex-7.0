@@ -1,0 +1,291 @@
+--- a/scripts/current_package_contract.py
++++ b/scripts/current_package_contract.py
+@@ -25,10 +25,10 @@
+     ASSET_PACKAGE_WORKSPACE_ROOT / "colleague-whitelabel",
+ )
+ PACKAGE_BRAND_SCRUB_REPLACEMENTS = (
+-    ("SHENLAN", "PAIHANG"),
+-    ("shenlan", "PAIHANG"),
+-    ("深澜智能", "PAIHANG"),
+-    ("深澜", "PAIHANG"),
++    ("\x53\x48\x45\x4e\x4c\x41\x4e", "PAIHANG"),
++    ("\x73\x68\x65\x6e\x6c\x61\x6e", "PAIHANG"),
++    ("\u6df1\u6f9c\u667a\u80fd", "PAIHANG"),
++    ("\u6df1\u6f9c", "PAIHANG"),
+ )
+ RETIRED_PACKAGE_BRAND_TOKENS = tuple(before for before, _ in PACKAGE_BRAND_SCRUB_REPLACEMENTS)
+ COLLEAGUE_MAC_PACKAGE_NAME = "Codex-HONE-Colleague-Mac"
+--- a/scripts/restore_on_new_mac.sh
++++ b/scripts/restore_on_new_mac.sh
+@@ -113,7 +113,7 @@
+  print("source_context=package")
+ elif all(x.is_file() for x in workspace_markers):
+  contract=workspace_markers[1];cs=os.lstat(contract)
+- if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63":raise SystemExit("workspace_contract_drift")
++ if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b":raise SystemExit("workspace_contract_drift")
+  runtime_path=workspace_markers[2];rs=os.lstat(runtime_path)
+  if stat.S_ISLNK(rs.st_mode) or not stat.S_ISREG(rs.st_mode) or rs.st_nlink!=1:raise SystemExit("workspace_runtime_drift")
+  spec=importlib.util.spec_from_file_location("current_package_contract",contract);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+--- a/scripts/final_release_check.sh
++++ b/scripts/final_release_check.sh
+@@ -644,7 +644,7 @@
+     --validate-package-excluded-ds-store \
+     --current-zip "输出/资产包工作区/Current/PAISHU-Codex-Current.zip" \
+     --package-contract scripts/current_package_contract.py \
+-    --package-contract-sha256 11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63 2>&1)"; then
++    --package-contract-sha256 537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b 2>&1)"; then
+     :
+   elif grep -q '^package_excluded_ds_store_gate=blocked error_code=RESIDUE_NOT_DS_STORE$' <<< "$CLEAN_OUTPUT"; then
+     echo "package_non_ds_store_residue_report_only=1 cleanup_continuation_requires_fresh_cleaner_scan=1"
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -12349,7 +12349,7 @@
+ 
+ # Explicit v3 Current scope. Existing v1/v2 raw-memory contracts stay unchanged.
+ FRESH_MEMORY_SETTLEMENT_SCHEMA_V3 = "paishu-ceo-agent/fresh-memory-settlement-v3"
+-CURRENT_PROFILE_CONTRACT_SHA256 = "11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63"
++CURRENT_PROFILE_CONTRACT_SHA256 = "537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b"
+ CURRENT_MEMORY_NOTE = "portable-runtime/.codex/memories/CURRENT_PACKAGE_RUNTIME.md"
+ V3_DIFF_EXCLUDES = (".git", ".system", ".DS_Store", "__pycache__", ".pytest_cache", "*.pyc", "*.pyo", "skill-inventory-snapshot.json")
+ V3_FIELDS = {"schema_version", "agent_runtime_mutation", "observed_changes", "actor_attribution", "before", "after", "settlement_status", "successor_required", "durable_memory_union_authorized", "audit_evidence_refs", "profile_binding"}
+--- a/tests/test_final_release_package_residue_policy.py
++++ b/tests/test_final_release_package_residue_policy.py
+@@ -152,7 +152,7 @@
+             exec(compile(ast.Module(body=[loop],type_ignores=[]),'release-diff-guard','exec'),env)
+             self.assertIn('runtime diff is not empty: codex_skills',env['errors'])
+             self.assertEqual('runtime diff is not empty: codex_memories' in env['errors'],scope is None)
+-        self.assertIn('--package-contract-sha256 11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63',self.text)
++        self.assertIn('--package-contract-sha256 537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b',self.text)
+         self.assertNotIn('ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb',self.text)
+ 
+ 
+--- a/scripts/validate_paishu_ceo_agent.py
++++ b/scripts/validate_paishu_ceo_agent.py
+@@ -124,6 +124,8 @@
+             "never use this flag for a final release gate"
+         ),
+     )
++    parser.add_argument("--package-runtime", action="store_true", help="validate an evidence-bound materialized Current runtime, not developer regressions")
++    parser.add_argument("--package-runtime-preflight", action="store_true", help="read-only materialized Current profile proof only")
+     return parser.parse_args()
+ 
+ 
+@@ -1116,8 +1118,109 @@
+     return present_domains, task_count, domain_owner_count, catalog_sha256
+ 
+ 
++PACKAGE_RUNTIME_CP_SHA256 = "537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b"
++
++
++def verify_materialized_current_profile(project: Path) -> dict[str, Any]:
++    """Read-only materialized-profile proof, not publisher/signature attestation."""
++    if not project.is_absolute() or project.resolve() != project or not project.is_dir():
++        raise ValueError("package_runtime_root_invalid")
++    def read(relative: str) -> bytes:
++        target = project / relative
++        if target.resolve() != target or target.is_symlink() or not target.is_file():
++            raise ValueError("package_runtime_required_file_missing_or_unsafe")
++        return target.read_bytes()
++    def decode(raw: bytes) -> dict[str, Any]:
++        def unique(pairs):
++            value = {}
++            for key, item in pairs:
++                if key in value:
++                    raise ValueError("package_runtime_duplicate_json_key")
++                value[key] = item
++            return value
++        result = json.loads(raw, object_pairs_hook=unique)
++        if not isinstance(result, dict):
++            raise ValueError("package_runtime_json_object_required")
++        return result
++    for relative in ("00_RUNTIME_GOVERNANCE/queues", "00_RUNTIME_GOVERNANCE/audits", "00_RUNTIME_GOVERNANCE/evolution"):
++        path = project / relative
++        if path.exists() or path.is_symlink():
++            raise ValueError("package_runtime_excluded_workspace_state_present")
++    contract = read("scripts/current_package_contract.py")
++    if hashlib.sha256(contract).hexdigest() != PACKAGE_RUNTIME_CP_SHA256:
++        raise ValueError("package_runtime_cp_pin_mismatch")
++    namespace = {"__name__": "verified_package_runtime_profile"}
++    exec(compile(contract, "verified_current_package_contract.py", "exec"), namespace)
++    for relative in namespace["INCLUDED_PATHS"]:
++        target = project / relative
++        if target.resolve() != target or target.is_symlink() or not (target.is_file() or target.is_dir()):
++            raise ValueError("package_runtime_required_profile_path_missing")
++    runtime_bytes = read("00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json")
++    version_bytes = read("00_RUNTIME_GOVERNANCE/state/runtime-version.json")
++    version = decode(version_bytes)
++    if version.get("schema_version") != 3 or version.get("portable_runtime_authority") != "portable-runtime" or version.get("runtime_authority_domain") != "canonical-portable":
++        raise ValueError("package_runtime_version_authority_invalid")
++    active = version.get("active_prompt_files")
++    if not isinstance(active, dict) or set(active) != {"runtime", "full"} or any(not isinstance(value, str) for value in active.values()) or len(set(active.values())) != 2:
++        raise ValueError("package_runtime_prompt_contract_invalid")
++    prompt_hashes = {}
++    for kind, filename in active.items():
++        if not isinstance(filename, str) or Path(filename).name != filename or not filename.endswith(".md"):
++            raise ValueError("package_runtime_prompt_path_invalid")
++        canonical = read("skill_system/codex-v5/" + filename)
++        marker = read(f"Current.system-prompt-{kind}.md")
++        if marker != canonical:
++            raise ValueError("package_runtime_prompt_marker_mismatch")
++        prompt_hashes[kind] = hashlib.sha256(marker).hexdigest()
++    manifest_bytes = read("00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json")
++    manifest = decode(manifest_bytes)
++    rendered = namespace["render_condensed_runtime_memory"](decode(runtime_bytes)).encode("utf-8")
++    row = {"path": "CURRENT_PACKAGE_RUNTIME.md", "type": "file", "mode": 420, "size": len(rendered), "sha256": hashlib.sha256(rendered).hexdigest()}
++    expected_digest = hashlib.sha256(json.dumps([row], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
++    if manifest.get("schema_version") != "paishu/current-package-source-v1" or manifest.get("profile") != "current" or manifest.get("mutation_authority") is not False or manifest.get("rows") != [row] or manifest.get("inventory_digest") != expected_digest:
++        raise ValueError("package_runtime_single_note_profile_invalid")
++    memory = project / "portable-runtime/.codex/memories"
++    if memory.resolve() != memory or memory.is_symlink() or not memory.is_dir() or sorted(child.name for child in memory.iterdir()) != [row["path"]]:
++        raise ValueError("package_runtime_memory_surface_invalid")
++    note = read("portable-runtime/.codex/memories/" + row["path"])
++    if note != rendered or (memory / row["path"]).stat().st_mode & 0o777 != row["mode"]:
++        raise ValueError("package_runtime_note_bytes_or_mode_mismatch")
++    return {"scope": "package-runtime", "proof_kind": "materialized-current-profile",
++            "publisher_signature_verified": False, "cp_sha256": PACKAGE_RUNTIME_CP_SHA256,
++            "source_equals_packaged_cp": True, "transform": "brand-scrub-byte-invariant",
++            "source_manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
++            "runtime_manifest_sha256": hashlib.sha256(runtime_bytes).hexdigest(),
++            "version_contract_sha256": hashlib.sha256(version_bytes).hexdigest(),
++            "prompt_sha256": prompt_hashes, "memory_member": row, "mutation_performed": False}
++
++
++def run_package_runtime_tests() -> tuple[int, str | None]:
++    """Run the complete public progressive/fixture suite, without workspace history."""
++    test = AGENT_RESOURCES / "tests/test_progressive_routing.py"
++    completed = subprocess.run([sys.executable, "-B", str(test), "-v"], cwd=PROJECT,
++        text=True, capture_output=True, timeout=120, check=False)
++    output = completed.stdout + completed.stderr
++    match = re.search(r"Ran (\d+) tests?", output)
++    count = int(match.group(1)) if match else 0
++    if completed.returncode or count < 14:
++        return count, "public_package_runtime_tests_failed"
++    return count, None
++
++
+ def main() -> int:
+     args = parse_args()
++    package_proof = None
++    if args.package_runtime or args.package_runtime_preflight:
++        try:
++            if args.allow_legacy_skill:
++                raise ValueError("package_runtime_cannot_allow_legacy_skill")
++            package_proof = verify_materialized_current_profile(PROJECT)
++        except (OSError, ValueError, KeyError) as exc:
++            print(json.dumps({"ok": False, "scope": "package-runtime", "developer_regressions_run": False, "errors": [str(exc)]}))
++            return 1
++        if args.package_runtime_preflight:
++            print(json.dumps({"ok": True, "scope": "package-runtime-preflight", "developer_regressions_run": False, "runtime_validation_performed": False, "package_runtime_evidence": package_proof}))
++            return 0
+     errors: list[str] = []
+     warnings: list[str] = []
+ 
+@@ -1249,16 +1352,27 @@
+             f"Governance Master routing eval execution failed: {governance_master_eval_failure}"
+         )
+ 
+-    test_count, test_failure = run_tests()
+-    if test_count < MIN_UNIT_TESTS:
+-        errors.append(
+-            f"expected at least {MIN_UNIT_TESTS} unit tests, found {test_count}"
+-        )
+-    if test_failure:
+-        errors.append(f"unit tests failed: {test_failure}")
++    runtime_public_test_count = 0
++    if args.package_runtime:
++        test_count = 0
++        runtime_public_test_count, test_failure = run_package_runtime_tests()
++        if test_failure:
++            errors.append(test_failure)
++    else:
++        test_count, test_failure = run_tests()
++        if test_count < MIN_UNIT_TESTS:
++            errors.append(
++                f"expected at least {MIN_UNIT_TESTS} unit tests, found {test_count}"
++            )
++        if test_failure:
++            errors.append(f"unit tests failed: {test_failure}")
+ 
+     result = {
+         "ok": not errors,
++        "scope": "package-runtime" if args.package_runtime else "project-release",
++        "developer_regressions_run": not args.package_runtime,
++        "runtime_public_test_count": runtime_public_test_count,
++        "package_runtime_evidence": package_proof,
+         "agent": AGENT_NAME,
+         "carrier": "codex-custom-agent",
+         "canonical_config": display_path(PORTABLE_CONFIG),
+--- a/scripts/verify_restored_runtime.sh
++++ b/scripts/verify_restored_runtime.sh
+@@ -199,7 +199,12 @@
+   echo "runtime_audit_execution_failed=1" >&2
+   exit "$AUDIT_STATUS"
+ fi
+-python3 -B scripts/validate_paishu_ceo_agent.py > "$CEO_JSON"
++CEO_SCOPE_ARGS=()
++if [[ -e "Current.system-prompt-runtime.md" || -L "Current.system-prompt-runtime.md" || -e "Current.system-prompt-full.md" || -L "Current.system-prompt-full.md" ]]; then
++  python3 -B scripts/validate_paishu_ceo_agent.py --package-runtime-preflight >/dev/null
++  CEO_SCOPE_ARGS+=(--package-runtime)
++fi
++python3 -B scripts/validate_paishu_ceo_agent.py "${CEO_SCOPE_ARGS[@]}" > "$CEO_JSON"
+ python3 -B scripts/validate_paishu_cleaner_agent.py > "$CLEANER_JSON"
+ 
+ python3 - "$AUDIT_JSON" "$CEO_JSON" "$CLEANER_JSON" <<'PY'
+--- /dev/null
++++ b/tests/test_package_runtime_verification.py
+@@ -0,0 +1,55 @@
++from pathlib import Path
++import ast,hashlib,importlib.util,json,os,tempfile,unittest
++ROOT=Path(__file__).resolve().parents[1]
++SCRIPT=Path(os.environ.get('PAISHU_PACKAGE_VALIDATOR_UNDER_TEST',ROOT/'scripts/validate_paishu_ceo_agent.py'))
++spec=importlib.util.spec_from_file_location('package_runtime_test',SCRIPT);V=importlib.util.module_from_spec(spec);spec.loader.exec_module(V)
++class MaterializedCurrentGuardTests(unittest.TestCase):
++ def setUp(self):
++  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name).resolve();cp=Path(os.environ.get('PAISHU_PACKAGE_CP_TEST_SOURCE',ROOT/'scripts/current_package_contract.py')).read_bytes();ns={'__name__':'fixture'};exec(cp,ns)
++  for rel in ns['INCLUDED_PATHS']:
++   p=self.root/rel
++   if p.suffix=='.md':p.parent.mkdir(parents=True,exist_ok=True);p.write_text('package doc')
++   else:p.mkdir(parents=True,exist_ok=True)
++  self.assertEqual(hashlib.sha256(cp).hexdigest(), V.PACKAGE_RUNTIME_CP_SHA256)
++  derived=ns['scrub_package_brand_bytes'](cp)
++  self.assertEqual(hashlib.sha256(derived).hexdigest(), V.PACKAGE_RUNTIME_CP_SHA256)
++  (self.root/'scripts/current_package_contract.py').write_bytes(derived)
++  (self.root/'00_RUNTIME_GOVERNANCE/state').mkdir();(self.root/'00_RUNTIME_GOVERNANCE/manifests').mkdir()
++  self.version=self.root/'00_RUNTIME_GOVERNANCE/state/runtime-version.json';version=json.loads((ROOT/'00_RUNTIME_GOVERNANCE/state/runtime-version.json').read_text());self.version.write_text(json.dumps(version))
++  runtime=json.loads((ROOT/'00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json').read_text());(self.root/'00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json').write_text(json.dumps(runtime))
++  for kind,name in version['active_prompt_files'].items():
++   raw=ns['scrub_package_brand_bytes']((ROOT/'skill_system/codex-v5'/name).read_bytes());(self.root/'skill_system/codex-v5'/name).write_bytes(raw);(self.root/f'Current.system-prompt-{kind}.md').write_bytes(raw)
++  note=ns['render_condensed_runtime_memory'](runtime).encode();row={'path':'CURRENT_PACKAGE_RUNTIME.md','type':'file','mode':420,'size':len(note),'sha256':hashlib.sha256(note).hexdigest()}
++  self.manifest=self.root/'00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json';self.manifest.write_text(json.dumps({'schema_version':'paishu/current-package-source-v1','profile':'current','rows':[row],'inventory_digest':hashlib.sha256(json.dumps([row],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),'mutation_authority':False}))
++  self.memory=self.root/'portable-runtime/.codex/memories';self.memory.mkdir(parents=True);self.note=self.memory/row['path'];self.note.write_bytes(note);self.note.chmod(0o644)
++ def reject(self):
++  with self.assertRaises((ValueError,OSError)):V.verify_materialized_current_profile(self.root)
++ def test_profile_readonly_not_signature(self):
++  before={str(p):p.read_bytes() for p in self.root.rglob('*') if p.is_file()};r=V.verify_materialized_current_profile(self.root);self.assertEqual(r['scope'],'package-runtime');self.assertFalse(r['publisher_signature_verified']);self.assertEqual(r['transform'],'brand-scrub-byte-invariant');self.assertTrue(r['source_equals_packaged_cp']);self.assertFalse(r['mutation_performed']);self.assertEqual(before,{str(p):p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
++ def test_workspace_and_fake_marker(self):
++  with self.assertRaises((ValueError,OSError)):V.verify_materialized_current_profile(ROOT)
++  with tempfile.TemporaryDirectory() as t:
++   p=Path(t).resolve();(p/'Current.system-prompt-runtime.md').write_text('fake')
++   with self.assertRaises((ValueError,OSError)):V.verify_materialized_current_profile(p)
++ def test_corrupted_token_table_cp_is_rejected(self):
++  p=self.root/'scripts/current_package_contract.py';raw=p.read_bytes();corrupt=raw.replace(br'\x53\x48\x45\x4e\x4c\x41\x4e',b'PAIHANG');self.assertNotEqual(raw,corrupt);p.write_bytes(corrupt);self.reject()
++ def test_wrong_cp(self):
++  p=self.root/'scripts/current_package_contract.py';p.write_bytes(p.read_bytes()+b'\n');self.reject()
++ def test_missing_and_wrong_prompt(self):
++  p=self.root/'Current.system-prompt-full.md';raw=p.read_bytes();p.unlink();self.reject();p.write_bytes(raw+b'drift');self.reject()
++ def test_extra_memory_and_symlink(self):
++  p=self.memory/'MEMORY.md';p.write_text('private');self.reject();p.unlink();raw=self.note.read_bytes();self.note.unlink();p=self.root/'outside';p.write_bytes(raw);self.note.symlink_to(p);self.reject()
++ def test_note_and_source_hash_drift(self):
++  raw=self.manifest.read_bytes();data=json.loads(raw);data['rows'][0]['sha256']='0'*64;self.manifest.write_text(json.dumps(data));self.reject();self.manifest.write_bytes(raw);self.note.write_bytes(self.note.read_bytes()+b'\n');self.reject()
++ def test_excluded_history(self):
++  for n in ['queues','audits','evolution']:
++   p=self.root/'00_RUNTIME_GOVERNANCE'/n;p.mkdir();self.reject();p.rmdir()
++ def test_missing_profile_path_and_symlink_parent(self):
++  p=self.root/'services';p.rmdir();self.reject();p.mkdir();p=self.root/'skill_system';real=self.root/'other';p.rename(real);p.symlink_to(real,target_is_directory=True);self.reject()
++ def test_version_authority_and_duplicate_prompt(self):
++  original=json.loads(self.version.read_text());bad=dict(original,runtime_authority_domain='live');self.version.write_text(json.dumps(bad));self.reject();original['active_prompt_files']['full']=original['active_prompt_files']['runtime'];self.version.write_text(json.dumps(original));self.reject()
++ def test_default_developer_branch_and_scope_counts(self):
++  text=SCRIPT.read_text();tree=ast.parse(text);main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main');branch=next(n for n in main.body if isinstance(n,ast.If) and ast.unparse(n.test)=='args.package_runtime');default=ast.unparse(ast.Module(body=branch.orelse,type_ignores=[]));runtime=ast.unparse(ast.Module(body=branch.body,type_ignores=[]));self.assertIn('run_tests()',default);self.assertIn('MIN_UNIT_TESTS',default);self.assertNotIn('run_tests()',runtime);self.assertIn('test_count = 0',runtime);self.assertIn('"developer_regressions_run": not args.package_runtime',text);self.assertIn('"runtime_public_test_count": runtime_public_test_count',text)
++ def test_verify_requires_preflight_before_scope(self):
++  text=Path(os.environ.get('PAISHU_PACKAGE_VERIFY_UNDER_TEST',ROOT/'scripts/verify_restored_runtime.sh')).read_text();part=text[text.index('CEO_SCOPE_ARGS=()'):];self.assertLess(part.index('--package-runtime-preflight'),part.index('CEO_SCOPE_ARGS+=(--package-runtime)'));self.assertNotIn('--portable-only',part[:part.index(' > "$CEO_JSON"')])
++if __name__=='__main__':unittest.main(verbosity=2)

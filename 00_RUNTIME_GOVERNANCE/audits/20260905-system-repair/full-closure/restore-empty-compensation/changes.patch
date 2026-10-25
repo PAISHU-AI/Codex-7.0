@@ -1,0 +1,99 @@
+--- a/scripts/restore_on_new_mac.sh
++++ b/scripts/restore_on_new_mac.sh
+@@ -358,7 +358,14 @@
+             "expected_mode": row["mode"],
+             "expected_size": row.get("size"),
+         }
+-if canonical_empty_arg:
++raw_target_only = sorted(set(target_items) - set(source_items))
++canonical_empty_paths = {
++    "ai-training-courseware-expert/{engines,shared,references,scripts,examples}",
++    "structured-text-pipeline/references",
++    "tender-writing-expert/{engines,shared,references}",
++}
++canonical_empty_compensation_required = bool(set(raw_target_only) & canonical_empty_paths)
++if canonical_empty_arg and canonical_empty_compensation_required:
+     manifest_path = Path(canonical_empty_arg)
+     if not manifest_path.is_absolute() or not canonical_empty_sha256:
+         raise SystemExit(1)
+@@ -391,7 +398,8 @@
+             if row["live"] != {"inode": ls.st_ino, "mtime_ns": ls.st_mtime_ns, "mode": 493, "type": "directory", "empty": True, "symlink": False}:
+                 raise SystemExit(1)
+         allowed_live_only[PurePosixPath(relative).as_posix()] = {"expected_sha256": None, "expected_type": "directory", "expected_mode": 0o755}
+-raw_target_only = sorted(set(target_items) - set(source_items))
++if canonical_empty_arg and canonical_empty_compensation_required:
++    print("canonical_empty_compensation_required=1")
+ accepted_target_only = []
+ target_only = []
+ for key in raw_target_only:
+@@ -463,8 +471,14 @@
+ }
+ 
+ union_conflicts=0
+-if ! union_preflight_dir "portable-runtime/.codex/skills" "$HOME/.codex/skills" ".system,__pycache__" "${PAISHU_SKILLS_PRESERVATION_MANIFEST:-}" "${PAISHU_SKILLS_PRESERVATION_SHA256:-}" "${PAISHU_CANONICAL_EMPTY_MANIFEST:-}" "${PAISHU_CANONICAL_EMPTY_SHA256:-}" "${PAISHU_PACKAGE_TRANSFORM_MANIFEST:-}" "${PAISHU_PACKAGE_TRANSFORM_SHA256:-}"; then
++CANONICAL_EMPTY_COMPENSATION_REQUIRED=0
++SKILLS_PREFLIGHT_STATUS=0
++SKILLS_PREFLIGHT_OUTPUT="$(union_preflight_dir "portable-runtime/.codex/skills" "$HOME/.codex/skills" ".system,__pycache__" "${PAISHU_SKILLS_PRESERVATION_MANIFEST:-}" "${PAISHU_SKILLS_PRESERVATION_SHA256:-}" "${PAISHU_CANONICAL_EMPTY_MANIFEST:-}" "${PAISHU_CANONICAL_EMPTY_SHA256:-}" "${PAISHU_PACKAGE_TRANSFORM_MANIFEST:-}" "${PAISHU_PACKAGE_TRANSFORM_SHA256:-}")" || SKILLS_PREFLIGHT_STATUS=$?
++printf '%s\n' "$SKILLS_PREFLIGHT_OUTPUT"
++if [[ "$SKILLS_PREFLIGHT_STATUS" -ne 0 ]]; then
+   union_conflicts=$((union_conflicts + 1))
++elif grep -qx 'canonical_empty_compensation_required=1' <<< "$SKILLS_PREFLIGHT_OUTPUT"; then
++  CANONICAL_EMPTY_COMPENSATION_REQUIRED=1
+ fi
+ echo "memory_restore_policy=observe-only"
+ if ! union_preflight_dir "portable-runtime/.codex/agents" "$HOME/.codex/agents" "__pycache__" "00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json"; then
+@@ -543,7 +557,7 @@
+   PACKAGE_TRANSFORM_EXCLUDES="$(python3 -B -c 'import hashlib,json,os; from pathlib import Path; d=json.load(open(os.environ["PAISHU_PACKAGE_TRANSFORM_MANIFEST"],encoding="utf-8")); root=Path(os.environ["HOME"])/".codex/skills"; print(",".join(x["path"] for x in d["rows"] if (root/x["path"]).is_file() and hashlib.sha256((root/x["path"]).read_bytes()).hexdigest()==x["canonical_sha256"]))')"
+ fi
+ restore_dir "portable-runtime/.codex/skills" "$HOME/.codex/skills" ".system,__pycache__" "$PACKAGE_TRANSFORM_EXCLUDES"
+-if [[ -n "${PAISHU_CANONICAL_EMPTY_MANIFEST:-}" ]]; then
++if [[ "$CANONICAL_EMPTY_COMPENSATION_REQUIRED" -eq 1 ]]; then
+   while IFS= read -r relative; do
+     run_cmd mkdir -p "$HOME/.codex/skills/$relative"
+     run_cmd chmod 0755 "$HOME/.codex/skills/$relative"
+--- /dev/null
++++ b/tests/test_restore_empty_compensation.py
+@@ -0,0 +1,43 @@
++from pathlib import Path
++import ast,hashlib,json,os,shutil,subprocess,tempfile,unittest
++ROOT=Path(__file__).resolve().parents[1]
++SCRIPT=Path(os.environ.get('PAISHU_RESTORE_EMPTY_UNDER_TEST',ROOT/'scripts/restore_on_new_mac.sh'))
++FIXED='structured-text-pipeline/references'
++class EmptyCompensationTests(unittest.TestCase):
++ def setUp(self):
++  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);base=Path(self.tmp.name).resolve();self.package=base/'Current';self.home=base/'home';self.home.mkdir();self.package.mkdir()
++  namespace={'__name__':'restore_input_fixture'};exec((ROOT/'scripts/current_package_contract.py').read_text(),namespace);self.scrub=namespace['scrub_package_brand_bytes']
++  for directory in ['scripts','skill_system/codex-v5','00_RUNTIME_GOVERNANCE/state','00_RUNTIME_GOVERNANCE/manifests','portable-runtime/.codex/skills/example','portable-runtime/.codex/memories','portable-runtime/.codex/agents','portable-runtime/.agents/skills']:(self.package/directory).mkdir(parents=True,exist_ok=True)
++  (self.package/'scripts/restore_on_new_mac.sh').write_bytes(self.scrub(SCRIPT.read_bytes()))
++  version=json.loads((ROOT/'00_RUNTIME_GOVERNANCE/state/runtime-version.json').read_text());(self.package/'00_RUNTIME_GOVERNANCE/state/runtime-version.json').write_text(json.dumps(version))
++  runtime=json.loads((ROOT/'00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json').read_text());note=namespace['render_condensed_runtime_memory'](runtime).encode();(self.package/'portable-runtime/.codex/memories/CURRENT_PACKAGE_RUNTIME.md').write_bytes(note)
++  for kind,name in version['active_prompt_files'].items():
++   raw=self.scrub((ROOT/'skill_system/codex-v5'/name).read_bytes());(self.package/'skill_system/codex-v5'/name).write_bytes(raw);(self.package/f'Current.system-prompt-{kind}.md').write_bytes(raw)
++  (self.package/'portable-runtime/.codex/skills/example/SKILL.md').write_text('public fixture')
++  for rel in ['00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json','00_RUNTIME_GOVERNANCE/manifests/current-package-transform-manifest.json','00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json']:
++   (self.package/rel).write_bytes(self.scrub((ROOT/rel).read_bytes()))
++  preservation=json.loads((ROOT/'00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json').read_text())
++  for row in preservation['preserved_live_only_files']:
++   rel=row['source_path'];self.assertFalse(Path(rel).is_absolute());dest=self.package/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(self.scrub((ROOT/rel).read_bytes()))
++  manifest=json.loads((ROOT/'00_RUNTIME_GOVERNANCE/manifests/current-canonical-empty-directories.json').read_text())
++  for index,row in enumerate(manifest['entries']):
++   row['portable_realpath']=str(base/'UNAVAILABLE-ORIGINAL-MACHINE'/str(index));self.assertFalse(Path(row['portable_realpath']).exists())
++  self.empty_manifest=self.package/'00_RUNTIME_GOVERNANCE/manifests/current-canonical-empty-directories.json';self.empty_manifest.write_text(json.dumps(manifest));self.empty_manifest.chmod(0o644)
++  self.env={k:v for k,v in os.environ.items() if not k.startswith('PAISHU_')};self.env['HOME']=str(self.home);self.env['PAISHU_CANONICAL_EMPTY_SHA256']=hashlib.sha256(self.empty_manifest.read_bytes()).hexdigest()
++ def run_restore(self):
++  return subprocess.run(['bash',str(self.package/'scripts/restore_on_new_mac.sh'),'--dry-run'],cwd=self.package,env=self.env,capture_output=True,text=True,timeout=30)
++ def test_clean_home_with_unavailable_original_machine_passes_no_compensation(self):
++  result=self.run_restore();self.assertEqual(result.returncode,0,result.stdout+result.stderr);self.assertIn('source_context=package',result.stdout);self.assertIn('restore_dry_run_ready=1',result.stdout);self.assertNotIn('canonical_empty_compensation_required=1',result.stdout);self.assertNotIn(FIXED,result.stdout);self.assertEqual(list(self.home.iterdir()),[])
++ def test_clean_home_does_not_read_unneeded_manifest(self):
++  self.empty_manifest.unlink();result=self.run_restore();self.assertEqual(result.returncode,0,result.stdout+result.stderr);self.assertEqual(list(self.home.iterdir()),[])
++ def test_related_target_only_still_rejects_unavailable_identity(self):
++  p=self.home/'.codex/skills'/FIXED;p.mkdir(parents=True);result=self.run_restore();self.assertNotEqual(result.returncode,0);self.assertIn('restore_dry_run_ready=0',result.stdout);self.assertTrue(p.is_dir())
++ def test_unrelated_target_only_is_not_broadly_preserved(self):
++  p=self.home/'.codex/skills/unknown-extra';p.mkdir(parents=True);result=self.run_restore();self.assertNotEqual(result.returncode,0);self.assertIn('target_only=',result.stdout);self.assertTrue(p.exists())
++ def test_related_symlink_and_missing_contract_reject(self):
++  p=self.home/'.codex/skills'/FIXED;p.parent.mkdir(parents=True);p.symlink_to(self.package/'portable-runtime/.codex/skills/example',target_is_directory=True);result=self.run_restore();self.assertNotEqual(result.returncode,0);p.unlink();p.mkdir();self.empty_manifest.unlink();result=self.run_restore();self.assertNotEqual(result.returncode,0)
++ def test_original_strict_identity_checks_remain(self):
++  source=SCRIPT.read_text()
++  for marker in ['portable.resolve(strict=True) != portable','row["portable"] != {"inode": ps.st_ino','row["live"] != {"inode": ls.st_ino','expected_pairs.get(relative) != row.get("pair_fingerprint_sha256")']:self.assertIn(marker,source)
++  self.assertIn('if [[ "$CANONICAL_EMPTY_COMPENSATION_REQUIRED" -eq 1 ]]; then',source)
++if __name__=='__main__':unittest.main(verbosity=2)

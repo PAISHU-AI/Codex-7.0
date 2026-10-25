@@ -1,0 +1,213 @@
+--- a/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs
++++ b/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs
+@@ -523,11 +523,46 @@
+   return files.sort();
+ }
+ 
++function historicalMetadataRegistry(projectRoot, indexText) {
++  const blocks = [...indexText.matchAll(/```paishu-doc-metadata-v1\s*\n([\s\S]*?)\n```/g)];
++  const entries = new Map();
++  const errors = [];
++  if (!blocks.length) return { entries, errors };
++  try {
++    if (blocks.length !== 1) throw new Error("registry_block_count");
++    const registry = JSON.parse(blocks[0][1]);
++    if (Object.keys(registry).sort().join(",") !== "entries,metadata_scope,schema_version" ||
++        registry.schema_version !== "paishu/project-doc-metadata-registry-v1" ||
++        registry.metadata_scope !== "current-retrieval-only" ||
++        !Array.isArray(registry.entries) || registry.entries.length === 0) throw new Error("registry_shape");
++    for (const row of registry.entries) {
++      if (Object.keys(row).sort().join(",") !== "owner,path,read_when,source_hash,update_trigger,validation" ||
++          typeof row.path !== "string" || !row.path.startsWith("docs/") ||
++          row.path.includes("\\") || path.posix.normalize(row.path) !== row.path ||
++          row.path.split("/").some((part) => !part || part === "." || part === "..") ||
++          !row.path.endsWith(".md") || entries.has(row.path)) throw new Error("registry_path");
++      const source = path.resolve(projectRoot, row.path);
++      if (!source.startsWith(path.resolve(projectRoot) + path.sep) ||
++          fs.realpathSync(source) !== source || !fs.statSync(source).isFile() ||
++          !/^sha256:[0-9a-f]{64}$/.test(row.source_hash) || sha256File(source) !== row.source_hash) throw new Error("registry_source_hash");
++      for (const field of ["read_when", "owner", "update_trigger", "validation"]) {
++        if (typeof row[field] !== "string" || !row[field].trim() || /^(unknown|tbd|n\/a|需核实|待补充)$/i.test(row[field].trim())) throw new Error("registry_metadata");
++      }
++      entries.set(row.path, row);
++    }
++  } catch (error) {
++    entries.clear();
++    errors.push("historical_metadata_registry_invalid");
++  }
++  return { entries, errors };
++}
++
+ function inspectDocs(projectRoot) {
+   const docsRoot = path.join(projectRoot, "docs");
+   const indexPath = path.join(docsRoot, "INDEX.md");
+   const indexText = readText(indexPath);
+   const files = docsFiles(projectRoot);
++  const registry = historicalMetadataRegistry(projectRoot, indexText);
+   const docsWithoutMetadata = [];
+   const docsMissingFromIndex = [];
+   const requiredSections = ["## Read When", "## Owner", "## Update Trigger", "## Validation"];
+@@ -537,13 +572,17 @@
+     if (rel === "docs/INDEX.md") continue;
+     if (path.extname(file) === ".md") {
+       const text = readText(file);
+-      const missing = requiredSections.filter((section) => !text.includes(section));
++      const missing = requiredSections.filter((section) => {
++        const label = section.slice(3);
++        const inline = new RegExp(`^${label}:[ \t]*\\S.*$`, "m");
++        return !text.includes(section) && !inline.test(text) && !registry.entries.has(rel);
++      });
+       if (missing.length) docsWithoutMetadata.push({ path: rel, missing });
+     }
+     if (!indexText.includes(rel)) docsMissingFromIndex.push(rel);
+   }
+ 
+-  return { docsWithoutMetadata, docsMissingFromIndex, docsCount: files.length };
++  return { docsWithoutMetadata, docsMissingFromIndex, docsCount: files.length, metadataRegistryErrors: registry.errors };
+ }
+ 
+ function inspectLargeSourceFiles(projectRoot) {
+@@ -789,6 +828,7 @@
+       2
+     )}\n`
+   );
++  await new Promise((resolve) => process.stdout.write("", resolve));
+   process.exit(1);
+ }
+ 
+@@ -819,6 +859,7 @@
+   !projectless &&
+   missingCoreFiles.length === 0 &&
+   docs.docsWithoutMetadata.length === 0 &&
++  docs.metadataRegistryErrors.length === 0 &&
+   docs.docsMissingFromIndex.length === 0 &&
+   memoryEvidence.missing.length === 0 &&
+   memoryEvidence.invalid.length === 0 &&
+@@ -838,6 +879,7 @@
+       missingCoreFiles,
+       missingCoreDirs,
+       docsCount: docs.docsCount,
++      metadataRegistryErrors: docs.metadataRegistryErrors,
+       docsWithoutMetadata: docs.docsWithoutMetadata,
+       docsMissingFromIndex: docs.docsMissingFromIndex,
+       memoryEvidence,
+@@ -849,4 +891,4 @@
+   )}\n`
+ );
+ 
+-process.exit(ok || init ? 0 : 1);
++process.exitCode = ok || init ? 0 : 1;
+--- a/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs
++++ b/portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs
+@@ -27,15 +27,16 @@
+   const result = spawnSync(process.execPath, [script, ...extraArgs], {
+     cwd: startDir,
+     env: { ...process.env, CODEX_HOME: codexHome },
+-    encoding: "utf8"
++    encoding: "utf8",
++    maxBuffer: 4 * 1024 * 1024
+   });
+   let parsed = null;
+   try {
+     parsed = JSON.parse(result.stdout);
+   } catch {
+-    parsed = { parseError: true, stdout: result.stdout, stderr: result.stderr };
++    parsed = { parseError: true, error_code: result.error?.code || "CHILD_JSON_INVALID", stdout_bytes: Buffer.byteLength(result.stdout || ""), stderr_bytes: Buffer.byteLength(result.stderr || "") };
+   }
+-  return { ok: result.status === 0, status: result.status, parsed };
++  return { ok: !result.error && result.status === 0 && !parsed?.parseError, status: result.status, parsed };
+ }
+ 
+ function hasAll(root, rels) {
+@@ -126,4 +127,4 @@
+   )}\n`
+ );
+ 
+-process.exit(ok ? 0 : 1);
++process.exitCode = ok ? 0 : 1;
+--- a/docs/INDEX.md
++++ b/docs/INDEX.md
+@@ -104,3 +104,49 @@
+ | `docs/release/guanghe-super-agent-dmg-audit-20260707.md` | 光核超级智体 DMG Audit 2026-07-07 | Before rebuilding, sharing, or diagnosing the `光核超级智体` desktop DMG. | Desktop/API implementation + release packaging. | Runtime files, bundled skills, app icons, package exclusions, launcher lifecycle, or DMG script changes. | Run `./doctor.sh`, API smoke tests, residue scans, `./package-dmg.sh`, `hdiutil verify`, and mounted-DMG source checks. |
+ | `docs/roadmap.md` | PAISHU Codex Project Roadmap | Before planning the next runtime-governance, knowledge-service, project-memory, or package-hardening change. | Project assistant + Rule Governor. | A current priority, accepted risk, package dependency boundary, project-memory contract, or validation gate changes. | Compare this roadmap with `.ai_project.md`, `docs/CURRENT_OPERATING_STATE.md`, and the focused validators named below. |
+ | `docs/superpowers/plans/2026-07-11-v5-4-runtime-upgrade.md` | V5.4 Runtime Upgrade Implementation Plan | Only when reviewing the historical V5.4 upgrade plan; V6.0 current-state documents and `runtime-version.json` are authoritative for present work. | Rule Governor + Project assistant. | Only to correct this historical record or its supersession pointer. | Confirm `00_RUNTIME_GOVERNANCE/state/runtime-version.json` and `docs/CURRENT_OPERATING_STATE.md` identify V6.0 as current before reusing any command from this plan. > **For agenti… |
++
++## Supplemental Existing Evidence References
++
++These links register existing artifacts for discovery only; they do not refresh historical facts or grant execution authority.
++
++- `docs/knowledge/knowledge-os-2-legacy-review-queue.json`
++- `docs/memory/evidence/audits/20260802-ai-monetization-minimum-loop-vector-sync.json`
++- `docs/memory/evidence/audits/20260807-taoagou-creative-video-director.json`
++- `docs/memory/evidence/audits/20260807-taoagou-modality-router-v2.json`
++- `docs/memory/evidence/audits/20260811-knowledge-extraction-live-mirror.json`
++- `docs/memory/evidence/audits/20260811-output-location-chinese-root-runtime-manifest.json`
++- `docs/memory/evidence/audits/20260811-stale-cleanup-settlement.md`
++- `docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/post-apply-audit-2026-08-02.json`
++- `docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/post-apply-validation-summary-2026-08-02.json`
++- `docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-apply-plan-2026-08-02.md`
++- `docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-compare-2026-08-02.json`
++- `docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-review-2026-08-02.md`
++
++## Hash-Bound Historical Metadata Registry
++
++This registry governs current retrieval only. Historical report authorship, validation claims and bytes remain unchanged. Unknown paths or hashes do not receive a metadata exemption.
++
++```paishu-doc-metadata-v1
++{
++  "schema_version": "paishu/project-doc-metadata-registry-v1",
++  "metadata_scope": "current-retrieval-only",
++  "entries": [
++    {
++      "path": "docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-apply-plan-2026-08-02.md",
++      "source_hash": "sha256:17337500f744958cee95d2511bba1462f22cbf8e595c10575e20976e2c662bae",
++      "read_when": "Only when retrieving this exact historical 2026-08-02 report; revalidate before any present action.",
++      "owner": "Project assistant + Rule Governor (current retrieval registration only).",
++      "update_trigger": "The registered historical bytes or current retrieval conditions change.",
++      "validation": "Verify the exact source_hash and current governing rules; this entry does not validate historical claims or authorize execution."
++    },
++    {
++      "path": "docs/memory/evidence/audits/20260811-stale-cleanup-settlement/guizang-paishu-rebrand-reports/skill-merge-review-2026-08-02.md",
++      "source_hash": "sha256:5b3db9b13ad1d9694ef3b2f491fa18162ae4002175f69ea1d2f1bd1c52dc4a12",
++      "read_when": "Only when retrieving this exact historical 2026-08-02 report; revalidate before any present action.",
++      "owner": "Project assistant + Rule Governor (current retrieval registration only).",
++      "update_trigger": "The registered historical bytes or current retrieval conditions change.",
++      "validation": "Verify the exact source_hash and current governing rules; this entry does not validate historical claims or authorize execution."
++    }
++  ]
++}
++```
+--- a/docs/memory/invalidations.jsonl
++++ b/docs/memory/invalidations.jsonl
+@@ -1263,3 +1263,16 @@
+ {"evidence":["portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md"],"id":"inv.2026-08-30.r21-evidence-refresh.017","invalidated_at":"2026-08-30T12:00:00+08:00","reason":"Prior active evidence source_hash predates the current verified source bytes.","replacement_id":"ev.2026-08-30.r21-evidence-refresh.016","target_id":"ev.2026-08-21.v9-current-evidence-refresh.007"}
+ {"evidence":["portable-runtime/.codex/memories/MEMORY.md"],"id":"inv.2026-08-30.r21-evidence-refresh.018","invalidated_at":"2026-08-30T12:00:00+08:00","reason":"Prior active evidence source_hash predates the current verified source bytes.","replacement_id":"ev.2026-08-30.r21-evidence-refresh.017","target_id":"ev.2026-08-26.exact70-memory-closure.001"}
+ {"evidence":[".ai_project.md"],"id":"inv.2026-08-30.r21-evidence-refresh.019","invalidated_at":"2026-08-30T12:00:00+08:00","reason":"Prior active evidence source_hash predates the current verified source bytes.","replacement_id":"ev.2026-08-30.r21-evidence-refresh.018","target_id":"ev.2026-08-27.llm-whisperer-pro-live-install.001"}
++{"id":"inv.2026-09-05.g09-byte-drift.001","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-11.agent-architecture-a2-closure.007","reason":"Source bytes changed: recorded sha256:bd91ca63490be804f86163a9eaee25086e7a5ad850f915739b648d06f2d1fc4b; observed sha256:3141600aa4568460c738ca489a9162ced50677c72e7ea2d32cbe15084ad14836. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","scripts/audit_portable_runtime.py"]}
++{"id":"inv.2026-09-05.g09-byte-drift.002","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-11.package-brand-paihang-scrub.001","reason":"Source bytes changed: recorded sha256:ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb; observed sha256:c21292bbb3d8123966b65598048ac2190176942cafebb077a81e1e20c4a928ef. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","scripts/current_package_contract.py"]}
++{"id":"inv.2026-09-05.g09-byte-drift.003","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-11.package-brand-paihang-scrub.004","reason":"Source bytes changed: recorded sha256:4db9c78e0a4af75d0894c592d629cf0ce9290e58eaef820da7bb82dca912fc05; observed sha256:ad2ffb322a728537b8caab8e7f3053742186cae52fc959be720010f1917760ef. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","scripts/audit_asset_pack_freshness.py"]}
++{"id":"inv.2026-09-05.g09-byte-drift.004","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-13.global-release-green-evidence-refresh.021","reason":"Source bytes changed: recorded sha256:ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb; observed sha256:c21292bbb3d8123966b65598048ac2190176942cafebb077a81e1e20c4a928ef. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","scripts/current_package_contract.py"]}
++{"id":"inv.2026-09-05.g09-byte-drift.005","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.009","reason":"Source bytes changed: recorded sha256:6d8d1b27f051f2d8e9a16af81e2d35cd3b538cba2a1aabc5dbe8b00887b7f321; observed sha256:acfbe9f4efd17d95c3b78c940c14c15c0c0137eddb4ff99b2708b6bdd5277ee4. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json",".ai_project.md"]}
++{"id":"inv.2026-09-05.g09-byte-drift.006","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.010","reason":"Source bytes changed: recorded sha256:457861562c43226382126285e665030010acba1eb7f4ba18f44891f931dbecc2; observed sha256:18aa882b71e9aa46ab965ef3887970977e09b6c6b73304dcef23799dd36e2215. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","docs/CURRENT_OPERATING_STATE.md"]}
++{"id":"inv.2026-09-05.g09-byte-drift.007","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.011","reason":"Source bytes changed: recorded sha256:a1846622c63f44f5e86792337832e5e41dd3929a4824c039ca992303d01108a1; observed sha256:8a96e3c822ac71f98800e66ee8eb6c4f1347620fd905c4f72b2ad9bae88235d2. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md"]}
++{"id":"inv.2026-09-05.g09-byte-drift.008","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.012","reason":"Source bytes changed: recorded sha256:05eb097ceaa41268e257d5c3872f5edd413a6b6968c5d9a2d762757db949d2d1; observed sha256:d99ff430e86811fa0c58fb6bd19db6ad03f33d29cd89426df7b273d32bf9f7fe. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json"]}
++{"id":"inv.2026-09-05.g09-byte-drift.009","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.013","reason":"Source bytes changed: recorded sha256:52e7b6653e48f6ad2064ad28aec75659fc653cdadf2a3d2d9797e6f6c42631a1; observed sha256:587a4fea986a11986a53f8b6579f258ad3bcf7bf5d5cb82e677848f908bac600. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","00_RUNTIME_GOVERNANCE/manifests/skill-execution-tiers.json"]}
++{"id":"inv.2026-09-05.g09-byte-drift.010","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.014","reason":"Source bytes changed: recorded sha256:05eb097ceaa41268e257d5c3872f5edd413a6b6968c5d9a2d762757db949d2d1; observed sha256:d99ff430e86811fa0c58fb6bd19db6ad03f33d29cd89426df7b273d32bf9f7fe. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json"]}
++{"id":"inv.2026-09-05.g09-byte-drift.011","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.015","reason":"Source bytes changed: recorded sha256:8a057e128cc47b200c1ba7330382cff14fcb6d91be796f553f3635fb35f5210e; observed sha256:1b3b06e1593f79bbd466c1a1a244ee75bb90984ebb81d1218e46f6d298e946a0. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","00_RUNTIME_GOVERNANCE/manifests/skill-source-review.md"]}
++{"id":"inv.2026-09-05.g09-byte-drift.012","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.016","reason":"Source bytes changed: recorded sha256:a1846622c63f44f5e86792337832e5e41dd3929a4824c039ca992303d01108a1; observed sha256:8a96e3c822ac71f98800e66ee8eb6c4f1347620fd905c4f72b2ad9bae88235d2. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json","portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md"]}
++{"id":"inv.2026-09-05.g09-byte-drift.013","invalidated_at":"2026-09-05T10:26:52+08:00","target_id":"ev.2026-08-30.r21-evidence-refresh.018","reason":"Source bytes changed: recorded sha256:6d8d1b27f051f2d8e9a16af81e2d35cd3b538cba2a1aabc5dbe8b00887b7f321; observed sha256:acfbe9f4efd17d95c3b78c940c14c15c0c0137eddb4ff99b2708b6bdd5277ee4. Historical semantic summary not revalidated; old row retained unchanged.","evidence":["00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/DRIFT-TARGETS.json",".ai_project.md"]}
+--- a/docs/memory/evidence/index.jsonl
++++ b/docs/memory/evidence/index.jsonl
+@@ -1593,3 +1593,12 @@
+ {"authority_scope":"project","captured_at":"2026-08-30T12:00:00+08:00","created_at":"2026-08-21T00:45:11+08:00","freshness_status":"current","id":"ev.2026-08-30.r21-evidence-refresh.016","last_verified_at":"2026-08-21T00:45:11+08:00","linked_ids":["ev.2026-08-10.current-a2-release-refresh.007","ev.2026-08-21.v9-current-evidence-refresh.007"],"sensitivity":"normal","source":"portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md","source_hash":"sha256:a1846622c63f44f5e86792337832e5e41dd3929a4824c039ca992303d01108a1","summary":"Refreshes the active source-hash binding after the authorized v9 Runtime convergence and Current candidate validation.","supersedes":["ev.2026-08-10.current-a2-release-refresh.007"],"updated_at":"2026-08-21T00:45:11+08:00"}
+ {"authority_scope":"canonical-portable","captured_at":"2026-08-30T12:00:00+08:00","created_at":"2026-08-26T10:45:26+08:00","freshness_status":"current","id":"ev.2026-08-30.r21-evidence-refresh.017","last_verified_at":"2026-08-26T10:45:26+08:00","linked_ids":["ev.2026-08-22.same-session-memory-fusion.001","memory-exact70-closure-bundle-20260826-110000","ev.2026-08-26.exact70-memory-closure.001"],"sensitivity":"normal","source":"portable-runtime/.codex/memories/MEMORY.md","source_hash":"sha256:2f6ca2d7be80488873ca86adc73e2ef6467116961a4fd778a2778e29b7a655e5","summary":"Rebinds the Canonical Portable aggregate after the approved lossless exact7 union, supported Host restart quiescence proof, and fresh exact70 Portable-to-Live parity closure.","supersedes":["ev.2026-08-22.same-session-memory-fusion.001"],"updated_at":"2026-08-26T10:45:26+08:00"}
+ {"authority_scope":"project","captured_at":"2026-08-30T12:00:00+08:00","created_at":"2026-08-27T11:23:43+08:00","freshness_status":"current","id":"ev.2026-08-30.r21-evidence-refresh.018","last_verified_at":"2026-08-27T11:23:43+08:00","linked_ids":["project.current-state","runtime.live-mirror","skill.llm-whisperer-pro","ev.2026-08-27.llm-whisperer-pro-live-install.001"],"sensitivity":"normal","source":".ai_project.md","source_hash":"sha256:6d8d1b27f051f2d8e9a16af81e2d35cd3b538cba2a1aabc5dbe8b00887b7f321","summary":"Project memory records the reviewed explicit-only llm-whisperer-pro v3.1.1 Portable and Live installation, exact parity and validators, plus the remaining top-level Host catalogue discovery manual check.","supersedes":["ev.2026-08-21.global-repair-132532.004"],"updated_at":"2026-08-27T11:23:43+08:00"}
++{"id":"ev.2026-09-05.g09-file-integrity.001","captured_at":"2026-09-05T10:26:52+08:00","source":".ai_project.md","source_hash":"sha256:acfbe9f4efd17d95c3b78c940c14c15c0c0137eddb4ff99b2708b6bdd5277ee4","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.002","captured_at":"2026-09-05T10:26:52+08:00","source":"00_RUNTIME_GOVERNANCE/manifests/skill-execution-tiers.json","source_hash":"sha256:587a4fea986a11986a53f8b6579f258ad3bcf7bf5d5cb82e677848f908bac600","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.003","captured_at":"2026-09-05T10:26:52+08:00","source":"00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json","source_hash":"sha256:d99ff430e86811fa0c58fb6bd19db6ad03f33d29cd89426df7b273d32bf9f7fe","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.004","captured_at":"2026-09-05T10:26:52+08:00","source":"00_RUNTIME_GOVERNANCE/manifests/skill-source-review.md","source_hash":"sha256:1b3b06e1593f79bbd466c1a1a244ee75bb90984ebb81d1218e46f6d298e946a0","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.005","captured_at":"2026-09-05T10:26:52+08:00","source":"docs/CURRENT_OPERATING_STATE.md","source_hash":"sha256:18aa882b71e9aa46ab965ef3887970977e09b6c6b73304dcef23799dd36e2215","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.006","captured_at":"2026-09-05T10:26:52+08:00","source":"portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md","source_hash":"sha256:8a96e3c822ac71f98800e66ee8eb6c4f1347620fd905c4f72b2ad9bae88235d2","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.007","captured_at":"2026-09-05T10:26:52+08:00","source":"scripts/audit_asset_pack_freshness.py","source_hash":"sha256:ad2ffb322a728537b8caab8e7f3053742186cae52fc959be720010f1917760ef","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.008","captured_at":"2026-09-05T10:26:52+08:00","source":"scripts/audit_portable_runtime.py","source_hash":"sha256:3141600aa4568460c738ca489a9162ced50677c72e7ea2d32cbe15084ad14836","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}
++{"id":"ev.2026-09-05.g09-file-integrity.009","captured_at":"2026-09-05T10:26:52+08:00","source":"scripts/current_package_contract.py","source_hash":"sha256:c21292bbb3d8123966b65598048ac2190176942cafebb077a81e1e20c4a928ef","summary":"File-integrity observation only: the referenced regular file exists and its actual SHA-256 matches this record at capture. No historical semantic claim, release success or runtime authorization is inferred.","linked_ids":["g09.file-integrity-observation"],"sensitivity":"normal","authority_scope":"project","freshness_status":"current"}

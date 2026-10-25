@@ -1,0 +1,75 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/candidate-repair/superpowers-systematic-debugging/find-polluter.sh
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/candidate-final/superpowers-systematic-debugging/find-polluter.sh
+@@ -1,8 +1,10 @@
+ #!/usr/bin/env bash
+ # Sequential diagnostic helper adapted from the pinned MIT upstream.
+ # Usage: ./find-polluter.sh <file_or_dir_to_check> <test_pattern>
+-# Requires separate exact command/CWD authorization. Never removes pollution.
+-# Exit: 0=all matched tests succeeded without pollution, 1=polluter,
++# Requires exact CWD/target/runner authorization and an outer timeout/cancellation gate.
++# Parent-link checks do not prevent concurrent races or constrain arbitrary npm behavior.
++# Never removes pollution.
++# Exit: 0=matched commands exited 0 and target absent (not assertions/skip proof), 1=polluter,
+ # 2=usage, 3=incomplete evidence/preexisting/no matches, 4=test failure.
+ set -u
+ if [ "$#" -ne 2 ] || [ -z "$1" ] || [ -z "$2" ]; then
+@@ -12,8 +14,35 @@
+ POLLUTION_CHECK="$1"
+ TEST_PATTERN="${2#./}"
+ case "$POLLUTION_CHECK" in
+-  /*|..|../*|*/../*|*/..) echo "Relative in-CWD target required" >&2; exit 2 ;;
++  /*|*$'\n'*|*$'\r'*) echo "Relative single-line target required" >&2; exit 2 ;;
+ esac
++IFS=/ read -r -a path_parts <<< "$POLLUTION_CHECK"
++normalized_target=""
++for part in "${path_parts[@]}"; do
++  case "$part" in
++    ''|.) continue ;;
++    ..) echo "Parent traversal is forbidden" >&2; exit 2 ;;
++  esac
++  normalized_target="${normalized_target:+$normalized_target/}$part"
++done
++if [ -z "$normalized_target" ]; then
++  echo "A non-root relative target is required" >&2; exit 2
++fi
++POLLUTION_CHECK="$normalized_target"
++verify_target_path() {
++  local cursor="." component
++  for component in "${path_parts[@]}"; do
++    case "$component" in ''|.) continue ;; esac
++    cursor="$cursor/$component"
++    # Test the link itself, including dangling links, without dereferencing it.
++    if [ -L "$cursor" ]; then
++      echo "INCOMPLETE: symlink target or parent component" >&2
++      return 1
++    fi
++  done
++  return 0
++}
++verify_target_path || exit 3
+ if [ -e "$POLLUTION_CHECK" ] || [ -L "$POLLUTION_CHECK" ]; then
+   echo "INCOMPLETE: pollution target already exists; no tests run" >&2
+   exit 3
+@@ -35,6 +64,7 @@
+ fi
+ COUNT=0
+ for TEST_FILE in "${TEST_FILES[@]}"; do
++  verify_target_path || exit 3
+   if [ -e "$POLLUTION_CHECK" ] || [ -L "$POLLUTION_CHECK" ]; then
+     echo "INCOMPLETE: target appeared before next test" >&2
+     exit 3
+@@ -46,6 +76,7 @@
+   else
+     test_status=$?
+   fi
++  verify_target_path || exit 3
+   if [ "$test_status" -ne 0 ]; then
+     printf 'FAILED: test exited %s: %s\n' "$test_status" "$TEST_FILE" >&2
+     if [ -e "$POLLUTION_CHECK" ] || [ -L "$POLLUTION_CHECK" ]; then
+@@ -58,5 +89,5 @@
+     exit 1
+   fi
+ done
+-printf 'CLEAN: %s matched tests succeeded; target absent\n' "$COUNT"
++printf 'COMMANDS_OK: %s matched commands exited 0; target absent; runner assertions/skips not verified\n' "$COUNT"
+ exit 0

@@ -1,0 +1,53 @@
+{
+  "schema_version": "paishu-cto/v4-stable-memory-divergence-candidate-v1",
+  "status": "candidate_green_not_applied",
+  "scope": "fresh-memory-settlement-v4 stable cross-root governed divergence only",
+  "formal_targets": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "2eb1a4e0bb206b6419f6e8b3cfa11cc553d7802836a1871c95cf211528b33410",
+      "candidate_sha256": "6a48c95362f5392241547fd9051e995626beab05ed9b8aab24419c94274a1be4"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_v4_stable_memory_divergence.py",
+      "pre_sha256": "missing",
+      "candidate_sha256": "23546e6748bd692cf0f9de25c38314ab02bee4ebba26bc689c65e91b5988a26e"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md",
+      "pre_sha256": "5c5697d81870d84fa2ccc7a9ddf35be51d6f8c24bb06f0259eca83d1a0295ede",
+      "candidate_sha256": "235397d8d00721413849b1e9063494e8268234cbdc69a2bc69cb2bfff459cf13"
+    }
+  ],
+  "red": {
+    "focused": "2 failed, 2 passed",
+    "cause": "v4 delegated to v3 cross-root governed equality and therefore rejected stable divergence"
+  },
+  "green": {
+    "focused_anaconda_pytest": "4 passed",
+    "focused_system_unittest": "Ran 4 tests; OK",
+    "existing_task_queue_regression": "318 passed"
+  },
+  "verified_semantics": {
+    "v3_unchanged": true,
+    "v4_portable_before_equals_portable_after": true,
+    "v4_live_before_equals_live_after": true,
+    "stable_cross_root_divergence_allowed": true,
+    "raw_diff_preserved": true,
+    "raw_memory_parity_remains_false": true,
+    "path_or_content_allowlist": false,
+    "within_settlement_add_delete_change_allowed": false,
+    "hidden_or_forged_raw_diff_allowed": false,
+    "memory_mutation_authority": false
+  },
+  "fixture_only_files": [
+    "all other copied paishu-ceo-agent resources are byte-identical test-layout fixtures"
+  ],
+  "scope_guards": {
+    "formal_source_mutation": false,
+    "queue_mutation": false,
+    "live_mutation": false,
+    "current_mutation": false,
+    "host_memory_mutation": false
+  }
+}

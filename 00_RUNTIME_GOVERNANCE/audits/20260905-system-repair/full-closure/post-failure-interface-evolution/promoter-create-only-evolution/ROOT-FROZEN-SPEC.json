@@ -1,0 +1,187 @@
+{
+  "schema": "root-create-only-promotion-freeze-v1",
+  "frozen_at": "2026-09-08T13:22:24.897604+00:00",
+  "owner": "root-independent-rule-governor",
+  "route_semantics": "Independent Root-owned additive governance transaction through existing project promoter; not old EVOLVE_AGENT v1/R4 waiting history.",
+  "new_commands": [
+    "create-inspect",
+    "create-apply",
+    "create-verify"
+  ],
+  "implementation_targets": [
+    "scripts/agent_asset_create_promotion.py",
+    "scripts/apply_agent_evolution_promotion.py",
+    "tests/test_agent_asset_create_promotion.py",
+    "docs/governance/agent-asset-create-only-promotion.md"
+  ],
+  "excluded_mutation_targets": [
+    "evolution_engine.py",
+    "old Queue",
+    "existing runtime assets",
+    "Live",
+    "Current",
+    "Host memory"
+  ],
+  "baselines": {
+    "scripts/apply_agent_evolution_promotion.py": "47a525defc400c26bd176cdcbf890c22f2fa874f9e4b4f76877a808d0d1902a7",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/evolution_engine.py": "5cc5acdb61769432e65b48b04010e97b29207411fdbffe01774f6ea84b1982d6",
+    "00_RUNTIME_GOVERNANCE/queues/queue-20260905-policy-document-release-audit.json": "0785ab8c5c5f84849902aceb58fa796d5580ef555971a5440c9692d8da826298",
+    "输出/资产包工作区/Current/PAISHU-Codex-Current.zip": "0bf3f10afa47175d56a88b9c4ed3b510e50e90c232dc6c30a66ede73d5c0f0b7"
+  },
+  "cases": [
+    {
+      "id": "valid_missing_three_files",
+      "critical": true
+    },
+    {
+      "id": "inspect_zero_writes",
+      "critical": true
+    },
+    {
+      "id": "verify_created_exact_files",
+      "critical": true
+    },
+    {
+      "id": "existing_first_target_refused",
+      "critical": true
+    },
+    {
+      "id": "existing_last_target_all_zero_write",
+      "critical": true
+    },
+    {
+      "id": "leaf_symlink",
+      "critical": true
+    },
+    {
+      "id": "ancestor_symlink",
+      "critical": true
+    },
+    {
+      "id": "source_hardlink",
+      "critical": true
+    },
+    {
+      "id": "target_parent_alias",
+      "critical": true
+    },
+    {
+      "id": "path_escape",
+      "critical": true
+    },
+    {
+      "id": "duplicate_target",
+      "critical": true
+    },
+    {
+      "id": "case_unicode_alias",
+      "critical": true
+    },
+    {
+      "id": "source_hash_drift",
+      "critical": true
+    },
+    {
+      "id": "candidate_manifest_drift",
+      "critical": true
+    },
+    {
+      "id": "eval_failed",
+      "critical": true
+    },
+    {
+      "id": "evaluation_not_frozen",
+      "critical": true
+    },
+    {
+      "id": "forged_review_history_not_required_or_accepted",
+      "critical": true
+    },
+    {
+      "id": "missing_external_authorization",
+      "critical": true
+    },
+    {
+      "id": "authorization_wrong_bundle",
+      "critical": true
+    },
+    {
+      "id": "authorization_expired",
+      "critical": true
+    },
+    {
+      "id": "authorization_wrong_actor_or_action",
+      "critical": true
+    },
+    {
+      "id": "wrong_dispatcher_hash",
+      "critical": true
+    },
+    {
+      "id": "wrong_executor_hash",
+      "critical": true
+    },
+    {
+      "id": "extra_authority_flag",
+      "critical": true
+    },
+    {
+      "id": "memory_or_current_target",
+      "critical": true
+    },
+    {
+      "id": "receipt_overlaps_input",
+      "critical": true
+    },
+    {
+      "id": "existing_receipt_refused",
+      "critical": true
+    },
+    {
+      "id": "race_target_appears_no_overwrite",
+      "critical": true
+    },
+    {
+      "id": "parent_swapped_refuse",
+      "critical": true
+    },
+    {
+      "id": "source_changes_before_publish",
+      "critical": true
+    },
+    {
+      "id": "post_publish_fault_honest_partial",
+      "critical": true
+    },
+    {
+      "id": "third_party_replacement_never_removed",
+      "critical": true
+    },
+    {
+      "id": "replay_never_overwrites",
+      "critical": true
+    },
+    {
+      "id": "old_v1_behavior_unchanged",
+      "critical": true
+    },
+    {
+      "id": "old_r4_validation_unchanged",
+      "critical": true
+    },
+    {
+      "id": "legacy_cli_still_available",
+      "critical": true
+    }
+  ],
+  "thresholds": {
+    "required_fraction": 1.0,
+    "critical_failures": 0,
+    "preflight_failure_target_writes": 0,
+    "overwrites": 0
+  },
+  "filesystem_guarantee": "Atomic no-overwrite publication per target; no multi-file atomic promise. Preserve FAILED_MANUAL_CHECK on unprovable safe compensation; never race-prone deletion of third-party replacement.",
+  "authorization": "Root exact bundle/hash/time/scope authorization and actual platform permission separate; no cryptographic actor authentication claim.",
+  "evaluation_entry": "Genuine first-round Root frozen evaluation and provenance; no fabricated R3/R4 history; old v1 validation unchanged.",
+  "candidate_may_promote_itself": false
+}

@@ -1,0 +1,64 @@
+{
+  "exit_code": 0,
+  "before_revision": 122,
+  "after_revision": 123,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-SAFE-CLEANUP"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "VERIFY-FINDINGS",
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Run each Finding's declared focused verification and close its lifecycle record"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-identity-fix/ROOT-PRODUCER-RESULT.json",
+        "policy-document-identity-fix/ROOT-PREVIEW-RESTORE-RESULT.json",
+        "policy-document-audit-run/exact14-final/RECEIPT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "All source fixes verified, real complete producer and preview restore pass; native exact14 succeeded first attempt. Manual residuals remain explicit and formal Current publication is still pending.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "VERIFY-FINDINGS"
+    },
+    "status": "SUCCEEDED"
+  }
+}

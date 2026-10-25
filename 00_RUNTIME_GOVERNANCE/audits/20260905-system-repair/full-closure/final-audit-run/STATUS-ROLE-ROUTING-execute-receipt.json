@@ -1,0 +1,67 @@
+{
+  "exit_code": 0,
+  "before_revision": 10,
+  "after_revision": 12,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_role_activation_contract.py"
+      ],
+      "exit_code": 0,
+      "finding_signal": false,
+      "handler": "audit-role-activation",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2221,
+      "stdout_sha256": "4f037c431a72b39296a9b36cc20d89b286f6ee9f8d0853084a6f0df10c2a1d9d"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G04",
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-role-activation",
+      "id": "STATUS-ROLE-ROUTING",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot role activation and display contract"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "STATUS-ROLE-ROUTING"
+    },
+    "status": "SUCCEEDED"
+  }
+}

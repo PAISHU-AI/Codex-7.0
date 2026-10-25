@@ -1,0 +1,34 @@
+{
+  "schema": "root-actual-source-preview-full-restore-v1",
+  "started_at": "2026-09-05T08:22:45.381219+00:00",
+  "completed_at": "2026-09-05T08:23:02.686175+00:00",
+  "producer_preview_only": true,
+  "current_published": false,
+  "stages": [
+    {
+      "mode": "--dry-run",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2802265840000473,
+      "stdout_sha256": "222a5db44371728a3f04904165dd7a93dc0b804aab71d255b67a26842122ef1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "memory_restored_false": true,
+      "stdout_tail": "x/skills\nmemory_restore_policy=observe-only\nunion_preflight_ok=portable-runtime/.codex/agents\nunion_preflight_ok=portable-runtime/.agents/skills\nunion_preflight_ok=active-runtime-prompt\n== PAISHU Codex new Mac restore ==\nmode=dry-run\nproject_root=/private/tmp/paishu-full-package-restore-7b_4gstj/PAISHU-Codex-Current\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex/skills\nDRY-RUN: rsync -a --exclude .system --exclude __pycache__ portable-runtime/.codex/skills/ /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex/skills/\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex/agents\nDRY-RUN: rsync -a --exclude __pycache__ portable-runtime/.codex/agents/ /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex/agents/\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.agents\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.agents/skills\nDRY-RUN: rsync -a --exclude __pycache__ portable-runtime/.agents/skills/ /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.agents/skills/\nDRY-RUN: mkdir -p /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex\nDRY-RUN: cp skill_system/codex-v5/codex-prompt-v6.0-runtime.md /private/tmp/paishu-full-package-restore-7b_4gstj/isolated-home/.codex/AGENTS.md\nhost_memory_unchanged=true\nmemory_restored=false\nrestore_scope=code-skills-agents-runtime-prompt\nrestore_dry_run_ready=1\nrestore_dry_run_complete=1\nTo apply on the target Mac, run: scripts/restore_on_new_mac.sh --apply\n",
+      "stderr_tail": ""
+    },
+    {
+      "mode": "--apply",
+      "exit_code": 0,
+      "elapsed_seconds": 14.643403832997137,
+      "stdout_sha256": "68733b704c05c8b3f874376fbc6f44ce0f9ef2312d488c52d9b2053c76506f3a",
+      "stderr_sha256": "2c077bdba128ca0fb47263d37406350dc3338d6181c13e75167d8d96ba953550",
+      "memory_restored_false": true,
+      "stdout_tail": "source_context=package\nunion_preflight_ok=portable-runtime/.codex/skills\nmemory_restore_policy=observe-only\nunion_preflight_ok=portable-runtime/.codex/agents\nunion_preflight_ok=portable-runtime/.agents/skills\nunion_preflight_ok=active-runtime-prompt\n== PAISHU Codex new Mac restore ==\nmode=apply\nproject_root=/private/tmp/paishu-full-package-restore-7b_4gstj/PAISHU-Codex-Current\nhost_memory_unchanged=true\nmemory_restored=false\nrestore_scope=code-skills-agents-runtime-prompt\n== Verify restored PAISHU Codex runtime ==\nportable_authority_observe_only_memory_guard_ok=1\ndurable_memory_union_regression_ok=1\nrestore_current_runtime_dry_run_ok=1\nmemory_restored=false verification_scope=code-skills-agents-runtime-prompt\nhost_memory_parity_observation=different overall_runtime_audit_ok=false\nverify_ok=1 verification_scope=code-skills-agents-runtime-prompt memory_restored=false live_codex_skills=337 portable_codex_skills=337 live_memory_files=0 portable_memory_files=1 live_custom_agents=17 portable_custom_agents=17 live_agent_skills=11 portable_agent_skills=11\nPASS: restored code/Skills/Agents/prompt match the checked package baseline; Host memory was not restored. Full memory acceptance remains separate.\nhost_memory_unchanged=true\nmemory_restored=false\nrestore_scope=code-skills-agents-runtime-prompt\nrestore_complete=1\n",
+      "stderr_tail": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.024s\n\nOK\n"
+    }
+  ],
+  "isolated_memory_absent": true,
+  "source_memory_copied": false,
+  "current_surface_unchanged": true,
+  "target_runtime_toml_count": 17,
+  "scope": "Actual complete materialized source projection restored to isolated child HOME; real restored-runtime verification, no R16 stub and no provider action."
+}

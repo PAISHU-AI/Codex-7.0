@@ -1,0 +1,79 @@
+test_clean_home_is_ready_and_dry_run_writes_nothing (restore_existing_tests.RestoreReadinessTests.test_clean_home_is_ready_and_dry_run_writes_nothing) ... FAIL
+test_preserved_live_only_agent_file_is_allowed (restore_existing_tests.RestoreReadinessTests.test_preserved_live_only_agent_file_is_allowed) ... FAIL
+test_preserved_live_only_agent_hash_mismatch_blocks (restore_existing_tests.RestoreReadinessTests.test_preserved_live_only_agent_hash_mismatch_blocks) ... FAIL
+test_preserved_live_only_agent_symlink_still_blocks (restore_existing_tests.RestoreReadinessTests.test_preserved_live_only_agent_symlink_still_blocks) ... FAIL
+test_runtime_prompt_conflict_blocks_dry_run (restore_existing_tests.RestoreReadinessTests.test_runtime_prompt_conflict_blocks_dry_run) ... FAIL
+test_same_path_content_conflict_is_dynamically_preserved (restore_existing_tests.RestoreReadinessTests.test_same_path_content_conflict_is_dynamically_preserved) ... FAIL
+test_target_only_asset_is_dynamically_preserved_without_mutation (restore_existing_tests.RestoreReadinessTests.test_target_only_asset_is_dynamically_preserved_without_mutation) ... FAIL
+
+======================================================================
+FAIL: test_clean_home_is_ready_and_dry_run_writes_nothing (restore_existing_tests.RestoreReadinessTests.test_clean_home_is_ready_and_dry_run_writes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 44, in test_clean_home_is_ready_and_dry_run_writes_nothing
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : workspace_contract_drift
+
+
+======================================================================
+FAIL: test_preserved_live_only_agent_file_is_allowed (restore_existing_tests.RestoreReadinessTests.test_preserved_live_only_agent_file_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 72, in test_preserved_live_only_agent_file_is_allowed
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : workspace_contract_drift
+
+
+======================================================================
+FAIL: test_preserved_live_only_agent_hash_mismatch_blocks (restore_existing_tests.RestoreReadinessTests.test_preserved_live_only_agent_hash_mismatch_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 88, in test_preserved_live_only_agent_hash_mismatch_blocks
+    self.assertIn("restore_dry_run_ready=0", result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'restore_dry_run_ready=0' not found in ''
+
+======================================================================
+FAIL: test_preserved_live_only_agent_symlink_still_blocks (restore_existing_tests.RestoreReadinessTests.test_preserved_live_only_agent_symlink_still_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 99, in test_preserved_live_only_agent_symlink_still_blocks
+    self.assertIn("restore_dry_run_ready=0", result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'restore_dry_run_ready=0' not found in ''
+
+======================================================================
+FAIL: test_runtime_prompt_conflict_blocks_dry_run (restore_existing_tests.RestoreReadinessTests.test_runtime_prompt_conflict_blocks_dry_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 128, in test_runtime_prompt_conflict_blocks_dry_run
+    self.assertIn("union_preflight_failed=active-runtime-prompt", result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'union_preflight_failed=active-runtime-prompt' not found in ''
+
+======================================================================
+FAIL: test_same_path_content_conflict_is_dynamically_preserved (restore_existing_tests.RestoreReadinessTests.test_same_path_content_conflict_is_dynamically_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 115, in test_same_path_content_conflict_is_dynamically_preserved
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : workspace_contract_drift
+
+
+======================================================================
+FAIL: test_target_only_asset_is_dynamically_preserved_without_mutation (restore_existing_tests.RestoreReadinessTests.test_target_only_asset_is_dynamically_preserved_without_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py", line 57, in test_target_only_asset_is_dynamically_preserved_without_mutation
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : workspace_contract_drift
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.383s
+
+FAILED (failures=7)

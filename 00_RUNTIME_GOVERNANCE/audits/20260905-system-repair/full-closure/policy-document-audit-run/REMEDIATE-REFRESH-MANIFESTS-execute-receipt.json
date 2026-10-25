@@ -1,0 +1,70 @@
+{
+  "exit_code": 0,
+  "before_revision": 116,
+  "after_revision": 118,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/exact_manifest_transaction.py",
+        "apply",
+        "--plan",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/authorizations/queue-869ecc313ab008ce205c5829-REMEDIATE-REFRESH-MANIFESTS-plan.json",
+        "--authorization",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/authorizations/queue-869ecc313ab008ce205c5829-REMEDIATE-REFRESH-MANIFESTS-authorization.json"
+      ],
+      "exit_code": 0,
+      "finding_signal": false,
+      "handler": "generate-runtime-governance-manifests",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5259,
+      "stdout_sha256": "cc617d8140d913314933367ba51152700afb2a8030d1ba96b8042fce6adf4cda"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "REMEDIATE-RUNTIME-MEMORY-SYNC"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "generate-runtime-governance-manifests",
+      "id": "REMEDIATE-REFRESH-MANIFESTS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Regenerate governed Runtime manifests after approved changes"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "runtime_mutation": true,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "REMEDIATE-REFRESH-MANIFESTS"
+    },
+    "status": "SUCCEEDED"
+  }
+}

@@ -1,0 +1,20 @@
+--- a/portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-host-style.md
++++ b/portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-host-style.md
+@@ -184,6 +184,11 @@
+ 7. A completed, failed, or interrupted Agent must stop occupying its slot before
+    another wave starts. Do not retain an idle Agent solely for possible future
+    reuse; use a follow-up only while its bounded context is still relevant.
++   Before sending new work, inspect the actual target state and current Host API
++   semantics. A message to a running Agent is steering; an idle or completed Agent
++   needs the supported explicit wake-up/follow-up interface. A queued or sent
++   receipt is not evidence of execution: report work as started only after actual
++   running or completion evidence. Do not replace a missing wake-up with message loops.
+ 8. Child Agents return distilled evidence, not competing plans or finals. The
+    single phase Primary integrates child results, and Root / Host retains the
+    user-facing final.
+@@ -270,4 +275,4 @@
+ | 2026-05-30 | Upgraded host to v2.2 memory closed-loop gate. | User requested a complete memory system with correct read, write, invalidation, verification, and reuse. |
+ | 2026-07-17 | Added the single final-delivery owner gate for primary/support skill collaboration. | User requested reversible main/support skills that cooperate without responsibility pollution or duplicate final outputs. |
+ 
+-<!-- PAISHU_META updated_at=2026-08-25T00:00+08:00 last_verified_at=2026-08-25T00:00+08:00 authority_scope=canonical-portable source_hash=unknown freshness_status=current supersedes=five-slot-budget-v1-fixed-profession-interpretation -->
++<!-- PAISHU_META updated_at=2026-09-05T11:52:12+08:00 last_verified_at=2026-09-05T11:52:12+08:00 authority_scope=canonical-portable source_hash=sha256:cfe118c8cb2442d78277f07be2b590d9680c4604069759a5261be805251790df freshness_status=current supersedes=five-slot-budget-v1-fixed-profession-interpretation -->

@@ -1,0 +1,150 @@
+--- scripts/current_package_contract.py
++++ scripts/current_package_contract.py
+@@ -347,6 +347,15 @@
+             fingerprints.add(hashlib.sha256(data).hexdigest())
+             fingerprints.add(hashlib.sha256(scrub_package_brand_bytes(data)).hexdigest())
+     return frozenset(fingerprints)
++
++
++# Reviewed runtime policy documents, bound to exact post-scrub package bytes.
++# This exception applies only to the memory-like basename check.
++CURRENT_POLICY_DOCUMENT_SHA256 = {
++    'portable-runtime/.codex/skills/yonghu-preferences/user-skills/memory-reliability-style.md': '4ce16acbdd6956abc553d9a9d583a4caf2098a2ef39fdee0bb7817ce43be1372',
++    'portable-runtime/.codex/skills/yonghu-preferences/user-skills/memory-stack-style.md': 'df9598425344767f6adf39fe6aca6be71bc9058db2e305f46cadcc00dabd3143',
++    'portable-runtime/.codex/skills/yonghu-preferences/user-skills/memory-evidence-style.md': 'ab0d30101d4bff305adfa6f33b3ac10d339e3f444daa6e91b120fc41e4a291f0',
++}
+ 
+ 
+ def validate_current_archive(
+@@ -392,21 +401,24 @@
+                 raise ValueError("current_archive_ignored_artifact")
+             if is_current_source_excluded(rel_parts):
+                 raise ValueError("current_archive_excluded_source")
++            data = bundle.read(info)
++            data_sha256 = hashlib.sha256(data).hexdigest()
++            if data_sha256 in forbidden_payload_hashes:
++                raise ValueError("current_archive_relocated_private_payload")
++            text = data.decode("utf-8", errors="replace")
++            if all(re.search(r"(?m)^" + key + r":", text) for key in ("thread_id", "updated_at", "cwd", "rollout_path")):
++                raise ValueError("current_archive_embedded_history")
++            reviewed_policy = CURRENT_POLICY_DOCUMENT_SHA256.get(rel) == data_sha256
+             if (
+                 any(part in {"rollout_summaries", "sessions", "archived_sessions"} for part in lower)
+-                or re.fullmatch(r"(?:memory|memory_summary|raw_memories)(?:[._-].*)?\.(?:md|jsonl)", lower[-1])
++                or (re.fullmatch(r"(?:memory|memory_summary|raw_memories)(?:[._-].*)?\.(?:md|jsonl)", lower[-1])
++                    and not reviewed_policy)
+                 or any(lower[i:i + 2] == (".codex", "memories") for i in range(len(lower) - 1))
+                 and rel != CONDENSED_MEMORY_RELATIVE_PATH
+                 or rel_parts[:len(CONDENSED_MEMORY_PREFIX)] == CONDENSED_MEMORY_PREFIX
+                 and rel != CONDENSED_MEMORY_RELATIVE_PATH
+             ):
+                 raise ValueError("current_archive_host_history")
+-            data = bundle.read(info)
+-            if hashlib.sha256(data).hexdigest() in forbidden_payload_hashes:
+-                raise ValueError("current_archive_relocated_private_payload")
+-            text = data.decode("utf-8", errors="replace")
+-            if all(re.search(r"(?m)^" + key + r":", text) for key in ("thread_id", "updated_at", "cwd", "rollout_path")):
+-                raise ValueError("current_archive_embedded_history")
+             if rel == CONDENSED_MEMORY_RELATIVE_PATH:
+                 actual_note = data
+             if rel == CURRENT_RUNTIME_MANIFEST:
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -12349,7 +12349,7 @@
+ 
+ # Explicit v3 Current scope. Existing v1/v2 raw-memory contracts stay unchanged.
+ FRESH_MEMORY_SETTLEMENT_SCHEMA_V3 = "paishu-ceo-agent/fresh-memory-settlement-v3"
+-CURRENT_PROFILE_CONTRACT_SHA256 = "537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b"
++CURRENT_PROFILE_CONTRACT_SHA256 = "fd6298638df69be89f1c9f7dd2d90e7d869a5062f65660860bb9c6dee49b6676"
+ CURRENT_MEMORY_NOTE = "portable-runtime/.codex/memories/CURRENT_PACKAGE_RUNTIME.md"
+ V3_DIFF_EXCLUDES = (".git", ".system", ".DS_Store", "__pycache__", ".pytest_cache", "*.pyc", "*.pyo", "skill-inventory-snapshot.json")
+ V3_FIELDS = {"schema_version", "agent_runtime_mutation", "observed_changes", "actor_attribution", "before", "after", "settlement_status", "successor_required", "durable_memory_union_authorized", "audit_evidence_refs", "profile_binding"}
+--- scripts/restore_on_new_mac.sh
++++ scripts/restore_on_new_mac.sh
+@@ -113,7 +113,7 @@
+  print("source_context=package")
+ elif all(x.is_file() for x in workspace_markers):
+  contract=workspace_markers[1];cs=os.lstat(contract)
+- if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b":raise SystemExit("workspace_contract_drift")
++ if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="fd6298638df69be89f1c9f7dd2d90e7d869a5062f65660860bb9c6dee49b6676":raise SystemExit("workspace_contract_drift")
+  runtime_path=workspace_markers[2];rs=os.lstat(runtime_path)
+  if stat.S_ISLNK(rs.st_mode) or not stat.S_ISREG(rs.st_mode) or rs.st_nlink!=1:raise SystemExit("workspace_runtime_drift")
+  spec=importlib.util.spec_from_file_location("current_package_contract",contract);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+--- scripts/final_release_check.sh
++++ scripts/final_release_check.sh
+@@ -644,7 +644,7 @@
+     --validate-package-excluded-ds-store \
+     --current-zip "输出/资产包工作区/Current/PAISHU-Codex-Current.zip" \
+     --package-contract scripts/current_package_contract.py \
+-    --package-contract-sha256 537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b 2>&1)"; then
++    --package-contract-sha256 fd6298638df69be89f1c9f7dd2d90e7d869a5062f65660860bb9c6dee49b6676 2>&1)"; then
+     :
+   elif grep -q '^package_excluded_ds_store_gate=blocked error_code=RESIDUE_NOT_DS_STORE$' <<< "$CLEAN_OUTPUT"; then
+     echo "package_non_ds_store_residue_report_only=1 cleanup_continuation_requires_fresh_cleaner_scan=1"
+--- scripts/validate_paishu_ceo_agent.py
++++ scripts/validate_paishu_ceo_agent.py
+@@ -1118,7 +1118,7 @@
+     return present_domains, task_count, domain_owner_count, catalog_sha256
+ 
+ 
+-PACKAGE_RUNTIME_CP_SHA256 = "537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b"
++PACKAGE_RUNTIME_CP_SHA256 = "fd6298638df69be89f1c9f7dd2d90e7d869a5062f65660860bb9c6dee49b6676"
+ 
+ 
+ def verify_materialized_current_profile(project: Path) -> dict[str, Any]:
+--- tests/test_final_release_package_residue_policy.py
++++ tests/test_final_release_package_residue_policy.py
+@@ -152,7 +152,7 @@
+             exec(compile(ast.Module(body=[loop],type_ignores=[]),'release-diff-guard','exec'),env)
+             self.assertIn('runtime diff is not empty: codex_skills',env['errors'])
+             self.assertEqual('runtime diff is not empty: codex_memories' in env['errors'],scope is None)
+-        self.assertIn('--package-contract-sha256 537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b',self.text)
++        self.assertIn('--package-contract-sha256 fd6298638df69be89f1c9f7dd2d90e7d869a5062f65660860bb9c6dee49b6676',self.text)
+         self.assertNotIn('ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb',self.text)
+ 
+ 
+--- tests/test_current_package_contract.py
++++ tests/test_current_package_contract.py
+@@ -247,6 +247,42 @@
+         for parts in c.CURRENT_HISTORY_EXCLUDED_FILES:
+             self.assertTrue(is_current_source_excluded(parts))
+             self.assertFalse(is_current_source_excluded((*parts[:-1], "FROZEN-REVIEW.json")))
++
++    def test_reviewed_policy_exact_bytes_pass_and_near_matches_fail(self):
++        import hashlib
++        c = self.contract
++        self.assertEqual(len(c.CURRENT_POLICY_DOCUMENT_SHA256), 3)
++        for rel, digest in c.CURRENT_POLICY_DOCUMENT_SHA256.items():
++            data = scrub_package_brand_bytes((PROJECT / rel).read_bytes())
++            self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
++            cases = [(rel, data, None), ("elsewhere/" + Path(rel).name, data, "host_history"),
++                     (rel, data + b"x", "host_history"),
++                     (rel, b"private historical payload", "host_history"),
++                     (rel, b"thread_id: x\nupdated_at: x\ncwd: x\nrollout_path: x\n", "embedded_history")]
++            for path, payload, error in cases:
++                with self.subTest(path=path, error=error), tempfile.TemporaryDirectory() as d:
++                    archive = Path(d) / "policy.zip"
++                    self.make_zip(archive, [(f"{PACKAGE_NAME}/{path}", payload)])
++                    if error:
++                        with self.assertRaisesRegex(ValueError, error):
++                            self.check_zip(archive)
++                    else:
++                        self.assertEqual(self.check_zip(archive)["condensed_notes"], 1)
++                        with self.assertRaisesRegex(ValueError, "relocated_private_payload"):
++                            self.check_zip(archive, frozenset({digest}))
++
++    def test_policy_exception_cannot_bypass_embedded_guard_even_if_identity_matches(self):
++        import hashlib
++        from unittest.mock import patch
++        rel = next(iter(self.contract.CURRENT_POLICY_DOCUMENT_SHA256))
++        data = b"thread_id: x\nupdated_at: x\ncwd: x\nrollout_path: x\n"
++        with tempfile.TemporaryDirectory() as d, patch.dict(
++            self.contract.CURRENT_POLICY_DOCUMENT_SHA256, {rel: hashlib.sha256(data).hexdigest()}
++        ):
++            archive = Path(d) / "policy.zip"
++            self.make_zip(archive, [(f"{PACKAGE_NAME}/{rel}", data)])
++            with self.assertRaisesRegex(ValueError, "embedded_history"):
++                self.check_zip(archive)
+ 
+     def test_actual_zip_accepts_exact_condensed_note(self):
+         with tempfile.TemporaryDirectory() as d:

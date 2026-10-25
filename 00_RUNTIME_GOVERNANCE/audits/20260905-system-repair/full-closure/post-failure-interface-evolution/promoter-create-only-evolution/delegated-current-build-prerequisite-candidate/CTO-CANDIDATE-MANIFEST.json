@@ -1,0 +1,62 @@
+{
+  "schema_version": "paishu-cto/delegated-current-build-candidate-v1",
+  "status": "candidate_green_not_applied",
+  "scope": "G15-CURRENT-PACKAGE-FRESHNESS exact-six A4 slice delegated to fixed VERIFY-BUILD-CURRENT-PACKAGE",
+  "source_queue": {
+    "path": "00_RUNTIME_GOVERNANCE/queues/queue-20260913-rights-selected-current-release.json",
+    "revision": 101,
+    "queue_id": "queue-3f4b272648306657c286fa80"
+  },
+  "formal_targets": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "2883526a0ef85d8f77ff8d08010c95b6ef97c53be5ca9b44d30b966c68e2bfc3",
+      "candidate_sha256": "2eb1a4e0bb206b6419f6e8b3cfa11cc553d7802836a1871c95cf211528b33410"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_delegated_current_build_prerequisite.py",
+      "pre_sha256": "missing",
+      "candidate_sha256": "bd51f8728b7a0571e412a9e65bef8b1730398962b8bde869266ad96525b94c5a"
+    }
+  ],
+  "fixture_only_files": [
+    {
+      "path": "scripts/current_package_contract.py",
+      "sha256": "fd6298638df69be89f1c9f7dd2d90e7d869a5062f65660860bb9c6dee49b6676"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json",
+      "sha256": "fdd400aa715b39c9f527a75b7a6ba4195fe3dc4cc7cc275356b4762947478e65"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json",
+      "sha256": "bb5619159486f4c01417b534fbaa951fa96435148f437d0ffa2d2d58ebdf2c1e"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/** except the two formal targets",
+      "sha256": "byte-identical copied test layout"
+    }
+  ],
+  "red": {
+    "focused": "6 failed",
+    "reason": "delegated Current-build schema and settlement functions absent"
+  },
+  "green": {
+    "focused": "8 passed",
+    "existing_queue_regression": "318 passed"
+  },
+  "properties": {
+    "early_current_mutation_claim": false,
+    "deferred_finding_closed": false,
+    "barrier_advances_after_deferred_slice": true,
+    "settlement_requires_fixed_build_success": true,
+    "settlement_requires_exact_six_distinct_targets": true,
+    "settlement_requires_actual_posthash_match": true,
+    "build_failure_manual_or_omission_settles": false,
+    "formal_source_mutation": false,
+    "queue_mutation": false,
+    "live_mutation": false,
+    "current_mutation": false,
+    "host_memory_mutation": false
+  }
+}

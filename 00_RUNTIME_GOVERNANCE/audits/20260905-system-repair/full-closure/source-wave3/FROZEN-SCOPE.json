@@ -1,0 +1,47 @@
+{
+  "targets": [
+    {
+      "path": "portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs",
+      "pre_sha256": "e72ae2cf3cc3f495be65ff55b436167d99716843bdcc4958cf6df6ee97f5b7d6"
+    },
+    {
+      "path": "portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs",
+      "pre_sha256": "3c054c1a65f484a291a18f6f83c9453cdd2aae3263a683f1511136559536754c"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "pre_sha256": "ecc1c362e0222bf001168cc13daa131b2bf47bb61b9c18b6979ecbbdf5cec03f"
+    },
+    {
+      "path": "docs/memory/invalidations.jsonl",
+      "pre_sha256": "084aa2de170c7fe00bc3cd1ae804eecf3a7011fcedf92e4cdb45604dbbbf3a0c"
+    },
+    {
+      "path": "docs/memory/evidence/index.jsonl",
+      "pre_sha256": "d61980c74e5a179e8c878c9bc200b3557c0fc96d7285feb0ddf708c8e8dad3c2"
+    }
+  ],
+  "scope": "append-only evidence repair; exact historical metadata registry; inline metadata compatibility; stdout flush and bounded child capture",
+  "maxBuffer_proof": {
+    "payload_bytes": 1623514,
+    "default_status": null,
+    "default_error": "ENOBUFS",
+    "default_bytes": 1114112,
+    "candidate_limit_bytes": 4194304,
+    "candidate_status": 1,
+    "candidate_json_valid": true
+  },
+  "schema": "existing evidence required: id captured_at source source_hash summary linked_ids sensitivity; invalidation required: id invalidated_at target_id reason evidence; no historical hash overwrite",
+  "reused_cio_candidate": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/project-evidence-review/candidate/docs/INDEX.md",
+  "test_matrix": [
+    "same-payload stdout pipe and file byte equality",
+    "child default maxBuffer fails while bounded candidate succeeds; overlimit controlled failure",
+    "inline four fields accepted; empty field rejected",
+    "exact two sidecar paths with real hash accepted; unknown/hash drift/missing fields rejected",
+    "CIO12 links retained",
+    "13 append invalidations and9 integrity records; existing lines unchanged",
+    "canonical Python evidence validator on candidate ledgers"
+  ],
+  "scope_revision": 2,
+  "metadata_registry_scope": "Generic strict project-relative canonical docs/*.md entries with actual source_hash, unique path and four required nonempty fields. Exact historical paths remain only in project docs/INDEX.md."
+}

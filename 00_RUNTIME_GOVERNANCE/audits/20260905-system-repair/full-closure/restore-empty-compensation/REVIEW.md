@@ -1,0 +1,11 @@
+# Conditional canonical-empty compensation
+
+Two exact source targets: restore_on_new_mac.sh and a new project regression test. No source apply, no inode/mtime/path rewriting, no broad target matching. changes.patch and CANDIDATE-MANIFEST.json bind exact pre/post hashes.
+
+The old Python preflight unconditionally validated an old machine's three absolute portable_realpath/inode/mtime pairs. No package-context bypass existed. A later shell loop independently read that same manifest and created/chmodded its three paths. Fixing only the first check would leave an unvalidated compensating action.
+
+Candidate computes actual raw_target_only first and enters the original complete canonical-empty validator only if an exact one of the three fixed compensation paths is target-only. The validator body is AST-identical. A successful validated skills preflight emits the sole compensation marker; shell captures that specific preflight result and runs the original compensation loop only after success plus that marker. Unknown extra paths still fail the ordinary target-only check. Existing relevant target-only paths on a new machine still fail when old machine-bound evidence is missing/mismatched; no cross-machine identity is fabricated.
+
+Six directed tests pass. Tests run the complete actual candidate shell after real brand scrub in a temporary materialized Current restore-input fixture, with clean temporary HOME and every old portable_realpath replaced by an explicitly nonexistent original-machine path under a separately hash-bound fixture manifest. Clean HOME returns ready and remains empty; deleting the unused compensation manifest also passes, proving both former unconditional reads are gone. Related target-only, symlink/missing-contract and unrelated unknown-extra cases reject. This is a consumer regression fixture, not a claim that an actual published package or full restore passed.
+
+Other direct machine bindings in this branch are precisely portable_realpath, portable/live inode, mtime_ns and fixed pair fingerprints. They remain intact for compensation-required cases. The neighboring package-transform contract binds fixed old code/package hashes but reads package-relative manifest/source paths; it is unchanged. Default complete850 regressions were not rerun.

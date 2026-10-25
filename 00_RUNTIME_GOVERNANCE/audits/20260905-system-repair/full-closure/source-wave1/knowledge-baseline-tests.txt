@@ -1,0 +1,97 @@
+test_discover_roots_ignores_runtime_audit_mirrors (test_knowledge_governance.KnowledgeGovernanceTests.test_discover_roots_ignores_runtime_audit_mirrors) ... ok
+test_external_id_state_accepts_multiple_suffix_matches_only_when_state_agrees (test_knowledge_governance.KnowledgeGovernanceTests.test_external_id_state_accepts_multiple_suffix_matches_only_when_state_agrees) ... ok
+test_invalid_json_remains_redacted (test_knowledge_governance.KnowledgeGovernanceTests.test_invalid_json_remains_redacted) ... ok
+test_live_snapshot_preserves_91_record_and_collection_shape (test_knowledge_governance.KnowledgeGovernanceTests.test_live_snapshot_preserves_91_record_and_collection_shape) ... ok
+test_live_snapshot_reads_exact_four_routes (test_knowledge_governance.KnowledgeGovernanceTests.test_live_snapshot_reads_exact_four_routes) ... ok
+test_loopback_suffix_hostname_is_rejected (test_knowledge_governance.KnowledgeGovernanceTests.test_loopback_suffix_hostname_is_rejected) ... ok
+test_publish_manifest_uses_service_external_id_and_normalized_content_hash (test_knowledge_governance.KnowledgeGovernanceTests.test_publish_manifest_uses_service_external_id_and_normalized_content_hash) ... ok
+test_request_json_bypasses_http_proxy_for_loopback (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_bypasses_http_proxy_for_loopback) ... ok
+test_request_json_bypasses_lowercase_proxy_for_loopback (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_bypasses_lowercase_proxy_for_loopback) ... ok
+test_request_json_ignores_poisoned_no_proxy_for_loopback (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_ignores_poisoned_no_proxy_for_loopback) ... ok
+test_request_json_preserves_http_error_status (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_preserves_http_error_status) ... /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 502: 'Bad Gateway'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_request_json_rejects_redirect_to_non_loopback (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_rejects_redirect_to_non_loopback) ... ok
+test_request_json_rejects_redirect_with_userinfo (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_rejects_redirect_with_userinfo) ... ok
+test_request_json_sends_token_without_emitting_it (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_sends_token_without_emitting_it) ... ok
+test_request_json_supports_localhost_loopback (test_knowledge_governance.KnowledgeGovernanceTests.test_request_json_supports_localhost_loopback) ... ok
+test_unresolved_dashboard_states_can_prove_disabled_unknown_extras (test_knowledge_governance.KnowledgeGovernanceTests.test_unresolved_dashboard_states_can_prove_disabled_unknown_extras) ... ok
+test_unresolved_dashboard_states_preserve_enabled_unknown_extras (test_knowledge_governance.KnowledgeGovernanceTests.test_unresolved_dashboard_states_preserve_enabled_unknown_extras) ... ok
+test_permission_failure_not_success (test_knowledge_governance.KnowledgeScanPruning.test_permission_failure_not_success) ... FAIL
+test_root_discovery_prunes_before_io (test_knowledge_governance.KnowledgeScanPruning.test_root_discovery_prunes_before_io) ... FAIL
+test_symlink_directory_not_traversed (test_knowledge_governance.KnowledgeScanPruning.test_symlink_directory_not_traversed) ... ok
+test_unregistered_metadata_prunes_before_io (test_knowledge_governance.KnowledgeScanPruning.test_unregistered_metadata_prunes_before_io) ... FAIL
+
+======================================================================
+FAIL: test_permission_failure_not_success (test_knowledge_governance.KnowledgeScanPruning.test_permission_failure_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/tests/test_knowledge_governance.py", line 346, in test_permission_failure_not_success
+    with patch('os.scandir',side_effect=scan), self.assertRaises(OSError):MODULE.discover_roots(self.root)
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_root_discovery_prunes_before_io (test_knowledge_governance.KnowledgeScanPruning.test_root_discovery_prunes_before_io)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/tests/test_knowledge_governance.py", line 331, in test_root_discovery_prunes_before_io
+    with self.guard():roots,findings=MODULE.discover_roots(self.root)
+                                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/scripts/knowledge_governance.py", line 285, in discover_roots
+    for marker in sorted(project.rglob(MARKER_NAME)):
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 501, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 506, in select_recursive_step
+    entries = self.scandir(path)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 555, in scandir
+    with os.scandir(path) as scandir_it:
+         ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/tests/test_knowledge_governance.py", line 327, in scan
+    if Path(path)==blocked:raise AssertionError('excluded directory enumerated')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: excluded directory enumerated
+
+======================================================================
+FAIL: test_unregistered_metadata_prunes_before_io (test_knowledge_governance.KnowledgeScanPruning.test_unregistered_metadata_prunes_before_io)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/tests/test_knowledge_governance.py", line 335, in test_unregistered_metadata_prunes_before_io
+    with self.guard():findings=MODULE.find_unregistered_candidates(self.root,[{'root':self.real}])
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/scripts/knowledge_governance.py", line 401, in find_unregistered_candidates
+    for path in project.rglob(name):
+                ~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 501, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 506, in select_recursive_step
+    entries = self.scandir(path)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 555, in scandir
+    with os.scandir(path) as scandir_it:
+         ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/source-wave1/test-support/baseline/agent/tests/test_knowledge_governance.py", line 327, in scan
+    if Path(path)==blocked:raise AssertionError('excluded directory enumerated')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: excluded directory enumerated
+
+----------------------------------------------------------------------
+Ran 21 tests in 5.807s
+
+FAILED (failures=3)

@@ -1,0 +1,59 @@
+--- a/scripts/clean_after_delivery.py
++++ b/scripts/clean_after_delivery.py
+@@ -14,6 +14,7 @@
+ SAFE_FILE_NAMES = {".DS_Store"}
+ SAFE_DIR_NAMES = {"__pycache__", ".pytest_cache", ".mypy_cache"}
+ SAFE_SUFFIXES = {".pyc", ".pyo"}
++PROTECTED_REPORT_ROOTS = {"00_RUNTIME_GOVERNANCE", "skill_system", "docs", "scripts", "memory_staging"}
+ OUTPUT_AND_CACHE_ROOTS = {"输出", "缓存"}
+ LEGACY_OUTPUT_AND_CACHE_ROOTS = {"output", "输出/PPT与演示/outputs", "缓存/临时渲染/tmp"}
+ def parse_args() -> argparse.Namespace:
+@@ -229,7 +230,7 @@
+     if not rel.parts:
+         return False
+     top = rel.parts[0]
+-    if top == ".git":
++    if top == ".git" or top in PROTECTED_REPORT_ROOTS:
+         return True
+     if top == "portable-runtime" and not include_runtime_junk:
+         return True
+@@ -240,21 +241,26 @@
+ 
+ def collect_targets(include_output_junk: bool, include_runtime_junk: bool) -> list[Path]:
+     targets: list[Path] = []
+-    for path in PROJECT.rglob("*"):
+-        rel = path.relative_to(PROJECT)
+-        if rel.parts and rel.parts[0] in OUTPUT_AND_CACHE_ROOTS | LEGACY_OUTPUT_AND_CACHE_ROOTS and not include_output_junk:
+-            continue
+-        if any(part == ".git" for part in rel.parts[:-1]):
+-            continue
+-        if any(part == "portable-runtime" for part in rel.parts[:-1]) and not include_runtime_junk:
+-            continue
+-        if path.name in SAFE_FILE_NAMES or path.suffix in SAFE_SUFFIXES:
+-            targets.append(path)
+-        elif path.is_dir():
+-            if should_skip_dir(path, include_output_junk, include_runtime_junk):
++    def raise_walk_error(error):
++        raise error
++    for directory, directories, files in os.walk(PROJECT, followlinks=False, onerror=raise_walk_error):
++        current = Path(directory)
++        for name in directories + files:
++            path = current / name
++            rel = path.relative_to(PROJECT)
++            if rel.parts[0] in OUTPUT_AND_CACHE_ROOTS | LEGACY_OUTPUT_AND_CACHE_ROOTS and not include_output_junk:
+                 continue
+-            if path.name in SAFE_DIR_NAMES:
++            if path.name in SAFE_FILE_NAMES or path.suffix in SAFE_SUFFIXES:
+                 targets.append(path)
++            elif path.is_dir() and not should_skip_dir(path, include_output_junk, include_runtime_junk):
++                if path.name in SAFE_DIR_NAMES:
++                    targets.append(path)
++        directories[:] = [
++            name for name in directories
++            if name != ".git"
++            and (name != "portable-runtime" or include_runtime_junk)
++            and not should_skip_dir(current / name, include_output_junk, include_runtime_junk)
++        ]
+     return sorted(set(targets), key=lambda p: (len(p.parts), str(p)), reverse=True)
+ 
+ 

@@ -1,0 +1,33 @@
+--- a/scripts/restore_on_new_mac.sh
++++ b/scripts/restore_on_new_mac.sh
+@@ -113,7 +113,7 @@
+  print("source_context=package")
+ elif all(x.is_file() for x in workspace_markers):
+  contract=workspace_markers[1];cs=os.lstat(contract)
+- if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63":raise SystemExit("workspace_contract_drift")
++ if stat.S_ISLNK(cs.st_mode) or not stat.S_ISREG(cs.st_mode) or cs.st_nlink!=1 or stat.S_IMODE(cs.st_mode)!=0o644 or fh(contract)!="537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b":raise SystemExit("workspace_contract_drift")
+  runtime_path=workspace_markers[2];rs=os.lstat(runtime_path)
+  if stat.S_ISLNK(rs.st_mode) or not stat.S_ISREG(rs.st_mode) or rs.st_nlink!=1:raise SystemExit("workspace_runtime_drift")
+  spec=importlib.util.spec_from_file_location("current_package_contract",contract);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+--- a/scripts/final_release_check.sh
++++ b/scripts/final_release_check.sh
+@@ -644,7 +644,7 @@
+     --validate-package-excluded-ds-store \
+     --current-zip "输出/资产包工作区/Current/PAISHU-Codex-Current.zip" \
+     --package-contract scripts/current_package_contract.py \
+-    --package-contract-sha256 11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63 2>&1)"; then
++    --package-contract-sha256 537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b 2>&1)"; then
+     :
+   elif grep -q '^package_excluded_ds_store_gate=blocked error_code=RESIDUE_NOT_DS_STORE$' <<< "$CLEAN_OUTPUT"; then
+     echo "package_non_ds_store_residue_report_only=1 cleanup_continuation_requires_fresh_cleaner_scan=1"
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -12349,7 +12349,7 @@
+ 
+ # Explicit v3 Current scope. Existing v1/v2 raw-memory contracts stay unchanged.
+ FRESH_MEMORY_SETTLEMENT_SCHEMA_V3 = "paishu-ceo-agent/fresh-memory-settlement-v3"
+-CURRENT_PROFILE_CONTRACT_SHA256 = "11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63"
++CURRENT_PROFILE_CONTRACT_SHA256 = "537113953967155efc9e06555ba3342c378531050e8dff729b028fd6dcd23e4b"
+ CURRENT_MEMORY_NOTE = "portable-runtime/.codex/memories/CURRENT_PACKAGE_RUNTIME.md"
+ V3_DIFF_EXCLUDES = (".git", ".system", ".DS_Store", "__pycache__", ".pytest_cache", "*.pyc", "*.pyo", "skill-inventory-snapshot.json")
+ V3_FIELDS = {"schema_version", "agent_runtime_mutation", "observed_changes", "actor_attribution", "before", "after", "settlement_status", "successor_required", "durable_memory_union_authorized", "audit_evidence_refs", "profile_binding"}

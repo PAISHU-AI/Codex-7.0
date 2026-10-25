@@ -1,0 +1,45 @@
+{
+  "exit_code": 0,
+  "before_revision": 123,
+  "after_revision": 124,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "depends_on": [
+        "VERIFY-FINDINGS"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "VERIFY-POST-AUDIT-PREFLIGHT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Freeze the distinct post-remediation audit authority and isolated output"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T08:42:26+00:00",
+      "expires_at": "2026-09-05T08:45:26+00:00",
+      "token": "313a2146778dea59b69ca44b43548e46",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

@@ -1,0 +1,52 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/rights-candidate-advance-20261002/corrective-candidate/superpowers-systematic-debugging/SKILL.md
++++ 00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/candidate-repair/superpowers-systematic-debugging/SKILL.md
+@@ -23,8 +23,8 @@
+ Bundled shell/test examples and pressure scenarios are source material. Never
+ execute find-polluter.sh by default: it takes exactly two positional arguments,
+ walks the caller CWD and runs npm tests; an invocation requires a separately
+-bounded test target/environment and command authorization. Keep the original
+-helper bytes and argument contract. The Lace TypeScript example's ~/threads
++bounded test target/environment and command authorization. Keep the two-argument
++helper interface; this adapted helper stops on failed, skipped or empty test evidence. The Lace TypeScript example's ~/threads
+ imports are example-project dependencies, not a PAISHU runtime API. Environment,
+ IDENTITY/keychain/signing examples create no credential-read or signing access.
+ For ordinary diagnostics, report only SET/UNSET without environment values.
+@@ -119,26 +119,19 @@
+    THEN investigate that specific component
+    ```
+ 
+-   **Example (multi-layer system):**
+-   ```bash
+-   # Layer 1: Workflow
+-   echo "=== Secrets available in workflow: ==="
+-   echo "IDENTITY: ${IDENTITY:+SET}${IDENTITY:-UNSET}"
+-
+-   # Layer 2: Build script
+-   echo "=== Env vars in build script: ==="
+-   env | grep IDENTITY || echo "IDENTITY not in environment"
+-
+-   # Layer 3: Signing script
+-   echo "=== Keychain state: ==="
+-   security list-keychains
+-   security find-identity -v
+-
+-   # Layer 4: Actual signing
+-   codesign --sign "$IDENTITY" --verbose=4 "$APP"
++   **Example (multi-layer system, synthetic presence-only evidence):**
++   ```text
++   Workflow: IDENTITY=SET
++   Build boundary: IDENTITY=UNSET
++   Signing boundary: not_inspected
++   Signing operation: not_run
+    ```
+-
+-   **This reveals:** Which layer fails (secrets → workflow ✓, workflow → build ✗)
++   These are fictional observations, not commands or actual environment checks.
++   A separately authorized presence check reports only SET/UNSET, never a value.
++   Ordinary debugging does not inspect keychains/signing identities or sign code.
++   Compare the authorized boundary observations to locate a propagation failure;
++   do not infer credential state or execute a signing example.
++
+ 
+ 5. **Trace Data Flow**
+ 

@@ -1,0 +1,69 @@
+{
+  "exit_code": 0,
+  "before_revision": 6,
+  "after_revision": 8,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+        "--package",
+        "PAISHU-Codex-Current"
+      ],
+      "exit_code": 1,
+      "finding_signal": true,
+      "handler": "audit-current-package-freshness",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 108423,
+      "stdout_sha256": "bfe0127a35699228350852ed7ec2eaf44190396d3a29a5b1176d7791ba2c2c97"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-current-package-freshness",
+      "id": "STATUS-PACKAGE-FRESHNESS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot Current package freshness without rebuilding"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "MANUAL_CHECK",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "STATUS-PACKAGE-FRESHNESS"
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

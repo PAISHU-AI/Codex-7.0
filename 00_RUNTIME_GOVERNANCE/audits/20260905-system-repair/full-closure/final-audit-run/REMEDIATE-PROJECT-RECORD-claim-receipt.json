@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "before_revision": 113,
+  "after_revision": 114,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-APPLY-BARRIER"
+      ],
+      "domains": [
+        "G09",
+        "G10",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-PROJECT-RECORD",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Update the governed project evolution and evidence-invalidation record"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T07:24:01+00:00",
+      "expires_at": "2026-09-05T07:27:01+00:00",
+      "token": "24748211990a0115f5281bc0a6f6f4f3",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

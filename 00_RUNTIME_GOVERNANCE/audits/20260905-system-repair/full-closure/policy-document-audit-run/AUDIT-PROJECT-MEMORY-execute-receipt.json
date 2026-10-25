@@ -1,0 +1,64 @@
+{
+  "exit_code": 0,
+  "before_revision": 36,
+  "after_revision": 38,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "node",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs"
+      ],
+      "exit_code": 0,
+      "finding_signal": false,
+      "handler": "audit-project-memory",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1623424,
+      "stdout_sha256": "59f758470a3a7d7323705df4d7849ee5e660928d0755ccc71e4494a471acbc10"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G09"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-project-memory",
+      "id": "AUDIT-PROJECT-MEMORY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit project memory structure and freshness"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-PROJECT-MEMORY"
+    },
+    "status": "SUCCEEDED"
+  }
+}

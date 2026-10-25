@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "before_revision": 109,
+  "after_revision": 110,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-APPROVAL-GATE"
+      ],
+      "domains": [
+        "G01",
+        "G13",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-PREHASH-CHECK",
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Revalidate target realpaths, pre-hashes, plan digest, and approval binding"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T08:40:42+00:00",
+      "expires_at": "2026-09-05T08:43:42+00:00",
+      "token": "32c9bf3af2101aa975299759ee0afb4a",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

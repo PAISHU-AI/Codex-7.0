@@ -1,0 +1,24 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/candidate-repair/superpowers-systematic-debugging/SKILL.md
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/candidate-final/superpowers-systematic-debugging/SKILL.md
+@@ -24,7 +24,14 @@
+ execute find-polluter.sh by default: it takes exactly two positional arguments,
+ walks the caller CWD and runs npm tests; an invocation requires a separately
+ bounded test target/environment and command authorization. Keep the two-argument
+-helper interface; this adapted helper stops on failed, skipped or empty test evidence. The Lace TypeScript example's ~/threads
++helper interface; this helper stops on failed commands or an empty match set.
++Exit 0 proves only matched npm commands exited 0 and the observation target was
++absent; it does not prove runner assertions ran or were not internally skipped.
++Before use, bind the actual npm script/runner argument and assertion/skip contract,
++physical CWD, target resolution and excluded roots. Require an outer timeout and
++cancellation rule: timed-out or cancelled runs are incomplete, never clean.
++The helper rejects symlink target/parent components before and after commands;
++these checks cannot prevent concurrent races or arbitrary third-party npm writes. The Lace TypeScript example's ~/threads
+ imports are example-project dependencies, not a PAISHU runtime API. Environment,
+ IDENTITY/keychain/signing examples create no credential-read or signing access.
+ For ordinary diagnostics, report only SET/UNSET without environment values.
+@@ -310,4 +317,4 @@
+ - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
+ - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
+ 
+-<!-- PAISHU_META created_at=2026-10-02T13:52:10.455899+00:00 updated_at=2026-10-02T13:52:10.455899+00:00 last_verified_at=2026-10-02T13:52:10.455899+00:00 authority_scope=audit_candidate source_hash=sha256:808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787 freshness_status=candidate_behavior_pending supersedes=none superseded_by=none -->
++<!-- PAISHU_META created_at=2026-10-02T13:52:10.455899+00:00 updated_at=2026-10-02T15:09:03.421370+00:00 last_verified_at=2026-10-02T13:52:10.455899+00:00 authority_scope=audit_candidate source_hash=sha256:c7a887dafab9ac3e1e50644ef75ff367d19f09f42dccf2f0eaeefba3af3e0e8d freshness_status=candidate_behavior_pending supersedes=none superseded_by=none -->

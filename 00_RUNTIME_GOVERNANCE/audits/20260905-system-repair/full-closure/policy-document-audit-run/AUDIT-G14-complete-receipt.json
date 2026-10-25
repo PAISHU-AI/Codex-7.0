@@ -1,0 +1,57 @@
+{
+  "exit_code": 0,
+  "before_revision": 81,
+  "after_revision": 82,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "depends_on": [
+        "AUDIT-RESTORE-DRY-RUN",
+        "AUDIT-PACKAGE-FRESHNESS"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G14"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G14",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G14 Install, Migration, and Recovery"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-identity-fix/ROOT-APPLY-RECEIPT.json",
+        "policy-document-identity-fix/ROOT-PRODUCER-RESULT.json",
+        "policy-document-identity-fix/ROOT-PREVIEW-RESTORE-RESULT.json",
+        "policy-document-identity-fix/G09-FINAL.json",
+        "final-audit-run/ROOT-THREE-POLICY-DOCUMENT-REVIEW.json",
+        "preferences-lifecycle-review/REVIEW-EVIDENCE.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Actual complete materialized preview dry-run and apply with real verifier pass:337 Skills,17 Agents,11 adapters and prompt, memory_restored=false. This is temporary-HOME/local-platform proof, not a claim about every new machine or provider.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-G14"
+    },
+    "status": "SUCCEEDED"
+  }
+}

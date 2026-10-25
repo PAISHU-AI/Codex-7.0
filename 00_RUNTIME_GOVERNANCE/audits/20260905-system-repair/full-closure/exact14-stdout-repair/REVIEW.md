@@ -1,0 +1,7 @@
+# Exact14 wrapper stdout protocol repair
+
+Two exact targets, no source apply. Wrapper only adds contextlib/io and wraps generator import/main in redirect_stdout(StringIO()). Captured stdout is discarded, never echoed or added to stderr/Queue logs. Existing _inventory, target checks,14 atomic replacements, posthash verification and rollback behavior remain unchanged. Wrapper main still emits its one strict receipt or one blocked JSON. Project generator source and engine parser are untouched.
+
+The existing test fixture now truly prints a separate JSON object from generator.main. A new actual subprocess wrapper CLI test writes14 temporary targets, parses stdout as exactly one JSON object, validates it with the unchanged strict Queue receipt parser, and independently verifies all14 posthashes. Appending a second JSON to a receipt remains rejected. A15th staging output emits a single blocked object and changes zero targets. A standalone-generator test still observes its counts JSON, proving no global output behavior was removed.
+
+Same21-case suite: candidate20 passes/1 preexisting skip; baseline18 passes/2 extra-data JSON errors/1 same skip. The skipped historical recovery fixture is not rev17 RUNNING; this condition is unchanged and not counted as a pass. No real Queue command, retry or canonical manifest generator execution occurred. Parent must apply/mirror the wrapper and independently authorize the sole remaining real retry only after review; this candidate does not consume retry budget or change engine identity.

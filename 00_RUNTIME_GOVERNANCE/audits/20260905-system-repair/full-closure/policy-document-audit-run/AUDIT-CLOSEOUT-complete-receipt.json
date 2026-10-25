@@ -1,0 +1,63 @@
+{
+  "exit_code": 0,
+  "before_revision": 101,
+  "after_revision": 102,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-CLOSEOUT-CANDIDATE-HANDOFF"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Close an AUDIT-target queue without mutating audited state"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-audit-run/PRE-BIND-VALIDATION.json",
+        "policy-document-audit-run/REPETITION-QUERY.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Completed strict15-domain audit,7 artifacts, fingerprint record/query and iteration disposition. Audit execution complete; system-health residuals remain risky/manual. Continue same Queue through exact native authorization.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-CLOSEOUT"
+    },
+    "status": "SUCCEEDED"
+  }
+}

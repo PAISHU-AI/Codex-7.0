@@ -1,0 +1,618 @@
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -487,6 +487,7 @@
+     "raw_session_content_included",
+ }
+ COMPATIBLE_ENGINE_PREDECESSORS = {
++    "5ecb37364e71c9a550032ca2d8aa070d60642c3f2f842801c3873eba373e3798",
+     "05ef41148f7cbc287f0a44462a1362f26000b10eb1ba61ae6a966ca744620977",
+ }
+ 
+@@ -6481,7 +6482,7 @@
+             expected_argv = (
+                 _historical_command_argv.get(task_id)
+                 if _historical_command_argv is not None
+-                else handler_argv(queue, task_id)
++                else handler_argv(queue, task_id, path)
+             )
+             if expected_argv is None:
+                 raise QueueError(f"unsupported historical successful command: {task_id}")
+@@ -7620,11 +7621,15 @@
+                 or settlement_result.get("outcome") != "SUCCEEDED"
+                 or not isinstance(settlement, dict)
+                 or settlement.get("schema_version")
+-                != FRESH_MEMORY_SETTLEMENT_SCHEMA_V2
++                not in {FRESH_MEMORY_SETTLEMENT_SCHEMA_V2, FRESH_MEMORY_SETTLEMENT_SCHEMA_V3}
+             ):
+-                raise QueueError("Current build requires the latest successful settlement v2")
++                raise QueueError("Current build requires the latest successful settlement v2 or explicit v3")
+             validate_fresh_memory_settlement(settlement, "SUCCEEDED")
+-            current = current_fresh_memory_snapshot(queue)
++            if settlement.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++                validate_current_profile_live_binding(queue, settlement)
++                current = settlement["after"]
++            else:
++                current = current_fresh_memory_snapshot(queue)
+             if settlement.get("after") != current:
+                 raise QueueError(
+                     "current durable-memory inventory drifted after fresh settlement"
+@@ -7744,6 +7749,9 @@
+ def validate_current_settlement_snapshot(
+     queue: dict[str, Any], settlement: dict[str, Any], outcome: str,
+ ) -> None:
++    if settlement.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++        validate_current_profile_live_binding(queue, settlement)
++        return
+     try:
+         current = current_fresh_memory_snapshot(queue)
+     except (QueueError, OSError):
+@@ -7835,6 +7843,8 @@
+ 
+ 
+ def validate_fresh_memory_settlement(value: Any, outcome: str) -> dict[str, Any]:
++    if isinstance(value, dict) and value.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++        return validate_current_profile_settlement(value, outcome)
+     if not isinstance(value, dict) or set(value) != FRESH_MEMORY_SETTLEMENT_FIELDS:
+         raise QueueError("fresh memory settlement fields mismatch")
+     schema_version = value.get("schema_version")
+@@ -8801,14 +8811,18 @@
+         if task_id == "VERIFY-POST-FRESH-MEMORY-SETTLEMENT":
+             if (
+                 validated["memory_settlement"].get("schema_version")
+-                != FRESH_MEMORY_SETTLEMENT_SCHEMA_V2
++                not in {FRESH_MEMORY_SETTLEMENT_SCHEMA_V2, FRESH_MEMORY_SETTLEMENT_SCHEMA_V3}
+             ):
+                 raise QueueError(
+-                    "new fresh memory settlement completion requires schema v2"
++                    "new fresh memory settlement completion requires schema v2 or explicit v3"
+                 )
+             validate_current_settlement_snapshot(
+                 queue, validated["memory_settlement"], validated["outcome"],
+             )
++        if task_id == "VERIFY-BUILD-CURRENT-PACKAGE" and validated["outcome"] == "SUCCEEDED":
++            settlement = (queue["tasks"]["VERIFY-POST-FRESH-MEMORY-SETTLEMENT"].get("result") or {}).get("memory_settlement")
++            if isinstance(settlement, dict) and settlement.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++                validate_current_profile_zip(queue, settlement)
+         if task_id == "REMEDIATE-TARGET-BINDINGS" and validated["outcome"] == "SUCCEEDED":
+             apply_target_bindings(queue, validated.get("finding_bindings"))
+         record["status"] = validated["outcome"]
+@@ -9013,7 +9027,7 @@
+     return mutate(path, revision, operation)[0]
+ 
+ 
+-def handler_argv(queue: dict[str, Any], task_id: str) -> list[str]:
++def handler_argv(queue: dict[str, Any], task_id: str, queue_path: Path | None = None) -> list[str]:
+     record = queue["tasks"].get(task_id)
+     if not record or record["definition"].get("kind") != "command":
+         raise QueueError(f"task is not an allowlisted command: {task_id}")
+@@ -9022,6 +9036,11 @@
+     if builder is None:
+         raise QueueError(f"unknown handler: {handler}")
+     argv = builder(Path(queue["project_root"]), queue)
++    settlement = (queue.get("tasks", {}).get("VERIFY-POST-FRESH-MEMORY-SETTLEMENT", {}).get("result") or {}).get("memory_settlement")
++    if task_id == "VERIFY-RUNTIME-PARITY" and isinstance(settlement, dict) and settlement.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++        if queue_path is None:
++            raise QueueError("v3 runtime parity requires its exact Queue path")
++        argv.extend(["--current-memory-profile-queue", str(queue_path.absolute())])
+     if not argv or any(not isinstance(item, str) or not item for item in argv):
+         raise QueueError("handler produced invalid argv")
+     return argv
+@@ -9236,7 +9255,7 @@
+         raise QueueError("execute requires a READY A1/A2 allowlisted command")
+     if record["definition"].get("kind") == "agent-inspection":
+         return execute_capability_matrix_inspection(path, task_id, revision)
+-    argv = handler_argv(queue, task_id)
++    argv = handler_argv(queue, task_id, path)
+     preflight_handler_argv(queue, task_id, argv, path)
+     claimed = claim_task(path, task_id, "queue-engine", record["definition"]["timeout_seconds"], revision)
+     timeout = claimed["tasks"][task_id]["definition"]["timeout_seconds"]
+@@ -12328,5 +12347,261 @@
+         raise QueueError("forward binding direction or authority is invalid")
+     return binding
+ 
++# Explicit v3 Current scope. Existing v1/v2 raw-memory contracts stay unchanged.
++FRESH_MEMORY_SETTLEMENT_SCHEMA_V3 = "paishu-ceo-agent/fresh-memory-settlement-v3"
++CURRENT_PROFILE_CONTRACT_SHA256 = "11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63"
++CURRENT_MEMORY_NOTE = "portable-runtime/.codex/memories/CURRENT_PACKAGE_RUNTIME.md"
++V3_DIFF_EXCLUDES = (".git", ".system", ".DS_Store", "__pycache__", ".pytest_cache", "*.pyc", "*.pyo", "skill-inventory-snapshot.json")
++V3_FIELDS = {"schema_version", "agent_runtime_mutation", "observed_changes", "actor_attribution", "before", "after", "settlement_status", "successor_required", "durable_memory_union_authorized", "audit_evidence_refs", "profile_binding"}
++
++
++def protected_memory_path(relative: str) -> bool:
++    parts = Path(relative).parts
++    return relative in {"MEMORY.md", "memory_summary.md", "raw_memories.md"} or bool(parts and parts[0] in {"rollout_summaries", "skills"})
++
++
++def named_memory_inventory(root: Path) -> list[dict[str, Any]]:
++    if not root.is_absolute() or root.resolve() != root or root.is_symlink() or not root.is_dir():
++        raise QueueError("v3 memory root is not canonical")
++    rows = []
++    def walk(directory: Path) -> None:
++        for entry in sorted(os.scandir(directory), key=lambda item: item.name):
++            path = Path(entry.path)
++            if entry.is_symlink():
++                raise QueueError("v3 memory symlink forbidden")
++            rel = path.relative_to(root).as_posix()
++            if entry.name == ".git":
++                continue
++            info = entry.stat(follow_symlinks=False)
++            if entry.is_dir(follow_symlinks=False):
++                rows.append({"path": rel, "kind": "directory", "sha256": None, "mode": stat.S_IMODE(info.st_mode), "size": 0})
++                walk(path)
++            elif entry.is_file(follow_symlinks=False):
++                rows.append({"path": rel, "kind": "file", "sha256": sha256_file(path), "mode": stat.S_IMODE(info.st_mode), "size": info.st_size})
++            else:
++                raise QueueError("v3 memory special file forbidden")
++    walk(root)
++    return sorted(rows, key=lambda item: item["path"])
++
++
++def snapshot_current_profile_memory(portable: Path, live: Path) -> dict[str, Any]:
++    before = (named_memory_inventory(portable), named_memory_inventory(live))
++    argv = ["diff", "-qr"]
++    for pattern in V3_DIFF_EXCLUDES:
++        argv.extend(["-x", pattern])
++    completed = subprocess.run(argv + [str(live), str(portable)], capture_output=True, timeout=60, check=False)
++    if completed.returncode not in {0, 1} or completed.stderr:
++        raise QueueError("v3 raw memory diff unavailable")
++    after = (named_memory_inventory(portable), named_memory_inventory(live))
++    if before != after:
++        raise QueueError("v3 memory changed during scan")
++    raw = completed.stdout.decode("utf-8").replace(str(live), "$LIVE_MEMORY").replace(str(portable), "$PORTABLE_MEMORY").splitlines()
++    return {"portable_entries": before[0], "live_entries": before[1], "raw_diff": raw,
++            "raw_difference_count": len(raw), "raw_diff_sha256": sha256_bytes(canonical_json(raw)),
++            "raw_memory_parity": before[0] == before[1] and not raw}
++
++
++def current_profile_memory_snapshot(queue: dict[str, Any]) -> dict[str, Any]:
++    project = Path(queue["project_root"])
++    codex_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
++    return snapshot_current_profile_memory(project / "portable-runtime/.codex/memories", codex_home / "memories")
++
++
++def expected_raw_memory_diffs(portable_rows: list[dict[str, Any]], live_rows: list[dict[str, Any]]) -> list[str]:
++    import fnmatch
++    portable = {row["path"]: row for row in portable_rows}
++    live = {row["path"]: row for row in live_rows}
++    lines = []
++    def walk(prefix: str) -> None:
++        children = {key[len(prefix):].split("/")[0] for key in set(portable) | set(live) if key.startswith(prefix)}
++        for name in sorted(children):
++            if any(fnmatch.fnmatchcase(name, pattern) for pattern in V3_DIFF_EXCLUDES):
++                continue
++            key = prefix + name
++            a, b = portable.get(key), live.get(key)
++            suffix = "/" + prefix.rstrip("/") if prefix else ""
++            if a is None or b is None:
++                lines.append(f"Only in {'$LIVE_MEMORY' if a is None else '$PORTABLE_MEMORY'}{suffix}: {name}")
++            elif a["kind"] != b["kind"]:
++                raise QueueError("v3 memory entry type drift")
++            elif a["kind"] == "directory":
++                walk(key + "/")
++            elif a["sha256"] != b["sha256"]:
++                lines.append(f"Files $LIVE_MEMORY/{key} and $PORTABLE_MEMORY/{key} differ")
++    walk("")
++    return lines
++
++
++def validate_profile_snapshot(snapshot: Any) -> dict[str, Any]:
++    if not isinstance(snapshot, dict) or set(snapshot) != {"portable_entries", "live_entries", "raw_diff", "raw_difference_count", "raw_diff_sha256", "raw_memory_parity"}:
++        raise QueueError("v3 snapshot fields mismatch")
++    for field in ("portable_entries", "live_entries"):
++        rows = snapshot[field]
++        if not isinstance(rows, list):
++            raise QueueError("v3 inventory must be a list")
++        previous = ""
++        for row in rows:
++            if not isinstance(row, dict) or set(row) != {"path", "kind", "sha256", "mode", "size"}:
++                raise QueueError("v3 inventory row shape")
++            rel = row["path"]
++            if not isinstance(rel, str) or not rel or Path(rel).is_absolute() or Path(rel).as_posix() != rel or ".." in Path(rel).parts or rel <= previous:
++                raise QueueError("v3 inventory path invalid")
++            previous = rel
++            if row["kind"] not in {"file", "directory"}:
++                raise QueueError("v3 inventory kind invalid")
++            if row["kind"] == "file" and (not isinstance(row["sha256"], str) or not SHA256.fullmatch(row["sha256"])):
++                raise QueueError("v3 inventory hash invalid")
++            if row["kind"] == "directory" and (row["sha256"] is not None or row["size"] != 0):
++                raise QueueError("v3 directory evidence invalid")
++            _int(row["mode"], "v3 mode", 0, 0o7777)
++            _int(row["size"], "v3 size", 0, 2**63 - 1)
++    raw = snapshot["raw_diff"]
++    if not isinstance(raw, list) or any(not isinstance(line, str) or not line for line in raw):
++        raise QueueError("v3 raw diff invalid")
++    if type(snapshot["raw_difference_count"]) is not int or snapshot["raw_difference_count"] != len(raw) or snapshot["raw_diff_sha256"] != sha256_bytes(canonical_json(raw)):
++        raise QueueError("v3 raw diff count/hash mismatch")
++    if sorted(raw) != sorted(expected_raw_memory_diffs(snapshot["portable_entries"], snapshot["live_entries"])):
++        raise QueueError("v3 raw diff evidence omits or adds inventory differences")
++    if snapshot["raw_memory_parity"] is not (snapshot["portable_entries"] == snapshot["live_entries"] and not raw):
++        raise QueueError("v3 raw parity misreported")
++    return snapshot
++
++
++def governed_memory_entries(snapshot: dict[str, Any], side: str) -> list[dict[str, Any]]:
++    return [row for row in snapshot[side] if not protected_memory_path(row["path"])]
++
++
++def current_memory_profile_binding(project: Path) -> dict[str, Any]:
++    contract = project / "scripts/current_package_contract.py"
++    source_manifest = project / "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json"
++    runtime_manifest = project / "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"
++    for path in (contract, source_manifest, runtime_manifest):
++        if path.resolve() != path or path.is_symlink() or not path.is_file():
++            raise QueueError("v3 profile source not canonical")
++    raw = contract.read_bytes()
++    if sha256_bytes(raw) != CURRENT_PROFILE_CONTRACT_SHA256:
++        raise QueueError("v3 Current profile code drift")
++    namespace = {"__name__": "verified_current_profile", "__file__": str(contract)}
++    exec(compile(raw, str(contract), "exec"), namespace)
++    manifest = read_json(source_manifest)
++    runtime = read_json(runtime_manifest)
++    rendered = namespace["render_condensed_runtime_memory"](runtime).encode("utf-8")
++    rows = manifest.get("rows")
++    if manifest.get("schema_version") != "paishu/current-package-source-v1" or manifest.get("profile") != "current" or manifest.get("mutation_authority") is not False or not isinstance(rows, list) or len(rows) != 1:
++        raise QueueError("v3 Current source profile invalid")
++    row = rows[0]
++    if namespace.get("CONDENSED_MEMORY_RELATIVE_PATH") != CURRENT_MEMORY_NOTE or row != {"path": "CURRENT_PACKAGE_RUNTIME.md", "type": "file", "mode": 420, "size": len(rendered), "sha256": sha256_bytes(rendered)}:
++        raise QueueError("v3 Current memory member profile drift")
++    return {"contract_sha256": sha256_bytes(raw), "source_manifest_sha256": sha256_file(source_manifest), "runtime_manifest_sha256": sha256_file(runtime_manifest), "note_sha256": sha256_bytes(rendered), "note_size": len(rendered)}
++
++
++def validate_current_profile_settlement(value: Any, outcome: str) -> dict[str, Any]:
++    if not isinstance(value, dict) or set(value) != V3_FIELDS or value.get("schema_version") != FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++        raise QueueError("v3 settlement shape invalid")
++    if outcome != "SUCCEEDED" or value.get("agent_runtime_mutation") is not False or value.get("durable_memory_union_authorized") is not False or value.get("successor_required") is not False or value.get("actor_attribution") != "unknown" or value.get("settlement_status") != "current_profile_ready":
++        raise QueueError("v3 authority or outcome invalid")
++    before = validate_profile_snapshot(value["before"])
++    after = validate_profile_snapshot(value["after"])
++    if value["observed_changes"] is not (before != after):
++        raise QueueError("v3 observed changes mismatch; actor remains unknown")
++    governed = [governed_memory_entries(snap, side) for snap in (before, after) for side in ("portable_entries", "live_entries")]
++    if any(rows != governed[0] for rows in governed[1:]):
++        raise QueueError("v3 non-protected memory differs or changed")
++    if len(_str_list(value["audit_evidence_refs"], "v3 evidence refs", nonempty=True)) < 2:
++        raise QueueError("v3 requires before and after evidence")
++    binding = value["profile_binding"]
++    if not isinstance(binding, dict) or set(binding) != {"contract_sha256", "source_manifest_sha256", "runtime_manifest_sha256", "note_sha256", "note_size"}:
++        raise QueueError("v3 profile binding fields invalid")
++    for field in ("contract_sha256", "source_manifest_sha256", "runtime_manifest_sha256", "note_sha256"):
++        if not isinstance(binding[field], str) or not SHA256.fullmatch(binding[field]):
++            raise QueueError("v3 profile binding hash invalid")
++    return value
++
++
++def validate_current_profile_live_binding(queue: dict[str, Any], value: dict[str, Any]) -> None:
++    validate_current_profile_settlement(value, "SUCCEEDED")
++    if value["after"] != current_profile_memory_snapshot(queue):
++        raise QueueError("v3 current raw memory evidence drift or omission")
++    if value["profile_binding"] != current_memory_profile_binding(Path(queue["project_root"])):
++        raise QueueError("v3 Current input profile drift")
++
++
++def validate_current_profile_zip(queue: dict[str, Any], value: dict[str, Any]) -> dict[str, Any]:
++    import zipfile
++    validate_current_profile_live_binding(queue, value)
++    archive = Path(queue["project_root"]) / "输出/资产包工作区/Current/PAISHU-Codex-Current.zip"
++    if archive.resolve() != archive or archive.is_symlink() or not archive.is_file():
++        raise QueueError("v3 rebuilt Current ZIP unavailable")
++    forbidden_hashes = {row["sha256"] for side in ("portable_entries", "live_entries") for row in value["after"][side] if row["kind"] == "file" and protected_memory_path(row["path"])}
++    expected = "PAISHU-Codex-Current/" + CURRENT_MEMORY_NOTE
++    seen = set(); memory_members = []
++    with zipfile.ZipFile(archive) as bundle:
++        for item in bundle.infolist():
++            name = item.filename
++            parts = name.rstrip("/").split("/")
++            if name in seen or "\\" in name or any(part in {"", ".", ".."} for part in parts) or parts[0] != "PAISHU-Codex-Current" or stat.S_ISLNK(item.external_attr >> 16):
++                raise QueueError("v3 unsafe or duplicate package member")
++            seen.add(name)
++            if item.is_dir():
++                continue
++            payload = bundle.read(item)
++            if parts[-1] in {"MEMORY.md", "memory_summary.md", "raw_memories.md"} or "rollout_summaries" in parts or sha256_bytes(payload) in forbidden_hashes:
++                raise QueueError("v3 protected memory history in package, including relocated copies")
++            for index in range(len(parts) - 1):
++                if parts[index:index + 2] == [".codex", "memories"]:
++                    memory_members.append(name)
++            if name == expected and (sha256_bytes(payload) != value["profile_binding"]["note_sha256"] or len(payload) != value["profile_binding"]["note_size"]):
++                raise QueueError("v3 Current note bytes drift")
++    if memory_members != [expected]:
++        raise QueueError("v3 package must carry exactly the one approved memory note")
++    return {"zip_sha256": sha256_file(archive), "memory_members": memory_members, "all_members_checked": len(seen), "protected_history_absent": True}
++
++
++def current_build_invocation(queue_path: Path, expected_prestate_file: Path) -> dict[str, Any]:
++    """Read-only extraction for the external A4 owner; no claim, write or launch."""
++    queue = load_queue(queue_path)
++    task_id = "VERIFY-BUILD-CURRENT-PACKAGE"
++    record = queue.get("tasks", {}).get(task_id, {})
++    approval = record.get("approval")
++    settlement = queue.get("tasks", {}).get("VERIFY-POST-FRESH-MEMORY-SETTLEMENT", {})
++    value = (settlement.get("result") or {}).get("memory_settlement")
++    project = Path(queue["project_root"])
++    if queue.get("current_stage") != "VERIFY" or record.get("status") != "RUNNING" or record.get("lease") is None or record.get("definition", {}).get("action_class") != "A4":
++        raise QueueError("Current invocation requires an already RUNNING A4 build task")
++    if not isinstance(approval, dict) or approval.get("decision") != "approved" or approval.get("task_id") != task_id:
++        raise QueueError("Current invocation requires its existing approved build binding")
++    for key in ("queue_id", "catalog_sha256", "target_mode", "plan_digest", "target_bindings_digest"):
++        if approval.get(key) != queue.get(key):
++            raise QueueError("Current invocation approval lineage drift")
++    validate_remediation_approval_engine_binding(approval, queue)
++    if settlement.get("status") != "SUCCEEDED" or not isinstance(value, dict) or value.get("schema_version") not in {FRESH_MEMORY_SETTLEMENT_SCHEMA_V2, FRESH_MEMORY_SETTLEMENT_SCHEMA_V3}:
++        raise QueueError("Current invocation requires existing successful v2/v3 settlement")
++    targets = [str(project / relative) for relative in CURRENT_PACKAGE_TARGETS]
++    prehashes = approval.get("current_pre_hashes")
++    if approval.get("target_realpaths") != targets or not isinstance(prehashes, dict) or set(prehashes) != set(targets):
++        raise QueueError("Current invocation requires the approved exact six prehashes")
++    if any(not isinstance(value, str) or (value != "missing" and SHA256.fullmatch(value) is None) for value in prehashes.values()):
++        raise QueueError("Current invocation approved prehash invalid")
++    if not expected_prestate_file.is_absolute() or expected_prestate_file.resolve() != expected_prestate_file or expected_prestate_file.exists() or not expected_prestate_file.parent.is_dir() or project in expected_prestate_file.parents:
++        raise QueueError("Current invocation requires an absent external temporary map path")
++    return {"schema_version": "paishu-ceo-agent/current-build-invocation-v1", "queue_id": queue["queue_id"],
++            "queue_revision": queue["revision"], "expected_prestate": dict(prehashes),
++            "argv": [sys.executable, "-B", str(project / "scripts/build_current_package.py"), "--expected-prestate", str(expected_prestate_file)],
++            "mutation_authority": False, "execute_performed": False,
++            "next_owner_action": "Write exactly expected_prestate to the external temporary map and invoke argv only under existing platform permission; never recapture target hashes as authorization."}
++
++
++def current_profile_exit_gate(queue_path: Path, project: Path) -> dict[str, Any]:
++    queue = load_queue(queue_path)
++    record = queue.get("tasks", {}).get("VERIFY-RUNTIME-PARITY", {})
++    settlement = queue.get("tasks", {}).get("VERIFY-POST-FRESH-MEMORY-SETTLEMENT", {})
++    value = (settlement.get("result") or {}).get("memory_settlement")
++    build = queue.get("tasks", {}).get("VERIFY-BUILD-CURRENT-PACKAGE", {})
++    if queue.get("project_root") != str(project) or queue.get("current_stage") != "VERIFY" or record.get("status") != "RUNNING" or record.get("lease") is None or settlement.get("status") != "SUCCEEDED" or build.get("status") != "SUCCEEDED" or not isinstance(value, dict) or value.get("schema_version") != FRESH_MEMORY_SETTLEMENT_SCHEMA_V3:
++        raise QueueError("explicit Current profile requires the active post-build VERIFY task")
++    package = validate_current_profile_zip(queue, value)
++    return {"scope": "current-profile-v3", "raw_memory_parity": value["after"]["raw_memory_parity"], "raw_memory_diff": value["after"]["raw_diff"], "raw_difference_count": value["after"]["raw_difference_count"], "raw_diff_sha256": value["after"]["raw_diff_sha256"], "actor_attribution": "unknown", "package": package, "memory_mutation_authority": False}
++
++
+ if __name__ == "__main__":
+     raise SystemExit(main())
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py
+@@ -2684,5 +2684,153 @@
+         queue,_,_,_,_=self.setup_adoption();omitted=queue["tasks"]["REMEDIATE-FINDING-G05-SCOPE-B"];self.assertEqual(omitted["status"],"SKIPPED");self.assertIsNone(omitted["approval"]);helper=PrebindingFindingScopeRegression("test_default_still_requires_all_actionable_findings");self.assertEqual(set(QUEUE.selected_actionable_finding_records(helper.queue())),set(helper.IDS))
+ 
+ 
++class CurrentProfileMemoryV3Tests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.project = Path(self.temp.name).resolve()
++        self.portable = self.project / "portable-runtime/.codex/memories"
++        self.live = self.project / "live/memories"
++        for root in (self.portable, self.live):
++            (root / "extensions/ad_hoc/notes").mkdir(parents=True)
++            (root / "extensions/ad_hoc/notes/approved.md").write_text("governed note\n")
++        (self.portable / "MEMORY.md").write_text("portable aggregate bytes\n")
++        (self.live / "MEMORY.md").write_text("live aggregate bytes\n")
++        self.env = mock.patch.dict(os.environ, {"CODEX_HOME": str(self.live.parent)})
++        self.env.start(); self.addCleanup(self.env.stop)
++        source_project = AGENT.parents[3]
++        for relative in ("scripts/current_package_contract.py", "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json", "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"):
++            target = self.project / relative; target.parent.mkdir(parents=True, exist_ok=True)
++            source = Path(os.environ["PAISHU_CURRENT_PROFILE_TEST_SOURCE"]) if relative == "scripts/current_package_contract.py" and os.environ.get("PAISHU_CURRENT_PROFILE_TEST_SOURCE") else source_project / relative
++            shutil.copy2(source, target)
++        self.queue = {"project_root": str(self.project)}
++        self.snapshot = QUEUE.current_profile_memory_snapshot(self.queue)
++        self.value = {"schema_version": QUEUE.FRESH_MEMORY_SETTLEMENT_SCHEMA_V3,
++            "agent_runtime_mutation": False, "observed_changes": False, "actor_attribution": "unknown",
++            "before": self.snapshot, "after": self.snapshot, "settlement_status": "current_profile_ready",
++            "successor_required": False, "durable_memory_union_authorized": False,
++            "audit_evidence_refs": ["before-proof", "after-proof"],
++            "profile_binding": QUEUE.current_memory_profile_binding(self.project)}
++
++    def write_zip(self, extra=None):
++        import zipfile
++        namespace = {"__name__": "profile_for_test"}
++        exec((self.project / "scripts/current_package_contract.py").read_text(), namespace)
++        runtime = json.loads((self.project / "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json").read_text())
++        note = namespace["render_condensed_runtime_memory"](runtime)
++        archive = self.project / "输出/资产包工作区/Current/PAISHU-Codex-Current.zip"
++        archive.parent.mkdir(parents=True, exist_ok=True)
++        with zipfile.ZipFile(archive, "w") as bundle:
++            bundle.writestr("PAISHU-Codex-Current/" + QUEUE.CURRENT_MEMORY_NOTE, note)
++            for name, content in extra or []:
++                bundle.writestr("PAISHU-Codex-Current/" + name, content)
++        return archive
++
++    def test_v3_preserves_raw_drift_and_unknown_actor_without_memory_mutation(self):
++        before = {p: p.read_bytes() for root in (self.portable, self.live) for p in root.rglob("*") if p.is_file()}
++        QUEUE.validate_fresh_memory_settlement(self.value, "SUCCEEDED")
++        QUEUE.validate_current_settlement_snapshot(self.queue, self.value, "SUCCEEDED")
++        self.assertFalse(self.value["after"]["raw_memory_parity"])
++        self.assertEqual(self.value["after"]["raw_difference_count"], 1)
++        self.assertEqual(self.value["actor_attribution"], "unknown")
++        self.assertEqual(before, {p: p.read_bytes() for root in (self.portable, self.live) for p in root.rglob("*") if p.is_file()})
++
++    def test_v3_note_change_delete_and_new_unknown_diff_rejected(self):
++        for operation in ("change", "delete", "unknown"):
++            target = self.live / ("unknown.md" if operation == "unknown" else "extensions/ad_hoc/notes/approved.md")
++            original = target.read_bytes() if target.exists() else None
++            if operation == "delete": target.unlink()
++            else: target.write_text("changed\n")
++            with self.assertRaises(QUEUE.QueueError): QUEUE.validate_current_settlement_snapshot(self.queue, self.value, "SUCCEEDED")
++            if original is None: target.unlink()
++            else: target.write_bytes(original)
++
++    def test_v3_same_note_change_on_both_sides_still_requires_new_evidence(self):
++        for root in (self.portable, self.live): (root / "extensions/ad_hoc/notes/approved.md").write_text("both changed\n")
++        current = QUEUE.current_profile_memory_snapshot(self.queue)
++        changed = dict(self.value, after=current, observed_changes=True)
++        with self.assertRaisesRegex(QUEUE.QueueError, "non-protected"): QUEUE.validate_fresh_memory_settlement(changed, "SUCCEEDED")
++
++    def test_v3_symlink_and_parent_symlink_rejected(self):
++        path = self.live / "rollout_summaries"; path.symlink_to(self.portable, target_is_directory=True)
++        with self.assertRaises(QUEUE.QueueError): QUEUE.current_profile_memory_snapshot(self.queue)
++        path.unlink(); alias = self.project / "alias"; alias.symlink_to(self.live.parent, target_is_directory=True)
++        with mock.patch.dict(os.environ, {"CODEX_HOME": str(alias)}), self.assertRaises(QUEUE.QueueError): QUEUE.current_profile_memory_snapshot(self.queue)
++
++    def test_v3_raw_count_zero_or_omitted_line_is_rejected(self):
++        import copy
++        for rewrite_hash in (False, True):
++            value = copy.deepcopy(self.value)
++            for name in ("before", "after"):
++                value[name]["raw_diff"] = []; value[name]["raw_difference_count"] = 0
++                if rewrite_hash: value[name]["raw_diff_sha256"] = QUEUE.sha256_bytes(QUEUE.canonical_json([]))
++            with self.assertRaises(QUEUE.QueueError): QUEUE.validate_fresh_memory_settlement(value, "SUCCEEDED")
++
++    def test_v3_before_build_ignores_missing_or_stale_old_zip(self):
++        QUEUE.validate_current_profile_live_binding(self.queue, self.value)
++        archive = self.write_zip([("nested/MEMORY.md", "old history")])
++        QUEUE.validate_current_profile_live_binding(self.queue, self.value)
++        with self.assertRaises(QUEUE.QueueError): QUEUE.validate_current_profile_zip(self.queue, self.value)
++        self.assertTrue(archive.exists())
++
++    def test_v3_after_build_checks_exact_current_member_and_relocated_history(self):
++        self.write_zip(); self.assertEqual(QUEUE.validate_current_profile_zip(self.queue, self.value)["memory_members"], ["PAISHU-Codex-Current/" + QUEUE.CURRENT_MEMORY_NOTE])
++        for extra in [[("nested/MEMORY.md", "history")], [("other/copied-data.txt", (self.live / "MEMORY.md").read_bytes())], [("other/rollout_summaries/a.md", "history")], [("portable-runtime/.codex/memories/extra.md", "history")], [("nested/.codex/memories/CURRENT_PACKAGE_RUNTIME.md", "forged")]]:
++            self.write_zip(extra)
++            with self.assertRaises(QUEUE.QueueError): QUEUE.validate_current_profile_zip(self.queue, self.value)
++
++    def test_v3_profile_code_or_manifest_drift_rejected(self):
++        for relative in ("scripts/current_package_contract.py", "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json"):
++            path = self.project / relative; original = path.read_bytes(); path.write_bytes(original + b"\n")
++            with self.assertRaises(QUEUE.QueueError): QUEUE.validate_current_profile_live_binding(self.queue, self.value)
++            path.write_bytes(original)
++
++    def test_v3_host_attribution_and_union_authorization_rejected(self):
++        for field, value in [("actor_attribution", "Host"), ("durable_memory_union_authorized", True), ("agent_runtime_mutation", True)]:
++            with self.assertRaises(QUEUE.QueueError): QUEUE.validate_fresh_memory_settlement(dict(self.value, **{field: value}), "SUCCEEDED")
++
++    def test_v3_explicit_runtime_gate_requires_actual_running_queue(self):
++        queue = dict(self.queue, current_stage="VERIFY", tasks={})
++        path = self.project / "queue.json"
++        with mock.patch.object(QUEUE, "load_queue", return_value=queue), self.assertRaises(QUEUE.QueueError): QUEUE.current_profile_exit_gate(path, self.project)
++
++    def test_v3_default_handler_unchanged_and_explicit_v3_adds_only_bound_flag(self):
++        queue = {"project_root": str(self.project), "tasks": {"VERIFY-RUNTIME-PARITY": {"definition": {"kind": "command", "handler": "audit-portable-runtime"}}}}
++        raw = QUEUE.handler_argv(queue, "VERIFY-RUNTIME-PARITY")
++        self.assertNotIn("--current-memory-profile-queue", raw)
++        queue["tasks"]["VERIFY-POST-FRESH-MEMORY-SETTLEMENT"] = {"result": {"memory_settlement": self.value}}
++        path = self.project / "queue.json"
++        self.assertEqual(QUEUE.handler_argv(queue, "VERIFY-RUNTIME-PARITY", path), raw + ["--current-memory-profile-queue", str(path)])
++        with self.assertRaises(QUEUE.QueueError): QUEUE.handler_argv(queue, "VERIFY-RUNTIME-PARITY")
++
++    def build_fixture(self, schema):
++        targets = [str(self.project / rel) for rel in QUEUE.CURRENT_PACKAGE_TARGETS]
++        queue = dict(self.queue, current_stage="VERIFY", revision=50, queue_id="q", catalog_sha256="catalog", target_mode="REMEDIATE", plan_digest="plan", target_bindings_digest="bindings")
++        approval = {key: queue[key] for key in ("queue_id", "catalog_sha256", "target_mode", "plan_digest", "target_bindings_digest")}
++        approval.update(decision="approved", task_id="VERIFY-BUILD-CURRENT-PACKAGE", target_realpaths=targets, current_pre_hashes={p: "missing" for p in targets})
++        queue["tasks"] = {"VERIFY-BUILD-CURRENT-PACKAGE": {"status": "RUNNING", "lease": {"token": "fixture"}, "definition": {"action_class": "A4"}, "approval": approval}, "VERIFY-POST-FRESH-MEMORY-SETTLEMENT": {"status": "SUCCEEDED", "result": {"memory_settlement": {"schema_version": schema}}}}
++        return queue
++
++    def test_current_build_helper_returns_approved_map_without_recapturing(self):
++        for schema in (QUEUE.FRESH_MEMORY_SETTLEMENT_SCHEMA_V2, QUEUE.FRESH_MEMORY_SETTLEMENT_SCHEMA_V3):
++            queue = self.build_fixture(schema)
++            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(QUEUE, "load_queue", return_value=queue), mock.patch.object(QUEUE, "sha256_path", side_effect=AssertionError("must not recapture authorization")):
++                target = Path(tmp).resolve() / "approved-map.json"
++                result = QUEUE.current_build_invocation(self.project / "queue.json", target)
++                self.assertEqual(result["expected_prestate"], queue["tasks"]["VERIFY-BUILD-CURRENT-PACKAGE"]["approval"]["current_pre_hashes"])
++                self.assertEqual(result["argv"][-2:], ["--expected-prestate", str(target)])
++                self.assertFalse(target.exists()); self.assertFalse(result["execute_performed"])
++
++    def test_current_build_helper_rejects_missing_map_and_nonrunning_task(self):
++        for change in ("missing_map", "not_running", "not_approved"):
++            queue = self.build_fixture(QUEUE.FRESH_MEMORY_SETTLEMENT_SCHEMA_V3)
++            record = queue["tasks"]["VERIFY-BUILD-CURRENT-PACKAGE"]
++            if change == "missing_map": record["approval"]["current_pre_hashes"] = {}
++            elif change == "not_running": record["status"] = "READY"
++            else: record["approval"]["decision"] = "not_applicable"
++            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(QUEUE, "load_queue", return_value=queue), self.assertRaises(QUEUE.QueueError):
++                QUEUE.current_build_invocation(self.project / "queue.json", Path(tmp).resolve() / "map.json")
++
++
+ if __name__ == "__main__":
+     unittest.main()
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md
+@@ -729,4 +729,17 @@
+ - Portable/Live resources are byte-identical and the full Current release gate
+   requires the queue assets and tests.
+ 
+-<!-- PAISHU_META updated_at=2026-08-22T00:00+08:00 last_verified_at=2026-08-22T00:00+08:00 authority_scope=candidate source_hash=pending freshness_status=candidate supersedes=none -->
++
++## Explicit Current memory settlement v3
++
++V1/V2 retain strict raw Portable/Live parity and historical evidence semantics. V3 is an explicitly selected Current delivery scope. It never sets raw memory parity to true when drift exists; it carries full canonical diff lines, count and hash plus complete named before/after inventories. Only the three root aggregate files MEMORY.md, memory_summary.md, raw_memories.md, rollout_summaries/** and memory skills/** are protected read-only history. Every other path, including governed notes, must match across both roots and before/after. Unknown sources remain unknown; observed_changes is not Host attribution. Symlinks and special files fail closed.
++
++The v3 pre-build gate binds reviewed Current profile code and its source/runtime manifests and proves the rendered single CURRENT_PACKAGE_RUNTIME.md input; it does not require an old Current ZIP to be fresh or even present. Build completion revalidates current inventories and every actual rebuilt ZIP member, rejecting additional memory members, protected names/paths and exact protected-content copies under relocated names. Freshness/checksum and other release gates remain separate requirements.
++
++Only the active post-build VERIFY-RUNTIME-PARITY task with a successful v3 settlement may use --current-memory-profile-queue. Default audit_portable_runtime output/ok/exit retain raw diagnostics. The explicit mode reports raw_audit_ok and raw_memory_parity unchanged, and an explicitly named current_profile_ok/exit_contract; every non-memory audit gate remains mandatory. It confers no union, Live, Current build, memory or cleanup mutation authority.
++
++Compatible-engine admission adds only the separately verified 5ecb37364e71c9a550032ca2d8aa070d60642c3f2f842801c3873eba373e3798 predecessor. Existing exact authorization, revision, queue SHA, pre-binding, no-approval/no-lease and single-use guards remain unchanged; no historical approval is rewritten.
++
++The read-only `current_build_invocation` helper accepts only an already RUNNING approved A4 build task, extracts its exact six `current_pre_hashes` unchanged, and returns external-owner argv with `--expected-prestate`. It never recaptures authorization hashes, writes the map, claims a task or launches the builder. Existing successful v2 and explicit v3 settlements are supported; missing maps reject.
++
++<!-- PAISHU_META updated_at=2026-09-05T11:46:27+08:00 last_verified_at=2026-09-05T11:46:27+08:00 authority_scope=portable source_hash=sha256:2d8e4ce3ec771facddb9369b0d71a78f0ed5f35814f726640af4f3b0e1382383 freshness_status=current supersedes=none -->
+--- a/scripts/audit_portable_runtime.py
++++ b/scripts/audit_portable_runtime.py
+@@ -1,6 +1,8 @@
+ from __future__ import annotations
+ 
+ import json
++import argparse
++import importlib.util
+ import hashlib
+ import re
+ import subprocess
+@@ -810,6 +812,9 @@
+ 
+ 
+ def main() -> None:
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--current-memory-profile-queue", type=Path)
++    args = parser.parse_args()
+     portable_system_root = PORTABLE_CODEX_SKILLS / ".system"
+     portable_system_entries = sorted(
+         str(path.relative_to(PORTABLE_CODEX_SKILLS))
+@@ -1396,8 +1401,48 @@
+             if key != "missing_prompt_files"
+         )
+     )
++    exit_ok = result["ok"]
++    if args.current_memory_profile_queue is not None:
++        spec = importlib.util.spec_from_file_location("current_profile_queue_gate", PORTABLE_CEO_AGENT / "scripts/task_queue.py")
++        engine = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(engine)
++        profile = engine.current_profile_exit_gate(args.current_memory_profile_queue, PROJECT)
++        non_memory_ok = bool(
++            result.get("managed_system_boundary", {}).get("ok") is True
++            and not any(lines for name, lines in result.get("diffs", {}).items() if name != "codex_memories")
++            and not validation.get("validator_failures")
++            and not validation.get("frontmatter_errors")
++            and not validation.get("duplicate_frontmatter_names")
++            and result.get("agent_skill_validation", {}).get("ok") is True
++            and result.get("custom_agent_validation", {}).get("ok") is True
++            and result.get("vendor_agent_routing", {}).get("ok") is True
++            and not routing_state.get("missing_routed_skills")
++            and not routing_state.get("unassigned_skills")
++            and not routing_state.get("duplicate_compatibility_mappings")
++            and not routing_state.get("unknown_compatibility_mappings")
++            and routing_state.get("compatibility_index_complete") is True
++            and routing_state.get("active_route") == ACTIVE_SOURCE_ROUTE
++            and routing_state.get("active_route_count") == 1
++            and routing_state.get("active_route_ok") is True
++            and routing_state.get("legacy_compatibility_groups_ok") is True
++            and routing_state.get("legacy_groups_are_not_routes") is True
++            and result.get("role_activation_contract", {}).get("ok") is True
++            and not result.get("sensitive_content_hits")
++            and bool(prompt_state)
++            and not prompt_state.get("missing_prompt_files")
++            and all(
++                value is True
++                for key, value in prompt_state.items()
++                if key != "missing_prompt_files"
++            )
++        )
++        result["raw_audit_ok"] = result["ok"]
++        result["current_profile"] = profile
++        result["current_profile_ok"] = bool(non_memory_ok)
++        result["exit_contract"] = "explicit-current-profile-v3"
++        exit_ok = result["current_profile_ok"]
+     print(json.dumps(result, ensure_ascii=False, indent=2))
+-    if result["ok"] is not True:
++    if exit_ok is not True:
+         raise SystemExit(1)
+ 
+ 

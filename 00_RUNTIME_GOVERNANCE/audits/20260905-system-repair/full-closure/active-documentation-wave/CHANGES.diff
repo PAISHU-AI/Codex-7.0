@@ -1,0 +1,229 @@
+--- README.md
++++ candidate/README.md
+@@ -136,6 +136,8 @@
+ 
+ ## Current Full Administrator Package
+ 
++Current and workspace restore are scoped to code, Skills, custom Agents, Agent Skills and the active runtime prompt. Host `$HOME/.codex/memories` is observe-only: it is not created, copied or overwritten, even when absent. `CURRENT_PACKAGE_RUNTIME.md` remains a package-only read-only note; `memory_restored=false` is not full memory acceptance. Do not redirect the note into the platform’s append interface or propagate project-private facts into global memory.
++
+ Current full administrator package name:
+ 
+ ```text
+@@ -144,8 +146,10 @@
+ 
+ Build it with:
+ 
++`PAISHU_APPROVED_CURRENT_PRESTATE` must point to a JSON object exported unchanged from the approved Queue build task’s `current_pre_hashes`: exactly six absolute Current target paths mapped to raw SHA256 or `missing`. The caller independently validates Queue/plan approval and host/platform permission. Do not generate approval by snapshotting the current surface; the builder compares the approved map before staging and before publication.
++
+ ```bash
+-python3 scripts/build_current_package.py
++python3 scripts/build_current_package.py --expected-prestate "$PAISHU_APPROVED_CURRENT_PRESTATE"
+ ```
+ 
+-For the separate sanitized colleague derivative under `输出/资产包工作区/colleague/`, use `bash scripts/build_colleague_pack.sh`. Lite colleague packages are retired.
++The colleague delivery surfaces are `输出/资产包工作区/Mac/` and `输出/资产包工作区/Win/`. Any colleague rebuild follows its own bounded, authorized workflow; this Current procedure does not build Mac/Win packages.
+--- START_HERE.md
++++ candidate/START_HERE.md
+@@ -71,6 +71,10 @@
+ 
+ ## Boundaries
+ 
++Current and workspace restore are scoped to code, Skills, custom Agents, Agent Skills and the active runtime prompt. Host `$HOME/.codex/memories` is observe-only: it is not created, copied or overwritten, even when absent. `CURRENT_PACKAGE_RUNTIME.md` remains a package-only read-only note; `memory_restored=false` is not full memory acceptance. Do not redirect the note into the platform’s append interface or propagate project-private facts into global memory.
++
++Current rebuilds require the approved exact-six prestate interface documented in `README.md`; a fresh surface snapshot is not approval.
++
+ Do not copy secrets, OAuth tokens, API keys, app login state, plugin caches, browser profiles, Codex-managed `.system` skills, or large external source clones into this workspace.
+ 
+ Large source clones belong outside normal migration packs, under:
+--- RESTORE_ON_NEW_MAC.md
++++ candidate/RESTORE_ON_NEW_MAC.md
+@@ -1,6 +1,6 @@
+ # Restore On New Mac
+ 
+-Read When: Before restoring PAISHU Codex skills, personal custom Agents, memories, and Agent skills on a new computer.
++Read When: Before restoring PAISHU Codex code, Skills, personal custom Agents and Agent Skills while preserving Host memory on a new computer.
+ Owner: Project assistant + Rule Governor.
+ Update Trigger: `portable-runtime/` layout, restore commands, source package names, or re-authentication requirements change.
+ Validation: Run `python3 scripts/audit_portable_runtime.py` after restore and verify Codex loads the expected Skills and custom Agents.
+@@ -46,25 +46,25 @@
+ bash scripts/restore_on_new_mac.sh --apply
+ ```
+ 
+-Apply is an A4 exact-target operation. A plan-bound approval or owner green light
++Apply is an A2 exact-target operation (legacy/internal A4). A plan-bound approval or owner green light
+ does not grant Codex filesystem/tool permission, and platform permission alone
+ does not authorize the plan. Both gates must match the current target paths,
+ pre-hashes, and action before apply may start.
+ 
+-The restore script is union-first and fail-closed. Before any write, it checks all
+-four runtime roots plus the active Runtime prompt. If the target contains a
+-target-only asset, a same-path content/type conflict, or a different active
+-prompt, both `--dry-run` and `--apply` exit nonzero and emit
+-`restore_dry_run_ready=0`; apply additionally emits
+-`restore_aborted_before_mutation=1`. A conflict result is not a successful dry
+-run even though it is expected fail-closed behavior. Review and reconcile those
+-assets through a separately bound plan, then rerun the dry-run.
++The restore script is fail-closed for the three code/Skill/Agent roots and the
++active Runtime prompt. Target-only or conflicting code assets and a different
++active prompt remain blocking findings requiring a separately bound review.
++Host memory is observed before and after the operation; it is never reconciled,
++created or copied. Existing Host memory conflicts do not trigger an overwrite.
++A changed memory observation causes failure without assigning the change to a
++particular writer.
+ 
+-Do not use a raw `cp -R`, `rm -rf`, or `rsync --delete` replacement. On a clean
+-or already identical target, the script performs non-deleting copies, preserves
+-the target machine's Codex-managed `.system` skills, and excludes repository-local
+-memory `.git` metadata. It does not create a rollback backup because it does not
+-delete or overwrite an unresolved target asset.
++Current and workspace restore are scoped to code, Skills, custom Agents, Agent Skills and the active runtime prompt. Host `$HOME/.codex/memories` is observe-only: it is not created, copied or overwritten, even when absent. `CURRENT_PACKAGE_RUNTIME.md` remains a package-only read-only note; `memory_restored=false` is not full memory acceptance. Do not redirect the note into the platform’s append interface or propagate project-private facts into global memory.
++
++Successful code restore reports `restore_scope=code-skills-agents-runtime-prompt`,
++`memory_restored=false` and `host_memory_unchanged=true`. A ready dry-run does not
++supply the separately required A2 approval or platform permission. The target
++machine's Codex-managed `.system` remains intact.
+ 
+ ## Re-Authenticate
+ 
+@@ -83,21 +83,19 @@
+ python3 scripts/audit_portable_runtime.py
+ python3 scripts/clean_after_delivery.py
+ bash scripts/final_release_check.sh
+-bash scripts/verify_restored_runtime.sh --union-first-guard-only
++bash scripts/verify_restored_runtime.sh --portable-authority-guard-only
+ bash scripts/verify_restored_runtime.sh
+ ```
+ 
+-The focused guard must prove in an isolated temporary HOME that a target-only
+-memory sentinel blocks apply and remains unchanged. The full verifier always
+-runs that isolated union-first guard and the durable-memory executor regression,
+-then runs a real `restore_on_new_mac.sh --dry-run` against the current HOME before
+-the remaining runtime checks. `--union-first-guard-only` stops before the real
+-HOME readiness check and is not a substitute for the full verifier or a release
+-gate. A real-HOME conflict therefore leaves verification nonzero with
+-`restore_dry_run_ready=0` until the conflict is reviewed.
++The focused guard proves in isolated temporary HOME directories that code,
++Skills, Agents and prompt restore correctly while an existing memory sentinel
++remains unchanged and an absent memories directory stays absent. The full
++verifier reports code-domain verification and memory observations separately.
++The guard-only mode does not verify real-HOME readiness or grant permission to
++write memory; full memory acceptance remains a separate manual check.
+ 
+ The full audit must report zero missing routed skills, zero frontmatter errors,
+-zero duplicate skill names, and no live/portable diff. Read current counts from
++zero duplicate skill names, and no code/Skill/Agent live/portable diff. Memory differences remain separately reported and must not be relabeled as full restoration. Read current counts from
+ `00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json`; do not rely on
+ a fixed historical count. Do not claim restore, fresh-session discovery, Current
+ freshness, or release acceptance until their separate final checks complete.
+--- AGENTS.md
++++ candidate/AGENTS.md
+@@ -71,6 +71,10 @@
+ Do not treat the portable runtime as the live runtime. `portable-runtime/.codex/skills/` is the sole canonical skill authority and `portable-runtime/.codex/agents/` is the canonical personal custom-Agent authority after verified promotion and cleanup; their home-directory counterparts are synchronized execution mirrors. A custom Agent TOML is an Agent identity/configuration layer, not a Skill, route, `AGENTS.md`, Plugin, MCP server, or automation.
+ 
+ ## PAISHU Authority And Management Model
++
++Current and workspace restore are scoped to code, Skills, custom Agents, Agent Skills and the active runtime prompt. Host `$HOME/.codex/memories` is observe-only: it is not created, copied or overwritten, even when absent. `CURRENT_PACKAGE_RUNTIME.md` remains a package-only read-only note; `memory_restored=false` is not full memory acceptance. Do not redirect the note into the platform’s append interface or propagate project-private facts into global memory.
++
++Current builds require `--expected-prestate` bound to the already-approved Queue `current_pre_hashes` for exactly six targets, plus independent platform permission. Startup snapshots never create approval. Portable memory ownership does not grant a direct Host-memory restore or overwrite permission.
+ 
+ Portable Runtime is the non-rival canonical authority for source truth: it owns
+ the verified definitions of Skills, Custom Agents, memories, and runtime rules.
+--- docs/release/V6.0_HARDENING.md
++++ candidate/docs/release/V6.0_HARDENING.md
+@@ -69,9 +69,10 @@
+ - CLI-looking introspection is not automatically read-only. Before passing
+   `--help`, `--version`, or another diagnostic flag to a write-capable script,
+   inspect its argument parser or use a separately proven read-only validator.
+-  `build_current_package.py` currently runs its normal build path regardless of
+-  `--help`; invoking it therefore remains an A2 Current mutation and must occur
+-  only through the bound build task.
++  The current `build_current_package.py` parser handles `--help` without a build
++  and requires `--expected-prestate` for execution; missing or unknown arguments
++  are rejected. A real build remains an A2 Current mutation and must occur only
++  through the approved build task with independent platform permission.
+ 
+ ## VERIFY And Current Ordering
+ 
+@@ -128,6 +129,8 @@
+ 
+ Run from the project root:
+ 
++`PAISHU_APPROVED_CURRENT_PRESTATE` must point to a JSON object exported unchanged from the approved Queue build task’s `current_pre_hashes`: exactly six absolute Current target paths mapped to raw SHA256 or `missing`. The caller independently validates Queue/plan approval and host/platform permission. Do not generate approval by snapshotting the current surface; the builder compares the approved map before staging and before publication.
++
+ ```bash
+ python3 scripts/audit_runtime_version_contract.py
+ python3 -B scripts/validate_app_delivery_contracts.py
+@@ -136,7 +139,7 @@
+ python3 -B scripts/validate_paishu_ceo_agent.py
+ python3 -B scripts/validate_paishu_cleaner_agent.py
+ python3 scripts/audit_portable_runtime.py
+-python3 scripts/build_current_package.py
++python3 scripts/build_current_package.py --expected-prestate "$PAISHU_APPROVED_CURRENT_PRESTATE"
+ bash scripts/verify_restored_runtime.sh
+ python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current
+ bash scripts/verify_colleague_pack_checksum.sh PAISHU-Codex-Current.SHA256.txt
+--- docs/V6.0_BILINGUAL_USER_MANUAL.md
++++ candidate/docs/V6.0_BILINGUAL_USER_MANUAL.md
+@@ -81,6 +81,8 @@
+ 
+ Run from the workspace root. These commands provide evidence; they do not replace the governed queue order or manufacture A1/A2 authorization or platform permission. The release order is: validate the isolated candidate, approved Portable apply, strict post-audit, separately authorized Live parity, fresh-session discovery, post-fresh memory settlement, Current rebuild, then Current-dependent parity/restore/freshness/checksum/release.
+ 
++`PAISHU_APPROVED_CURRENT_PRESTATE` must point to a JSON object exported unchanged from the approved Queue build task’s `current_pre_hashes`: exactly six absolute Current target paths mapped to raw SHA256 or `missing`. The caller independently validates Queue/plan approval and host/platform permission. Do not generate approval by snapshotting the current surface; the builder compares the approved map before staging and before publication.
++
+ ```bash
+ python3 -m unittest \
+   tests/test_single_route_model.py \
+@@ -92,7 +94,7 @@
+ python3 -B scripts/validate_paishu_ceo_agent.py
+ python3 -B scripts/validate_paishu_cleaner_agent.py
+ bash scripts/final_release_check.sh --source-only
+-python3 scripts/build_current_package.py
++python3 scripts/build_current_package.py --expected-prestate "$PAISHU_APPROVED_CURRENT_PRESTATE"
+ bash scripts/verify_colleague_pack_checksum.sh PAISHU-Codex-Current.SHA256.txt
+ python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current
+ bash scripts/final_release_check.sh --package PAISHU-Codex-Current
+@@ -138,9 +140,9 @@
+ bash scripts/verify_restored_runtime.sh
+ ```
+ 
+-中文：恢复会覆盖目标机的用户管理运行时，不会保留回退备份；目标机自身的 `.system` 保持不变。
++中文：恢复只处理已获授权的代码、Skills、Agents 和 runtime prompt；目标机 `.system` 保持不变。Host memory 只读观察，缺失时也不创建，包内 note 不安装到 Host。
+ 
+-English: Restore replaces target user-managed runtime assets without creating a rollback backup; the target machine's own `.system` remains intact.
++Current and workspace restore are scoped to code, Skills, custom Agents, Agent Skills and the active runtime prompt. Host `$HOME/.codex/memories` is observe-only: it is not created, copied or overwritten, even when absent. `CURRENT_PACKAGE_RUNTIME.md` remains a package-only read-only note; `memory_restored=false` is not full memory acceptance. Do not redirect the note into the platform’s append interface or propagate project-private facts into global memory.
+ 
+ ## 6. Canonical Portable Runtime Rules / 便携主源规则
+ 
+@@ -159,7 +161,7 @@
+ 
+ After a verified replacement, superseded packages, archives, backups, staging material, obsolete reports, and obsolete delivery notes may be dispositioned only through the applicable governed owner flow. Cleanup classification belongs to `paishu-cleaner-agent`; actual deletion still requires exact approval, platform permission, and proven engine capability. Do not use closeout as a deletion shortcut.
+ 
+-For durable, non-sensitive delivery knowledge, run the project closeout workflow. It emits only a `mutation_authority=false` staging proposal. A reviewed proposal becomes Portable memory only through a separately compiled, exact-target Portable promotion; Live receives it later only through separately authorized Portable-to-Live mirroring.
++For durable, non-sensitive delivery knowledge, run the project closeout workflow. It emits only a `mutation_authority=false` staging proposal. A reviewed proposal becomes Portable memory only through a separately compiled, exact-target Portable promotion; this does not authorize direct Host-memory mirroring. Only the platform-supported explicitly requested note-append interface may write a memory update; project-private facts stay project-local.
+ 
+ ```bash
+ scripts/post_delivery_closeout.sh \
+--- skill_system/codex-v5/codex-prompt-v6.0-runtime.md
++++ candidate/skill_system/codex-v5/codex-prompt-v6.0-runtime.md
+@@ -278,7 +278,8 @@
+ 
+ - 准备把本 workspace 迁移到另一台电脑时，包含 `portable-runtime/` 和正常项目文件。
+ - 不要把 secrets、OAuth tokens、app login state、plugin caches、browser profiles 或 API keys 写入 `portable-runtime/`。
+-- 目标电脑恢复时，将 `portable-runtime/.codex/skills` 复制到 `$HOME/.codex/skills`，将 `portable-runtime/.codex/memories` 复制到 `$HOME/.codex/memories`，将 `portable-runtime/.codex/agents` 复制到 `$HOME/.codex/agents`，将 `portable-runtime/.agents/skills` 复制到 `$HOME/.agents/skills`，然后重新验证并重新认证外部服务。
++- 目标电脑恢复时，仅在获批代码恢复范围内将 `portable-runtime/.codex/skills` 恢复到 `$HOME/.codex/skills`、`portable-runtime/.codex/agents` 恢复到 `$HOME/.codex/agents`、`portable-runtime/.agents/skills` 恢复到 `$HOME/.agents/skills`，并验证 active runtime prompt；`portable-runtime/.codex/memories` 不复制到 `$HOME/.codex/memories`。Host memory 始终 observe-only，缺失时不创建；`CURRENT_PACKAGE_RUNTIME.md` 仅保留包内，报告 `memory_restored=false`，不改名写入 notes，不把项目私有事实传播到 global memory。
++- Current 构建必须传入 `--expected-prestate`，由调用者从已批准 Queue 的 `current_pre_hashes` 原样提供 exact-six 绝对目标到 SHA256／`missing` 的映射，并独立满足平台许可；不能用启动时现场快照制造授权。
+ 
+ ## 5. PAISHU 意图与共振检查
+ 
+--- skill_system/codex-v5/codex-prompt-v6.0-full.md
++++ candidate/skill_system/codex-v5/codex-prompt-v6.0-full.md
+@@ -53,7 +53,8 @@
+ - 用户称呼、助手显示名、语气和固定结尾必须从 `communication-style.md` 和 profile 文件读取，不得在 runtime 行为中写死。
+ - 项目本地文件缺失不应阻断低风险工作；报告缺失路径并在安全时继续。
+ - 高风险法律、财务、医疗、合规或当前市场事实必须做实时权威验证。
+-- 迁移包应包含 `portable-runtime/` 中的 skills、memories 和 Agent skills，同时排除 secrets、OAuth tokens、app login state、plugin caches、browser profiles 和 API keys。
++- 迁移内容按获批 profile 提供 `portable-runtime/` 中的 Skills、custom Agents、Agent Skills 和 prompt，同时排除 secrets、OAuth tokens、app login state、plugin caches、browser profiles 和 API keys。Current 与 workspace restore 对 Host memory 使用 observe-only：不创建或复制 `$HOME/.codex/memories`；生成 note 只保留包内，报告 `memory_restored=false`，不挪入 notes，不把项目私有事实传播到 global memory。
++- Current 构建须用 `--expected-prestate` 接收已批准 Queue `current_pre_hashes` 的 exact-six 目标映射，调用者独立验证批准与平台许可；现场快照不能替代批准。
+ - Professional skills、route-index rows、knowledge categories 和 Office / Creative execution layers 默认都是被动路由能力。只有当用户点名、任务意图明确匹配，或更高优先级规则要求时才激活。
+ - Startup user-skill read 和项目 post-delivery closeout 是明确的主动治理钩子；不能泛化为主动执行无关 skills 或 scripts。
+ - Canonical Portable is the highest and only runtime source authority。它只通过 current audit、exact pre-hash、frozen plan、plan-bound 用户侧 A1 动作、独立 host/platform permission、Portable-first apply 与 verification 演进。Live 是用户侧 A2 execution mirror，Current 是用户侧 A2 delivery derivative；两者不能反向覆盖 Portable。当前对用户只使用 A1/A2；当前执行 Queue 通过 `A1 -> legacy/internal A3` 与 `A2 -> legacy/internal A4` 兼容旧内部阶段，但不改写历史证据含义。

@@ -1,0 +1,13 @@
+# Fixture-only recovery proposal adapter
+
+Status: partial / manual_check for production. The bounded fixture prototype and 18 tests are complete. This version categorically rejects production scope and every non-fixture source schema before launching a validator. It accepts only the bundled validator exact byte digest; policy rebinding cannot authorize another executable. The fixture validator is explicitly not a production ledger validator.
+
+Interface: `review(policy_path, externally_frozen_policy_sha256, dry_run=True) -> dict`. It reads actual source, pointer, catalog, registry, engine and historical/poststate fixture bytes; checks regular-file identity, canonical paths and parent symlinks, source mode, pinned hashes and source/task state; invokes captured validator bytes with Python `-I -B -c`; checks complete fixture error enumeration, and rechecks pinned input identity/bytes. Only one of three drift types produces a fixture-only fresh-audit-proposal with STATUS then AUDIT. Old task results, approvals, attempts and leases are not copied.
+
+No publication API exists. `dry_run=False` rejects. The adapter does not create a queue, audit directory, pointer, lock, approval or runtime state. Pointer pre/post checks are optimistic read conditions only: concurrent writers after the final check can invalidate a proposal. There is no multi-writer commit protocol or crash recovery transaction, and this prototype does not claim either. All output is non-executable, mutation_authority=false, approval_authority=false.
+
+Validation: run `python3 -B test_recovery_proposal_adapter.py` in this directory. 18 tests cover the three actual fixture drift proofs, extra/unknown failures, no-error cases, leases/running state, catalog/registry/source/validator drift, pointer mismatch, occupied targets, duplicate IDs, symlink parents, source races, fake/incomplete receipt output, validator crashes, captured-byte execution, arbitrary-validator rebinding and both production rejection paths.
+
+REAL-SOURCE-MANUAL-CHECK.json records fresh read-only strict validation of the three exact old sources. They still fail with their known first errors; all source bytes and prior hashes are unchanged. First-error validation is not exhaustive error isolation. Production remains blocked because a reviewed exhaustive production ledger validator does not exist in this candidate. No fixture validator was run on the real queues.
+
+Next safe action: parent independently reviews this prototype and evaluates whether to commission a separate production strict-verifier design. Do not promote or use this fixture adapter as recovery authority.

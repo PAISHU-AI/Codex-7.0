@@ -1,0 +1,61 @@
+{
+  "exit_code": 0,
+  "before_revision": 116,
+  "after_revision": 119,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "error_class": "validation",
+      "error_code": "MANIFEST14_RECEIPT_PARSE",
+      "exit_code": 1,
+      "handler": "generate-runtime-governance-manifests",
+      "stderr_bytes": 28,
+      "stderr_sha256": "39e4b713dc46e666ebe4ea04e6eb60decccdb53614a7375cce7c6f3229b74abc",
+      "stdout_bytes": 5585,
+      "stdout_sha256": "09ed2d57fe0127b62a3199f8aea6c4584f46c57eaf6283590c2d7d65c2a49dbb"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "REMEDIATE-RUNTIME-MEMORY-SYNC"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "generate-runtime-governance-manifests",
+      "id": "REMEDIATE-REFRESH-MANIFESTS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Regenerate governed Runtime manifests after approved changes"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "FAILED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "REMEDIATE-REFRESH-MANIFESTS"
+    },
+    "status": "FAILED"
+  }
+}

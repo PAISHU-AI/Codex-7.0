@@ -1,0 +1,43 @@
+{
+  "exit_code": 0,
+  "before_revision": 119,
+  "after_revision": 120,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "REMEDIATE-RUNTIME-MEMORY-SYNC"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "generate-runtime-governance-manifests",
+      "id": "REMEDIATE-REFRESH-MANIFESTS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Regenerate governed Runtime manifests after approved changes"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": null,
+    "status": "READY"
+  }
+}

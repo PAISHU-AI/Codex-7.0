@@ -1,0 +1,47 @@
+{
+  "exit_code": 0,
+  "before_revision": 97,
+  "after_revision": 98,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-CLOSEOUT-REPETITION-QUERY"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT-ITERATION-ROUTE",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Route any qualified candidate to the correct existing owner"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "final-audit-run/REPETITION-QUERY.json"
+      ],
+      "iteration_route": "knowledge-only",
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "No repetition-qualified candidate was returned at the unchanged3/2 threshold. Preserve the observed mechanisms and limits as bounded technical evidence; no automatic new Skill, Agent upgrade or provider action.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-CLOSEOUT-ITERATION-ROUTE"
+    },
+    "status": "SUCCEEDED"
+  }
+}

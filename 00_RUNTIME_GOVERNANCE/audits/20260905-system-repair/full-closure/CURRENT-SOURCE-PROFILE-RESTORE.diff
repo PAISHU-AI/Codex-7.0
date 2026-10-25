@@ -1,0 +1,22 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh
++++ 00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/CURRENT-SOURCE-PROFILE-RESTORE-CANDIDATE.sh
+@@ -9,7 +9,7 @@
+ PAISHU_PACKAGE_TRANSFORM_MANIFEST="${PAISHU_PACKAGE_TRANSFORM_MANIFEST:-$PROJECT_ROOT/00_RUNTIME_GOVERNANCE/manifests/current-package-transform-manifest.json}"
+ PAISHU_PACKAGE_TRANSFORM_SHA256="${PAISHU_PACKAGE_TRANSFORM_SHA256:-b86dd5943cf24cacac187594bed23a48539511ba3bc2def9eb1b59008a3cffa6,bd5bc9beadd059166d0eb44b1e5935d4e9a364095c944f7aa1043061b1a40c8b}"
+ PAISHU_PACKAGE_SOURCE_MANIFEST="${PAISHU_PACKAGE_SOURCE_MANIFEST:-$PROJECT_ROOT/00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json}"
+-PAISHU_PACKAGE_SOURCE_SHA256="${PAISHU_PACKAGE_SOURCE_SHA256:-e8f0a1d8cde32bb491acd792c0e5549166cdaf6addb75c6d805325f1c08fb60c}"
++PAISHU_PACKAGE_SOURCE_SHA256="${PAISHU_PACKAGE_SOURCE_SHA256:-ae593f7eb34833e9113a431df78c3d656f433ab5b66b3c2d7c804991560e5625}"
+ export PAISHU_CANONICAL_EMPTY_MANIFEST PAISHU_CANONICAL_EMPTY_SHA256 PAISHU_PACKAGE_TRANSFORM_MANIFEST PAISHU_PACKAGE_TRANSFORM_SHA256 PAISHU_PACKAGE_SOURCE_MANIFEST PAISHU_PACKAGE_SOURCE_SHA256
+ 
+ MODE="dry-run"
+@@ -100,8 +100,8 @@
+ s=os.lstat(manifest)
+ if stat.S_ISLNK(s.st_mode) or not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or stat.S_IMODE(s.st_mode) not in {0o600,0o644} or fh(manifest)!=expected:raise SystemExit("source_manifest_drift")
+ md=strict(manifest.read_text(encoding="utf-8"));rows=md.get("rows")
+-if set(md)!={"schema_version","profile","authority_scope","inventory_digest","rows","supersedes","mutation_authority"} or md.get("schema_version")!="paishu/current-package-source-v1" or md.get("profile")!="current" or md.get("authority_scope")!="package-derived condensed runtime memory source" or md.get("mutation_authority") is not False or md.get("inventory_digest")!="464dc7406e4669f1c85fcc595128ff1ad72de6b7b29448283c6e2067eeb15037" or not isinstance(rows,list) or len(rows)!=1:raise SystemExit("source_manifest_schema")
+-row=rows[0];want={"path":"CURRENT_PACKAGE_RUNTIME.md","type":"file","mode":420,"size":695,"sha256":"a5e30dc608b3fd8355a2641365f86a3b928c272bcb08fe12097e988ae52a336a"}
++if set(md)!={"schema_version","profile","authority_scope","inventory_digest","rows","supersedes","mutation_authority"} or md.get("schema_version")!="paishu/current-package-source-v1" or md.get("profile")!="current" or md.get("authority_scope")!="package-derived condensed runtime memory source" or md.get("mutation_authority") is not False or md.get("inventory_digest")!="5e76037d554ebc92b838aa224d0bc45b625d6d035355e1e65c4a78dc7b346d38" or not isinstance(rows,list) or len(rows)!=1:raise SystemExit("source_manifest_schema")
++row=rows[0];want={"path":"CURRENT_PACKAGE_RUNTIME.md","type":"file","mode":420,"size":695,"sha256":"d819a9e6d1c13c8965a57439083c215922c1ae141c405f4c0f2bd027a9b7b80f"}
+ if row!=want or dig(rows)!=md["inventory_digest"]:raise SystemExit("source_row_drift")
+ p=root/row["path"]
+ package_marker=project/"Current.system-prompt-runtime.md"

@@ -1,0 +1,66 @@
+{
+  "exit_code": 0,
+  "before_revision": 48,
+  "after_revision": 50,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_skill_execution_tiers.py"
+      ],
+      "exit_code": 0,
+      "finding_signal": false,
+      "handler": "audit-skill-execution-tiers",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 154,
+      "stdout_sha256": "bf2d1080164fa88e68d2517397a3a115ecb5ac9beb05cd3a4f7872b448df2f38"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G05",
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-skill-execution-tiers",
+      "id": "AUDIT-SKILL-TIERS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit Skill execution tiers and authority"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-SKILL-TIERS"
+    },
+    "status": "SUCCEEDED"
+  }
+}

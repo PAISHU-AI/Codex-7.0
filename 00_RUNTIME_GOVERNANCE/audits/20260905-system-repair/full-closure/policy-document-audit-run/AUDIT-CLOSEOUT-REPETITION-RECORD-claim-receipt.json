@@ -1,0 +1,40 @@
+{
+  "exit_code": 0,
+  "before_revision": 92,
+  "after_revision": 93,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-CLOSEOUT-FINGERPRINT"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT-REPETITION-RECORD",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Record the redacted AUDIT fingerprint or report storage unavailable"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-05T08:38:01+00:00",
+      "expires_at": "2026-09-05T08:39:01+00:00",
+      "token": "bd1bae4a250c27719a30355440325c19",
+      "worker": "foreground-repetition-recorder"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

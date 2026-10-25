@@ -1,0 +1,63 @@
+{
+  "exit_code": 0,
+  "before_revision": 111,
+  "after_revision": 112,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-PREHASH-CHECK"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-APPLY-BARRIER",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Wait for every generated Finding task to close or remain honestly manual"
+    },
+    "dynamic_depends_on": [
+      "REMEDIATE-FINDING-G12-DELEGATED-EXACT14-FINALIZATION",
+      "REMEDIATE-FINDING-G15-CURRENT-SOURCE-FRESHNESS",
+      "REMEDIATE-FINDING-G08-HOST-MEMORY-AUTHORITY-BOUNDARY",
+      "REMEDIATE-FINDING-G11-PROVIDER-EXECUTION-DISCOVERY",
+      "REMEDIATE-FINDING-G13-PRIVATE-MEMORY-RELEASE-BOUNDARY",
+      "REMEDIATE-FINDING-G06-SEMANTIC-QUALITY-UNMEASURED"
+    ],
+    "lease": {
+      "claimed_at": "2026-09-05T08:40:42+00:00",
+      "expires_at": "2026-09-05T08:43:42+00:00",
+      "token": "0088811c7647d4390859ff159eaac42d",
+      "worker": "foreground-final-auditor"
+    },
+    "result": null,
+    "status": "RUNNING"
+  }
+}

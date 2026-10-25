@@ -1,0 +1,54 @@
+{
+  "exit_code": 0,
+  "before_revision": 25,
+  "after_revision": 26,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "depends_on": [
+        "STATUS-NEXT-TASK"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-PREFLIGHT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Freeze audit scope, authority, inventory boundary, and isolated output"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "FINAL-INTEGRATION-FROZEN-LINEAGE.json",
+        "final-source-integration/APPLY-RECEIPT.json",
+        "final-source-integration/ACTUAL-G09-AUDIT.json"
+      ],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Exact new isolated audit directory is absent, canonical engine/catalog/registry and seven-artifact validator are available. Final source integration is complete; this audit grants no mutation. Preserve raw107 memory and unresolved provider/semantic/privacy findings.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-PREFLIGHT"
+    },
+    "status": "SUCCEEDED"
+  }
+}

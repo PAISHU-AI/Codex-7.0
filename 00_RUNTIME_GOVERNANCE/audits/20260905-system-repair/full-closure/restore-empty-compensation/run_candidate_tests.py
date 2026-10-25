@@ -1,0 +1,3 @@
+from pathlib import Path
+import unittest,sys,os
+root=Path.cwd();out=root/'00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/restore-empty-compensation';mode=sys.argv[1];os.environ['PAISHU_RESTORE_EMPTY_UNDER_TEST']=str(out/mode/'scripts/restore_on_new_mac.sh');p=out/'candidate/tests/test_restore_empty_compensation.py';ns={'__name__':'empty_compensation_tests','__file__':str(root/'tests/test_restore_empty_compensation.py')};exec(compile(p.read_text(),ns['__file__'],'exec'),ns);r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ns['EmptyCompensationTests']));sys.exit(not r.wasSuccessful())

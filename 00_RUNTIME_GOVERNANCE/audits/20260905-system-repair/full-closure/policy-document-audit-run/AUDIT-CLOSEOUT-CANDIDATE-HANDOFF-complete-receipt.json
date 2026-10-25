@@ -1,0 +1,46 @@
+{
+  "exit_code": 0,
+  "before_revision": 99,
+  "after_revision": 100,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "AUDIT"
+      ],
+      "depends_on": [
+        "AUDIT-CLOSEOUT-ITERATION-ROUTE"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-CLOSEOUT-CANDIDATE-HANDOFF",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": false,
+      "stage": "CLOSEOUT",
+      "timeout_seconds": 180,
+      "title": "Create an independent foreground SKILL_FACTORY or EVOLVE_AGENT handoff when qualified"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [
+        "policy-document-audit-run/REPETITION-QUERY.json"
+      ],
+      "outcome": "SKIPPED",
+      "raw_session_content_included": false,
+      "redacted_summary": "No qualified independent candidate and no new foreground task.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "AUDIT-CLOSEOUT-CANDIDATE-HANDOFF"
+    },
+    "status": "SKIPPED"
+  }
+}

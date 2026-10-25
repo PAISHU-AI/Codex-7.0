@@ -1,0 +1,82 @@
+{
+  "schema_version": "paishu-cleaner/high-risk-conditional-delete-plan-v1",
+  "status": "blocked_waiting_authoritative_owner_review_and_capable_executor",
+  "mode": "AUDIT_HIGH_RISK",
+  "run_id": "CLEANER-LIVE-DSSTORE-EXACT2-20260914",
+  "bound_high_risk_plan_sha256": "e18e15ee0a71f50de5f0ba42759e37112afa07d2abe99fccf37f9a200c902e5f",
+  "queue_binding": {
+    "queue_id": "queue-4f2fa1d51d89a07d40abbccd",
+    "revision": 164,
+    "queue_sha256": "9dafc991cf4a875f20b65b5902796d8838b20b2fe7e11cd6bc961905e5fa07ae"
+  },
+  "restore_relation": {
+    "relation": "target-only",
+    "source_only": 0,
+    "conflicting": 0,
+    "evidence_source": "caller-supplied v5 control-plane handoff plus exact Portable counterpart lstat absence"
+  },
+  "targets": [
+    {
+      "candidate_id": "HR-91648C65D5EE7673FFC4",
+      "path": "/Users/hinchamtsang/.codex/skills/.DS_Store",
+      "realpath": "/Users/hinchamtsang/.codex/skills/.DS_Store",
+      "type": "regular_file",
+      "device": 16777234,
+      "inode": 250033892,
+      "mode": 33188,
+      "size": 6148,
+      "mtime_ns": 1788986095007646442,
+      "ctime_ns": 1788986095007646442,
+      "nlink": 1,
+      "lstat_fingerprint_sha256": "0b397e8b1061240c60d7ee98739d1a059289a602a390fb12d70747924197f863",
+      "caller_supplied_content_sha256": "b3dbe9ebe55f5b4345854b0f34565136e7515492e383fd8b81b09ca8aa58fd0d",
+      "portable_counterpart": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/.DS_Store",
+      "portable_counterpart_expected_state": "absent",
+      "open_file_state": "closed_at_audit",
+      "reference_state": "unreferenced_in_bounded_v5_restore_evidence",
+      "secret_state": "not_secret",
+      "hold_state": "not_held",
+      "static_protection_reasons": []
+    },
+    {
+      "candidate_id": "HR-70441C9E998DFBEEBDD2",
+      "path": "/Users/hinchamtsang/.codex/skills/suno-music-master/.DS_Store",
+      "realpath": "/Users/hinchamtsang/.codex/skills/suno-music-master/.DS_Store",
+      "type": "regular_file",
+      "device": 16777234,
+      "inode": 250034218,
+      "mode": 33188,
+      "size": 6148,
+      "mtime_ns": 1788986095003829379,
+      "ctime_ns": 1788986095003829379,
+      "nlink": 1,
+      "lstat_fingerprint_sha256": "96ea6a9ef895e13c26ac1730816ba1968706cc451c59738d7d475c4f4f629d31",
+      "caller_supplied_content_sha256": "424653d68f4180c8271ab90ad6ff6e193fb2ec651fd3cbf3fc8147ab00f2e74a",
+      "portable_counterpart": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/suno-music-master/.DS_Store",
+      "portable_counterpart_expected_state": "absent",
+      "open_file_state": "closed_at_audit",
+      "reference_state": "unreferenced_in_bounded_v5_restore_evidence",
+      "secret_state": "not_secret",
+      "hold_state": "not_held",
+      "static_protection_reasons": []
+    }
+  ],
+  "whole_plan_preconditions": [
+    "queue id, revision, and queue SHA-256 remain exact",
+    "both paths and realpaths remain exact and contain no symlink component",
+    "both lstat fingerprints remain exact regular single-link files",
+    "both caller-supplied SHA-256 bindings are revalidated by an authorized executor",
+    "both Portable counterpart paths remain absent",
+    "both open-file, hold, secret, reference, and authority states remain safe",
+    "authoritative owner records an exact-target deletion decision",
+    "independent A2 authorization and host platform permission are present",
+    "executor provides an inode-bound conditional deletion primitive or fails closed before mutation"
+  ],
+  "allowed_action": "delete exactly both listed Live .DS_Store files only after every precondition passes",
+  "forbidden_actions": ["directory traversal", "recursive delete", "move", "rename", "archive", "Live sync", "Current rebuild", "Queue mutation", "partial best-effort cleanup"],
+  "cleaner_engine_capability": "blocked_conditional_inode_bound_unlink_unavailable",
+  "mutation_authority": false,
+  "platform_permission": false,
+  "cleanup_writes_performed": false,
+  "runtime_mutation_performed": false
+}

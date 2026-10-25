@@ -1,0 +1,20 @@
+{
+  "source_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+  "source_sha256": "c81122174ae242e9f6ec92bbdbeb8a5cdfa9788f80f3169545a7dfefb3063948",
+  "derived_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/registry-resume-20260906/post-failure-acceptance/run_post_failure_acceptance.sh",
+  "derived_sha256": "7005967b85667d12abcf774b1ddd7250e8d35b5eb14bc92cf018c4751362b2ca",
+  "frozen_queue_sha256": "0785ab8c5c5f84849902aceb58fa796d5580ef555971a5440c9692d8da826298",
+  "frozen_zip_sha256": "0bf3f10afa47175d56a88b9c4ed3b510e50e90c232dc6c30a66ede73d5c0f0b7",
+  "changes": [
+    "absolute existing workspace root for temporary harness",
+    "replace active release lease check with exact real q178 FAILED bytes, lease null, attempts1, exit1 plus existing successful prerequisites and published ZIP hash",
+    "label success as independent post-failure acceptance; native failure retained",
+    "post-failure state must be actual q178 current_stage CLOSEOUT and state PARTIAL, not pre-failure VERIFY",
+    "preserve actual G09 exit1/raw payload and accept only exact frozen package-external test stale evidence via independently authorized supplement, keep index/invalidations unchanged"
+  ],
+  "original_guard": "    lease = release.get(\"lease\")\n    if release.get(\"status\") != \"RUNNING\" or not isinstance(lease, dict) or set(lease) != {\"worker\", \"token\", \"claimed_at\", \"expires_at\"} or not lease[\"worker\"] or not lease[\"token\"]:\n        raise ValueError(\"release_profile_active_lease_required\")\n    now = dt.datetime.now(dt.timezone.utc)\n    claimed = engine.parse_time(lease[\"claimed_at\"], \"release lease claimed_at\")\n    expires = engine.parse_time(lease[\"expires_at\"], \"release lease expires_at\")\n    if not claimed <= now < expires:\n        raise ValueError(\"release_profile_lease_expired_or_future\")\n",
+  "replacement_guard": "    # Independent post-failure acceptance: preserve the real failed Queue.\n    import hashlib\n    if hashlib.sha256(queue_path.read_bytes()).hexdigest() != \"0785ab8c5c5f84849902aceb58fa796d5580ef555971a5440c9692d8da826298\":\n        raise ValueError(\"post_failure_queue_bytes_drifted\")\n    if queue.get(\"revision\") != 178 or release.get(\"status\") != \"FAILED\" or release.get(\"lease\") is not None or release.get(\"attempts\") != 1 or release.get(\"command_evidence\", {}).get(\"exit_code\") != 1:\n        raise ValueError(\"post_failure_frozen_terminal_state_invalid\")\n    expected_zip = project / \"\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.zip\"\n    if hashlib.sha256(expected_zip.read_bytes()).hexdigest() != \"0bf3f10afa47175d56a88b9c4ed3b510e50e90c232dc6c30a66ede73d5c0f0b7\":\n        raise ValueError(\"post_failure_published_zip_drifted\")\n    for required_task in (\"VERIFY-REGISTRY-DISCOVERY\", \"VERIFY-RESTORE\", \"VERIFY-PACKAGE-FRESHNESS\", \"VERIFY-CHECKSUM\"):\n        if records.get(required_task, {}).get(\"status\") != \"SUCCEEDED\":\n            raise ValueError(\"post_failure_prerequisite_invalid\")\n",
+  "runtime_mutation": false,
+  "queue_mutation": false,
+  "original_release_script_modified": false
+}

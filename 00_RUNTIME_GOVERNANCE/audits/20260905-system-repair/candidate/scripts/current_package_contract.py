@@ -1,0 +1,264 @@
+"""Shared source and delivery contract for the PAISHU Current package."""
+
+from __future__ import annotations
+
+import hashlib
+import zipfile
+from collections.abc import Mapping
+from pathlib import Path
+
+PACKAGE_NAME = "PAISHU-Codex-Current"
+OUTPUT_ROOT = Path("输出")
+CACHE_ROOT = Path("缓存")
+ASSET_PACKAGE_ZIP_ROOT = OUTPUT_ROOT / "资产包"
+ASSET_PACKAGE_WORKSPACE_ROOT = OUTPUT_ROOT / "资产包工作区"
+CURRENT_DELIVERY_DIR = ASSET_PACKAGE_WORKSPACE_ROOT / "Current"
+COLLEAGUE_MAC_DELIVERY_DIR = ASSET_PACKAGE_WORKSPACE_ROOT / "Mac"
+COLLEAGUE_WINDOWS_DELIVERY_DIR = ASSET_PACKAGE_WORKSPACE_ROOT / "Win"
+RETIRED_PACKAGE_STORAGE_DIRS = (
+    ASSET_PACKAGE_WORKSPACE_ROOT / "colleague",
+    ASSET_PACKAGE_WORKSPACE_ROOT / "colleague-whitelabel",
+)
+PACKAGE_BRAND_SCRUB_REPLACEMENTS = (
+    ("SHENLAN", "PAIHANG"),
+    ("shenlan", "PAIHANG"),
+    ("深澜智能", "PAIHANG"),
+    ("深澜", "PAIHANG"),
+)
+RETIRED_PACKAGE_BRAND_TOKENS = tuple(before for before, _ in PACKAGE_BRAND_SCRUB_REPLACEMENTS)
+COLLEAGUE_MAC_PACKAGE_NAME = "Codex-HONE-Colleague-Mac"
+COLLEAGUE_WINDOWS_PACKAGE_NAME = "Codex-HONE-Colleague-Windows"
+
+IGNORED_DELIVERY_SURFACE_FILES = {".DS_Store"}
+DELIVERY_SURFACE_RETENTION_POLICY = (
+    "Current/Mac/Win are permanent single-version delivery surfaces. "
+    "A successful rebuild must publish only the newest package ZIP plus its "
+    "matching installer, runtime prompt, and checksum sidecars; old packages, "
+    "previous sidecars, dated copies, backups, archives, and comparison files "
+    "must not remain in these folders."
+)
+DELIVERY_SURFACE_EXPECTED_FILES = {
+    CURRENT_DELIVERY_DIR: (
+        f"{PACKAGE_NAME}.zip",
+        f"{PACKAGE_NAME}.SHA256.txt",
+        f"{PACKAGE_NAME}.install.sh",
+        f"{PACKAGE_NAME}.install.sh.SHA256.txt",
+        f"{PACKAGE_NAME}.system-prompt-runtime.txt",
+        f"{PACKAGE_NAME}.system-prompt-runtime.txt.SHA256.txt",
+    ),
+    COLLEAGUE_MAC_DELIVERY_DIR: (
+        f"{COLLEAGUE_MAC_PACKAGE_NAME}.zip",
+        f"{COLLEAGUE_MAC_PACKAGE_NAME}.zip.SHA256.txt",
+        f"{COLLEAGUE_MAC_PACKAGE_NAME}.install.sh",
+        f"{COLLEAGUE_MAC_PACKAGE_NAME}.install.sh.SHA256.txt",
+        f"{COLLEAGUE_MAC_PACKAGE_NAME}.system-prompt-runtime.txt",
+        f"{COLLEAGUE_MAC_PACKAGE_NAME}.system-prompt-runtime.txt.SHA256.txt",
+    ),
+    COLLEAGUE_WINDOWS_DELIVERY_DIR: (
+        f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.zip",
+        f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.zip.SHA256.txt",
+        f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.install.ps1",
+        f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.install.ps1.SHA256.txt",
+        f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.system-prompt-runtime.txt",
+        f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.system-prompt-runtime.txt.SHA256.txt",
+    ),
+}
+
+INCLUDED_PATHS = (
+    "00_RUNTIME_GOVERNANCE",
+    "AGENTS.md",
+    "README.md",
+    "RESTORE_ON_NEW_MAC.md",
+    "START_HERE.md",
+    ".ai_project.md",
+    "docs",
+    "knowledge-retrieval",
+    "portable-runtime",
+    "scripts",
+    "services",
+    "skill_system/codex-v5",
+)
+
+# Foreground queue state plus its generated audit and transaction evidence are
+# mutable, machine-bound execution records. They carry revision/pre-hash/
+# absolute-path approvals and grow while the release queue itself is being
+# verified, so they cannot be Current source assets. Keep these exact rooted
+# prefixes: the Agent queue engine/catalog under portable-runtime and durable
+# governance state and manifests remain included.
+CURRENT_PACKAGE_EXCLUDED_SOURCE_PREFIXES = (
+    ("00_RUNTIME_GOVERNANCE", "queues"),
+    ("00_RUNTIME_GOVERNANCE", "audits"),
+    ("00_RUNTIME_GOVERNANCE", "evolution"),
+)
+
+
+def is_current_source_excluded(parts: tuple[str, ...]) -> bool:
+    """Return whether a project-relative path is outside the Current profile."""
+    if parts[:2] == ("00_RUNTIME_GOVERNANCE", "remediation") and any(
+        parts[index:index + 2] == ("candidate", "staging-tree")
+        for index in range(2, len(parts) - 1)
+    ):
+        return True
+    return any(
+        len(parts) >= len(prefix) and parts[: len(prefix)] == prefix
+        for prefix in CURRENT_PACKAGE_EXCLUDED_SOURCE_PREFIXES
+    )
+
+
+def remove_delivery_surface_contents(directory: Path) -> None:
+    """Delete the previous retained package files before publishing the next one."""
+    directory.mkdir(parents=True, exist_ok=True)
+    for child in directory.iterdir():
+        if child.name in IGNORED_DELIVERY_SURFACE_FILES:
+            continue
+        if child.is_dir() and not child.is_symlink():
+            import shutil
+
+            shutil.rmtree(child)
+        else:
+            child.unlink()
+
+
+def scrub_package_brand_text(text: str) -> str:
+    """Replace retired package-facing brand tokens with the white-label token."""
+    for before, after in PACKAGE_BRAND_SCRUB_REPLACEMENTS:
+        text = text.replace(before, after)
+    return text
+
+
+def scrub_package_brand_bytes(data: bytes) -> bytes:
+    """Return scrubbed UTF-8 bytes, leaving non-text payload bytes unchanged."""
+    if b"\0" in data:
+        return data
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    scrubbed = scrub_package_brand_text(text)
+    if scrubbed == text:
+        return data
+    return scrubbed.encode("utf-8")
+
+
+def sha256_package_brand_scrubbed_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    digest.update(scrub_package_brand_bytes(path.read_bytes()))
+    return digest.hexdigest()
+
+
+def scrub_package_brand_file(path: Path) -> bool:
+    original = path.read_bytes()
+    scrubbed = scrub_package_brand_bytes(original)
+    if scrubbed == original:
+        return False
+    path.write_bytes(scrubbed)
+    return True
+
+
+def scrub_package_brand_tree(root: Path) -> list[str]:
+    """Scrub retired brand tokens from text files in a package payload tree."""
+    changed: list[str] = []
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and not path.is_symlink() and scrub_package_brand_file(path):
+            changed.append(path.relative_to(root).as_posix())
+    return changed
+
+
+def validate_delivery_package_brand_residue(project: Path) -> list[str]:
+    """Return errors for retired brand tokens inside current package ZIPs."""
+    errors: list[str] = []
+    zip_paths = (
+        CURRENT_DELIVERY_DIR / f"{PACKAGE_NAME}.zip",
+        COLLEAGUE_MAC_DELIVERY_DIR / f"{COLLEAGUE_MAC_PACKAGE_NAME}.zip",
+        COLLEAGUE_WINDOWS_DELIVERY_DIR / f"{COLLEAGUE_WINDOWS_PACKAGE_NAME}.zip",
+    )
+    for relative_zip in zip_paths:
+        zip_path = project / relative_zip
+        if not zip_path.is_file():
+            continue
+        with zipfile.ZipFile(zip_path) as bundle:
+            for info in bundle.infolist():
+                name_hits = [token for token in RETIRED_PACKAGE_BRAND_TOKENS if token in info.filename]
+                if name_hits:
+                    errors.append(
+                        f"{relative_zip.as_posix()} member name has retired brand token {name_hits}: {info.filename}"
+                    )
+                if info.is_dir():
+                    continue
+                data = bundle.read(info.filename)
+                if b"\0" in data:
+                    continue
+                try:
+                    text = data.decode("utf-8")
+                except UnicodeDecodeError:
+                    continue
+                content_hits = [token for token in RETIRED_PACKAGE_BRAND_TOKENS if token in text]
+                if content_hits:
+                    errors.append(
+                        f"{relative_zip.as_posix()} member content has retired brand token {content_hits}: {info.filename}"
+                    )
+    return errors
+
+
+def validate_delivery_surfaces(project: Path) -> list[str]:
+    """Return human-readable errors for non-unique Current/Mac/Win deliverables."""
+    errors: list[str] = []
+    for relative_dir in RETIRED_PACKAGE_STORAGE_DIRS:
+        if (project / relative_dir).exists():
+            errors.append(f"retired package storage path must be absent: {relative_dir.as_posix()}")
+    for relative_dir, expected_files in DELIVERY_SURFACE_EXPECTED_FILES.items():
+        directory = project / relative_dir
+        if not directory.is_dir():
+            errors.append(f"missing delivery surface: {relative_dir.as_posix()}")
+            continue
+        actual_files = sorted(
+            path.name
+            for path in directory.iterdir()
+            if path.name not in IGNORED_DELIVERY_SURFACE_FILES
+        )
+        expected = sorted(expected_files)
+        if actual_files != expected:
+            missing = sorted(set(expected) - set(actual_files))
+            extra = sorted(set(actual_files) - set(expected))
+            if missing:
+                errors.append(f"{relative_dir.as_posix()} missing files: {missing}")
+            if extra:
+                errors.append(f"{relative_dir.as_posix()} extra files: {extra}")
+        zip_files = sorted(name for name in actual_files if name.endswith(".zip"))
+        if zip_files != [next(name for name in expected_files if name.endswith(".zip"))]:
+            errors.append(f"{relative_dir.as_posix()} must contain exactly one current ZIP: {zip_files}")
+    return errors
+
+
+EXCLUDED_NAMES = {".DS_Store", "__pycache__", ".pytest_cache", ".git"}
+
+# Current carries one build-derived runtime note. Full platform-memory history
+# belongs to the personal migration profile and is intentionally excluded from
+# freshness comparisons.
+CONDENSED_MEMORY_PREFIX = ("portable-runtime", ".codex", "memories")
+CONDENSED_MEMORY_RELATIVE_PATH = "/".join((*CONDENSED_MEMORY_PREFIX, "CURRENT_PACKAGE_RUNTIME.md"))
+
+GENERATED_PACKAGE_FILES = {
+    "Current.system-prompt-runtime.md": "skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+    "Current.system-prompt-full.md": "skill_system/codex-v5/codex-prompt-v6.0-full.md",
+}
+
+
+def render_condensed_runtime_memory(runtime: Mapping[str, object]) -> str:
+    """Render the one deterministic, package-scoped runtime memory note."""
+    raw_counts = runtime.get("counts", {})
+    counts = raw_counts if isinstance(raw_counts, Mapping) else {}
+    return (
+        "# PAISHU Codex Current Runtime Memory\n\n"
+        "Read When: After restoring the condensed Current administrator package.\n"
+        "Owner: PAISHU runtime governance.\n"
+        "Update Trigger: Rebuilt automatically from the current runtime manifest.\n"
+        "Validation: Run `bash scripts/verify_restored_runtime.sh` and the full release gate.\n\n"
+        "This package-scoped note is generated at build time. It is not the owner's "
+        "full platform-memory history; use the personal profile for that history.\n\n"
+        f"- User-managed Codex Skills: {counts.get('portable_codex_skills', 'dynamic')}\n"
+        f"- Personal custom Agents: {counts.get('portable_custom_agents', 'dynamic')}\n"
+        f"- Agent-Skill adapters: {counts.get('portable_agent_skills', 'dynamic')}\n"
+        "- Active route: `PAISHU Source Route` (Skills only; custom Agents are not routes).\n"
+        "- Secrets, login state, raw sessions, and plugin caches are excluded.\n"
+    )

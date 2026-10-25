@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py", line 384, in <module>
+    main()
+    ~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py", line 341, in main
+    result = check_internal_current(records, args.internal_current_selection, args.internal_current_selection_sha256)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py", line 276, in check_internal_current
+    selection = Selection(PROJECT, policy_path, policy_sha256).recheck()
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 94, in __init__
+    pathcheck(self.project,self.project,True);self.path=pathcheck(policy_path,self.project);self.digest=expected_sha
+                                                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 40, in pathcheck
+    p=Path(path);need(p.is_absolute() and (p==root or root in p.parents) and '..' not in p.parts and str(p)==str(path),'path')
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 25, in need
+    if not ok:raise ValueError('rights_'+code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: rights_path

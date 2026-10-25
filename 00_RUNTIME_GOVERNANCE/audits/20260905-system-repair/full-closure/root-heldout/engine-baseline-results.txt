@@ -1,0 +1,51 @@
+test_H01_genuine_divergence_retained (__main__.Baseline.test_H01_genuine_divergence_retained) ... ERROR
+test_H02_old_garbage_does_not_block_eligibility (__main__.Baseline.test_H02_old_garbage_does_not_block_eligibility) ... ERROR
+test_H03_same_count_rehashed_lie_rejected (__main__.Baseline.test_H03_same_count_rehashed_lie_rejected) ... ok
+test_H04_renamed_transformed_private_payload_rejected (__main__.Baseline.test_H04_renamed_transformed_private_payload_rejected) ... ok
+test_H05_permission_only_governed_drift_rejected (__main__.Baseline.test_H05_permission_only_governed_drift_rejected) ... ERROR
+test_H06_near_prefix_is_not_protected (__main__.Baseline.test_H06_near_prefix_is_not_protected) ... ERROR
+test_H07_stale_prestate_preserves_all_six (__main__.Baseline.test_H07_stale_prestate_preserves_all_six) ... ok
+test_H08_unicode_archive_alias_rejected (__main__.Baseline.test_H08_unicode_archive_alias_rejected) ... ok
+
+======================================================================
+ERROR: test_H01_genuine_divergence_retained (__main__.Baseline.test_H01_genuine_divergence_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/root-heldout/test_independent.py", line 95, in test_H01_genuine_divergence_retained
+    engine.validate_fresh_memory_settlement(self.value, "SUCCEEDED")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py", line 7839, in validate_fresh_memory_settlement
+    raise QueueError("fresh memory settlement fields mismatch")
+root_agent_baseline_only.QueueError: fresh memory settlement fields mismatch
+
+======================================================================
+ERROR: test_H02_old_garbage_does_not_block_eligibility (__main__.Baseline.test_H02_old_garbage_does_not_block_eligibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/root-heldout/test_independent.py", line 106, in test_H02_old_garbage_does_not_block_eligibility
+    engine.validate_current_profile_live_binding(self.queue, self.value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'root_agent_baseline_only' has no attribute 'validate_current_profile_live_binding'
+
+======================================================================
+ERROR: test_H05_permission_only_governed_drift_rejected (__main__.Baseline.test_H05_permission_only_governed_drift_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/root-heldout/test_independent.py", line 129, in test_H05_permission_only_governed_drift_rejected
+    engine.validate_current_profile_live_binding(self.queue, self.value)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'root_agent_baseline_only' has no attribute 'validate_current_profile_live_binding'
+
+======================================================================
+ERROR: test_H06_near_prefix_is_not_protected (__main__.Baseline.test_H06_near_prefix_is_not_protected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/root-heldout/test_independent.py", line 133, in test_H06_near_prefix_is_not_protected
+    changed = engine.current_profile_memory_snapshot(self.queue)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'root_agent_baseline_only' has no attribute 'current_profile_memory_snapshot'. Did you mean: 'current_fresh_memory_snapshot'?
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.110s
+
+FAILED (errors=4)

@@ -1,0 +1,11 @@
+# Explicit Current v3 release profile candidate
+
+Two exact proposed targets: final_release_check.sh and its existing project residue-policy tests. No source apply, Queue, engine, Live, Current or memory changes. changes.patch and CANDIDATE-MANIFEST.json carry exact pre/post hashes.
+
+Default invocation retains the original raw audit command and immediate nonzero rejection. PAISHU_CURRENT_PROFILE_QUEUE explicitly admits raw exit1 only to evaluate the strict Current release scope; other exits still stop. The raw audit JSON remains unchanged. The existing release Python block loads the canonical project engine/Queue, requires the actual VERIFY-RELEASE RUNNING valid lease, successful prior parity/build/v3 settlement, and calls existing live binding and whole-ZIP validators. It does not call the PARITY-only current_profile_exit_gate. Only codex_memories raw divergence is scope-separated after those checks; all existing non-memory guards remain and every raw prompt flag stays mandatory. Full raw diff/count/hash is separately printed with raw_audit_ok unchanged. Explicit final output is scoped Current-profile success, not global raw parity.
+
+The package-contract pin changes precisely once to the approved11bde hash. Existing read-only residue/report/validation behavior is retained; no cleanup pathway is introduced.
+
+Validation: 11/11 tests; bash syntax passes. Positive stage tests use a Queue-loader seam and are NOT proof that a synthetic ledger passes strict load_queue. Actual fixed engine methods scan real isolated files and ZIP for those tests. The strict loader is separately exercised against absent/malformed queues and rejects. A true RELEASE-running production Queue positive does not exist at preparation time; the parent must verify the loader chain during real governed execution.
+
+Test support builds its own temporary source-manifest row from the real approved renderer so isolated profile bytes are coherent. It never rewrites the production manifest. CURRENT-PROFILE-MANIFEST-OBSERVATION.json records current production source-manifest/render mismatch detected while preparing tests; this may block legitimate v3 before release and remains the parent's separately owned source/profile consistency issue.

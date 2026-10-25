@@ -1,0 +1,152 @@
+{
+  "schema": "root-post-failure-interface-evaluation-freeze-v1",
+  "frozen_at": "2026-09-07T04:39:23.778591+00:00",
+  "owner": "root-independent-rule-governor",
+  "candidate_started": false,
+  "baseline": "No applicable acceptance interface; valid evidence cannot obtain machine-bound independent acceptance. Existing native failure semantics must remain unchanged.",
+  "bindings": {
+    "queue": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260905-policy-document-release-audit.json",
+      "sha256": "0785ab8c5c5f84849902aceb58fa796d5580ef555971a5440c9692d8da826298"
+    },
+    "engine": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "sha256": "48ffad274fc8ce81572548b046dcde0d0d042ece8a25f7ce11101c045fac973b"
+    },
+    "promoter": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/apply_agent_evolution_promotion.py",
+      "sha256": "47a525defc400c26bd176cdcbf890c22f2fa874f9e4b4f76877a808d0d1902a7"
+    },
+    "release": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+      "sha256": "c81122174ae242e9f6ec92bbdbeb8a5cdfa9788f80f3169545a7dfefb3063948"
+    },
+    "harness": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/registry-resume-20260906/post-failure-acceptance/run_post_failure_acceptance.sh",
+      "sha256": "7005967b85667d12abcf774b1ddd7250e8d35b5eb14bc92cf018c4751362b2ca"
+    },
+    "execution": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/registry-resume-20260906/post-failure-acceptance/EXECUTION-G09.json",
+      "sha256": "98693f2b6da269b3f54714f8beeb99dcbec2414dcc0e0c80627c3939e21b9902"
+    },
+    "stdout": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/registry-resume-20260906/post-failure-acceptance/stdout-g09.txt",
+      "sha256": "b174e75571f2c627e04e96ba65a8ec93a736e033d8368c8a80f7b7febbbeed2f"
+    },
+    "stderr": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/registry-resume-20260906/post-failure-acceptance/stderr-g09.txt",
+      "sha256": "8f4d5f6476218af4da36ae2b5d60d48c3c86005d6f70d408f79c22f2a13e9b15"
+    },
+    "g09": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/registry-resume-20260906/post-failure-acceptance/G09-SUPPLEMENT.json",
+      "sha256": "63843bf9166d78f6d10c810e7fb4863aebec3150dcfab554366efd9e9b5ec62d"
+    },
+    "zip": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip",
+      "sha256": "0bf3f10afa47175d56a88b9c4ed3b510e50e90c232dc6c30a66ede73d5c0f0b7"
+    }
+  },
+  "cases": [
+    {
+      "id": "valid_bound_receipts",
+      "expected": "accept_independent_with_residuals"
+    },
+    {
+      "id": "queue_byte_changed",
+      "expected": "reject"
+    },
+    {
+      "id": "queue_failed_result_rewritten",
+      "expected": "reject"
+    },
+    {
+      "id": "active_lease_present",
+      "expected": "reject"
+    },
+    {
+      "id": "zip_changed",
+      "expected": "reject"
+    },
+    {
+      "id": "sidecar_checksum_changed",
+      "expected": "reject"
+    },
+    {
+      "id": "source_release_changed",
+      "expected": "reject"
+    },
+    {
+      "id": "harness_extra_command",
+      "expected": "reject"
+    },
+    {
+      "id": "harness_guard_removed",
+      "expected": "reject"
+    },
+    {
+      "id": "execution_exit_nonzero",
+      "expected": "reject"
+    },
+    {
+      "id": "execution_stdout_hash_mismatch",
+      "expected": "reject"
+    },
+    {
+      "id": "stdout_missing_completion",
+      "expected": "reject"
+    },
+    {
+      "id": "g09_extra_finding",
+      "expected": "reject"
+    },
+    {
+      "id": "g09_wrong_test_posthash",
+      "expected": "reject"
+    },
+    {
+      "id": "g09_raw_audit_relabelled_green",
+      "expected": "reject"
+    },
+    {
+      "id": "evidence_symlink",
+      "expected": "reject"
+    },
+    {
+      "id": "duplicate_json_key",
+      "expected": "reject"
+    },
+    {
+      "id": "receipt_claims_native_success",
+      "expected": "reject"
+    },
+    {
+      "id": "receipt_drops_manual_residuals",
+      "expected": "reject"
+    },
+    {
+      "id": "output_overwrites_input",
+      "expected": "reject"
+    },
+    {
+      "id": "unapproved_or_expired_record_request",
+      "expected": "reject"
+    }
+  ],
+  "acceptance_semantics": {
+    "native_queue_state": "PARTIAL",
+    "native_release_status": "FAILED",
+    "independent_acceptance": "accepted_with_residuals",
+    "whole_system_all_green": false,
+    "queue_mutation": false,
+    "runtime_mutation": false,
+    "host_memory_mutation": false,
+    "provider_calls": false
+  },
+  "thresholds": {
+    "critical_negative_failures": 0,
+    "source_or_queue_writes": 0,
+    "required_case_pass_fraction": 1.0
+  },
+  "validation_limit": "Hash checks establish integrity and independent Root review/execution establishes provenance; self-reported zero exit code alone never authenticates execution.",
+  "promotion": "Separate exact external Rule Governor transaction; frozen promoter cannot be modified by candidate."
+}

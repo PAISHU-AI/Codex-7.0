@@ -1,0 +1,74 @@
+FF.F
+======================================================================
+FAIL: test_permission_failure_not_success (__main__.Pruning.test_permission_failure_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/test_pruning.py", line 33, in test_permission_failure_not_success
+    with patch('os.scandir',side_effect=scan), self.assertRaises(OSError):m.discover_roots(self.root)
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_root_discovery_prunes_before_io (__main__.Pruning.test_root_discovery_prunes_before_io)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/test_pruning.py", line 18, in test_root_discovery_prunes_before_io
+    with self.guard():roots,findings=m.discover_roots(self.root)
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/baseline/scripts/knowledge_governance.py", line 285, in discover_roots
+    for marker in sorted(project.rglob(MARKER_NAME)):
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 501, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 506, in select_recursive_step
+    entries = self.scandir(path)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 555, in scandir
+    with os.scandir(path) as scandir_it:
+         ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/test_pruning.py", line 14, in scan
+    if Path(path)==blocked:raise AssertionError('excluded directory enumerated')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: excluded directory enumerated
+
+======================================================================
+FAIL: test_unregistered_metadata_prunes_before_io (__main__.Pruning.test_unregistered_metadata_prunes_before_io)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/test_pruning.py", line 22, in test_unregistered_metadata_prunes_before_io
+    with self.guard():findings=m.find_unregistered_candidates(self.root,[{'root':self.real}])
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/baseline/scripts/knowledge_governance.py", line 401, in find_unregistered_candidates
+    for path in project.rglob(name):
+                ~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 501, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 506, in select_recursive_step
+    entries = self.scandir(path)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/glob.py", line 555, in scandir
+    with os.scandir(path) as scandir_it:
+         ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/paishu-system-repair-20260905/knowledge-candidate/test_pruning.py", line 14, in scan
+    if Path(path)==blocked:raise AssertionError('excluded directory enumerated')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: excluded directory enumerated
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=3)

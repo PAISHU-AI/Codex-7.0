@@ -1,0 +1,24 @@
+{
+  "revision": 2,
+  "target": "scripts/clean_after_delivery.py",
+  "pre_sha256": "4024f69e69c5233a8a5e842eba10fbd66ccdcd861fedd4b59613778104748a6b",
+  "supersedes": "closeout-frozen-manifest.json revision 1 scope",
+  "contract_path": "docs/operations/post-delivery-automation.md",
+  "contract_sha256": "e848fbc114f85a14386555e29eaa69df70d7ca6a91b9f9b020e0dac0b88428eb",
+  "scope": "Correct documentation/source drift by excluding protected roots before traversal; not pure output equivalence",
+  "protected_roots": [
+    "00_RUNTIME_GOVERNANCE",
+    "skill_system",
+    "docs",
+    "scripts",
+    "memory_staging"
+  ],
+  "basis": "Read-Only Residue Reporting: avoids protected runtime and governance directories; explicit list names skill_system/docs/scripts/memory_staging. 00_RUNTIME_GOVERNANCE is project governance root (parent explicitly bounded audits/evolution scan exclusion).",
+  "runtime_flag": "Existing include-runtime-junk controls portable-runtime only; does not unprotect governance/docs/scripts/skill_system/memory_staging",
+  "acceptance": [
+    "protected roots never enumerated in any flag combination",
+    "allowed residue output remains unchanged outside corrected protected roots",
+    "no mutation"
+  ],
+  "mutation_authority": false
+}

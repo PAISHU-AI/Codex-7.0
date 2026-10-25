@@ -1,0 +1,25 @@
+{
+  "targets": [
+    {
+      "path": "scripts/final_release_check.sh",
+      "pre_sha256": "0c5b7823cc44f4cef11cbd7b68f99023d05fcb99b47a8ae74cac5a5d49da50aa",
+      "post_sha256": "240e23c64ef0c35ef35ec833656e67e8c92eb52307b33cbd6c36c7e95cd3911b",
+      "source_unchanged": true
+    },
+    {
+      "path": "tests/test_final_release_package_residue_policy.py",
+      "pre_sha256": "6c5886b08408e803643b8b1655c78184b98f5cd0fc5542a7ef7466428e2303a7",
+      "post_sha256": "b20bd45e38dd11e3e9449159448ece322f86aee913f8e2b6299d552822938bfe",
+      "source_unchanged": true
+    }
+  ],
+  "source_apply": false,
+  "validation": {
+    "isolated_tests": "11/11 pass including existing2 residue checks and9 scope/memory/ZIP tests",
+    "strict_loader_positive": "not executed: production Queue not RELEASE RUNNING; no forged Queue created",
+    "strict_loader_negative": "real strict loader rejects absent and malformed isolated Queue",
+    "stage_positive": "Queue loader seam only; actual fixed engine validates real isolated memory and ZIP",
+    "shell_syntax": "bash -n passed",
+    "runtime_source_writes": false
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "paishu-cto/dynamic-rights-selection-candidate-v1",
+  "status": "candidate_green_not_applied",
+  "scope": "dynamic policy-bound counts with the same exact three pending-rights exclusions",
+  "excluded_roots": [
+    "portable-runtime/.codex/skills/graphic-design-rules",
+    "portable-runtime/.codex/skills/logo-designer",
+    "portable-runtime/.codex/skills/vi-system-designer"
+  ],
+  "formal_targets": [
+    {"path":"00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/post-failure-interface-evolution/promoter-create-only-evolution/RIGHTS-SOURCE-SELECTION-DYNAMIC-FROZEN-PLAN.json","pre_sha256":"missing","candidate_sha256":"a470047a704cf8ca2204fca64904e7f4691dea906aaa9a2d586bbc9d9861272c"},
+    {"path":"scripts/rights_source_selection.py","pre_sha256":"226e358f9e95ce6707855d3048636e4502b2cb928fdd90470667f4cf58abd688","candidate_sha256":"4e0738fac2c06ca93beec4cfa8cf885e5b647a3afc0909d88570306348372ffc"},
+    {"path":"tests/test_rights_source_selection.py","pre_sha256":"3996b45de6f19428931a2ec027baba1d0768c2315aec80ac73d191554d205840","candidate_sha256":"625da083b1001e043d9844e1d77e262a7ea2e23483973380f23c480b4d41e2e4"},
+    {"path":"scripts/restore_on_new_mac.sh","pre_sha256":"88cdff22f06cd7086a891ef33c821a6bfaf24be9bd07f834891df0978559ebb9","candidate_sha256":"f461b1945e2b4cd43c8f0ce33e051eb37935198ee3032b71008ba53e8d92b704"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py","pre_sha256":"6a48c95362f5392241547fd9051e995626beab05ed9b8aab24419c94274a1be4","candidate_sha256":"eff0b40c340b73faf70c52e62189e4eb982c2c9f7777ac95e66c8b961d045447"},
+    {"path":"docs/governance/rights-source-selection.md","pre_sha256":"b5014a15791dd773009038e3b48400b60a0b7b090a9f42e00e295454350d27dc","candidate_sha256":"6f7e5b123397c78e053a0129de59ecdb89f17f56722f72212f1cdd4ddcecc91e"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md","pre_sha256":"235397d8d00721413849b1e9063494e8268234cbdc69a2bc69cb2bfff459cf13","candidate_sha256":"e02b96c2cb3abef08813f8fcdbd40ad68274811c40918a5164d17d1b33bc95cd"},
+    {"path":"00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json","pre_sha256":"fdd400aa715b39c9f527a75b7a6ba4195fe3dc4cc7cc275356b4762947478e65","candidate_sha256":"8ddef527c2238b05a847f872e22d8aacc7b6d7b513687cf5564ce30692612ab4"}
+  ],
+  "red": {
+    "focused_rights_tests": "12 failed, 20 passed",
+    "causes": [
+      "fixed raw and selected counts",
+      "index projection required rollback from current version to an obsolete version",
+      "raw source-note manifest did not match the current runtime count"
+    ]
+  },
+  "green": {
+    "focused_rights_tests": "33 passed",
+    "existing_task_queue_regression": "318 passed",
+    "actual_runtime": {
+      "raw_portable_count": 345,
+      "live_count": 345,
+      "selected_skill_count": 342,
+      "selected_live_count": 342,
+      "raw_skill_parity": true,
+      "selected_skill_parity": true
+    },
+    "projected_source_manifest_sha256": "a5d916ac4a323048ee5c7882fbec28a1764af3ff2bbe7bb9ecad25030998f288"
+  },
+  "verified_behavior": {
+    "counts_derived_from_policy_inventory": true,
+    "runtime_raw_source_counts_preserved": true,
+    "runtime_selected_counts_are_policy_bound": true,
+    "both_installed_manifests_project_to_selected_count": true,
+    "index_version_2_34_preserved": true,
+    "index_2_34_changelog_preserved": true,
+    "index_exact_2_33_changelog_removed": true,
+    "later_licensed_entries_preserved": true,
+    "future_addition_requires_new_policy": true,
+    "future_addition_requires_code_change": false,
+    "zip_receipt_count_dynamic": true,
+    "dynamic_frozen_plan_sha256": "a470047a704cf8ca2204fca64904e7f4691dea906aaa9a2d586bbc9d9861272c",
+    "superseded_decision_sha256_preserved": "b2f3b8df6d5d002a59efffb13cad68df3c4bfbe750277311c753e7fdd93a69a0"
+  },
+  "fixture_only_files": [
+    "scripts/current_package_contract.py",
+    "scripts/build_current_package.py",
+    "scripts/build_asset_pack.py",
+    "scripts/build_whitelabel_colleague_packs.py",
+    "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"
+  ],
+  "scope_guards": {
+    "formal_source_mutation": false,
+    "live_mutation": false,
+    "current_mutation": false,
+    "queue_mutation": false,
+    "host_memory_mutation": false
+  }
+}

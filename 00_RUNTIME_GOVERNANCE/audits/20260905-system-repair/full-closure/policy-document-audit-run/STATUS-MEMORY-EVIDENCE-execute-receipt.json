@@ -1,0 +1,68 @@
+{
+  "exit_code": 0,
+  "before_revision": 4,
+  "after_revision": 6,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_project_memory_evidence.py"
+      ],
+      "exit_code": 0,
+      "finding_signal": false,
+      "handler": "audit-project-memory-evidence",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 337,
+      "stdout_sha256": "694047ab4265e392373004916283a8c75d71d2fb999eacf00140ad6174f2aaf6"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-project-memory-evidence",
+      "id": "STATUS-MEMORY-EVIDENCE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot project evidence and invalidation health"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "evidence_refs": [],
+      "outcome": "SUCCEEDED",
+      "raw_session_content_included": false,
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "runtime_mutation": false,
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "sensitive_data_included": false,
+      "task_id": "STATUS-MEMORY-EVIDENCE"
+    },
+    "status": "SUCCEEDED"
+  }
+}

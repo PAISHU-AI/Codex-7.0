@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py", line 311, in <module>
+    main(expected_prestate=json.loads(args.expected_prestate.read_text(encoding="utf-8")))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py", line 278, in main
+    validate_staged_delivery(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        artifacts, forbidden_payload_hashes=private_hashes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expected_runtime_manifest=manifest, expected_prompt=expected_prompt,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py", line 216, in validate_staged_delivery
+    return validate_current_archive(
+        stage / f"{PACKAGE_NAME}.zip", forbidden_payload_hashes=forbidden_payload_hashes,
+        expected_runtime_manifest=expected_runtime_manifest, expected_runtime_prompt=expected_prompt,
+    )
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/current_package_contract.py", line 403, in validate_current_archive
+    raise ValueError("current_archive_host_history")
+ValueError: current_archive_host_history

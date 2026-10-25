@@ -1,0 +1,44 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/rights-candidate-advance-20261002/candidates/superpowers-using-git-worktrees/SKILL.md
++++ 00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/candidate-repair/superpowers-using-git-worktrees/SKILL.md
+@@ -108,7 +108,10 @@
+ git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
+ ```
+ 
+-**If NOT ignored:** Add to .gitignore, commit the change, then proceed.
++**If NOT ignored:** Stop creation and propose the exact ignore-file change.
++Do not modify or commit it without separate target-bound authorization and
++platform permission. A successfully approved ignore change does not itself
++authorize a commit or worktree creation.
+ 
+ **Why critical:** Prevents accidentally committing worktree contents to repository.
+ 
+@@ -122,11 +125,16 @@
+ cd "$path"
+ ```
+ 
+-**Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
++**Permission refusal:** Preserve the current workspace and report the actual
++denial. Do not switch to another directory, interface or setup path to bypass it.
++Continue only independently authorized read-only work.
+ 
+ ## Step 2: Project Setup
+ 
+-Auto-detect and run appropriate setup:
++Detect the project requirements and propose setup. Installation, dependency
++downloads and builds may write files or access networks; run only the exact
++commands separately authorized for the target environment. The examples below
++do not grant execution permission:
+ 
+ ```bash
+ # Node.js
+@@ -176,8 +184,8 @@
+ | `worktrees/` exists | Use it (verify ignored) |
+ | Both exist | Use `.worktrees/` |
+ | Neither exists | Check instruction file, then default `.worktrees/` |
+-| Directory not ignored | Add to .gitignore + commit |
+-| Permission error on create | Sandbox fallback, work in place |
++| Directory not ignored | Stop; propose exact ignore change, no automatic commit |
++| Permission error on create | Stop creation; preserve state, no setup fallback |
+ | Tests fail during baseline | Report failures + ask |
+ | No package.json/Cargo.toml | Skip dependency install |
+ 

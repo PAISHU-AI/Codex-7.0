@@ -1,0 +1,3 @@
+from pathlib import Path
+import os,unittest,sys
+root=Path.cwd();out=root/'00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/release-profile-wave';os.environ['PAISHU_RELEASE_SCRIPT_UNDER_TEST']=str(out/'candidate/scripts/final_release_check.sh');p=out/'candidate/tests/test_final_release_package_residue_policy.py';ns={'__name__':'release_candidate_tests','__file__':str(root/'tests/test_final_release_package_residue_policy.py')};exec(compile(p.read_text(),ns['__file__'],'exec'),ns);suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(ns[n]) for n in ['FinalReleasePackageResiduePolicyTests','CurrentProfileReleaseTests']);r=unittest.TextTestRunner(verbosity=2).run(suite);sys.exit(not r.wasSuccessful())

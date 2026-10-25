@@ -1,0 +1,47 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_v7_internal_current_selection.py
++++ 00_RUNTIME_GOVERNANCE/audits/agent-role-handoff-repair-20261002/historical-test-clock-candidate/test_v7_internal_current_selection.py
+@@ -2,6 +2,9 @@
+ from __future__ import annotations
+ 
+ import copy
++import datetime
++import json
++from unittest.mock import patch
+ import os
+ import importlib.util
+ from pathlib import Path
+@@ -138,8 +141,32 @@
+         value["source_selection"]["path"] = str(policy_path)
+         # This is the frozen historical v10 policy, not the current source set.
+         # New Root-reviewed source counts use additive V8 coverage separately.
+-        with self.assertRaisesRegex(ValueError, "rights_counts"):
+-            QUEUE.v7_selected_policy(project, value)
++        historical = json.loads(policy_path.read_text())
++        issued = datetime.datetime.fromisoformat(historical["issued_at"])
++        expires = datetime.datetime.fromisoformat(historical["expires_at"])
++        active_time = issued + (expires - issued) / 2
++        real_datetime = datetime.datetime
++
++        class HistoricalPolicyClock(real_datetime):
++            @classmethod
++            def now(cls, tz=None):
++                return active_time.astimezone(tz) if tz else active_time.replace(tzinfo=None)
++
++        # Test-only clock: the unchanged immutable fixture was valid at this time.
++        # Keep the counts guard assertion independent of today's wall clock.
++        with patch.object(datetime, "datetime", HistoricalPolicyClock):
++            with self.assertRaisesRegex(ValueError, "rights_counts"):
++                QUEUE.v7_selected_policy(project, value)
++
++        class ExpiredPolicyClock(real_datetime):
++            @classmethod
++            def now(cls, tz=None):
++                return expires.astimezone(tz) if tz else expires.replace(tzinfo=None)
++
++        # The exact original fixture must also reject at its real expiry boundary.
++        with patch.object(datetime, "datetime", ExpiredPolicyClock):
++            with self.assertRaisesRegex(ValueError, "rights_expiry"):
++                QUEUE.v7_selected_policy(project, value)
+ 
+     def test_v4_v5_builder_flags_remain_distinct(self):
+         value = settlement(self.before, self.prehashes)

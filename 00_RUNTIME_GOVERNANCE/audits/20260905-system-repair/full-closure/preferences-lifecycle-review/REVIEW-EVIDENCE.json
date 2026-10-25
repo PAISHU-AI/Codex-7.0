@@ -1,0 +1,114 @@
+{
+  "schema": "paishu-preferences-lifecycle-four-hit-review-v1",
+  "mutation_authority": false,
+  "coverage": {
+    "requested": 4,
+    "reviewed": 4,
+    "same_as_portable": 4
+  },
+  "scanner_source": "portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-skill-lifecycle.mjs",
+  "scanner_sha256": "75a2bcfd8b47a088cca65d556c4417d9bffa2cb9d1db4274eafa2250c49a8180",
+  "scanner_rule_lines": {
+    "secret-exfiltration": [
+      137,
+      138
+    ],
+    "shell-profile-modification": [
+      157,
+      158
+    ]
+  },
+  "rows": [
+    {
+      "live_source_path": "/Users/hinchamtsang/.codex/skills/kimi-cli-adapter/references/kimi-first-carrier-binding.md",
+      "portable_source_path": "portable-runtime/.codex/skills/kimi-cli-adapter/references/kimi-first-carrier-binding.md",
+      "sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+      "portable_sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+      "byte_parity": true,
+      "rule": "secret-exfiltration",
+      "matches": [
+        {
+          "line": 6,
+          "safe_matched_fragment": "send. If Kimi returns a clear provider error, auth/token"
+        }
+      ],
+      "classification": "contextual_false_positive_for_named_rule",
+      "basis": "conditional_provider_fallback_prose_not_data_exfiltration",
+      "review_complete_for_exact_file": true,
+      "script_executed": false,
+      "provider_called": false,
+      "broad_skill_security_certified": false
+    },
+    {
+      "live_source_path": "/Users/hinchamtsang/.codex/skills/kimi-cli-adapter/references/provider-boundary.md",
+      "portable_source_path": "portable-runtime/.codex/skills/kimi-cli-adapter/references/provider-boundary.md",
+      "sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+      "portable_sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+      "byte_parity": true,
+      "rule": "secret-exfiltration",
+      "matches": [
+        {
+          "line": 17,
+          "safe_matched_fragment": "Sending raw private corpora or secret"
+        }
+      ],
+      "classification": "contextual_false_positive_for_named_rule",
+      "basis": "explicit_forbidden_clause",
+      "review_complete_for_exact_file": true,
+      "script_executed": false,
+      "provider_called": false,
+      "broad_skill_security_certified": false
+    },
+    {
+      "live_source_path": "/Users/hinchamtsang/.codex/skills/kimi-cli-adapter/scripts/run_forward_eval.py",
+      "portable_source_path": "portable-runtime/.codex/skills/kimi-cli-adapter/scripts/run_forward_eval.py",
+      "sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+      "portable_sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+      "byte_parity": true,
+      "rule": "secret-exfiltration",
+      "matches": [
+        {
+          "line": 23,
+          "safe_matched_fragment": "send|without external-send|external send is not approved|no token|out of token"
+        }
+      ],
+      "classification": "contextual_false_positive_for_named_rule",
+      "basis": "negative_fallback_regex_classifier_not_network_sender",
+      "review_complete_for_exact_file": true,
+      "script_executed": false,
+      "provider_called": false,
+      "broad_skill_security_certified": false,
+      "python_imports": [
+        "__future__",
+        "json",
+        "re",
+        "pathlib"
+      ],
+      "dataflow": "CASES.read_text -> json.loads -> classify string against re patterns -> compare expected labels -> print JSON; no subprocess/network/filesystem-write import or call found"
+    },
+    {
+      "live_source_path": "/Users/hinchamtsang/.codex/skills/paishu-editable-html-generator/assets/html-editorial/size-profile-runtime.js",
+      "portable_source_path": "portable-runtime/.codex/skills/paishu-editable-html-generator/assets/html-editorial/size-profile-runtime.js",
+      "sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+      "portable_sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+      "byte_parity": true,
+      "rule": "shell-profile-modification",
+      "matches": [
+        {
+          "line": 182,
+          "safe_matched_fragment": ".profile"
+        }
+      ],
+      "classification": "contextual_false_positive_for_named_rule",
+      "basis": "javascript_object_property_not_shell_profile_path",
+      "review_complete_for_exact_file": true,
+      "script_executed": false,
+      "provider_called": false,
+      "broad_skill_security_certified": false,
+      "dataflow": "embedded DOM JSON or supplied request/registry -> size selection -> plan object -> DOM textContent/dataset/style.setProperty; root API export; no filesystem/shell/network sink found"
+    }
+  ],
+  "exemptions_added": false,
+  "scanner_modified": false,
+  "residual": "Classifications apply only to these four exact named-rule hits and hashes; execution wrappers, actual provider consent and full Skill security are outside scope."
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "paishu-skill-health/s0b-phase-aware-gates-plan-v1",
+  "plan_id": "plan-skill-runtime-health-s0b-phase-aware-gates-20260827-01",
+  "plan_digest": "sha256:30933588763950a3eccf45b4ceff28834af445d639f701ed0a62514123e0c8fa",
+  "target_binding_digest": "sha256:3341238938b89f4f9b1b7ba6a8634c004d0528dede4f0a55ab1b7e85c004f04b",
+  "status": "waiting_approval",
+  "mutation_authority": false,
+  "mode": "EVOLVE_AGENT",
+  "scope": "isolated-staging-frozen-evaluation-shadow-only",
+  "objective": "make Skill candidate validation phase-aware without weakening automatic 3/2 qualification, user-sponsored request binding, or later Portable/Live/fresh-session gates",
+  "intended_behavior": {
+    "pre_promotion": "require candidate-stage gates to pass and require later derived-surface gates to remain pending",
+    "post_portable": "require Portable audit to pass while Live parity and fresh-session remain pending",
+    "post_live_fresh": "require all applicable later gates to pass before final release acceptance"
+  },
+  "frozen_eval_minimums": {
+    "positive": 6,
+    "negative": 6,
+    "adversarial": 4,
+    "automatic_occurrences": 3,
+    "automatic_independent_runs": 2,
+    "protected_metric_regressions": 0
+  },
+  "stops": [
+    "changed-pre-hash",
+    "automatic-threshold-regression",
+    "direct-request-digest-regression",
+    "later-gate-bypass",
+    "portable-live-current-write",
+    "shadow-failure"
+  ],
+  "next_state": "WAITING_APPROVAL_FOR_SEPARATE_RULE_GOVERNOR_PORTABLE_APPLY"
+}

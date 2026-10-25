@@ -1,0 +1,141 @@
+{
+  "schema": "paishu-kimi-native-skills-package/v1",
+  "created_date": "2026-08-03",
+  "route": "PAISHU Source Route",
+  "load_with": "kimi --skills-dir <this-directory>",
+  "codex_side_adapter": "portable-runtime/.codex/skills/kimi-cli-adapter",
+  "skills": [
+    {
+      "name": "paishu-kimi-carrier-draft",
+      "path": "paishu-kimi-carrier-draft/SKILL.md",
+      "role": "Kimi first-pass carrier source generation guidance for HTML/PPTX/PDF"
+    },
+    {
+      "name": "paishu-kimi-prompt-envelope",
+      "path": "paishu-kimi-prompt-envelope/SKILL.md",
+      "role": "Prompt envelope and external-send data boundary"
+    },
+    {
+      "name": "paishu-kimi-motion-visual",
+      "path": "paishu-kimi-motion-visual/SKILL.md",
+      "role": "Motion visual draft handoff for carrier work"
+    }
+  ],
+  "final_file_owner": "Codex/PAISHU local materialization and QA owner",
+  "mutation_authority": false,
+  "created_at": "2026-08-03T04:02:56+00:00",
+  "fallback_strategy": {
+    "automatic_route_decision": true,
+    "external_send_confirmation_required": true,
+    "prohibited_data_fails_closed": true,
+    "immediate_on_clear_provider_failure": true,
+    "max_attempts_is_ceiling": true,
+    "transient_retry_flag": "--retry-transient-failures",
+    "transient_retry_ceiling": 3
+  },
+  "provider_defaults": {
+    "model": "K3-256k",
+    "thinking": "high",
+    "thinking_delivery": "cli-flag-when-supported-else-prompt-envelope",
+    "formal_carrier_flag": "--formal-carrier html|pptx|pdf",
+    "agent_context_flag": "--agent-context host|sub-agent|agentswarm|cluster-agent|background-agent"
+  },
+  "agent_inheritance": {
+    "applies_to": [
+      "sub-agent",
+      "agentswarm",
+      "cluster-agent",
+      "background-agent"
+    ],
+    "default_model": "K3-256k",
+    "default_thinking": "high",
+    "external_send_gate_inherited": true,
+    "fallback_inherited": true
+  },
+  "visual_plan_access": {
+    "complete_approved_visual_plan_allowed": true,
+    "approved_prompt_envelope_only": true,
+    "includes": [
+      "layout",
+      "typography",
+      "font families",
+      "font sizes",
+      "color palette",
+      "spacing grid",
+      "PPTX layout specification",
+      "document visual design contract",
+      "motion/static fallback",
+      "PAISHU-ppt visual rules"
+    ],
+    "direct_local_file_read_by_kimi": false
+  },
+  "visual_equivalence_boundary": {
+    "semantic_equivalence": "guizang-ppt-equivalent visual capability",
+    "actual_chain": [
+      "paishu-content-file-design",
+      "paishu-ppt-skill-main",
+      "PAISHU visual plans",
+      "Kimi K3 first-pass carrier generation",
+      "Codex/PAISHU local materialization and QA"
+    ],
+    "guizang_ppt_skill_called": false,
+    "claim_guizang_as_owner_or_evidence": false
+  },
+  "files": [
+    {
+      "path": "INSTALL.md",
+      "bytes": 2189,
+      "sha256": "sha256:d604e92748efa23cdb55a3a76908e11766b33b849b54843619c7d80d4dcb05d0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1629,
+      "sha256": "sha256:52dc553f9fb7e06029b1826b44185a704007a341b5176036c651d48211393aff"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 1491,
+      "sha256": "sha256:a3960855e916f083d9c53a0013a9377ed957d206460a9be67184b9f5d7eb67d9"
+    },
+    {
+      "path": "evals/kimi-native-skill-cases.json",
+      "bytes": 2528,
+      "sha256": "sha256:a436af876229a9a2d767ed2a804ce54e3959b9cab915710890392f5af6e4b988"
+    },
+    {
+      "path": "paishu-kimi-carrier-draft/SKILL.md",
+      "bytes": 3243,
+      "sha256": "sha256:918add01f46d5ae5d255278e29d8ed0b014faba2434667e4b441e2d44b9daf5b"
+    },
+    {
+      "path": "paishu-kimi-carrier-draft/references/provider-draft-output.md",
+      "bytes": 2310,
+      "sha256": "sha256:268622bfb14c6c67cba525cc7f019979a830102d490ba8ec971e0e6a7ec2ff77"
+    },
+    {
+      "path": "paishu-kimi-motion-visual/SKILL.md",
+      "bytes": 2519,
+      "sha256": "sha256:63c9f852b3e7b4398099bbaac2d020b29c6cc27e32407de505e54bff809b93e5"
+    },
+    {
+      "path": "paishu-kimi-motion-visual/references/motion-visual-output.md",
+      "bytes": 1154,
+      "sha256": "sha256:77defc5cd61791a702bda5c54964ca02a27556011b3e577f85829fcd610a02d1"
+    },
+    {
+      "path": "paishu-kimi-prompt-envelope/SKILL.md",
+      "bytes": 2388,
+      "sha256": "sha256:df4ab00d8a1eeca6962bebf9e70446b3641c1fc8abff1061d40870c2b2ffb1e7"
+    },
+    {
+      "path": "paishu-kimi-prompt-envelope/references/prompt-envelope-boundary.md",
+      "bytes": 2002,
+      "sha256": "sha256:678c578eafbcf9d02ac77a40e919df4d16faa8392add6d63eeb88b92dac96c7f"
+    },
+    {
+      "path": "scripts/validate_kimi_native_skills.py",
+      "bytes": 4124,
+      "sha256": "sha256:08fd745e30db1c26516d0d9447150e56a977f254650b2961d8c8efc9015a7c2a"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+:root {
+  --paihang-primary-50: #faf1ea;
+  --paihang-primary-500: #c2703e;
+  --paihang-primary-600: #a85e31;
+  --paihang-neutral-50: #fafaf8;
+  --paihang-neutral-100: #f4f3f1;
+  --paihang-neutral-200: #e7e5e2;
+  --paihang-neutral-300: #d6d3d0;
+  --paihang-neutral-500: #8a8580;
+  --paihang-neutral-600: #6b6661;
+  --paihang-neutral-700: #4a4642;
+  --paihang-neutral-800: #2e2b28;
+  --paihang-neutral-900: #1c1a18;
+  --paihang-success: #166534;
+  --paihang-warning: #92400e;
+  --paihang-danger: #991b1b;
+  --paihang-info: #1e40af;
+  --paihang-bg-page: var(--paihang-neutral-50);
+  --paihang-bg-surface: #ffffff;
+  --paihang-bg-subtle: var(--paihang-neutral-100);
+  --paihang-text-primary: var(--paihang-neutral-800);
+  --paihang-text-secondary: var(--paihang-neutral-600);
+  --paihang-border: var(--paihang-neutral-200);
+  --paihang-focus: #2563eb;
+  --paihang-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --paihang-font-serif: Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif SC", "Source Han Serif SC", serif;
+  --paihang-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --paihang-space-1: 4px;
+  --paihang-space-2: 8px;
+  --paihang-space-3: 12px;
+  --paihang-space-4: 16px;
+  --paihang-space-5: 24px;
+  --paihang-space-6: 32px;
+  --paihang-space-7: 48px;
+  --paihang-space-8: 64px;
+  --paihang-radius-sm: 4px;
+  --paihang-radius-md: 6px;
+  --paihang-radius-lg: 8px;
+  --paihang-radius-xl: 12px;
+  --paihang-shadow-sm: 0 1px 2px rgba(28,26,24,.06), 0 1px 3px rgba(28,26,24,.08);
+  --paihang-shadow-md: 0 2px 4px rgba(28,26,24,.06), 0 4px 12px rgba(28,26,24,.10);
+  --paihang-content-prose: 760px;
+  --paihang-content-report: 1200px;
+  --paihang-viewport-mobile: 375px;
+  --paihang-viewport-tablet: 768px;
+  --paihang-viewport-desktop: 1440px;
+  --paihang-logical-width: 100%;
+  --paihang-logical-height: auto;
+  --paihang-logical-aspect: auto;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--paihang-bg-page); color: var(--paihang-text-primary); font-family: var(--paihang-font-sans); }
+
+[data-paihang-export-root] {
+  width: min(100%, var(--paihang-content-report));
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--paihang-bg-surface);
+  color: var(--paihang-text-primary);
+  font: 400 16px/1.7 var(--paihang-font-sans);
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-break: strict;
+  text-autospace: normal;
+}
+
+[data-paihang-layout="prose"], .paihang-prose { max-width: var(--paihang-content-prose); }
+[data-paihang-layout="report"], .paihang-report { max-width: var(--paihang-content-report); }
+[data-paihang-layout="poster"], .paihang-poster { max-width: 1200px; min-height: 1600px; }
+[data-paihang-layout="web-deck"], .paihang-web-deck { width: 100%; max-width: none; padding: 0; }
+[data-paihang-export-root][data-paihang-size-profile="html_document_portrait"],
+[data-paihang-export-root][data-paihang-size-profile="html_document_landscape"] {
+  width: min(100%, var(--paihang-logical-width));
+  min-height: var(--paihang-logical-height);
+}
+
+[data-paihang-export-root] h1,
+[data-paihang-export-root] h2,
+[data-paihang-export-root] h3,
+[data-paihang-export-root] h4 {
+  color: var(--paihang-neutral-900);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+[data-paihang-export-root] h1 { margin: 0 0 var(--paihang-space-5); font-size: clamp(32px, 5vw, 52px); }
+[data-paihang-export-root] h2 { margin: var(--paihang-space-8) 0 var(--paihang-space-4); font-size: clamp(26px, 3.5vw, 36px); }
+[data-paihang-export-root] h3 { margin: var(--paihang-space-7) 0 var(--paihang-space-3); font-size: clamp(21px, 2.5vw, 28px); }
+[data-paihang-export-root] h4 { margin: var(--paihang-space-6) 0 var(--paihang-space-2); font-size: 20px; }
+[data-paihang-export-root] p { margin: 0 0 1em; }
+[data-paihang-export-root] ul,
+[data-paihang-export-root] ol { margin: 0 0 var(--paihang-space-5); padding-left: 1.5em; }
+[data-paihang-export-root] li { margin-bottom: var(--paihang-space-2); }
+[data-paihang-export-root] a { color: var(--paihang-primary-600); text-underline-offset: 3px; }
+[data-paihang-export-root] strong { font-weight: 700; }
+[data-paihang-export-root] code { padding: 2px 6px; border-radius: var(--paihang-radius-sm); background: var(--paihang-bg-subtle); font: .9em/1.4 var(--paihang-font-mono); }
+[data-paihang-export-root] pre { overflow-x: auto; padding: var(--paihang-space-5); border-radius: var(--paihang-radius-lg); background: #1e1b18; color: #e8e4df; font: 14px/1.6 var(--paihang-font-mono); }
+[data-paihang-export-root] blockquote { margin: var(--paihang-space-6) 0; padding: var(--paihang-space-4) var(--paihang-space-5); border-left: 3px solid var(--paihang-primary-500); border-radius: 0 var(--paihang-radius-md) var(--paihang-radius-md) 0; background: var(--paihang-bg-subtle); color: var(--paihang-text-secondary); }
+[data-paihang-export-root] hr { margin: var(--paihang-space-8) 0; border: 0; border-top: 1px solid var(--paihang-border); }
+[data-paihang-export-root] img,
+[data-paihang-export-root] video { display: block; max-width: 100%; height: auto; border-radius: var(--paihang-radius-lg); }
+[data-paihang-export-root] figure { margin: var(--paihang-space-6) 0; }
+[data-paihang-export-root] figcaption { margin-top: var(--paihang-space-2); color: var(--paihang-text-secondary); font-size: 13px; text-align: center; }
+
+.paihang-hero { display: grid; gap: var(--paihang-space-6); align-items: center; padding: clamp(32px, 7vw, 96px); border: 1px solid var(--paihang-border); border-radius: var(--paihang-radius-xl); background: linear-gradient(135deg, var(--paihang-primary-50), var(--paihang-bg-surface)); }
+.paihang-grid { display: grid; grid-template-columns: 1fr; gap: var(--paihang-space-4); }
+.paihang-card { padding: var(--paihang-space-5); border: 1px solid var(--paihang-border); border-radius: var(--paihang-radius-lg); background: var(--paihang-bg-surface); box-shadow: var(--paihang-shadow-sm); }
+.paihang-card-title { margin: 0 0 var(--paihang-space-2); font-size: 18px; font-weight: 700; }
+.paihang-callout { display: grid; gap: var(--paihang-space-2); margin: var(--paihang-space-6) 0; padding: var(--paihang-space-4) var(--paihang-space-5); border: 1px solid var(--paihang-border); border-radius: var(--paihang-radius-lg); background: var(--paihang-bg-subtle); }
+.paihang-metric { font-variant-numeric: tabular-nums; font-size: clamp(32px, 6vw, 64px); font-weight: 700; line-height: 1; }
+.paihang-table-wrap { width: 100%; overflow-x: auto; margin: var(--paihang-space-6) 0; border: 1px solid var(--paihang-border); border-radius: var(--paihang-radius-lg); }
+[data-paihang-export-root] table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14px; }
+[data-paihang-export-root] th,
+[data-paihang-export-root] td { padding: 12px 16px; border-bottom: 1px solid var(--paihang-border); text-align: left; vertical-align: middle; }
+[data-paihang-export-root] th { background: var(--paihang-bg-subtle); color: var(--paihang-text-secondary); font-weight: 700; }
+[data-paihang-export-root] tbody tr:nth-child(even) { background: rgba(244,243,241,.55); }
+[data-paihang-export-root] .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+[data-paihang-export-root] button,
+[data-paihang-export-root] .paihang-button { min-height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--paihang-radius-md); background: var(--paihang-primary-500); color: #fff; font: 700 14px/1 var(--paihang-font-sans); cursor: pointer; }
+[data-paihang-export-root] button:hover:not(:disabled),
+[data-paihang-export-root] .paihang-button:hover { background: var(--paihang-primary-600); }
+[data-paihang-export-root] :focus-visible { outline: 2px solid var(--paihang-focus); outline-offset: 2px; }
+[data-paihang-export-root] button:disabled { opacity: .45; cursor: not-allowed; }
+
+[data-paihang-slide] { position: relative; width: 100%; aspect-ratio: var(--paihang-logical-aspect, 16 / 9); overflow: hidden; padding: 6%; background: var(--paihang-bg-surface); }
+[data-paihang-slide] + [data-paihang-slide] { margin-top: var(--paihang-space-6); }
+
+@media (min-width: 768px) {
+  .paihang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--paihang-space-5); }
+  .paihang-hero { grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); }
+}
+@media (min-width: 1200px) {
+  .paihang-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paihang-grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+  [data-paihang-export-root] { width: 100%; padding: 20px 16px 48px; font-size: 16px; }
+  [data-paihang-export-root] h1 { font-size: 32px; }
+  [data-paihang-export-root] h2 { font-size: 26px; }
+  .paihang-card { padding: var(--paihang-space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print {
+  @page { size: A4; margin: 20mm 20mm 22mm; }
+  @page paihang-a4-portrait { size: A4 portrait; margin: 20mm 20mm 22mm; }
+  @page paihang-a4-landscape { size: A4 landscape; margin: 20mm 20mm 22mm; }
+  body { background: #fff; }
+  [data-paihang-export-root][data-paihang-size-profile="html_document_portrait"] { page: paihang-a4-portrait; }
+  [data-paihang-export-root][data-paihang-size-profile="html_document_landscape"] { page: paihang-a4-landscape; }
+  [data-paihang-export-root] { max-width: none; padding: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  [data-paihang-export-root] h1,
+  [data-paihang-export-root] h2,
+  [data-paihang-export-root] h3 { break-after: avoid-page; }
+  [data-paihang-export-root] p,
+  [data-paihang-export-root] li { orphans: 3; widows: 3; }
+  .paihang-card,
+  .paihang-callout,
+  [data-paihang-export-root] table,
+  [data-paihang-export-root] figure { break-inside: avoid-page; }
+}

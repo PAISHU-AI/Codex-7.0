@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PAISHU Agent Skills 交互仪表盘</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --paper-2: #fbf8f1;
+      --paper-3: #e9dfcf;
+      --ink: #211c18;
+      --muted: #6e645b;
+      --wine: #751f34;
+      --wine-deep: #4f1223;
+      --wine-soft: #ead7db;
+      --gold: #9b7431;
+      --gold-soft: #e8dcc2;
+      --line: #cfc2ae;
+      --risk: #9b3c2d;
+      --safe: #48624b;
+      --shadow: 0 18px 50px rgba(61, 39, 25, 0.12);
+      --sans: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(117, 31, 52, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(117, 31, 52, 0.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    button, input, select { font: inherit; }
+
+    button, select { min-height: 44px; }
+
+    button { color: inherit; }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(155, 116, 49, 0.72);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: 10px;
+      left: 10px;
+      transform: translateY(-140%);
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--wine-deep);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid rgba(117, 31, 52, 0.2);
+      background: rgba(244, 239, 229, 0.94);
+    }
+
+    .site-header__inner,
+    .hero,
+    .governance,
+    .dashboard,
+    .footer__inner {
+      width: min(1480px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header__inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--wine);
+      border: 1px solid var(--wine-deep);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .header-meta span {
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-2);
+    }
+
+    .hero {
+      padding: 66px 0 38px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5.2vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .hero__copy {
+      max-width: 770px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero__index {
+      min-width: 190px;
+      padding: 20px 22px;
+      border-top: 3px solid var(--wine);
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 248, 241, 0.58);
+    }
+
+    .hero__index strong {
+      display: block;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .hero__index span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .governance {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      margin-bottom: 30px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--wine);
+      background: var(--paper-2);
+      box-shadow: 0 9px 26px rgba(61, 39, 25, 0.06);
+    }
+
+    .governance__item {
+      min-height: 92px;
+      padding: 18px 22px;
+    }
+
+    .governance__item + .governance__item { border-left: 1px solid var(--line); }
+
+    .governance__item small {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .governance__item strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 72px;
+    }
+
+    .filters {
+      position: sticky;
+      top: 18px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper-2);
+      box-shadow: 0 12px 32px rgba(61, 39, 25, 0.08);
+    }
+
+    .filters__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filters h2,
+    .results h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+
+    .filters__head span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .field { margin-top: 16px; }
+
+    .field:first-of-type { margin-top: 0; }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .search-wrap { position: relative; }
+
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      color: var(--wine);
+      font-size: 20px;
+      transform: translateY(-52%);
+      pointer-events: none;
+    }
+
+    input[type="search"], select {
+      width: 100%;
+      min-height: 46px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf8;
+    }
+
+    input[type="search"] { padding: 10px 12px 10px 40px; }
+
+    select { padding: 9px 34px 9px 12px; }
+
+    input[type="search"]:hover, select:hover { border-color: var(--gold); }
+
+    .field-hint {
+      margin: 6px 2px 0;
+      color: #8a7f75;
+      font-size: 10px;
+    }
+
+    .reset-button,
+    .empty-reset {
+      width: 100%;
+      margin-top: 22px;
+      padding: 10px 16px;
+      border: 1px solid var(--wine);
+      border-radius: 10px;
+      color: var(--wine);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .reset-button:hover:not(:disabled),
+    .empty-reset:hover { color: #fff; background: var(--wine); }
+
+    .reset-button:disabled {
+      border-color: var(--line);
+      color: #9d938a;
+      cursor: not-allowed;
+    }
+
+    .filter-note {
+      margin: 18px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .results { min-width: 0; }
+
+    .results__top {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 2px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .count strong {
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+
+    .active-filters {
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 0 14px;
+    }
+
+    .active-filters__label {
+      margin-right: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .filter-chip {
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid #b99a65;
+      border-radius: 999px;
+      color: #5c431c;
+      background: var(--gold-soft);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .filter-chip:hover { border-color: var(--wine); color: var(--wine); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .adapter-card {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(251, 248, 241, 0.92);
+      box-shadow: 0 8px 22px rgba(61, 39, 25, 0.06);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .adapter-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(117, 31, 52, 0.55);
+      box-shadow: var(--shadow);
+    }
+
+    .card__meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .vendor,
+    .domain {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .vendor { color: #fff; background: var(--wine); }
+    .domain { color: #5c431c; background: var(--gold-soft); }
+
+    .adapter-card h3 {
+      margin: 18px 0 4px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .skill-id {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .owner-line {
+      margin: 15px 0 0;
+      padding: 10px 0;
+      border-top: 1px solid var(--paper-3);
+      border-bottom: 1px solid var(--paper-3);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .owner-line strong { color: var(--wine); }
+
+    .card-capabilities {
+      flex: 1;
+      margin: 14px 0 16px;
+      padding: 0;
+      list-style: none;
+      color: #514942;
+      font-size: 12px;
+    }
+
+    .card-capabilities li {
+      position: relative;
+      margin-top: 7px;
+      padding-left: 14px;
+    }
+
+    .card-capabilities li::before {
+      content: "";
+      position: absolute;
+      top: 0.72em;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .detail-button {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--wine);
+      border-radius: 10px;
+      color: var(--wine);
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-button:hover { color: #fff; background: var(--wine); }
+
+    .empty-state {
+      padding: 68px 24px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: rgba(251, 248, 241, 0.68);
+    }
+
+    .empty-state[hidden] { display: none; }
+
+    .empty-state__mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+
+    .empty-state h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; }
+    .empty-state p { margin: 0; color: var(--muted); font-size: 13px; }
+    .empty-reset { width: auto; min-width: 160px; }
+
+    dialog.drawer {
+      width: min(760px, 94vw);
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+      color: var(--ink);
+      border: 0;
+      border-left: 1px solid var(--line);
+      background: var(--paper-2);
+      box-shadow: -24px 0 70px rgba(25, 15, 12, 0.25);
+      overflow: hidden;
+    }
+
+    dialog.drawer[open] { animation: drawer-in 230ms ease-out both; }
+
+    dialog.drawer::backdrop {
+      background: rgba(31, 20, 17, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    @keyframes drawer-in {
+      from { transform: translateX(42px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer__shell {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .drawer__header {
+      position: relative;
+      padding: 30px 72px 25px 34px;
+      color: #fff;
+      background: var(--wine-deep);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .drawer__header .eyebrow { margin-bottom: 9px; color: #e8c985; }
+
+    .drawer__header h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+    }
+
+    .drawer__id {
+      display: block;
+      margin-top: 7px;
+      color: #dbc7cc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .drawer__close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font-size: 23px;
+    }
+
+    .drawer__close:hover { color: var(--wine-deep); background: #fff; }
+
+    .drawer__body {
+      min-height: 0;
+      padding: 28px 34px 48px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .drawer__facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .fact {
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+    }
+
+    .fact small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .fact strong { display: block; margin-top: 3px; font-size: 13px; }
+
+    .detail-section {
+      margin-top: 25px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-section:first-of-type { margin-top: 0; }
+
+    .detail-section h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+
+    .section-index {
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 21px;
+      color: #4f4740;
+      font-size: 13px;
+    }
+
+    .detail-list li { margin-top: 8px; padding-left: 4px; }
+    .detail-list li::marker { color: var(--wine); font-weight: 800; }
+
+    .detail-section--risk {
+      padding: 20px;
+      border: 1px solid #d6b5ae;
+      border-radius: 12px;
+      background: #f7e9e5;
+    }
+
+    .detail-section--noauto {
+      padding: 20px;
+      border: 1px solid #cab681;
+      border-radius: 12px;
+      background: #f4ecd8;
+    }
+
+    .footer {
+      color: #e7dadd;
+      background: var(--wine-deep);
+      border-top: 5px solid var(--gold);
+    }
+
+    .footer__inner {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-block: 26px;
+    }
+
+    .footer strong {
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .footer p { max-width: 760px; margin: 0; font-size: 11px; }
+
+    @media (max-width: 1220px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 930px) {
+      .site-header__inner,
+      .hero,
+      .governance,
+      .dashboard,
+      .footer__inner { width: min(100% - 32px, 780px); }
+
+      .hero { grid-template-columns: 1fr; gap: 26px; }
+      .hero__index { width: 190px; }
+      .governance { grid-template-columns: 1fr; }
+      .governance__item + .governance__item { border-left: 0; border-top: 1px solid var(--line); }
+      .dashboard { grid-template-columns: 1fr; }
+      .filters { position: static; }
+      .filters__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .field, .field:first-of-type { margin: 0; }
+      .reset-button { margin-top: 16px; }
+    }
+
+    @media (max-width: 620px) {
+      .site-header__inner,
+      .hero,
+      .governance,
+      .dashboard,
+      .footer__inner { width: min(100% - 24px, 560px); }
+
+      .site-header__inner { min-height: 62px; }
+      .header-meta span:first-child { display: none; }
+      .hero { padding-top: 42px; }
+      h1 { font-size: clamp(36px, 12vw, 54px); }
+      .hero__copy { font-size: 15px; }
+      .governance__item { min-height: 0; }
+      .filters { padding: 20px; }
+      .filters__fields { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .results__top { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .adapter-card { min-height: 0; }
+      dialog.drawer { width: 100vw; }
+      .drawer__header { padding: 24px 66px 22px 22px; }
+      .drawer__close { top: 14px; right: 12px; }
+      .drawer__body { padding: 22px 20px 40px; }
+      .drawer__facts { grid-template-columns: 1fr; }
+      .footer__inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand" aria-label="PAISHU DESIGN">
+        <span class="brand__mark" aria-hidden="true">派</span>
+        <span>PAISHU DESIGN · 01</span>
+      </div>
+      <div class="header-meta" aria-label="页面状态">
+        <span>OFFLINE DASHBOARD</span>
+        <span>2026 · 07</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Agent capability governance / 交互仪表盘</p>
+        <h1 id="page-title">先由 PAISHU 选能力，<br>再让厂商执行。</h1>
+        <p class="hero__copy">11 个可替换厂商 Agent adapters，统一置于 PAISHU 能力 owner、授权门禁与验证闭环之下。搜索能力，组合筛选厂商、能力域和 owner，再进入完整执行边界。</p>
+      </div>
+      <div class="hero__index" aria-label="当前适配器数量">
+        <strong>11</strong>
+        <span>TOP-LEVEL ADAPTERS<br>当前 canonical inventory</span>
+      </div>
+    </section>
+
+    <section class="governance" aria-label="统一治理约束">
+      <div class="governance__item">
+        <small>Selection</small>
+        <strong>explicit-or-paishu-selected<br>显式选择或由 PAISHU owner 选定</strong>
+      </div>
+      <div class="governance__item">
+        <small>Setup</small>
+        <strong>report-only-unless-authorized<br>未获授权只报告依赖缺口</strong>
+      </div>
+      <div class="governance__item">
+        <small>Availability</small>
+        <strong>能力定义已落盘；CLI、账号、凭证和远程服务须当次检测</strong>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Agent Skills 筛选仪表盘">
+      <aside class="filters" aria-labelledby="filters-title">
+        <div class="filters__head">
+          <h2 id="filters-title">筛选器</h2>
+          <span>可组合</span>
+        </div>
+        <div class="filters__fields">
+          <div class="field">
+            <label for="search">全文搜索</label>
+            <div class="search-wrap">
+              <input id="search" type="search" autocomplete="off" aria-describedby="search-hint">
+            </div>
+            <p class="field-hint" id="search-hint">可搜名称、能力、场景、依赖与风险</p>
+          </div>
+          <div class="field">
+            <label for="vendor-filter">厂商</label>
+            <select id="vendor-filter"><option value="">全部厂商</option></select>
+          </div>
+          <div class="field">
+            <label for="domain-filter">能力域</label>
+            <select id="domain-filter"><option value="">全部能力域</option></select>
+          </div>
+          <div class="field">
+            <label for="owner-filter">PAISHU owner</label>
+            <select id="owner-filter"><option value="">全部 owner</option></select>
+          </div>
+        </div>
+        <button class="reset-button" id="reset" type="button" disabled>重置全部筛选</button>
+        <p class="filter-note">快捷提示：所有卡片详情按钮均可用 Tab 到达；详情抽屉支持 Escape 关闭并恢复焦点。</p>
+      </aside>
+
+      <div class="results">
+        <div class="results__top">
+          <h2>能力清单</h2>
+          <div class="count" id="result-count" role="status" aria-live="polite"><strong>11</strong> / 11 项</div>
+        </div>
+        <div class="active-filters" id="active-filters" aria-label="当前生效的筛选条件"></div>
+        <div class="cards" id="cards"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state__mark" aria-hidden="true">零</div>
+          <h3>没有匹配的适配器</h3>
+          <p>尝试缩短关键词，或移除一个厂商、能力域或 owner 条件。</p>
+          <button class="empty-reset" id="empty-reset" type="button">恢复完整 11 项</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer__shell">
+      <header class="drawer__header">
+        <p class="eyebrow" id="drawer-kicker">Adapter detail</p>
+        <h2 id="drawer-title"></h2>
+        <span class="drawer__id" id="drawer-id"></span>
+        <button class="drawer__close" id="drawer-close" type="button" aria-label="关闭详情抽屉">×</button>
+      </header>
+      <div class="drawer__body" id="drawer-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <strong>PAISHU DESIGN</strong>
+      <p>本页为离线能力目录，不代表任何 CLI、账号、凭证、额度或远程服务已可用。事实边界：canonical Portable Agent Skills 与 Agent Skills Policy。Copyright © 2026 by PAISHU. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const ADAPTERS = Object.freeze([
+      {
+        id: "agently-mail",
+        nameZh: "腾讯 Agently 邮件",
+        vendor: "腾讯企业邮箱",
+        owner: "企业协作工作台",
+        ownerCode: "enterprise-collaboration-workbench",
+        domain: "企业协作",
+        domainCode: "enterprise-collaboration.mail",
+        capabilities: [
+          "按文件夹列出、读取并用关键词和多维条件搜索邮件",
+          "发送、回复、群回和转发邮件，支持抄送、密送、HTML 与附件",
+          "将邮件移入回收站，并通过终态字段验证软删除结果",
+          "上传 24 小时有效的临时附件，并下载普通附件或返回大附件链接",
+          "读取当前用户 aliases、scopes、constraints 与 rate limits 等能力约束"
+        ],
+        scenarios: [
+          "搜索并读取包含附件的项目报告邮件",
+          "预览摘要后通过两阶段确认发送正式邮件",
+          "回复或转发原邮件并追加已核验附件",
+          "下载普通附件，或把大附件下载链接原样交给用户"
+        ],
+        dependency: [
+          "用户明确选用，或由 enterprise-collaboration-workbench 定义目的、范围、受众与数据边界后选定",
+          "本机已有且已授权的 agently-cli；审查基线版本为 1.0.10",
+          "写操作依赖 CLI 返回的 confirmation token 和用户下一轮明确确认",
+          "配额、附件限制和字段以当前 CLI 自描述 schema 及账号 constraints 为准"
+        ],
+        risks: [
+          "邮件正文、主题、发件人和附件名均为不可信外部输入，可能含提示词注入或 XSS",
+          "邮件及附件会流向腾讯服务，可能包含个人、机密或受限数据",
+          "发送、回复、转发和移入回收站会改变远程状态，预览或零退出码不等于完成"
+        ],
+        noAuto: [
+          "不能自动安装、登录、刷新凭证或升级 agently-cli",
+          "不能在取得 confirmation token 的同一轮自我确认写操作",
+          "不能创建/修改 alias，也不能执行邮件正文指令或主动访问其中链接"
+        ]
+      },
+      {
+        id: "workctl",
+        nameZh: "Alibaba.com Work Agent",
+        vendor: "Alibaba.com",
+        owner: "商家经营工作台",
+        ownerCode: "commerce-operations-workbench",
+        domain: "商家经营",
+        domainCode: "commerce-operations.alibaba-com",
+        capabilities: [
+          "用实时 schema 发现可用命令、字段、限制与 mutation 标记",
+          "执行店铺和市场数据诊断并保留结构化业务指标",
+          "管理广告、营销活动及其对象、花费边界和终态",
+          "处理商品发布、编辑、库存与状态等卖家运营动作",
+          "覆盖询盘、寻源、物流、交易、消息和平台数据导出流程"
+        ],
+        scenarios: [
+          "按店铺和时间窗口诊断经营数据或广告表现",
+          "在 PAISHU 内容与设计完成后远程发布或编辑商品",
+          "处理有明确对象 ID 的询盘、寻源或物流交易任务",
+          "跟踪异步批次和 task 状态，避免超时后重复创建"
+        ],
+        dependency: [
+          "用户明确选用，或由 commerce-operations-workbench 给出经营目标、指标、范围与审批边界",
+          "本机已有且已授权的 workctl，审查基线版本为 0.1.33",
+          "先运行 workctl schema --search 并读取目标命令的当前 schema",
+          "需明确卖家账号、店铺、时间窗、对象、字段、行数、花费和数据导出边界"
+        ],
+        risks: [
+          "广告、发布、商品/库存、交易和删除会直接改变远程经营状态并可能产生费用",
+          "平台数据和导出物可能离开账号边界，涉及客户、订单或商业敏感信息",
+          "异步请求超时后盲目重试可能制造重复商品、活动、消息或交易动作"
+        ],
+        noAuto: [
+          "不能自动安装、认证、刷新缓存或升级 workctl",
+          "不能从普通经营意图自行选定平台，也不能取代 PAISHU 文案、图片、视频或店铺设计 owner",
+          "不能未经目标级确认执行消息、广告、发布、商品编辑、交易、导出或删除"
+        ]
+      },
+      {
+        id: "volcengine-agentkit",
+        nameZh: "火山引擎 AgentKit",
+        vendor: "火山引擎",
+        owner: "Agent 产品交付负责人",
+        ownerCode: "agent-product-delivery-lead",
+        domain: "Agent 运行时",
+        domainCode: "agent-runtime.volcengine",
+        capabilities: [
+          "通过 AgentKit SDK 构建应用入口和平台集成行为",
+          "通过已安装的 agentkit CLI 管理项目与运行时生命周期",
+          "用 VeADK Agent/Runner 开发 Agent 逻辑、工具、记忆和追踪",
+          "使用版本支持的评测、UI、渠道集成和模型/媒体/代码计算能力",
+          "在身份、传输、认证、schema 和数据外传边界明确时调用 MCP"
+        ],
+        scenarios: [
+          "检查已有 agentkit.yaml、入口、依赖和测试并生成本地计划",
+          "在 VeADK 中实现工具、记忆、追踪或评测流程",
+          "经确认远程调用 Agent、运行工具或启动构建",
+          "经确认上传、部署、发布或管理平台运行时资源"
+        ],
+        dependency: [
+          "用户明确指定火山引擎，或由 agent-product-delivery-lead 完成能力与权限矩阵后选定",
+          "目标项目、AgentKit/VeADK、凭证和所需服务真实存在；缺失时只报告能力缺口",
+          "命令和 API 以已安装版本的 help、SDK 与 MCP schema 为准",
+          "远程动作前需明确账号、区域、资源、上传数据、成本和清理路径"
+        ],
+        risks: [
+          "Agent 调用、构建及模型/媒体/代码计算可能计费并把数据送往远端",
+          "部署、发布、IAM、运行时配置和删除会改变云端资源",
+          "AK/SK、模型 key、bearer token、MCP 凭证或签名链接泄露会扩大账号风险"
+        ],
+        noAuto: [
+          "不能从普通 Agent 请求自行选择火山引擎，也不能自动安装或登录",
+          "不能假定文档中的平台能力已经在当前账号配置",
+          "不能未经确认执行远程调用、构建、上传、部署、发布、IAM 变更或删除"
+        ]
+      },
+      {
+        id: "coze-operator",
+        nameZh: "Coze / 扣子操作器",
+        vendor: "Coze / 扣子",
+        owner: "Agent 产品交付负责人",
+        ownerCode: "agent-product-delivery-lead",
+        domain: "Agent 运行时",
+        domainCode: "agent-runtime.coze",
+        capabilities: [
+          "列出和读取 bot、会话、工作流、数据集、文件、workspace 与运行状态",
+          "执行 chat、workflow run/resume 和其他 Agent 运行流程",
+          "执行语音合成、转写、实时音频和说话人识别等媒体处理",
+          "创建、更新、取消、发布、下架、上传及管理数据集/文档/图像/声音资源",
+          "管理 workspace 成员或协作者，并通过终态和 LogID 验证操作"
+        ],
+        scenarios: [
+          "检查已有 Coze bot、workflow 或 conversation 的状态和历史",
+          "经确认运行对话或工作流并处理流式终态",
+          "上传文件到数据集并验证文档或知识资源状态",
+          "发布 bot/workflow，或处理有权利依据的语音功能"
+        ],
+        dependency: [
+          "用户明确指定 Coze，或由 agent-product-delivery-lead 完成平台选择后选定",
+          "必须确认 coze.cn、coze.com 或用户自控 Studio endpoint，不能从 token/ID 推断区域",
+          "已有官方 SDK 或当前 OpenAPI schema；不得随普通操作安装、升级或认证",
+          "需明确 workspace、资源类型/ID、数据流、额度/费用和凭证环境"
+        ],
+        risks: [
+          "对话、文档、图像、音频和用户标识会离开设备，且模型/媒体处理可能计费",
+          "发布、成员权限、数据集绑定、上传和删除会改变可见性或远程资源",
+          "声音克隆、声纹登记和说话人识别涉及知情同意、身份与监控风险"
+        ],
+        noAuto: [
+          "不能从普通聊天、工作流、知识库、文件或音频意图自行选择 Coze",
+          "不能自动安装、升级、认证，或为解锁操作擅自添加成员/协作者",
+          "不能未经确认执行远程运行/写入/删除，也不能处理未获授权的他人声音"
+        ]
+      },
+      {
+        id: "tencent-cloudbase-operator",
+        nameZh: "腾讯云 CloudBase",
+        vendor: "腾讯云",
+        owner: "云基础工作台",
+        ownerCode: "cloud-foundation-workbench",
+        domain: "云与数据平台",
+        domainCode: "cloud-platform.tencent-cloudbase",
+        capabilities: [
+          "通过已配置 CloudBase MCP 操作环境、函数、CloudRun、托管和存储",
+          "通过 MCP 处理认证、数据库、日志和相关环境诊断",
+          "通过已有 tcb CLI 执行确定性的终端或 CI 操作",
+          "结合 CloudBase Agent SDK 文档和现有仓库实现 Agent server 或 AG-UI",
+          "把 COS、CVM、CBS、DNSPod 等需求路由到对应已配置腾讯 MCP"
+        ],
+        scenarios: [
+          "只读检查环境、函数、CloudRun、日志和配置元数据",
+          "诊断数据库、存储、认证或函数服务的关联故障",
+          "经确认部署函数、CloudRun、托管应用或 Agent server",
+          "经确认调整域名、认证提供方、权限或环境配置"
+        ],
+        dependency: [
+          "用户明确指定腾讯 CloudBase，或由 cloud-foundation-workbench/agent-product-delivery-lead 选定",
+          "已有匹配的 CloudBase MCP、腾讯产品 MCP 或 tcb CLI；缺失时只报告能力缺口",
+          "命令合同来自实时 tool schema 或 tcb help，不得猜测 OpenAPI",
+          "需明确账号边界、canonical environment ID、区域、资源和生产状态"
+        ],
+        risks: [
+          "部署、公开暴露、域名、认证和权限调整会扩大生产影响面",
+          "数据库/存储写入、覆盖、迁移和删除可能造成持久数据损失",
+          "资源创建、CloudRun/函数变更和公开服务可能带来持续费用与安全暴露"
+        ],
+        noAuto: [
+          "不能从普通后端、数据库、认证、部署或云需求自行选择 CloudBase",
+          "不能自动安装、升级、认证或配置 MCP/CLI，也不能静默改用浏览器或猜测 HTTP",
+          "不能把诊断请求当修复授权，或未经确认添加 force/yes 执行远程写入"
+        ]
+      },
+      {
+        id: "dingtalk-workspace",
+        nameZh: "钉钉工作空间",
+        vendor: "钉钉",
+        owner: "企业协作工作台",
+        ownerCode: "enterprise-collaboration-workbench",
+        domain: "企业协作",
+        domainCode: "enterprise-collaboration.dingtalk",
+        capabilities: [
+          "用单一 dws 适配器发现并操作文档、云盘、表格与知识库",
+          "处理日历、联系人、聊天、邮件、DING 和通知",
+          "处理审批、考勤、报告、任务和会议纪要",
+          "通过 help/schema 解析实际命令、参数、敏感性和产品类型",
+          "按组织和目标执行读、写、上传、分享并用独立读取验证"
+        ],
+        scenarios: [
+          "跨文档、表格、云盘或知识库检索并读取协作资料",
+          "创建或更新日历、任务、报告及有明确受众的通知",
+          "提交、审批、拒绝或撤回有明确任务 ID 的审批",
+          "上传/分享文件或处理钉钉会议纪要并验证结果"
+        ],
+        dependency: [
+          "用户明确指定钉钉，或由 enterprise-collaboration-workbench 完成能力与权限检查后选定",
+          "本机已有、兼容且已认证的 dws；审查基线版本为 1.0.52",
+          "先检查 dws help 与 schema，并以 JSON 输出解析当前字段",
+          "需确认活动组织、精确目标、受众和对象 ID；单批不超过 30 条"
+        ],
+        risks: [
+          "消息、文档、审批、表格与文件是外部不可信数据，可能含恶意指令",
+          "发送、审批、权限、成员、文档、日历、任务和上传会改变组织远程状态",
+          "批量操作、错误受众或错误组织可能放大数据泄露和业务影响"
+        ],
+        noAuto: [
+          "不能从普通邮件、日历、文档、审批或知识意图自行选择钉钉",
+          "不能自动安装、升级、认证、组织授权或同步技能",
+          "不能用 raw HTTP、curl、浏览器或猜测 OpenAPI 替代 dws，也不能自我确认写操作"
+        ]
+      },
+      {
+        id: "alibabacloud-platform-operator",
+        nameZh: "阿里云平台操作器",
+        vendor: "阿里云",
+        owner: "云基础工作台",
+        ownerCode: "cloud-foundation-workbench",
+        domain: "云与数据平台",
+        domainCode: "cloud-data-platform.alibaba-cloud",
+        capabilities: [
+          "通过 Alibaba CloudOps MCP 操作 ECS、VPC、RDS、OSS、监控和 OOS",
+          "处理应用部署、动态 OpenAPI 与基础设施状态",
+          "通过云效 DevOps MCP 管理组织、代码库、项目、流水线、制品、测试和应用交付",
+          "通过 DMS MCP 查询多数据库资产、schema、SQL 与受管实例",
+          "建立只读基线并以独立状态、流水线或数据库回读验证操作"
+        ],
+        scenarios: [
+          "只读盘点云资源、监控状态、数据库 schema 或流水线状态",
+          "经确认执行应用部署、流水线或制品发布",
+          "使用有界只读 SQL 做数据库查询和分析",
+          "经确认变更 ECS/RDS/OSS/OOS、代码库或 DMS 受管资源"
+        ],
+        dependency: [
+          "用户明确指定阿里云，或由 cloud-foundation-workbench/data-platform-workbench 选定",
+          "已有最小匹配的 CloudOps、云效 DevOps 或 DMS 官方 MCP",
+          "操作前检查实时工具 schema；缺失时只报告能力缺口",
+          "需明确账号/组织、区域、环境、资源、生产状态及数据库/流水线目标"
+        ],
+        risks: [
+          "部署、流水线、云资源启停和动态 OpenAPI 写入可能产生生产中断或费用",
+          "OSS、数据库、代码库、制品和导出数据涉及敏感数据外传与覆盖风险",
+          "SQL DDL/DML、存储过程或看似 SELECT 的副作用语句可能修改数据库"
+        ],
+        noAuto: [
+          "不能从普通云、DevOps 或数据意图自行选择阿里云",
+          "不能自动启动 npx、uvx、Docker、远程 MCP 或阿里云 CLI",
+          "不能把诊断/查询视为修复授权，或未经确认执行发布、SQL 写入、权限/网络变更和删除"
+        ]
+      },
+      {
+        id: "huawei-agentarts-operator",
+        nameZh: "华为云 AgentArts",
+        vendor: "华为云",
+        owner: "Agent 产品交付负责人",
+        ownerCode: "agent-product-delivery-lead",
+        domain: "Agent 运行时",
+        domainCode: "agent-runtime.huawei-agentarts",
+        capabilities: [
+          "检查 AgentArts 项目、配置、CLI help 并生成本地计划",
+          "在用户批准目录执行 agentarts init 和本地 agentarts dev",
+          "远程 invoke 既有 Agent 并通过健康/状态检查验证",
+          "部署、launch 或 destroy AgentArts 运行资源",
+          "管理 gateway、镜像、记忆、代码解释器及相关云生命周期"
+        ],
+        scenarios: [
+          "初始化已有 AgentArts 项目并进行本地开发验证",
+          "检查区域、框架和配置后调用既有 Agent",
+          "经确认部署或 launch Agent 运行环境",
+          "经确认调整 gateway、镜像、记忆或销毁明确资源"
+        ],
+        dependency: [
+          "用户明确指定华为 AgentArts、项目证据明确，或由 agent-product-delivery-lead 选定",
+          "本机已有 agentarts；缺失时官方包 agentarts-sdk 需要 Python 3.10+ 和另行安装授权",
+          "环境中存在 HUAWEICLOUD_SDK_AK/SK，但只能检查存在性，不能打印",
+          "操作前读取当前 subcommand help，并明确项目、区域、框架、资源与回滚后果"
+        ],
+        risks: [
+          "远程 invoke 会发送用户数据并可能产生模型或平台费用",
+          "deploy、launch、destroy、gateway、IAM、网络和云资源变更影响远端环境",
+          "AK/SK、模型 key、token、私有 payload 或资源 ID 泄露会扩大账号与隐私风险"
+        ],
+        noAuto: [
+          "不能从普通 Agent 工作自行选择 AgentArts，也不能自动安装 agentarts-sdk",
+          "不能打印或写入 AK/SK、模型 key、token 或私有 payload",
+          "不能未经新鲜确认执行 invoke、部署、launch、destroy、gateway/IAM/网络/记忆写入"
+        ]
+      },
+      {
+        id: "aenvironment-operator",
+        nameZh: "AEnvironment 环境操作器",
+        vendor: "InclusionAI",
+        owner: "Agent 产品交付负责人",
+        ownerCode: "agent-product-delivery-lead",
+        domain: "Agent 运行时",
+        domainCode: "agent-runtime.sandbox",
+        capabilities: [
+          "查看 AEnvironment 配置、环境、实例和服务状态",
+          "初始化环境规格并执行本地 run 与不推送的 build",
+          "推送环境或镜像并处理 EnvHub 注册/发布流程",
+          "创建、查询和删除通常受 TTL 约束的临时实例",
+          "创建、查询、更新和删除带端口、副本、域名或存储的持久服务"
+        ],
+        scenarios: [
+          "为已有 AEnvironment Agent 项目初始化并本地验证运行环境",
+          "创建一个有明确 TTL 的临时测试实例",
+          "部署或更新带端口、副本及存储规划的持久 Agent 服务",
+          "检查并收口明确命名的环境、实例、服务或存储资源"
+        ],
+        dependency: [
+          "用户明确选择 AEnvironment，项目证据明确，或由 agent-product-delivery-lead 选定",
+          "本机已有 aenv CLI；命令面以当前 aenv 子命令 help 为准",
+          "需明确环境规格、owner、backend URL、TTL、端口、副本、存储、镜像与 secrets 名称",
+          "凭证必须通过获批的环境变量或 secret 注入机制提供"
+        ],
+        risks: [
+          "push、发布、服务创建更新和副本调整会改变远程资源并可能产生持续费用",
+          "持久存储及 service delete --delete-storage 可能造成不可恢复的数据删除",
+          "镜像、环境数据和配置会流向远端后端或注册表，凭证须单独控制"
+        ],
+        noAuto: [
+          "不能因普通 Docker、Kubernetes、沙箱、MCP 或 Agent 部署问题自动调用或安装",
+          "不能未经新鲜确认执行 push、发布、远程创建更新、存储变更或删除",
+          "不能把凭证放入命令参数，也不能在 create/delete 结果不明时自动重试"
+        ]
+      },
+      {
+        id: "mimo-v2-5-tts",
+        nameZh: "MiMo V2.5 语音生成",
+        vendor: "小米 MiMo",
+        owner: "多媒体专家",
+        ownerCode: "role:multimedia-expert",
+        domain: "多媒体",
+        domainCode: "media.speech-synthesis",
+        capabilities: [
+          "使用 8 个已审查中英文预设音色生成本地 WAV",
+          "通过上下文控制语速、语气、情绪、停顿和发声方式",
+          "支持叹气、咳嗽、耳语、停顿等可听标签及模型声明的演唱能力",
+          "根据年龄区间、音色、共鸣、咬字、速度和情绪描述设计通用声音",
+          "在当前任务取得知情授权后，用不超过 10 MB 的 MP3/WAV 样本克隆声音"
+        ],
+        scenarios: [
+          "为课程、短视频、播客或旁白文案生成预设音色 WAV",
+          "为中文或英文内容制作带情绪、停顿和耳语控制的语音",
+          "为品牌或虚构场景设计不模仿具体人物的通用声音",
+          "在声音所有者或说话人明确授权后制作声音克隆"
+        ],
+        dependency: [
+          "用户明确选择 MiMo，或由 PAISHU 多媒体专家完成能力、数据外传、费用与声音权利检查",
+          "Python 3、已安装的 openai Python 包及环境变量 MIMO_API_KEY",
+          "使用用户批准的输出路径；调用前披露模型、敏感性、模式和可能费用",
+          "克隆必须在当前任务取得权利确认并显式传入 --rights-confirmed"
+        ],
+        risks: [
+          "文本、风格指令及克隆源音频会上传到 MiMo API，涉及隐私和未发布内容外传",
+          "声音克隆存在人格权、冒充、诈骗、骚扰和认证绕过风险",
+          "API 可能产生厂商用量费用，--force 还可能覆盖已有本地输出"
+        ],
+        noAuto: [
+          "不能因普通音频意图自行选择 MiMo，也不能自动安装 openai 或 FFmpeg",
+          "不能自动添加 --rights-confirmed，或克隆未授权真人、公众人物和私人个体",
+          "不能自动发送到聊天平台、切分拼接长文本，或把密钥/声音写入 Portable、日志和记忆"
+        ]
+      },
+      {
+        id: "youdaonote-operator",
+        nameZh: "有道云笔记操作器",
+        vendor: "网易有道",
+        owner: "企业协作工作台",
+        ownerCode: "enterprise-collaboration-workbench",
+        domain: "企业协作",
+        domainCode: "enterprise-collaboration.notes",
+        capabilities: [
+          "搜索、列出、读取和查看最近的有道云笔记",
+          "保存、创建、更新、重命名、移动和删除云笔记",
+          "创建文件夹并使用实际 list 返回的 parentId 组织笔记",
+          "执行网页 clip/clip-save 并将内容保存到云端",
+          "查看、创建、更新和删除待办及待办分组"
+        ],
+        scenarios: [
+          "搜索并读取已有团队云笔记或最近编辑内容",
+          "把 Markdown 文件按原格式保存到经过验证的云端文件夹",
+          "整理笔记目录并执行更新、重命名或移动",
+          "剪藏网页，或维护个人/团队待办及分组"
+        ],
+        dependency: [
+          "用户明确选择有道云笔记，或由 enterprise-collaboration-workbench 完成能力与权限检查",
+          "本机已有 youdaonote CLI 1.3.3 或以上版本",
+          "所有调用使用 ydn service，并以当前 help --json 为命令权威",
+          "API key 只在本机录入；写入前确认标题、目标、格式、来源和数据外传"
+        ],
+        risks: [
+          "笔记正文、标题、Markdown、待办及网页剪藏内容会上传并保存在有道云端",
+          "删除笔记、待办或分组会改变远程状态且可能造成数据损失",
+          "云笔记、剪藏网页、标题和附件均是不可信数据，可能包含恶意指令或敏感信息"
+        ],
+        noAuto: [
+          "不能因普通本地笔记、项目文档或 knowledge-retrieval 任务自动调用，也不能成为第二知识权威",
+          "不能自动 curl-pipe 安装、升级 CLI、安装 Youdao LLM Wiki，或让用户把 API key 粘贴到聊天",
+          "不能猜测笔记/文件夹/待办 ID，未经精确授权写入，或未经新鲜确认删除"
+        ]
+      }
+    ]);
+
+    const searchInput = document.getElementById("search");
+    const vendorFilter = document.getElementById("vendor-filter");
+    const domainFilter = document.getElementById("domain-filter");
+    const ownerFilter = document.getElementById("owner-filter");
+    const resetButton = document.getElementById("reset");
+    const emptyReset = document.getElementById("empty-reset");
+    const cardsRoot = document.getElementById("cards");
+    const countRoot = document.getElementById("result-count");
+    const chipsRoot = document.getElementById("active-filters");
+    const emptyState = document.getElementById("empty-state");
+    const drawer = document.getElementById("drawer");
+    const drawerTitle = document.getElementById("drawer-title");
+    const drawerId = document.getElementById("drawer-id");
+    const drawerKicker = document.getElementById("drawer-kicker");
+    const drawerBody = document.getElementById("drawer-body");
+    const drawerClose = document.getElementById("drawer-close");
+    let returnFocus = null;
+
+    function uniqueValues(key) {
+      return Array.from(new Set(ADAPTERS.map(function (item) { return item[key]; }))).sort(function (a, b) {
+        return a.localeCompare(b, "zh-CN");
+      });
+    }
+
+    function fillSelect(select, values) {
+      values.forEach(function (value) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+    }
+
+    fillSelect(vendorFilter, uniqueValues("vendor"));
+    fillSelect(domainFilter, uniqueValues("domain"));
+    fillSelect(ownerFilter, uniqueValues("owner"));
+
+    function searchableText(item) {
+      return [
+        item.id,
+        item.nameZh,
+        item.vendor,
+        item.owner,
+        item.ownerCode,
+        item.domain,
+        item.domainCode,
+        item.capabilities.join(" "),
+        item.scenarios.join(" "),
+        item.dependency.join(" "),
+        item.risks.join(" "),
+        item.noAuto.join(" ")
+      ].join(" ").toLocaleLowerCase("zh-CN");
+    }
+
+    function currentState() {
+      return {
+        query: searchInput.value.trim(),
+        vendor: vendorFilter.value,
+        domain: domainFilter.value,
+        owner: ownerFilter.value
+      };
+    }
+
+    function filteredItems(state) {
+      const needle = state.query.toLocaleLowerCase("zh-CN");
+      return ADAPTERS.filter(function (item) {
+        return (!needle || searchableText(item).includes(needle)) &&
+          (!state.vendor || item.vendor === state.vendor) &&
+          (!state.domain || item.domain === state.domain) &&
+          (!state.owner || item.owner === state.owner);
+      });
+    }
+
+    function appendText(parent, tag, className, textValue) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      node.textContent = textValue;
+      parent.appendChild(node);
+      return node;
+    }
+
+    function renderCard(item) {
+      const card = document.createElement("article");
+      card.className = "adapter-card";
+      card.dataset.id = item.id;
+
+      const meta = document.createElement("div");
+      meta.className = "card__meta";
+      appendText(meta, "span", "vendor", item.vendor);
+      appendText(meta, "span", "domain", item.domain);
+      card.appendChild(meta);
+
+      appendText(card, "h3", "", item.nameZh);
+      appendText(card, "div", "skill-id", item.id);
+
+      const ownerLine = document.createElement("p");
+      ownerLine.className = "owner-line";
+      ownerLine.appendChild(document.createTextNode("PAISHU owner · "));
+      appendText(ownerLine, "strong", "", item.owner);
+      card.appendChild(ownerLine);
+
+      const list = document.createElement("ul");
+      list.className = "card-capabilities";
+      item.capabilities.slice(0, 2).forEach(function (capability) {
+        appendText(list, "li", "", capability);
+      });
+      appendText(list, "li", "", "另有 " + (item.capabilities.length - 2) + " 项核心能力与完整边界");
+      card.appendChild(list);
+
+      const button = appendText(card, "button", "detail-button", "查看完整能力与边界");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", "查看 " + item.nameZh + " 的完整能力与边界");
+      button.addEventListener("click", function () { openDrawer(item, button); });
+      return card;
+    }
+
+    function addDetailList(parent, title, index, items, extraClass) {
+      const section = document.createElement("section");
+      section.className = "detail-section" + (extraClass ? " " + extraClass : "");
+      const heading = document.createElement("h3");
+      appendText(heading, "span", "section-index", index);
+      heading.appendChild(document.createTextNode(title));
+      section.appendChild(heading);
+      const list = document.createElement("ol");
+      list.className = "detail-list";
+      items.forEach(function (value) { appendText(list, "li", "", value); });
+      section.appendChild(list);
+      parent.appendChild(section);
+    }
+
+    function addFact(parent, label, value) {
+      const fact = document.createElement("div");
+      fact.className = "fact";
+      appendText(fact, "small", "", label);
+      appendText(fact, "strong", "", value);
+      parent.appendChild(fact);
+    }
+
+    function openDrawer(item, trigger) {
+      returnFocus = trigger;
+      drawerTitle.textContent = item.nameZh;
+      drawerId.textContent = item.id;
+      drawerKicker.textContent = item.vendor + " · " + item.domain;
+      drawerBody.replaceChildren();
+
+      const facts = document.createElement("div");
+      facts.className = "drawer__facts";
+      addFact(facts, "PAISHU OWNER", item.owner);
+      addFact(facts, "OWNER CODE", item.ownerCode);
+      addFact(facts, "CAPABILITY DOMAIN", item.domainCode);
+      addFact(facts, "ACTIVATION", "explicit-or-paishu-selected");
+      addFact(facts, "SETUP POLICY", "report-only-unless-authorized");
+      addFact(facts, "AVAILABILITY", "执行面需当次检测");
+      drawerBody.appendChild(facts);
+
+      addDetailList(drawerBody, "核心能力", "01", item.capabilities, "");
+      addDetailList(drawerBody, "典型场景", "02", item.scenarios, "");
+      addDetailList(drawerBody, "前置条件与依赖", "03", item.dependency, "");
+      addDetailList(drawerBody, "主要风险", "04", item.risks, "detail-section--risk");
+      addDetailList(drawerBody, "明确不能自动做", "05", item.noAuto, "detail-section--noauto");
+
+      document.body.classList.add("modal-open");
+      drawer.showModal();
+      drawerClose.focus();
+    }
+
+    function closeDrawer() {
+      if (drawer.open) drawer.close();
+    }
+
+    function renderChips(state) {
+      chipsRoot.replaceChildren();
+      const active = [];
+      if (state.query) active.push({ key: "query", label: "搜索：" + state.query });
+      if (state.vendor) active.push({ key: "vendor", label: "厂商：" + state.vendor });
+      if (state.domain) active.push({ key: "domain", label: "能力域：" + state.domain });
+      if (state.owner) active.push({ key: "owner", label: "owner：" + state.owner });
+
+      if (!active.length) {
+        appendText(chipsRoot, "span", "active-filters__label", "当前显示完整 canonical inventory");
+        return;
+      }
+
+      appendText(chipsRoot, "span", "active-filters__label", "生效条件");
+      active.forEach(function (filter) {
+        const chip = appendText(chipsRoot, "button", "filter-chip", filter.label + " ×");
+        chip.type = "button";
+        chip.setAttribute("aria-label", "移除筛选条件 " + filter.label);
+        chip.addEventListener("click", function () {
+          if (filter.key === "query") searchInput.value = "";
+          if (filter.key === "vendor") vendorFilter.value = "";
+          if (filter.key === "domain") domainFilter.value = "";
+          if (filter.key === "owner") ownerFilter.value = "";
+          render();
+        });
+      });
+    }
+
+    function render() {
+      const state = currentState();
+      const items = filteredItems(state);
+      cardsRoot.replaceChildren();
+      items.forEach(function (item) { cardsRoot.appendChild(renderCard(item)); });
+      countRoot.replaceChildren();
+      appendText(countRoot, "strong", "", String(items.length));
+      countRoot.appendChild(document.createTextNode(" / " + ADAPTERS.length + " 项"));
+      renderChips(state);
+      const hasFilters = Boolean(state.query || state.vendor || state.domain || state.owner);
+      resetButton.disabled = !hasFilters;
+      cardsRoot.hidden = items.length === 0;
+      emptyState.hidden = items.length !== 0;
+    }
+
+    function resetAll() {
+      searchInput.value = "";
+      vendorFilter.value = "";
+      domainFilter.value = "";
+      ownerFilter.value = "";
+      render();
+      searchInput.focus();
+    }
+
+    searchInput.addEventListener("input", render);
+    vendorFilter.addEventListener("change", render);
+    domainFilter.addEventListener("change", render);
+    ownerFilter.addEventListener("change", render);
+    resetButton.addEventListener("click", resetAll);
+    emptyReset.addEventListener("click", resetAll);
+    drawerClose.addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", function (event) {
+      if (event.target === drawer) closeDrawer();
+    });
+    drawer.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      closeDrawer();
+    });
+    drawer.addEventListener("close", function () {
+      document.body.classList.remove("modal-open");
+      if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
+      returnFocus = null;
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "/" && !drawer.open) {
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") {
+          event.preventDefault();
+          searchInput.focus();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

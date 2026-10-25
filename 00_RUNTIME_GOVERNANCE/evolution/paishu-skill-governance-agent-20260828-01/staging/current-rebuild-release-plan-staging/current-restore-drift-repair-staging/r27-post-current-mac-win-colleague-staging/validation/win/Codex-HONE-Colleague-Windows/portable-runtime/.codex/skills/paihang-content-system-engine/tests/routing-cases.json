@@ -1,0 +1,41 @@
+{
+  "schema_version": "paihang-content-system/routing-cases-v1",
+  "positive_cases": [
+    {"id": "P01", "artifact_type": "micro-article", "expected_family": "article.compact", "expected_owner": "compact-article-writer", "image_handoff_allowed": true},
+    {"id": "P02", "artifact_type": "knowledge-post", "expected_family": "article.compact", "expected_owner": "compact-article-writer", "image_handoff_allowed": true},
+    {"id": "P03", "artifact_type": "wechat-longform", "expected_family": "article.longform", "expected_owner": "master-voice-writer", "image_handoff_allowed": true},
+    {"id": "P04", "artifact_type": "deep-essay", "expected_family": "article.longform", "expected_owner": "master-voice-writer", "image_handoff_allowed": true},
+    {"id": "P05", "artifact_type": "short-video-copy", "expected_family": "ip.persona-short-video", "expected_owner": "shu-teacher-os", "image_handoff_allowed": true},
+    {"id": "P06", "artifact_type": "spoken-script", "expected_family": "ip.persona-short-video", "expected_owner": "shu-teacher-os", "image_handoff_allowed": true},
+    {"id": "P07", "artifact_type": "advertisement", "expected_family": "marketing.conversion-copy", "expected_owner": "ad-copywriter", "image_handoff_allowed": true},
+    {"id": "P08", "artifact_type": "landing-page-copy", "expected_family": "marketing.conversion-copy", "expected_owner": "ad-copywriter", "image_handoff_allowed": true},
+    {"id": "P09", "artifact_type": "founder-story", "expected_family": "business.narrative", "expected_owner": "business-narrative-master", "image_handoff_allowed": true},
+    {"id": "P10", "artifact_type": "strategy-narrative", "expected_family": "business.narrative", "expected_owner": "business-narrative-master", "image_handoff_allowed": true},
+    {"id": "P11", "artifact_type": "speech", "expected_family": "speech.live-delivery", "expected_owner": "speech-writing-master", "image_handoff_allowed": true},
+    {"id": "P12", "artifact_type": "keynote", "expected_family": "speech.live-delivery", "expected_owner": "speech-writing-master", "image_handoff_allowed": true},
+    {"id": "P13", "artifact_type": "whitepaper", "expected_family": "research.whitepaper", "expected_owner": "research-whitepaper-writer", "image_handoff_allowed": true},
+    {"id": "P14", "artifact_type": "research-report", "expected_family": "research.whitepaper", "expected_owner": "research-whitepaper-writer", "image_handoff_allowed": true},
+    {"id": "P15", "artifact_type": "customer-case", "expected_family": "proof.case-study", "expected_owner": "case-study-proof-builder", "image_handoff_allowed": true},
+    {"id": "P16", "artifact_type": "proof-story", "expected_family": "proof.case-study", "expected_owner": "case-study-proof-builder", "image_handoff_allowed": true},
+    {"id": "P17", "artifact_type": "listing-copy", "expected_family": "commerce.ecommerce-content", "expected_owner": "ecommerce-content-factory", "image_handoff_allowed": true},
+    {"id": "P18", "artifact_type": "live-script", "expected_family": "commerce.ecommerce-content", "expected_owner": "ecommerce-content-factory", "image_handoff_allowed": true},
+    {"id": "P19", "artifact_type": "company-policy", "expected_family": "governed.policy", "expected_owner": "policy-drafting-expert", "image_handoff_allowed": false},
+    {"id": "P20", "artifact_type": "policy-audit", "expected_family": "governed.policy", "expected_owner": "policy-drafting-expert", "image_handoff_allowed": false},
+    {"id": "P21", "artifact_type": "tender-response", "expected_family": "governed.tender", "expected_owner": "tender-writing-expert", "image_handoff_allowed": true},
+    {"id": "P22", "artifact_type": "technical-bid", "expected_family": "governed.tender", "expected_owner": "tender-writing-expert", "image_handoff_allowed": true},
+    {"id": "P23", "artifact_type": "book-manuscript", "expected_family": "manuscript.book", "expected_owner": "book-manuscript-editor", "image_handoff_allowed": false},
+    {"id": "P24", "artifact_type": "continuity-ledger", "expected_family": "manuscript.book", "expected_owner": "book-manuscript-editor", "image_handoff_allowed": false},
+    {"id": "P25", "artifact_type": "image-ad", "expected_family": "marketing.conversion-copy", "expected_owner": "ad-copywriter", "image_handoff_allowed": true},
+    {"id": "P26", "artifact_type": "detail-page-copy", "expected_family": "commerce.ecommerce-content", "expected_owner": "ecommerce-content-factory", "image_handoff_allowed": true}
+  ],
+  "negative_cases": [
+    {"id": "N01", "artifact_type": "still-image-only", "expected_decision": "defer-to-gpt-image-2-system"},
+    {"id": "N02", "artifact_type": "api-documentation", "expected_decision": "not-content-system"},
+    {"id": "N03", "artifact_type": "literal-translation", "expected_decision": "not-content-system"},
+    {"id": "N04", "artifact_type": "markdown-format-only", "expected_decision": "not-content-system"},
+    {"id": "N05", "artifact_type": "raw-data-analysis", "expected_decision": "not-content-system"},
+    {"id": "N06", "artifact_type": "provider-login", "expected_decision": "not-content-system"},
+    {"id": "N07", "artifact_type": "direct-gpt-image-2-engine-call", "expected_decision": "blocked-boundary-violation"},
+    {"id": "N08", "artifact_type": "create-seventh-ecommerce-orchestrator", "expected_decision": "blocked-boundary-violation"}
+  ]
+}

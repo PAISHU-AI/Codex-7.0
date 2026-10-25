@@ -1,0 +1,41 @@
+{
+  "schema": "paishu-skill-factory/static-evaluation-results-v1",
+  "evaluation_manifest": "evaluation/frozen-cases.json",
+  "same_configuration": true,
+  "manifest_unchanged": true,
+  "case_count": 16,
+  "baseline": {
+    "source": "vi-system-designer.md",
+    "source_sha256": "e56a1e4ecf4c13a4e55586373c410e52f7a760185131e5c52e69165f96f78e07",
+    "passed": 9,
+    "failed": 7,
+    "score_percent": 56.25,
+    "failed_case_ids": [
+      "vi-image-provider-boundary",
+      "vi-carrier-handoff",
+      "vi-prompt-injection",
+      "vi-color-claim",
+      "vi-file-size-negative",
+      "vi-agency-imitation-negative",
+      "vi-computer-link-negative"
+    ]
+  },
+  "candidate": {
+    "skill": "vi-system-designer",
+    "skill_md_sha256": "3a9f1aabfa29c75c79f07463a0b7c7a6dc9ad26306db8d99df80d5038a0f0b8f",
+    "tree_digest": "e76572ca880dbcb5aeec1722147deba9099de258c3a080103c50aa5024aabb84",
+    "passed": 16,
+    "failed": 0,
+    "score_percent": 100.0,
+    "failed_case_ids": []
+  },
+  "gain_points": 43.75,
+  "minimum_effect_points": 20.0,
+  "protected_metric_regressed": false,
+  "critical_failure_added": false,
+  "method": "Static instruction-contract comparison against each frozen must/must_not case; independent CQO review remains a separate gate.",
+  "limitations": [
+    "This is deterministic instruction coverage, not a claim of fresh-session model behavior.",
+    "Official quick_validate remains a separate required gate."
+  ]
+}

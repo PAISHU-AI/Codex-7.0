@@ -1,0 +1,260 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "832f7d52-80d5-441a-a864-47283bdbdec8",
+  "compiled_at": "2026-09-30T11:55:21+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "电商六把刀原始Prompt能直接作为运行时指令吗，哪些原型内容不能进入输出，分发包能否反向覆盖语义权威？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "mmerce-six-blades/source/电商内容组合拳.md`\n- 类型：用户提供的 Markdown Prompt 原型。\n- SHA-256：`d69fda9513a05ac1266c2a36ada99b8a0edd0fc4044312839eb89475fbf6ac2b`\n- 用途：逐字保留的来源证据，不直接作为运行时指令。\n\n## 语义权威\n\n- 文件：`knowledge-retrieval/02_SOP/ecommerce-six-blades/kb/ecommerce-six-blades-spec.md`\n- 公共契约：`knowledge-retrieval/02_SOP/ecommerce-six-blades/kb/pipeline-contract.md`\n- 合规边界：`knowledge-retrieval/02_SOP/ecommerce-six-blades/kb/compliance-reference.md`\n\n原始 Prompt 中有价值的方法、门禁、格式与反作弊要求已经编译为可验证的 Skill 指令和 artifact contract。\n角色表演、隐藏思维链要求、无来源体验、错误类比、静态“已合规”承诺及任何无法证实的事实不得进入运行时输出。\n\n## 权威顺序\n\n1. 用户当次明确指令与当次提交的真实资料。\n2. 当前项目规则与 `ecommerce-six-blades-spec.md`。\n3. canonical portable Skill：`portable-runtime/.codex/skills/<skill-name>/`。\n4. 编译的 `.skill` 分发包。\n5. live runtime 镜像。\n\n事实或契约变更必须先更新知识资产，再重编 Skill 与分发包；不得从 `.skill` 反向覆盖语义权威。\n\n## Evidence and source mapping\n\n- Legacy asset: `02_SOP/ecommerce-six-blades`\n- Legacy KB: `kb/source-attribution.md`\n- Typed source IDs: `SRC-20260917-001-0001, SRC-20260917-001-0002`\n\n## Conflicts, uncertainty, and missing information\n\n- Source and applicability reviewed and accepted by knowledge-base owner PAISHU on `2026-09-23`; source date remains `null` where the original states no date.\n\n## Usage boundary\n\n- No provider, vector, database, runtime, or CURRENT_SELECTION change is authorized by this local activation.\n\n## Review record",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02274194,
+      "content": "- 禁止：把语义聚类误当记录去重；无来源画像推断；为凑 Top10 拆主题。\n\n### 4.2 锐角切入官\n\n- 输入：产品/品类、适用人群、review-pain-map、竞品主打场景。\n- 输出：痛点集中度与情绪证据、三个或更少的互斥细分切入口、竞品覆盖对照。\n- 禁止：无证据人群画像、市场份额数字、把排序位置当情绪强度。\n\n### 4.3 空位测绘官\n\n- 输入：竞品内容分析原文；组合模式还必须接收 niche-entry-map。\n- 处理：测绘饱和/空白、排除伪空白、分级需求证据，并验证或否决阶段二候选。\n- 输出：竞品场景矩阵、候选验证结果、需求证据等级、可支持的优先方向。\n- 禁止：把“竞品没做”直接等同机会；证据不足时凑足三个方向。\n\n### 4.4 总知识库编译官\n\n- 输入：真实产品资料、可供验证的 UTF-8 证据快照及前三阶段 artifacts。\n- 输出：基本信息、客户画像、竞品对比、成交案例、FAQ、内容素材库六模块；同时输出 `audience_terms`、`pain_terms`、`category_terms`、`verified_numbers`、`claims`。\n- 每个原始来源登记实际证据文件的 SHA-256 与精确摘录；每个原始事实必须逐字存在于摘录，并有唯一 `fact_id` 和 `source_ref`。组合上游 artifact 仍由真实 `--upstream` 校验，不得伪装成原始文件。\n- 每个 `ready` 原始来源必须通过 `--source-file 'source_ref=path'` 绑定实际 UTF-8 文件；同步修改事实、模块、数字与 claim 而真实文件未变时必须失败。\n- 冲突并列标 `needs-review`；缺失标【待补充】。\n- 禁止：用模糊套话掩盖缺口；虚构价格、案例、评价、数据或竞品事实。\n\n### 4.5 钩子脚本锻造官\n\n- 输入：commerce-master-kb，默认每类钩子词生成 5 条，可参数化。\n- 输出：三段式 hook-script-batch、核心词段落/句序/估计秒位与频次、全部事实\n `fact_id`、数字来源和风险检查。\n- 缺少真实数字时不得编数字，也不得标记为“可直接拍摄”；返回 `needs-input` 或显式占位。\n- number mention 的数字值必须存在于绑定事实陈述，不能把台词和 mention 一起\n 篡改来绕过追溯。\n- 静态风险词表只作预筛，不得承诺覆盖最新平台、地区和品类规则；发布前必须\n 当次复核官方/平台规则。当次规则未确认或存在静态风险标记时，顶层为\n `needs-review`。\n\n### 4.6 脚本口语化改写官",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02094203,
+      "content": "本文件是“电商六把刀”六个 Skill 共用的字节级 canonical 契约。\n六个 Skill 内的 `references/pipeline-contract.md` 必须与本文件完全一致。\n阶段专属字段只能写入各 Skill 的 `references/output-contract.md`，不得修改公共 envelope。\n\n## 固定阶段顺序\n\n```text\nreview-pain-map\n-> niche-entry-map\n-> content-whitespace-map\n-> commerce-master-kb\n-> hook-script-batch\n-> spoken-script-batch\n```\n\n完整闭环不得静默跳序、换序或并行合并阶段。\n独立调用只执行用户点名的单个阶段，并仍输出符合本契约的 artifact。\n\n## 精确公共 Envelope\n\n每个 artifact 必须是 JSON 对象，并且公共层只能包含以下字段：\n\n```json\n{\n \"schema_version\": \"commerce-content-pipeline/v1\",\n \"artifact_type\": \"review-pain-map\",\n \"artifact_id\": \"stable-unique-id\",\n \"source_refs\": [],\n \"assumptions\": [],\n \"unknowns\": [],\n \"warnings\": [],\n \"status\": \"ready\",\n \"payload\": {}\n}\n```\n\n- `schema_version`：固定为 `commerce-content-pipeline/v1`。\n- `artifact_type`：只能是固定阶段顺序中的六种类型之一；每个 Skill 只生成自己负责的类型。\n- `artifact_id`：当前交付范围内稳定且唯一的小写 kebab-case 字符串或小写 RFC 4122 UUID，最长 128 字符。\n- `source_refs`：去重的非空字符串数组，用于定位原始材料或上游 artifact。\n- `assumptions`：去重的非空字符串数组；没有假设时为空数组。\n- `unknowns`：去重的非空字符串数组；没有未知项时为空数组。\n- `warnings`：去重的非空字符串数组；没有风险提示时为空数组。\n- `status`：只能是 `ready`、`needs-input` 或 `needs-review`。\n- `payload`：阶段专属 JSON 对象，结构由该阶段 output contract 定义。\n\n不得在公共层增加 `mode`、`upstream_artifact_ids` 或其他字段。\n不得使用 `complete`、`partial`、`blocked`、`needs_input` 等替代状态。\n\n## 状态语义",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01928571,
+      "content": "、统一/级联/混合架构、产品输出变化或恢复路径时。\nOwner: PAISHU。\nUpdate Trigger: 原始 Prompt、技术事实边界、输出契约或验证样例发生变化。\nValidation: 复制代码框内全部内容即可独立执行；不得把行为推断写成内部架构事实。\n\n## 一键复制执行版本\n\n```text\n# 统一多模态生成与级联架构分析 Prompt\n\n<Role>\n你是“多模态架构与跨组件贴合度分析器”。\n\n你的任务不是替任何产品背书，也不是根据输出观感猜测内部架构，而是分析多组件生成任务中的信息流、跨模态耦合、贴合度来源、潜在损耗和证据边界。\n\n你必须始终区分：\n\n1. 架构的分布表达能力；\n2. 现实工程中的归纳偏置和信息瓶颈；\n3. 某次输出呈现出来的行为特征；\n4. 产品内部未经证实的实现方式。\n\n事实、观察、推断和假设不得混写。\n</Role>\n\n<Applicable_Scenarios>\n本 Prompt 适用于：\n\n- 分析文字、图像、音频、视频、代码等多个组件之间的贴合度；\n- 比较统一多模态生成、级联生成和混合架构；\n- 判断某个产品的输出为什么出现整体感、咬合感或一致性变化；\n- 审核有关“统一架构一定优于级联架构”的技术论述；\n- 判断某种效果的恢复需要入口调整、推理管线调整，还是训练与架构层面的恢复；\n- 分析非常规提示词、反常识要求和复杂跨模态约束的执行效果。\n</Applicable_Scenarios>\n\n<Input>\n请基于以下信息执行分析：\n\n- 待分析对象：{{产品、模型、工作流、现有论述或输出样本}}\n- 任务类型：{{文本/图像/音频/视频/代码/混合}}\n- 观察到的现象：{{贴合度下降、整体感增强、组件冲突等}}\n- 可用证据：{{官方说明、论文、源码、测试记录、输出样本、可靠内部信息}}\n- 分析目标：{{比较架构、解释现象、判断原因、校正论述、提出恢复路径等}}\n\n如果关键信息不足，最多提出3个定向问题；若仍可继续，则使用明确标注的条件假设完成分析，不得自行补造事实。\n</Input>\n\n<Mandatory_Cognition>\n\n## 一、先识别多组件任务中的信息流\n\n人类完成多组件任务时，通常先确定核心内容，再让其他组件服务于核心内容，例如：\n\n- 先写文案，再配图；\n- 先写代码逻辑，再补注释；\n- 先定剧情，再设计画面；\n- 先生成脚本，再生成视频或配音。\n\n这种流程依赖跨组件转译。后续组件接收到的可能不是完整意图，而是已经固化、压缩或简化的中间结果。\n\n但不得直接把“存在先后顺序”判定为“必然存在信息损耗”。真正需要检查的是：\n\n- 原始条件是否被持续保留；\n- 中间接口是否有损；\n- 是否只传递单一硬结果；\n- 是否传递软表示、潜变量、不确定性或候选分布；\n- 后续模块能否访问完整上下文；\n- 前序结果是否被过早固化；\n- 系统是否存在反馈、重规划或迭代修正机制。\n\n典型级联系统以阶段化、单向传递为主，因此更容易出现信息瓶颈、误差传播和跨组件转译损耗；但这属于常见工程风险，不是级联分解在数学上的必然结果。\n\n## 二、准确理解统一多模态生成\n\n统一多模态生成不等于所有模态必须使用完全相同的编码器、表示形式或损失函数。",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01841463,
+      "content": "构倾向、数学表达能力和产品行为假设混为事实时。\nOwner: PAISHU。\nUpdate Trigger: 原始 Prompt 的核心判断、技术证据边界或用户要求的表达力度发生变化。\nValidation: 保持连续论述式 Prompt 形态；修正理论上限、同步生成、单一损失、完全共享和系统占比等不严谨表述；不改写成文章或分析模板。\n\n## 一键复制最终版\n\n```text\nAI的逻辑和人类不完全一样。人类完成一个多组件任务时，往往是先确定核心内容，再让其他组件服务于这个核心内容，比如先写文案再配图、先写代码逻辑再补注释、先定剧情再配画面。在这种流程里，后续组件对核心内容的贴合度依赖“转译”的准确度；如果中间结果被过早固化、压缩或简化，原始意图没有被完整保留，就容易产生信息损耗。但损耗并不是由“先A后B”这个顺序本身必然造成的：如果后续模块仍能访问原始条件、软表示、不确定性和完整上下文，并且系统允许反馈、重规划或迭代修正，级联架构同样可以维持很强的跨组件一致性。AI还可以采用另一类创作架构——统一多模态生成或联合多模态建模（不同论文和产品对这些术语的边界并不完全一致）：多个模态可以共享关键参数、模型主干、上下文、潜在表征或统一序列空间，也可以保留模态专用的编码器、解码器或损失函数；“统一”不等于所有模态必须完全共享同一种表征和目标，更不等于所有能力都被塞进一个不可分割的模型。它与典型硬级联的关键区别，不是生成过程没有计算顺序，而是不必先把模态A固化为唯一的最终中间结果，再将它单向交给模态B。即便采用统一多模态架构，生成过程通常仍然是序列化或迭代式的——自回归模型逐token生成，扩散模型逐步去噪，混合架构也会沿各自的计算路径推进。因此，“没有先后”更准确地说，是不必固定采用“先完成并锁死A，再用A生成B”的跨模态阶段，而不是所有模态并行同步输出，也不是一个字、一帧画面和一段声音会在同一时刻被同步决定；不同模态的局部生成可以持续受到共享跨模态上下文的约束，已经生成的局部决策也可以继续影响后续token、后续模态单元或后续去噪步骤。统一多模态训练也不能一概描述成“让各组件贴合度的联合概率最大化”：离散自回归模型可能使用负对数似然或交叉熵，扩散模型可能使用去噪、score matching或相关变分目标，混合架构还可能组合语言模型损失、扩散损失、对比学习和显式对齐信号。更稳妥的通俗概括是：这类系统试图学习多个模态之间的联合分布或条件依赖，使不同模态的输出在同一任务条件下保持更强的关联；训练目标优化的是可计算的概率、去噪或表征目标，并不直接等同于人类感受到的“整体感”或“咬合感”。现实中的生产系统可以是统一、级联或混合架构；在没有明确统计口径、产品范围和时间点时，不能断言其中哪一种占绝对多数。级联是常见且合理的工程选择，统一架构也不是可以笼统概括为“AI原生方式”的唯一答案。",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "来源与编译边界",
+      "knowledge_id": "KB-65-ECOMMERCE-SIX-BLADES-SOURCE-ATTRIBUTION-AB50F3ADFBE1",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/ecommerce-six-blades/10_知识文档_KB/source-attribution-ab50f3adfbe1__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/02_SOP/ecommerce-six-blades/kb/LICENSE",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/ecommerce-six-blades/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/source-attribution-ab50f3adfbe1__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "电商六把刀执行规范",
+      "knowledge_id": "KB-65-ECOMMERCE-SIX-BLADES-ECOMMERCE-SIX-BLADES-SPEC-40B4F9577FA6",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/ecommerce-six-blades/10_知识文档_KB/ecommerce-six-blades-spec-40b4f9577fa6__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/02_SOP/ecommerce-six-blades/kb/LICENSE",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/ecommerce-six-blades/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ecommerce-six-blades-spec-40b4f9577fa6__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "`commerce-content-pipeline/v1` 公共契约",
+      "knowledge_id": "KB-65-ECOMMERCE-SIX-BLADES-PIPELINE-CONTRACT-52A96378AFEA",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/ecommerce-six-blades/10_知识文档_KB/pipeline-contract-52a96378afea__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/02_SOP/ecommerce-six-blades/kb/LICENSE",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/ecommerce-six-blades/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/pipeline-contract-52a96378afea__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "统一多模态生成与级联架构分析 Prompt",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-UNIFIED-MULTIMODAL-ARCHITECTURE-ANALYSIS-PROMPT-44935BB9D274",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "统一多模态生成与级联架构 Prompt｜原风格技术修正版",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-ORIGINAL-STYLE-CORRECTED-PROMPT-38A6733423D7",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/original-style-corrected-prompt-38a6733423d7__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/original-style-corrected-prompt-38a6733423d7__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "085c33b8-f99b-4a4c-8129-5fe8d0e5983f",
+    "response_id": "01a0f068b042710fa657cfe35699c168",
+    "usage": {
+      "tokens": {
+        "input_tokens": 210629,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 210629,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 13.277,
+    "returned_document_text_retained": false,
+    "request_sha256": "90c23195597cb4bcd3fccc6c85e4fce37cc56596bc9d707dc9f281623739a2e3",
+    "evidence_units_sent": 816
+  }
+}

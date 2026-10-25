@@ -1,0 +1,255 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "a1e872e2-6809-4c6b-a972-bd8c9f34a225",
+  "compiled_at": "2026-09-30T11:55:17+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "填写电商失败复盘模板时，模拟案例的观测和可复用经验候选分别应标成什么，复盘目标是什么？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "ledge\n\n# 电商失败复盘模板\n\n元数据：{id: ECO-POSTMORTEM-001 | knowledge_type: tool | owner: PAISHU Commerce Operations Owner | status: active | source: source/pattern-basis.md | tier: internal}\n\n- `case_id`：【待补充】\n- `case_type`：real_case / teaching_simulation【待补充】\n- `business_context`：【待补充】\n- `platform_and_product_scope`：【待补充】\n- `time_window`：【待补充】\n- `initial_goal`：【待补充】\n- `baseline`：【待补充】\n- `actions_taken`：【待补充】\n- `observations`：【待补充；模拟案例必须写未观测】\n- `primary_failure`：【待补充】\n- `contributing_factors`：【待补充】\n- `what_was_not_the_cause`：【待补充】\n- `customer_impact`：【待补充】\n- `financial_impact`：【待补充】\n- `corrective_action`：【待补充】\n- `prevention_gate`：【待补充】\n- `owner_and_due_date`：【待补充】\n- `evidence_refs`：【待补充】\n- `reusable_heuristic_candidate`：【待审核】\n- `counterexample_check`：【待补充】\n\n复盘目标不是找人背锅，而是让同类错误下次被更早发现、更小成本阻断。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/04-failure-postmortem-template.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/pattern-basis.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "元数据：{id: ECO-METHOD-EXPERIMENT-001 | knowledge_type: tool | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、实验卡\n\n- `experiment_id`：【待补充】\n- `business_problem`：【待补充】\n- `baseline`：【待补充】\n- `evidence`：【待补充】\n- `primary_hypothesis`：【待补充】\n- `single_changed_variable`：【待补充】\n- `primary_metric`：【待补充】\n- `guardrail_metrics`：退款、投诉、贡献毛利、履约等【待补充】\n- `time_window`：【待补充】\n- `sample_rule`：【待补充】\n- `stop_condition`：【待补充】\n- `observation`：【未观测】\n- `decision`：continue / iterate / stop【待补充】\n\n## 二、复盘五问\n\n1. 原来想验证什么？\n2. 实际发生了什么，口径是否一致？\n3. 主要变化由什么证据支持？\n4. 哪些结果仍无法解释？\n5. 下一轮保留、停止或改变什么？\n\n## 三、决策规则\n\n- 目标达成但护栏恶化：不能判定成功。\n- 主指标上涨但贡献毛利下降：进入利润诊断。\n- 样本不足：保留方向，不做稳定结论。\n- 多变量变化：不做单因果归因。\n- 没有记录基线：只能做现状描述。\n- 结果不可复现：降为一次性现象。\n\n## 四、知识回流\n\n```text\n真实观测\n-> 复盘结论\n-> 方法/经验候选\n-> 反例检查\n-> 更新 FAQ、SOP、商品卡、经验卡或指标契约\n```\n\n一次结果不直接升级成“规律”。至少记录适用场景、条件、证据和反例。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/04-experiment-review-system.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01928571,
+      "content": "来源。\n- 矩阵协同：共享产品事实，按平台隔离价格、库存、活动、订单、用户权限和原生指标。\n- 选择规则：先建立最小有效组合，不默认全平台经营。\n- 微信小店规则：作为微信生态内标准化商品、店面与交易节点，不按传统微商建模。\n\n平台矩阵详细模型见 `06_RESEARCH/ecommerce-platform-matrix/`。\n\n## 五、五层动态知识体系\n\n| 层级 | 回答什么 | 当前资产 | 证据边界 |\n|---|---|---|---|\n| 平台地图 | 在哪里经营、平台角色是什么 | `06_RESEARCH/ecommerce-platform-matrix/` | 当前官方平台与规则来源 |\n| 生命周期与产业演化 | 管理什么对象、处于什么阶段、如何迭代/淘汰/融合 | `06_RESEARCH/ecommerce-lifecycle-and-industrial-evolution-system/` | 阶段必须绑定对象、范围、时间和证据 |\n| 经营方法论 | 如何分析、决策、执行和复盘 | `06_RESEARCH/ecommerce-operating-methodology/` | 经治理的方法、指标和因果假设 |\n| 经验模式 | 出现某种信号时先查什么、怎么小步验证 | `05_CASES/ecommerce-practice-pattern-library/` | 当前均为 `practitioner_heuristic`，不是 PAISHU 实店观测 |\n| 真实业绩证据 | 实际取得了什么可核验结果 | 【待真实业务接入】 | 原始数据、时间窗、指标口径、权限和来源哈希 |\n\n教学推演案例用于演练方法，但不等于经验观测，更不等于真实业绩。平台地图回答“在哪里”，生命周期系统回答“什么对象在怎样变化”，方法论回答“怎么经营”，经验模式回答“信号出现时先做什么”，业绩证据回答“真实发生了什么”。\n\n## 六、决策门\n\n1. 需求门：至少有一条可追溯需求证据；没有证据时保持【待审核】。\n2. 商品门：卖点必须映射到 `ProductFact`；体验性语言不得变成事实。\n3. 利润门：成交前确认收入、商品成本、平台及渠道成本、履约和售后损耗口径。\n4. 合规门：主体、资质、广告、价格、退换、隐私和平台规则按使用日复核。\n5. 履约门：库存、交期、包装和异常处置与页面承诺一致。\n6. 数据门：事件可追踪，指标有分母、时间窗、单位和排除项。\n7. 学习门：每次复盘只保留可由数据或来源支持的结论。\n8. 平台门：每个平台有明确角色、原生闭环、进入/退出条件和当次官方规则核验。\n9. 矩阵门：跨平台价格、库存、活动、履约、售后、指标和数据权限冲突已处理。\n10. 方法门：当前动作能指向明确方法、输入、判断和停止条件。\n11. 经验门：经验卡写明适用条件和反例，且已由当前业务验证或明确标为待验证。\n12. 证据门：只有 `verified_operational_evidence` 可以支持真实业绩表述。\n13. 生命周期门：阶段判断绑定对象、范围、时间、信号、相反证据与置信度。\n14. 组合门：对象的探索、放大、收割、退出或再生角色有资源、接替和复核规则。\n\n## 七、成熟度",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02117647,
+      "content": "证：收集可追溯场景证据，形成一张新旧选择标准对比，并测试一个最小商品假设。\n- 成功信号：【待真实基线定义】。\n- 停止条件：没有独立任务、用户仍按旧标准比较、单位经济或交付不成立。\n- Observation：【未观测】。\n- Decision：无。\n\n## CASE-007 · 产品换代、SKU 收缩与有序退市\n\n> 教学推演案例，非真实产品或经营案例。\n\n- `case_type`：teaching_simulation。\n- `real_product`：false。\n- `real_performance_data`：false。\n- `outcome_status`：not_observed。\n- ScenarioAssumption：假设某产品线有上一代与下一代方案，旧代包含多个规格重叠的 SKU；真实功能、成本、库存和售后均【待补充】。\n- 对象：产品代际、产品线、型号、SKU 分开记录。\n- 核心问题：变化是局部迭代还是新代际；哪些 SKU 有独立任务，哪些只是内部蚕食。\n- 决策门：需求 → 产品事实 → 贡献毛利 → 库存复杂度 → 接替覆盖 → 客户迁移 → 质保/售后。\n- 退市计划：最后下单日、库存处置、接替 SKU、客户说明、备件/质保和知识转移均【待补充】。\n- Observation：【未观测】。\n- Decision：无；本案例不授权真实下架、清仓或删除。\n\n## CASE-008 · 两个产业形成融合型新解决方案\n\n> 教学推演案例，非真实产业融合或经营案例。\n\n- `case_type`：teaching_simulation。\n- `real_industry_evidence`：false。\n- `real_product`：false。\n- `real_performance_data`：false。\n- `outcome_status`：not_observed。\n- ScenarioAssumption：假设“家庭收纳”与“数字化盘点服务”组合，试图形成可管理物品与补货的新任务；不对应真实产品或产业趋势。\n- 融合四门：是否形成新客户任务、新接口/标准、新经济单元或新价值网络。\n- 必需能力：实物产品、数据采集、隐私授权、服务交付、售后责任与跨系统接口均【待补充】。\n- 最小验证：先验证一个具体用户任务和一个受控接口，不直接建设完整平台。\n- 伪融合反例：仅把收纳产品与一份电子表格捆绑销售，没有新增任务、接口或经济结构。\n- Observation：【未观测】。\n- Decision：无；未通过真实需求、隐私、交付和单位经济门前不得称产业融合成立。\n\n## 案例转真实业务的替换顺序\n\n1. 用真实 `ProductFact` 替换 ScenarioAssumption。\n2. 补主体、资质、价格、库存、履约和售后来源。\n3. 从真实渠道建立基线与时间窗。\n4. 冻结实验变量后采集 Observation。\n5. 仅依据真实结果形成 Decision。\n6. 新建真实案例资产；不得覆盖本教学案例的模拟标识。\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02166667,
+      "content": "y.\n\n## Core knowledge\n\n# 电商运营全链路 SOP\n\n元数据：{id: ECO-SOP-001 | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 触发条件\n\n- 新建一个电商经营方案；\n- 诊断店铺、商品或内容链路；\n- 执行周度/月度复盘；\n- 把教学推演案例转成可执行清单。\n\n## 前置输入\n\n- 真实业务：产品事实卡、成本与价格、库存、资质、渠道、售后和数据权限。\n- 当前 PAISHU 状态：上述真实业务输入均【待补充】，允许使用教学推演案例。\n\n## 方法论调度门\n\n在执行具体步骤前，先按问题选择方法，不直接从平台功能或单条经验跳到动作：\n\n1. 用 `06_RESEARCH/ecommerce-operating-methodology/` 的“四层十二环”定位当前经营环节。\n2. 用需求证据阶梯、商品组合、Offer、漏斗、单位经济、库存履约或复购方法形成判断。\n3. 需要现场经验时，从 `05_CASES/ecommerce-practice-pattern-library/` 选择与触发信号匹配的经验卡。\n4. 经验卡只能提供诊断顺序和最小动作；结论必须由当前数据验证。\n5. 没有真实数据时进入教学推演，`actual_result` 保持 null/【未观测】，不得生成业绩。\n\n## 生命周期与组合定位门\n\n在定义经营动作前，使用 `06_RESEARCH/ecommerce-lifecycle-and-industrial-evolution-system/`：\n\n1. 分清当前对象：需求、品类、产业、产业链、产品代际、产品线、SKU、平台、品牌/客户或组织能力。\n2. 分别判断对象范围和阶段，不把父对象阶段自动传给子对象。\n3. 登记阶段证据、相反信号、置信度和下次复核时间。\n4. 判断当前属于迭代更新、替代淘汰、产业融合还是重组再生。\n5. 选择组合角色：探索、验证、建设、放大、防守、收割、退出或再生。\n6. 没有真实产品或产业来源时只形成 E1 阶段假设，不形成市场事实。\n\n## 步骤\n\n### 1. 定义经营问题\n\n- 操作：写清目标人群、购买场景、要解决的任务、时间窗和成功标准。\n- 输出：一页问题定义，不写“所有人”“提升销量”等无边界目标。\n- 检查点：目标是可观测结果，不是动作数量。\n- 异常：信息不足时进入案例模式，并标记“教学推演”。\n\n### 2. 建立需求证据\n\n- 操作：收集搜索词、评论、客服问题、访谈或公开类目资料，记录来源和日期。\n- 输出：需求证据表与假设清单。\n- 检查点：事实、转述和推断分栏。\n- 异常：没有证据时不得宣布需求成立。\n\n### 3. 形成供给与商品事实卡\n\n- 操作：填写 `04_PRODUCTS/ecommerce-product-intake-template`。\n- 输出：规格、功能、限制、成本、库存、资质、素材和售后边界。\n- 检查点：每个卖点均能指向来源证据。\n- 异常：关键信息缺失则停止对外商品文案。\n\n### 4. 核算交易与贡献",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "电商失败复盘模板",
+      "knowledge_id": "KB-51-ECOMMERCE-PRACTICE-PATTERN-LIBRARY-04-FAILURE-POSTMORTEM-TEMPLATE-9EB67BEBC38D",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-practice-pattern-library/10_知识文档_KB/04-failure-postmortem-template-9eb67bebc38d__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/pattern-basis.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-practice-pattern-library/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/04-failure-postmortem-template-9eb67bebc38d__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "电商实验与复盘系统",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-04-EXPERIMENT-REVIEW-SYSTEM-F7E88724E83D",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/04-experiment-review-system-f7e88724e83d__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/04-experiment-review-system-f7e88724e83d__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "电商经营知识地图",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-SYSTEM-00-KNOWLEDGE-MAP-61F51670BCD1",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-system/10_知识文档_KB/00-knowledge-map-61f51670bcd1__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/00-knowledge-map-61f51670bcd1__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "电商教学推演案例",
+      "knowledge_id": "KB-52-ECOMMERCE-SIMULATION-CASE-LIBRARY-CASE-LIBRARY-5335061A6696",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ecommerce-simulation-case-library/10_知识文档_KB/case-library-5335061a6696__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/scenario-method.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ecommerce-simulation-case-library/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/case-library-5335061a6696__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "电商运营全链路 SOP",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATIONS-PLAYBOOK-ECOMMERCE-OPERATIONS-PLAYBOOK-3464DE448012",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operations-playbook/10_知识文档_KB/ecommerce-operations-playbook-3464de448012__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operations-playbook/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ecommerce-operations-playbook-3464de448012__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "9e6ab0ba-d828-49ac-af69-ac79dfec578f",
+    "response_id": "01a0f064d50e77388c6e9188af2d7f4b",
+    "usage": {
+      "tokens": {
+        "input_tokens": 188843,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 188843,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 11.789,
+    "returned_document_text_retained": false,
+    "request_sha256": "8f12d6047678a639c8abcc0394a9f79669eb26e6f0ad2e3607b140bef9a4a6dd",
+    "evidence_units_sent": 700
+  }
+}

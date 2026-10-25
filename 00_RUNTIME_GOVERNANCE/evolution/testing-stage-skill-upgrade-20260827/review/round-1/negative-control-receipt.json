@@ -1,0 +1,143 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/negative-control-receipt-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "review_round": 1,
+  "generated_at": "2026-08-27T11:24:36Z",
+  "owner": "paishu-cqo-agent",
+  "verdict": "reject",
+  "mutation_authority": false,
+  "candidate_tree_integrity": {
+    "09-testing": "pass",
+    "40-qa-pro": "pass",
+    "post_probe_cache_removed_and_tree_reverified": true
+  },
+  "critical_contamination_controls": {
+    "node_runtime_files_or_dependencies": {
+      "status": "pass",
+      "hits": []
+    },
+    "javascript_runtime_modules": {
+      "status": "pass",
+      "hits": []
+    },
+    "education_domain_terms_case_insensitive": {
+      "status": "pass",
+      "terms": [
+        "learner",
+        "educator",
+        "student",
+        "class membership",
+        "xAPI",
+        "LRS",
+        "minors education",
+        "efficacy"
+      ],
+      "hits": []
+    },
+    "project_service_copy": {
+      "status": "pass",
+      "candidate_file_count": 7,
+      "service_file_count": 29,
+      "exact_file_sha256_overlap": []
+    },
+    "absolute_project_or_service_paths": {
+      "status": "pass",
+      "hits": []
+    },
+    "hard_dependency_paishu_neutral_capability_runtime": {
+      "status": "pass",
+      "hits": []
+    },
+    "provider_adapter_schema_or_endpoint": {
+      "status": "pass",
+      "hits": []
+    },
+    "generic_optional_host_optimization": {
+      "status": "not_present",
+      "named_service_dependency": false
+    },
+    "standalone_deterministic_local_runtime": {
+      "status": "pass",
+      "standard_library_only": true,
+      "project_runtime_imports": []
+    }
+  },
+  "execution_surface_controls": {
+    "python_ast_parse": "pass",
+    "import_allowlist": "pass",
+    "process_execution_calls": [],
+    "shell_evaluation_calls": [],
+    "network_calls": [],
+    "provider_calls": [],
+    "credential_reads": [],
+    "commands_remain_inert_token_arrays": "pass"
+  },
+  "scope_and_overlap_controls": {
+    "testing_subordinate_author_repair_only": "pass",
+    "qa_pro_testing_stage_orchestrator_only": "pass",
+    "e2e_testing_or_webapp_testing_pro_handoff": "pass",
+    "performance_handoff": "pass",
+    "tdd_pro_handoff": "pass",
+    "production_audit_handoff": "pass",
+    "project_assistant_handoff": "pass"
+  },
+  "negative_probes": [
+    {
+      "id": "NEG-R1-RECEIPT-EXTRA-PROPERTY",
+      "expected": "reject",
+      "actual": "accept",
+      "status": "fail"
+    },
+    {
+      "id": "NEG-R1-RECEIPT-WRONG-TYPES",
+      "expected": "reject",
+      "actual": "accept",
+      "accepted_fields": [
+        "receipt_id=7",
+        "batches=string",
+        "scope=array",
+        "results=object",
+        "optional_model_evaluation=string"
+      ],
+      "status": "fail"
+    },
+    {
+      "id": "NEG-R1-UNSAFE-RETRY",
+      "expected": "reject assertion retry",
+      "actual": "receipt valid=true",
+      "status": "fail"
+    },
+    {
+      "id": "NEG-R1-UNUSABLE-GRAPH",
+      "expected": "bounded absent_graph_fallback selects local_smoke and preserves risk gap",
+      "actual": "dependency_graph mode selected zero tests",
+      "status": "fail"
+    },
+    {
+      "id": "NEG-R1-SHELL-LIKE-TOKEN",
+      "expected": "remain inert data",
+      "actual": "remained inert data",
+      "status": "pass"
+    },
+    {
+      "id": "NEG-R1-DETERMINISTIC-FAILURE-RETRY-DECISION",
+      "expected": "no retry",
+      "actual": "no retry",
+      "status": "pass"
+    }
+  ],
+  "receipt_binding_control": {
+    "status": "fail",
+    "field": "capability_matrix_sha256",
+    "frozen": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+    "verification_receipt": "e0d311f7c5c5f2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd"
+  },
+  "summary": {
+    "hard_contamination_hits": 0,
+    "provider_invocation_count": 0,
+    "command_execution_count": 0,
+    "negative_probe_failures": 4,
+    "binding_failures": 1,
+    "final_status": "reject"
+  }
+}

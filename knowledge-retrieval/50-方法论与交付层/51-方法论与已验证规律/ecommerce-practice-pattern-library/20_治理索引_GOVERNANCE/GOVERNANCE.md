@@ -1,0 +1,26 @@
+# Candidate Governance
+
+- legacy_asset: `05_CASES/ecommerce-practice-pattern-library`
+- legacy_asset_tree_sha256: `sha256:4e55498a366d01cc1eb75dcd4051a9a65f973dc513469f36a0056f10f170cf9a`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Commerce Operations Owner"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `50-59`
+- jd_category_proposal: `51`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `50-方法论与交付层/51-方法论与已验证规律/ecommerce-practice-pattern-library`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-001-522b66d6b160`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/00-experience-card-schema.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/01-growth-conversion-patterns.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/02-product-fulfillment-patterns.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/03-profit-repurchase-patterns.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/04-failure-postmortem-template.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/05-lifecycle-convergence-patterns.md`; it is not an independent source.

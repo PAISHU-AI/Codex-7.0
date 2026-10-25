@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太川股份商业模型分析报告</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper2: #ebe5d8;
+      --ink: #1c1a17;
+      --ink2: #4a453d;
+      --ink3: #6e675d;
+      --wine: #6b1f2a;
+      --cover-wine: #541622;
+      --gold: #a8842c;
+      --gold2: #c4a04a;
+      --line: #d8d0c0;
+      --card: #fbf9f4;
+      --green: #4a7c59;
+      --amber: #b8862f;
+      --red: #a83246;
+      --blue: #4a6b7c;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "STHeiti", sans-serif;
+      font-size: 10pt;
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      min-height: 297mm;
+      padding: 18mm 20mm 17mm;
+      page-break-after: always;
+      position: relative;
+      background: var(--paper);
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .cover {
+      height: 297mm;
+      padding: 24mm 22mm 18mm;
+      background:
+        linear-gradient(140deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 38%),
+        linear-gradient(90deg, var(--cover-wine), #46111c 62%, #35101a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      left: 22mm;
+      right: 22mm;
+      bottom: 42mm;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .eyebrow {
+      color: var(--gold2);
+      letter-spacing: .14em;
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "Songti TC", serif;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 142mm;
+      margin-top: 28mm;
+      font-size: 34pt;
+      line-height: 1.12;
+      font-weight: 900;
+    }
+
+    .cover-subtitle {
+      width: 126mm;
+      margin-top: 11mm;
+      color: rgba(255,255,255,.82);
+      font-size: 12pt;
+      line-height: 1.65;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+      color: rgba(255,255,255,.76);
+      font-size: 8.5pt;
+    }
+
+    .cover-meta strong { display: block; color: #fff; font-size: 11pt; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3mm;
+      margin-bottom: 9mm;
+      color: var(--ink2);
+      font-size: 7.8pt;
+    }
+
+    .header b { color: var(--wine); }
+
+    .footer {
+      position: absolute;
+      left: 20mm;
+      right: 20mm;
+      bottom: 8mm;
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink3);
+      font-size: 7.5pt;
+      border-top: 1px solid var(--line);
+      padding-top: 2.5mm;
+    }
+
+    .section-code {
+      color: var(--gold);
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: .12em;
+      margin-bottom: 2mm;
+    }
+
+    h2 {
+      color: var(--wine);
+      font-size: 20pt;
+      line-height: 1.22;
+      margin-bottom: 7mm;
+    }
+
+    h3 {
+      color: var(--ink);
+      font-size: 13.5pt;
+      margin: 7mm 0 3mm;
+    }
+
+    p {
+      margin: 0 0 3.4mm;
+      color: var(--ink2);
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: 13pt;
+      line-height: 1.72;
+      border-left: 4px solid var(--wine);
+      padding: 4mm 5mm;
+      background: var(--card);
+      margin-bottom: 7mm;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5mm;
+      min-height: 29mm;
+    }
+
+    .card .label {
+      color: var(--gold);
+      font-size: 7.5pt;
+      letter-spacing: .12em;
+      font-weight: 700;
+      margin-bottom: 1.5mm;
+    }
+
+    .card strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12.5pt;
+      line-height: 1.35;
+      margin-bottom: 1.8mm;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+      margin: 5mm 0 7mm;
+    }
+
+    .metric {
+      background: #fffaf1;
+      border-left: 4px solid var(--gold);
+      padding: 4mm;
+    }
+
+    .metric .num {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.2;
+    }
+
+    .metric .txt {
+      color: var(--ink3);
+      font-size: 7.5pt;
+      margin-top: 1mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4mm 0 6mm;
+      background: var(--card);
+      font-size: 8.7pt;
+    }
+
+    th {
+      background: #eadfc9;
+      color: var(--wine);
+      text-align: left;
+      padding: 2.5mm 2.8mm;
+      border: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    td {
+      padding: 2.4mm 2.8mm;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    td.num, th.num { text-align: right; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+    .model-map {
+      display: grid;
+      grid-template-columns: 1fr 11mm 1fr 11mm 1fr 11mm 1fr;
+      align-items: stretch;
+      margin: 7mm 0;
+    }
+
+    .node {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 4.5mm;
+      min-height: 38mm;
+    }
+
+    .node .n {
+      color: var(--gold);
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .node strong {
+      display: block;
+      margin: 2mm 0 1.5mm;
+      color: var(--ink);
+      font-size: 11pt;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 16pt;
+      font-weight: 700;
+    }
+
+    .bars { margin: 5mm 0 7mm; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 35mm 1fr 25mm;
+      gap: 4mm;
+      align-items: center;
+      margin-bottom: 2.8mm;
+      font-size: 8.5pt;
+      color: var(--ink2);
+    }
+
+    .bar-track {
+      height: 8mm;
+      background: #e2dacb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--wine), var(--gold));
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 1mm 2.4mm;
+      background: #f7e8c8;
+      color: #6d4b0f;
+      border: 1px solid #dfc68e;
+      font-size: 7.5pt;
+      font-weight: 700;
+      margin-right: 1.5mm;
+    }
+
+    .risk {
+      border-left: 4px solid var(--red);
+    }
+
+    .watch {
+      border-left: 4px solid var(--green);
+    }
+
+    .source-list {
+      columns: 1;
+      padding-left: 0;
+      list-style: none;
+      font-size: 8.5pt;
+      color: var(--ink2);
+    }
+
+    .source-list li {
+      margin-bottom: 2.4mm;
+      padding-left: 5mm;
+      position: relative;
+      break-inside: avoid;
+    }
+
+    .source-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2.7mm;
+      width: 2.2mm;
+      height: 2.2mm;
+      background: var(--gold);
+    }
+
+    .note {
+      color: var(--ink3);
+      font-size: 8pt;
+      line-height: 1.6;
+      margin-top: 5mm;
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <div class="eyebrow">PAISHU BUSINESS MODEL REPORT</div>
+      <h1>太川股份商业模型分析报告</h1>
+      <div class="cover-subtitle">珠海太川云社区技术股份有限公司（太川股份，NEEQ：832214）公开信息诊断。重点判断其收入结构、价值链位置、平台化空间与经营风险。</div>
+    </div>
+    <div class="cover-meta">
+      <div><strong>分析日期</strong>2026-07-24</div>
+      <div><strong>报告性质</strong>公开资料研究 / 非投资建议</div>
+      <div><strong>默认风格</strong>01 经典咨询 / 咨询论断体</div>
+      <div><strong>出品</strong>PAISHU</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 01</b></div>
+    <div class="section-code">// 01 EXECUTIVE JUDGMENT</div>
+    <h2>它不是纯硬件公司，也还没有成为纯 SaaS 公司。</h2>
+    <div class="lead">太川股份当前更准确的商业模型，是“楼宇对讲与智能家居硬件入口 + 地产/社区项目解决方案 + 云平台和社区运营服务”的结合型生意。</div>
+    <p>这门生意的关键矛盾在于：产品与技术能力正在向 AI、云平台、智慧社区和 C 端场景延伸，但收入结构仍主要由楼宇对讲门禁及智能家居项目型收入支撑。</p>
+    <p>2025 年公司实现营业收入 9,190.63 万元，同比增长 0.72%；归母净利润 262.21 万元，同比扭亏；但扣非净利润仍为 -171.61 万元。利润修复已经出现，但经营质量仍需要继续观察。</p>
+    <div class="metric-row">
+      <div class="metric"><div class="num">9,190.63</div><div class="txt">万元营业收入 / +0.72%</div></div>
+      <div class="metric"><div class="num">38.68%</div><div class="txt">综合毛利率 / 同比下降</div></div>
+      <div class="metric"><div class="num">262.21</div><div class="txt">万元归母净利润 / 扭亏</div></div>
+      <div class="metric"><div class="num">54.21%</div><div class="txt">前五大客户销售占比</div></div>
+    </div>
+    <table>
+      <tr><th>维度</th><th>判断</th></tr>
+      <tr><td>模型类型</td><td>研发设计、生产制造、销售推广与服务运营结合型</td></tr>
+      <tr><td>收入主轴</td><td>楼宇对讲门禁及智能家居产品和项目解决方案</td></tr>
+      <tr><td>增长逻辑</td><td>从地产项目入口延伸到社区、园区、楼宇、旧改和 C 端家庭智能化</td></tr>
+      <tr><td>价值链位置</td><td>社区空间入口设备商 + 智慧社区平台方案商</td></tr>
+      <tr><td>主要风险</td><td>房地产需求传导、客户集中、应收账款占用、平台运营收入占比不足</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 02</b></div>
+    <div class="section-code">// 02 MODEL MAP</div>
+    <h2>商业模型的本质，是先拿下社区入口，再叠加平台和运营。</h2>
+    <p>太川股份不是单点卖设备，而是先通过空间入口设备进入项目，再把设备、软件、平台和服务打包成项目型交付。长期空间取决于平台层和运营层能否变成持续收入。</p>
+    <div class="model-map">
+      <div class="node"><div class="n">01</div><strong>入口层</strong><p>楼宇对讲、门禁、可视终端、互联网门禁、AI 可视门铃。</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="n">02</div><strong>家庭层</strong><p>智慧中控屏、照明、暖通、电器控制、遮阳、安防传感。</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="n">03</div><strong>平台层</strong><p>云社区、智慧社区、智慧园区、智慧楼宇平台化方案。</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="n">04</div><strong>运营层</strong><p>平台接入、持续服务、运维与社区运营延展。</p></div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="label">ENTRY</div><strong>硬件入口</strong><p>项目落地的前置抓手，也是与地产、物业和社区场景建立关系的入口。</p></div>
+      <div class="card"><div class="label">SOLUTION</div><strong>方案交付</strong><p>把门禁、对讲、家居、平台软件组合成整体解决方案，承接项目制收入。</p></div>
+      <div class="card"><div class="label">RECURRING</div><strong>持续收入</strong><p>云平台、运维、运营和 C 端服务是模型升级方向，但仍需更多财务验证。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 03</b></div>
+    <div class="section-code">// 03 FINANCIAL PROFILE</div>
+    <h2>2025 年改善的核心，不是收入增长，而是费用、回款与坏账准备变化。</h2>
+    <table>
+      <tr><th>指标</th><th class="num">2025 年</th><th class="num">2024 年</th><th class="num">变化</th></tr>
+      <tr><td>营业收入</td><td class="num">9,190.63 万元</td><td class="num">9,124.89 万元</td><td class="num">+0.72%</td></tr>
+      <tr><td>毛利率</td><td class="num">38.68%</td><td class="num">40.62%</td><td class="num">-1.94pct</td></tr>
+      <tr><td>归母净利润</td><td class="num">262.21 万元</td><td class="num">-340.32 万元</td><td class="num">扭亏</td></tr>
+      <tr><td>扣非净利润</td><td class="num">-171.61 万元</td><td class="num">-655.21 万元</td><td class="num">亏损收窄</td></tr>
+      <tr><td>经营活动现金流净额</td><td class="num">3,057.56 万元</td><td class="num">2,287.86 万元</td><td class="num">+33.64%</td></tr>
+      <tr><td>应收账款账面价值</td><td class="num">7,864.12 万元</td><td class="num">-</td><td class="num">占总资产 33.85%</td></tr>
+    </table>
+    <div class="bars">
+      <div class="bar-row"><span>营业收入</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><b>9,190.63 万</b></div>
+      <div class="bar-row"><span>主营收入</span><div class="bar-track"><div class="bar-fill" style="width:87%"></div></div><b>8,700.20 万</b></div>
+      <div class="bar-row"><span>经营现金流</span><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><b>3,057.56 万</b></div>
+      <div class="bar-row"><span>归母净利润</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><b>262.21 万</b></div>
+    </div>
+    <p>结论很直接：营收基本横盘，毛利率下滑，归母净利润扭亏，但扣非仍亏。商业模型质量的后续验证点，不是看公司是否继续讲智慧社区，而是看主营收入、扣非利润和现金回款能否同时改善。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 04</b></div>
+    <div class="section-code">// 04 REVENUE STRUCTURE</div>
+    <h2>主营业务仍是基本盘，但平台化收入还没有被清晰证明。</h2>
+    <table>
+      <tr><th>分类</th><th class="num">收入</th><th class="num">成本</th><th class="num">毛利率</th><th class="num">同比</th></tr>
+      <tr><td>楼宇对讲门禁及智能家居</td><td class="num">8,700.20 万元</td><td class="num">5,102.84 万元</td><td class="num">41.35%</td><td class="num">-1.42%</td></tr>
+      <tr><td>其他业务</td><td class="num">490.43 万元</td><td class="num">533.11 万元</td><td class="num">-8.70%</td><td class="num">+63.76%</td></tr>
+    </table>
+    <div class="grid-2">
+      <div class="card"><div class="label">STRENGTH</div><strong>毛利率仍有方案属性</strong><p>主营毛利率在 40% 左右，说明公司并非纯低毛利硬件搬运，而是有产品和解决方案组合能力。</p></div>
+      <div class="card"><div class="label">CONSTRAINT</div><strong>增长仍受项目链条约束</strong><p>主营收入同比略降，表明地产及项目型需求仍是收入节奏的重要变量。</p></div>
+    </div>
+    <p>如果平台化收入无法单独体现，公司对外叙事会先停留在“产品和解决方案升级”；如果云平台、运维、运营和 C 端服务开始贡献持续收入，商业模型才会发生第二层变化。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 05</b></div>
+    <div class="section-code">// 05 CUSTOMERS AND CAPABILITY</div>
+    <h2>项目能力是优势，客户集中和回款周期是代价。</h2>
+    <div class="grid-2">
+      <div>
+        <h3>客户与渠道</h3>
+        <p>公司采用直销与经销结合的销售模式，客户包括地产开发商、系统集成商、物业与社区场景客户。2025 年前五大客户销售额合计 4,982.46 万元，占全年销售额 54.21%。</p>
+        <p><span class="pill">优势</span>项目客单价较高，方案绑定能力较强。</p>
+        <p><span class="pill">弱点</span>销售周期、验收周期和回款周期较长。</p>
+      </div>
+      <div>
+        <h3>研发与资产</h3>
+        <p>2025 年研发费用为 850.18 万元，占营业收入 9.25%；研发人员 29 人，占员工总数 15.26%；公司披露已取得专利 136 项，其中发明专利 7 项。</p>
+        <p>这些资产构成产品侧壁垒，但还不是强网络效应。真正的平台型能力，需要设备装机规模、云平台留存、社区运营数据和后续服务收入形成闭环。</p>
+      </div>
+    </div>
+    <div class="lead">太川股份要提高商业模型质量，核心动作是降低对单一地产项目链条的依赖，增加非地产场景和可复购服务收入。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 06</b></div>
+    <div class="section-code">// 06 RISKS</div>
+    <h2>最大风险不是技术方向，而是收入结构和回款质量。</h2>
+    <div class="grid-2">
+      <div class="card risk"><div class="label">RISK 01</div><strong>房地产行业传导</strong><p>收入与新建社区、旧改、楼宇项目和地产客户预算有关，地产链条波动会影响订单与回款。</p></div>
+      <div class="card risk"><div class="label">RISK 02</div><strong>应收账款占用</strong><p>2025 年末应收账款账面价值 7,864.12 万元，占总资产 33.85%。现金流改善积极，但高应收仍会影响经营韧性。</p></div>
+      <div class="card risk"><div class="label">RISK 03</div><strong>平台化财务验证不足</strong><p>公司披露“平台+产品+运营”模式，但收入分类仍以楼宇对讲门禁及智能家居为核心。</p></div>
+      <div class="card risk"><div class="label">RISK 04</div><strong>客户集中</strong><p>前五大客户贡献超过一半收入，核心客户采购节奏变化会直接影响收入确认。</p></div>
+    </div>
+    <h3>反面处理</h3>
+    <p>这些风险不意味着公司没有升级空间。相反，智慧社区、旧改、园区、楼宇、政企和 C 端智能家居都可能给公司提供新入口。问题在于，这些方向需要在财务上体现为更高复购、更稳回款和更清晰的服务收入。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 07</b></div>
+    <div class="section-code">// 07 WATCHLIST</div>
+    <h2>后续看六个指标，就能判断模型升级是否成立。</h2>
+    <div class="grid-2">
+      <div class="card watch"><div class="label">01</div><strong>主营收入</strong><p>是否恢复增长，而不是只靠费用和坏账转回改善利润。</p></div>
+      <div class="card watch"><div class="label">02</div><strong>扣非净利润</strong><p>能否转正并持续，这是经营模型自我造血的底线。</p></div>
+      <div class="card watch"><div class="label">03</div><strong>应收账款</strong><p>余额、账龄和坏账准备是否继续下降。</p></div>
+      <div class="card watch"><div class="label">04</div><strong>非地产场景</strong><p>旧改、园区、楼宇、政企和海外收入是否提升。</p></div>
+      <div class="card watch"><div class="label">05</div><strong>平台服务</strong><p>云服务、运维和运营收入是否有单独披露或明显增长。</p></div>
+      <div class="card watch"><div class="label">06</div><strong>新子公司</strong><p>新设全资子公司“自在家”是否承接 C 端、电商、AI/IoT 和海外增量。</p></div>
+    </div>
+    <div class="lead">判断太川股份，不能只看“智慧社区概念”。真正的变量是：项目型硬件交付能否升级成更高复购、更强回款、更可持续的平台服务收入。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份商业模型分析报告</span><b>PAISHU · 08</b></div>
+    <div class="section-code">// 08 CONCLUSION AND SOURCES</div>
+    <h2>结论：它正在从地产设备供应商，尝试靠近社区数字化运营商。</h2>
+    <p>太川股份的商业模型已经从传统楼宇对讲设备商，转向“社区入口硬件 + 智能家居 + 云社区平台 + 场景运营”的复合模型。但从 2025 年财务结构看，公司当前仍处在硬件项目型收入占主导、平台运营模型尚未完全财务化的阶段。</p>
+    <p>如果这个升级成立，公司会从地产设备供应商向社区数字化运营商靠近；如果升级不成立，它仍将主要受地产周期、项目交付和回款质量约束。</p>
+    <h3>主要来源</h3>
+    <ul class="source-list">
+      <li>东方财富股转系统公告：太川股份 2025 年年度报告，公告编号 2026-010。</li>
+      <li>东方财富股转系统公告：太川股份 2025 年年度报告摘要，公告编号 2026-011。</li>
+      <li>东方财富股转系统公告：太川股份对外投资设立全资子公司的公告，公告编号 2026-002。</li>
+      <li>东方财富股转系统公告：太川股份预计 2026 年日常性关联交易的公告，公告编号 2026-009。</li>
+      <li>太川股份官方网站：产品中心、解决方案。</li>
+      <li>同花顺 F10：太川股份公司资料。</li>
+    </ul>
+    <div class="note">说明：本报告基于截至 2026-07-24 可核验公开资料整理，属于商业模型研究与经营结构分析，不构成证券投资建议、法律意见或财务审计结论。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>08</span></div>
+  </section>
+</body>
+</html>

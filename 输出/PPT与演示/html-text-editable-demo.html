@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAISHU HTML 文字可编辑测试页</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #151515;
+      --muted: #5f6672;
+      --line: #d8dde5;
+      --panel: #ffffff;
+      --paper: #f5f1e8;
+      --accent: #1f6feb;
+      --accent-2: #b42318;
+      --soft: #eef4ff;
+      --shadow: 0 18px 50px rgba(24, 30, 38, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(31, 111, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(31, 111, 235, 0.06) 1px, transparent 1px),
+        var(--paper);
+      background-size: 42px 42px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .editor-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      max-width: calc(100vw - 32px);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(216, 221, 229, 0.95);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(24, 30, 38, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 0 8px;
+      border-right: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+      color: #253041;
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex: 0 0 auto;
+    }
+
+    .switch input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #ccd3dc;
+      transition: background 0.18s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(18px);
+    }
+
+    .toolbar-button {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: #253041;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .toolbar-button:hover {
+      border-color: #a9b7ca;
+      background: #f8fafc;
+    }
+
+    .toolbar-button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .toolbar-button:focus-visible,
+    .switch input:focus-visible + .switch-track {
+      outline: 3px solid rgba(31, 111, 235, 0.25);
+      outline-offset: 2px;
+    }
+
+    .status {
+      min-width: 72px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .page {
+      width: min(1060px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 96px 0 64px;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero,
+    .note-panel,
+    .section,
+    .checklist {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(216, 221, 229, 0.95);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 18px;
+      font-size: clamp(34px, 6vw, 68px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: #3d4654;
+      font-size: 18px;
+    }
+
+    .note-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 24px;
+      background: #101820;
+      color: #fff;
+      border-color: #101820;
+    }
+
+    .note-panel p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .note-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #fff;
+      color: #101820;
+      font-weight: 850;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .section,
+    .checklist {
+      padding: 24px;
+    }
+
+    .section h2,
+    .checklist h2 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .section p {
+      color: var(--muted);
+    }
+
+    .checklist {
+      margin-top: 16px;
+    }
+
+    .checklist ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      min-height: 54px;
+      padding: 14px 14px 14px 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    [data-editable-text] {
+      transition: background 0.15s ease, outline-color 0.15s ease;
+    }
+
+    body.edit-mode [data-editable-text] {
+      cursor: text;
+      outline: 1px dashed rgba(31, 111, 235, 0.35);
+      outline-offset: 4px;
+    }
+
+    body.edit-mode [data-editable-text]:hover,
+    body.edit-mode [data-editable-text]:focus {
+      background: rgba(255, 242, 153, 0.34);
+      outline-color: rgba(31, 111, 235, 0.9);
+    }
+
+    [contenteditable="true"] {
+      min-height: 1em;
+      caret-color: var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      .editor-toolbar {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+
+      .page {
+        width: min(100% - 20px, 640px);
+        padding-top: 104px;
+      }
+
+      .masthead,
+      .grid,
+      .checklist ul {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .note-panel,
+      .section,
+      .checklist {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+    }
+
+    @media print {
+      .editor-toolbar {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .page {
+        padding: 24px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="editor-toolbar" aria-label="文字编辑工具栏">
+    <label class="switch-label">
+      <span>编辑模式</span>
+      <span class="switch">
+        <input id="editToggle" type="checkbox" aria-label="开启或关闭编辑模式">
+        <span class="switch-track" aria-hidden="true"></span>
+      </span>
+    </label>
+    <button id="saveButton" class="toolbar-button" type="button">保存</button>
+    <button id="exportButton" class="toolbar-button primary" type="button">导出 HTML</button>
+    <span id="statusText" class="status" role="status" aria-live="polite">未编辑</span>
+  </aside>
+
+  <main id="editableDocument" class="page" data-document-title="PAISHU HTML 文字可编辑测试页">
+    <section class="masthead">
+      <article class="hero">
+        <p class="eyebrow" data-editable-text>PAISHU HTML EDITABLE DEMO</p>
+        <h1 data-editable-text>这是一份可直接修改文字的 HTML 测试页</h1>
+        <p class="lede" data-editable-text>打开右上角的编辑模式后，点击这段文字、标题、卡片和清单内容，就能在页面里直接改字。保存会记录当前浏览器状态，导出会生成一份带有已修改文字的新 HTML。</p>
+      </article>
+
+      <aside class="note-panel">
+        <div class="note-number" data-editable-text>01</div>
+        <div>
+          <h2 data-editable-text>右上角开关</h2>
+          <p data-editable-text>默认关闭，避免误改。开启后所有可编辑文字会出现虚线提示。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="功能说明">
+      <article class="section">
+        <h2 data-editable-text>点击即改</h2>
+        <p data-editable-text>编辑模式开启后，点击任意正文块即可输入。粘贴内容会自动按纯文本处理，减少乱样式。</p>
+      </article>
+
+      <article class="section">
+        <h2 data-editable-text>一键保存</h2>
+        <p data-editable-text>保存按钮会把当前文字状态存到浏览器本地。刷新后仍会恢复你刚才改过的内容。</p>
+      </article>
+
+      <article class="section">
+        <h2 data-editable-text>导出新 HTML</h2>
+        <p data-editable-text>导出按钮会下载新的 HTML 文件，文件里包含当前修改后的文字，并清除正在编辑的临时状态。</p>
+      </article>
+    </section>
+
+    <section class="checklist" aria-label="验收清单">
+      <h2 data-editable-text>测试时可以这样操作</h2>
+      <ul>
+        <li data-editable-text>打开右上角「编辑模式」。</li>
+        <li data-editable-text>点击标题，把标题改成你自己的版本。</li>
+        <li data-editable-text>点击「保存」，刷新页面确认内容还在。</li>
+        <li data-editable-text>点击「导出 HTML」，打开下载的新文件检查文字是否已更新。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const storageKey = "paishu-html-editable-demo-v1";
+      const documentRoot = document.getElementById("editableDocument");
+      const editToggle = document.getElementById("editToggle");
+      const saveButton = document.getElementById("saveButton");
+      const exportButton = document.getElementById("exportButton");
+      const statusText = document.getElementById("statusText");
+
+      function editableItems() {
+        return Array.from(documentRoot.querySelectorAll("[data-editable-text]"));
+      }
+
+      function setStatus(text) {
+        statusText.textContent = text;
+      }
+
+      function setEditMode(enabled) {
+        document.body.classList.toggle("edit-mode", enabled);
+        editableItems().forEach((item) => {
+          item.contentEditable = enabled ? "true" : "false";
+          item.spellcheck = false;
+          if (enabled) {
+            item.setAttribute("tabindex", "0");
+          } else {
+            item.removeAttribute("tabindex");
+            item.blur();
+          }
+        });
+        setStatus(enabled ? "可编辑" : "只读");
+      }
+
+      function snapshot() {
+        return editableItems().map((item, index) => ({
+          index,
+          html: item.innerHTML
+        }));
+      }
+
+      function restore() {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        try {
+          const saved = JSON.parse(raw);
+          const items = editableItems();
+          saved.forEach((entry) => {
+            if (items[entry.index] && typeof entry.html === "string") {
+              items[entry.index].innerHTML = entry.html;
+            }
+          });
+          setStatus("已恢复");
+        } catch (error) {
+          console.warn("无法恢复已保存内容", error);
+        }
+      }
+
+      function save() {
+        localStorage.setItem(storageKey, JSON.stringify(snapshot()));
+        setStatus("已保存");
+      }
+
+      function plainTextPaste(event) {
+        if (!document.body.classList.contains("edit-mode")) return;
+        const text = event.clipboardData && event.clipboardData.getData("text/plain");
+        if (!text) return;
+        event.preventDefault();
+        document.execCommand("insertText", false, text);
+      }
+
+      function exportHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelector("body").classList.remove("edit-mode");
+        clone.querySelectorAll("[contenteditable]").forEach((item) => {
+          item.setAttribute("contenteditable", "false");
+          item.removeAttribute("tabindex");
+        });
+        clone.querySelectorAll(":focus").forEach((item) => item.blur && item.blur());
+        const html = "<!doctype html>\n" + clone.outerHTML;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const link = document.createElement("a");
+        const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+        link.href = URL.createObjectURL(blob);
+        link.download = "paishu-html-editable-demo-edited-" + timestamp + ".html";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+        setStatus("已导出");
+      }
+
+      restore();
+      setEditMode(false);
+
+      editToggle.addEventListener("change", () => setEditMode(editToggle.checked));
+      saveButton.addEventListener("click", save);
+      exportButton.addEventListener("click", exportHtml);
+      documentRoot.addEventListener("paste", plainTextPaste);
+      documentRoot.addEventListener("input", () => setStatus("未保存"));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "schema_version": "paihang-governance-control-map-handoff/v1",
+  "source_system": "<UserName> Governance Control Map",
+  "mutation_authority": false,
+  "final_owner": "project-assistant",
+  "support_owners": [
+    "skill-governance",
+    "project-sync-audit",
+    "documentation-and-adrs"
+  ],
+  "task_slices": [
+    {
+      "slice": "ownership and route map",
+      "owner": "skill-governance",
+      "handoff": "summarize evidence without dispatching owners"
+    },
+    {
+      "slice": "docs and ADR index",
+      "owner": "documentation-and-adrs",
+      "handoff": "link project rules and validation commands"
+    },
+    {
+      "slice": "blocked action register",
+      "owner": "project-sync-audit",
+      "handoff": "record gates without creating queues"
+    }
+  ],
+  "forbidden_actions": [
+    "CEO/Cleaner/Governance Master bypass",
+    "queue creation",
+    "A3/A4 approval",
+    "provider actions",
+    "permission mutation",
+    "Portable/Live/Current mutation",
+    "skill installation"
+  ],
+  "validation_gates": [
+    "governance map eval validator",
+    "no-mutation boundary review",
+    "portable runtime audit"
+  ],
+  "stop_conditions": [
+    "authoritative route plan requested",
+    "queue creation requested",
+    "runtime mutation requested"
+  ]
+}

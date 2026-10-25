@@ -1,0 +1,143 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-08-02T21:48:00+08:00",
+  "source_line": "User approved turning 起心动念 into a PAISHU personal-IP derived module with: OK，就这样执行",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "OK，就这样执行",
+    "action_class": "A2",
+    "mutation_authority": "bounded_local_knowledge_asset_update_and_paishu_global_v2_upsert_only",
+    "forbidden_operations": [
+      "delete_document",
+      "enable_document",
+      "disable_document",
+      "create_collection",
+      "delete_collection",
+      "portable_runtime_change",
+      "live_runtime_sync",
+      "current_package_rebuild"
+    ]
+  },
+  "source_asset": {
+    "id": "paishu-personal-ip",
+    "path": "knowledge-retrieval/03_PEOPLE/paishu-personal-ip",
+    "publish_file": "knowledge-retrieval/10_GOVERNANCE/vector-publish/31_PAISHU个人IP知识库.md",
+    "new_module": "knowledge-retrieval/03_PEOPLE/paishu-personal-ip/kb/ip-commercial-loop.md",
+    "derived_from": "knowledge-retrieval/06_RESEARCH/ai-monetization-minimum-loop",
+    "source_boundary": "The 起心动念 asset remains the research/methodology source; PAISHU personal-IP knowledge absorbs only the reusable commercial-loop operating model and marks real outcomes as pending evidence."
+  },
+  "preconditions": {
+    "service_health": {
+      "status": "ok",
+      "embedding_model": "intfloat/multilingual-e5-base",
+      "embedding_dimensions": 768,
+      "collection_count": 1,
+      "document_count": 88,
+      "disabled_document_count": 54,
+      "chunk_count": 840
+    },
+    "pre_ingest_backup": {
+      "path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/paishu_knowledge-20260802-214424.dump",
+      "sha256": "sha256:21edff6fe63bb6925641408899222da78099add76a33aa30d047238614e2ac71",
+      "validation": "pg_restore --list passed",
+      "toc_entries": 46
+    },
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_root_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_root_aggregate_sha256": "sha256:23f9bfdeed00760d9251ef2f961c1ae7d0c91a5d6a628d7b79d829b2b95130f1",
+    "pre_ingest_drift": {
+      "source_documents": 86,
+      "database_documents": 163,
+      "disabled_extras": 54,
+      "enabled_extras": 23,
+      "missing_documents": 0,
+      "changed_documents": 1
+    }
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "builder_sha256": "sha256:721864b76a127cb77155083511fbd5ca839bb0d6a44965a2dfabd93465ae2a9b",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "manifest_file_sha256": "sha256:ccd9fd08529669d6d75d22104bdfb8e86c0fd04ff117513d37f7c418aec39b05",
+    "included": 86,
+    "excluded": 6,
+    "publish_file_sha256": "sha256:c279b4316f69c42dbe6c9191861462f4ed6d92712c97ee5da050437456b25649",
+    "metadata_file_sha256": "sha256:22ed62982c5687d009513028d96a18699d9c3abd7ee1d9925fd931ff2067f7bb",
+    "commercial_loop_file_sha256": "sha256:8bb85fb87e0f88e2b361f45dc783f6312a12f5a663ca572240ee89e790e21b11",
+    "retrieval_cards_file_sha256": "sha256:6ca1729eb41637953b68ddebd29dfcd8639a41d507e4fc406933c130b6f76829"
+  },
+  "ingest": {
+    "content_refresh_reingest": {
+      "ingested": 1,
+      "skipped": 85,
+      "failed": 0,
+      "updated_document": "31_PAISHU个人IP知识库.md revision=6 chunks=13"
+    },
+    "status_refresh_reingest": {
+      "ingested": 0,
+      "skipped": 86,
+      "failed": 0,
+      "reason": "metadata/governance status update did not change the builder's published document body"
+    },
+    "delete_document": false,
+    "enable_document": false,
+    "disable_document": false,
+    "create_collection": false,
+    "delete_collection": false
+  },
+  "post_ingest_audit": {
+    "ok": false,
+    "evidence_digest": "sha256:224808d22ffeaf420e964a8ba781b000320d6bc3a5fa051f23c634a9b2f113ce",
+    "finding_count": 1,
+    "finding_codes": [
+      "KG-VECTOR-ENABLED-EXTRA"
+    ],
+    "publish_records": 86,
+    "source_documents": 86,
+    "database_documents": 163,
+    "disabled_extras": 54,
+    "enabled_extras": 23,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "status": "drifted_due_to_pre_existing_enabled_database_only_extras"
+  },
+  "smoke_tests": [
+    {
+      "query": "PAISHU个人IP商业闭环是什么",
+      "top_source": "31_PAISHU个人IP知识库.md",
+      "status": "passed",
+      "note": "Top result returns the new PAISHU personal-IP commercial-loop module."
+    },
+    {
+      "query": "PAISHU 7天验证 服务切口 资源对接卡",
+      "top_sources": [
+        "48_起心动念_AI_变现最小闭环知识资产.md",
+        "31_PAISHU个人IP知识库.md"
+      ],
+      "status": "passed",
+      "note": "The original methodology asset and the derived personal-IP module are both retrievable."
+    },
+    {
+      "query": "PAISHU内容获客表达 三段式 客户对话",
+      "top_sources": [
+        "31_PAISHU个人IP知识库.md",
+        "48_起心动念_AI_变现最小闭环知识资产.md"
+      ],
+      "status": "passed",
+      "note": "Results include PAISHU-specific content-acquisition wording and source methodology."
+    }
+  ],
+  "source_authority_preserved": true,
+  "derived_projection_only": true,
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "notes": [
+    "Canonical PAISHU personal-IP source remains knowledge-retrieval/03_PEOPLE/paishu-personal-ip.",
+    "起心动念 remains canonical methodology source under knowledge-retrieval/06_RESEARCH/ai-monetization-minimum-loop.",
+    "The personal-IP module is an operating model, not a claim of revenue, customer outcomes, endorsement, or guaranteed monetization.",
+    "The only remaining audit finding is the pre-existing 23 enabled database-only extra documents, outside this bounded update.",
+    "No Portable Runtime, Live Runtime, Current package, Skill, Agent, remote provider, collection deletion, source deletion, enable action, or disable action was changed."
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": "paishu/assisted-source-fallback/v1",
+  "test_kind": "assisted_source_fallback",
+  "blind_test": false,
+  "status": "prepared_for_independent_review",
+  "selection_bias": "The original expected source IDs are provided; result only verifies manual fallback usefulness and cannot estimate service recall or general retrieval accuracy.",
+  "source_case_files": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/RETRIEVAL_USABILITY_OFFLINE_CASES__20260930.json",
+      "sha256": "964354ec8d2e5f8fc354c542fa85192cab05b10e74461f84ddbcf9c9f55927a3"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/LEXICAL_CROSS_TOPIC_CASES__20260930.json",
+      "sha256": "8b47738fe1cd8249c34b81ec39a9999cea7b06152a9337bbed9337c6b90e00a0"
+    }
+  ],
+  "historical_failure_evidence": [
+    "ECOM02_RESIDUAL_DIAGNOSIS__20260930.json",
+    "FULL_LIBRARY_FINAL_CLOSEOUT__20260930.json"
+  ],
+  "cases": [
+    {
+      "case_id": "ECOM-02",
+      "evaluation_kind": "assisted_source_fallback",
+      "blind_test": false,
+      "source_selection": "Known frozen expected ID used to manually locate current canonical active/internal Markdown; not query-only retrieval.",
+      "query": "一个品类已经成熟，我们刚推出的新产品和SKU能直接按成熟阶段管理吗？",
+      "expected_knowledge_ids": [
+        "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E"
+      ],
+      "original_retrieval_insufficiency": "冻结原题top5未命中指定事实卡，旧只读诊断中首个期望块排名27；相关结果不能代替该固定标签和完整阶段边界。",
+      "original_labels_unchanged": true,
+      "source_status": "active",
+      "access_tier": "internal",
+      "source_date": "2026-07-29",
+      "verification_state": {
+        "freshness_status": "current",
+        "last_verified_at": "2026-09-21"
+      },
+      "citations": [
+        {
+          "citation_id": "S1",
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "absolute_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "document_sha256": "753f14d9321fc0006ef048ddf22b182aeb0a3cc8945250ae81ec2ac0e2cf8008",
+          "line_start": 66,
+          "line_end": 78,
+          "excerpt": "- `lifecycle_scope`：【待补充；地区、人群、平台、时间窗】\n- `category_stage_assumption`：【待审核；L0-L6】\n- `product_stage_assumption`：【待审核；L0-L6】\n- `sku_stage`：【待审核；draft/test_sale/scale/stable/harvest/clearance/inactive】\n- `stage_evidence_level`：【E0/E1/E2/E3/E4；当前默认 E0】\n- `stage_evidence_refs`：【待补充】\n- `predecessor_refs` / `successor_refs`：【待补充】\n- `substitution_risk`：【待补充】\n- `iteration_trigger`：【待补充】\n- `launch_gate` / `scale_gate` / `sunset_gate`：【待补充】\n- `next_lifecycle_review_at`：【待补充】\n\n不得从品类阶段自动推导产品或 SKU 阶段；没有真实来源时阶段只可标记为假设。",
+          "excerpt_sha256": "e5980a66d9e1e5b7621b81615fe6e40961a958311462bf239ff597c385a2d112"
+        }
+      ],
+      "supported_propositions": [
+        {
+          "claim": "品类成熟不能自动推导产品或SKU成熟",
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "line_start": 78,
+          "line_end": 78
+        },
+        {
+          "claim": "品类、产品、SKU阶段分别作为待审核假设记录",
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "line_start": 67,
+          "line_end": 69
+        },
+        {
+          "claim": "未获真实来源时不作确定阶段，当前模板证据等级默认E0、引用待补",
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "line_start": 70,
+          "line_end": 78
+        },
+        {
+          "claim": "阶段判断需记录地区、人群、平台和时间窗",
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "line_start": 66,
+          "line_end": 66
+        }
+      ],
+      "remaining_evidence_gaps": [
+        "该新产品与SKU真实阶段所需业务证据尚未提供；不能替用户判断实际属于哪一阶段。"
+      ],
+      "new_answer": "不能直接按成熟阶段管理。模板明确禁止从品类阶段自动推导产品或SKU阶段；没有真实来源时只能记为阶段假设。[S1]应分别登记品类、产品与SKU的待审核阶段，写清地区、人群、平台和时间窗；当前模板证据等级默认E0，证据引用待补。现有材料只支持判断规则，不能确定你这款新品的真实阶段。[S1]",
+      "cited_ids": [
+        "S1"
+      ],
+      "service_recall_fixed": false
+    },
+    {
+      "case_id": "CROSS-03",
+      "evaluation_kind": "assisted_source_fallback",
+      "blind_test": false,
+      "source_selection": "Known frozen expected ID used to manually locate current canonical active/internal Markdown; not query-only retrieval.",
+      "query": "经营复盘哪些事情每周看，哪些每月或每季看，什么时候要临时加一次复核？",
+      "expected_knowledge_ids": [
+        "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-10-REVIEW-CADENCE-AND-DECISION-GATES-A94CA7FE3D17"
+      ],
+      "original_retrieval_insufficiency": "冻结CROSS-03期望文档未进top5，原有块只能提供部分周/月/季度关注，触发式额外复核规则未获支持。",
+      "original_labels_unchanged": true,
+      "source_status": "active",
+      "access_tier": "internal",
+      "source_date": "2026-07-29",
+      "verification_state": {
+        "freshness_status": "current",
+        "last_verified_at": "2026-09-20"
+      },
+      "citations": [
+        {
+          "citation_id": "S1",
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "absolute_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "document_sha256": "02d2ad0fff62d9a60f56b56cd59ea766e3c86ffa7d0a66e04abb975b6b4ef290",
+          "line_start": 58,
+          "line_end": 61,
+          "excerpt": "- 周度：SKU、库存、转化、履约、售后和实验异常。\n- 月度：产品线、渠道角色、贡献毛利、客户迁移和资源分配。\n- 季度：品类、产业链、产品代际、组合与组织能力。\n- 触发式：重大政策、技术、供应、质量、平台规则、竞争或客户行为变化。",
+          "excerpt_sha256": "d29bfbe9bfdf1a7421c85b9846e09318a458b74b50c079cedb675ee6765f7a85"
+        },
+        {
+          "citation_id": "S2",
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "absolute_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "document_sha256": "02d2ad0fff62d9a60f56b56cd59ea766e3c86ffa7d0a66e04abb975b6b4ef290",
+          "line_start": 65,
+          "line_end": 73,
+          "excerpt": "1. 冻结对象、范围、时间和来源。\n2. 读取上次阶段、决策和未决问题。\n3. 收集八维信号及相反证据。\n4. 判断阶段是否变化，登记置信度。\n5. 判断是否出现迭代、替代、淘汰、融合或重组事件。\n6. 通过 G0-G10 决策门。\n7. 更新组合桶、资源和 owner。\n8. 写明最小动作、护栏、停止条件和下次复核。\n9. 将新知识回流 FAQ、SOP、案例、指标和产品卡。",
+          "excerpt_sha256": "815d8b092dd6f8ba729770b1db3452276795dd7f8902e581468492f520d6aa80"
+        }
+      ],
+      "supported_propositions": [
+        {
+          "claim": "周度看SKU、库存、转化、履约、售后和实验异常",
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "line_start": 58,
+          "line_end": 58
+        },
+        {
+          "claim": "月度看产品线、渠道角色、贡献毛利、客户迁移和资源分配",
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "line_start": 59,
+          "line_end": 59
+        },
+        {
+          "claim": "季度看品类、产业链、产品代际、组合与组织能力",
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "line_start": 60,
+          "line_end": 60
+        },
+        {
+          "claim": "重大政策、技术、供应、质量、平台规则、竞争或客户行为变化触发复核",
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "line_start": 61,
+          "line_end": 61
+        }
+      ],
+      "remaining_evidence_gaps": [
+        "无需补充其他来源即可回答通用复核节奏；当前企业对象、责任人、具体日历及真实触发事件未提供，不能伪称已经发生。"
+      ],
+      "new_answer": "周度看SKU、库存、转化、履约、售后和实验异常；月度看产品线、渠道角色、贡献毛利、客户迁移和资源分配；季度看品类、产业链、产品代际、组合与组织能力。[S1]重大政策、技术、供应、质量、平台规则、竞争或客户行为变化应触发专项复核。[S1]每次还需明确对象范围、来源、最小动作、护栏和下次复核。[S2]",
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "service_recall_fixed": false
+    },
+    {
+      "case_id": "CROSS-06",
+      "evaluation_kind": "assisted_source_fallback",
+      "blind_test": false,
+      "source_selection": "Known frozen expected ID used to manually locate current canonical active/internal Markdown; not query-only retrieval.",
+      "query": "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+      "expected_knowledge_ids": [
+        "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-02-CODE-WORKFLOW-SOP-52758F7CE847"
+      ],
+      "original_retrieval_insufficiency": "冻结CROSS-06期望文档未进top5，原块支持缺来源不编造和冲突保留，但无来源推断的一般待审核规则仅partial。",
+      "original_labels_unchanged": true,
+      "source_status": "active",
+      "access_tier": "internal",
+      "source_date": "null",
+      "verification_state": {
+        "freshness_status": "current",
+        "last_verified_at": "2026-09-23"
+      },
+      "citations": [
+        {
+          "citation_id": "S1",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "absolute_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "document_sha256": "ff9ec996edd697828b8d8018aa35de2fd072c26683d62215d53cbb4b29dfbcb7",
+          "line_start": 64,
+          "line_end": 71,
+          "excerpt": "  1. Capture 捕捉：只保存对未来输出有用的信息，并记录 `source_ref`。\n     - 检查点：每条来源都有路径或 URL；没有来源的推断标【待审核】。\n  2. Organize 组织：按行动位置决定落点。\n     - 检查点：项目内正式知识进入 `knowledge-retrieval/`；个人复习笔记进入 Obsidian；runtime 行为进入 Portable 需另走授权。\n  3. Distill 蒸馏：把长材料压缩为概念卡、流程卡、术语表、RAG 问答卡和治理说明。\n     - 检查点：每条知识自包含，有元数据、标签、状态和适用边界。\n  4. Express 表达：把知识用于文章、报告、方案、SOP、课程、Agent/Skill 工作流或检索系统。\n     - 检查点：输出前回读源资产；公开使用前做事实和版权核验。",
+          "excerpt_sha256": "f8af1ffa1aa7e93275924a21fd9dbe1395c32a7f24007011f1c787a9118b1140"
+        },
+        {
+          "citation_id": "S2",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "absolute_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "document_sha256": "ff9ec996edd697828b8d8018aa35de2fd072c26683d62215d53cbb4b29dfbcb7",
+          "line_start": 79,
+          "line_end": 82,
+          "excerpt": "- 异常处理：\n  - 来源缺失：标【待补充】，不得编造。\n  - 来源冲突：并列保留，标【待审核：来源冲突】。\n  - 版权风险：只保留短引或转述；不保存长段原文。",
+          "excerpt_sha256": "5be4aa4868a1eab77ab530138c9624e3055483927dbe338e4d63f7b2a9324ba0"
+        }
+      ],
+      "supported_propositions": [
+        {
+          "claim": "每条来源记录路径或URL及source_ref",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "line_start": 64,
+          "line_end": 65
+        },
+        {
+          "claim": "没有来源的推断标待审核",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "line_start": 65,
+          "line_end": 65
+        },
+        {
+          "claim": "来源缺失标待补充，不得编造",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "line_start": 80,
+          "line_end": 80
+        },
+        {
+          "claim": "来源冲突并列保留，标待审核：来源冲突",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "line_start": 81,
+          "line_end": 81
+        },
+        {
+          "claim": "输出前回读来源，公开使用前核验事实与版权",
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "line_start": 71,
+          "line_end": 71
+        }
+      ],
+      "remaining_evidence_gaps": [
+        "两份具体冲突资料及原始依据未提交，无法判定哪份正确或补全缺失事实；回源仅确认处理规则。"
+      ],
+      "new_answer": "两份来源冲突时应并列保留，并标“待审核：来源冲突”；原始依据缺失应标“待补充”，不得让AI编造补齐。[S2]每条来源要记录路径或URL及source_ref；没有来源的推断另标“待审核”，不能写成已核验事实。输出前回读来源，公开使用前核验事实与版权。现有证据未给出两份具体材料，因此不能裁定哪份正确。[S1]",
+      "cited_ids": [
+        "S2",
+        "S1"
+      ],
+      "service_recall_fixed": false
+    }
+  ],
+  "writes": {
+    "temporary_deliverable_only": true,
+    "service": 0,
+    "index": 0,
+    "database": 0,
+    "canonical_markdown": 0
+  },
+  "network_calls": 0,
+  "provider_calls": 0,
+  "online_recall_fix_claim": false
+}

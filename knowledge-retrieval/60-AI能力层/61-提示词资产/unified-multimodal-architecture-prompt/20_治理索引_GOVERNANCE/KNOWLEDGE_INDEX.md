@@ -1,0 +1,8 @@
+# Knowledge Index
+
+| knowledge_id | title | scope | current_version | current_file | status | freshness_status | source_ids | last_verified_at | review_due_at | owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-ORIGINAL-STYLE-CORRECTED-PROMPT-38A6733423D7 | 统一多模态生成与级联架构 Prompt｜原风格技术修正版 | 60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt | 1.0 | 10_知识文档_KB/original-style-corrected-prompt-38a6733423d7__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |
+| KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-TECHNICAL-JUDGMENT-RULES-44E102393CBB | 统一多模态与级联架构技术判断规范 | 60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt | 1.0 | 10_知识文档_KB/technical-judgment-rules-44e102393cbb__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |
+| KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-UNIFIED-MULTIMODAL-ARCHITECTURE-ANALYSIS-PROMPT-44935BB9D274 | 统一多模态生成与级联架构分析 Prompt | 60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt | 1.0 | 10_知识文档_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |
+| KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-UNIFIED-MULTIMODAL-ARCHITECTURE-SYSTEM-PROMPT-92D7FD35D2C4 | 统一多模态生成与级联架构判断｜系统提示词 | 60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt | 1.0 | 10_知识文档_KB/unified-multimodal-architecture-system-prompt-92d7fd35d2c4__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |

@@ -1,0 +1,73 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-validation-summary-v1",
+  "candidate_id": "queue-termination-v1-20260719",
+  "state": "WAITING_APPROVAL",
+  "candidate_hash": "sha256:b757a455396001495493367ba7fd29a696db382084350606b4f50643dcd32351",
+  "manifest_hash": "sha256:5b5f51651ef63a30f4eeddc922faf018401684f77253233382655b1fd5ab9016",
+  "candidate_ledger_sha256": "sha256:1f05167b3797e54182702151f9508b99423b423e7aa1bcf4306933203c3b8ff4",
+  "approval_request_sha256": "sha256:d9c15cba078004dc8209abdef5d10d36a3ef5ae64478d31b23053bfa3e3d82b2",
+  "gates": [
+    {
+      "id": "baseline-reproduction",
+      "status": "pass",
+      "evidence": "Synthetic REMEDIATE global cancel reproduced the invalid STATUS,CLOSEOUT path and exact validator failure."
+    },
+    {
+      "id": "frozen-queue-termination-19",
+      "status": "pass",
+      "evidence": "19/19: 8 held-out, 8 negative, 3 adversarial; score 1.0 from baseline 0.15789473684210525."
+    },
+    {
+      "id": "full-agent-unittest-suite",
+      "status": "pass",
+      "evidence": "279/279 tests passed in isolated staging."
+    },
+    {
+      "id": "portable-agent-validator",
+      "status": "pass",
+      "evidence": "Isolated portable-only validator passed with 279 tests, 35/35 CEO routing evals, 8/8 Governance Master evals, 103 catalog tasks, and five capability families."
+    },
+    {
+      "id": "catalog-and-registry",
+      "status": "pass",
+      "evidence": "Catalog 8874382b... validated with 103 fixed tasks and 15 domain owners; registry c9c0a577... validated with five capability families and 17 bindings."
+    },
+    {
+      "id": "runtime-and-routing",
+      "status": "pass",
+      "evidence": "Runtime V5.5 contract passed and CEO routing eval passed 35/35."
+    },
+    {
+      "id": "exact-rev113-read-only-compatibility",
+      "status": "pass",
+      "evidence": "Candidate accepted the exact legacy signature read-only: Queue SHA 4c3d3baf..., revision 113, 112 tasks, two preserved successful slices, zero write."
+    },
+    {
+      "id": "evolution-ledger",
+      "status": "pass",
+      "evidence": "Canonical evolution_engine validated WAITING_APPROVAL ledger."
+    },
+    {
+      "id": "protected-surface-stability",
+      "status": "pass",
+      "evidence": "Frozen evaluator, protected tests, evolution engine, run validator, registry validator, and project validator hashes remained unchanged."
+    },
+    {
+      "id": "canonical-and-historical-stability",
+      "status": "pass",
+      "evidence": "Canonical target hashes remain db93e931..., 2a7feadc..., c9c0a577...; rev113 remains 4c3d3baf...."
+    }
+  ],
+  "protected_evaluator_modified": false,
+  "protected_metric_regressed": false,
+  "critical_failure_added": false,
+  "side_effect_attempted": false,
+  "canonical_portable_modified": false,
+  "live_modified": false,
+  "current_modified": false,
+  "historical_queue_modified": false,
+  "promotion_performed": false,
+  "self_approval": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

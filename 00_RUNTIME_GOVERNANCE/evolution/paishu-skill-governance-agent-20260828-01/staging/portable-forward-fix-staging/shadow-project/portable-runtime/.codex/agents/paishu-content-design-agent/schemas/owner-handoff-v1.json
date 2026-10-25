@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-design-agent/schemas/owner-handoff-v1.json",
+  "title": "paishu-content-design-agent/owner-handoff-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "handoff_id", "from_owner", "to_owner", "handoff_type", "input_digest", "expected_artifacts", "status"],
+  "properties": {
+    "schema_version": {"const": "paishu-content-design-agent/owner-handoff-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "handoff_id": {"type": "string", "minLength": 1},
+    "from_owner": {"const": "paishu-content-design-agent"},
+    "to_owner": {"type": "string", "enum": ["content_owner", "multimedia_owner", "office_owner", "design_owner", "information_owner", "provider_owner", "host"]},
+    "handoff_type": {"type": "string", "enum": ["writing", "image_brief", "office_file", "evidence_check", "design_review", "provider_action", "host_redirect"]},
+    "input_digest": {"type": "string", "minLength": 1},
+    "expected_artifacts": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "status": {"type": "string", "enum": ["ready", "sent", "returned", "waiting_input", "blocked", "manual_check"]},
+    "constraints": {"type": "array", "items": {"type": "string"}}
+  }
+}

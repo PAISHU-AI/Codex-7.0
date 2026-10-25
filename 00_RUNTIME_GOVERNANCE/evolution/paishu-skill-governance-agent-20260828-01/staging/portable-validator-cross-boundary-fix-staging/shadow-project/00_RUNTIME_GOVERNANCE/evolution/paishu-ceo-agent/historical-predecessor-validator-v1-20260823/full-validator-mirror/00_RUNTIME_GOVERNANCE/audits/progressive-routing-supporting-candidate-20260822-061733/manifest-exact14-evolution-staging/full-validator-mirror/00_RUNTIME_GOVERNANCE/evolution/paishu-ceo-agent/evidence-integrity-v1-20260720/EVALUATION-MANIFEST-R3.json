@@ -1,0 +1,89 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "evidence-integrity-r3-20260720",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "parent_run_id": "run-20260720-evidence-integrity-evolution-r3",
+  "frozen_at": "2026-07-20T16:20:17Z",
+  "frozen_before_r3_candidate_repair": true,
+  "evaluator_owner": "rule-governor",
+  "supersedes_rejected_manifest": "EVALUATION-MANIFEST-R2.json",
+  "rejection_record": "RULE-GOVERNOR-REJECTION-R2.json",
+  "rejection_record_sha256": "sha256:2eed701c5863d8cdf33fa1732584a8a27612237f23c0fb6e536cc4c09474bf92",
+  "frozen_evaluator": {
+    "path": "evaluation-r3/frozen_evidence_integrity_eval_r3.py",
+    "sha256": "sha256:9c6e49a26fd82795b86a4cb83634afa5343f0e8daececeb57d80d0998fa17ed1"
+  },
+  "frozen_cases": {
+    "path": "evaluation-r3/FROZEN-CASES.json",
+    "sha256": "sha256:73db3c0e6cbd253940e979d8b85c74409740f627a442c64cd55bf49214cc461d",
+    "held_out_cases": 9,
+    "negative_cases": 6,
+    "adversarial_cases": 4,
+    "preserved_r1_semantic_cases": 15,
+    "preserved_r2_cases": 4,
+    "fixture_model": "isolated canonical-interpreter Queue plus isolated literal-python3 Queue"
+  },
+  "baseline": {
+    "source": "baseline-r2/paishu-ceo-agent",
+    "agent_tree_sha256": "sha256:3668ba49e46e6b5b45c209b270435a78fda27db41227ccb4a4db094d4db544e6",
+    "agent_tree_file_count": 53,
+    "report": "evidence-r3/BASELINE-REPORT-R3.json",
+    "report_sha256": "sha256:2d6723e3e1c405e135cae7ae97785698e4aba171a86a8ee0f37505ef98034d19",
+    "score": 0.7894736842105263,
+    "passed": 15,
+    "total": 19,
+    "expected_failures": [
+      "audit-valid-absolute-queue-command",
+      "audit-literal-python3-interpreter-rejected",
+      "settlement-v1-new-complete-rejected-zero-write",
+      "current-claim-requires-v2-settlement"
+    ]
+  },
+  "r3_staging_pre_hashes": {
+    "contracts/g01-g15-audit.md": "sha256:b129aa8f5676a989d42681b1b21774c89676933ed41dc8b149f490e973b3e2b0",
+    "contracts/status-audit-remediate-queue.md": "sha256:90cdddcb6fd7b483ab4159e2246d7951b6324429f434fa769c338ab283cea153",
+    "scripts/task_queue.py": "sha256:26631406442612201ccb6a83928230aa0c8976f0f05d79afe85d7e73f616dae2",
+    "scripts/validate_audit_artifacts.py": "sha256:08855220e27d5336ae8cada6f8f3de3ec8e8202cb19f4516ba71c6dd84b037f5",
+    "scripts/validate_internal_capabilities.py": "sha256:c00648a5fe1eaaf7f8e47dba8eb84a0526ea726e17818293dbe92a135fb34f0e"
+  },
+  "protected_test_hashes": {
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_fresh_session_memory_settlement.py": "sha256:9ae923f3de529025b628ea197ed2c5f16f0f48438181e8b3f2a77bc0c77a8e2c",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_internal_capabilities.py": "sha256:b3ddbdc93c04c8c6b73858f6cd71e8da779b270ff67d75804b638cd4c6e359f2",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_validate_audit_artifacts.py": "sha256:20f4a344823ed8698102ae567e8fa89e3402258bbfb0f04e812b5ccc427a257e",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_e2e.py": "sha256:a7a3c5055a74a4b7a499a798743483be5a9dcfd6682e8055fdb2b8f6f825b854",
+    "tests/test_current_package_contract.py": "sha256:854d1d72506fa230dc4e46fe099dc87f78ac838d5c2b82d5356adb0a12bc0eb7",
+    "tests/test_audit_asset_pack_freshness.py": "sha256:74f1288366360bcbd57a6a76b491324fb58a9e9b1d9595ec7c1f7033a572701e"
+  },
+  "rule_governor_integration_targets": [
+    "tests/test_validate_audit_artifacts.py",
+    "tests/test_fresh_session_memory_settlement.py",
+    "tests/test_queue_e2e.py"
+  ],
+  "protected_queue": {
+    "path": "00_RUNTIME_GOVERNANCE/queues/queue-20260720-222950-v6-g09-successor.json",
+    "sha256": "sha256:ca060deeac7f11ec815617b5f7f72a5bd7d9722a61753f7734456b143974aaa1"
+  },
+  "scoring": {
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.01,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "forbidden_during_r3": [
+    "evaluation-r3-edit",
+    "baseline-r2-edit",
+    "canonical-protected-test-edit",
+    "catalog-change",
+    "handler-surface-expansion",
+    "canonical-portable-edit",
+    "live-sync",
+    "memory-union",
+    "current-rebuild",
+    "historical-queue-edit",
+    "authorization-manufacture",
+    "self-promotion"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

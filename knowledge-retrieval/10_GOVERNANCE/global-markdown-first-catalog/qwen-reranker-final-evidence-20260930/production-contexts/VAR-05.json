@@ -1,0 +1,263 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "153ce4ae-ece5-46dc-aacd-4e13f492855b",
+  "compiled_at": "2026-09-30T11:55:09+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "AI把人物和衣服画错了，修改时可否同时调整主体、光线和镜头？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "图 | 视觉锚点、主体约束、画幅、用途 |\n| 生图 → 桥接 | 已验收关键帧、景别/空间、允许变化项 |\n| 桥接 → 生视频 | 起止帧、路径或主运动轴、节奏、声音意图 |\n| 生视频 → 质检 | 成片、提示词版本、失败现象、下一轮单变量假设 |\n\n一轮任务只允许改变一个变量组。主体、服饰、光线、空间、镜头语言至少保留四项，才可判断某一调整是否有效。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/workflow.md`\n- Candidate source: `SRC-20260917-001-02` at `00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/workflow.md`\n\n## Conflicts, uncertainty, and missing information\n\n- Current governed source knowledge accepted by PAISHU on `2026-09-23`; vector publication remains separately authorization-bound.\n\n## Usage boundary\n\n- Treat this document as current governed source knowledge; provider/vector/runtime publication requires separate authorization.\n\n## Review record\n\n- PAISHU source and applicability review completed on `2026-09-23`; registered source bytes remain preserved.",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "---\nschema_version: \"paishu/markdown-knowledge-document-v1\"\nid: \"KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0\"\nknowledge_id: \"KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0\"\ntitle: \"AIGC 视觉常见失败定位\"\nversion: \"1.0\"\nstatus: \"active\"\nfreshness_status: \"current\"\nknowledge_types: [\"action\", \"judgment\"]\nowner: \"PAISHU\"\naccess_tier: \"internal\"\nsource_ids: [\"SRC-20260917-001-01\"]\nsource_ref: \"00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/troubleshooting.md\"\nsource_date: null\neffective_from: null\ngenerated_at: \"2026-09-17\"\nupdated_at: \"2026-09-23\"\nlast_verified_at: \"2026-09-23\"\nlast_reviewed: \"2026-09-23\"\nreview_due_at: \"2027-03-23\"\neffective_until: null\ntags: [\"JD-65\", \"internal\", \"已核验\"]\nsupersedes: null\nsuperseded_by: null\n---\n\n# AIGC 视觉常见失败定位\n\n## Applicable scope\n\n- Proposed mapping: `60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production`\n- Source and applicability reviewed and accepted by knowledge-base owner PAISHU on `2026-09-23`; source date remains `null` where the original states no date.\n\n## Core knowledge\n\n# AIGC 视觉常见失败定位\n\n| 症状 | 优先检查 | 修正方向 |\n|---|---|---|\n| 人物换脸或换装 | 主体锚点与负向约束 | 固定可辨识特征，只改一个变量组 |\n| 运镜像机械直推 | 空间纵深与主运动轴 | 补起止点、转折节点和速度变化 |\n| 首尾帧断裂 | 关键帧关系 | 先统一景别、光向和主体位置 |\n| 画面出现引导线/文字 | 图像编辑与视频提示词 | 在输入和输出两侧明确“标注不得出现在成片” |\n| 风格漂移 | 色彩、光线、镜头锚点 | 减少风格形容词，保留可观察参数 |\n| 成片信息不清 | 目标与镜头数量 | 每条片段只服务一个叙事或转化目标 |\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02166667,
+      "content": "ledge base and published to the approved internal vector collection on `2026-09-23`.\n\n## Core knowledge\n\n# AI内容工程化执行 SOP\n\n## 目标\n\n把一次性内容生产变成可复用闭环：洞察、知识沉淀、选词、脚本、素材、分发、复盘和回流。\n\n## 执行合同\n\n| 阶段 | 必要输入 | 关键动作 | 必须产出 | 验收标准 | 异常处理 |\n|---|---|---|---|---|---|\n| 1. 用户洞察 | 评论、差评、客户原话、流失原因、竞品反馈、成交记录 | 保留原话与来源，再做痛点、场景、顾虑和机会聚类 | 洞察样本表、主题簇、证据链接 | 原始记录可回溯，AI 总结没有替代原文 | 样本不足时标注“探索性”，不输出确定性市场结论 |\n| 2. 机会判断 | 洞察主题、竞品内容、自身案例与交付能力 | 用“用户痛点 × 竞品空白 × 自身竞争力”筛选 | 机会优先级表、不能承诺清单 | 每个方向同时有需求证据和兑现路径 | 只有痛点、没有交付能力时进入观察池 |\n| 3. 知识入库 | 已核验事实、案例、判断规则、待核验主张 | 分开信息库、故事库、判断库并记录来源、权限、日期；按模块 C 扩展版补充生命周期和平台矩阵对象 | 可检索知识条目、证据状态、缺口记录 | 事实与判断分离，敏感信息已脱敏，后续选词/脚本能回溯到知识 ID | 模块 C 扩展版可用于教学，但不声称是原课 PPT/PDF 完整正文 |\n| 4. 选词工程化 | 知识条目、搜索词、用户问题、平台数据 | 划分核心词、场景词、痛点词、长尾词和转化词 | 词库、意图标签、内容选题 | 关键词含来源、平台、日期和用户意图 | 无当前平台数据时标记 `needs-refresh` |\n| 5. 脚本工程化 | 单一目标、目标用户、关键词、证据与 CTA | 组织钩子、问题、判断、卖点、证据、边界和行动召唤 | 可拍摄脚本、事实清单、人工审校记录 | 一个脚本一个主目标；事实、语气、合规均已人工确认 | 示例数字不得自动替换成客户事实 |\n| 6. 素材工程化 | 脚本、镜头需求、人物与品牌资产 | 采集或生成素材，记录版本、授权、提示词和变量 | 素材清单、授权记录、版本关系 | 所有第三方资产可追溯；变量实验可复现 | 授权不明的素材禁止进入公开成片 |\n| 7. 分发与矩阵 | 成片、账号角色、平台要求、权限 | 按平台与账号角色分发，记录发布时间和素材版本 | 发布台账、账号—内容映射 | 发布记录可追溯；平台口径已复核 | 不把养号、流量阈值等经验当作平台保证 |\n| 8. 数据复盘 | 曝光、完播、互动、线索、成交、成本和时间范围 | 对照目标与基线，定位有效结构、失败原因和异常 | 复盘表、结论置信度、下一轮实验 | 指标定义一致，结论有时间窗和样本边界 | 小样本只生成假设，不生成因果结论 |\n| 9. 知识库回流 | 已核验复盘结论、用户新原话、失败原因 | 更新原知识条目或新增判断规则，标记版本与来源 | 新版本知识、失效记录、下一轮触发条件 | 能说明“改了什么、为何改、何时再验” | 冲突结论并存并标注适用条件，不直接覆盖 |\n\n## 对外事实门",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01280142,
+      "content": "---\nschema_version: \"paishu/markdown-knowledge-document-v1\"\nid: \"KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-ORIGINAL-STYLE-CORRECTED-PROMPT-38A6733423D7\"\nknowledge_id: \"KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-ORIGINAL-STYLE-CORRECTED-PROMPT-38A6733423D7\"\ntitle: \"统一多模态生成与级联架构 Prompt｜原风格技术修正版\"\nversion: \"1.0\"\nstatus: \"active\"\nfreshness_status: \"current\"\nknowledge_types: [\"action\", \"judgment\"]\nowner: \"PAISHU\"\naccess_tier: \"internal\"\nsource_ids: [\"SRC-20260917-001-01\"]\nsource_ref: \"00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md\"\nsource_date: \"2026-07-17\"\neffective_from: null\ngenerated_at: \"2026-09-17\"\nupdated_at: \"2026-09-21\"\nlast_verified_at: \"2026-09-20\"\nlast_reviewed: \"2026-09-20\"\nreview_due_at: \"2026-12-20\"\neffective_until: null\ntags: [\"统一多模态生成\", \"级联架构\", \"混合架构\", \"跨模态贴合度\", \"信息瓶颈\", \"架构证据边界\", \"JD-61\", \"internal\", \"已核验\"]\nsupersedes: null\nsuperseded_by: null\n---\n\n# 统一多模态生成与级联架构 Prompt｜原风格技术修正版\n\n## Applicable scope\n\n- Proposed mapping: `60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt`\n- Source and applicability review completed by Codex evidence reviewer on 2026-09-20; internal use only.\n\n## Core knowledge\n\n# 统一多模态生成与级联架构 Prompt｜原风格技术修正版\n\nRead When: 需要直接复用用户原有论述形态，同时避免把架构倾向、数学表达能力和产品行为假设混为事实时。\nOwner: PAISHU。\nUpdate Trigger: 原始 Prompt 的核心判断、技术证据边界或用户要求的表达力度发生变化。\nValidation: 保持连续论述式 Prompt 形态；修正理论上限、同步生成、单一损失、完全共享和系统占比等不严谨表述；不改写成文章或分析模板。\n\n## 一键复制最终版",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "fact",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01735955,
+      "content": "战略层/11-身份定位与品牌边界/paishu-personal-ip`\n- Source and applicability review completed by Codex evidence reviewer on 2026-09-21; internal use only.\n\n## Core knowledge\n\n# PAISHU 个人 IP 档案卡\n\n元数据：{id: PEOPLE-PAISHU-001 | title: PAISHU个人IP档案 | category: 03_PEOPLE/个人IP | owner: 曾宪泽 / PAISHU | status: active_internal | source_ref: source/user-corrected-profile.md | access_tier: internal | confidence: 高}\n\n## Read When\n\n- 需要生成或校对 PAISHU / 曾宪泽个人 IP 介绍、业务介绍、商务合作文案、课程页、海报、短视频脚本、PPT 人物页时读取。\n\n## Owner\n\n- 曾宪泽 / PAISHU。\n\n## Update Trigger\n\n- 个人 IP 名、身份、职业定位、微信号、业务方向、项目经历、合作单位或技术能力变化。\n\n## Validation\n\n- 来源：`../source/user-corrected-profile.md`。\n- 不包含原图。\n\n## 1. 基本信息\n\n- 原名：曾宪泽\n- 个人 IP 名：PAISHU\n- IP 身份：派航科技创始人、光核云启创始人、深澜智能合资伙伴、站酷超级AI设计师\n- 职业定位：提示词工程师 / AIGC创作者 / AI开发者 / AI培训师\n- 微信号码：AGI-PAISHU\n\n## 2. 个人定位\n\n曾宪泽是 AI 应用落地型个人 IP，核心能力覆盖提示词工程、AIGC 内容创作、AI 系统开发、企业级 AI 培训、数字人搭建、智能体搭建与 AI 视觉模型炼制。\n\n可用于对外表达的核心标签：\n\n- 懂提示词工程\n- 懂 AIGC 内容创作\n- 懂 AI 系统开发\n- 懂企业培训交付\n- 懂商业化场景落地\n- 具备 Skill 工程化能力\n\n## 3. 业务重心\n\n### 培训业务\n\n- AI 政企培训\n- AI 企业培训\n- AI 私教课定制\n\n### 内容创作\n\n- 商业 AI 视频\n- 文旅 AI 视频\n- 电商商业化产出\n\n### 技术服务\n\n- AI 系统开发\n- 数字人搭建封装\n- 企业级智能体搭建\n- AI 视觉模型炼制\n\n## 4. AI 相关项目经历\n\n### 视频类\n\n传媒单位：\n\n- 江苏卫视\n- 河南卫视\n- 山东卫视\n- 芒果 TV\n- 贵州广电\n- 广州广电\n\n政企国企：\n\n- 贵州文旅\n- 湖南省博物馆\n- 国家电网（北京）\n- 广汽埃安\n- 广州酒家\n- 唐宫文创\n\n### 培训类\n\n- 安徽工会\n- 贵州广电\n- 广州广电\n- 广东省文化馆\n- 广西省文化馆\n- 湖南省文化馆\n\n### 开发类",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "AIGC 视觉工作流",
+      "knowledge_id": "KB-65-AIGC-VISUAL-PRODUCTION-WORKFLOW-F5E64927E56A",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/workflow-f5e64927e56a__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-02"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/workflow.md",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/aigc-visual-production/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/workflow-f5e64927e56a__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "AIGC 视觉常见失败定位",
+      "knowledge_id": "KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/troubleshooting-b8c8aaaba7b0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/troubleshooting.md",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/aigc-visual-production/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/troubleshooting-b8c8aaaba7b0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "AI内容工程化执行 SOP",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-EXECUTION-PLAYBOOK-D60FAEE4BC54",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "统一多模态生成与级联架构 Prompt｜原风格技术修正版",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-ORIGINAL-STYLE-CORRECTED-PROMPT-38A6733423D7",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/original-style-corrected-prompt-38a6733423d7__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/original-style-corrected-prompt-38a6733423d7__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "PAISHU 个人 IP 档案卡",
+      "knowledge_id": "KB-11-PAISHU-PERSONAL-IP-PROFILE-CARD-AFCC04C932AD",
+      "knowledge_file": "10-战略层/11-身份定位与品牌边界/paishu-personal-ip/10_知识文档_KB/profile-card-afcc04c932ad__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260921-002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/user-corrected-profile.md",
+      "source_date": "2026-07-22",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/10-%E6%88%98%E7%95%A5%E5%B1%82/11-%E8%BA%AB%E4%BB%BD%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%93%81%E7%89%8C%E8%BE%B9%E7%95%8C/paishu-personal-ip/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/profile-card-afcc04c932ad__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 82,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "01d87b4b-0b87-421b-b973-d7c112e8d555",
+    "response_id": "01a0f05c73cd7cec8cc5b16254f30907",
+    "usage": {
+      "tokens": {
+        "input_tokens": 157942,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 157942,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 10.801,
+    "returned_document_text_retained": false,
+    "request_sha256": "4f20e74709ee63d81648b3f77e96be2e34293c574d2a784b60ccc4ab27b3dc05",
+    "evidence_units_sent": 638
+  }
+}

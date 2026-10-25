@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深澜智能内容工程化与知识沉淀闭环重整版</title>
+  <style>
+    :root {
+      --paper: #f7f8f5;
+      --surface: #ffffff;
+      --surface-2: #eef3ef;
+      --ink: #171b1f;
+      --muted: #5f6770;
+      --soft: #8a949e;
+      --line: #dce3df;
+      --deep: #132224;
+      --teal: #007f79;
+      --green: #4a7c59;
+      --brass: #9b7627;
+      --signal: #e7c14c;
+      --red: #a03a4a;
+      --blue: #355c7d;
+      --shadow: 0 18px 60px rgba(19, 34, 36, .10);
+      --r: 8px;
+      --safe-x: 22mm;
+      --safe-y: 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #dde3df;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(0, 127, 121, .07), transparent 38%),
+        linear-gradient(180deg, #eef2ee, #dfe6e2);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      letter-spacing: 0;
+    }
+
+    .screen-shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 28px auto 60px;
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .side {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      background: var(--deep);
+      color: #eef6f2;
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+      min-height: 560px;
+    }
+
+    .side .brand {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .side .meta {
+      color: rgba(238, 246, 242, .72);
+      font-size: 12px;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255, 255, 255, .15);
+      padding-top: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toc {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .toc a {
+      color: #eef6f2;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      line-height: 1.35;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .toc a:hover {
+      background: rgba(255, 255, 255, .11);
+    }
+
+    .doc {
+      background: var(--paper);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 600px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(231, 193, 76, .30), transparent 24%),
+        linear-gradient(135deg, #102224 0%, #193234 56%, #eef1e8 56%, #f7f8f5 100%);
+      color: white;
+      padding: 54px 58px 44px;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      color: var(--signal);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      text-wrap: pretty;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.02;
+      font-weight: 900;
+      max-width: 740px;
+    }
+
+    .hero .lead {
+      margin: 28px 0 0;
+      color: rgba(255, 255, 255, .84);
+      font-size: 18px;
+      max-width: 660px;
+    }
+
+    .source-lock {
+      color: rgba(255, 255, 255, .72);
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      padding-top: 18px;
+      max-width: 660px;
+    }
+
+    .hero-panel {
+      background: rgba(247, 248, 245, .94);
+      color: var(--ink);
+      border-radius: var(--r);
+      padding: 24px;
+      align-self: center;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .18);
+    }
+
+    .hero-panel h2 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero-panel p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fact {
+      min-height: 84px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.1;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .section {
+      padding: 54px 58px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section.alt {
+      background: #fff;
+    }
+
+    .section-title {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 30px;
+    }
+
+    .num {
+      color: var(--brass);
+      font-family: "Noto Sans Mono CJK SC", monospace;
+      font-weight: 700;
+      font-size: 14px;
+      border-top: 3px solid var(--brass);
+      padding-top: 8px;
+    }
+
+    h2 {
+      font-size: 34px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    .section-title p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 16px;
+    }
+
+    .judgment {
+      border-left: 4px solid var(--teal);
+      padding: 18px 22px;
+      background: var(--surface);
+      border-radius: 0 var(--r) var(--r) 0;
+      font-size: 18px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .loop {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+      margin: 26px 0;
+    }
+
+    .loop-step {
+      position: relative;
+      min-height: 152px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--surface);
+      padding: 15px;
+    }
+
+    .loop-step::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 2px;
+      background: var(--teal);
+      top: 31px;
+      right: -14px;
+    }
+
+    .loop-step:last-child::after {
+      display: none;
+    }
+
+    .loop-step b {
+      display: block;
+      color: var(--teal);
+      font-family: "Noto Sans Mono CJK SC", monospace;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .loop-step strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .loop-step span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--surface);
+      padding: 20px;
+      min-height: 190px;
+    }
+
+    .module h3 {
+      font-size: 20px;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .module p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--deep);
+      background: var(--signal);
+      margin-bottom: 12px;
+    }
+
+    .dense-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .dense-list li {
+      margin: 7px 0;
+    }
+
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .matrix th,
+    .matrix td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .matrix th {
+      background: var(--deep);
+      color: white;
+      font-weight: 700;
+    }
+
+    .matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix td:first-child {
+      font-weight: 700;
+      color: var(--deep);
+      width: 24%;
+    }
+
+    .callout {
+      background: var(--deep);
+      color: #f1f6f2;
+      border-radius: var(--r);
+      padding: 24px;
+      margin: 22px 0;
+    }
+
+    .callout strong {
+      color: var(--signal);
+    }
+
+    .rule-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .rule {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: linear-gradient(180deg, #fff, #f4f7f3);
+      padding: 16px;
+    }
+
+    .rule b {
+      display: block;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 16px;
+      border-left: 3px solid var(--teal);
+      padding: 0 0 0 18px;
+    }
+
+    .time-item .phase {
+      color: var(--teal);
+      font-weight: 900;
+      font-family: "Noto Sans Mono CJK SC", monospace;
+    }
+
+    .time-item h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .time-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 30px 58px 46px;
+      background: var(--deep);
+      color: rgba(255, 255, 255, .82);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      font-size: 12px;
+    }
+
+    .footer strong {
+      display: block;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .screen-shell {
+        grid-template-columns: 1fr;
+        width: min(100vw - 20px, 760px);
+      }
+
+      .side {
+        position: static;
+        min-height: 0;
+      }
+
+      .toc {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero,
+      .section,
+      .footer {
+        padding-left: 26px;
+        padding-right: 26px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .loop,
+      .grid-3,
+      .grid-2,
+      .rule-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .loop-step::after {
+        display: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 10mm;
+        background: var(--paper);
+      }
+
+      html,
+      body {
+        background: var(--paper) !important;
+      }
+
+      body {
+        font-size: 10.2pt;
+        line-height: 1.62;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .screen-shell {
+        display: block;
+        width: auto;
+        margin: 0;
+      }
+
+      .side {
+        display: none;
+      }
+
+      .doc {
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .hero {
+        min-height: 268mm;
+        page-break-after: always;
+        padding: 26mm 20mm;
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 44pt;
+      }
+
+      h2 {
+        font-size: 22pt;
+      }
+
+      .section {
+        padding: 16mm 12mm;
+        break-inside: auto;
+      }
+
+      .section-title {
+        break-after: avoid;
+      }
+
+      .module,
+      .loop-step,
+      .callout,
+      .rule,
+      .matrix {
+        break-inside: avoid;
+      }
+
+      .loop,
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer {
+        padding: 16mm 12mm;
+      }
+    }
+  </style>
+  <style id="elegant-knowledge-theme">
+    :root {
+      --paper: #f4f1eb;
+      --surface: #fffdf9;
+      --surface-2: #e8eef0;
+      --ink: #1e2b38;
+      --muted: #536271;
+      --soft: #788692;
+      --line: #d7dfe2;
+      --deep: #203546;
+      --teal: #2f6f79;
+      --green: #5f7b70;
+      --brass: #a8712d;
+      --signal: #efd6a2;
+      --red: #a34d49;
+      --blue: #476b82;
+      --shadow: 0 18px 52px rgba(32, 53, 70, .12);
+    }
+
+    html {
+      background: #dfe5e7;
+    }
+
+    body {
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(71, 107, 130, .07), transparent 42%),
+        linear-gradient(180deg, #edf0ef 0%, #dfe5e7 100%);
+    }
+
+    .side {
+      background: var(--deep);
+      color: #f8f4ec;
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .side .meta {
+      color: rgba(248, 244, 236, .78);
+      border-top-color: rgba(255, 255, 255, .22);
+    }
+
+    .toc a {
+      color: #f8f4ec;
+      border-color: rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .toc a:hover {
+      background: rgba(239, 214, 162, .16);
+      border-color: rgba(239, 214, 162, .48);
+    }
+
+    .doc {
+      background: var(--paper);
+    }
+
+    .hero {
+      background: linear-gradient(90deg, #f4f0e8 0%, #f4f0e8 57%, #e2ebee 57%, #e2ebee 100%);
+      color: var(--ink);
+    }
+
+    .hero .eyebrow {
+      color: var(--brass);
+      letter-spacing: 0;
+    }
+
+    .hero .lead {
+      color: var(--muted);
+    }
+
+    .source-lock {
+      color: var(--muted);
+      border-top-color: #cbd5d9;
+    }
+
+    .hero-panel {
+      background: var(--deep);
+      color: #fffdf9;
+      box-shadow: 0 18px 48px rgba(32, 53, 70, .18);
+    }
+
+    .hero-panel h2 {
+      color: #fffdf9;
+    }
+
+    .hero-panel p {
+      color: rgba(255, 253, 249, .82);
+    }
+
+    .fact {
+      border-color: #e4dccc;
+      background: #fffaf1;
+    }
+
+    .fact strong {
+      color: var(--teal);
+    }
+
+    .fact span {
+      color: #495867;
+    }
+
+    .section {
+      background: var(--paper);
+      border-top-color: var(--line);
+    }
+
+    .section.alt {
+      background: var(--surface);
+    }
+
+    .num {
+      color: var(--brass);
+      border-top-color: var(--brass);
+    }
+
+    .section-title p,
+    .module p,
+    .loop-step span,
+    .time-item p,
+    .dense-list {
+      color: var(--muted);
+    }
+
+    .judgment {
+      background: var(--surface);
+      border-left-color: var(--teal);
+      color: var(--ink);
+    }
+
+    .loop-step,
+    .module {
+      border-color: var(--line);
+      background: var(--surface);
+      box-shadow: 0 6px 18px rgba(32, 53, 70, .035);
+    }
+
+    .loop-step::after {
+      background: var(--teal);
+    }
+
+    .loop-step b,
+    .time-item .phase {
+      color: var(--teal);
+    }
+
+    .tag {
+      color: #233747;
+      background: var(--signal);
+    }
+
+    .matrix {
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    .matrix th {
+      background: var(--deep);
+      color: #fffdf9;
+    }
+
+    .matrix td {
+      color: var(--ink);
+      border-bottom-color: var(--line);
+    }
+
+    .matrix tbody tr:nth-child(even) td {
+      background: #f8f6f1;
+    }
+
+    .matrix td:first-child {
+      color: var(--deep);
+    }
+
+    .callout {
+      background: var(--deep);
+      color: #f8f4ec;
+    }
+
+    .callout strong {
+      color: var(--signal);
+    }
+
+    .rule {
+      border-color: var(--line);
+      background: #fffdf9;
+    }
+
+    .rule b {
+      color: var(--red);
+    }
+
+    .time-item {
+      border-left-color: var(--teal);
+    }
+
+    .footer {
+      background: var(--deep);
+      color: rgba(248, 244, 236, .82);
+    }
+
+    .footer strong {
+      color: #fffdf9;
+    }
+
+    @media print {
+      .hero {
+        background: linear-gradient(90deg, #f4f0e8 0%, #f4f0e8 57%, #e2ebee 57%, #e2ebee 100%) !important;
+        color: var(--ink) !important;
+      }
+
+      .hero-panel,
+      .callout,
+      .matrix th,
+      .footer {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .hero .lead,
+      .source-lock {
+        color: var(--muted) !important;
+      }
+
+      .hero-panel {
+        background: var(--deep) !important;
+        color: #fffdf9 !important;
+      }
+
+      .hero-panel h2 {
+        color: #fffdf9 !important;
+      }
+
+      .hero-panel p {
+        color: rgba(255, 253, 249, .82) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen-shell">
+    <aside class="side" aria-label="文档导航">
+      <div class="brand">深澜智能<br>知识沉淀闭环</div>
+      <div class="meta">整理对象：2 小时内部分享<br>交付形态：HTML + PDF<br>文风：02 科技简练体<br>视觉：组织操作系统界面</div>
+      <nav class="toc">
+        <a href="#judgment">核心判断</a>
+        <a href="#loop">总闭环</a>
+        <a href="#platform">平台打法</a>
+        <a href="#knowledge">知识库体系</a>
+        <a href="#tools">工具与角色</a>
+        <a href="#roadmap">落地路线</a>
+        <a href="#qa">答疑与边界</a>
+      </nav>
+    </aside>
+
+    <article class="doc">
+      <header class="hero">
+        <div class="hero-copy">
+          <div>
+            <div class="eyebrow">SHENLAN INTELLIGENCE · CONTENT OS</div>
+            <h1>从内容工程化到组织知识库</h1>
+            <p class="lead">这份重整版把原分享从“平台经验合集”梳理为一套闭环系统：内容拆解、平台适配、社交反馈、团队讨论、原子判断、知识库回流，再反向驱动下一轮创作与销售动作。</p>
+          </div>
+          <div class="source-lock">资料来源：用户提供的《深澜智能分享-知识沉淀.html》。本文只基于该源材料重整，不新增未经验证的公司数据、案例结果或外部事实。</div>
+        </div>
+        <section class="hero-panel" aria-label="关键事实">
+          <h2>真正要沉淀的不是内容，而是组织判断。</h2>
+          <p>AI 的价值不在一键生成，而在把团队的一线经验、业务场景和执行反馈变成可复用的判断资产。</p>
+          <div class="fact-grid">
+            <div class="fact"><strong>2-3 秒</strong><span>短视频记忆窗口被压缩，脚本必须按注意力设计。</span></div>
+            <div class="fact"><strong>200-500 条</strong><span>批量拆解账号内容，才更容易看出结构规律。</span></div>
+            <div class="fact"><strong>25 × 3000</strong><span>用大样本封面观察平台视觉规律，而非凭单条感觉判断。</span></div>
+            <div class="fact"><strong>100 问</strong><span>把老板、岗位和业务经历追问成可复用文案库。</span></div>
+          </div>
+        </section>
+      </header>
+
+      <section id="judgment" class="section alt">
+        <div class="section-title">
+          <div class="num">00</div>
+          <div>
+            <h2>这套打法的核心不是 AI 内容生产，而是组织学习系统。</h2>
+            <p>原分享的主线可以压缩成一句话：团队先用 AI 提升内容拆解和生成效率，再把真实业务反馈回流到知识库，让下一轮内容更贴近生意、人群和产品。</p>
+          </div>
+        </div>
+        <div class="judgment">如果没有业务背景，AI 会给出无数种拆解视角；如果没有知识库回流，团队只是在不断消耗个人经验。深澜智能这套方法的关键，是先锁定生意、产品、目标客户，再让 AI 服务于组织判断，而不是让 AI 替代判断。</div>
+        <div class="grid-3">
+          <div class="module">
+            <span class="tag">内容层</span>
+            <h3>拆解先于创作</h3>
+            <p>先理解账号背后的生意、人群和产品，再批量拆解内容结构。单条爆款只能给灵感，大样本才能给规律。</p>
+          </div>
+          <div class="module">
+            <span class="tag">平台层</span>
+            <h3>平台不是渠道，是不同的信息机制</h3>
+            <p>抖音考验前几秒注意力，小红书考验双列选择，视频号依赖社交链穿透，微信正在成为搜索与知识入口。</p>
+          </div>
+          <div class="module">
+            <span class="tag">组织层</span>
+            <h3>知识库只放一线原子判断</h3>
+            <p>不是把链接和文章倒进去，而是记录未来业务场景会用到的判断、讨论、复盘和执行结果。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="loop" class="section">
+        <div class="section-title">
+          <div class="num">01</div>
+          <div>
+            <h2>闭环模型：内容从平台出发，最后回到组织判断。</h2>
+            <p>原材料里散落的抖音、小红书、视频号、微信、直播、读书、群讨论和知识库，可以统一成一个 6 步循环。</p>
+          </div>
+        </div>
+        <div class="loop">
+          <div class="loop-step"><b>STEP 1</b><strong>采集平台信号</strong><span>下载对标内容、抓封面、收集聊天和评论，把一线场景变成可分析材料。</span></div>
+          <div class="loop-step"><b>STEP 2</b><strong>锁定业务背景</strong><span>先定义生意、产品、目标客户，再让 AI 拆内容，避免视角无限发散。</span></div>
+          <div class="loop-step"><b>STEP 3</b><strong>结构化创作</strong><span>脚本、封面、选题、直播话术和种草图文都按平台机制重写。</span></div>
+          <div class="loop-step"><b>STEP 4</b><strong>发布与反馈</strong><span>用平台数据、社交链、客户聊天、退货反馈和销售问题判断内容是否有效。</span></div>
+          <div class="loop-step"><b>STEP 5</b><strong>沉淀原子判断</strong><span>保留团队讨论、反向观点和执行复盘，写清未来什么场景会用。</span></div>
+          <div class="loop-step"><b>STEP 6</b><strong>反哺下一轮</strong><span>知识库供智能体检索，继续生成选题、脚本、SOP、客服话术和销售动作。</span></div>
+        </div>
+        <div class="callout"><strong>闭环判断：</strong>真正的资产不是一次分享、一个智能体或一条爆款内容，而是“业务现场 → 结构化记录 → 团队判断 → 智能体复用 → 新结果回流”的持续系统。</div>
+      </section>
+
+      <section id="platform" class="section alt">
+        <div class="section-title">
+          <div class="num">02</div>
+          <div>
+            <h2>平台打法要按信息机制重写，不能一稿多发。</h2>
+            <p>抖音、小红书、视频号和微信不是同一种内容容器。它们决定了用户看见内容、选择内容、信任内容和转化内容的方式。</p>
+          </div>
+        </div>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>平台/场景</th>
+              <th>底层机制</th>
+              <th>源材料中的关键方法</th>
+              <th>应沉淀成什么</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>抖音短视频</td>
+              <td>算法单列推送，前 2-3 秒决定注意力。</td>
+              <td>批量拆解 200-500 条内容；按“是什么 → 为什么 → 怎么做”和情绪曲线推进说服。</td>
+              <td>账号拆解模板、脚本结构库、情绪曲线模板、选题智能体。</td>
+            </tr>
+            <tr>
+              <td>直播带货</td>
+              <td>主播认知负荷高，现场解释需要快速框架。</td>
+              <td>以婉婉框架为例，把任意产品变成三步产品解释脚本。</td>
+              <td>产品解释智能体、直播话术 SOP、卖点提炼字段。</td>
+            </tr>
+            <tr>
+              <td>小红书</td>
+              <td>双列信息流，用户拥有选择权，封面和标题先竞争点击。</td>
+              <td>封面放进真实信息流测试；批量观察 25 个类目 × 3000 封面；用 5D 思考分析“点点”对 SEO 的影响。</td>
+              <td>封面规律库、标题搜索词库、图文 6 图结构、AI 可读内容结构。</td>
+            </tr>
+            <tr>
+              <td>视频号 + 微信</td>
+              <td>社交链穿透，点赞可以穿过熟人圈层；微信正在成为信息入口。</td>
+              <td>社群裂变、公众号高频发布、实体店 5 公里商圈探针、朋友圈浪潮式发售。</td>
+              <td>私域触达节奏、门店本地内容库、朋友圈目标分层、搜索资产清单。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div class="num">03</div>
+          <div>
+            <h2>AI 智能体不能替代业务负责人，只能放大业务判断。</h2>
+            <p>分享里反复出现一个边界：AI 很适合拆结构、生成角度、做对抗、做夜间扫描，但最后的业务筛选仍然应由负责人完成。</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="module">
+            <h3>应该让 AI 做的事</h3>
+            <ul class="dense-list">
+              <li>把大量对标内容批量归纳成结构规律。</li>
+              <li>围绕生意、人群、产品生成选题角度。</li>
+              <li>把老板、销售、运营的一线表达追问成原文档。</li>
+              <li>用第三方视角和反向观点帮助团队校准判断。</li>
+              <li>夜间扫描知识库，做低成本审查和校验。</li>
+            </ul>
+          </div>
+          <div class="module">
+            <h3>不能交给 AI 的事</h3>
+            <ul class="dense-list">
+              <li>不能一上来直接拆文案，跳过业务背景。</li>
+              <li>不能相信“一键爆款智能体”的许诺。</li>
+              <li>不能把所有链接和公众号文章都倒进知识库。</li>
+              <li>不能让 AI 替代业务负责人决定哪些内容有用。</li>
+              <li>不能把短视频观点当事实，要先抽象事实再选择切入角度。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="knowledge" class="section alt">
+        <div class="section-title">
+          <div class="num">04</div>
+          <div>
+            <h2>知识库不是垃圾桶，是组织原子判断的容器。</h2>
+            <p>原分享里最重要的知识库原则，是 description 不写“这篇讲了什么”，而写“未来什么业务场景会用到这篇”。这会改变 AI 检索和团队复用的质量。</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="module">
+            <span class="tag">思考</span>
+            <h3>记录新鲜点子</h3>
+            <p>团队每天会产生少量真正有价值的新判断。不记录，就会消失在聊天、会议和临时想法里。</p>
+          </div>
+          <div class="module">
+            <span class="tag">社交</span>
+            <h3>保留上下文</h3>
+            <p>微信、社群、客户聊天和内部讨论是业务现场。AI 可以辅助提取，但不能删掉立场差异和反向观点。</p>
+          </div>
+          <div class="module">
+            <span class="tag">执行</span>
+            <h3>结果必须回流</h3>
+            <p>发布、销售、客服、退货、私域跟进都会产生反馈。反馈不回库，知识库就会停在静态材料层。</p>
+          </div>
+        </div>
+        <div class="rule-strip">
+          <div class="rule"><b>错误做法</b>把所有链接、文章、视频和资料一股脑放进去，最终只得到一个没有业务判断的资料堆。</div>
+          <div class="rule"><b>正确做法</b>只沉淀团队一线原子判断，并用场景化 description 标明未来复用入口。</div>
+          <div class="rule"><b>错误做法</b>让 AI 独立决定知识库里哪些内容有用、哪些该删除。</div>
+          <div class="rule"><b>正确做法</b>AI 提供逻辑视角和候选，业务负责人做最后筛选。</div>
+        </div>
+      </section>
+
+      <section id="tools" class="section">
+        <div class="section-title">
+          <div class="num">05</div>
+          <div>
+            <h2>工具栈要按职责分工，而不是按软件名堆叠。</h2>
+            <p>分享里提到 Obsidian、Hermes、Codex、微信和国产便宜模型。它们应当对应不同工作职责，而不是混成一个“万能 AI 系统”。</p>
+          </div>
+        </div>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>工具/角色</th>
+              <th>定位</th>
+              <th>边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Obsidian</td>
+              <td>组织知识库主干，承载原子判断、双链和笔记属性。</td>
+              <td>负责存储与连接，不替代业务筛选。</td>
+            </tr>
+            <tr>
+              <td>Hermes</td>
+              <td>智能体平台，按人的职业和职责划分 agent。</td>
+              <td>负责调度工作，不把所有能力混成一个大模型入口。</td>
+            </tr>
+            <tr>
+              <td>Codex</td>
+              <td>复杂推理、分析、结构化处理和内容工程化执行。</td>
+              <td>需要明确输入、约束、来源和验收口径。</td>
+            </tr>
+            <tr>
+              <td>微信/私域</td>
+              <td>真实业务上下文入口，包含客户、群讨论、朋友圈和视频号链路。</td>
+              <td>以读取和整理为主，不越权自动发消息。</td>
+            </tr>
+            <tr>
+              <td>低成本模型</td>
+              <td>夜间扫描、低风险校验、粗筛和脏活累活。</td>
+              <td>不能承担高价值业务判断和最终发布责任。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="roadmap" class="section alt">
+        <div class="section-title">
+          <div class="num">06</div>
+          <div>
+            <h2>落地应从销售和内容现场开始，不要从“AI 改造”开始。</h2>
+            <p>源材料中的判断很明确：大多数企业的问题不是 AI 能力不足，而是严重的信息墙。第一步更适合从销售聊天、内容复盘和一线 SOP 开始。</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="time-item">
+            <div class="phase">PHASE 1</div>
+            <div>
+              <h3>先做销售与内容材料盘点</h3>
+              <p>整理销售聊天记录、常见问题、成交解释、退货原因、平台内容和对标账号，形成可分析的原始材料池。</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="phase">PHASE 2</div>
+            <div>
+              <h3>建立字段化的拆解模板</h3>
+              <p>每条内容都先标注生意、产品、人群、场景、痛点、说服链和结果反馈，再进入 AI 分析。</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="phase">PHASE 3</div>
+            <div>
+              <h3>把一线经验变成 Skills 与 SOP</h3>
+              <p>把销冠话术、直播解释框架、封面测试方法、100 问采访法沉淀成可复用流程，而不是停在分享笔记。</p>
+            </div>
+          </div>
+          <div class="time-item">
+            <div class="phase">PHASE 4</div>
+            <div>
+              <h3>运行回流机制</h3>
+              <p>发布结果、客户反馈、群讨论和复盘结论每天或每周回流，更新 description 和原子判断。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="qa" class="section">
+        <div class="section-title">
+          <div class="num">07</div>
+          <div>
+            <h2>答疑精华可以收束成 9 条操作边界。</h2>
+            <p>问答部分的价值在于把“怎么做”讲清楚，也把“不能怎么做”讲清楚。</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="module"><h3>微信读取</h3><p>只读取聊天记录并结构化分析，不让 AI 直接发消息，是分享中强调的安全边界。</p></div>
+          <div class="module"><h3>视频入库</h3><p>YouTube 可用插件转文字；抖音可通过链接、批量下载或平台 AI 提取框架。</p></div>
+          <div class="module"><h3>知识库维护</h3><p>被动为主。每天有新思考或一线反馈，再结构化保存到 Obsidian。</p></div>
+          <div class="module"><h3>有用性筛选</h3><p>AI 可以互筛逻辑，但业务负责人必须做最后判断。</p></div>
+          <div class="module"><h3>100 问方法</h3><p>把岗位、业务目标和关键经历交给 Codex，让它连续追问，形成来时路原文档。</p></div>
+          <div class="module"><h3>私域客服</h3><p>先从销售聊天记录和销冠 SOP 提取快捷回复，再谨慎测试自动回复插件。</p></div>
+          <div class="module"><h3>内容层级</h3><p>单个视频解决一个问题，系列视频覆盖多个角度，整体账号服务生意和产品。</p></div>
+          <div class="module"><h3>找对标</h3><p>找对标不是抄，而是用别人的内容做市场调研，判断平台、产品和人群匹配。</p></div>
+          <div class="module"><h3>组织改造</h3><p>企业改造不是 AI 改造，而是先拆掉信息墙，把隐性知识变成组织资产。</p></div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="section-title">
+          <div class="num">08</div>
+          <div>
+            <h2>最终交付标准：让 AI 越来越理解组织，而不是越来越会写文案。</h2>
+            <p>这份分享的终点不是内容技巧，而是一个可运营的组织知识系统。</p>
+          </div>
+        </div>
+        <div class="judgment">知识库的本质，是让 AI 越来越理解组织，持续放大团队判断，同时保留真实业务现场的思考痕迹。内容工程化只是入口，组织判断可复用才是结果。</div>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>验收项</th>
+              <th>合格标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>内容拆解</td>
+              <td>每次拆解前已锁定生意、产品、目标客户，不直接让 AI 泛拆。</td>
+            </tr>
+            <tr>
+              <td>平台适配</td>
+              <td>抖音、小红书、视频号、微信采用不同结构和验证方式。</td>
+            </tr>
+            <tr>
+              <td>智能体复用</td>
+              <td>智能体有明确输入字段、输出格式和业务负责人复核节点。</td>
+            </tr>
+            <tr>
+              <td>知识库回流</td>
+              <td>讨论、执行结果、反向观点和复盘结论能进入原子判断库。</td>
+            </tr>
+            <tr>
+              <td>组织闭环</td>
+              <td>下一轮选题、脚本、客服、销售和 SOP 能从知识库中获得上下文。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <strong>深澜智能内容工程化与知识沉淀闭环重整版</strong>
+          <span>基于用户提供 HTML 源文件重整。资料边界、数据口径和案例来源均以原文件为准。</span>
+        </div>
+        <div>PAISHU DESIGN<br>Copyright © 2026 by PAISHU. All rights reserved.</div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-29T14:21:49+08:00",
+  "source_line": "User authorized completion of the ecommerce knowledge base with case substitution because no real product exists.",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "现在请你补全我的电商知识库",
+    "action_class": "A2",
+    "mutation_authority": "governed_vector_upsert_and_reversible_duplicate_disable"
+  },
+  "knowledge_assets": {
+    "created": 8,
+    "case_policy": "teaching simulations only; no real product, store, customer, or operating result claims",
+    "real_product_fields": "待补充",
+    "observation_fields": "未观测"
+  },
+  "preconditions": {
+    "service_health": "ok",
+    "fresh_backup": "created",
+    "backup_path_redacted": "knowledge-service/backups/paishu_knowledge-20260729-141307.dump",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish"
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "builder_sha256": "sha256:d3e4e17e9fda4efb7423c7f017b9b3ba3fc33164fe30c4950a4d6fa5ae01b0c6",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "manifest_file_sha256": "sha256:05b489023325032008bc2e53dad21bf6d06c185cffbf8207e3fe8fbe076275a2",
+    "source_manifest_digest": "sha256:308b260e253a29b73794126e3ef289574bf23bf26cc560dc2449fe6836ca3650",
+    "included": 77,
+    "active": 45,
+    "review": 32,
+    "stable_external_ids": "legacy 01-69 preserved; ecommerce additions fixed at 70-77"
+  },
+  "ingest_and_repair": {
+    "final_ingest": {
+      "ingested": 8,
+      "skipped": 69,
+      "failed": 0
+    },
+    "initial_id_drift_detected": 46,
+    "duplicate_projections_disabled": 46,
+    "source_documents_deleted": 0,
+    "database_documents_deleted": 0,
+    "remaining_enabled_projection_drift": 0,
+    "repair_reversibility": "disabled state can be restored from service audit history or database backup"
+  },
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 73,
+    "metadata_complete": 73,
+    "publish_records": 77,
+    "source_documents": 77,
+    "database_documents": 131,
+    "disabled_extras": 54,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "status": "synced_with_disabled_extras",
+    "evidence_digest": "sha256:146bbcfdb33469e2b87277de9a7514dc9be48adf6b9ab911c254f2f7433a4d43"
+  },
+  "smoke_tests": [
+    {
+      "query": "没有真实产品怎么用案例学习电商经营",
+      "result_summary": "FAQ, teaching-case library, playbook, and RAG hub were retrieved."
+    },
+    {
+      "query": "支付转化率和贡献毛利口径是什么",
+      "result_summary": "The ecommerce operating-system metrics knowledge was retrieved."
+    },
+    {
+      "query": "直播电商和价格促销需要核验哪些官方规则",
+      "result_summary": "The compliance reference and current-review boundary were retrieved."
+    }
+  ],
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "source_authority_preserved": true,
+  "notes": [
+    "Canonical source remains knowledge-retrieval/.",
+    "Vector collection remains a derived retrieval projection only.",
+    "No Portable Runtime, Live Runtime, Current package, Skill, Agent, remote platform account, or source deletion was changed."
+  ]
+}

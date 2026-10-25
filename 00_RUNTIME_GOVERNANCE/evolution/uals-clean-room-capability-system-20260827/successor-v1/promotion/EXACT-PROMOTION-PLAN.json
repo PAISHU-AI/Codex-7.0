@@ -1,0 +1,109 @@
+{
+  "schema_version": "uals-successor/exact-promotion-plan-v1",
+  "transaction_id": "uals-clean-room-successor-v1-20260827",
+  "plan_status": "waiting_approval",
+  "action_class": "A1",
+  "approved": false,
+  "mutation_authority": false,
+  "promotion_authority": false,
+  "apply_performed": false,
+  "authorization_inherited": false,
+  "prior_transaction_authorization_inherited": false,
+  "project_root_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+  "candidate": {
+    "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/candidate",
+    "file_count": 28,
+    "tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+    "inventory_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/successor-candidate-inventory.json",
+    "inventory_sha256": "f558fc39485ce3afc7a398ec90e354f04d9b35fe5952131929259ba3375881f4"
+  },
+  "evaluation": {
+    "corpus_sha256": "4aad91271ac1a12dd59f0371d16f623f464d4431c88335688005c90c37f4c76a",
+    "focused_probes_sha256": "915405a795b7cdc0d8c1d5a789f127986a3458d5c85fc52836ef493b322c5b39",
+    "verification_receipt_sha256": "b6bd647454cd2c0a505babadb99b34e36bd4af3c35084ce317bfb205bea22064",
+    "independent_cqo_review_sha256": "c1f0c5d6c18d8d93133380cefd1461b0116cd600cf5674152e2fc84e070a6a40",
+    "verdict": "pass",
+    "deterministic_suite": "49/49",
+    "focused_probes": "5/5",
+    "black_box_vectors": "76/76",
+    "capability_coverage": "38/38"
+  },
+  "target": {
+    "relative_path": "services/paishu-neutral-capability-runtime",
+    "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-neutral-capability-runtime",
+    "precondition": "absent",
+    "pre_sha256": "missing",
+    "operation": "atomic-create-from-reviewed-candidate",
+    "post_tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+    "post_file_count": 28
+  },
+  "target_count": 1,
+  "target_set_canonical_json": "{\"targets\":[\"services/paishu-neutral-capability-runtime\"]}",
+  "target_set_sha256": "10c0c04f02b75f28c0c3d51e8b489f9a9089c20008397ba5ef9b730189960ad5",
+  "handler": {
+    "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/promotion/apply_exact_promotion.py",
+    "sha256": "2297e5c5799a7684972ce4467070a75c023006309c5865381869a122809f42e0",
+    "invoked": false,
+    "authorization_packet_required": true,
+    "authorization_mode_required": "0600"
+  },
+  "preflight": [
+    "plan and handler hashes match a separately issued exact authorization",
+    "authorization binds action_class A1, this plan SHA-256, handler SHA-256, candidate tree, target-set SHA-256, exact target and absent precondition",
+    "candidate inventory and all 28 file hashes match",
+    "candidate contains no symlink",
+    "services parent is the exact non-symlink project directory",
+    "exact target is absent immediately before apply",
+    "Portable, Live, Current, Provider, accounts, permissions and cleanup remain unauthorized"
+  ],
+  "rollback": {
+    "strategy": "absent-target atomic create",
+    "before_atomic_replace": "remove only the handler-created temporary sibling and leave target absent",
+    "after_atomic_replace_failure": "remove the exact target only when its full 28-file inventory and tree still equal the reviewed candidate created by this handler",
+    "preexisting_target_deletion_allowed": false,
+    "unrelated_path_deletion_allowed": false
+  },
+  "receipt": {
+    "schema_version": "uals-successor/exact-promotion-receipt-v1",
+    "delivery": "handler stdout only; retention belongs to the separately authorized foreground apply transaction",
+    "required_bindings": [
+      "plan_sha256",
+      "handler_sha256",
+      "target_set_sha256",
+      "exact_target",
+      "precondition",
+      "post_tree_sha256",
+      "post_file_count",
+      "deterministic_suite"
+    ]
+  },
+  "postgates": [
+    "exact target exists as a non-symlink directory",
+    "post tree equals b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+    "post inventory equals the reviewed 28-file inventory byte-for-byte",
+    "49/49 deterministic suite passes from the formal target",
+    "reviewed 5/5 focused-probe result remains transferable only while exact post-tree parity holds",
+    "formal target contains no __pycache__, network result, provider result, credential or external state",
+    "no Portable, Live, Current, Provider, account, permission or cleanup mutation occurred"
+  ],
+  "manual_checks": [
+    "provider-side cooperative cancellation and remote idempotency remain selected-adapter obligations",
+    "CAP-021, CAP-037 and CAP-038 require selected adapter subcontracts before production use",
+    "semantic phrase and source-structure contamination remains manual_check; automated exact-hash contamination is not a broader clean-room claim"
+  ],
+  "exclusions": [
+    "portable-runtime",
+    "Live",
+    "Current",
+    "Provider",
+    "network",
+    "accounts",
+    "permissions",
+    "cleanup",
+    "source ZIP",
+    "protected-expression evidence",
+    "unrelated project surfaces"
+  ],
+  "drift_policy": "any candidate, inventory, evaluation, CQO, handler, target-set, target-precondition or authority drift invalidates this plan and requires a fresh review and plan",
+  "next_action": "wait for exact user approval bound to this plan SHA-256; do not apply in this transaction"
+}

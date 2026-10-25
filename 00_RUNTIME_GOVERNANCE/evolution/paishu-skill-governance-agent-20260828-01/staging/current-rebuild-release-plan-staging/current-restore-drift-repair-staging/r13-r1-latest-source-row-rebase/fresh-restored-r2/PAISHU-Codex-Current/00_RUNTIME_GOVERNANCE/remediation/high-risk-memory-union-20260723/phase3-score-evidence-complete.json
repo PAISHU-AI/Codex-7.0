@@ -1,0 +1,159 @@
+{
+  "schema": "paishu-score-review-evidence/v1",
+  "mutation_authority": false,
+  "records": [
+    {
+      "id": "architecture_runtime_authority",
+      "dimension": "ARCH",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_portable_runtime.py",
+      "summary": "Runtime audit passed with canonical Portable, Live mirror, Current prompt/package surfaces, codex skills, memories, custom agents, and agent skills separated and in parity.",
+      "currentness": "current"
+    },
+    {
+      "id": "routing_controls",
+      "dimension": "ROUTE",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate passed CEO, Cleaner, Governance Master, vendor routing, role activation, and GPT-Image-2 routing checks with live parity and negative evals.",
+      "currentness": "current"
+    },
+    {
+      "id": "control_plane_validator",
+      "dimension": "CTRL",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate validated paishu-ceo-agent control plane with fixed catalog-backed handlers, 389 unit tests, 35 eval cases, and 16 negative evals.",
+      "currentness": "current"
+    },
+    {
+      "id": "governance_runtime_health",
+      "dimension": "GOV",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/paishu_runtime_health.py --format json",
+      "summary": "Runtime health overall_status=PASS after Current rebuild, with codex_skills, codex_memories, custom_agents, and agent_skills parity all PASS.",
+      "currentness": "current"
+    },
+    {
+      "id": "security_release_boundary",
+      "dimension": "SEC",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate passed release boundary regressions, portable authority memory checks, restore dry-run guard, sensitive-content audit, and cleanup_targets=0.",
+      "currentness": "current"
+    },
+    {
+      "id": "maintainability_evidence_audit",
+      "dimension": "MAINT",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_project_memory_evidence.py",
+      "summary": "Project memory evidence audit passed with 624 evidence records, 466 invalidation records, and zero errors or warnings.",
+      "currentness": "current"
+    },
+    {
+      "id": "checksum",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "PAISHU-Codex-Current.SHA256.txt",
+      "summary": "Current ZIP checksum passed after final rebuild; SHA-256 7f1ce0e1c5bd3a6c10e9b3026ced71f8f6ed75242079a95f463ad17155809249.",
+      "currentness": "current"
+    },
+    {
+      "id": "restore_dry_run",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/verify_restored_runtime.sh",
+      "summary": "Restored runtime verification passed with live/portable parity: 294 skills, 144 memory files, two custom agents, and 11 agent skills.",
+      "currentness": "current"
+    },
+    {
+      "id": "package_freshness",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+      "summary": "Package freshness passed for portable_to_package_dir, portable_to_package_zip, source_to_package_dir, and source_to_package_zip.",
+      "currentness": "current"
+    },
+    {
+      "id": "final_release",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "PAISHU Codex V6.0 final release checks are clean, including runtime parity, package freshness, CEO/Cleaner validators, GPT-Image-2 system checks, and cleanup_targets=0.",
+      "currentness": "current"
+    },
+    {
+      "id": "fresh_session_discovery",
+      "dimension": "READY",
+      "level": "D",
+      "status": "manual_check",
+      "source": "Codex fresh task probe",
+      "summary": "Independent fresh-session discovery was not run because creating a new Codex task requires explicit user instruction.",
+      "currentness": "unknown"
+    },
+    {
+      "id": "fresh_queue_closeout",
+      "dimension": "READY",
+      "level": "D",
+      "status": "manual_check",
+      "source": "GLOBAL_CONTROL_PLANE queue closeout",
+      "summary": "No new fresh GLOBAL_CONTROL_PLANE queue was created or closed in this bounded third phase; this phase used direct release validators and post-delivery closeout only.",
+      "currentness": "unknown"
+    },
+    {
+      "id": "content_system_release_gate",
+      "dimension": "CONTENT",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate passed content office P0, P1, and P2 validators with 13 content/office skills and 52 focused unit tests.",
+      "currentness": "current"
+    },
+    {
+      "id": "brand_gpt_image_governance",
+      "dimension": "BRAND",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate passed GPT-Image-2 skill system checks: engine gpt-image-2-visual-engine, 12 verticals, 214 checks, and 21/21 eval cases.",
+      "currentness": "current"
+    },
+    {
+      "id": "ip_story_visual_governance",
+      "dimension": "IP",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "GPT-Image-2 system validation passed character, sequential-story, brand, ecommerce, PPT, knowledge visualizer, and poster vertical coverage.",
+      "currentness": "current"
+    },
+    {
+      "id": "commerce_conversion_validator",
+      "dimension": "COMMERCE",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate passed ecommerce six-blades validation with six business skills, one orchestration contract, 95 unit tests, and six compiled skills.",
+      "currentness": "current"
+    },
+    {
+      "id": "values_risk_boundary",
+      "dimension": "VALUE",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate passed commercial content, content knowledge gate, release boundary, portable authority memory, and GPT-Image-2 no-external-model boundary checks.",
+      "currentness": "current"
+    }
+  ]
+}

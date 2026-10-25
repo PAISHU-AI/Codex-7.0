@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-progressive-routing-registry-v1.schema.json",
+  "title": "PAISHU Progressive Routing Registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","registry_version","status","authority_scope","prompt_revision","catalog_sha256","capability_registry_sha256","skill_source_route","gate_order","nodes","edges","mutation_authority","runtime_mutation_performed"],
+  "properties": {
+    "schema_version": {"const":"paishu-progressive-routing-registry/v1"},
+    "registry_version": {"type":"string","minLength":1},
+    "status": {"enum":["proposal","shadow","active","retired"]},
+    "authority_scope": {"type":"string","minLength":1},
+    "prompt_revision": {"type":"string"},
+    "catalog_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "capability_registry_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "skill_source_route": {"const":"PAISHU Source Route"},
+    "gate_order": {"type":"array","minItems":6,"uniqueItems":true,"items":{"type":"string"}},
+    "nodes": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/node"}},
+    "edges": {"type":"array","items":{"$ref":"#/$defs/edge"}},
+    "mutation_authority": {"const":false},
+    "runtime_mutation_performed": {"const":false}
+  },
+  "$defs": {
+    "node": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["node_id","node_type","authority_owner","canonical_source_path","source_sha256","required_prerequisites","required_read_set","optional_read_set","allowed_next_read","allowed_next_route_edges","action_ceiling","blocked_actions","stop_states","max_depth","cycle_policy","validator_id","human_projection_path"],
+      "properties": {
+        "node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},
+        "node_type":{"type":"string"},
+        "authority_owner":{"type":"string"},
+        "canonical_source_path":{"type":"string"},
+        "source_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "required_prerequisites":{"type":"array","items":{"type":"string"}},
+        "required_read_set":{"type":"array","items":{"type":"string"}},
+        "optional_read_set":{"type":"array","items":{"type":"string"}},
+        "allowed_next_read":{"type":"array","items":{"type":"string"}},
+        "allowed_next_route_edges":{"type":"array","items":{"type":"string"}},
+        "action_ceiling":{"enum":["A0","A1","A2"]},
+        "blocked_actions":{"type":"array","items":{"type":"string"}},
+        "stop_states":{"type":"array","items":{"enum":["continue","complete","partial","waiting_input","waiting_approval","manual_check","blocked"]}},
+        "max_depth":{"type":"integer","minimum":1,"maximum":64},
+        "cycle_policy":{"type":"string"},
+        "validator_id":{"type":"string"},
+        "human_projection_path":{"type":"string"}
+      }
+    },
+    "edge": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["edge_id","from","to","condition","reason_codes"],
+      "properties": {
+        "edge_id":{"type":"string"},"from":{"type":"string"},"to":{"type":"string"},"condition":{"type":"string"},"reason_codes":{"type":"array","minItems":1,"items":{"type":"string"}}
+      }
+    }
+  }
+}

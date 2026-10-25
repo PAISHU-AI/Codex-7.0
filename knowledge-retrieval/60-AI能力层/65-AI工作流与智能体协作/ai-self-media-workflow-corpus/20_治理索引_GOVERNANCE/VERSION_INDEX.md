@@ -1,0 +1,29 @@
+# Version Index
+
+| knowledge_id | version | file | generated_at | updated_at | supersedes | superseded_by | is_current |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-65-AIGC-XIAOHONGSHU-PREDICTION-AIGC-E83D3A3ABE7A | 1.0 | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260925.md | false |
+| KB-65-AIGC-XIAOHONGSHU-PREDICTION-AIGC-E83D3A3ABE7A | 1.1 | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260917.md | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260928.md | false |
+| KB-65-AIGC-XIAOHONGSHU-PREDICTION-AIGC-E83D3A3ABE7A | 1.2 | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260925.md | 10_知识文档_KB/kb-65-aigc-xiaohongshu-prediction-aigc-e83d3a3abe7a-local-review__20260930.md | false |
+| KB-65-AIGC-XIAOHONGSHU-PREDICTION-AIGC-E83D3A3ABE7A | 1.3 | 10_知识文档_KB/kb-65-aigc-xiaohongshu-prediction-aigc-e83d3a3abe7a-local-review__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/AIGC运营：小红书内容表现研究框架-e83d3a3abe7a__20260928.md | null | true |
+| KB-65-CONTENT-DISTRIBUTION-DOC-9F64CD1F077D | 1.0 | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260925.md | false |
+| KB-65-CONTENT-DISTRIBUTION-DOC-9F64CD1F077D | 1.1 | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260917.md | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260928.md | false |
+| KB-65-CONTENT-DISTRIBUTION-DOC-9F64CD1F077D | 1.2 | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/分发：内容分发-9f64cd1f077d__20260925.md | null | true |
+| KB-65-CREATIVE-MARKETING-TEXT-ASSETS-DOC-C9CF0BEC811E | 1.0 | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260925.md | false |
+| KB-65-CREATIVE-MARKETING-TEXT-ASSETS-DOC-C9CF0BEC811E | 1.1 | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260917.md | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260928.md | false |
+| KB-65-CREATIVE-MARKETING-TEXT-ASSETS-DOC-C9CF0BEC811E | 1.2 | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/创作：创意营销文本与生成创意营销素材-c9cf0bec811e__20260925.md | null | true |
+| KB-65-CREATIVE-SCIENCE-CONTENT-DOC-613D9E05083B | 1.0 | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260925.md | false |
+| KB-65-CREATIVE-SCIENCE-CONTENT-DOC-613D9E05083B | 1.1 | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260917.md | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260928.md | false |
+| KB-65-CREATIVE-SCIENCE-CONTENT-DOC-613D9E05083B | 1.2 | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/创作：写科普内容-613d9e05083b__20260925.md | null | true |
+| KB-65-CREATIVE-SCRIPT-WRITING-DOC-A799EF7D0CA5 | 1.0 | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260925.md | false |
+| KB-65-CREATIVE-SCRIPT-WRITING-DOC-A799EF7D0CA5 | 1.1 | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260917.md | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260928.md | false |
+| KB-65-CREATIVE-SCRIPT-WRITING-DOC-A799EF7D0CA5 | 1.2 | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/创作：剧本或脚本写作-a799ef7d0ca5__20260925.md | null | true |
+| KB-65-RESEARCH-INFO-COLLECTION-DOC-8BF98D51C872 | 1.0 | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260925.md | false |
+| KB-65-RESEARCH-INFO-COLLECTION-DOC-8BF98D51C872 | 1.1 | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260917.md | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260928.md | false |
+| KB-65-RESEARCH-INFO-COLLECTION-DOC-8BF98D51C872 | 1.2 | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/研究：信息搜集-8bf98d51c872__20260925.md | null | true |
+| KB-65-RESEARCH-VIRAL-CONTENT-DOC-0F3358502B2F | 1.0 | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260925.md | false |
+| KB-65-RESEARCH-VIRAL-CONTENT-DOC-0F3358502B2F | 1.1 | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260917.md | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260928.md | false |
+| KB-65-RESEARCH-VIRAL-CONTENT-DOC-0F3358502B2F | 1.2 | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/研究：拆解爆款内容-0f3358502b2f__20260925.md | null | true |
+| KB-65-SOP-WECHAT-VIRAL-ARTICLE-DOC-A8F7D4690B45 | 1.0 | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260925.md | false |
+| KB-65-SOP-WECHAT-VIRAL-ARTICLE-DOC-A8F7D4690B45 | 1.1 | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260925.md | 2026-09-25 | 2026-09-25 | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260917.md | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260928.md | false |
+| KB-65-SOP-WECHAT-VIRAL-ARTICLE-DOC-A8F7D4690B45 | 1.2 | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/SOP：公众号文章生产流程-a8f7d4690b45__20260925.md | null | true |

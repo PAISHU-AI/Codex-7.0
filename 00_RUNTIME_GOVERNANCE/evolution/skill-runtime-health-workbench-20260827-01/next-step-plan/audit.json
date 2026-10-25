@@ -1,0 +1,82 @@
+{
+  "schema_version": "paishu-skill-health/promotion-audit-v1",
+  "audit_id": "audit-skill-runtime-health-promotion-20260827-01",
+  "phase": "EVIDENCE_ONLY",
+  "mutation_authority": false,
+  "findings": [
+    {
+      "finding_id": "SHG-F001-NO-COMPATIBLE-QUEUE",
+      "severity": "high",
+      "status": "fail",
+      "owner": "ceo-runtime-asset-governance",
+      "evidence": "latest valid Queue is terminal PARTIAL without candidate lineage; historical RUNNING Queue has catalog hash drift",
+      "required_action": "create exactly one new foreground lineage only after approval; do not claim or clone an old Queue"
+    },
+    {
+      "finding_id": "SHG-F002-DIRECT-CANDIDATE-VALIDATOR-DRIFT",
+      "severity": "critical",
+      "status": "fail",
+      "owner": "ceo-agent-evolution",
+      "evidence": "skill-evolution-contract defines user-sponsored-direct but skill_factory.py and test_skill_factory.py require automatic repetition 3/2 and contain no direct branch",
+      "required_action": "separate EVOLVE_AGENT transaction; never fabricate repetition evidence"
+    },
+    {
+      "finding_id": "SHG-F003-PROMOTER-TREE-SHAPE-DRIFT",
+      "severity": "critical",
+      "status": "fail",
+      "owner": "ceo-agent-evolution",
+      "evidence": "promote_portable_skill_tree.py accepts exactly eight fixed files and only agents/references directories; candidate requires scripts/diagnose.py and has four files",
+      "required_action": "generalize the no-overwrite manifest contract and tests in a separate EVOLVE_AGENT transaction before any promotion"
+    },
+    {
+      "finding_id": "SHG-F004-CANDIDATE-NOT-PROMOTED",
+      "severity": "high",
+      "status": "fail",
+      "owner": "ceo-skill-factory",
+      "evidence": "Portable and Live exact Skill targets are absent",
+      "required_action": "after F002/F003 close, validate and promote Portable first under an exact frozen plan"
+    },
+    {
+      "finding_id": "SHG-F005-NO-FRESH-SESSION-EVIDENCE",
+      "severity": "high",
+      "status": "manual_check",
+      "owner": "ceo-runtime-asset-governance",
+      "evidence": "candidate is staging-only and cannot be discovered by a fresh installed registry",
+      "required_action": "run fresh-session discovery only after separately approved exact Live mirror"
+    },
+    {
+      "finding_id": "SHG-F006-NO-STATIC-AGENT-SKILL-BINDING",
+      "severity": "high",
+      "status": "fail",
+      "owner": "paishu-cto-agent",
+      "evidence": "Custom Agent TOMLs have no Skill grant; executive capability map explicitly denies binding authority; Owner selects and reads the Skill at runtime",
+      "required_action": "use CTO runtime selection, not an invented binding field"
+    },
+    {
+      "finding_id": "SHG-F007-SPECIALIST-DISPATCH-CONFLICT",
+      "severity": "critical",
+      "status": "fail",
+      "owner": "rule-governor",
+      "evidence": "only registered Executive Owners dispatch professional Skills; the CTO-subordinate FDE precedent explicitly has skill_dispatch_authority=false",
+      "required_action": "reject paishu-skill-governance-agent as a direct Skill dispatcher; keep CTO as dispatcher"
+    },
+    {
+      "finding_id": "SHG-F008-AGENT-NOT-NECESSARY",
+      "severity": "medium",
+      "status": "fail",
+      "owner": "paishu-cto-agent",
+      "evidence": "the proposed specialist adds no legal execution authority beyond the exact Skill and would introduce another handoff without an independent workflow",
+      "required_action": "do not create the Agent; reconsider only after independent repeated Agent-level work proves value"
+    }
+  ],
+  "overlap_matrix": [
+    {"component": "ceo-skill-factory", "owns": "qualification, frozen eval, promotion lifecycle", "does_not_own": "ordinary local diagnostic execution after release"},
+    {"component": "Host Rule Governor", "owns": "routing, authority, approval, independent Agent-evolution apply", "does_not_own": "Skill runtime diagnostics"},
+    {"component": "skill-governance", "owns": "portfolio add/merge/version/retire/trigger quality", "does_not_own": "runtime health receipts"},
+    {"component": "skill-stocktake", "owns": "Claude/ECC bulk quality stocktake", "does_not_own": "Codex local runtime status/activity or exact repair plans"},
+    {"component": "paishu-cto-agent", "owns": "primary technical Owner and legal Skill dispatch", "does_not_own": "Portable/Live/Current authority"},
+    {"component": "proposed specialist", "owns": "nothing distinct enough to justify creation", "does_not_own": "Skill dispatch, routing, source authority, approval, Live, Current"}
+  ],
+  "architectural_decision": "reject-new-agent-and-use-cto-direct-skill-selection",
+  "terminal_status": "waiting_approval"
+}

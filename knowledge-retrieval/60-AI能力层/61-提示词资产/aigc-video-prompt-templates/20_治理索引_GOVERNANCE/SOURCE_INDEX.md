@@ -1,0 +1,7 @@
+# Source Index
+
+| source_id | relative_path | sha256 | source_date | registered_at | access_tier | linked_knowledge_ids | status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SRC-20260917-001-01 | 00_知识源文件_SOURCE/SRC-20260917-001/ai-short-drama-comic-premium-video-prompt-template.docx | sha256:8fd0ad50f10ec0de6cf2cac5d4163f711abb821dc3cbbd9cd074ecf4800ebeda | null | 2026-09-17 | internal | KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-AI-SHORT-DRAMA-COMIC-PREMIUM-VIDEO-PROMPT-TEMPLA-3D71EB879A73, KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-ECOMMERCE-AI-VIDEO-PROMPT-TEMPLATE-D28F81EDEC4A | review; proposed_asset_level_mapping |
+| SRC-20260917-001-02 | 00_知识源文件_SOURCE/SRC-20260917-001/ecommerce-ai-video-prompt-template.docx | sha256:512e084f7827c7d610d67ca0fca795e862317400ee763d4410647f216814d1b0 | null | 2026-09-17 | internal | KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-AI-SHORT-DRAMA-COMIC-PREMIUM-VIDEO-PROMPT-TEMPLA-3D71EB879A73, KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-ECOMMERCE-AI-VIDEO-PROMPT-TEMPLATE-D28F81EDEC4A | review; proposed_asset_level_mapping |
+| SRC-20260917-001-03 | 00_知识源文件_SOURCE/SRC-20260917-001/validation-summary.json | sha256:9c1341ad8ef999b10922fe84780cd030606a524f3afa813ac902b6516322540e | null | 2026-09-17 | internal | KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-AI-SHORT-DRAMA-COMIC-PREMIUM-VIDEO-PROMPT-TEMPLA-3D71EB879A73, KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-ECOMMERCE-AI-VIDEO-PROMPT-TEMPLATE-D28F81EDEC4A | review; proposed_asset_level_mapping |

@@ -1,0 +1,25 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/closeout-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "run_id": "run-20260827-testing-stage-skill-upgrade-v1",
+  "closed_at": "2026-08-27T11:39:36Z",
+  "status": "blocked",
+  "phase": "CLOSEOUT",
+  "circuit_breaker": {"tripped": true, "reason": "two independent CQO reject rounds", "reject_rounds": 2, "further_candidate_edit_allowed": false, "portable_plan_allowed": false},
+  "candidate": {"asset_decision": "extend-existing", "testing_tree_sha256": "590ff74c4f6984d02f73487a0028cbc1ee8f78b37cca154b3f2cdc53e09d590b", "testing_file_count": 2, "qa_pro_tree_sha256": "d1ac698da8a78c54670d29af144525427c77464c891d70e84c2b7c3aaae14cdf", "qa_pro_file_count": 5, "deterministic_tests": "32/32 pass", "candidate_only": true},
+  "independent_review": {
+    "round_1": {"verdict": "reject", "review_sha256": "2b0953f58b8246780ba662fe448f87113f1b65e1ef2868f8819b35624af214ee", "negative_control_sha256": "b6cc77a39476a99bd9536f3c363c063697c3303511d974ce70629f2d103ea58f"},
+    "round_2": {"verdict": "reject", "review_sha256": "65c8af5cfd8e9affcc14531113c48fb7f5924338cb51fe15e65c966feb42f970", "negative_control_sha256": "e89e95f0208c1ddf944c92091304c3b44818e1b3072e1df6d89eb84f33446d41", "repair_verification_sha256": "48b35b2b7b9bcf6f4070d92f984f29bbb4a1bb49ef4631cbd77f6a3d3920c957"}
+  },
+  "blocking_findings": [
+    {"id": "CQO-R2-001", "severity": "blocker", "summary": "receipt schema and helper leave nested scope and model-evaluation content open"},
+    {"id": "CQO-R2-002", "severity": "blocker", "summary": "an unrelated nonempty graph can still be mislabeled dependency_graph instead of absent_graph_fallback"}
+  ],
+  "passed_hard_boundaries": ["zero Node runtime file or dependency", "zero education-domain term or contract", "zero project service copy or absolute path", "zero project-runtime hard dependency", "zero provider adapter schema endpoint network or credential behavior", "zero arbitrary command execution", "standalone deterministic local fallback exists", "testing and qa-pro remain distinct existing Skills"],
+  "authority_and_noninterference": {"canonical_portable_mutated": false, "portable_testing_pre_and_post_tree_sha256": "ef657136121003a68297139dfc8d021dac9ccdbf0856ff59c34d9a66af5a2dad", "portable_qa_pro_pre_and_post_tree_sha256": "36b875adac68e569b2a87f562e2700bffe0ef03aca213ad71845ba7c96120680", "live_mutated": false, "current_mutated": false, "provider_invoked": false, "cleanup_performed": false, "account_or_permission_changed": false, "portable_plan_created": false, "authorization_string_created": false},
+  "iteration_route": "reject",
+  "candidate_handoff": "skipped-circuit-breaker",
+  "repetition": {"record_status": "unavailable-no-A2-authority-for-global-database-write", "query_status": "complete", "automatic_threshold": {"minimum_occurrences": 3, "minimum_independent_runs": 2}, "candidate_count": 0},
+  "residual_risk": ["The isolated candidate remains non-promotable and must not be copied into Portable or Live.", "Official quick_validate remains unavailable because PyYAML is absent; focused replacement checks do not cure the semantic blockers."],
+  "next_safe_action": "If the owner still wants this outcome, begin a new foreground SKILL_FACTORY transaction with a new frozen evaluation and no inherited approval."
+}

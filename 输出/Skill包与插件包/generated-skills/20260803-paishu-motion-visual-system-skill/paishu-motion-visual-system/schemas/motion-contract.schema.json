@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paishu.local/schemas/motion-contract-v1.json",
+  "title": "PAISHU Motion Contract",
+  "type": "object",
+  "required": ["version", "asset_id", "carriers", "principles", "scenes", "qa"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "motion-contract/v1"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,96}$"
+    },
+    "carriers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["html", "pptx", "pdf", "static"]
+      }
+    },
+    "principles": {
+      "type": "object",
+      "required": ["tone", "duration_ms_default", "density", "reduced_motion"],
+      "additionalProperties": true,
+      "properties": {
+        "tone": {
+          "type": "string",
+          "minLength": 3
+        },
+        "duration_ms_default": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "density": {
+          "enum": ["low", "medium", "high"]
+        },
+        "reduced_motion": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "intent", "html", "pptx", "accessibility"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{2,96}$"
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 8
+          },
+          "html": {
+            "type": "object",
+            "required": ["effect", "implementation", "trigger", "duration_ms"],
+            "additionalProperties": true,
+            "properties": {
+              "effect": {
+                "type": "string",
+                "minLength": 2
+              },
+              "implementation": {
+                "type": "string",
+                "minLength": 2
+              },
+              "trigger": {
+                "type": "string",
+                "minLength": 2
+              },
+              "duration_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              }
+            }
+          },
+          "pptx": {
+            "type": "object",
+            "required": ["tier", "implementation", "fallback"],
+            "additionalProperties": true,
+            "properties": {
+              "tier": {
+                "enum": [
+                  "progressive-reveal",
+                  "native-transition-optional",
+                  "embedded-media",
+                  "static-fallback"
+                ]
+              },
+              "implementation": {
+                "type": "string",
+                "minLength": 3
+              },
+              "fallback": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
+          },
+          "accessibility": {
+            "type": "object",
+            "required": ["reduced_motion", "reading_safe"],
+            "additionalProperties": true,
+            "properties": {
+              "reduced_motion": {
+                "type": "boolean"
+              },
+              "reading_safe": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "required": [
+        "html_browser_check",
+        "pptx_static_check",
+        "reduced_motion_check",
+        "fallback_check"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "html_browser_check": {
+          "type": "boolean"
+        },
+        "pptx_static_check": {
+          "type": "boolean"
+        },
+        "reduced_motion_check": {
+          "type": "boolean"
+        },
+        "fallback_check": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

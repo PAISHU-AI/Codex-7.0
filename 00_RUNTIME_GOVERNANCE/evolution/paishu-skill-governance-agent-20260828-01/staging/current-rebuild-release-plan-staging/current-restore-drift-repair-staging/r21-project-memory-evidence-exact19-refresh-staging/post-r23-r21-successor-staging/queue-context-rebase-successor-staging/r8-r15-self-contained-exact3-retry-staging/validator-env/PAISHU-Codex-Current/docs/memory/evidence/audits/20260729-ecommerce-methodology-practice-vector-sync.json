@@ -1,0 +1,130 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-29T15:33:12+08:00",
+  "source_line": "User identified that the ecommerce knowledge base still had platform-layer content but lacked ecommerce methodology and practical experience.",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "现在只是平台层的内容，没有电商的方法论和实战经验",
+    "action_class": "A2",
+    "mutation_authority": "governed_ecommerce_knowledge_repair_and_vector_upsert_only"
+  },
+  "knowledge_assets": {
+    "total_ecommerce_assets": 11,
+    "created": 2,
+    "updated": 8,
+    "new_assets": [
+      "knowledge-retrieval/06_RESEARCH/ecommerce-operating-methodology",
+      "knowledge-retrieval/05_CASES/ecommerce-practice-pattern-library"
+    ],
+    "methodology_model": "four layers and twelve operating loops",
+    "practice_pattern_count": 18,
+    "practice_pattern_type": "practitioner_heuristic",
+    "practice_observation_status": "not_observed_on_paishu_store",
+    "practice_actual_result": null,
+    "case_count": 5,
+    "case_policy": "teaching simulations only; no real product, store, customer or operating result claims",
+    "real_product_fields": "待补充",
+    "observation_fields": "未观测"
+  },
+  "knowledge_layers": {
+    "platform_map": "official-current platform entries and governed role model",
+    "operating_methodology": "method-derived four-layer/twelve-loop decision system",
+    "practice_patterns": "conditional practitioner heuristics with diagnosis, metrics, guardrails, stop conditions and counterexamples",
+    "verified_performance": "requires authorised subject, period, metric definition, raw source reference and SHA-256; no current records"
+  },
+  "preconditions": {
+    "service_health": "ok",
+    "fresh_backup": "created",
+    "backup_path_redacted": "knowledge-service/backups/paishu_knowledge-20260729-152953.dump",
+    "backup_validation": "pg_restore --list passed",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "pre_ingest_drift": {
+      "changed_documents": 6,
+      "missing_documents": 2,
+      "enabled_extras": 0
+    }
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "builder_sha256": "sha256:898e3488db68c80b1053165ddb27e753f348f7eeca855e0668ac77ca5b54ea0c",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "manifest_file_sha256": "sha256:52be05c96b66276f30214a9a446f0071c3e141f71f6958a8dbeebd6e410d975a",
+    "source_manifest_digest": "sha256:563af0a54da29ced5764fffa0827f46eab0ee76d3d4da40717028b7ee80f5a6d",
+    "included": 80,
+    "default_enabled": 48,
+    "review": 32,
+    "stable_external_ids": "legacy 01-78 preserved; ecommerce operating methodology fixed at 79; ecommerce practice-pattern library fixed at 80"
+  },
+  "ingest": {
+    "ingested": 8,
+    "updated_revisions": 6,
+    "new_documents": 2,
+    "skipped": 72,
+    "failed": 0,
+    "delete_document": false,
+    "enable_document": false,
+    "disable_document": false
+  },
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 76,
+    "metadata_complete": 76,
+    "publish_records": 80,
+    "source_documents": 80,
+    "database_documents": 134,
+    "enabled_documents": 48,
+    "disabled_extras": 54,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "chunk_count": 617,
+    "status": "synced_with_disabled_extras",
+    "evidence_digest": "sha256:18729c1f6716395f0c7914fc01254c8fabf2bad5f7457c5cfc562cf7b7a08114"
+  },
+  "smoke_tests": [
+    {
+      "query": "电商经营方法论是什么 从选品到复购怎么系统经营",
+      "top_sources": ["74_电商经营知识总图.md", "77_电商经营_RAG_中枢.md", "79_电商经营方法论.md"],
+      "status": "passed"
+    },
+    {
+      "query": "曝光上升点击下降先查什么",
+      "top_sources": ["80_电商实战经验模式库.md", "77_电商经营_RAG_中枢.md", "79_电商经营方法论.md"],
+      "status": "passed"
+    },
+    {
+      "query": "GMV 增长 利润变差 先查退款成本促销投放",
+      "top_sources": ["77_电商经营_RAG_中枢.md", "79_电商经营方法论.md", "80_电商实战经验模式库.md"],
+      "status": "passed"
+    },
+    {
+      "query": "经验卡 practitioner heuristic observed practice verified operational evidence",
+      "top_sources": ["80_电商实战经验模式库.md", "71_电商运营全链路_Playbook.md", "79_电商经营方法论.md"],
+      "status": "passed"
+    },
+    {
+      "query": "没有真实产品怎么做电商实验",
+      "top_sources": ["77_电商经营_RAG_中枢.md", "70_电商经营_FAQ.md", "79_电商经营方法论.md"],
+      "status": "passed"
+    }
+  ],
+  "project_docs": {
+    "durable_doc": "docs/knowledge/ecommerce-platform-matrix-knowledge-base.md",
+    "durable_doc_sha256": "sha256:d3d0d570a8101db4574ac0abf6e391a6e3db69db65e346c2489fad2c8b9f397b",
+    "docs_index_sha256": "sha256:a99c89a9247548dcd486673c48f3e093e7cb77ebcc5245ae815712df6fc38431",
+    "project_memory_sha256": "sha256:701da62b9399db0f6a86e5eba5963e640d027f9e47a9c8f919ca1da781a4a7bd"
+  },
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "real_performance_claims_created": false,
+  "source_authority_preserved": true,
+  "notes": [
+    "Canonical source remains knowledge-retrieval/.",
+    "Vector collection remains a derived retrieval projection only.",
+    "The practice-pattern library contains conditional heuristics, not PAISHU store observations or verified performance.",
+    "No Portable Runtime, Live Runtime, Current package, Skill, Agent, remote platform account or source deletion was changed."
+  ]
+}

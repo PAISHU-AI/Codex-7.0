@@ -1,0 +1,24 @@
+{
+  "schema_version": "paishu-cleaner/exact7-safety-blocker-v1",
+  "status": "BLOCKED_CONDITIONAL_INODE_DELETE_UNAVAILABLE",
+  "user_execution_authorization_received": true,
+  "targets_deleted": 0,
+  "writes_to_cleanup_targets": false,
+  "target_set_digest": "3523a26dfa62cc0812f7d1259a93fd1689c45b1d29b3fbbabb0ca73bdd96902a",
+  "exact_plan_digest": "941b240fb1bce2afdb5cbfd25677e09b34de3bf0deee493b20ef09c0ee001578",
+  "executor_sha256": "27869ac27a29ff5dcc336d40eb24137dd666f2436cf25568641b0d43761e5903",
+  "independent_review": "performed",
+  "reproduced_races": [
+    "P0 final quarantine-name rebind before unlink can delete an unapproved replacement inode",
+    "pycache file final quarantine-name rebind before unlink can delete an unapproved replacement inode",
+    "pycache directory final quarantine-name rebind before rmdir can delete an unapproved replacement inode"
+  ],
+  "required_property": "The deletion syscall must be conditional on the final name still resolving to the frozen device and inode.",
+  "available_property": "The platform exposes name-based unlink and rmdir with a non-atomic check-to-syscall interval.",
+  "safe_disposition": "Fail closed with all seven targets retained. Do not use rm, Finder, shell deletion, or the candidate executor as an exact-inode substitute.",
+  "scope_expansion_required": true,
+  "next_decision": [
+    "Explicitly accept a weaker non-adversarial best-effort deletion model",
+    "Retain the seven targets and close them as capability-blocked"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"paishu-skill-governance-agent/exact17-receipt-v1",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","transaction_id","state","executor_sha256","contract_digest","authorization_sha256","target_binding_digest","terminal_commit_reached","mutation_performed","mutation_count","durable_receipt_written","further_target_mutation_allowed","seal"],
+  "properties":{
+    "schema_version":{"const":"paishu-skill-governance-agent/exact17-receipt-v1"},"transaction_id":{"type":"string"},"state":{"enum":["PREPARED","PARTIAL","COMPENSATING","COMPENSATED","COMPENSATION_BLOCKED","COMMITTED","SETTLEMENT_REQUIRED","POST_TERMINAL_DRIFT"]},"executor_sha256":{"type":"string"},"contract_digest":{"type":"string"},"authorization_sha256":{"type":"string"},"target_binding_digest":{"type":"string"},"terminal_commit_reached":{"type":"boolean"},"mutation_performed":{"type":"boolean"},"mutation_count":{"type":"integer","minimum":0,"maximum":17},"durable_receipt_written":{"type":"boolean"},"further_target_mutation_allowed":{"const":false},"error_class":{"type":"string"},"seal":{"type":"string"}
+  }
+}

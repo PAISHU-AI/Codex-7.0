@@ -1,0 +1,92 @@
+{
+  "AUDIT-AUTOMATION-SCRIPTS": {
+    "outcome": "SUCCEEDED",
+    "summary": "Automation inventory confirms fixed handler preflight and queue validation are present, while Portable and Live queue-engine identities differ; old approval-bound ledgers therefore fail closed and cannot be reused.",
+    "evidence_refs": ["engine-portable-sha256:eb064634a873dad2bbeb3526ec922d1839ad1b1cf7c67f2d4f06c04ac42d4247", "engine-live-sha256:64b8d445e235d2bdd4dec63049100b5e82ed75ea849ec3a99b3d1b2abd6bda93", "predecessor-freeze-sha256:e5ee28a784b864cfe427eed5eea63f3eac83ecda154cb51f3c8e7af3913b8e81"]
+  },
+  "AUDIT-TOOLS-APPS": {
+    "outcome": "SUCCEEDED",
+    "summary": "Capability surfaces were inventoried without invoking external providers or granting new permissions; the authority hierarchy change concerns local governance contracts and does not manufacture tool, App, Plugin, or MCP authority.",
+    "evidence_refs": ["queue-result:STATUS-CAPABILITY-SURFACES", "catalog-sha256:df004b45f62b6d178736e3bc7fa8f41519fefc2639cb4c5736902ab392438208", "registry-sha256:c9c0a57757d731d4399cbad34e233a4d7bfe7843061cb123391d102921376d7c"]
+  },
+  "AUDIT-G01": {
+    "outcome": "SUCCEEDED",
+    "summary": "G01 assessment finds V6.0 active, but canonical Portable and Live are not at parity and Current is stale. Portable remains the only source authority; Live and Current must stay derived A4 targets.",
+    "evidence_refs": ["queue-command:STATUS-RUNTIME-VERSION:pass", "queue-command:STATUS-RUNTIME-PARITY:finding-signal", "validator:paishu-ceo-agent:live-parity-fail"]
+  },
+  "AUDIT-G02": {
+    "outcome": "SUCCEEDED",
+    "summary": "G02 assessment finds both active V6.0 prompt sources still encode Cleaner P0-P3 and do not fully encode the requested Portable-authority and CEO-to-Owner-to-Skill hierarchy; version-contract markers also stop at P3.",
+    "evidence_refs": ["path:skill_system/codex-v5/codex-prompt-v6.0-runtime.md", "path:skill_system/codex-v5/codex-prompt-v6.0-full.md", "path:00_RUNTIME_GOVERNANCE/state/runtime-version.json"]
+  },
+  "AUDIT-G03": {
+    "outcome": "SUCCEEDED",
+    "summary": "G03 assessment finds project AGENTS already describes the requested authority model and P0-P4, but the canonical Portable routing and runtime rule sources have not converged to it.",
+    "evidence_refs": ["queue-command:AUDIT-PROJECT-RULES:pass", "path:AGENTS.md", "path:portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md"]
+  },
+  "AUDIT-G04": {
+    "outcome": "SUCCEEDED",
+    "summary": "G04 assessment finds role mesh entries but no machine-verifiable domain-director dispatch registry. CEO wording must be bounded to execution integration and cannot imply source, approval, platform, or cross-owner override authority.",
+    "evidence_refs": ["queue-command:STATUS-ROLE-ROUTING:pass", "path:portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md", "path:portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md"]
+  },
+  "AUDIT-G05": {
+    "outcome": "SUCCEEDED",
+    "summary": "G05 assessment confirms the single PAISHU Source Route and Skill lifecycle checks pass, but the CEO-to-Owner-to-Skill boundary is not yet represented as a validated owner registry and non-escalation contract.",
+    "evidence_refs": ["queue-command:AUDIT-SKILL-ROUTES:pass", "queue-command:AUDIT-SKILL-SOURCE-REVIEW:pass", "queue-command:STATUS-SKILL-LIFECYCLE:pass"]
+  },
+  "AUDIT-G06": {
+    "outcome": "SUCCEEDED",
+    "summary": "G06 assessment finds the Skill evolution contract still permits A3-time Live mirroring, conflicting with the required Portable A3 then exact-target Live/Current A4 sequence.",
+    "evidence_refs": ["path:portable-runtime/.codex/agents/paishu-ceo-agent/contracts/skill-evolution-contract.md", "path:portable-runtime/.codex/agents/paishu-ceo-agent/contracts/control-plane-contract.md", "path:portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md"]
+  },
+  "AUDIT-G07": {
+    "outcome": "SUCCEEDED",
+    "summary": "G07 assessment completed from current preference and routing evidence; user-skill bootstrap is present, while Live preference evidence emits a finding signal and must not be called parity-complete.",
+    "evidence_refs": ["queue-command:STATUS-USER-PREFERENCES:finding-signal", "queue-command:AUDIT-GLOBAL-MEMORY:finding-signal", "path:portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md"]
+  },
+  "AUDIT-G08": {
+    "outcome": "SUCCEEDED",
+    "summary": "G08 re-observation remains blocked: current memory/project-evidence audits report source-hash drift, and no union-first plan or memory-specific A3/A4 authorization exists. This finding is preserved as manual-only and may not be hidden inside package work.",
+    "evidence_refs": ["queue-command:AUDIT-GLOBAL-MEMORY:finding-signal", "queue-command:AUDIT-PROJECT-MEMORY:finding-signal", "contract:durable-memory-union"]
+  },
+  "AUDIT-G09": {
+    "outcome": "SUCCEEDED",
+    "summary": "G09 assessment finds seven current evidence-index source hashes and one project-graph source hash stale after recent Portable/project changes. Historical G09 approval is evidence only and is not reusable under the current engine or plan.",
+    "evidence_refs": ["queue-command:AUDIT-PROJECT-MEMORY:finding-signal", "path:docs/memory/evidence/index.jsonl", "path:docs/knowledge/project-graph.json"]
+  },
+  "AUDIT-G10": {
+    "outcome": "SUCCEEDED",
+    "summary": "G10 registered knowledge-root audit passes. No background ingestion or vector mutation is authorized by this assessment.",
+    "evidence_refs": ["queue-command:AUDIT-KNOWLEDGE:pass", "path:knowledge-retrieval/.paishu-knowledge-root.json"]
+  },
+  "AUDIT-G11": {
+    "outcome": "SUCCEEDED",
+    "summary": "G11 capability assessment confirms two personal Custom Agent identities and the current local capability registry; no App, Plugin, MCP, or tool is allowed to override Portable policy or expand CEO and Owner authority.",
+    "evidence_refs": ["queue-result:STATUS-CAPABILITY-SURFACES", "queue-result:AUDIT-TOOLS-APPS", "registry-sha256:c9c0a57757d731d4399cbad34e233a4d7bfe7843061cb123391d102921376d7c"]
+  },
+  "AUDIT-G12": {
+    "outcome": "SUCCEEDED",
+    "summary": "G12 automation assessment confirms the queue fails closed on engine identity drift. The authority-model candidate must add deterministic contract tests; it may not create background dispatch, implicit approval, or a second route.",
+    "evidence_refs": ["queue-result:AUDIT-AUTOMATION-SCRIPTS", "engine-portable-sha256:eb064634a873dad2bbeb3526ec922d1839ad1b1cf7c67f2d4f06c04ac42d4247", "predecessor:queue-9e3a3bbd8760bf476ece4f21:invalid"]
+  },
+  "AUDIT-G13": {
+    "outcome": "SUCCEEDED",
+    "summary": "G13 independent boundary assessment found no authorization to export secrets, credentials, raw sessions, or provider state. The general Portable audit emitted non-privacy findings, so G13 remains manual-check until the strict artifact set records independent privacy evidence.",
+    "evidence_refs": ["queue-command:AUDIT-PRIVACY:finding-signal", "contract:g01-g15-audit:G13", "scope:no-external-provider-action"]
+  },
+  "AUDIT-G14": {
+    "outcome": "SUCCEEDED",
+    "summary": "G14 restore dry-run is not ready against the stale Current derivative and current residue; restore cannot pass before authorized Portable convergence, A4 Current rebuild, and clean package verification.",
+    "evidence_refs": ["queue-command:AUDIT-RESTORE-DRY-RUN:finding-signal", "path:scripts/restore_on_new_mac.sh", "path:portable-runtime/MANIFEST.md"]
+  },
+  "AUDIT-G15": {
+    "outcome": "SUCCEEDED",
+    "summary": "G15 package freshness fails: Current diverges from source/Portable and package layout contains excluded residue. Current cannot be rebuilt before post-audit validation, fresh discovery, and G08 settlement.",
+    "evidence_refs": ["queue-command:AUDIT-PACKAGE-FRESHNESS:finding-signal", "queue-command:AUDIT-COMMERCIAL-CONTENT:pass", "path:PAISHU-Codex-Current"]
+  },
+  "AUDIT-SYNTHESIZE": {
+    "outcome": "SUCCEEDED",
+    "summary": "Fresh G01-G15 synthesis identifies four stable remediation findings: authority hierarchy contract drift, Cleaner P0-P4 schema migration, G08 durable-memory union/manual settlement blocker, and G09 project evidence drift. Live and Current remain derived A4 work and are not included in A3 apply authority.",
+    "evidence_refs": ["finding:G02-AUTHORITY-HIERARCHY-CONTRACT-DRIFT", "finding:G12-CLEANER-P0-P4-SCHEMA-MIGRATION", "finding:G08-DURABLE-MEMORY-UNION-BLOCKER", "finding:G09-PROJECT-EVIDENCE-HASH-DRIFT"]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-job/v1",
+  "title": "PAISHU Content Job v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "mode",
+    "vertical",
+    "artifact",
+    "reader_migration",
+    "proposition",
+    "sources",
+    "claims",
+    "voice",
+    "method_stack",
+    "structure",
+    "quality_profile",
+    "rights_and_compliance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "paishu-content-job/v1"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,95}$"
+    },
+    "mode": {
+      "enum": ["PLAN", "CREATE", "REWRITE", "DIAGNOSE", "ADAPT"]
+    },
+    "vertical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vertical_id", "primary_owner", "single_final_owner"],
+      "properties": {
+        "vertical_id": {"type": "string", "minLength": 1},
+        "primary_owner": {"type": "string", "minLength": 1},
+        "single_final_owner": {"const": true},
+        "support_owners": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "channel", "language", "delivery_format"],
+      "properties": {
+        "type": {"type": "string", "minLength": 1},
+        "channel": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "minLength": 2},
+        "target_length": {"type": ["integer", "null"], "minimum": 1},
+        "delivery_format": {"type": "string", "minLength": 1},
+        "publication_state": {
+          "enum": ["internal-draft", "review-draft", "near-final", "public-final"]
+        }
+      }
+    },
+    "reader_migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audience", "situation", "old_model", "new_model", "desired_action"],
+      "properties": {
+        "audience": {"type": "string", "minLength": 1},
+        "situation": {"type": "string", "minLength": 1},
+        "old_model": {"type": "string", "minLength": 1},
+        "attention_break": {"type": "string"},
+        "new_model": {"type": "string", "minLength": 1},
+        "trust_requirement": {"type": "string"},
+        "desired_action": {"type": "string", "minLength": 1}
+      }
+    },
+    "proposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["one_line_truth", "reader_value", "boundary"],
+      "properties": {
+        "one_line_truth": {"type": "string", "minLength": 1},
+        "reader_value": {"type": "string", "minLength": 1},
+        "cost_of_inaction": {"type": ["string", "null"]},
+        "boundary": {"type": "string", "minLength": 1},
+        "must_be_memorable": {"type": "boolean", "default": true}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["knowledge_gate", "source_refs"],
+      "properties": {
+        "knowledge_gate": {"enum": ["KG1", "KG2", "KG3"]},
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "locator", "authority", "status"],
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1},
+              "locator": {"type": "string", "minLength": 1},
+              "sha256": {
+                "type": ["string", "null"],
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "authority": {"enum": ["primary", "official", "approved-internal", "secondary", "illustrative"]},
+              "status": {"enum": ["verified", "needs-refresh", "unverified", "restricted"]},
+              "rights_note": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "missing_sources": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "type", "text", "risk", "treatment"],
+        "properties": {
+          "claim_id": {"type": "string", "pattern": "^C[0-9]{2,4}$"},
+          "type": {"enum": ["fact", "hypothesis", "inference", "recommendation", "illustration"]},
+          "text": {"type": "string", "minLength": 1},
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "risk": {"enum": ["low", "medium", "high"]},
+          "treatment": {"enum": ["keep", "qualify", "verify", "remove", "needs-review"]}
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_register", "relationship", "forbidden_patterns"],
+      "properties": {
+        "primary_register": {"type": "string", "minLength": 1},
+        "relationship": {"type": "string", "minLength": 1},
+        "brand_contract_id": {"type": ["string", "null"]},
+        "spoken_level": {"enum": ["low", "medium", "high"]},
+        "forbidden_patterns": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "method_stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mandatory", "optional"],
+      "properties": {
+        "mandatory": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^K[0-9]{2}$"}
+        },
+        "optional": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^K[0-9]{2}$"}
+        },
+        "selection_reason": {"type": "string"}
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["opening_job", "progression_jobs", "ending_job"],
+      "properties": {
+        "opening_job": {"type": "string", "minLength": 1},
+        "progression_jobs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"}
+        },
+        "ending_job": {"type": "string", "minLength": 1},
+        "cta": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["action", "promise", "destination", "intensity"],
+          "properties": {
+            "action": {"type": "string"},
+            "promise": {"type": "string"},
+            "destination": {"type": "string"},
+            "intensity": {"enum": ["none", "low", "medium", "high"]}
+          }
+        }
+      }
+    },
+    "quality_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "minimum_score", "hard_blockers_must_be_zero"],
+      "properties": {
+        "tier": {"enum": ["standard", "flagship"]},
+        "minimum_score": {"type": "integer", "minimum": 42, "maximum": 50},
+        "hard_blockers_must_be_zero": {"const": true},
+        "minimum_dimension_score": {"type": "integer", "minimum": 3, "maximum": 5}
+      }
+    },
+    "rights_and_compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exact_living_author_imitation", "unsupported_claims_allowed", "required_reviews"],
+      "properties": {
+        "exact_living_author_imitation": {"const": false},
+        "unsupported_claims_allowed": {"const": false},
+        "prohibited_terms": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "required_reviews": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,76 @@
+{
+  "schema_version": "paishu-ceo-agent/host-evidence-manifest-v1",
+  "run_id": "run-20260719-030907-remediate",
+  "queue_id": "queue-e2286506a4f6a410f582b50c",
+  "source": "current-host-side-read-only-evidence",
+  "evidence_rows": [
+    {
+      "id": "HOST-STATUS-RUNTIME-PARITY",
+      "command": "python3 scripts/audit_portable_runtime.py",
+      "exit_code": 0,
+      "summary": "Portable and Live contain 290 Skills, one custom Agent, 11 Agent Skills, and 110 memories; all diffs are empty; one active route; no sensitive-content hits."
+    },
+    {
+      "id": "HOST-STATUS-CEO-AGENT-INTEGRITY",
+      "command": "python3 -B scripts/validate_paishu_ceo_agent.py",
+      "exit_code": 0,
+      "summary": "103 queue tasks, 247 unit tests, 35 of 35 evaluation cases, and Portable to Live parity passed."
+    },
+    {
+      "id": "HOST-STATUS-RUNTIME-VERSION",
+      "command": "runtime-version audit",
+      "exit_code": 0,
+      "summary": "Runtime-version contract audit passed."
+    },
+    {
+      "id": "HOST-STATUS-ROLE-ACTIVATION",
+      "command": "role-activation audit",
+      "exit_code": 0,
+      "summary": "Role-activation contract audit passed."
+    },
+    {
+      "id": "HOST-AUDIT-SKILL-EXECUTION",
+      "command": "skill-execution audit",
+      "exit_code": 0,
+      "summary": "Skill execution-tier audit passed."
+    },
+    {
+      "id": "HOST-AUDIT-PROJECT-MEMORY-PRE-FIX",
+      "command": "node $HOME/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs --cwd .",
+      "exit_code": 1,
+      "summary": "The GPT-Image-2 governance document lacked four standard metadata headings and five KG source hashes were stale across .ai_project.md and scripts/audit_portable_runtime.py evidence relations."
+    },
+    {
+      "id": "HOST-AUDIT-PROJECT-MEMORY-POST-FIX",
+      "command": "node $HOME/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs --cwd .",
+      "exit_code": 0,
+      "summary": "The bounded three-file project-memory repair passed the original audit."
+    },
+    {
+      "id": "HOST-AUDIT-MEMORY-EVIDENCE-POST-FIX",
+      "command": "project-memory evidence audit",
+      "exit_code": 0,
+      "summary": "Project-memory evidence audit passed after refreshing the two directly affected evidence hashes."
+    },
+    {
+      "id": "HOST-AUDIT-KNOWLEDGE-GOVERNANCE-POST-FIX",
+      "command": "knowledge-governance audit",
+      "exit_code": 0,
+      "summary": "Knowledge-governance audit passed after refreshing five graph source hashes and verification time."
+    },
+    {
+      "id": "HOST-STATUS-PACKAGE-FRESHNESS",
+      "command": "python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+      "exit_code": 1,
+      "summary": "Current directory and ZIP are stale for exactly docs/governance/gpt-image-2-skill-system.md, docs/knowledge/project-graph.json, and docs/memory/evidence/index.jsonl; the checksum still matches the existing stale ZIP."
+    }
+  ],
+  "observed_post_fix_source_hashes": {
+    "docs/governance/gpt-image-2-skill-system.md": "sha256:79ca1d36a67cdf102dd4b2fc77924c99b79aed48d9574940b5118fb47b4b1220",
+    "docs/knowledge/project-graph.json": "sha256:7cfc140a57a9015219f18efc8289a25e6ab0bc9d9cfff7da91da93c199802054",
+    "docs/memory/evidence/index.jsonl": "sha256:2e4f279dd11f659072fe6f901374fcb848a596476537d89d8fb744d727e5ee25"
+  },
+  "stdout_stderr_hashes": "unavailable-not-supplied-by-host",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

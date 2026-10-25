@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>PAISHU PDF 排版标准</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+      background: #f6f1e8;
+    }
+
+    :root {
+      --paper: #f6f1e8;
+      --ink: #181613;
+      --muted: #5a5248;
+      --faint: #8a8378;
+      --wine: #6b1f2a;
+      --gold: #a8842c;
+      --line: #d8d0c0;
+      --card: #fffaf0;
+      --soft: #fbf8f1;
+      --fixed: #6b1f2a;
+      --variable: #4a6b7c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 10.5pt;
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      background: var(--paper);
+      padding: 20mm 21mm 22mm;
+      overflow: hidden;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .cover {
+      padding: 22mm 21mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kicker {
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      color: var(--gold);
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18mm;
+    }
+
+    h1 {
+      max-width: 12em;
+      margin: 0;
+      font-size: 34pt;
+      line-height: 1.14;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 34em;
+      margin-top: 15mm;
+      padding-left: 5mm;
+      border-left: 4px solid var(--wine);
+      color: var(--muted);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 12pt;
+      line-height: 1.75;
+    }
+
+    .cover-meta {
+      position: absolute;
+      left: 21mm;
+      right: 21mm;
+      bottom: 18mm;
+      padding-top: 8mm;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--faint);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 9pt;
+    }
+
+    .page-head {
+      position: absolute;
+      left: 21mm;
+      right: 21mm;
+      top: 14mm;
+      padding-bottom: 3.8mm;
+      border-bottom: 0.45pt solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--wine);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 7.8pt;
+      line-height: 1;
+    }
+
+    .page-foot {
+      position: absolute;
+      left: 21mm;
+      right: 21mm;
+      bottom: 12mm;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #4a453d;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 7pt;
+      line-height: 1;
+    }
+
+    .content {
+      padding-top: 8mm;
+    }
+
+    h2 {
+      margin: 0 0 7mm;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 21pt;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 7mm 0 3mm;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      color: var(--wine);
+      font-size: 13pt;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 0 0 4mm;
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 11pt;
+      line-height: 1.75;
+      margin-bottom: 7mm;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+
+    .grid.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .card,
+    .rule {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 2mm;
+      padding: 4mm;
+    }
+
+    .rule {
+      border-left: 4px solid var(--wine);
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      height: 6mm;
+      padding: 0 2mm;
+      border-radius: 1mm;
+      color: white;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 2mm;
+    }
+
+    .fixed {
+      background: var(--fixed);
+    }
+
+    .variable {
+      background: var(--variable);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4mm 0 6mm;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 8.7pt;
+      line-height: 1.55;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 2.4mm 2.8mm;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efe7d9;
+      color: var(--wine);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .token {
+      font-family: "Noto Sans Mono CJK SC", "Noto Sans CJK SC", monospace;
+      color: var(--wine);
+      font-size: 8.2pt;
+    }
+
+    .note {
+      padding: 4mm 5mm;
+      border-left: 4px solid var(--gold);
+      background: rgba(168, 132, 44, 0.08);
+      color: #332c24;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-weight: 500;
+      margin: 5mm 0;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.2mm;
+      margin-top: 4mm;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 9pt;
+    }
+
+    .check {
+      padding: 3.2mm 3.6mm;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 1.6mm;
+    }
+  </style>
+</head>
+<body>
+  <section class="sheet cover">
+    <div class="kicker">PDF Layout Standard / PAISHU</div>
+    <h1>PAISHU PDF 排版标准</h1>
+    <div class="subtitle">
+      基于《电商内容组合拳》最终验收版抽象而成。每项规范分为固定样式与可变量样式：固定项是默认出货门槛，可变量是按主题、内容和载体调整的设计空间。
+    </div>
+    <div class="cover-meta">
+      <span>生成日期：2026-07-28</span>
+      <span>Copyright © 2026 by PAISHU</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page-head"><span>PAISHU · PDF 排版标准</span><span>页面与背景</span></div>
+    <div class="page-foot"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>1 / 5</span></div>
+    <div class="content">
+      <h2>一、页面模型与背景层</h2>
+      <p class="lead">页面底色、版心安全区、段落缩进必须分层处理。背景负责整张纸，版心负责可读范围，缩进只作用于内容块内部。</p>
+
+      <div class="grid">
+        <div class="rule">
+          <div class="label fixed">固定样式</div>
+          <p>PDF 必须使用 A4 页面模型。竖版为 210mm x 297mm，横版仍使用 A4 landscape，不得输出长图式 PDF 或随内容高度变化的页面。</p>
+        </div>
+        <div class="rule">
+          <div class="label variable">可变量样式</div>
+          <p>横竖版、封面信息、文档标题、右页眉内容类型可按用途变化，但必须提前写入视觉方向或载体计划。</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>项目</th><th>当前标准值</th><th>属性</th><th>执行说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>纸张</td><td>A4 portrait，210mm x 297mm</td><td>固定</td><td>所有正式 PDF 默认 A4；横版也必须是 A4 landscape。</td></tr>
+          <tr><td>PDF 点尺寸</td><td>594.96 x 841.92 pt</td><td>固定</td><td>用 pdfinfo 验证，不用截图猜测。</td></tr>
+          <tr><td>页面底色</td><td><span class="token">#f6f1e8</span></td><td>当前模板固定 / 跨主题可变</td><td>本模板固定为米白纸底；其他主题可换色，但必须满版覆盖。</td></tr>
+          <tr><td>三层结构</td><td>page background / live area / indentation</td><td>固定</td><td>三层不得合并；不得用版心容器伪装页面背景。</td></tr>
+          <tr><td>封面 @page</td><td>margin: 0</td><td>固定</td><td>封面用内部安全区控制内容，不用 @page margin 制造白边。</td></tr>
+          <tr><td>正文 @page</td><td>20mm 21mm 22mm 21mm</td><td>固定区间</td><td>正文保留 20-22mm 安全区。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">硬门槛：背景必须铺满整张 A4；正文不得跨 PDF viewer 页缝形成断裂；封面和正文必须分别渲染目检。</div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page-head"><span>PAISHU · PDF 排版标准</span><span>页眉页脚</span></div>
+    <div class="page-foot"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>2 / 5</span></div>
+    <div class="content">
+      <h2>二、页眉与页脚</h2>
+      <p class="lead">运行页眉页脚属于版式层，不属于正文流。不得用正文里的假页眉、假版权段落代替运行版式层。</p>
+
+      <table>
+        <thead>
+          <tr><th>区域</th><th>当前标准值</th><th>属性</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>页眉适用页</td><td>正文页显示，封面不显示</td><td>固定</td><td>封面保持干净；正文页必须稳定重复。</td></tr>
+          <tr><td>页眉左侧</td><td>PAISHU · 电商内容组合拳</td><td>可变量</td><td>替换为品牌 + 文件名 / 栏目名。</td></tr>
+          <tr><td>页眉右侧</td><td>微信公众号文章</td><td>可变量</td><td>替换为内容类型、章节名或交付类型；禁止出现 A4 PDF 等技术标签。</td></tr>
+          <tr><td>页眉字体</td><td>无衬线 CJK，7.8pt，酒红 <span class="token">#6b1f2a</span></td><td>固定基线</td><td>可按主题微调颜色，但字号和层级应保持弱信息。</td></tr>
+          <tr><td>页眉边界</td><td>左右 21mm，顶部约 14-15mm</td><td>固定区间</td><td>必须落在 A4 安全区内。</td></tr>
+          <tr><td>页眉分隔线</td><td>0.45pt，<span class="token">#d8d0c0</span></td><td>固定基线</td><td>弱线，不抢正文。</td></tr>
+          <tr><td>页脚左侧</td><td>Copyright © 2026 by PAISHU. All rights reserved.</td><td>固定</td><td>版权归属放页脚，不混入正文段落。</td></tr>
+          <tr><td>页脚右侧</td><td>正文页码，如 1 / 6</td><td>固定</td><td>正文页从 1 开始计数，封面不计入正文页码。</td></tr>
+          <tr><td>页脚字体</td><td>无衬线 CJK，7pt，<span class="token">#4a453d</span></td><td>固定基线</td><td>可轻微调整到 6.8-7.5pt，但不得影响可读性。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid">
+        <div class="card">
+          <div class="label fixed">固定样式</div>
+          <p>页眉页脚必须是稳定重复的版式层，不能只在第一页正文出现一次。页脚版权和页码必须互不冲突。</p>
+        </div>
+        <div class="card">
+          <div class="label variable">可变量样式</div>
+          <p>页眉两侧文字、章节名、交付类型可随文档变化；若用户要求极简版，可取消页眉但必须明确记录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page-head"><span>PAISHU · PDF 排版标准</span><span>字体与段落</span></div>
+    <div class="page-foot"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>3 / 5</span></div>
+    <div class="content">
+      <h2>三、字体、段落与缩进</h2>
+      <p class="lead">当前长文模板采用宋体气质正文和黑体功能层级。段落不做首行缩进，用段距和行高建立阅读节奏。</p>
+
+      <table>
+        <thead>
+          <tr><th>项目</th><th>当前标准值</th><th>属性</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>正文主字体</td><td>Noto Serif CJK SC / Source Han Serif SC / Songti SC</td><td>固定基线</td><td>长文偏出版阅读；其他主题可改为 Noto Sans CJK SC。</td></tr>
+          <tr><td>功能字体</td><td>Noto Sans CJK SC / Source Han Sans SC</td><td>固定基线</td><td>页眉页脚、标签、章节卡、问题框使用无衬线。</td></tr>
+          <tr><td>正文字号</td><td>11pt</td><td>固定区间</td><td>正式 A4 长文建议 10.5-11.5pt。</td></tr>
+          <tr><td>正文行高</td><td>1.88</td><td>固定区间</td><td>建议 1.75-1.95；不可为塞内容压到拥挤。</td></tr>
+          <tr><td>普通段落边距</td><td>0 0 5.2mm 0</td><td>固定基线</td><td>当前模板无首行缩进，靠段距分隔。</td></tr>
+          <tr><td>段落首行缩进</td><td>0</td><td>当前模板固定 / 跨主题可变</td><td>若改成传统书刊，可设置 2em，但必须同时收紧段距。</td></tr>
+          <tr><td>正文对齐</td><td>两端对齐 + 中文 inter-ideograph</td><td>固定</td><td>避免右边界松散。</td></tr>
+          <tr><td>防孤行</td><td>widows: 2; orphans: 2</td><td>固定</td><td>减少页首页尾孤行。</td></tr>
+          <tr><td>段落分页</td><td>break-inside: avoid</td><td>固定</td><td>短段落不得被页缝切断。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>导语段</h3>
+      <div class="grid">
+        <div class="card"><div class="label fixed">固定样式</div><p>导语段负责开篇节奏，字号 13pt，行高 1.82，字重 500，颜色使用主墨色。</p></div>
+        <div class="card"><div class="label variable">可变量样式</div><p>导语段数量、具体文案和是否使用导语可按内容类型变化，但不得变成正文说明书。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page-head"><span>PAISHU · PDF 排版标准</span><span>组件与信息块</span></div>
+    <div class="page-foot"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>4 / 5</span></div>
+    <div class="content">
+      <h2>四、章节卡、引用块与问题框</h2>
+      <p class="lead">组件只用于组织信息层级，不作为装饰堆叠。所有关键块必须防分页切断。</p>
+
+      <table>
+        <thead>
+          <tr><th>组件</th><th>当前标准值</th><th>属性</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>章节卡外边距</td><td>12mm 0 6mm</td><td>固定基线</td><td>建立章节前呼吸区，标题与后文保持邻接。</td></tr>
+          <tr><td>章节卡内边距</td><td>5.5mm 6mm</td><td>固定基线</td><td>卡片不能过厚，避免占页过多。</td></tr>
+          <tr><td>章节卡背景</td><td><span class="token">#fffaf0</span></td><td>当前模板固定 / 跨主题可变</td><td>可随视觉皮肤替换，但需比页面底色略抬一层。</td></tr>
+          <tr><td>章节卡左边框</td><td>4px，<span class="token">#6b1f2a</span></td><td>固定基线</td><td>用作章节锚点。</td></tr>
+          <tr><td>章节编号</td><td>9pt，金色，字距 0.08em</td><td>固定基线</td><td>如 // 01，可按章节数量变化。</td></tr>
+          <tr><td>章节标题</td><td>17pt，行高 1.35，字重 800</td><td>固定基线</td><td>标题短促有力，不做过度装饰。</td></tr>
+          <tr><td>问题框</td><td>margin 8mm 0 10mm，padding 6mm</td><td>固定基线</td><td>用于集中问题、判断或框架，不放长篇正文。</td></tr>
+          <tr><td>引用块</td><td>margin 8mm 0，padding 4.5mm 6mm</td><td>固定基线</td><td>左边框 4px 金色，背景为金色 8% 透明。</td></tr>
+          <tr><td>结尾区</td><td>margin-top 10mm，padding-top 6mm，上边线</td><td>固定基线</td><td>用于收束，不再加入正文版权段。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">组件分页规则固定：章节卡、问题框、引用块、表格、图表、重点块必须设置 break-inside: avoid，并在渲染后检查是否贴页底或被页缝切开。</div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="page-head"><span>PAISHU · PDF 排版标准</span><span>出货检查</span></div>
+    <div class="page-foot"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>5 / 5</span></div>
+    <div class="content">
+      <h2>五、可变量边界与出货门禁</h2>
+      <p class="lead">可变量可以让不同内容有不同气质，但不能破坏固定门槛。所有正式 PDF 都应先保留 HTML 源，再用本机 Chrome headless 导出，并进行逐页渲染检查。</p>
+
+      <div class="grid three">
+        <div class="card"><div class="label fixed">固定</div><p>A4、满版背景、安全区、页眉页脚、版权页脚、页码、CJK 字体、去内部痕迹。</p></div>
+        <div class="card"><div class="label variable">可变</div><p>主题、标题、页眉右侧类型、章节名、组件数量、配色皮肤、是否横版。</p></div>
+        <div class="card"><div class="label fixed">验收</div><p>pdfinfo + 全页或关键页 PNG 渲染目检；有红圈类页缝问题必须先修。</p></div>
+      </div>
+
+      <h3>出货检查清单</h3>
+      <div class="checklist">
+        <div class="check">A4 尺寸正确，页数正确。</div>
+        <div class="check">四角背景满版，无白边。</div>
+        <div class="check">正文页安全区约 20-22mm。</div>
+        <div class="check">页眉不重复，不含技术标签。</div>
+        <div class="check">页脚版权完整，页码不冲突。</div>
+        <div class="check">正文无版权段、TODO、版本残留。</div>
+        <div class="check">段落和组件未被页缝切断。</div>
+        <div class="check">字体无缺字，中文字重可读。</div>
+        <div class="check">封面、正文开头、中段、末页已目检。</div>
+        <div class="check">HTML 源与 PDF 成品同时归档。</div>
+      </div>
+
+      <h3>当前模板色彩</h3>
+      <table>
+        <tbody>
+          <tr><td>页面底色</td><td><span class="token">#f6f1e8</span></td><td>当前模板固定 / 跨主题可变</td></tr>
+          <tr><td>主文字</td><td><span class="token">#181613</span></td><td>固定基线</td></tr>
+          <tr><td>次级文字</td><td><span class="token">#5a5248</span></td><td>固定基线</td></tr>
+          <tr><td>酒红强调</td><td><span class="token">#6b1f2a</span></td><td>当前视觉皮肤固定 / 跨主题可变</td></tr>
+          <tr><td>金色辅助</td><td><span class="token">#a8842c</span></td><td>当前视觉皮肤固定 / 跨主题可变</td></tr>
+          <tr><td>分隔线</td><td><span class="token">#d8d0c0</span></td><td>固定基线</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+</html>

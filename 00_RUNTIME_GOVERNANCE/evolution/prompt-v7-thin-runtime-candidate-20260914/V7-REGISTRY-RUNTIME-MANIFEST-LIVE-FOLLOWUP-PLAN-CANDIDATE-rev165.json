@@ -1,0 +1,97 @@
+{
+  "schema_version": "paishu-prompt-v7/registry-manifest-live-followup-plan-candidate-v1",
+  "status": "waiting_user_authorization",
+  "active_queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-registry-repair-successor.json",
+    "queue_id": "queue-22f09843e55cef72a37e565c",
+    "run_id": "run-20260914-v7-registry-repair-successor",
+    "revision": 165,
+    "sha256": "7fa9e79fe53bf58326c8d8a80a296eee6f9f4a56e5064b862030dfdb22235216",
+    "post_audit_id": "audit-20260914-231500",
+    "post_audit_artifact_set_sha256": "42f3e9145fc3bcaa552ea732354734b3b4e6415ec33668a8de13b4d46dbf40e8",
+    "next_task": "VERIFY-REGISTRY-DISCOVERY",
+    "lease_count": 0
+  },
+  "ordered_actions": [
+    {
+      "order": 1,
+      "user_action_class": "A1",
+      "legacy_queue_phase": "A3",
+      "approval_required": true,
+      "targets": [
+        {
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+          "pre_sha256": "0940fb3b8717c14cd640eb6a373c0ffd85f2b8d1ad863ee385342d83d0ca66e0",
+          "pre_mode": 420,
+          "candidate_path": "/private/tmp/paishu-v7-runtime-manifest-rebind-rev165/portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+          "candidate_post_sha256": "50fcdc1d149a65e7cb315cb900cb12bb9899050cbf93972b88d132058a168f60",
+          "field_changes": [
+            {
+              "json_pointer": "/source_evidence_sha256/portable-runtime~1.codex~1agents~1paishu-ceo-agent~1contracts~1progressive-routing-registry.json",
+              "from": "bffbe4e42c022c79d2cec0769bfa9375c9a0a278c3c8fbc5a5b606cd225b4897",
+              "to": "a066a50f1282b7dceb3f3d80843e9c1e5bee89db1778cb46fd7939c22dc33559"
+            }
+          ]
+        }
+      ],
+      "target_set_digest": "066bc1bb3aa5a6680c7619c216f4dfe19445796634d93f01d7bf4f6d03f033d7",
+      "validation": {
+        "runtime_manifest_candidate_ok": true,
+        "candidate_post_sha256": "50fcdc1d149a65e7cb315cb900cb12bb9899050cbf93972b88d132058a168f60"
+      }
+    },
+    {
+      "order": 2,
+      "user_action_class": "A2",
+      "legacy_queue_phase": "A4",
+      "approval_required": true,
+      "platform_permission_required": true,
+      "prerequisite": "A1 runtime-manifest target applied and source-only validation passes",
+      "targets": [
+        {
+          "realpath": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+          "pre_sha256": "bffbe4e42c022c79d2cec0769bfa9375c9a0a278c3c8fbc5a5b606cd225b4897",
+          "pre_mode": 420,
+          "portable_source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+          "expected_post_sha256": "a066a50f1282b7dceb3f3d80843e9c1e5bee89db1778cb46fd7939c22dc33559"
+        },
+        {
+          "realpath": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+          "pre_sha256": "0940fb3b8717c14cd640eb6a373c0ffd85f2b8d1ad863ee385342d83d0ca66e0",
+          "pre_mode": 420,
+          "portable_source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+          "post_source_after_a1": "/private/tmp/paishu-v7-runtime-manifest-rebind-rev165/portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+          "expected_post_sha256": "50fcdc1d149a65e7cb315cb900cb12bb9899050cbf93972b88d132058a168f60"
+        }
+      ],
+      "target_set_digest": "c02ab7ad5bec6012998f3a220f9193479830de9482fda3eb9127bee5e793e720",
+      "compensation": "Retain both Live preimages and modes in process memory; same-directory temporary files, fsync and atomic replace; on any write or post-hash failure restore both targets in reverse order; retain no backup."
+    }
+  ],
+  "g09_disposition": "manual_check_report_only_no_targets",
+  "verification": [
+    "runtime-manifest candidate validation",
+    "source-only audit",
+    "two Live post-hashes",
+    "Portable/Live non-memory parity",
+    "fresh-session registry discovery",
+    "read-only memory settlement"
+  ],
+  "blocked_until_authorized": [
+    "Portable runtime-manifest A1",
+    "Live two-target A2"
+  ],
+  "excluded": [
+    "Current",
+    "Host memory",
+    "provider",
+    "install",
+    "cleanup",
+    "deletion",
+    "publish"
+  ],
+  "mutation_authority": false,
+  "execution_performed": false,
+  "generated_at": "2026-09-14T23:29:59+08:00",
+  "plan_digest": "a464122342c16edb241df7a85ceaae753b0eacbc1300eaebe5c5f00cf2c53316"
+}

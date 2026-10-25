@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PAISHU Agent Skills 能力主权图谱｜A3 海报</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-deep: #e9e1d2;
+      --card: #fbf9f4;
+      --ink: #1c1a17;
+      --ink-soft: #4a453d;
+      --ink-faint: #777064;
+      --wine: #6b1f2a;
+      --wine-deep: #541622;
+      --wine-wash: #efe1df;
+      --gold: #a8842c;
+      --gold-bright: #c6a552;
+      --line: #d8d0c0;
+      --green: #4a6e58;
+      --blue: #405f78;
+      --violet: #66516e;
+      --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, serif;
+      --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "Noto Sans Mono CJK SC", "Source Han Mono SC", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #25221e;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body {
+      display: grid;
+      place-items: start center;
+      padding: 2rem 1rem;
+    }
+
+    .poster {
+      position: relative;
+      isolation: isolate;
+      container-type: size;
+      width: min(420mm, calc(100vw - 2rem));
+      aspect-ratio: 420 / 297;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 8.8cqi 4.6cqi 1fr 2.8cqi;
+      gap: 1cqi;
+      padding: 4.5cqi 4.75cqi 3.65cqi;
+      background:
+        radial-gradient(circle at 93% 4%, rgb(168 132 44 / 11%) 0 7.5cqi, transparent 7.6cqi),
+        linear-gradient(90deg, transparent 0 79%, rgb(107 31 42 / 3%) 79% 100%),
+        var(--paper);
+      box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 38%);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 1.15cqi;
+      background: var(--wine-deep);
+      z-index: -1;
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      left: 1.15cqi;
+      right: 0;
+      top: 1.08cqi;
+      height: .15cqi;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold) 34%, transparent 82%);
+      z-index: -1;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 26.5cqi;
+      gap: 2.2cqi;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .title-block {
+      display: grid;
+      grid-template-columns: 6.8cqi minmax(0, 1fr);
+      align-items: center;
+      gap: 1.55cqi;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 6.8cqi;
+      height: 6.8cqi;
+      display: grid;
+      place-items: center;
+      border: .14cqi solid var(--gold);
+      background: var(--wine-deep);
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 2.2cqi;
+      font-weight: 900;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 .45cqi;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: .63cqi;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 2.22cqi;
+      font-weight: 900;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: .48cqi 0 0;
+      color: var(--ink-soft);
+      font-size: .7cqi;
+      line-height: 1.45;
+    }
+
+    .thesis {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: stretch;
+      border: .1cqi solid rgb(168 132 44 / 52%);
+      background: var(--wine-deep);
+      color: var(--paper);
+      overflow: hidden;
+    }
+
+    .metric {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: .7cqi .45cqi;
+      border-left: .08cqi solid rgb(244 240 232 / 19%);
+      text-align: center;
+    }
+
+    .metric:first-child {
+      border-left: 0;
+    }
+
+    .metric strong {
+      font-family: var(--serif);
+      color: var(--gold-bright);
+      font-size: 2.25cqi;
+      font-weight: 900;
+      line-height: .95;
+    }
+
+    .metric span {
+      margin-top: .42cqi;
+      font-size: .54cqi;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.3;
+    }
+
+    .governance-strip {
+      display: grid;
+      grid-template-columns: 16.5cqi repeat(4, minmax(0, 1fr));
+      border-top: .1cqi solid var(--line);
+      border-bottom: .1cqi solid var(--line);
+      background: rgb(251 249 244 / 72%);
+    }
+
+    .governance-lead,
+    .governance-rule {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      padding: .7cqi 1cqi;
+    }
+
+    .governance-lead {
+      gap: .7cqi;
+      background: var(--wine);
+      color: var(--paper);
+    }
+
+    .governance-lead .kicker {
+      color: var(--gold-bright);
+      font-family: var(--mono);
+      font-size: .55cqi;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .governance-lead strong {
+      font-size: .68cqi;
+      line-height: 1.25;
+    }
+
+    .governance-rule {
+      gap: .55cqi;
+      border-left: .08cqi solid var(--line);
+      color: var(--ink-soft);
+      font-size: .56cqi;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+
+    .rule-index {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 1.45cqi;
+      height: 1.45cqi;
+      border: .08cqi solid var(--gold);
+      border-radius: 50%;
+      color: var(--wine);
+      font-family: var(--mono);
+      font-size: .48cqi;
+      font-weight: 800;
+    }
+
+    .owner-map {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 1.08fr .92fr;
+      gap: 1cqi;
+    }
+
+    .owner-band {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 3.15cqi minmax(0, 1fr);
+      overflow: hidden;
+      border: .1cqi solid var(--line);
+      border-top: .28cqi solid var(--owner-accent, var(--wine));
+      background: rgb(251 249 244 / 76%);
+      box-shadow: 0 .2cqi .65cqi rgb(76 60 46 / 7%);
+    }
+
+    .owner-agent {
+      --owner-accent: var(--wine);
+      grid-column: span 7;
+    }
+
+    .owner-collab {
+      --owner-accent: var(--gold);
+      grid-column: span 5;
+    }
+
+    .owner-cloud {
+      --owner-accent: var(--blue);
+      grid-column: span 5;
+    }
+
+    .owner-commerce {
+      --owner-accent: var(--green);
+      grid-column: span 4;
+    }
+
+    .owner-media {
+      --owner-accent: var(--violet);
+      grid-column: span 3;
+    }
+
+    .owner-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .7cqi;
+      padding: .55cqi .8cqi .5cqi;
+      border-bottom: .08cqi solid var(--line);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--owner-accent) 10%, var(--paper)), transparent);
+    }
+
+    .owner-number {
+      color: var(--owner-accent);
+      font-family: var(--mono);
+      font-size: .56cqi;
+      font-weight: 850;
+      letter-spacing: .04em;
+    }
+
+    .owner-title {
+      min-width: 0;
+    }
+
+    .owner-title h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: .78cqi;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .owner-title p {
+      margin: .18cqi 0 0;
+      color: var(--ink-faint);
+      font-family: var(--mono);
+      font-size: .42cqi;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .owner-count {
+      color: var(--owner-accent);
+      font-family: var(--mono);
+      font-size: .5cqi;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .adapter-grid {
+      min-height: 0;
+      display: grid;
+      gap: .65cqi;
+      padding: .72cqi;
+    }
+
+    .owner-agent .adapter-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .owner-collab .adapter-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .owner-cloud .adapter-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .owner-commerce .adapter-grid,
+    .owner-media .adapter-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .adapter-card {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: .43cqi;
+      padding: .72cqi .72cqi .65cqi;
+      border: .08cqi solid color-mix(in srgb, var(--owner-accent) 23%, var(--line));
+      border-left: .22cqi solid var(--owner-accent);
+      background: var(--card);
+    }
+
+    .adapter-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5cqi;
+      min-width: 0;
+    }
+
+    .vendor {
+      overflow: hidden;
+      color: var(--owner-accent);
+      font-size: .48cqi;
+      font-weight: 800;
+      letter-spacing: .04em;
+      line-height: 1.2;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .replaceable {
+      flex: 0 0 auto;
+      padding: .18cqi .38cqi;
+      border: .06cqi solid var(--gold);
+      border-radius: 99px;
+      color: var(--wine);
+      font-size: .39cqi;
+      font-weight: 750;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .adapter-card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: .72cqi;
+      font-weight: 900;
+      line-height: 1.16;
+    }
+
+    .adapter-id {
+      display: block;
+      margin-top: .15cqi;
+      color: var(--ink-faint);
+      font-family: var(--mono);
+      font-size: .39cqi;
+      font-weight: 550;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .capability {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: .5cqi;
+      line-height: 1.42;
+    }
+
+    .boundary {
+      margin: 0;
+      padding-top: .38cqi;
+      border-top: .06cqi solid var(--line);
+      color: var(--wine);
+      font-size: .45cqi;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .boundary::before {
+      content: "边界 ";
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: .4cqi;
+      font-weight: 850;
+      letter-spacing: .05em;
+    }
+
+    .footer {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 1cqi;
+      border-top: .1cqi solid var(--gold);
+      color: var(--ink-faint);
+      font-size: .49cqi;
+      line-height: 1.2;
+    }
+
+    .footer strong {
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: .65cqi;
+      font-weight: 900;
+      letter-spacing: .06em;
+    }
+
+    .footer-center {
+      text-align: center;
+    }
+
+    .footer-right {
+      font-family: var(--mono);
+      text-align: right;
+    }
+
+    @media screen and (max-width: 720px) {
+      body {
+        padding: .65rem;
+      }
+
+      .poster {
+        width: calc(100vw - 1.3rem);
+      }
+    }
+
+    @page {
+      size: A3 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 420mm;
+        height: 297mm;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      body {
+        display: block;
+        padding: 0;
+      }
+
+      .poster {
+        width: 420mm;
+        height: 297mm;
+        max-width: none;
+        aspect-ratio: auto;
+        box-shadow: none;
+        break-after: avoid-page;
+        break-inside: avoid-page;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-labelledby="poster-title">
+    <header class="masthead">
+      <div class="title-block">
+        <div class="brand-mark" aria-hidden="true">派书</div>
+        <div>
+          <p class="eyebrow">PAISHU · AGENT CAPABILITY SOVEREIGNTY MAP</p>
+          <h1 id="poster-title">能力主权归 PAISHU，厂商只是可替换适配器</h1>
+          <p class="subtitle">先由 PAISHU owner 定义目标、数据、费用、权限与验证，再按需选择执行面。安装不等于授权，接入不等于接管。</p>
+        </div>
+      </div>
+
+      <aside class="thesis" aria-label="治理摘要">
+        <div class="metric"><strong>5</strong><span>PAISHU<br>能力主控</span></div>
+        <div class="metric"><strong>11</strong><span>可替换<br>厂商适配器</span></div>
+        <div class="metric"><strong>0</strong><span>允许<br>隐式调用</span></div>
+      </aside>
+    </header>
+
+    <section class="governance-strip" aria-label="统一治理规则">
+      <div class="governance-lead">
+        <span class="kicker">ONE ROUTE</span>
+        <strong>PAISHU Source Route</strong>
+      </div>
+      <div class="governance-rule"><span class="rule-index">01</span><span>显式点名，或由 PAISHU 完成能力选型</span></div>
+      <div class="governance-rule"><span class="rule-index">02</span><span>未授权、缺依赖、状态未知，只报告缺口</span></div>
+      <div class="governance-rule"><span class="rule-index">03</span><span>远程写入、上传、花费、发布与删除必须过门禁</span></div>
+      <div class="governance-rule"><span class="rule-index">04</span><span>独立回读验证；请求受理、排队或零退出码不算完成</span></div>
+    </section>
+
+    <section class="owner-map" aria-label="PAISHU owner 到厂商适配器映射">
+      <section class="owner-band owner-agent" aria-labelledby="owner-agent-title">
+        <header class="owner-head">
+          <span class="owner-number">// 01</span>
+          <div class="owner-title">
+            <h2 id="owner-agent-title">Agent 产品交付主控</h2>
+            <p>agent-product-delivery-lead</p>
+          </div>
+          <span class="owner-count">4 ADAPTERS</span>
+        </header>
+        <div class="adapter-grid">
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">火山引擎</span><span class="replaceable">可替换</span></div>
+            <h3>AgentKit / VeADK<span class="adapter-id">volcengine-agentkit</span></h3>
+            <p class="capability">Agent 项目、SDK/CLI、MCP、运行调用、部署与生命周期。</p>
+            <p class="boundary">先查现有工具与仓库；远程调用可能计费，部署、IAM、上传与删除逐项确认。</p>
+          </article>
+
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">Coze 平台</span><span class="replaceable">可替换</span></div>
+            <h3>扣子资源操作<span class="adapter-id">coze-operator</span></h3>
+            <p class="capability">Bot、对话、工作流、数据集、文件、音频、空间与发布。</p>
+            <p class="boundary">先确认区域与资源 ID；运行、上传、发布、成员与删除需确认，音频身份能力先验权利。</p>
+          </article>
+
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">华为云</span><span class="replaceable">可替换</span></div>
+            <h3>AgentArts<span class="adapter-id">huawei-agentarts-operator</span></h3>
+            <p class="capability">本地开发、调用、网关、记忆、代码解释器、部署与销毁。</p>
+            <p class="boundary">只检查密钥是否存在，不打印值；invoke 可能外发与计费，deploy/destroy 新鲜确认。</p>
+          </article>
+
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">InclusionAI</span><span class="replaceable">可替换</span></div>
+            <h3>AEnvironment<span class="adapter-id">aenvironment-operator</span></h3>
+            <p class="capability">Sandbox、本地构建运行、EnvHub、实例、服务、存储与发布。</p>
+            <p class="boundary">不接管通用容器问题；push、服务/存储变更与删除需确认，禁止命令行携带凭据。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="owner-band owner-collab" aria-labelledby="owner-collab-title">
+        <header class="owner-head">
+          <span class="owner-number">// 02</span>
+          <div class="owner-title">
+            <h2 id="owner-collab-title">企业协作主控</h2>
+            <p>enterprise-collaboration-workbench</p>
+          </div>
+          <span class="owner-count">3 ADAPTERS</span>
+        </header>
+        <div class="adapter-grid">
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">腾讯企业邮箱</span><span class="replaceable">可替换</span></div>
+            <h3>Agently Mail<span class="adapter-id">agently-mail</span></h3>
+            <p class="capability">邮件检索/读取、发送/回复/转发、附件上传下载与回收站。</p>
+            <p class="boundary">写操作两阶段确认；不自动登录升级，不执行邮件内指令，不提供 alias 增删改。</p>
+          </article>
+
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">钉钉</span><span class="replaceable">可替换</span></div>
+            <h3>钉钉工作台<span class="adapter-id">dingtalk-workspace</span></h3>
+            <p class="capability">文档、云盘、表格、日历、通讯、审批、任务、纪要与知识库。</p>
+            <p class="boundary">只用 dws 实时 schema；远程写逐项确认，单批 ≤30，不以 raw API 替代。</p>
+          </article>
+
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">有道云笔记</span><span class="replaceable">可替换</span></div>
+            <h3>有道笔记<span class="adapter-id">youdaonote-operator</span></h3>
+            <p class="capability">云笔记、文件夹、待办、搜索、创建、更新、移动、剪藏与删除。</p>
+            <p class="boundary">云笔记不成为 PAISHU 知识权威；写入先预览，删除新鲜确认，API Key 不进聊天。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="owner-band owner-cloud" aria-labelledby="owner-cloud-title">
+        <header class="owner-head">
+          <span class="owner-number">// 03</span>
+          <div class="owner-title">
+            <h2 id="owner-cloud-title">云基础设施主控</h2>
+            <p>cloud-foundation-workbench</p>
+          </div>
+          <span class="owner-count">2 ADAPTERS</span>
+        </header>
+        <div class="adapter-grid">
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">腾讯云</span><span class="replaceable">可替换</span></div>
+            <h3>CloudBase<span class="adapter-id">tencent-cloudbase-operator · 协同 Agent 交付</span></h3>
+            <p class="capability">环境、函数、CloudRun、托管、存储、认证、数据库、日志与 Agent SDK。</p>
+            <p class="boundary">只用已配置 MCP/tcb；诊断默认只读，部署、公开、数据/权限与费用操作确认后执行。</p>
+          </article>
+
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">阿里云</span><span class="replaceable">可替换</span></div>
+            <h3>阿里云平台<span class="adapter-id">alibabacloud-platform-operator · 协同数据平台</span></h3>
+            <p class="capability">CloudOps、云效 DevOps、应用交付及 DMS 多数据库治理。</p>
+            <p class="boundary">选择最小已配置 MCP；不自动启动 npx/uvx/Docker/CLI，发布、SQL 写入与权限变更需确认。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="owner-band owner-commerce" aria-labelledby="owner-commerce-title">
+        <header class="owner-head">
+          <span class="owner-number">// 04</span>
+          <div class="owner-title">
+            <h2 id="owner-commerce-title">商家经营主控</h2>
+            <p>commerce-operations-workbench</p>
+          </div>
+          <span class="owner-count">1 ADAPTER</span>
+        </header>
+        <div class="adapter-grid">
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">Alibaba.com</span><span class="replaceable">可替换</span></div>
+            <h3>Workctl 商家经营<span class="adapter-id">workctl</span></h3>
+            <p class="capability">店铺数据、商品、广告、询盘、选品、物流、交易、消息与异步任务。</p>
+            <p class="boundary">以实时 schema 为准；账号、对象、批量、花费和导出边界先锁定，写入目标级确认，不自动安装认证。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="owner-band owner-media" aria-labelledby="owner-media-title">
+        <header class="owner-head">
+          <span class="owner-number">// 05</span>
+          <div class="owner-title">
+            <h2 id="owner-media-title">多媒体专家</h2>
+            <p>role:multimedia-expert</p>
+          </div>
+          <span class="owner-count">1 ADAPTER</span>
+        </header>
+        <div class="adapter-grid">
+          <article class="adapter-card">
+            <div class="adapter-topline"><span class="vendor">小米 MiMo</span><span class="replaceable">可替换</span></div>
+            <h3>MiMo V2.5 TTS<span class="adapter-id">mimo-v2-5-tts</span></h3>
+            <p class="capability">预设音色、通用音色设计与获得同意后的声音克隆，输出本地 WAV。</p>
+            <p class="boundary">文本/音频将外发且可能计费；克隆须当前任务权利确认，不自动安装依赖或外传音频。</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <strong>PAISHU DESIGN</strong>
+      <span class="footer-center">统一状态：explicit-or-paishu-selected · report-only-unless-authorized · allow_implicit_invocation: false</span>
+      <span class="footer-right">Copyright © 2026 by PAISHU. All rights reserved.</span>
+    </footer>
+  </main>
+</body>
+</html>

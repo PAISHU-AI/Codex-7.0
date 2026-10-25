@@ -1,0 +1,39 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "VERIFY-POST-FRESH-MEMORY-SETTLEMENT",
+  "outcome": "MANUAL_CHECK",
+  "redacted_summary": "The post-discovery settlement fails closed with complete before/after evidence. The two new host-created probes produced no memory-root change and no host side effect, but Portable and Live durable memory still differ across 18 paths. No memory was written or authorized; Current construction and all dependent release gates remain blocked.",
+  "evidence_refs": [
+    "fresh-session:019f8012-3f88-7f32-90b0-c0ae65ecfbec:discovery-pass",
+    "fresh-session:019f8012-40cb-7ad0-b004-3cd3a01932f4:discovery-pass",
+    "memory-audit:before-discovery:portable=bd8b0b5f:live=9337452a:difference-count=18",
+    "memory-audit:after-discovery:portable=bd8b0b5f:live=9337452a:difference-count=18",
+    "host-side-effect-observed:false",
+    "durable-memory-union:authorized=false"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false,
+  "memory_settlement": {
+    "schema_version": "paishu-ceo-agent/fresh-memory-settlement-v1",
+    "agent_runtime_mutation": false,
+    "host_side_effect_observed": false,
+    "before": {
+      "portable_digest": "sha256:bd8b0b5fd028571cc6e40db5f5ab61309aed4991d314d2761ac188e12916889d",
+      "live_digest": "sha256:9337452a0a658fa8f6e6bc0baf76d9cc42b1e9fa4a0f8e738c2127eef6fff873",
+      "difference_count": 18
+    },
+    "after": {
+      "portable_digest": "sha256:bd8b0b5fd028571cc6e40db5f5ab61309aed4991d314d2761ac188e12916889d",
+      "live_digest": "sha256:9337452a0a658fa8f6e6bc0baf76d9cc42b1e9fa4a0f8e738c2127eef6fff873",
+      "difference_count": 18
+    },
+    "settlement_status": "drift",
+    "successor_required": true,
+    "durable_memory_union_authorized": false,
+    "audit_evidence_refs": [
+      "queue-result:VERIFY-POST-FRESH-MEMORY-BEFORE.json:sha256=b0a794fb84d1eb8e29206e557947fec393a96c4a982894b97c16c08e25a7f90c",
+      "queue-result:VERIFY-POST-FRESH-MEMORY-AFTER.json:post-discovery-preview"
+    ]
+  }
+}

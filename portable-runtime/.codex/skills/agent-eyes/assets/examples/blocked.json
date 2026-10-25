@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "observation_id": "demo-blocked",
+  "generated_at": null,
+  "status": "blocked",
+  "goal": "观察当前桌面。",
+  "scope": {
+    "targets": [
+      "user-authorized-desktop"
+    ],
+    "exclusions": [
+      "其他任务",
+      "凭据"
+    ],
+    "authorization_basis": "虚构请求：只读当前桌面。",
+    "time_mode": "current",
+    "max_age_seconds": 300
+  },
+  "capabilities": [
+    {
+      "id": "cap-screen",
+      "kind": "screenshot",
+      "tool": null,
+      "availability": "unavailable",
+      "read_only": null,
+      "basis": "此虚构场景未提供截图工具或图片。"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "facts": [],
+  "inferences": [],
+  "unknowns": [
+    {
+      "question": "当前桌面内容是什么？",
+      "reason": "无可读图像及可用截图工具。",
+      "blocks_goal": true,
+      "next_observation": "提供当前截图或由宿主开放获准截图入口。"
+    }
+  ],
+  "delta": {
+    "baseline_id": null,
+    "comparable": false,
+    "reason": "未请求基线对比。",
+    "changes": []
+  },
+  "risks": [],
+  "handoff": {
+    "summary": "无法观察当前桌面；没有编造画面。",
+    "next_observations": [
+      "提供当前截图。"
+    ],
+    "action_execution": "none"
+  }
+}

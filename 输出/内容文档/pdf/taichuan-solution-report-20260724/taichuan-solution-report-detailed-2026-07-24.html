@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太川股份经营解决方案详细报告</title>
+  <style>
+    :root {
+      --paper:#f4f0e8; --paper2:#ebe5d8; --ink:#1c1a17; --ink2:#4a453d; --ink3:#6b645b;
+      --wine:#6b1f2a; --cover-wine:#541622; --gold:#a8842c; --gold2:#c4a04a; --line:#d8d0c0;
+      --card:#fbf9f4; --green:#4a7c59; --amber:#b8862f; --red:#a83246; --blue:#4a6b7c;
+    }
+    @page { size:A4; margin:0; background:var(--paper); }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","STHeiti",sans-serif;font-size:9.4pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .page{width:210mm;height:297mm;padding:18mm 20mm 16mm;page-break-after:always;position:relative;background:var(--paper);overflow:hidden}
+    .page:last-child{page-break-after:auto}
+    .cover{padding:24mm 22mm 18mm;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),linear-gradient(90deg,var(--cover-wine),#48111d 62%,#35101a);color:white;display:flex;flex-direction:column;justify-content:space-between}
+    .cover:after{content:"";position:absolute;left:22mm;right:22mm;bottom:42mm;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+    .eyebrow{color:var(--gold2);letter-spacing:.14em;font-size:8.4pt;font-weight:700}
+    h1,h2,h3{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","Songti TC",serif;letter-spacing:0;margin:0}
+    h1{font-size:31pt;line-height:1.13;max-width:146mm;margin-top:30mm;font-weight:900}
+    .cover-sub{width:132mm;margin-top:9mm;color:rgba(255,255,255,.84);font-size:11pt;line-height:1.65}
+    .cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:8mm;color:rgba(255,255,255,.76);font-size:8.3pt}
+    .cover-meta strong{display:block;color:white;font-size:10.6pt;margin-bottom:1mm}
+    .header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:3mm;margin-bottom:8mm;color:var(--ink2);font-size:7.6pt}
+    .header b{color:var(--wine)}
+    .footer{position:absolute;left:20mm;right:20mm;bottom:7mm;display:flex;justify-content:space-between;color:var(--ink3);font-size:7.2pt;border-top:1px solid var(--line);padding-top:2.3mm}
+    .code{color:var(--gold);font-size:8.3pt;font-weight:700;letter-spacing:.13em;margin-bottom:2mm}
+    h2{color:var(--wine);font-size:18.5pt;line-height:1.22;margin-bottom:5mm}
+    h3{color:var(--ink);font-size:12.5pt;line-height:1.25;margin:5mm 0 2.5mm}
+    p{margin:0 0 3mm;color:var(--ink2)}
+    .lead{background:var(--card);border-left:4px solid var(--wine);padding:4mm 5mm;color:var(--ink);font-size:11.2pt;line-height:1.65;margin-bottom:5mm}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm}
+    .card{background:var(--card);border:1px solid var(--line);padding:4.2mm;break-inside:avoid}
+    .card .label{color:var(--gold);font-size:7pt;letter-spacing:.12em;font-weight:700;margin-bottom:1.2mm}
+    .card strong{display:block;color:var(--ink);font-size:11.2pt;line-height:1.34;margin-bottom:1.4mm}
+    .card p{font-size:8.7pt;margin:0;color:var(--ink2)}
+    .metric{background:#fffaf1;border-left:4px solid var(--gold);padding:3.8mm}
+    .metric .num{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15pt;font-weight:700;color:var(--wine);line-height:1.1}
+    .metric .txt{font-size:7.4pt;color:var(--ink3);margin-top:1mm}
+    table{width:100%;border-collapse:collapse;margin:3.5mm 0 5mm;background:var(--card);font-size:8.2pt}
+    th{background:#eadfc9;color:var(--wine);font-weight:700;text-align:left}
+    th,td{border:1px solid var(--line);padding:2.1mm 2.5mm;vertical-align:top}
+    td{color:var(--ink2)}
+    .num{text-align:right;font-family:"Helvetica Neue",Arial,sans-serif}
+    .pill{display:inline-block;padding:.8mm 2mm;background:#f7e8c8;color:#6d4b0f;border:1px solid #dfc68e;font-size:7.2pt;font-weight:700;margin-right:1mm}
+    .stage{display:grid;grid-template-columns:24mm 1fr;gap:4mm;margin-bottom:4mm}
+    .stage .day{background:var(--wine);color:white;padding:3mm;font-weight:700;text-align:center}
+    .stage .body{border-left:3px solid var(--gold);background:var(--card);padding:3mm 4mm}
+    .stage .body b{color:var(--ink)}
+    .barrow{display:grid;grid-template-columns:34mm 1fr 28mm;gap:3mm;align-items:center;margin-bottom:2.5mm;font-size:8pt;color:var(--ink2)}
+    .track{height:7mm;background:#e2dacb;overflow:hidden}
+    .fill{height:100%;background:linear-gradient(90deg,var(--wine),var(--gold))}
+    .matrix{display:grid;grid-template-columns:28mm repeat(4,1fr);border:1px solid var(--line);background:var(--card);font-size:7.8pt}
+    .matrix div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:2mm;color:var(--ink2)}
+    .matrix div:nth-child(5n){border-right:0}
+    .matrix .hd{background:#eadfc9;color:var(--wine);font-weight:700}
+    .risk{border-left:4px solid var(--red)}
+    .ok{border-left:4px solid var(--green)}
+    .amber{border-left:4px solid var(--amber)}
+    .source{font-size:8.2pt;color:var(--ink2);padding-left:0;list-style:none}
+    .source li{margin-bottom:2.3mm;padding-left:5mm;position:relative}
+    .source li:before{content:"";position:absolute;left:0;top:2.4mm;width:2mm;height:2mm;background:var(--gold)}
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <div class="eyebrow">PAISHU STRATEGY REPORT</div>
+      <h1>太川股份经营解决方案详细报告</h1>
+      <div class="cover-sub">基于太川股份 2025 年经营数据、产品结构、客户集中、应收账款、平台化与新业务方向，形成 12-18 个月可执行经营方案。</div>
+    </div>
+    <div class="cover-meta">
+      <div><strong>分析对象</strong>珠海太川云社区技术股份有限公司</div>
+      <div><strong>证券简称</strong>太川股份 / NEEQ: 832214</div>
+      <div><strong>生成日期</strong>2026-07-24</div>
+      <div><strong>报告性质</strong>经营策略研究 / 非投资建议</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 01</b></div>
+    <div class="code">// 01 CORE JUDGMENT</div>
+    <h2>这家公司最需要解决的不是概念，而是经营结构。</h2>
+    <div class="lead">太川股份已经具备“硬件入口 + 智慧社区 + 智能家居 + 云平台”的基础，但财务结构仍主要表现为项目型硬件和解决方案交付。解决方案必须从收入结构、回款质量、软件服务附加率和非地产增量四个方向同时推进。</div>
+    <div class="grid4">
+      <div class="metric"><div class="num">9,190.63</div><div class="txt">万元 2025年营业收入</div></div>
+      <div class="metric"><div class="num">0.72%</div><div class="txt">收入同比增速</div></div>
+      <div class="metric"><div class="num">-171.61</div><div class="txt">万元扣非净利润</div></div>
+      <div class="metric"><div class="num">54.21%</div><div class="txt">前五大客户销售占比</div></div>
+    </div>
+    <h3>报告结论</h3>
+    <p>太川股份短期不能只追求更大的项目规模，而要提高项目质量。中期不能只停留在智慧社区叙事，而要把平台、运维、物业工具和 C 端服务变成可核算、可续费、可复购的收入。长期的目标，是从社区入口设备商升级为社区数字化服务商。</p>
+    <table>
+      <tr><th>问题</th><th>经营含义</th><th>解决抓手</th></tr>
+      <tr><td>收入横盘</td><td>传统项目需求承压</td><td>非地产场景和海外渠道增量</td></tr>
+      <tr><td>扣非仍亏</td><td>利润质量还未稳住</td><td>毛利修复、费用效率、服务附加率</td></tr>
+      <tr><td>应收较高</td><td>项目型回款占用经营资源</td><td>信用分级、合同节点、专项清收</td></tr>
+      <tr><td>客户集中</td><td>收入受少数大客户节奏影响</td><td>渠道分层、场景分散、伙伴体系</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 02</b></div>
+    <div class="code">// 02 DIAGNOSIS</div>
+    <h2>经营矛盾集中在四处：增长、利润、回款和平台化。</h2>
+    <div class="grid2">
+      <div class="card risk"><div class="label">GROWTH</div><strong>收入增长不足</strong><p>2025 年营业收入同比仅增长 0.72%，主营业务收入同比下降 1.42%。传统楼宇对讲门禁及智能家居基本盘仍在，但增长弹性不足。</p></div>
+      <div class="card risk"><div class="label">PROFIT</div><strong>扣非盈利未稳</strong><p>归母净利润扭亏，但扣非净利润仍为负，说明利润改善不能完全等同于经营模型改善。</p></div>
+      <div class="card risk"><div class="label">CASH</div><strong>应收账款占用</strong><p>应收账款账面价值约 7,864.12 万元，占总资产 33.85%。项目型业务如果回款慢，会消耗扩张能力。</p></div>
+      <div class="card risk"><div class="label">PLATFORM</div><strong>平台收入不清晰</strong><p>公司披露“平台+产品+运营”，但收入分类仍主要落在楼宇对讲门禁及智能家居。平台化需要财务指标证明。</p></div>
+    </div>
+    <h3>诊断公式</h3>
+    <div class="lead">如果继续以硬件项目规模为核心，太川股份会被地产周期、客户集中和账期牵引；如果把硬件装机变成平台接入、运维续费和 C 端转化入口，模型才有机会升级。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 03</b></div>
+    <div class="code">// 03 STRATEGY ARCHITECTURE</div>
+    <h2>解决方案不是单点动作，而是四个经营引擎联动。</h2>
+    <div class="grid2">
+      <div class="card ok"><div class="label">ENGINE 01</div><strong>项目质量引擎</strong><p>筛选客户、控制账期、提高预付款、压缩交付返工，保证现金牛业务不拖累现金流。</p></div>
+      <div class="card ok"><div class="label">ENGINE 02</div><strong>非地产增长引擎</strong><p>旧改、园区、楼宇、校园政企、物业运营、海外 ODM/OEM，降低地产链条波动。</p></div>
+      <div class="card ok"><div class="label">ENGINE 03</div><strong>平台服务引擎</strong><p>平台接入费、运维订阅费、物业工具费、C端增值费，建立持续收入科目。</p></div>
+      <div class="card ok"><div class="label">ENGINE 04</div><strong>产品标准化引擎</strong><p>把长产品线重组为场景套件，减少销售解释成本和项目交付复杂度。</p></div>
+    </div>
+    <table>
+      <tr><th>经营目标</th><th>核心动作</th><th>12个月验收</th></tr>
+      <tr><td>主营恢复增长</td><td>非地产场景包 + 海外渠道</td><td>非地产及海外收入占比达到 20%-30%</td></tr>
+      <tr><td>扣非转正</td><td>毛利修复 + 软件服务附加</td><td>主营毛利率回到 40% 以上</td></tr>
+      <tr><td>回款改善</td><td>信用分级 + 合同节点 + 清收</td><td>180天以上逾期下降 30% 以上</td></tr>
+      <tr><td>平台化验证</td><td>平台收入单独核算</td><td>存量社区续费率达到 70% 以上</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 04</b></div>
+    <div class="code">// 04 BUSINESS LINES</div>
+    <h2>先把业务拆清楚，再谈增长。</h2>
+    <table>
+      <tr><th>经营线</th><th>业务内容</th><th>角色</th><th>关键指标</th></tr>
+      <tr><td>现金牛项目线</td><td>楼宇对讲、门禁、可视终端、智能家居项目交付</td><td>稳收入、稳毛利、稳回款</td><td>毛利率、预付款比例、回款周期</td></tr>
+      <tr><td>非地产增长线</td><td>旧改、园区、楼宇、校园政企、物业运营、海外 ODM/OEM</td><td>降低地产依赖，打开新场景</td><td>非地产收入占比、样板项目数</td></tr>
+      <tr><td>持续收入线</td><td>云平台、设备运维、物业工具、C端家庭服务</td><td>提升复购和收入稳定性</td><td>续费率、ARPU、软件服务附加率</td></tr>
+    </table>
+    <div class="grid3">
+      <div class="card"><div class="label">RULE 01</div><strong>现金牛不盲目扩张</strong><p>项目质量优先于项目数量。低毛利、长账期、高返工项目应设置审批门槛。</p></div>
+      <div class="card"><div class="label">RULE 02</div><strong>增长线要有样板</strong><p>每类非地产场景至少建立 1 个可展示、可复用、可报价的标杆案例。</p></div>
+      <div class="card"><div class="label">RULE 03</div><strong>持续收入要单独核算</strong><p>平台和运维收入不能藏在项目总价里，否则无法证明模型升级。</p></div>
+    </div>
+    <h3>组织含义</h3>
+    <p>三条线的负责人、目标和激励不能混在一起。项目线看回款和毛利，增长线看新场景拓展，持续收入线看续费和活跃。否则公司会继续用项目制逻辑管理平台化业务。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 05</b></div>
+    <div class="code">// 05 NON-REAL-ESTATE GROWTH</div>
+    <h2>降低地产依赖，要靠五个可销售场景包。</h2>
+    <div class="grid2">
+      <div class="card"><div class="label">01 OLD COMMUNITY</div><strong>旧区改造包</strong><p>面向老旧小区、街道、社区治理和物业升级，强调低施工成本、快上线、移动端管理。</p></div>
+      <div class="card"><div class="label">02 PARK BUILDING</div><strong>园区楼宇包</strong><p>面向产业园、写字楼、总部大楼、商业综合体，强调访客、门禁、电梯联动、运维后台。</p></div>
+      <div class="card"><div class="label">03 PUBLIC SECTOR</div><strong>校园政企包</strong><p>面向学校、医院、政务空间和公共服务机构，强调安全、权限、审计和稳定交付。</p></div>
+      <div class="card"><div class="label">04 PROPERTY OPS</div><strong>物业运营包</strong><p>面向物业公司，把门禁、报修、缴费、通知、巡更、设备工单做成运营工具。</p></div>
+    </div>
+    <div class="lead">第五个场景是海外 ODM/OEM。海外先不要急于复制国内云平台全套模式，应先以标准硬件、定制能力、交付响应和渠道支持建立订单入口。</div>
+    <table>
+      <tr><th>场景</th><th>销售切入点</th><th>交付重点</th><th>复购机会</th></tr>
+      <tr><td>旧改</td><td>安全升级、社区治理</td><td>快装、低扰民</td><td>运维、家庭安防</td></tr>
+      <tr><td>园区楼宇</td><td>访客与权限效率</td><td>系统联动</td><td>物业工具、设备工单</td></tr>
+      <tr><td>校园政企</td><td>安全合规和管理秩序</td><td>稳定性与审计</td><td>运维续费</td></tr>
+      <tr><td>海外</td><td>ODM/OEM 定制</td><td>认证、交期、售后</td><td>渠道复购、平台导入</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 06</b></div>
+    <div class="code">// 06 PRODUCT PACKAGES</div>
+    <h2>产品要从“设备很多”，变成“四个套件很好卖”。</h2>
+    <div class="grid2">
+      <div class="card ok"><div class="label">PACKAGE 01</div><strong>AI社区入口套件</strong><p>AI可视门铃、互联网门禁、访客、人脸/权限、云管理。主打社区入口安全和物业效率。</p></div>
+      <div class="card ok"><div class="label">PACKAGE 02</div><strong>智慧家庭轻套件</strong><p>中控屏、照明、暖通、窗帘、安防传感。主打家庭轻改和存量社区转化。</p></div>
+      <div class="card ok"><div class="label">PACKAGE 03</div><strong>智慧楼宇运营套件</strong><p>门禁、访客、电梯联动、设备运维、物业后台。主打园区楼宇长期运营。</p></div>
+      <div class="card ok"><div class="label">PACKAGE 04</div><strong>旧改快装套件</strong><p>低施工成本、短周期上线、移动端管理、老小区网络适配。主打预算敏感和快速验收。</p></div>
+    </div>
+    <h3>每个套件必须有五件套</h3>
+    <div class="grid3">
+      <div class="card"><strong>标准 SKU</strong><p>基础版、增强版、旗舰版，避免每次从零报价。</p></div>
+      <div class="card"><strong>标准报价</strong><p>硬件、软件、实施、运维分开列示。</p></div>
+      <div class="card"><strong>实施周期</strong><p>明确发货、安装、调试、验收节点。</p></div>
+      <div class="card"><strong>验收清单</strong><p>功能、稳定性、权限、后台、培训逐项确认。</p></div>
+      <div class="card"><strong>售后服务包</strong><p>按年续费，包含远程诊断、巡检、升级。</p></div>
+      <div class="card"><strong>案例模板</strong><p>每个套件绑定行业案例和 ROI 话术。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 07</b></div>
+    <div class="code">// 07 CLOUD MONETIZATION</div>
+    <h2>云平台必须从“项目配套”，变成“收入科目”。</h2>
+    <table>
+      <tr><th>收费项</th><th>收费逻辑</th><th>适用客户</th><th>关键动作</th></tr>
+      <tr><td>平台接入费</td><td>按社区、楼宇、园区或户数收取一次性接入费用</td><td>地产、物业、园区</td><td>与硬件合同分项报价</td></tr>
+      <tr><td>运维订阅费</td><td>按年收取巡检、权限、升级、远程诊断费用</td><td>物业、园区、学校</td><td>建立 SLA 和续费流程</td></tr>
+      <tr><td>物业工具费</td><td>访客、报修、通知、缴费、巡更、工单模块</td><td>物业公司</td><td>按模块或户数收费</td></tr>
+      <tr><td>C端增值费</td><td>家庭安防、老人看护、智能家居轻改</td><td>业主家庭</td><td>社区内转化 + 本地安装</td></tr>
+      <tr><td>运营服务费</td><td>合规前提下提升社区运营效率</td><td>物业、社区服务商</td><td>不泛化讲大数据，先做具体效率指标</td></tr>
+    </table>
+    <div class="lead">平台化不是把所有项目都连到云上，而是让客户愿意为“持续可用、持续省事、持续提升管理效率”付费。</div>
+    <div class="grid3">
+      <div class="card"><div class="label">KPI 01</div><strong>服务附加率</strong><p>新项目软件/服务附加率达到 50% 以上。</p></div>
+      <div class="card"><div class="label">KPI 02</div><strong>存量续费率</strong><p>存量社区平台和运维续费率达到 70% 以上。</p></div>
+      <div class="card"><div class="label">KPI 03</div><strong>单独核算</strong><p>平台及运维收入从项目总价中拆出，形成经营看板。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 08</b></div>
+    <div class="code">// 08 RECEIVABLES GOVERNANCE</div>
+    <h2>回款治理要成为一号工程，而不是财务部门的后置动作。</h2>
+    <div class="grid2">
+      <div class="card amber"><div class="label">ACTION 01</div><strong>客户信用分级</strong><p>A/B/C/D 四档管理客户。D 类客户原则上不接大额垫资项目，C 类客户提高预付款比例。</p></div>
+      <div class="card amber"><div class="label">ACTION 02</div><strong>合同节点重写</strong><p>预付款、发货款、安装验收款、质保尾款必须明确，减少长期挂账。</p></div>
+      <div class="card amber"><div class="label">ACTION 03</div><strong>奖金绑定回款</strong><p>销售奖金至少 30% 与回款挂钩，项目负责人对毛利和回款共同负责。</p></div>
+      <div class="card amber"><div class="label">ACTION 04</div><strong>逾期专项清收</strong><p>30天、90天、180天、360天分别设置提醒、升级、冻结和法务策略。</p></div>
+    </div>
+    <table>
+      <tr><th>账龄</th><th>管理动作</th><th>责任人</th><th>目标</th></tr>
+      <tr><td>0-30天</td><td>销售主动提醒，项目资料一次性补齐</td><td>销售经理</td><td>避免形成逾期</td></tr>
+      <tr><td>31-90天</td><td>区域负责人介入，暂停新增赊销</td><td>区域负责人</td><td>快速回款</td></tr>
+      <tr><td>91-180天</td><td>专项清收会，合同和验收争议复盘</td><td>销售 + 财务 + 法务</td><td>压降高风险账款</td></tr>
+      <tr><td>180天以上</td><td>高层介入，必要时法律路径</td><td>经营层</td><td>降低坏账风险</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 09</b></div>
+    <div class="code">// 09 CHANNEL SYSTEM</div>
+    <h2>渠道政策要从“拿货折扣”，转向“项目质量共同体”。</h2>
+    <div class="grid2">
+      <div class="card"><div class="label">LAYER 01</div><strong>战略大客户</strong><p>保留头部地产和物业集采客户，但强化回款条款、单客户应收上限和项目毛利红线。</p></div>
+      <div class="card"><div class="label">LAYER 02</div><strong>城市服务商</strong><p>每个重点省份招募少量强交付服务商，不追求数量，追求项目备案和售后能力。</p></div>
+      <div class="card"><div class="label">LAYER 03</div><strong>集成商伙伴</strong><p>面向政企、园区、校园、医院项目，提供标准 API、联合方案和交付培训。</p></div>
+      <div class="card"><div class="label">LAYER 04</div><strong>运营商/生态伙伴</strong><p>围绕运营商生态、AI 泛智能终端和云平台绑定销售，形成渠道背书。</p></div>
+    </div>
+    <h3>渠道准入与退出</h3>
+    <table>
+      <tr><th>机制</th><th>内容</th><th>目的</th></tr>
+      <tr><td>项目备案</td><td>服务商拿项目必须备案客户、场景、金额和回款节点</td><td>避免恶性撞单</td></tr>
+      <tr><td>交付认证</td><td>完成安装、调试、培训、售后能力认证</td><td>降低返工率</td></tr>
+      <tr><td>回款共担</td><td>渠道政策与回款表现绑定</td><td>减少坏项目转嫁</td></tr>
+      <tr><td>售后评级</td><td>按响应速度、投诉率、续费率评级</td><td>筛选高质量伙伴</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 10</b></div>
+    <div class="code">// 10 DELIVERY AND GROSS MARGIN</div>
+    <h2>毛利修复来自产品瘦身和交付标准化。</h2>
+    <div class="grid2">
+      <div class="card ok"><div class="label">SKU</div><strong>SKU 瘦身</strong><p>淘汰低毛利、低复购、交付复杂的尾部型号。保留能进入四个场景套件的核心产品。</p></div>
+      <div class="card ok"><div class="label">BOM</div><strong>模块化 BOM</strong><p>门禁、屏幕、通信模块、电源、外壳、软件授权尽量复用，减少采购和维护复杂度。</p></div>
+      <div class="card ok"><div class="label">PMO</div><strong>项目实施 PMO</strong><p>项目超期、返工、验收延迟进入毛利复盘。重点项目必须有交付负责人。</p></div>
+      <div class="card ok"><div class="label">SOFTWARE</div><strong>软件附加率</strong><p>每个硬件项目都绑定平台授权、运维服务和可选物业工具报价。</p></div>
+    </div>
+    <div class="barrow"><span>主营毛利率目标</span><div class="track"><div class="fill" style="width:82%"></div></div><b>40%+</b></div>
+    <div class="barrow"><span>软件服务附加率</span><div class="track"><div class="fill" style="width:70%"></div></div><b>50%+</b></div>
+    <div class="barrow"><span>延期率改善</span><div class="track"><div class="fill" style="width:55%"></div></div><b>持续下降</b></div>
+    <div class="barrow"><span>标准产品收入占比</span><div class="track"><div class="fill" style="width:68%"></div></div><b>提升</b></div>
+    <h3>交付原则</h3>
+    <p>项目经理的目标不能只是“把项目做完”，而是“按预算、按周期、按验收清单、按回款节点做完”。毛利损失、延期返工和回款延迟应进入同一张项目复盘表。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>10</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 11</b></div>
+    <div class="code">// 11 C-END PILOT</div>
+    <h2>“自在家”适合做 C 端试验田，不适合一开始重投大众品牌。</h2>
+    <div class="lead">C 端业务的第一批用户不应该来自昂贵公域投放，而应来自太川已交付社区、物业客户、旧改场景和线下安装服务网络。</div>
+    <div class="grid3">
+      <div class="card"><div class="label">C-PACK 01</div><strong>家庭安防升级包</strong><p>AI门铃、门磁、烟感、燃气、水浸、摄像头。适合存量社区转化。</p></div>
+      <div class="card"><div class="label">C-PACK 02</div><strong>智慧家庭轻改包</strong><p>中控屏、灯控、窗帘、空调控制。适合中高端社区和新房交付后升级。</p></div>
+      <div class="card"><div class="label">C-PACK 03</div><strong>老人儿童看护包</strong><p>紧急呼叫、活动感知、门禁出入提醒。适合家庭安全和社区服务场景。</p></div>
+    </div>
+    <table>
+      <tr><th>阶段</th><th>渠道</th><th>目标</th><th>验证指标</th></tr>
+      <tr><td>试点期</td><td>已交付社区 + 物业推荐</td><td>验证需求和安装流程</td><td>转化率、安装满意度</td></tr>
+      <tr><td>放大期</td><td>电商 + 本地服务商</td><td>扩大标准套装销售</td><td>客单价、退货率、复购</td></tr>
+      <tr><td>品牌期</td><td>内容渠道 + 城市服务网络</td><td>形成独立品牌心智</td><td>CAC、LTV、续费率</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>11</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 12</b></div>
+    <div class="code">// 12 OVERSEAS GROWTH</div>
+    <h2>海外业务先做订单入口，再做平台延伸。</h2>
+    <p>太川股份官网新闻显示，公司近年参与迪拜、哥伦比亚、法兰克福等海外展会，并以 ODM/OEM 能力链接全球安防机会。海外增长不应直接复制国内智慧社区全套方案，而应分阶段推进。</p>
+    <div class="grid3">
+      <div class="card"><div class="label">STEP 01</div><strong>标准硬件出口</strong><p>以门禁、对讲、可视终端、AI门铃等标准品建立渠道订单。</p></div>
+      <div class="card"><div class="label">STEP 02</div><strong>ODM/OEM 定制</strong><p>为当地品牌、渠道商、工程商提供定制外观、协议和功能。</p></div>
+      <div class="card"><div class="label">STEP 03</div><strong>轻量平台导入</strong><p>在渠道稳定后提供远程管理、设备诊断和权限平台。</p></div>
+    </div>
+    <table>
+      <tr><th>区域方向</th><th>切入品类</th><th>能力要求</th><th>风险控制</th></tr>
+      <tr><td>中东</td><td>安防终端、楼宇对讲</td><td>认证、交付响应、项目渠道</td><td>合同收款和本地售后</td></tr>
+      <tr><td>拉美</td><td>ODM/OEM 安防产品</td><td>价格带、定制能力</td><td>汇率和账期控制</td></tr>
+      <tr><td>欧洲</td><td>高标准安全产品</td><td>合规、质量、稳定性</td><td>认证周期和数据合规</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>12</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 13</b></div>
+    <div class="code">// 13 ORGANIZATION AND KPI</div>
+    <h2>组织指标必须跟新模型一致，否则方案会停在纸面。</h2>
+    <div class="matrix">
+      <div class="hd">角色</div><div class="hd">收入目标</div><div class="hd">利润目标</div><div class="hd">回款目标</div><div class="hd">平台目标</div>
+      <div>销售团队</div><div>新签额、非地产占比</div><div>项目毛利红线</div><div>回款节点达成</div><div>软件服务附加率</div>
+      <div>产品团队</div><div>套件销售贡献</div><div>SKU 毛利</div><div>减少交付争议</div><div>平台模块可售性</div>
+      <div>交付团队</div><div>验收效率</div><div>延期和返工率</div><div>验收资料闭环</div><div>运维转化入口</div>
+      <div>平台团队</div><div>接入费、订阅费</div><div>服务毛利率</div><div>续费收款</div><div>活跃、留存、续费</div>
+      <div>财务团队</div><div>收入质量看板</div><div>扣非改善</div><div>账龄和授信红线</div><div>分项核算</div>
+    </div>
+    <h3>核心 KPI 表</h3>
+    <table>
+      <tr><th>目标</th><th>建议指标</th></tr>
+      <tr><td>增长质量</td><td>主营收入恢复增长，扣非净利润转正</td></tr>
+      <tr><td>收入结构</td><td>非地产及海外收入占比 20%-30%，软件/服务附加率 50% 以上</td></tr>
+      <tr><td>回款质量</td><td>180天以上逾期下降 30% 以上，销售奖金绑定回款</td></tr>
+      <tr><td>平台化</td><td>平台及运维收入单独核算，存量续费率 70% 以上</td></tr>
+      <tr><td>C端验证</td><td>存量社区转化率、客单价、复购率、安装满意度形成看板</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>13</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 14</b></div>
+    <div class="code">// 14 ROADMAP</div>
+    <h2>12个月路线图：先止血，再打样，最后复制。</h2>
+    <div class="stage"><div class="day">0-90天</div><div class="body"><b>止血与标准化</b><p>建立客户信用分级和应收专项清收；重做四个场景套件和报价模板；选出 10 个存量社区做平台续费和 C 端转化试点；梳理低毛利 SKU，暂停明显亏损产品扩张。</p></div></div>
+    <div class="stage"><div class="day">90-180天</div><div class="body"><b>样板与渠道</b><p>建立旧改、园区、楼宇、校园政企四类样板；推出云平台运维年费和物业工具模块；城市服务商完成第一批认证；自在家上线 3 个轻改/安防套装。</p></div></div>
+    <div class="stage"><div class="day">180-365天</div><div class="body"><b>复制与看板</b><p>非地产收入和海外收入形成独立看板；平台持续收入形成可披露指标；应收账款账龄结构明显改善；建立“硬件+平台+运维+C端”的复合收入案例库。</p></div></div>
+    <h3>路线图原则</h3>
+    <p>前 90 天不要追求大规模扩张，而要把客户、产品、报价、合同、回款和试点打通。90-180 天建立可展示样板。180 天后才适合复制到更多城市、渠道和行业场景。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>14</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 15</b></div>
+    <div class="code">// 15 RISK CONTROL</div>
+    <h2>方案执行要防止四个误区。</h2>
+    <div class="grid2">
+      <div class="card risk"><div class="label">MISTAKE 01</div><strong>只追新业务，不修回款</strong><p>如果应收账款治理不改，新业务越多，现金流压力可能越大。</p></div>
+      <div class="card risk"><div class="label">MISTAKE 02</div><strong>把云平台继续当赠品</strong><p>平台不收费、不核算、不续费，就不能支撑商业模型升级。</p></div>
+      <div class="card risk"><div class="label">MISTAKE 03</div><strong>C端一开始重投品牌</strong><p>没有社区存量转化和安装履约验证前，贸然公域投放会推高获客成本。</p></div>
+      <div class="card risk"><div class="label">MISTAKE 04</div><strong>海外只看订单不看账期</strong><p>海外 ODM/OEM 要重视认证、售后、汇率、回款和本地渠道信用。</p></div>
+    </div>
+    <h3>治理建议</h3>
+    <table>
+      <tr><th>会议机制</th><th>频率</th><th>看什么</th></tr>
+      <tr><td>应收账款会</td><td>每周</td><td>逾期、账龄、责任人、清收进展</td></tr>
+      <tr><td>项目毛利会</td><td>每两周</td><td>延期、返工、采购差异、软件附加</td></tr>
+      <tr><td>平台收入会</td><td>每月</td><td>接入费、续费率、活跃、流失原因</td></tr>
+      <tr><td>新场景复盘会</td><td>每月</td><td>旧改、园区、楼宇、海外、C端试点数据</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>15</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 16</b></div>
+    <div class="code">// 16 ACTION CHECKLIST</div>
+    <h2>执行清单要落到负责人和验收物。</h2>
+    <table>
+      <tr><th>事项</th><th>负责人建议</th><th>交付物</th><th>验收标准</th></tr>
+      <tr><td>客户信用分级</td><td>销售负责人 + 财务</td><td>A/B/C/D 客户清单</td><td>覆盖前 80% 收入客户</td></tr>
+      <tr><td>四个场景套件</td><td>产品负责人</td><td>SKU、报价、实施、验收、售后模板</td><td>销售可直接使用</td></tr>
+      <tr><td>平台收费模型</td><td>平台业务负责人</td><td>接入费、年费、模块费价目表</td><td>3个存量项目试收</td></tr>
+      <tr><td>旧改样板项目</td><td>行业销售负责人</td><td>样板案例、成本表、回款表</td><td>可对外展示</td></tr>
+      <tr><td>C端试点</td><td>自在家负责人</td><td>3个套装、社区转化 SOP</td><td>形成转化率和满意度数据</td></tr>
+      <tr><td>渠道认证</td><td>渠道负责人</td><td>服务商认证规则</td><td>第一批城市服务商完成培训</td></tr>
+    </table>
+    <div class="lead">这份方案的关键，不是一次性做完所有动作，而是让每个动作都有负责人、交付物、验收标准和经营看板。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>16</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 17</b></div>
+    <div class="code">// 17 FINAL VIEW</div>
+    <h2>最终判断：从设备商升级为服务商，必须用财务指标证明。</h2>
+    <p>太川股份已经有社区入口、楼宇对讲、智能家居、云社区和客户资源基础。真正的难点不是有没有产品，而是能否把产品组合变成更健康的收入结构。</p>
+    <div class="lead">最优先的方向是：短期控回款和毛利，中期扩非地产和海外，长期用平台、运维、物业工具和 C 端服务建立持续收入。</div>
+    <div class="grid3">
+      <div class="card ok"><div class="label">SHORT TERM</div><strong>先把经营质量拉回来</strong><p>回款、毛利、合同、项目标准化先于盲目扩张。</p></div>
+      <div class="card ok"><div class="label">MID TERM</div><strong>再做场景扩张</strong><p>旧改、园区、楼宇、校园政企、海外 ODM/OEM 承担增量。</p></div>
+      <div class="card ok"><div class="label">LONG TERM</div><strong>最后验证平台化</strong><p>平台收入、运维续费、物业工具、C端增值形成可复购收入。</p></div>
+    </div>
+    <p>如果这些动作成立，太川股份会从地产设备供应商向社区数字化服务商靠近；如果平台收入、回款质量和非地产增长不能形成财务结果，公司仍会主要受地产周期、客户集中和项目账期约束。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>17</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份经营解决方案详细报告</span><b>PAISHU · 18</b></div>
+    <div class="code">// 18 SOURCES</div>
+    <h2>来源与边界</h2>
+    <ul class="source">
+      <li>东方财富股转系统公告：太川股份 2025 年年度报告，公告编号 2026-010。</li>
+      <li>东方财富股转系统公告：太川股份 2025 年年度报告摘要，公告编号 2026-011。</li>
+      <li>东方财富股转系统公告：太川股份 2026 年日常关联交易公告，公告编号 2026-009。</li>
+      <li>东方财富股转系统公告：太川股份对外投资公告，公告编号 2026-002。</li>
+      <li>太川股份官方网站：产品中心、解决方案、新闻资讯。</li>
+      <li>同花顺 F10：太川股份公司资料及近期重要事件。</li>
+    </ul>
+    <h3>使用边界</h3>
+    <p>本报告基于截至 2026-07-24 可核验公开资料整理，属于经营模型分析和商业解决方案建议，不构成证券投资建议、法律意见、财务审计结论或对公司未来业绩的保证。</p>
+    <p>报告中的 KPI 属于经营改进建议值，并非公司公开承诺。落地前应结合太川股份内部订单结构、账龄明细、产品成本、客户合同、渠道政策和团队能力进行二次校准。</p>
+    <div class="lead">一句话收束：太川股份要把“平台+产品+运营”从战略表达，变成收入、回款、毛利和续费四张经营看板。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>18</span></div>
+  </section>
+</body>
+</html>

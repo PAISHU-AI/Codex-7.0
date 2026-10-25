@@ -1,0 +1,22 @@
+{
+  "schema_version": "paishu-ceo-agent/r8-phase-slice-rebase-dependency-dag-v1",
+  "nodes": ["target_realpaths","current_pre_hashes","parent_binding_digest","slice_id","slice_plan_digest","slice_prehash_digest","idempotency_key","phase_slice_bindings_digest","dynamic_child_task_id","queue_integrity"],
+  "edges": [
+    ["target_realpaths","parent_binding_digest"],
+    ["current_pre_hashes","parent_binding_digest"],
+    ["parent_binding_digest","slice_id"],
+    ["target_realpaths","slice_id"],
+    ["slice_id","slice_plan_digest"],
+    ["current_pre_hashes","slice_prehash_digest"],
+    ["slice_id","idempotency_key"],
+    ["slice_plan_digest","idempotency_key"],
+    ["slice_prehash_digest","idempotency_key"],
+    ["slice_id","dynamic_child_task_id"],
+    ["idempotency_key","phase_slice_bindings_digest"],
+    ["dynamic_child_task_id","queue_integrity"]
+  ],
+  "acyclic": true,
+  "forward_binding_cycle": false,
+  "critical_invariance_conflict": "root rebase changes target_realpaths and therefore necessarily changes slice_id and dynamic_child_task_id",
+  "mutation_authority": false
+}

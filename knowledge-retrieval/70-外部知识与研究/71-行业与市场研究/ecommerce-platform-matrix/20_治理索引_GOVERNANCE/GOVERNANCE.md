@@ -1,0 +1,24 @@
+# Candidate Governance
+
+- legacy_asset: `06_RESEARCH/ecommerce-platform-matrix`
+- legacy_asset_tree_sha256: `sha256:36a5dabe57c83e21af0518634eefd5d9d38cc4874a0b28b3f96f502885ad8b12`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Knowledge Steward"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `70-79`
+- jd_category_proposal: `71`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `70-外部知识与研究/71-行业与市场研究/ecommerce-platform-matrix`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-002-195f1337c340`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/00-platform-matrix.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/01-weixin-shop-vs-microcommerce.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/02-platform-role-scorecard.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/03-cross-platform-operating-model.md`; it is not an independent source.

@@ -1,0 +1,410 @@
+{
+  "schema": "lane4-validator-matrix-v1",
+  "results": [
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_runtime_version_contract.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "50543704fe4f1eea017f75d2b2b13da8e5173c7205b436bedecf7b38f5c2c037",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 97,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"runtime_version\": \"6.0.3\",\n  \"compatibility_version\": \"6.0\",\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_skill_execution_tiers.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "fdc8bf8e0336155c39a884179a5e56c64bbd8755b4d2514caa6fdb7661315ece",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 154,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"active_skill_count\": 332,\n  \"explicit_only_count\": 42,\n  \"semantic_explicit_only_count\": 1,\n  \"source_only_count\": 3,\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_portable_runtime.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "80333e96c910b8498beeedbe496b4dc0cce9465809eaaaf1254c01d44787cd6e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 22112,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"managed_system_boundary\": {\n    \"authority\": \"live Codex-managed .system only\",\n    \"portable_system_root\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/.system\",\n    \"portable_system_entries\": [],\n    \"ok\": true\n  },\n  \"portable_counts\": {\n    \"codex_skills\": 332,\n    \"custom_agents\": 16,\n    \"agent_skills\": 11,\n    \"memory_files\": 295\n  },\n  \"live_counts\": {\n    \"codex_skills\": 332,\n    \"custom_agents\": 16,\n    \"agent_skills\": 11,\n    \"memory_files\": 295\n  },\n  \"diffs\": {\n    \"codex_skills\": [],\n    \"codex_memories\": [],\n    \"custom_agents\": [],\n    \"agent_skills\": []\n  },\n  \"skill_content_parity\": {\n    \"live_vs_portable\": {\n      \"source_count\": 332,\n      \"target_count\": 332,\n      \"missing_in_target\": [],\n      \"missing_in_source\": [],\n      \"content_diffs\": [],\n      \"accepted_content_diffs\": [],\n      \"ok\": true\n    },\n    \"authority\": \"portable-runtime/.codex/skills\"\n  },\n  \"skill_validation\": {\n    \"portable_skill_dirs\": 332,\n    \"validator_failures\": [],\n    \"frontmatter_errors\": {},\n    \"duplicate_frontmatter_names\": []\n  },\n  \"agent_skill_validation\": {\n    \"portable_skill_dirs\": 11,\n    \"validator_failures\": [],\n    \"frontmatter_erro",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": null
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_role_activation_contract.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "4f037c431a72b39296a9b36cc20d89b286f6ee9f8d0853084a6f0df10c2a1d9d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2221,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"scope\": \"source-plus-current-package\",\n  \"role_count\": 16,\n  \"dialogue_title_displays\": {\n    \"Visible Assistant\": \"刘亦菲\",\n    \"Host\": \"编排专家彼得\",\n    \"Architect\": \"架构专家马丁\",\n    \"Coder\": \"实现专家林纳斯\",\n    \"Debugger\": \"诊断专家布兰登\",\n    \"Project Assistant\": \"项目专家蒂亚戈\",\n    \"Rule Governor\": \"治理专家吉恩\",\n    \"Information Expert\": \"核验专家卡尔\",\n    \"Content Expert\": \"内容专家大卫\",\n    \"Office Expert\": \"办公专家爱德华\",\n    \"Product Expert\": \"产品专家马蒂\",\n    \"Design Expert\": \"设计专家唐\",\n    \"Security Expert\": \"安全专家布鲁斯\",\n    \"Automation Expert\": \"自动化专家杰兹\",\n    \"Runtime Agent Expert\": \"Agent专家安德烈\",\n    \"Multimedia Expert\": \"多媒体专家雷菲克\"\n  },\n  \"role_roots\": {\n    \"live\": {\n      \"mesh_sha256\": \"392ca342be0bce805b4e6bbfe2915f521a7af192b3ca9ca1ee1fc76be3bef28e\",\n      \"missing_registry_rows\": [],\n      \"owner_mismatches\": [],\n      \"ok\": true\n    },\n    \"portable\": {\n      \"mesh_sha256\": \"392ca342be0bce805b4e6bbfe2915f521a7af192b3ca9ca1ee1fc76be3bef28e\",\n      \"missing_registry_rows\": [],\n      \"owner_mismatches\": [],\n      \"ok\": true\n    },\n    \"package_portable\": {\n      \"mesh_sha256\": \"392ca342be0bce805b4e6bbfe2915f521a7af192b3ca9ca1ee1fc76be3bef28e\",\n      \"missing_registry_rows\": [],\n      \"owner_mismatch",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_asset_package_delivery_surfaces.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "cf699f5be790e46272c5d4f6783a00f25d243466e2332c870e578a7576766f00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1487,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"retention_policy\": \"Current/Mac/Win are permanent single-version delivery surfaces. A successful rebuild must publish only the newest package ZIP plus its matching installer, runtime prompt, and checksum sidecars; old packages, previous sidecars, dated copies, backups, archives, and comparison files must not remain in these folders.\",\n  \"surfaces\": {\n    \"输出/资产包工作区/Current\": [\n      \"PAISHU-Codex-Current.zip\",\n      \"PAISHU-Codex-Current.SHA256.txt\",\n      \"PAISHU-Codex-Current.install.sh\",\n      \"PAISHU-Codex-Current.install.sh.SHA256.txt\",\n      \"PAISHU-Codex-Current.system-prompt-runtime.txt\",\n      \"PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt\"\n    ],\n    \"输出/资产包工作区/Mac\": [\n      \"Codex-HONE-Colleague-Mac.zip\",\n      \"Codex-HONE-Colleague-Mac.zip.SHA256.txt\",\n      \"Codex-HONE-Colleague-Mac.install.sh\",\n      \"Codex-HONE-Colleague-Mac.install.sh.SHA256.txt\",\n      \"Codex-HONE-Colleague-Mac.system-prompt-runtime.txt\",\n      \"Codex-HONE-Colleague-Mac.system-prompt-runtime.txt.SHA256.txt\"\n    ],\n    \"输出/资产包工作区/Win\": [\n      \"Codex-HONE-Colleague-Windows.zip\",\n      \"Codex-HONE-Colleague-Windows.zip.SHA256.txt\",\n      \"Codex-HONE-Colleague-Windows.in",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_skill_lifecycle.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "64c83c8d9e59a77dc1d00d9bfe23bc0463f24ddac3463905d18bac3f9cc126d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 727,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"roots\": [\n    \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills\"\n  ],\n  \"scanned_skills\": 332,\n  \"blocking_count\": 0,\n  \"warning_count\": 0,\n  \"findings\": [\n    {\n      \"severity\": \"error\",\n      \"file\": \"portable-runtime/.codex/skills/08-security/SKILL.md\",\n      \"rule\": \"credential-upload\",\n      \"allowlisted\": true\n    },\n    {\n      \"severity\": \"error\",\n      \"file\": \"portable-runtime/.codex/skills/production-audit/SKILL.md\",\n      \"rule\": \"credential-upload\",\n      \"allowlisted\": true\n    },\n    {\n      \"severity\": \"warning\",\n      \"file\": \"portable-runtime/.codex/skills/ui-ux-pro-max/SKILL.md\",\n      \"rule\": \"broad-always-trigger\",\n      \"allowlisted\": true\n    }\n  ]\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": null
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_commercial_pack_content.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "61d8fae699b7eff5031878070f28df17867f874021105656f198c49fa9f476ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 263,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"root\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE \",\n  \"policy\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/release/commercial-pack-marker-policy.json\",\n  \"scanned_files\": 266,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"findings\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": 0,
+      "json_errors_len": null
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_project_memory_evidence.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "cd9ff3ff8c01b69a7bc5045f6f8c1071db1e188cf2ccddbaf7aae322ac16dc6f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 337,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"evidence_file\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/evidence/index.jsonl\",\n  \"invalidations_file\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/invalidations.jsonl\",\n  \"evidence_records\": 1483,\n  \"invalidation_records\": 1166,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"findings\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": 0,
+      "json_errors_len": null
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/audit_knowledge_governance.py"
+      ],
+      "returncode": 1,
+      "stdout_sha256": "1f2bfb63fb3aec7f2e6cef05e4060838e344fd2b661f751c004f779b29995774",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1276,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"audit_mode\": \"read_only\",\n  \"evidence_digest\": \"sha256:6e8b37f3b839b04d6179c21a6597cd98d02053ec70a3c5951811a67b9d8bf0f7\",\n  \"findings\": [\n    {\n      \"action_class\": \"A4\",\n      \"code\": \"KG-VECTOR-EVIDENCE-UNAVAILABLE\",\n      \"message\": \"knowledge service evidence is unavailable\",\n      \"projection_id\": \"paishu-global-v4-siliconflow-qwen3-text06b\",\n      \"root_id\": \"paishu-project-knowledge\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"ok\": false,\n  \"repair_plan\": [],\n  \"roots\": [\n    {\n      \"id\": \"paishu-project-knowledge\",\n      \"metadata_complete\": 91,\n      \"metadata_records\": 91,\n      \"path\": \"knowledge-retrieval\",\n      \"vector_projections\": [\n        {\n          \"collection\": \"paishu-global-v4-siliconflow-qwen3-text06b\",\n          \"id\": \"paishu-global-v4-siliconflow-qwen3-text06b\",\n          \"publish_records\": 91,\n          \"source_manifest_digest\": \"sha256:ef83f6f4a5eff53f009deff5a428be8f1aa54c9cea7e1ae726f28142ca8c15ec\"\n        }\n      ]\n    }\n  ],\n  \"schema_version\": \"paishu-ceo-agent/knowledge-governance-audit-v1\",\n  \"summary\": {\n    \"finding_count\": 1,\n    \"metadata_complete\": 91,\n    \"metadata_records\": 91,\n    \"mutations\": 0,\n    \"publish_records\": 91,\n    \"roots_di",
+      "stderr_head": "",
+      "json_ok": false,
+      "json_summary": {
+        "finding_count": 1,
+        "metadata_complete": 91,
+        "metadata_records": 91,
+        "mutations": 0,
+        "publish_records": 91,
+        "roots_discovered": 1,
+        "vector_projections": 0
+      },
+      "json_error_count": null,
+      "json_errors_len": null
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_knowledge_skill_closed_loop.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "59b59f630017eb24a7747eba343ec24fde9ded0b1acfe68d9fea15d442f65f6a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1289,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"validator\": \"knowledge-skill-closed-loop-v1\",\n  \"checked_files\": {\n    \"run_card\": \"docs/knowledge/knowledge-skill-closed-loop-run-card.md\",\n    \"workflow\": \"docs/knowledge/local-knowledge-base-workflow.md\",\n    \"knowledge_readme\": \"knowledge-retrieval/README.md\",\n    \"docs_readme\": \"docs/knowledge/README.md\",\n    \"docs_index\": \"docs/INDEX.md\",\n    \"project_memory\": \".ai_project.md\",\n    \"pipeline_skill\": \"portable-runtime/.codex/skills/paishu-knowledge-pipeline/SKILL.md\",\n    \"pipeline_script\": \"portable-runtime/.codex/skills/paishu-knowledge-pipeline/scripts/ingest_status_aware.py\",\n    \"pipeline_test\": \"portable-runtime/.codex/skills/paishu-knowledge-pipeline/tests/test_ingest_status_aware.py\",\n    \"pipeline_openai\": \"portable-runtime/.codex/skills/paishu-knowledge-pipeline/agents/openai.yaml\",\n    \"research_system\": \"portable-runtime/.codex/skills/paishu-knowledge-research-system/SKILL.md\",\n    \"vector_skill\": \"portable-runtime/.codex/skills/paishu-vector-knowledge-service/SKILL.md\"\n  },\n  \"three_skill_chain\": [\n    \"knowledge-base-architect\",\n    \"structured-text-pipeline\",\n    \"paishu-vector-knowledge-service\"\n  ],\n  \"optional_coordinator\": \"paishu-knowledg",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/generate_skill_source_review.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "5c609d21f53d4b66019e0c96587c1460304c624219819b8aa55314c2f1f36935",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 254,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"manifest\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json\",\n  \"record_count\": 332,\n  \"reviewed_license_attribution_count\": 42,\n  \"attribution_without_license\": [],\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_ecommerce_six_blades.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "73412a4110b4bd2c229507c5ec1c2d192a76798add0c92f7fa1ab632422549d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 378,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"errors\": [],\n  \"schema_version\": \"commerce-content-pipeline/v1\",\n  \"active_route\": \"PAISHU Source Route\",\n  \"business_skill_count\": 6,\n  \"orchestrator_skill_count\": 0,\n  \"orchestration_contract_count\": 1,\n  \"unit_test_count\": 95,\n  \"canonical_contract_sha256\": \"82d7afa35611b9c146e1b5cc3c659fbbb2879d41c6543d051796122df33a1e5a\",\n  \"compiled_skill_count\": 6\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_content_office_p0_skills.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "b3b5e358007682ef2f7ee77919c4ec1da7200eea06bbba7b416d69d41394a1bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 120,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"suite\": \"paishu-content-office-p0-v1\",\n  \"skill_count\": 6,\n  \"unit_test_count\": 24,\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_content_office_p1_skills.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "589e0528a2b31179eb19b70b8bddca92b7de26be5968b07f425cbb92fd036b2e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 120,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"suite\": \"paishu-content-office-p1-v1\",\n  \"skill_count\": 4,\n  \"unit_test_count\": 16,\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_content_office_p2_skills.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "9e915d0382418bc2ff3801caf749c19fc7a37f3b6f571ae53347c53b91357136",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 120,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"suite\": \"paishu-content-office-p2-v1\",\n  \"skill_count\": 3,\n  \"unit_test_count\": 12,\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_sop_runbook_builder.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "f0d9f84f09a770b796972cc2d58eed35f04e2ffad790c4e9cb20ef6846bcd0f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 115,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"skill\": \"sop-runbook-builder\",\n  \"unit_test_count\": 7,\n  \"eval_case_count\": 6,\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "6fcddd1a7ed085df92c013db2ffdc3f3aeb8ae8a978c53471438df5b28b6cd61",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1166,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"agent\": \"paishu-ceo-agent\",\n  \"carrier\": \"codex-custom-agent\",\n  \"canonical_config\": \"portable-runtime/.codex/agents/paishu-ceo-agent.toml\",\n  \"live_config\": \"/Users/hinchamtsang/.codex/agents/paishu-ceo-agent.toml\",\n  \"live_parity\": true,\n  \"live_resource_parity\": true,\n  \"validation_scope\": \"portable+live\",\n  \"legacy_skill_absent\": true,\n  \"legacy_skill_policy\": \"forbidden\",\n  \"g_domain_count\": 15,\n  \"queue_task_count\": 104,\n  \"queue_domain_owner_count\": 15,\n  \"queue_catalog_validator\": \"canonical-task_queue.py/validate-catalog\",\n  \"queue_catalog_sha256\": \"8fe9a402be56eb229143df789612a794b925d797217092971f1c4b661ea232fe\",\n  \"internal_capability_registry_sha256\": \"sha256:73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71\",\n  \"internal_capability_count\": 5,\n  \"unit_test_count\": 492,\n  \"eval_case_count\": 35,\n  \"positive_eval_count\": 19,\n  \"negative_eval_count\": 16,\n  \"unnamed_positive_eval_count\": 5,\n  \"near_miss_negative_eval_count\": 8,\n  \"executed_eval_count\": 35,\n  \"executed_eval_pass_count\": 35,\n  \"governance_master_eval_case_count\": 8,\n  \"governance_master_eval_pass_count\": 8,\n  \"warnings\": [],\n  \"errors\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_paishu_cleaner_agent.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "3d1ac8251220e377676d7381a89c39b9722e94910d41afdad9ee6d84bcd51537",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 588,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"agent\": \"paishu-cleaner-agent\",\n  \"carrier\": \"personal-custom-agent\",\n  \"portable_root\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-cleaner-agent\",\n  \"live_root\": \"/Users/hinchamtsang/.codex/agents/paishu-cleaner-agent\",\n  \"live_parity\": true,\n  \"resource_file_count\": 11,\n  \"unit_test_count\": 72,\n  \"eval_case_count\": 26,\n  \"negative_eval_count\": 13,\n  \"two_tier_scan_contract\": true,\n  \"high_risk_review_only\": true,\n  \"errors\": [],\n  \"test_output_tail\": [],\n  \"eval_failures\": [],\n  \"fresh_session_discovery\": \"manual_check\"\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_paishu_executive_agents.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "c00e000df890a660e872a94ce395ab90bf45622448ef6e3fd0a21b04f3c4c0fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 639,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"agents\": [\n    \"paishu-cbo-agent\",\n    \"paishu-cco-agent\",\n    \"paishu-cdo-agent\",\n    \"paishu-cfo-agent\",\n    \"paishu-cgo-agent\",\n    \"paishu-cio-agent\",\n    \"paishu-cmo-agent\",\n    \"paishu-cno-agent\",\n    \"paishu-coo-agent\",\n    \"paishu-cqo-agent\",\n    \"paishu-cro-agent\",\n    \"paishu-cto-agent\"\n  ],\n  \"authority_audit_ok\": true,\n  \"capability_map\": \"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executive-skill-capability-map.json\",\n  \"capability_map_ok\": true,\n  \"errors\": [],\n  \"live_status\": \"present\",\n  \"ok\": true,\n  \"portable_only\": false,\n  \"schema\": \"paishu-executive-agents-validator/v1\",\n  \"warnings\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_paishu_fde_agent.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "b9c61584d50e721e4101045cbdea368efe4bb58a442a5bd923400caaa3ff0320",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 665,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"agent\": \"paishu-fde-agent\",\n  \"carrier\": \"personal_custom_agent\",\n  \"command_results\": {\n    \"intake_eval_returncode\": 0,\n    \"unit_tests_returncode\": 0\n  },\n  \"errors\": [],\n  \"eval_case_count\": 15,\n  \"explicit_only\": true,\n  \"live_parity\": true,\n  \"live_status\": \"present\",\n  \"negative_eval_count\": 8,\n  \"ok\": true,\n  \"portable_only\": false,\n  \"portable_root\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-fde-agent\",\n  \"portable_toml\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-fde-agent.toml\",\n  \"primary_owner\": \"paishu-cto-agent\",\n  \"schema_count\": 4,\n  \"unit_test_count\": 14\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "python3",
+        "-B",
+        "scripts/validate_gpt_image_2_skill_system.py",
+        "--run-tests"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "5d02917dc645a42c874939524bca218c6b542962aed85a24e6324059ee64ae7c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2343,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"candidate_mode\": false,\n  \"checks_passed\": 214,\n  \"core_vertical_count\": 12,\n  \"engine\": \"gpt-image-2-visual-engine\",\n  \"errors\": [],\n  \"evaluation\": {\n    \"passed\": 21,\n    \"score\": 1.0,\n    \"total\": 21\n  },\n  \"registered_vertical_count\": 12,\n  \"schema_version\": \"paishu-image-skill-system/validation-v1\",\n  \"skills_root\": \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills\",\n  \"status\": \"pass\",\n  \"tests\": {\n    \"returncode\": 0,\n    \"stderr\": \"test_engine_and_vertical_execution_boundaries (tests.test_gpt_image_2_skill_system.RegistryTests.test_engine_and_vertical_execution_boundaries) ... ok\\ntest_fpv_overlay_has_one_registered_owner (tests.test_gpt_image_2_skill_system.RegistryTests.test_fpv_overlay_has_one_registered_owner) ... ok\\ntest_frozen_routing_fixtures (tests.test_gpt_image_2_skill_system.RegistryTests.test_frozen_routing_fixtures) ... ok\\ntest_future_vertical_is_discovered_without_engine_edit (tests.test_gpt_image_2_skill_system.RegistryTests.test_future_vertical_is_discovered_without_engine_edit) ... ok\\ntest_image_job_contract_enforces_prompt_only_payload (tests.test_gpt_image_2_skill_system.RegistryTests.test_image_job_contract_enforces_prom",
+      "stderr_head": "",
+      "json_ok": null,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": 0
+    },
+    {
+      "cmd": [
+        "node",
+        "portable-runtime/.codex/skills/yonghu-preferences/scripts/verify-skill-routes.mjs"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "0f14217cd9fe2c770e06a5c2b8e5d29eb914bb03753338e846151481120305a3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 632,
+      "stderr_bytes": 0,
+      "stdout_head": "{\n  \"ok\": true,\n  \"platform\": \"darwin\",\n  \"codexHome\": \"/Users/hinchamtsang/.codex\",\n  \"skillsRoot\": \"/Users/hinchamtsang/.codex/skills\",\n  \"agentsRoot\": \"/Users/hinchamtsang/.codex/agents\",\n  \"yonghuRoot\": \"/Users/hinchamtsang/.codex/skills/yonghu-preferences\",\n  \"userSkillsDir\": \"/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills\",\n  \"skillNameCount\": 338,\n  \"customAgentNameCount\": 16,\n  \"platformManagedSkillRefs\": [\n    \"skill-creator\"\n  ],\n  \"missingRequired\": [],\n  \"invalidSkills\": [],\n  \"duplicateSkillNames\": [],\n  \"invalidCustomAgents\": [],\n  \"missingRouterTargets\": [],\n  \"unresolvedUserSkillRefs\": []\n}\n",
+      "stderr_head": "",
+      "json_ok": true,
+      "json_summary": null,
+      "json_error_count": null,
+      "json_errors_len": null
+    }
+  ]
+}

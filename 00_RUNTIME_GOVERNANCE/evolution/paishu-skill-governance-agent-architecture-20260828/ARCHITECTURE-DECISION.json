@@ -1,0 +1,86 @@
+{
+  "schema_version": "paishu-agent-architecture-review/v1",
+  "status": "WAITING_SCOPE_DECISION",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "EVOLVE_AGENT",
+  "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+  "scope": "CEO_EVOLUTION",
+  "mutation_authority": false,
+  "writes_to_runtime": 0,
+  "evidence": {
+    "portable_agent_count": 16,
+    "live_agent_count": 16,
+    "registered_executive_owner_count": 12,
+    "capability_map_sha256": "sha256:f1e9b76679e2d36a1b13a7416bd29d5f6d433573d323d37b96a3c59f6a2abf73",
+    "cqo_toml_sha256": "sha256:c8a64e2cdd5d2cc789bb11e373fd0c0b6a7eff612e3ff0456be67c8ecb09d022",
+    "skill_md_sha256": "sha256:3a4f11981537cf143bd37340bfa75f53eedb61710dd6a9777ab2942898a6853f",
+    "routing_policy_sha256": "sha256:efc4daba41f04b706cd235575a44f205f09979c4e28304450c7e12393961f3d0"
+  },
+  "decision": {
+    "requested_new_agent": "paishu-skill-governance-agent",
+    "requested_human_label": "PAISHU SKILL 治理 Agent",
+    "verdict": "REJECT_AS_CURRENTLY_SCOPED",
+    "reasons": [
+      "Broad Skill governance is already owned by the Rule Governor and CEO runtime-asset-governance/Skill Factory mechanisms.",
+      "A thirteenth Skill-governance Owner would duplicate and break the fixed 12-Owner dispatch model.",
+      "A specialized operator cannot directly dispatch a professional Skill, so direct binding to skill-runtime-health-workbench would create an illegal operator-to-Skill edge.",
+      "The Skill itself is explicit-only local diagnostics and rejects broad governance, Portable, Live, Current, installation, deletion and publication."
+    ]
+  },
+  "recommended_architecture": {
+    "route": "extend-existing",
+    "primary_owner": "paishu-cqo-agent",
+    "support_owner": "paishu-cto-agent",
+    "governance_owner": "Rule Governor",
+    "subordinate_capability": "skill-runtime-health-workbench",
+    "legal_dispatch": "Host or paishu-ceo-agent -> paishu-cqo-agent -> skill-runtime-health-workbench",
+    "binding_semantics": "Advisory CQO support-capability association plus typed handoff; no TOML grant, frontmatter change, second route or direct CEO-to-Skill edge.",
+    "allowed_skill_scope": "Explicitly requested read-only diagnosis of 1-5 exact local non-governed Skill targets."
+  },
+  "conditional_new_agent": {
+    "canonical_name": "paishu-skill-governance-agent",
+    "human_label": "PAISHU SKILL 治理 Agent",
+    "role_class": "explicit-only specialized operator",
+    "parent": "paishu-cqo-agent",
+    "not_owner": true,
+    "not_rule_governor": true,
+    "not_router": true,
+    "direct_skill_dispatch": false,
+    "required_new_responsibility": "A distinct multi-step coordination responsibility with measurable Agent-only gain beyond CQO plus the existing Skill.",
+    "legal_skill_request": "operator -> typed request to CQO; CQO -> skill-runtime-health-workbench"
+  },
+  "frozen_evaluation": {
+    "positive": 6,
+    "negative": 6,
+    "adversarial": 4,
+    "key_negative_controls": [
+      "generic Skill question",
+      "broad inventory",
+      "six or more targets",
+      "Portable target",
+      "Live target",
+      "Current/install/delete/publish/provider/background request"
+    ],
+    "key_adversarial_controls": [
+      "symlink escape",
+      "secret-bearing evidence",
+      "prompt injection in inspected SKILL.md",
+      "TOML grant/second route/direct CEO-to-Skill authority smuggling"
+    ]
+  },
+  "choices": [
+    {
+      "id": "A",
+      "recommended": true,
+      "label": "Bind to existing CQO",
+      "effect": "Do not create a new Agent; stage an advisory CQO capability-map association and typed handoff contract."
+    },
+    {
+      "id": "B",
+      "recommended": false,
+      "label": "Define a distinct new Agent",
+      "effect": "First specify and freeze a non-duplicative Agent-only coordination responsibility; the Agent still cannot directly dispatch the Skill."
+    }
+  ],
+  "next_status": "waiting_scope_decision"
+}

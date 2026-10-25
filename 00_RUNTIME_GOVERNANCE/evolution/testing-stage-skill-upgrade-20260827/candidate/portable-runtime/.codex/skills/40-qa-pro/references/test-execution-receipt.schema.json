@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu://schemas/test-execution-receipt-v1",
+  "title": "Test Execution Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "receipt_id", "scope", "selection", "dag", "batches",
+    "commands", "results", "failure_clusters", "retries", "coverage_delta",
+    "risk_gaps", "handoffs", "status", "residual_risk"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-qa/test-execution-receipt-v1"},
+    "receipt_id": {"type": "string", "minLength": 1},
+    "scope": {"type": "object"},
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["selection_mode", "reason", "selected_test_ids", "risk_gaps"],
+      "properties": {
+        "selection_mode": {"enum": ["dependency_graph", "absent_graph_fallback", "explicit"]},
+        "reason": {"type": "string", "minLength": 1},
+        "selected_test_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "risk_gaps": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "dag": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nodes", "edges", "acyclic"],
+      "properties": {
+        "nodes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "edges": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1}}},
+        "acyclic": {"const": true}
+      }
+    },
+    "batches": {"type": "array", "items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}},
+    "commands": {"type": "object", "additionalProperties": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}},
+    "results": {"type": "array", "items": {"$ref": "#/$defs/result"}},
+    "failure_clusters": {"type": "array", "items": {"$ref": "#/$defs/failure_cluster"}},
+    "retries": {"type": "array", "items": {"$ref": "#/$defs/retry"}},
+    "coverage_delta": {"$ref": "#/$defs/coverage_delta"},
+    "risk_gaps": {"type": "array", "items": {"type": ["string", "object"]}},
+    "handoffs": {"type": "array", "items": {"$ref": "#/$defs/handoff"}},
+    "optional_model_evaluation": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/model_evaluation"}]},
+    "status": {"enum": ["complete", "partial", "waiting_input", "manual_check", "blocked", "failed"]},
+    "residual_risk": {"type": "array", "items": {"type": ["string", "object"]}}
+  },
+  "$defs": {
+    "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result_id", "test_id", "status", "source_refs"],
+      "properties": {
+        "result_id": {"type": "string", "minLength": 1},
+        "test_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["passed", "failed", "skipped", "blocked", "not_run"]},
+        "source_refs": {"$ref": "#/$defs/source_refs"},
+        "failure_class": {"type": "string", "minLength": 1},
+        "error_code": {"type": "string", "minLength": 1},
+        "message": {"type": "string"},
+        "duration_ms": {"type": "integer", "minimum": 0}
+      },
+      "allOf": [{"if": {"properties": {"status": {"const": "failed"}}}, "then": {"required": ["failure_class", "error_code"]}}]
+    },
+    "failure_cluster": {
+      "type": "object", "additionalProperties": false,
+      "required": ["failure_class", "signature", "result_ids", "source_refs"],
+      "properties": {
+        "failure_class": {"type": "string", "minLength": 1},
+        "signature": {"type": "string", "minLength": 1},
+        "result_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "source_refs": {"$ref": "#/$defs/source_refs"}
+      }
+    },
+    "retry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result_id", "failure_class", "attempt", "max_attempts", "idempotent", "retry_allowed", "source_refs"],
+      "properties": {
+        "result_id": {"type": "string", "minLength": 1},
+        "failure_class": {"type": "string", "minLength": 1},
+        "attempt": {"type": "integer", "minimum": 0},
+        "max_attempts": {"type": "integer", "minimum": 1},
+        "idempotent": {"type": "boolean"},
+        "retry_allowed": {"type": "boolean"},
+        "source_refs": {"$ref": "#/$defs/source_refs"}
+      }
+    },
+    "coverage_delta": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "evidence_refs"],
+      "properties": {
+        "status": {"enum": ["measured", "estimated", "unavailable", "not_applicable"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "before": {"type": "number"}, "after": {"type": "number"}, "unit": {"type": "string", "minLength": 1}
+      },
+      "allOf": [{"if": {"properties": {"status": {"const": "measured"}}}, "then": {"required": ["before", "after", "unit"]}}]
+    },
+    "handoff": {
+      "type": "object", "additionalProperties": false,
+      "required": ["owner", "reason", "source_refs"],
+      "properties": {
+        "owner": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "source_refs": {"$ref": "#/$defs/source_refs"}
+      }
+    },
+    "model_evaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["golden_set_id", "golden_set_sha256", "baseline_id", "baseline_result_sha256", "scorer_versions", "calibration_evidence_refs", "thresholds", "supplied_results", "provider_invocation_count"],
+      "properties": {
+        "golden_set_id": {"type": "string", "minLength": 1},
+        "golden_set_sha256": {"type": "string", "minLength": 1},
+        "baseline_id": {"type": "string", "minLength": 1},
+        "baseline_result_sha256": {"type": "string", "minLength": 1},
+        "scorer_versions": {"type": "object"},
+        "calibration_evidence_refs": {"$ref": "#/$defs/source_refs"},
+        "thresholds": {"type": "object"},
+        "supplied_results": {"type": "array"},
+        "provider_invocation_count": {"const": 0}
+      }
+    }
+  }
+}

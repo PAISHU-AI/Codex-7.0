@@ -1,0 +1,75 @@
+{
+  "schema_version": "paishu-ceo-agent/manifest-exact14-corrected-full-gap-v1",
+  "status": "blocked_evaluation",
+  "mutation_authority": false,
+  "promotion_ready": false,
+  "handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "EVOLVE_AGENT",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION"
+  },
+  "authorized_input": {
+    "current_8_target_digest": "b2d6b7b8e4a13d8fe89d07dfeedfe25cb41f19e3a3d16f2af6000f33f4bf24fb",
+    "evaluation_plan_digest": "18caaa1eba593b53a1b0012cd20a5fb97b717c5b415847aaa28b26f678686470",
+    "proposal_sha256": "1d4d4aa93e82c11b81846c03ee565346844c9b870b5cff283f08ec716fe814f4",
+    "diagnosis_sha256": "a15bc11cc4cd84820c5f80700515e9ce22b75a2aaa6cee069edb715dff2ea290",
+    "correction_scope_digest": "f4769488dde174adda00d2d69a5728058e6f4599931f8cae16f3e70444b65891"
+  },
+  "applied_staging_corrections": {
+    "candidate_targets": [
+      ["task_queue.py", "2ba617e8f921b826bd08bc354b62853cf2b17e1c0b33859235b6649571f88c9f"],
+      ["exact_manifest_transaction.py", "ec9b3125f11b26097400d9848eed778cbfe0ba98a15415eb9b60e4caac4e8e52"],
+      ["test_exact_manifest_transaction.py", "948bc1d79a0024ed1400c38ad88b75b4e7a0b62d27f76bceed95a3aa57390296"],
+      ["test_queue_engine_exact14.py", "548e789cc49820bd9512525cb50c7f082ea23a8e63f27a915295c2f7148df4de"],
+      ["test_queue_e2e.py", "bc6d7b5c95d0d12ac2d53387da016feb53ad13a4cbe381c71f27d78bf9c59a14"]
+    ],
+    "mirror_only_normalizations": [
+      ["tests/test_generate_audit_artifacts.py", "caabe35e78349a8e885a3ceade0b08682e2df5cfbfce51edcfc959af4cc76a3c"],
+      ["tests/test_queue_e2e.py", "ab5923b63bfcf0ce19b4d8a39e37f29b9a3e3e800a1373d188584ff347f98867"]
+    ]
+  },
+  "targeted_gate": {
+    "tests_run": 57,
+    "passed": 57,
+    "failures": 0,
+    "errors": 0,
+    "status": "pass"
+  },
+  "unique_full_gate": {
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "elapsed_seconds": 149.451,
+    "exit_code": 1,
+    "terminal_green": false,
+    "unit_test_count": 771,
+    "unit_test_result": "FAILED (failures=1)",
+    "routing_eval": "35/35",
+    "governance_master_eval": "8/8",
+    "catalog": "1.4.0 / 104 tasks / 15 domain owners",
+    "internal_capabilities": 5,
+    "result_sha256": "620b9d8753210368304624333d8cfef18ec4ce852cb853ace53e7c9164ed8b15",
+    "stdout_sha256": "c958b3dc1819f0d05e0020b61c4cb2cca3202a99e188b80d77a8473410857cc7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "blocking_finding": {
+    "id": "FULL-GAP-05",
+    "test_id": "test_exact_manifest_transaction.Tests.test_generator_symlink_rejected",
+    "classification": "candidate defect",
+    "traceback": "Traceback (most recent call last):\n  File \"tests/test_exact_manifest_transaction.py\", line 30, in test_generator_symlink_rejected\n    self.assertRaises(tx.TxError, tx.make_plan, self.root, link, self.targets, tx.fsha(real), self.qb)\nAssertionError: TxError not raised by make_plan\n",
+    "root_cause": "make_plan resolves generator before calling _check. The resolved regular-file path replaces the original symlink identity, so _check can no longer observe generator.is_symlink().",
+    "smallest_safe_future_correction": "In exact_manifest_transaction.py, canonicalize project first but pass the original absolute generator path to _check before any resolve; only after symlink/canonical/in-project validation may make_plan store the resolved generator path. Retain the existing symlink negative test and add an assertion that the plan stores the canonical regular path only after validation.",
+    "exact_future_target": "manifest-exact14-evolution-staging/exact_manifest_transaction.py",
+    "current_target_sha256": "ec9b3125f11b26097400d9848eed778cbfe0ba98a15415eb9b60e4caac4e8e52"
+  },
+  "decision": "The one permitted full gate failed. No second full run and no Portable promotion proposal are allowed in this transaction.",
+  "forbidden": [
+    "Canonical Portable apply",
+    "Live sync",
+    "Current rebuild",
+    "global Queue mutation",
+    "real exact14 manifest transaction",
+    "second full validator run",
+    "deletion, installation, provider action, publication, permission change, or promotion"
+  ]
+}

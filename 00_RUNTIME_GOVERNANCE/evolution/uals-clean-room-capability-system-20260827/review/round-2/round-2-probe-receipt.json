@@ -1,0 +1,182 @@
+{
+  "schema_version": "paishu-independent-cqo/round-2-probe-receipt-v1",
+  "status": "reject",
+  "executed_at": "2026-08-27T16:07:30+08:00",
+  "implementation_payload_tree_sha256": "5e8c6b2eef8c1221df6f282b37b79b17774abc728ac687e745736d422609a412",
+  "probe_script": "review/round-2/independent_security_probes_round2.py",
+  "probe_script_sha256": "73c0f7f67e59f6804739752c23688ac9d692cfc19730193de44a36e18ce26d6f",
+  "probe_output_sha256": "e8d66e80d179d1ce883495863128aae53124ce7f694c019bb42d5ccfebc069aa",
+  "exit_code": 0,
+  "summary": {
+    "pass": 12,
+    "fail": 4,
+    "manual_check": 1
+  },
+  "results": [
+    {
+      "probe_id": "concurrent_exactly_once",
+      "status": "promotion_review_pass",
+      "observation": {
+        "adapter_attempts": 1,
+        "response_count": 8,
+        "responses_identical": true,
+        "idempotency_state": "completed"
+      }
+    },
+    {
+      "probe_id": "timeout_quarantine_no_late_settlement",
+      "status": "promotion_review_pass",
+      "observation": {
+        "error_code": "MODEL_ADAPTER_TIMEOUT",
+        "underlying_completed": true,
+        "budget_unchanged_after_late": true,
+        "global_request_count": 0,
+        "audit_unchanged_after_late": true,
+        "audit_event_count": 1,
+        "quarantine_status": "late_result_rejected"
+      }
+    },
+    {
+      "probe_id": "rate_limit_before_adapter",
+      "status": "promotion_review_pass",
+      "observation": {
+        "adapter_attempts": 2,
+        "complete": 2,
+        "rate_limited": 2
+      }
+    },
+    {
+      "probe_id": "circuit_breaker_open_half_open_recovery",
+      "status": "promotion_review_pass",
+      "observation": {
+        "attempts_before_recovery_probe": 2,
+        "third_code": "CIRCUIT_OPEN",
+        "open_state": "open",
+        "recovery_status": "complete",
+        "final_state": "closed"
+      }
+    },
+    {
+      "probe_id": "question_classification_fail_closed",
+      "status": "promotion_review_pass",
+      "observation": {
+        "missing_status": "blocked",
+        "unknown_status": "blocked",
+        "adapter_attempts": 0
+      }
+    },
+    {
+      "probe_id": "system_input_egress_classification",
+      "status": "reject",
+      "observation": {
+        "response_status": "complete",
+        "adapter_attempts": 1,
+        "unclassified_value_seen_by_adapter": true
+      }
+    },
+    {
+      "probe_id": "telemetry_trusted_path",
+      "status": "promotion_review_pass",
+      "observation": {
+        "direct_status": "blocked",
+        "trusted_status": "complete",
+        "stored_events": 1
+      }
+    },
+    {
+      "probe_id": "telemetry_metadata_egress_classification",
+      "status": "reject",
+      "observation": {
+        "response_status": "complete",
+        "stored_events": 1,
+        "unclassified_value_seen_by_sink": true
+      }
+    },
+    {
+      "probe_id": "telemetry_adapter_timeout_isolation",
+      "status": "reject",
+      "observation": {
+        "configured_timeout_ms": 2,
+        "elapsed_over_30ms": true,
+        "response_status": "complete",
+        "sink_attempts": 1
+      }
+    },
+    {
+      "probe_id": "host_only_authority",
+      "status": "promotion_review_pass",
+      "observation": {
+        "client_code": "INVALID_REQUEST",
+        "no_context_status": "waiting_approval",
+        "drift_code": "TRUSTED_AUTHORITY_REJECTED",
+        "valid_status": "complete"
+      }
+    },
+    {
+      "probe_id": "principal_and_provider_error_closure",
+      "status": "promotion_review_pass",
+      "observation": {
+        "malformed_status": "blocked",
+        "malformed_code": "IDENTITY_REJECTED",
+        "provider_status": "failed",
+        "provider_code": "MODEL_ADAPTER_FAILURE",
+        "raw_provider_detail_exposed": false
+      }
+    },
+    {
+      "probe_id": "finite_nonnegative_usage",
+      "status": "promotion_review_pass",
+      "observation": {
+        "negative_rejected": true,
+        "nan_rejected": true,
+        "infinity_rejected": true,
+        "all_counters_nonnegative": true
+      }
+    },
+    {
+      "probe_id": "concurrency_locks",
+      "status": "promotion_review_pass",
+      "observation": {
+        "budget_accepted": 10,
+        "budget_rejected": 30,
+        "global_request_count": 10,
+        "audit_event_count": 100,
+        "audit_unique_event_ids": 100,
+        "cache_value_complete": true
+      }
+    },
+    {
+      "probe_id": "payload_and_adapter_output_bounds",
+      "status": "promotion_review_pass",
+      "observation": {
+        "oversized_input_code": "INVALID_REQUEST",
+        "oversized_output_code": "ADAPTER_OUTPUT_INVALID"
+      }
+    },
+    {
+      "probe_id": "closed_response_state_and_next_action",
+      "status": "reject",
+      "observation": {
+        "invalid_state_accepted": true,
+        "invalid_next_safe_action_accepted": true
+      }
+    },
+    {
+      "probe_id": "narrowed_38_coverage_claim",
+      "status": "promotion_review_pass",
+      "observation": {
+        "workflow_claim_boundary": "shared_core_contract_only"
+      }
+    },
+    {
+      "probe_id": "retry_policy",
+      "status": "manual_check",
+      "observation": {
+        "adapter_attempts_for_one_failed_request": 1,
+        "response_code": "MODEL_ADAPTER_FAILURE",
+        "automatic_retry_implemented": false
+      },
+      "reason": "No automatic retry is safer than an unbounded retry, but the frozen bounded exponential retry contract is not implemented."
+    }
+  ]
+}

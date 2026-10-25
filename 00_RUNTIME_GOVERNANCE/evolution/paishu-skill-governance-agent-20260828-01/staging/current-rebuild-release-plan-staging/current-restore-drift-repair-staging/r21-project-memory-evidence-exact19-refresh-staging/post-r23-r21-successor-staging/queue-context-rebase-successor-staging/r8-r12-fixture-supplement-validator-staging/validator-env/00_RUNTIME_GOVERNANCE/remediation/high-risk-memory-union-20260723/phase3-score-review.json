@@ -1,0 +1,509 @@
+{
+  "schema": "paishu-score-review-report/v1",
+  "system_role": "downstream_score_review_subsystem",
+  "upstream_system": "PAISHU Global Review Diagnosis System",
+  "trigger_direction": {
+    "global_review_diagnosis_may_trigger_score_review": true,
+    "score_review_must_not_trigger_global_review_diagnosis": true,
+    "score_review_must_not_trigger_g01_g15_audit": true
+  },
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "auto_execution_allowed": false,
+  "root": "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+  "evidence_input": null,
+  "g01_g15_audit_input": null,
+  "total_score": 123,
+  "max_score": 150,
+  "score_model": "base100_plus_content_ip_brand_commerce_value50",
+  "full_score_bands": [
+    {
+      "range": "135-139",
+      "label": "强成熟系统",
+      "acceptance": "Personal main-runtime use is strong, but startup cost, routing evidence, or dashboard visibility still needs tightening."
+    },
+    {
+      "range": "140-144",
+      "label": "高可靠系统",
+      "acceptance": "Migration, restore, package freshness, routing, and release evidence are reproducible with current machine checks."
+    },
+    {
+      "range": "145-150",
+      "label": "产品级 Runtime",
+      "acceptance": "Low-context startup, low false routing, machine-readable acceptance, stable error codes, and handoff-ready documentation are all present."
+    }
+  ],
+  "upgrade_path": [
+    {
+      "phase": "Phase 1",
+      "target_score": "135+",
+      "required_outputs": [
+        "150-point scoring and acceptance bands are explicit.",
+        "Runtime health dashboard reports the current authority, parity, package, queue, and release state.",
+        "User-facing action levels are collapsed to A1/A2 with historical A3/A4 kept only as internal mapping."
+      ]
+    },
+    {
+      "phase": "Phase 2",
+      "target_score": "142+",
+      "required_outputs": [
+        "CEO, Cleaner, and Governance Master routing decisions have script-backed positive and negative tests.",
+        "Release-blocking failures use stable redacted error-code families.",
+        "Prompt slimming is represented as a contract/validator handoff rather than more startup prose."
+      ]
+    },
+    {
+      "phase": "Phase 3",
+      "target_score": "145+",
+      "required_outputs": [
+        "Startup prompt depends on compact contracts for machine-checkable facts.",
+        "Colleague and product handoff profiles have fixed acceptance cards.",
+        "Current package evidence can be judged from one health/report surface before release gates are rerun."
+      ]
+    }
+  ],
+  "rating": "合格，有明确优化空间",
+  "summary": "当前评分为 123/150，合格，但仍有明确优化空间。",
+  "dimensions": [
+    {
+      "dimension": "Architecture",
+      "weight": 15,
+      "score": 13,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/CURRENT_OPERATING_STATE.md",
+          "summary": "current authority and runtime state contract exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/MANIFEST.md",
+          "summary": "portable runtime manifest exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+          "summary": "runtime version contract exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Routing System",
+      "weight": 15,
+      "score": 13,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py",
+          "summary": "CEO_SCOPE_V1 routing policy exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/routing_policy.py",
+          "summary": "CLEANER_SCOPE_V1 routing policy exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/governance_master_policy.py",
+          "summary": "GOVERNANCE_MASTER_SCOPE_V1 policy exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/governance-master-routing.md",
+          "summary": "Governance Master routing doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-cleaner-agent.md",
+          "summary": "Cleaner governance doc exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Dispatch And Control Plane",
+      "weight": 15,
+      "score": 13,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+          "summary": "CEO executable task catalog exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+          "summary": "CEO task queue engine exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "00_RUNTIME_GOVERNANCE/audits/CURRENT_RUNTIME.md",
+          "summary": "current runtime audit doc exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Governance And Authority Boundary",
+      "weight": 15,
+      "score": 13,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-score-review-system.md",
+          "summary": "score review system doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/action-authority-levels.md",
+          "summary": "current A1/A2 action authority doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/CURRENT_OPERATING_STATE.md",
+          "summary": "current A1/A2 and A3/A4 boundary doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/MANIFEST.md",
+          "summary": "portable/live/current separation doc exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Security And Permission",
+      "weight": 15,
+      "score": 12,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "portable-runtime/MANIFEST.md",
+          "summary": "secret and package boundary doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "scripts/final_release_check.sh",
+          "summary": "final release check script exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "scripts/restore_on_new_mac.sh",
+          "summary": "restore script exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Maintainability",
+      "weight": 10,
+      "score": 8,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/INDEX.md",
+          "summary": "Docs Index contains durable docs map",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-score-review-system.md",
+          "summary": "score review doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+          "summary": "task queue engine exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [
+        "task_queue.py is large (5487 lines), increasing review burden."
+      ],
+      "repair_priority": "P2",
+      "findings": [
+        "PSRS-MAINT-TASK-QUEUE-SIZE"
+      ]
+    },
+    {
+      "dimension": "Current Runtime Readiness",
+      "weight": 15,
+      "score": 10,
+      "evidence_level": "D",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "PAISHU-Codex-Current",
+          "summary": "Current package directory exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "PAISHU-Codex-Current.SHA256.txt",
+          "summary": "Current checksum file exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/memory/evidence/index.jsonl",
+          "summary": "project evidence ledger exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/memory/invalidations.jsonl",
+          "summary": "project invalidations ledger exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [
+        "No current validation command output was executed by this read-only scorer, so readiness cannot receive A-level proof."
+      ],
+      "repair_priority": "P1",
+      "findings": [
+        "PSRS-READY-NO-A-RUNTIME-EVIDENCE"
+      ]
+    },
+    {
+      "dimension": "Content Insight And Expression",
+      "weight": 10,
+      "score": 8,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-content-system.md",
+          "summary": "content ecosystem and owner-boundary doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/knowledge/content-production-knowledge-gate.md",
+          "summary": "content production knowledge gate exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "portable-runtime/.codex/skills/paishu-content-system-engine/scripts/validate_content_system.py",
+          "summary": "content system validator exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Brand Identity And Consistency",
+      "weight": 10,
+      "score": 8,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/governance/commercial-content-three-skill-chain.md",
+          "summary": "commercial content chain doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/gpt-image-2-skill-system.md",
+          "summary": "brand-capable GPT-Image-2 vertical registry doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-content-system.md",
+          "summary": "content ecosystem doc exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "IP Worldview And Narrative Extensibility",
+      "weight": 10,
+      "score": 8,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/knowledge/content-production-knowledge-gate.md",
+          "summary": "IP-scoped content knowledge gate exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/gpt-image-2-skill-system.md",
+          "summary": "character and sequential-story vertical registry doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-content-system.md",
+          "summary": "content ecosystem doc exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Commerce Conversion And Persuasion",
+      "weight": 10,
+      "score": 9,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/governance/commercial-content-three-skill-chain.md",
+          "summary": "commercial content chain doc exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "scripts/validate_ecommerce_six_blades.py",
+          "summary": "ecommerce six-blades validator exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/paishu-content-system.md",
+          "summary": "content ecosystem doc exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    },
+    {
+      "dimension": "Values User Relationship And Risk",
+      "weight": 10,
+      "score": 8,
+      "evidence_level": "B",
+      "evidence": [
+        {
+          "level": "B",
+          "source": "docs/governance/commercial-content-three-skill-chain.md",
+          "summary": "commercial risk and compliance wording exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/knowledge/content-production-knowledge-gate.md",
+          "summary": "source-submission and unsupported-claim boundary exists",
+          "currentness": "current"
+        },
+        {
+          "level": "B",
+          "source": "docs/governance/gpt-image-2-skill-system.md",
+          "summary": "media hard-boundary governance exists",
+          "currentness": "current"
+        }
+      ],
+      "deductions": [],
+      "repair_priority": "P2",
+      "findings": []
+    }
+  ],
+  "top_findings": [
+    {
+      "finding_id": "PSRS-READY-NO-A-RUNTIME-EVIDENCE",
+      "dimension": "Current Runtime Readiness",
+      "severity": "P1",
+      "evidence_level": "D",
+      "evidence_sources": [
+        {
+          "path_or_source": "current validation command evidence",
+          "currentness": "current"
+        }
+      ],
+      "current_risk": "File presence cannot prove current checksum, restore, package freshness, or fresh-session discovery.",
+      "recommended_owner": "Rule Governor + Runtime Agent Expert",
+      "needs_governance_master": false,
+      "needs_paishu_cleaner": false,
+      "auto_execution_allowed": false,
+      "recommended_next_step": "Run the normal validators and use their current output as A-level evidence in a later review."
+    },
+    {
+      "finding_id": "PSRS-MAINT-TASK-QUEUE-SIZE",
+      "dimension": "Maintainability",
+      "severity": "P2",
+      "evidence_level": "B",
+      "evidence_sources": [
+        {
+          "path_or_source": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+          "currentness": "current"
+        }
+      ],
+      "current_risk": "Large control-plane engine is harder to audit and maintain.",
+      "recommended_owner": "Coder + Runtime Agent Expert",
+      "needs_governance_master": false,
+      "needs_paishu_cleaner": false,
+      "auto_execution_allowed": false,
+      "recommended_next_step": "Keep future changes narrow and add focused tests around touched queue behavior."
+    }
+  ],
+  "governance_master_handoffs": [],
+  "cleaner_handoffs": [],
+  "forbidden_actions": [
+    "modify_portable_live_or_current",
+    "create_or_advance_queue",
+    "delete_move_archive_or_overwrite_files",
+    "treat_approval_as_platform_permission",
+    "execute_governance_master_route_plan",
+    "treat_cleaner_scan_as_deletion_authority",
+    "trigger_global_review_diagnosis",
+    "trigger_g01_g15_audit",
+    "sync_live",
+    "rebuild_current",
+    "install_skill_or_agent",
+    "change_permissions",
+    "call_provider"
+  ],
+  "next_steps": [
+    "Run the normal validators and use their current output as A-level evidence in a later review.",
+    "Keep future changes narrow and add focused tests around touched queue behavior.",
+    "Supply fresh A-level validator outputs before using this score as release evidence."
+  ]
+}

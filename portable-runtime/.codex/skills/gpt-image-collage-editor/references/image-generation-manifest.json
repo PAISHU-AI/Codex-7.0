@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-collage-editor",
+  "owner": "gpt-image-collage-editor",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["editorial-collage-edit", "reference-collage-edit", "scrapbook-collage-edit"],
+  "operations": ["edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-surface",
+    "softwareAgent": {"name": "ChatGPT", "version": "gpt-image"},
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["bookkeeping", "text-only subject reconstruction", "silent identity change", "invented factual attributes", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "collage-edit-v1",
+    "required_checks": ["reference fidelity", "identity anchors", "cutout integrity", "object count", "occlusion", "decoration boundary"],
+    "exact_glyph_qa": true
+  }
+}

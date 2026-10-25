@@ -1,0 +1,189 @@
+{
+  "STATUS-AUTHORITY-DRIFT-FRESHNESS": {
+    "outcome": "SUCCEEDED",
+    "summary": "STATUS correlated a current-catalog Agent carrier with post-fresh Live/Portable memory drift, four stale project-evidence bindings, stale governance wording, and a stale Current derivative; no mutation was performed.",
+    "evidence_refs": [
+      "queue-command:STATUS-RUNTIME-PARITY:finding-signal",
+      "queue-command:STATUS-MEMORY-EVIDENCE:finding-signal",
+      "queue-command:STATUS-RESTORE-READINESS:finding-signal",
+      "queue-command:STATUS-PACKAGE-FRESHNESS:finding-signal"
+    ]
+  },
+  "STATUS-NEXT-TASK": {
+    "outcome": "SUCCEEDED",
+    "summary": "The next safe foreground action is one fresh read-only G01-G15 audit under catalog 1.4.0; memory writes, Current build, and release remain blocked.",
+    "evidence_refs": [
+      "queue:queue-b66b4402c2438327fbcaaf06",
+      "catalog-sha256:df004b45f62b6d178736e3bc7fa8f41519fefc2639cb4c5736902ab392438208"
+    ]
+  },
+  "AUDIT-PREFLIGHT": {
+    "outcome": "SUCCEEDED",
+    "summary": "The audit is isolated, read-only, catalog-bound, and lineage-bound to the safely superseded rev169 source plus the promoted Portable/Live Agent carrier.",
+    "evidence_refs": [
+      "source-queue:queue-37f7a947725b194c65b04bc9:rev169:superseded",
+      "successor-queue:queue-b66b4402c2438327fbcaaf06",
+      "a3-authorization:a5fc76fb8bad97b5cb119980074846bde326d9d7cc8d374bc503c70e963fabf5",
+      "a4-live-authorization:c164921c4371d5ca9464a0535c13f0ba5b348253e0180c7c925b84a52739a2c6"
+    ]
+  },
+  "AUDIT-AUTOMATION-SCRIPTS": {
+    "outcome": "SUCCEEDED",
+    "summary": "Queue, settlement, legacy-ledger, and dedicated restore-retry automation passed the canonical 332-test suite with fixed-handler preflight intact.",
+    "evidence_refs": [
+      "validator:paishu-ceo-agent:332-of-332",
+      "queue-engine-sha256:64b8d445e235d2bdd4dec63049100b5e82ed75ea849ec3a99b3d1b2abd6bda93",
+      "catalog:1.4.0:104"
+    ]
+  },
+  "AUDIT-TOOLS-APPS": {
+    "outcome": "SUCCEEDED",
+    "summary": "The local Agent, queue engine, fixed validators, and app routing surfaces are structurally available; no provider login, remote call, or external data transfer was performed.",
+    "evidence_refs": [
+      "validator:paishu-ceo-agent:pass",
+      "validator:paishu-cleaner-agent:carrier-unchanged",
+      "privacy:external-side-effect=false"
+    ]
+  },
+  "AUDIT-G01": {
+    "outcome": "SUCCEEDED",
+    "summary": "G01 assessment completed: Portable remains canonical and Agent carriers match, but the runtime is not converged because durable memory currently differs across Live and Portable.",
+    "evidence_refs": [
+      "queue-command:STATUS-AGENT-INTEGRITY:pass",
+      "queue-command:STATUS-RUNTIME-PARITY:finding-signal",
+      "memory-diff:18"
+    ]
+  },
+  "AUDIT-G02": {
+    "outcome": "SUCCEEDED",
+    "summary": "G02 assessment completed: the active V6.0 runtime-version and prompt dependency contract passes; the CEO executable catalog is independently versioned at 1.4.0.",
+    "evidence_refs": [
+      "queue-command:STATUS-RUNTIME-VERSION:pass",
+      "catalog-sha256:df004b45f62b6d178736e3bc7fa8f41519fefc2639cb4c5736902ab392438208"
+    ]
+  },
+  "AUDIT-G03": {
+    "outcome": "SUCCEEDED",
+    "summary": "G03 assessment completed: project rules are structurally valid, but active governance docs still describe catalog 1.3.0 and the superseded Current-before-discovery ordering.",
+    "evidence_refs": [
+      "queue-command:AUDIT-PROJECT-RULES:collector",
+      "finding:G03-CATALOG-DOC-DRIFT"
+    ]
+  },
+  "AUDIT-G04": {
+    "outcome": "SUCCEEDED",
+    "summary": "G04 assessment completed: V6.0 role activation and Portable/Live role surfaces remain valid; the Agent evolution did not add a role or route.",
+    "evidence_refs": [
+      "queue-command:STATUS-ROLE-ROUTING:pass",
+      "role-contract:v6.0"
+    ]
+  },
+  "AUDIT-G05": {
+    "outcome": "SUCCEEDED",
+    "summary": "G05 assessment completed: canonical Skill lifecycle, tiers, frontmatter, source review, and sole-route checks pass without a new Skill owner.",
+    "evidence_refs": [
+      "queue-command:STATUS-SKILL-LIFECYCLE:pass",
+      "queue-command:AUDIT-SKILL-TIERS:collector",
+      "queue-command:AUDIT-SKILL-FRONTMATTER:collector",
+      "queue-command:AUDIT-SKILL-SOURCE-REVIEW:collector"
+    ]
+  },
+  "AUDIT-G06": {
+    "outcome": "SUCCEEDED",
+    "summary": "G06 assessment completed: CEO and Cleaner remain personal Custom Agents, Portable/Live CEO resources are byte-identical, and no same-named Skill fallback exists.",
+    "evidence_refs": [
+      "validator:paishu-ceo-agent:pass",
+      "queue-command:AUDIT-SKILL-ROUTES:collector",
+      "live-resource-parity:true"
+    ]
+  },
+  "AUDIT-G07": {
+    "outcome": "SUCCEEDED",
+    "summary": "G07 assessment completed: user-preference lifecycle and memory-system structure validate; the open issue is cross-root durable-memory content drift, assigned to G08.",
+    "evidence_refs": [
+      "queue-command:STATUS-SKILL-LIFECYCLE:pass",
+      "queue-command:AUDIT-GLOBAL-MEMORY:collector",
+      "finding:G08-POST-FRESH-MEMORY-DRIFT"
+    ]
+  },
+  "AUDIT-G08": {
+    "outcome": "SUCCEEDED",
+    "summary": "G08 assessment completed: 18 current durable-memory paths differ across Live and Portable; the frozen stage-one union plan is ready, no-delete, privacy-gated, and not authorized for apply.",
+    "evidence_refs": [
+      "memory-union-plan:memory-union-d9c5f33fde0ca104",
+      "memory-union-plan-sha256:d9c5f33fde0ca1042b77a24c09005d8d39e696a06f629b1e60406d969525b401",
+      "memory-union-preview:ready:18:10-writes:8-noops"
+    ]
+  },
+  "AUDIT-G09": {
+    "outcome": "SUCCEEDED",
+    "summary": "G09 assessment completed: four active project-evidence rows now bind pre-evolution CEO Agent source hashes and require append-only invalidation plus exact replacement evidence.",
+    "evidence_refs": [
+      "audit-project-memory-evidence:error-count:4",
+      "finding:G09-EVOLUTION-EVIDENCE-STALE"
+    ]
+  },
+  "AUDIT-G10": {
+    "outcome": "SUCCEEDED",
+    "summary": "G10 assessment completed: the registered local knowledge root and derived projection remain separately governed; no ingest, vector mutation, or provider action occurred in this repair.",
+    "evidence_refs": [
+      "queue-command:AUDIT-KNOWLEDGE:collector",
+      "knowledge-mutation:false"
+    ]
+  },
+  "AUDIT-G11": {
+    "outcome": "SUCCEEDED",
+    "summary": "G11 assessment completed: static Agent discovery surfaces pass, but catalog 1.4.0 requires a new fresh-session probe before post-fresh settlement; it is not current release evidence yet.",
+    "evidence_refs": [
+      "validator:paishu-ceo-agent:pass",
+      "finding:G11-FRESH-SESSION-DISCOVERY"
+    ]
+  },
+  "AUDIT-G12": {
+    "outcome": "SUCCEEDED",
+    "summary": "G12 assessment completed: catalog 1.4.0 enforces discovery to settlement to Current ordering, preserves terminal 1.3/1.2 readability, and guards restore retry with zero-write preflight.",
+    "evidence_refs": [
+      "validator:paishu-ceo-agent:332-of-332",
+      "catalog:1.4.0:104",
+      "restore-retry:frozen-regression:pass"
+    ]
+  },
+  "AUDIT-G13": {
+    "outcome": "SUCCEEDED",
+    "summary": "G13 assessment completed: no secret or raw-session payload was added; runtime audit finding signals are attributable to memory parity and stale evidence, not sensitive-data exposure.",
+    "evidence_refs": [
+      "queue-command:AUDIT-PRIVACY:collector",
+      "sensitive-data-included:false",
+      "raw-session-content-included:false"
+    ]
+  },
+  "AUDIT-G14": {
+    "outcome": "SUCCEEDED",
+    "summary": "G14 assessment completed: union-first restore correctly fails closed at current durable-memory differences with zero mutation; generic retry cannot consume the remaining restore attempt.",
+    "evidence_refs": [
+      "queue-command:AUDIT-RESTORE-DRY-RUN:finding-signal",
+      "restore-retry:dedicated-preflight-required",
+      "finding:G08-POST-FRESH-MEMORY-DRIFT"
+    ]
+  },
+  "AUDIT-G15": {
+    "outcome": "SUCCEEDED",
+    "summary": "G15 assessment completed: Current predates catalog 1.4.0 and is stale; the new graph forbids rebuild until fresh discovery and post-fresh memory settlement succeed.",
+    "evidence_refs": [
+      "queue-command:AUDIT-PACKAGE-FRESHNESS:finding-signal",
+      "finding:G15-CURRENT-STALE-AFTER-EVOLUTION",
+      "current-build-authority:false"
+    ]
+  },
+  "AUDIT-SYNTHESIZE": {
+    "outcome": "SUCCEEDED",
+    "summary": "The fresh audit correlates five bounded closure findings: governance-doc drift, durable-memory drift, four stale project-evidence bindings, pending catalog-1.4 fresh discovery, and stale Current. Memory apply and Current build remain prohibited.",
+    "evidence_refs": [
+      "finding:G03-CATALOG-DOC-DRIFT",
+      "finding:G08-POST-FRESH-MEMORY-DRIFT",
+      "finding:G09-EVOLUTION-EVIDENCE-STALE",
+      "finding:G11-FRESH-SESSION-DISCOVERY",
+      "finding:G15-CURRENT-STALE-AFTER-EVOLUTION"
+    ]
+  }
+}

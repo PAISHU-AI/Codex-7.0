@@ -1,0 +1,25 @@
+{
+  "schema_version": "paihang-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-2-in-image-localization-editor",
+  "owner": "gpt-image-2-in-image-localization-editor",
+  "role": "vertical-job-compiler",
+  "active_route": "<UserName> Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["in-image-copy-replacement", "in-image-localization", "in-image-localization-edit", "multilingual-image-adaptation", "reference-image-text-edit"],
+  "operations": ["edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-2",
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-2-visual-engine", "required": true},
+  "contracts": {"job": "paihang-image-job/v1", "result": "paihang-image-result/v1"},
+  "exclusions": ["translation authorship", "terminology approval", "localization without reference image", "silent redesign", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "in-image-localization-v1",
+    "required_checks": ["exact glyph ledger", "approved translation match", "reading order", "text overflow", "region preservation", "target-locale review"],
+    "exact_glyph_qa": true
+  }
+}

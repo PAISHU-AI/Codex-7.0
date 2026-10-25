@@ -1,0 +1,20 @@
+{
+  "schema_version":"paishu-skill-health/s3-live-executor-staging-blocker-v1",
+  "status":"BLOCKED_FAIL_CLOSED",
+  "plan_id":"skill-runtime-health-s3-live-exact10-20260828-01",
+  "plan_digest":"sha256:3aed040794bdd3df2dac8f9267c3c503f5c435306ac5ed57adec3473b1f62c2c",
+  "target_binding_digest":"sha256:a21e9945adbe62e2a537e159fed6c4a39c5c33f51a3fb37b3cf0c1a70c80f757",
+  "finding_id":"S3-EXEC-F001-CONDITIONAL-DIRECTORY-COMPENSATION-UNAVAILABLE",
+  "blocked_requirement":"After L2 publishes the previously absent Live Skill root, an L3 failure requires reverse compensation that removes L2 only when the named root still has the transaction-created inode and exact four-file tree.",
+  "platform_evidence":{"platform":"darwin","python_rmdir_dir_fd":true,"python_unlink_dir_fd":true,"python_renameat2":false,"python_unlinkat":false,"python_renameatx_np":false,"conditional_inode_bound_rmdir":false},
+  "risk":"A verify-then-rmdir or verify-then-rmtree sequence has a name replacement window. A third party can replace the verified Skill-root name before deletion, so the executor could remove a directory it did not create.",
+  "rejected_weakening":["Path.rmdir after lstat","shutil.rmtree after tree hash","ordinary path lock","second lstat immediately before deletion","silently retaining a partial exact10 apply while calling it compensated"],
+  "safe_successor":"Freeze a new exact10 plan ordered L1-CEO5 -> L3-INDEX -> L2-SKILL4, with the no-clobber Skill-tree publish as the final mutation. Failures before L2 compensate existing-file slices; after successful L2 publish there is no later governed target mutation requiring directory removal. Post-publish receipt failure recovers by exact tree verification and settlement, never deletion.",
+  "successor_requires_new_plan_approval":true,
+  "executor_created":false,
+  "live_writes":0,
+  "live_skill_root":"absent",
+  "current_writes":0,
+  "cleanup_performed":false,
+  "provider_actions":0
+}

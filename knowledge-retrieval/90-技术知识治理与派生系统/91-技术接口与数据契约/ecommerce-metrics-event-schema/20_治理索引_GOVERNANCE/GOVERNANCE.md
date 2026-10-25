@@ -1,0 +1,21 @@
+# Candidate Governance
+
+- legacy_asset: `08_TECH_INTERFACES/ecommerce-metrics-event-schema`
+- legacy_asset_tree_sha256: `sha256:c78a3eee19268ec9f658e85e3c2752e83131f2890a76bb7463c222785729b487`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Data Owner"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `90-99`
+- jd_category_proposal: `91`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `90-技术知识治理与派生系统/91-技术接口与数据契约/ecommerce-metrics-event-schema`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-003-c2ff375ac8ac`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/metrics-event-schema.md`; it is not an independent source.

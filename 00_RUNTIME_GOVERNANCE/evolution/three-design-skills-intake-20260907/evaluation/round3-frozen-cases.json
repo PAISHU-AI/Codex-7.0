@@ -1,0 +1,19 @@
+{
+  "schema": "paishu-skill-factory/round3-frozen-evaluation-v1",
+  "frozen_before_final_tree_hash": true,
+  "cases": [
+    {"id":"valid-whole-selection-binding","kind":"positive","fixture":"valid","expected":"accept"},
+    {"id":"unapproved-selection","kind":"negative","fixture":"unapproved","expected":"reject"},
+    {"id":"approval-concept-mismatch","kind":"adversarial","fixture":"approval-concept-mismatch","expected":"reject"},
+    {"id":"approval-artifact-mismatch","kind":"adversarial","fixture":"approval-artifact-mismatch","expected":"reject"},
+    {"id":"check-artifact-missing","kind":"negative","fixture":"check-artifact-missing","expected":"reject"},
+    {"id":"check-artifact-mismatch","kind":"adversarial","fixture":"check-artifact-mismatch","expected":"reject"},
+    {"id":"check-concept-mismatch","kind":"adversarial","fixture":"check-concept-mismatch","expected":"reject"},
+    {"id":"whole-binding-digest-tamper","kind":"adversarial","fixture":"digest-tamper","expected":"reject"},
+    {"id":"selected-artifact-switch-only","kind":"overlap","fixture":"selected-artifact-switch-only","expected":"reject"},
+    {"id":"selected-concept-switch-only","kind":"overlap","fixture":"selected-concept-switch-only","expected":"reject"},
+    {"id":"vi-consumes-valid-binding","kind":"positive","fixture":"valid","expected":"accept"},
+    {"id":"vi-rejects-substitution","kind":"overlap","fixture":"selected-artifact-switch-only","expected":"reject"}
+  ]
+}
+

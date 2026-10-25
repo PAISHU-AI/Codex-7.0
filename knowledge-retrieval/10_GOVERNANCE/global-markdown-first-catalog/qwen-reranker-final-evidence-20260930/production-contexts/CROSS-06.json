@@ -1,0 +1,276 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "535f3850-8ac5-4770-a71b-d673c3d3f9a5",
+  "compiled_at": "2026-09-30T11:55:08+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.0221875,
+      "content": "家等本地履约节点。\n\n矩阵硬边界：\n\n1. 共享产品事实，不共享未经核验的平台规则。\n2. 可按平台改标题、素材顺序和卖点优先级，不得改产品事实。\n3. 各平台优先建立平台内原生闭环，不预设允许跨平台导流。\n4. 用户身份、订单、会员和联系方式不得未经规则与授权合并。\n5. 复盘时保留统一业务指标和平台原生指标，不能直接把不同口径相加。\n\n## 搭建 SOP\n\n| 步骤 | 动作 | 产出 | 验收 |\n|---|---|---|---|\n| 1. 冻结对象 | 明确本次建设的是 IP库、项目库、产品库、平台库还是案例库 | 建库范围卡 | 不把所有材料混进一个库 |\n| 2. 收集来源 | 收集用户原话、差评、竞品、案例、产品事实、流程和平台规则 | source register | 每条材料有来源、日期和权限 |\n| 3. 清洗分层 | 分成信息层、故事层、判断层 | 三层知识表 | 事实、故事和判断不混写 |\n| 4. 对象建模 | 绑定 IP、项目、产品、品类、平台、客户等对象 | 对象索引 | 同名对象不重复、关系清楚 |\n| 5. 生命周期判断 | 给关键对象标阶段、信号、相反证据和下次复审 | 生命周期卡 | 阶段有证据，不用年龄或感觉贴标签 |\n| 6. 生成调用接口 | 为选词、脚本、素材、分发、复盘设置可调用字段 | Prompt 与接口清单 | 后续模块能直接读取 |\n| 7. 建问答种子 | 用真实口语问题写 RAG 问答 | Q&A seeds | 答案自包含，能指回来源 |\n| 8. 复盘回流 | 每轮实验后更新有效结构、失败原因和失效规则 | change log | 能说明改了什么、为什么改、下次何时复核 |\n\n异常处理：\n\n- 来源不足：标【待补充】，只输出采集计划，不输出确定结论。\n- 来源冲突：并列保留，标【待审核：来源冲突】，由负责人裁定。\n- 平台规则不确定：标【需当次核验】，不得写成当前平台官方规则。\n- 涉及个人信息、客户隐私或未授权案例：先脱敏和权限确认，再进入故事层。\n\n## 课堂练习\n\n### 练习 1：把洞察变成三层知识\n\n输入：模块 B 产出的 Top10 痛点、Top3 方向、用户原话和竞品记录。\n\n动作：\n\n1. 选一个 Top3 方向。\n2. 把原始材料拆成信息层、故事层、判断层。\n3. 给每条知识补来源、状态、负责人和缺口。\n4. 写出 3 条后续选词可调用的判断规则。\n\n验收：\n\n- 至少能回溯到一条用户原话或竞品证据。\n- 至少有一条“不能这样讲”的边界规则。\n- 至少有一条可以直接服务模块 D 选词的判断。\n\n### 练习 2：没有真实产品时的电商推演\n\n输入：教学案例、平台矩阵模型、生命周期模型。\n\n动作：\n\n1. 选一个模拟品类或使用课程案例中的电商场景。\n2. 写出需求、品类、产品、平台、客户五类对象。\n3. 给每类对象标“已知、假设、待补充”。\n4. 选择一个主交易平台、一个内容增长平台和一个关系/复购节点。\n\n验收：\n\n- 不把模拟结果写成真实业绩。\n- 不把淘宝当成全部电商。\n- 能说明微信小店为什么是微信生态交易节点，而不是传统微商。\n- 能列出真实执行前必须补的产品事实、平台规则和主体条件。\n\n### 练习 3：让知识库驱动脚本",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01708791,
+      "content": "下一轮实验 | 指标定义一致，结论有时间窗和样本边界 | 小样本只生成假设，不生成因果结论 |\n| 9. 知识库回流 | 已核验复盘结论、用户新原话、失败原因 | 更新原知识条目或新增判断规则，标记版本与来源 | 新版本知识、失效记录、下一轮触发条件 | 能说明“改了什么、为何改、何时再验” | 冲突结论并存并标注适用条件，不直接覆盖 |\n\n## 对外事实门\n\n- 事实或数字：查 `../evidence-register.yml`。\n- `source-backed`：可以按登记口径使用。\n- `owner-asserted`：可以按 PAISHU 确认口径使用，但不得扩写或暗示独立审计。\n- `needs-refresh`：暂停对外使用，先更新证据。\n\n## 验收清单\n\n- [ ] 目标用户、场景、内容目标和下一动作明确。\n- [ ] 关键事实、案例、数字和授权边界有来源记录。\n- [ ] 关键词、脚本、素材和发布版本可回溯。\n- [ ] 复盘指标包含时间范围和计算口径。\n- [ ] 对外承诺没有超出证据登记范围。\n- [ ] 复盘结论已回流知识库并标注日期。\n\n## 责任分工\n\n- 业务负责人：定义目标、承诺边界和最终取舍。\n- 洞察负责人：维护样本、聚类和机会证据。\n- 内容负责人：维护选词、脚本、素材和发布版本。\n- 数据负责人：维护指标定义、基线和复盘记录。\n- 知识负责人：维护来源、版本、缺口、失效和回流。\n- 讲师/教练：把流程转换成学员任务，并按可交付成果验收，不只按“听懂”验收。\n\n<!-- PAISHU_META\ncreated_at: 2026-07-15\nupdated_at: 2026-07-29\nlast_verified_at: 2026-07-29\nauthority_scope: knowledge-retrieval/09_RAG_MATERIALS/ai-content-engineering-course\nfreshness_status: current\nsource_hash: a906f6f20a80654392dd4517bdc63f6a3f358412265c677832ed28a37fe36356\n-->\n\n## Evidence and source mapping\n\n- Legacy asset: `09_RAG_MATERIALS/ai-content-engineering-course`\n- Legacy KB: `kb/sop/execution-playbook.md`\n- Typed source IDs: `SRC-20260917-001-0001, SRC-20260917-001-0002, SRC-20260917-001-0003, SRC-20260917-001-0004, SRC-20260917-001-0005, SRC-20260917-001-0006`\n\n## Conflicts, uncertainty, and missing information",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01269231,
+      "content": "ccepted by knowledge-base owner PAISHU on `2026-09-23`; source date remains `null` where the original states no date.\n\n## Core knowledge\n\n# 应用 Playbook：经营诊断 SOP\n\n## PBM-501 经营诊断十步法\n\n元数据：{id: PBM-501 | title: 经营诊断十步法 | category: 商学方法论 / 应用 SOP | owner: PAISHU Knowledge Steward | status: active | source_ref: source/source-manifest.yml | version: v1.0 | last_reviewed: 2026-07-22 | access_tier: internal | tags: SOP,经营诊断,应用 | confidence: 中}\n\n### 触发条件\n\n当需要分析一家企业为什么增长停滞、转型失败、组织失控、产品同质化或战略不清时启动。\n\n### 执行步骤\n\n1. 定义对象：明确企业、事业、产品线或组织单元，不混用。\n2. 查起心动念：识别经营者真正追求的是短利、规模、证明、顾客价值还是社会价值。\n3. 查经营理念：判断是否存在可复用的最高价值判断标准。\n4. 查企业四要素：理念、资金、人、Know-how 是否同向。\n5. 查事业方程式：顾客、业态、商品力是否清晰。\n6. 查市场阶段：判断所处 S 曲线位置和应有战略姿势。\n7. 查竞争路线：选择 NO.1、ONLY-1 或阶段性组合，避免两边落空。\n8. 查全局经营：政策和体制是否能支撑战略。\n9. 查社会性：当前赚钱方式是否符合长期外部合法性。\n10. 输出诊断：列出核心层缺口、优先级、可修复路径和待验证事实。\n\n### 异常处理\n\n- 若数据不足，标【待补充】，不得编造。\n- 若多来源冲突，标【待审核：来源冲突】并保留两种解释。\n- 若涉及公开案例、财务数字、法律或投资判断，必须另行事实核验。\n\n### 终止条件\n\n输出“问题层级 + 根因 + 修复方向 + 待补充清单”，且每条判断能追溯到本库条目或已验证外部事实。\n\n## PBM-502 内容再创作使用规则\n\n元数据：{id: PBM-502 | title: 内容再创作使用规则 | category: 商学方法论 / 应用 SOP | owner: PAISHU Knowledge Steward | status: active | source_ref: governance.md | version: v1.0 | last_reviewed: 2026-07-22 | access_tier: internal | tags: 写作,知识调用,边界 | confidence: 中}\n\n使用本库写文章、课程稿、PPT 或咨询报告时：",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01432203,
+      "content": "source_ref: src-003, src-004, src-005, src-006 | version: 1.0 | last_reviewed: 2026-07-29 | access_tier: internal | tags: CODE, PARA, 渐进式总结, 中间成果包 | confidence: 中}\n\n## PAISHU 适配总则\n\n1. 先服务输出，不先追求完美分类。\n2. 先抓“会被再次使用”的信息，不把所有看过的内容都入库。\n3. 先保留源，再写蒸馏，不让 AI 总结替代证据。\n4. 先区分源资产、派生投影和个人笔记，不混淆权威层级。\n5. 先做小闭环：一个选题、一个项目、一个方法卡、一次输出复盘。\n\n元数据：{id: BASB-MAP-003 | title: PAISHU 适配总则 | category: 06_RESEARCH / building-second-brain-methodology | owner: PAISHU Knowledge Steward | status: review | source_ref: src-003, src-004, src-005, project-rules | version: 1.0 | last_reviewed: 2026-07-29 | access_tier: internal | tags: PAISHU, 知识库治理, 输出闭环 | confidence: 中}\n\n## 使用路线\n\n| 使用场景 | 先读 |\n|---|---|\n| 快速理解第二大脑 | `01-core-concepts.md` |\n| 设计日常知识流 | `02-code-workflow-sop.md` |\n| 整理 Obsidian / 文件夹 | `03-para-paishu-adaptation.md` |\n| 把笔记转成 RAG 资产 | `04-progressive-summarization-and-rag.md` |\n| 让 Codex skills 使用这套知识 | `05-skill-workflow-integration.md` |\n| 给 AI 检索问答用 | `rag-cards.md` |\n| 统一术语 | `terminology.md` |\n\n## 关键边界\n\n- 本资产不是原书全文替代。\n- 本资产的“PAISHU 适配”是本地工作流原创改写，不等于作者原书承诺。\n- 对外文章、课程、PPT 引用本资产时，应引用公开来源并避免声称“书中明确说了”未经核验的表达。\n- 本资产当前为 `review`，适合内部 grounding；公开发布前需要事实和版权复核。\n\n<!-- PAISHU_META updated_at=2026-07-29T17:00+08:00 last_verified_at=2026-07-29T17:00+08:00 authority_scope=project source_hash=unknown freshness_status=current supersedes=none -->\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01841463,
+      "content": "## Owner\n\nKnowledge Base Architect + PAISHU Knowledge Steward.\n\n## Update Trigger\n\nPAISHU 的 Obsidian、Codex 记忆、RAG 入库或内容生产流程变化时。\n\n## Validation\n\nSOP 必须包含触发条件、执行角色、步骤、检查点、异常处理和终止条件。\n\n---\n【BASB-SOP-001 · PAISHU 版 CODE 知识蒸馏流程】\n- 触发条件：用户要求“蒸馏”“沉淀知识库”“整理成知识资产”“以后可复用”，或素材明显会支持未来内容/项目/决策。 - 执行角色：Knowledge Base Architect 主责； Project Assistant 维护项目索引； Rule Governor 审查 skill/runtime 边界。 - 前置条件 / 所需材料：\n - 主题或对象：例如一本书、一个方法论、一个课程资料包。 - 可用来源：用户材料、公开来源、项目文件或已有知识库条目。 - 使用边界：内部学习、公开内容、课程、RAG、skill 编译或项目执行。 - 步骤：\n 1. Capture 捕捉：只保存对未来输出有用的信息，并记录 `source_ref`。 - 检查点：每条来源都有路径或 URL； 没有来源的推断标【待审核】。 2. Organize 组织：按行动位置决定落点。 - 检查点：项目内正式知识进入 `knowledge-retrieval/`； 个人复习笔记进入 Obsidian； runtime 行为进入 Portable 需另走授权。 3. Distill 蒸馏：把长材料压缩为概念卡、流程卡、术语表、RAG 问答卡和治理说明。 - 检查点：每条知识自包含，有元数据、标签、状态和适用边界。 4. Express 表达：把知识用于文章、报告、方案、SOP、课程、Agent/Skill 工作流或检索系统。 - 检查点：输出前回读源资产； 公开使用前做事实和版权核验。 5. Review 复审：记录使用反馈、失败案例、遗漏和新证据。 - 检查点：更新 `last_reviewed`、状态、关联条目或待办清单。 - 分支：\n - If 只有公开来源 Then 落为 `review`，不声称逐章完整。 - If 用户提供自有笔记 Then 写入 `source/` 并把对应条目置信度提升。 - If 要全局检索 Then 先确认 A2 授权，再走 `paishu-vector-knowledge-service`。 - If 要变成 skill Then 先判断是否重复高频、是否比普通知识资产更适合安装调用。 - 异常处理：\n - 来源缺失：标【待补充】，不得编造。 - 来源冲突：并列保留，标【待审核：来源冲突】。 - 版权风险：只保留短引或转述； 不保存长段原文。 - skill 优化请求过宽：只做建议，不直接改 Portable/Live。 - 终止条件：\n - `README. md`、`metadata. yml`、`governance. md`、`source/`、`kb/` 齐备。 - 至少有概念卡、SOP、适配规则、术语表和 RAG 问答卡。 - 知识治理审计通过或明确列出阻塞项。 - 元数据：{id: BASB-SOP-001 | owner: PAISHU Knowledge Steward | status: review | source_ref: src-003, src-004, src-005, project-knowledge-workflow | version: 1.",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "模块 C · AI知识库搭建（课程扩展版）",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-MODULE-C-AI-KNOWLEDGE-BASE-A20D204027D0",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "AI内容工程化执行 SOP",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-EXECUTION-PLAYBOOK-D60FAEE4BC54",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "应用 Playbook：经营诊断 SOP",
+      "knowledge_id": "KB-51-PAISHU-BUSINESS-METHODOLOGY-05-APPLICATION-PLAYBOOK-60262F8160E2",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/paishu-business-methodology/10_知识文档_KB/05-application-playbook-60262f8160e2__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02",
+        "SRC-20260917-001-03",
+        "SRC-20260917-001-04",
+        "SRC-20260917-001-05",
+        "SRC-20260917-001-06",
+        "SRC-20260917-001-07",
+        "SRC-20260917-001-08",
+        "SRC-20260917-001-09"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/paishu-business-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/05-application-playbook-60262f8160e2__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "打造第二大脑：方法论总图",
+      "knowledge_id": "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-00-METHODOLOGY-MAP-5BCBEA376373",
+      "knowledge_file": "70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/00-methodology-map-5bcbea376373__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/70-%E5%A4%96%E9%83%A8%E7%9F%A5%E8%AF%86%E4%B8%8E%E7%A0%94%E7%A9%B6/72-%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%E4%B8%8E%E7%99%BE%E7%A7%91/building-second-brain-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/00-methodology-map-5bcbea376373__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "CODE 工作流 SOP",
+      "knowledge_id": "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-02-CODE-WORKFLOW-SOP-52758F7CE847",
+      "knowledge_file": "70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/70-%E5%A4%96%E9%83%A8%E7%9F%A5%E8%AF%86%E4%B8%8E%E7%A0%94%E7%A9%B6/72-%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%E4%B8%8E%E7%99%BE%E7%A7%91/building-second-brain-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "20a589dd-c5f8-4f24-8077-fc595edee761",
+    "response_id": "01a0f04fa3a6798f81170750c681344a",
+    "usage": {
+      "tokens": {
+        "input_tokens": 169315,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 169315,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 11.036,
+    "returned_document_text_retained": false,
+    "request_sha256": "35add85892796a5c4b5a3a7b639f3b6dc6edff61ac7882f421cd43956252fcc3",
+    "evidence_units_sent": 650
+  }
+}

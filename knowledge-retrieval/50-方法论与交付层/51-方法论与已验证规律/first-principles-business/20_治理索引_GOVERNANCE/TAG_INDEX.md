@@ -1,0 +1,12 @@
+# Tag Index
+
+| tag | knowledge_ids | current_files | updated_at |
+| --- | --- | --- | --- |
+| JD-51 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| internal | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| 价值创造 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| 商业本质 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| 商业知识体系 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| 待复核 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| 竞争优势 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |
+| 第一性原理 | KB-51-FIRST-PRINCIPLES-BUSINESS-DOC-39CD2F2E57A7 | 10_知识文档_KB/第一性原理的商业知识体系-39cd2f2e57a7__20260930.md | 2026-09-30 |

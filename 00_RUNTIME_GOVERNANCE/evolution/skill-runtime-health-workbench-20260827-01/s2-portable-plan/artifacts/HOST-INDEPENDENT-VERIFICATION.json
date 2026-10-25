@@ -1,0 +1,39 @@
+{
+  "schema_version": "paishu-skill-health/s2-host-independent-verification-v1",
+  "verified_at": "2026-08-27T22:30:50+08:00",
+  "state": "WAITING_APPROVAL_S2A",
+  "mutation_authority": false,
+  "s0b": {
+    "receipt_sha256": "sha256:1c62deda5ed2dd4afb6b3cb1be0a76fe1dbfeec7d93efcf5bc03ded92d68ba09",
+    "authorization_sha256": "sha256:3f9ccd316b5e46c504995a398c31cbd944de06b77f355d7f2ac4d91118d3045e",
+    "state": "PORTABLE_VERIFIED_AWAITING_A4",
+    "post_hashes": {
+      "scripts/skill_factory.py": "sha256:ab3a17a56ced14fe6dd7722f106371ab3b5667a4afeb068f95b87ead732bad90",
+      "tests/test_skill_factory.py": "sha256:02742afa0f271b4c3f1414c0f1049c0e02ff1faa7e5082b5f1d7e79f12559408"
+    },
+    "focused_tests": "14/14 pass",
+    "portable_only_validator": "pass-811-tests-35-of-35-evals"
+  },
+  "s2_pre_portable": {
+    "plan_id": "plan-skill-runtime-health-s2-portable-20260827-01",
+    "plan_digest": "sha256:4edddab808aa004cb9617b3cf411c67c162f5c4266edfaf983475b6da726f319",
+    "target_binding_digest": "sha256:990e922a2f49578bc1e42cc7629e3b652342df986a4b15e1621fc8bf0bd616fa",
+    "candidate_validation": "pass-pre-portable",
+    "implicit_routing_eval": "18/18 pass",
+    "implicit_policy_tests": "3/3 pass",
+    "diagnose_tests": "12/12 pass",
+    "tree_promotion_preview": "ready",
+    "portable_target_state": "absent",
+    "portable_audit": "pending",
+    "live_parity": "pending",
+    "fresh_session_discovery": "pending"
+  },
+  "command_corrections": [
+    "The first S0B post-apply verify/hash command used project-root relative paths from the Portable Agent subdirectory; it was rerun from the project root and passed.",
+    "The first diagnose test rerun used the implicit-successor subdirectory where tests.test_diagnose does not exist; it was rerun from the original candidate transaction root and passed 12/12."
+  ],
+  "portable_skill_promoted": false,
+  "live_written": false,
+  "current_written": false,
+  "next_action": "approve S2A no-overwrite creation of the exact four-file Canonical Portable Skill tree only"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/narrow-target-decision-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827-successor-v1-promotion-plan-v2",
+  "decision": "reject_narrow_two_skill_target_set",
+  "reason": "candidate frontmatter descriptions change and the canonical installed-skills-portable inventory embeds both descriptions; publishing only the two Skill trees would knowingly leave a governed derived inventory stale",
+  "evidence": {
+    "testing_description_changed": true,
+    "qa_pro_description_changed": true,
+    "installed_skills_portable_embeds_testing_description": true,
+    "installed_skills_portable_embeds_qa_pro_description": true,
+    "skill_sources_identity_semantics_unchanged": true,
+    "skill_source_review_identity_semantics_unchanged_except_unfreezable_generated_at": true,
+    "execution_tier_semantics_unchanged": {"testing":"intent-routed","qa-pro":"intent-routed"},
+    "installed_index_identity_rows_unchanged_but_has_no_canonical_generator": true
+  },
+  "minimum_safe_target_set_if_generators_are_repaired": [
+    "portable-runtime/.codex/skills/09-testing",
+    "portable-runtime/.codex/skills/40-qa-pro",
+    "00_RUNTIME_GOVERNANCE/manifests/installed-skills-portable.json"
+  ],
+  "why_minimum_set_is_still_not_frozen": "the requested repair contract requires current canonical generation evidence and a reviewed multi-target transaction; the current nine-target generation set fails before postimage freeze and no narrower executable plan has been independently accepted",
+  "mutation_authority": false,
+  "new_target_set_created": false,
+  "apply_performed": false
+}

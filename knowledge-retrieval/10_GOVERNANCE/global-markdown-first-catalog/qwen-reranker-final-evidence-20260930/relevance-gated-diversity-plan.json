@@ -1,0 +1,17 @@
+{
+  "schema_version": "paishu/native-relevance-gated-source-diversity/v1",
+  "score_boundary": 0.5,
+  "boundary_basis": "Qwen official compute_logits uses softmax([no,yes]) then yes probability; .5 is binary decision boundary. It does not assess factual truth or source authority.",
+  "official_model_card": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+  "algorithm": {
+    "input": "Original semantic score order, exactly one best original chunk per document",
+    "literal_complete_id_title_matches": "preserved ahead of all nonliteral results",
+    "trigger": "At least TopK distinct documents have native yes probability >= .5",
+    "source_asset": "actual verified canonical_document prefix before /10_知识文档_KB/",
+    "cap": "max(1,TopK//2) documents per actual source asset in high relevance set",
+    "replace_only_if": "high relevance diversity selection can fill all TopK positions; otherwise original semantic TopK unchanged",
+    "source_and_labels_unchanged": true
+  },
+  "scope": "0Provider deterministic evaluation on existing9 structural Qwen cache ranks; all102positive subsequent acceptance still required",
+  "no_parameter_grid": true
+}

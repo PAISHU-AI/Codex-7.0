@@ -1,0 +1,124 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-29T18:52:00+08:00",
+  "source_line": "User approved ID 83 promotion to active while keeping ID 82 review/staged and excluded from default retrieval.",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "批准 83 升为 active；82 保持 review/staged，继续入库但不进默认检索。",
+    "action_class": "A2",
+    "mutation_authority": "promote knowledge-base-architecture ID 83 to active/default retrieval only; keep building-second-brain ID 82 review/staged"
+  },
+  "source_changes": {
+    "promoted_asset": "knowledge-retrieval/10_GOVERNANCE/knowledge-base-architecture",
+    "metadata_sha256": "sha256:d3fedff0cf426bce39841f539c72df4546e63fb66c96e68a89b6ce9ca5ab30b8",
+    "source_tree_sha256": "sha256:949e35d90b78da5f0bb923320f444be02ddf76058d55a4563101ba9d26e8ae60",
+    "status_before": "review",
+    "status_after": "active",
+    "access_tier": "internal",
+    "vector_publish_status": "active",
+    "retrieval_policy": "active-default-retrieval",
+    "unchanged_review_asset": "knowledge-retrieval/06_RESEARCH/building-second-brain-methodology"
+  },
+  "preconditions": {
+    "service_health": "ok",
+    "pre_ingest_backup": "created_outside_workspace_under_private_tmp",
+    "backup_path": "/private/tmp/paishu_knowledge-preingest-83-active-20260729-1852.dump",
+    "backup_sha256": "sha256:871f768817d7e639a253e66315066d67dd884b9ecd6d84be4bbf7c2fdae33010",
+    "backup_validation": "pg_restore --list passed",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_root_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_root_aggregate_sha256": "sha256:db17cd8fb4ad23131c8bd56505236f539ff98c0f4ecad0f8e608a9866b174994",
+    "pre_ingest_drift": {
+      "changed_documents": 1,
+      "missing_documents": 0,
+      "enabled_extras": 0
+    }
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "builder_sha256": "sha256:372742dbda5419bc85588b461816e77cfd09ef77f3148160da45329a814cc54d",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "manifest_file_sha256": "sha256:84b4a1adad45ec01fcb92c91c6d7a6311a74d3ca586eac3b5e73145706d98cb8",
+    "source_manifest_digest": "sha256:4536bd0bd2174cee1f79538e4ac9e6186086ecd1dc2edf34b4d24c8d6ceca870",
+    "included": 83,
+    "new_publish_file_hashes": {
+      "82_打造第二大脑方法论知识资产_待审核.md": "sha256:421020113a18d81f57720ea3f1ca28986a808c5b698fc943e7a83cdb8fe515b6",
+      "83_知识库架构专题资产_待审核.md": "sha256:c4801689c7ef9fb9bc12481b5a149b5a06b6c5537440f7b5ca4f6c239da2d52a"
+    }
+  },
+  "ingest": {
+    "ingested": 1,
+    "skipped": 82,
+    "failed": 0,
+    "delete_document": false,
+    "enable_document": false,
+    "disable_document": false,
+    "create_collection": false,
+    "status_compatibility_patch": "active_internal mapped to active in process memory for this run",
+    "content_hash_compatibility_patch": "Markdown content was stripped in process memory for this run to match the read-only governance auditor's normalized_content_hash contract",
+    "persistent_importer_changed": false
+  },
+  "database_status_check": [
+    {
+      "external_id": "82_打造第二大脑方法论知识资产_待审核.md",
+      "status": "review",
+      "enabled": true,
+      "source_status": "review",
+      "retrieval_policy": "non-retrievable-until-review"
+    },
+    {
+      "external_id": "83_知识库架构专题资产_待审核.md",
+      "status": "active",
+      "enabled": true,
+      "source_status": "active",
+      "retrieval_policy": "active-default-retrieval"
+    }
+  ],
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 79,
+    "metadata_complete": 79,
+    "publish_records": 83,
+    "source_documents": 83,
+    "database_documents": 137,
+    "default_retrievable_documents": 50,
+    "disabled_extras": 54,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "chunk_count": 676,
+    "status": "synced_with_disabled_extras",
+    "evidence_digest": "sha256:98844ad0ea14c0e6a86e1593555e243d92e0be27601c78e2bf4d3e82688cd134"
+  },
+  "smoke_tests": [
+    {
+      "query": "知识库架构 扁平召回 精准回源",
+      "top_source": "83_知识库架构专题资产_待审核.md",
+      "expected_default_retrieval": true,
+      "status": "passed"
+    },
+    {
+      "query": "打造第二大脑 PARA CODE 工作流",
+      "top_source_is_82": false,
+      "expected_default_retrieval": false,
+      "reason": "ID 82 remains review/staged and non-retrievable-until-review.",
+      "status": "passed"
+    }
+  ],
+  "stale_check": {
+    "command": "paishu-kb stale --overdue-days 180",
+    "documents": []
+  },
+  "source_authority_preserved": true,
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "notes": [
+    "Canonical source remains knowledge-retrieval/.",
+    "paishu-global-v2 remains a derived vector projection only.",
+    "The publish filename for ID 83 keeps the existing stable external_id to avoid creating a database-only enabled extra.",
+    "No Portable Runtime, Live Runtime, Current package, Skill, Agent, remote provider, collection deletion, source deletion, enable action, or disable action was changed."
+  ]
+}

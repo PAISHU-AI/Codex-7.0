@@ -1,0 +1,106 @@
+{
+  "schema": "paishu-skill-modality-router-audit/v1",
+  "captured_at": "2026-08-07T10:22:52+08:00",
+  "supersedes_audit": "docs/memory/evidence/audits/20260807-taoagou-creative-video-director.json",
+  "skill": {
+    "name": "taoagou-creative-video-director",
+    "canonical_path": "portable-runtime/.codex/skills/taoagou-creative-video-director",
+    "active_route": "PAISHU Source Route",
+    "invocation": "explicit-only",
+    "source_file_count": 12,
+    "source_tree_sha256": "sha256:1aa2c361dce7857aab9de232298dd824177d7881052d6fca4d23a3b7e3959d0d",
+    "skill_md_sha256": "sha256:fb56261333ca96e35eba57c3ecc764f0b618a671132d4bd9a194877548ac6a20",
+    "seedance_contract_sha256": "sha256:c1c170231508a051704de9be3380babe3b05141d2ba5eb78df6a4db72f41995b",
+    "output_contract_sha256": "sha256:9bd278ffecb91c6acde5ce0cb6de80d696a2088a20d795c118118fed2f21f0d0",
+    "forward_cases_sha256": "sha256:ff5e4ab85cf53c34a7f7253654e2959c54129148fa917b3ec35172a58fab653a"
+  },
+  "modality_router": {
+    "corpus_gate_precedes_router": true,
+    "video_route": {
+      "trigger": "one-or-more eligible CREATIVE_WORK @视频 assets",
+      "route": "COPY_VIDEO_GENERATION",
+      "default_mode": "REPLICA"
+    },
+    "image_route": {
+      "trigger": "one-or-more @图片 assets and no eligible @视频",
+      "route": "CREATIVE_VIDEO_GENERATION",
+      "default_mode": "ORIGINAL"
+    },
+    "mixed_route": {
+      "route": "COPY_VIDEO_GENERATION",
+      "video_owns": [
+        "declared copied motion",
+        "camera",
+        "transition",
+        "rhythm"
+      ],
+      "images_own": [
+        "replacement protagonist identity",
+        "product geometry",
+        "environment",
+        "material",
+        "look",
+        "controlled frame anchors"
+      ]
+    },
+    "explicit_hybrid": "COPY_VIDEO_GENERATION with internal HYBRID and named copied/original layers",
+    "audio_selects_route": false,
+    "personal_style_only_video_selects_copy_route": false,
+    "asset_numbering_preserved": true
+  },
+  "validation": {
+    "skill_creator_quick_validate": "pass:source-and-extracted-package",
+    "strict_frontmatter": "pass:311/311",
+    "focused_lifecycle": "pass:0-blocking:0-warning",
+    "static_contracts": "pass:6",
+    "forward_route_cases": "pass:10",
+    "route_coverage": [
+      "COPY_VIDEO_GENERATION",
+      "CREATIVE_VIDEO_GENERATION",
+      "NO_GENERATION_ROUTE"
+    ],
+    "mode_coverage": [
+      "REPLICA",
+      "ORIGINAL",
+      "HYBRID",
+      "BLOCK_DERIVED_CREATIVE_MECHANISM"
+    ],
+    "archive_test": "pass:skill-and-zip",
+    "archives_byte_identical": true,
+    "execution_tier_audit": "pass:311-active:40-explicit-only",
+    "source_review_check": "pass:311-records",
+    "runtime_version_contract": "pass:6.0.3",
+    "role_activation_contract": "pass",
+    "portable_runtime_audit": "expected-non-green:skill-and-index-not-mirrored:pre-existing-live-only-memory-notes"
+  },
+  "package": {
+    "manifest": "输出/Skill包与插件包/generated-skills/20260807-taoagou-creative-video-director-skill/package-manifest.json",
+    "manifest_sha256": "sha256:e77fcffd72e1f579ef59620f24f6303e9e8d5b36bca031df7ddb03013533271a",
+    "validation_report_sha256": "sha256:e2f1ad6baff367bffd8b914020680a23a81e3063e8a3555f7cf1ef13105f8571",
+    "skill_archive": "输出/Skill包与插件包/generated-skills/20260807-taoagou-creative-video-director-skill/taoagou-creative-video-director.skill",
+    "zip_archive": "输出/Skill包与插件包/generated-skills/20260807-taoagou-creative-video-director-skill/taoagou-creative-video-director.zip",
+    "archive_bytes": 34704,
+    "archive_sha256": "sha256:bd11bea412f20117f737f7b1417fb1ac143f07605b692643fd5ea09df43a38e3",
+    "source_media_included": false,
+    "source_music_included": false,
+    "creator_identity_asset_included": false,
+    "redistribution_status": "manual-rights-review-before-sharing"
+  },
+  "runtime_snapshot": {
+    "portable_codex_skills": 311,
+    "live_codex_skills": 310,
+    "portable_custom_agents": 16,
+    "live_custom_agents": 16,
+    "portable_agent_skills": 11,
+    "live_agent_skills": 11,
+    "portable_memory_files": 240,
+    "live_memory_files": 246
+  },
+  "boundaries": {
+    "live_mirror_performed": false,
+    "fresh_session_discovery_claimed": false,
+    "current_rebuild_performed": false,
+    "provider_action_performed": false,
+    "cleanup_or_deletion_performed": false
+  }
+}

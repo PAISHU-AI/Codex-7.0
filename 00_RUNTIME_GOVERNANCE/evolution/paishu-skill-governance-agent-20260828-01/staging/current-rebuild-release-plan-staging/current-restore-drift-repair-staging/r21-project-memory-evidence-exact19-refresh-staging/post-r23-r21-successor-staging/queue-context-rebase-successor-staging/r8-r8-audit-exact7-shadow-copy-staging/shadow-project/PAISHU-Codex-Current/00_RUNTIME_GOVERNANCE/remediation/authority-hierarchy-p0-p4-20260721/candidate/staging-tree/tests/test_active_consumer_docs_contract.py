@@ -1,0 +1,185 @@
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+ACTIVE_CONSUMERS = (
+    "README.md",
+    "START_HERE.md",
+    "AGENTS.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+    "00_RUNTIME_GOVERNANCE/audits/CURRENT_RUNTIME.md",
+    "docs/CURRENT_OPERATING_STATE.md",
+    "docs/INDEX.md",
+    "docs/project-structure.md",
+    "docs/governance/paishu-cleaner-agent.md",
+    "docs/governance/governance-master-routing.md",
+    "docs/governance/paishu-ceo-agent.md",
+    "docs/roadmap.md",
+    "docs/architecture/README.md",
+    "docs/decisions/portable-runtime-canonical-authority.md",
+    "docs/knowledge/graph-index.md",
+    "docs/knowledge/content-production-knowledge-gate.md",
+    "docs/operations/post-delivery-automation.md",
+    "docs/migration/portable-runtime-migration.md",
+)
+
+
+def read(relative: str) -> str:
+    return (ROOT / relative).read_text(encoding="utf-8")
+
+
+class ActiveConsumerDocsContractTests(unittest.TestCase):
+    def test_every_active_consumer_exists(self) -> None:
+        for relative in ACTIVE_CONSUMERS:
+            with self.subTest(relative=relative):
+                self.assertTrue((ROOT / relative).is_file())
+
+    def test_retired_route_priority_schema_and_fixed_totals_are_absent(self) -> None:
+        combined = "\n".join(read(relative) for relative in ACTIVE_CONSUMERS)
+        lowered = combined.lower()
+        for retired in (
+            "two allowed routes",
+            "development route",
+            "office / creative route",
+            "p0-p3",
+            "p0–p3",
+            "p0/p3",
+            "paishu-cleaner/scan-report-v1",
+            "catalog `1.3.0`",
+            "103-task",
+            "four internal capability",
+            "runtime authority owners",
+            "fixed-safe/high-confidence",
+            "固定安全高置信候选",
+            "103 tasks",
+            "current portable/live authority",
+            "canonical portable and live",
+            "portable and live now",
+            "both canonical portable and live",
+            "live and portable mirrors",
+            "live/portable mirror",
+        ):
+            with self.subTest(retired=retired):
+                self.assertNotIn(retired, lowered)
+        self.assertIsNone(re.search(r"\b68\b", combined))
+
+    def test_current_v6_entrypoints_and_commercial_policy_are_aligned(self) -> None:
+        for relative in ("README.md", "START_HERE.md", "docs/knowledge/content-production-knowledge-gate.md"):
+            text = read(relative)
+            with self.subTest(relative=relative):
+                self.assertIn("V6.0", text)
+                self.assertNotIn("V5.5", text)
+        index = read("docs/INDEX.md")
+        self.assertIn("`START_HERE.md`", index)
+        self.assertIn("`docs/knowledge/content-production-knowledge-gate.md`", index)
+        self.assertNotIn("`docs/V5.5_BILINGUAL_USER_MANUAL.md`", index)
+
+        import json
+        policy = json.loads(read("docs/release/commercial-pack-marker-policy.json"))
+        prompt_allow = {
+            row["file"] for row in policy["warning_allow"]
+            if row.get("rule") == "fixed-ending-residue" and row.get("file", "").startswith("skill_system/codex-v5/codex-prompt-")
+        }
+        self.assertEqual(
+            prompt_allow,
+            {
+                "skill_system/codex-v5/codex-prompt-v6.0-full.md",
+                "skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+            },
+        )
+
+    def test_closeout_is_report_only_and_cleaner_owned(self) -> None:
+        closeout = read("scripts/post_delivery_closeout.sh")
+        reporter = read("scripts/clean_after_delivery.py")
+        self.assertNotIn("--apply-clean)", closeout)
+        self.assertNotIn('CLEAN_CMD+=("--apply")', closeout)
+        self.assertNotIn('add_argument("--apply"', reporter)
+        self.assertNotIn("shutil.rmtree", reporter)
+        self.assertNotIn("target.unlink", reporter)
+        self.assertIn("cleanup_owner=paishu-cleaner-agent", reporter)
+        for relative in (
+            "README.md",
+            "START_HERE.md",
+            "AGENTS.md",
+            "docs/operations/post-delivery-automation.md",
+            "docs/migration/portable-runtime-migration.md",
+        ):
+            with self.subTest(relative=relative):
+                self.assertIn("read-only", read(relative).lower())
+                self.assertIn("paishu-cleaner-agent", read(relative))
+
+    def test_single_route_and_runtime_authority_are_explicit(self) -> None:
+        role_mesh = read("portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md")
+        routing_core = read("portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md")
+        routing_core_flat = re.sub(r"\s+", " ", routing_core)
+        self.assertIn("only `PAISHU Source Route`", role_mesh)
+        self.assertIn("lookup-only compatibility groups", role_mesh)
+        self.assertIn("Canonical Portable is the highest and only runtime source authority", routing_core_flat)
+        self.assertIn("Live is an A4 execution mirror", routing_core_flat)
+        self.assertIn("Current is an A4 delivery derivative", routing_core_flat)
+
+        for relative in (
+            "00_RUNTIME_GOVERNANCE/audits/CURRENT_RUNTIME.md",
+            "docs/CURRENT_OPERATING_STATE.md",
+            "docs/governance/paishu-cleaner-agent.md",
+            "docs/roadmap.md",
+        ):
+            text = read(relative).lower()
+            with self.subTest(relative=relative):
+                self.assertIn("sole source authority", text)
+                self.assertIn("live", text)
+                self.assertIn("execution mirror", text)
+                self.assertIn("current", text)
+                self.assertIn("derivative", text)
+
+    def test_cleaner_priority_v2_and_catalog_v14_are_current(self) -> None:
+        cleaner = read("docs/governance/paishu-cleaner-agent.md")
+        self.assertIn("paishu-cleaner/scan-report-v2", cleaner)
+        self.assertIn("P0-P4 are cleanup priority classes only", cleaner)
+        self.assertIn("P4", cleaner)
+        self.assertIn("outside P0-P4", cleaner)
+
+        for relative in (
+            "docs/INDEX.md",
+            "docs/project-structure.md",
+            "docs/governance/paishu-ceo-agent.md",
+        ):
+            text = read(relative)
+            with self.subTest(relative=relative):
+                self.assertIn("1.4.0", text)
+                self.assertIn("104", text)
+
+        current_runtime = read("00_RUNTIME_GOVERNANCE/audits/CURRENT_RUNTIME.md")
+        operating_state = read("docs/CURRENT_OPERATING_STATE.md")
+        self.assertIn("totals are discovered", current_runtime)
+        self.assertIn("totals are discovered", operating_state)
+
+    def test_manifest_has_no_active_v1_or_four_level_cleaner_marker(self) -> None:
+        manifest = read("portable-runtime/MANIFEST.md")
+        self.assertNotIn("paishu-cleaner/scan-report-v1", manifest)
+        self.assertNotIn("P0-P3", manifest)
+        self.assertNotIn("P0–P3", manifest)
+        self.assertIn("P0-P4", manifest)
+
+    def test_portable_authority_memory_direction_is_one_way(self) -> None:
+        migration = read("docs/migration/portable-runtime-migration.md")
+        manifest = read("portable-runtime/MANIFEST.md")
+        adr = read("docs/decisions/portable-runtime-canonical-authority.md")
+        combined = "\n".join((migration, manifest, adr))
+        self.assertIn("review-live-only", migration)
+        self.assertIn("mirror-portable-to-live", migration)
+        self.assertNotIn("Live wins", combined)
+        self.assertNotIn("Live/Portable union", combined)
+        self.assertNotIn('rsync -a --delete "$HOME/.codex', migration)
+        self.assertIn("Live-only", combined)
+        self.assertIn("Portable-owned", combined)
+
+
+if __name__ == "__main__":
+    unittest.main()

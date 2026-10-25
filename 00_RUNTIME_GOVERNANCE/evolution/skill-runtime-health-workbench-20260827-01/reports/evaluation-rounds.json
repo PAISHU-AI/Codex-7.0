@@ -1,0 +1,39 @@
+{
+  "schema_version": "paishu-skill-health/evaluation-rounds-v1",
+  "evaluation_id": "skill-runtime-health-workbench-eval-20260827-01",
+  "manifest_unchanged_across_rounds": true,
+  "heldout_reuse_count": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "status": "fail",
+      "failed_tests": 5,
+      "root_causes": [
+        "macOS system /var alias was treated as an unsafe target symlink",
+        "fresh_session_verified was incorrectly matched as a secret-bearing field"
+      ]
+    },
+    {
+      "round": 2,
+      "status": "pass",
+      "failed_tests": 0,
+      "bounded_changes": [
+        "reject only an exact target symlink while continuing to reject a symlinked SKILL.md",
+        "apply secret-name filtering to dependency names rather than the fixed allowed evidence keys"
+      ]
+    },
+    {
+      "round": 3,
+      "status": "pass",
+      "failed_tests": 0,
+      "bounded_changes": [
+        "make health_score null when required activity evidence coverage is incomplete"
+      ]
+    }
+  ],
+  "rule_change_count": 3,
+  "rejected_edits": [],
+  "rejected_edits_logged": true,
+  "circuit_breaker_triggered": false,
+  "stop_condition_met": true
+}

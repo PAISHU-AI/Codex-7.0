@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KG-as-Skill Node",
+  "description": "One line in nodes.jsonl. The retrievable knowledge entry (graph node payload).",
+  "type": "object",
+  "required": ["id", "title", "type", "aliases", "keywords", "file", "source_ref"],
+  "properties": {
+    "id":            { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "globally unique, kebab-case; edges reference this" },
+    "title":         { "type": "string", "description": "human-readable name" },
+    "type":          { "type": "string", "enum": ["entity", "concept", "procedure", "faq", "case", "rule"], "description": "node category → entries template" },
+    "aliases":       { "type": "array", "items": { "type": "string" }, "description": "synonyms / abbreviations / English names / common misspellings → feeds alias table; drives hit rate" },
+    "keywords":      { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "words a user would search by → keyword inverted index" },
+    "file":          { "type": "string", "description": "payload path, e.g. entries/{id}.md" },
+    "source_ref":    { "type": "string", "description": "provenance; missing → AP-06" },
+    "source_tier":   { "type": "integer", "enum": [1, 2, 3], "description": "1=primary 一手 / 2=secondary 二手 / 3=tertiary 三手 (cross-verify); see source-recency-protocol §A" },
+    "time_sensitive":{ "type": "boolean", "description": "true → current-state/positive claim, last_verified required + freshness machine applies (§B/C); false → timeless (定义/原理/历史)" },
+    "last_verified": { "type": "string", "format": "date", "description": "REQUIRED for time-sensitive nodes; freshness defense (AP-09); >12mo → 待复核" },
+    "access":        { "type": "string", "enum": ["public", "internal", "confidential"], "default": "public" },
+    "review_state":  { "type": "string", "enum": ["confirmed", "pending-fill", "pending-review"], "default": "confirmed" },
+    "confidence":    { "type": "number", "minimum": 0, "maximum": 1, "description": "for pending-review (AI-inferred) nodes" }
+  },
+  "additionalProperties": false
+}

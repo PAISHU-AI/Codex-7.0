@@ -1,0 +1,34 @@
+# Full Seedance Prompt Template
+
+```text
+男友视角 Seedance 视频提示词：
+
+生成一段【DURATION】、【ASPECT_RATIO】、【FPS】的真人写实互动短片。整体采用第一人称男友视角，呈现【RELATIONSHIP_TONE】的情侣生活片段。【SCENE_SUMMARY】
+
+【人物参考规则】
+【IDENTITY_LOCK_AND_REFERENCE_EXTRACTION】
+【LOOK_MAPPING】
+
+【男主、女主与声音】
+镜头始终代表男主的真实视线/手机位置。【MALE_VISIBILITY_RULE】
+【VOICE_RULE】
+女主若在场景中说话，使用稳定的成年女性自然声线；对白保持简短、生活化，并与眼神、微表情、动作和男主后续反应形成完整互动。
+
+【场景一｜TIME_RANGE｜SCENE_NAME】
+【ENVIRONMENT】
+【BEAT_1_TIME】：【ACTION + CAMERA】
+【BEAT_2_TIME】：【DIALOGUE/TRIGGER + PERCEPTION + EMOTIONAL_REACTION】
+【BEAT_3_TIME】：【OPTIONAL_FEMALE_REPLY + BOYFRIEND_ACKNOWLEDGMENT + INTERACTION + SETTLE】
+【AMBIENCE】
+
+【场景二｜...】
+...
+
+【整体运镜与剪辑】
+【GLOBAL_CAMERA_AND_EDITING】
+
+【音效与画面约束】
+【AUDIO_RULES】
+【RELEVANT_QUALITY_CONSTRAINTS】
+【TEXT_RULES】
+```

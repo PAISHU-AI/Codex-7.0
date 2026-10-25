@@ -1,0 +1,43 @@
+{
+  "schema": "paishu-prompt-slimming-contract/v2",
+  "status": "candidate-v7",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "canonical_runtime_manifest": "portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+  "live_runtime_manifest_relative_path": "skills/yonghu-preferences/references/runtime-manifest.json",
+  "max_bytes": {
+    "runtime": 8000,
+    "full": 8000,
+    "fixed_bootstrap": 18000
+  },
+  "required_validators": [
+    "scripts/validate_prompt_slimming_contract.py",
+    "scripts/validate_runtime_manifest.py",
+    "scripts/validate_runtime_routing_controls.py"
+  ],
+  "prompt_evidence_contract": {
+    "authority": "canonical-runtime-manifest",
+    "role_registry": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+    "policy_hash_field": "source_evidence_sha256",
+    "behavior_validator": "scripts/validate_runtime_routing_controls.py",
+    "long_prompt_marker_checks_for_v7": false,
+    "v6_compatibility_mode_retained": true
+  },
+  "acceptance": [
+    "CODEX_HOME resolution and fresh-Host manifest lookup pass positive and negative tests.",
+    "All five routing gates bind real policy or registry entrypoints.",
+    "Historical changelogs are preserved and durable communication behavior is unchanged.",
+    "Prompt, bootstrap, hot closure and registered dependency budgets pass.",
+    "The candidate grants no apply, Live, Current, provider, memory, install or delete authority.",
+    "V7 role and routing evidence comes from canonical manifest, role registry, policy hashes and behavior validation rather than copied long-prompt markers."
+  ],
+  "metadata": {
+    "created_at": "2026-09-14T13:32:23+08:00",
+    "updated_at": "2026-09-14T13:32:23+08:00",
+    "last_verified_at": "2026-09-14T13:32:23+08:00",
+    "source_hash": "sha256:7aa6ac81eb7a5f051699e86e8e7ce0b40dfe06b54735e02d400f2e952c5524f8",
+    "authority_scope": "portable",
+    "freshness_status": "candidate-v7",
+    "supersedes": "v2-runtime-manifest-candidate"
+  }
+}

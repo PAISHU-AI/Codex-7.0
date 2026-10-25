@@ -1,0 +1,8 @@
+# PAISHU PDF and Word default layout standard
+
+- User confirmed the proposed `PAISHU 对外 PDF 排版样式标准 v1.0` as the official version and explicitly extended it to Word / DOCX documents.
+- This is now the locked default layout style for PAISHU external PDF, HTML-to-PDF, Word, and DOCX content deliverables unless the user gives a newer explicit per-task override.
+- Fixed defaults: A4 page model; full-page background; 20-22mm content safe area; page background / live area / indentation separated; stable body-page running header and footer; header-left `PAISHU · <file name or content topic>`; header-right content type/chapter/delivery object, never technical labels such as `A4 PDF`; footer-left `Copyright © 2026 by PAISHU. All rights reserved.`; footer-right body page number; CJK-complete Source Han / Noto CJK fonts; default no first-line body indent; paragraph/key-block pagination protection; trace cleanup; PDF/Word layout QA.
+- Default visual skin: page background `#f6f1e8`, main text `#181613`, secondary text `#5a5248`, weak auxiliary text `#8a8378`, wine accent `#6b1f2a`, gold accent `#a8842c`, divider `#d8d0c0`, card `#fffaf0`, question box `#fbf8f1`.
+- Variable fields: A-series document theme, A4 portrait/landscape, header file/topic/chapter/content-type text, brand/industry color skin, component count, optional book-like first-line indent when explicitly chosen, and cover title composition.
+- Skill synchronization completed by adding `references/pdf-word-default-layout-standard.md` to `paishu-content-file-design`, linking it from `SKILL.md` and `references/design-spec.md`, and updating `content-asset-production-style.md` to enforce the locked default for formal external PDF/Word outputs.

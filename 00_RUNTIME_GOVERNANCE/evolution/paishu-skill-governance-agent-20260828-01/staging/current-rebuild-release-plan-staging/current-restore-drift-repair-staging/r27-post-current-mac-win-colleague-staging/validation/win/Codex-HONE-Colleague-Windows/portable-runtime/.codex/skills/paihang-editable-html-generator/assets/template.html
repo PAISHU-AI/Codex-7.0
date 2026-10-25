@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN" data-paihang-edit-mode="<UserName>_HTML_EDIT_MODE_V1" data-paihang-runtime-revision="4" data-paihang-document-id="paihang-editable-html-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><UserName> HTML Editorial Runtime</title>
+  <!-- The builder replaces these exact markers with hash-verified vendor bytes. -->
+  <!-- <UserName>_VENDOR_HTML2CANVAS -->
+  <!-- <UserName>_VENDOR_JSPDF -->
+  <!-- <UserName>_VENDOR_JSZIP -->
+  <!-- <UserName>_VENDOR_PPTXGENJS -->
+  <!-- <UserName>_PPTX_RUNTIME -->
+  <!-- <UserName>_UI_SYSTEM -->
+  <!-- <UserName>_SIZE_RUNTIME -->
+  <!-- <UserName>_SIZE_REQUEST -->
+  <!-- <UserName>_SIZE_PLAN -->
+  <style id="paihang-html-edit-mode-style">
+    [data-paihang-editor-chrome] { position: sticky; top: 0; z-index: 2147483647; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.96); color: #fff; font: 13px/1.25 system-ui,sans-serif; backdrop-filter: blur(12px); }
+    [data-paihang-editor-actions] { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid rgba(148,163,184,.45); border-radius: 8px; overflow: hidden; }
+    [data-paihang-editor-chrome] button, [data-paihang-editor-chrome] select { min-height: 36px; border: 0; border-right: 1px solid rgba(148,163,184,.45); padding: 0 12px; background: transparent; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+    [data-paihang-editor-chrome] button:hover, [data-paihang-editor-chrome] button[aria-pressed="true"] { background: #2563eb; }
+    [data-paihang-editor-chrome] button:focus-visible, [data-paihang-editor-chrome] select:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    [data-paihang-status] { max-width: 420px; border: 0 !important; color: #bbf7d0 !important; text-align: left; font-weight: 500 !important; }
+    [data-paihang-status][data-error="true"] { color: #fecaca !important; }
+    [data-paihang-asset-panel] { position: fixed; top: 64px; right: 16px; z-index: 2147483646; width: min(420px, calc(100vw - 32px)); padding: 16px; border: 1px solid #475569; border-radius: 12px; background: #0f172a; color: #fff; box-shadow: 0 18px 55px rgba(0,0,0,.35); font: 14px/1.5 system-ui,sans-serif; }
+    [data-paihang-asset-panel][hidden] { display: none; }
+    [data-paihang-asset-panel] select, [data-paihang-asset-panel] button { width: 100%; margin-top: 8px; min-height: 38px; }
+    html[data-paihang-editing="true"] [data-paihang-editable] { outline: 1px dashed rgba(34,197,94,.85); outline-offset: 3px; cursor: text; }
+    @media print { [data-paihang-editor-chrome], [data-paihang-export-exclude] { display: none !important; } }
+  </style>
+</head>
+<body>
+  <aside data-paihang-editor-chrome data-paihang-export-exclude aria-label="HTML 顶部功能工具栏">
+    <nav data-paihang-editor-actions aria-label="导出与保存动作">
+      <button type="button" data-paihang-edit-switch aria-pressed="false">文字编辑</button>
+      <button type="button" data-paihang-asset-replace>替换素材</button>
+      <button type="button" data-paihang-export-poster>导出海报</button>
+      <button type="button" data-paihang-export-word>导出 Word</button>
+      <button type="button" data-paihang-export-md>导出 MD</button>
+      <button type="button" data-paihang-download-pdf>下载 PDF</button>
+      <button type="button" data-paihang-export-pptx>导出 PPTX</button>
+      <button type="button" data-paihang-edit-save>保存新版 HTML</button>
+    </nav>
+    <button type="button" data-paihang-status data-error="false" disabled aria-live="polite">编辑模式关闭</button>
+  </aside>
+  <section data-paihang-asset-panel data-paihang-editor-chrome data-paihang-export-exclude hidden aria-label="素材替换面板">
+    <strong>替换或恢复素材</strong>
+    <select data-paihang-asset-target aria-label="选择素材"></select>
+    <button type="button" data-paihang-asset-choose>选择本地素材</button>
+    <button type="button" data-paihang-asset-restore>恢复原素材</button>
+    <button type="button" data-paihang-asset-close>关闭</button>
+    <input type="file" accept="image/*,video/*" hidden data-paihang-asset-input>
+  </section>
+  <main class="paihang-document paihang-prose" data-paihang-layout="prose" data-paihang-export-root data-paihang-pptx-profile="semantic-document-v1" data-paihang-size-profile="html_responsive" data-paihang-orientation="responsive">
+    <h1 data-paihang-editable data-paihang-field-id="title">可编辑标题</h1>
+    <p data-paihang-editable data-paihang-field-id="intro">开启右上角编辑模式后，可直接修改正式内容。</p>
+    <img data-paihang-replaceable-asset alt="示例素材" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='675'%3E%3Crect width='1200' height='675' fill='%23e2e8f0'/%3E%3Ctext x='600' y='350' text-anchor='middle' font-size='48' fill='%23334155'%3EReplaceable media%3C/text%3E%3C/svg%3E">
+  </main>
+  <script id="paihang-html-edit-mode-v2">
+  (() => {
+    'use strict';
+    const MARKER = '<UserName>_HTML_EDIT_MODE_V1';
+    const REVISION = '4';
+    const IMAGE_LIMIT = 5 * 1024 * 1024;
+    const VIDEO_LIMIT = 15 * 1024 * 1024;
+    const TOTAL_MEDIA_LIMIT = 25 * 1024 * 1024;
+    const MAX_IMAGE_PIXELS = 40_000_000;
+    const MAX_CANVAS_PIXELS = 24_000_000;
+    const MAX_CANVAS_SIDE = 16_000;
+    const root = document.documentElement;
+    const statusNode = document.querySelector('[data-paihang-status]');
+    const panel = document.querySelector('[data-paihang-asset-panel]');
+    const assetInput = document.querySelector('[data-paihang-asset-input]');
+    const assetTarget = document.querySelector('[data-paihang-asset-target]');
+    const storageKey = `paihang-html:${MARKER}:${root.dataset.paihangDocumentId || location.pathname}`;
+    let retryAction = null;
+    const qs = (selector, scope = document) => scope.querySelector(selector);
+    const qsa = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+    const exportRoot = () => qs('[data-paihang-export-root]') || document.body;
+    const editableTargets = () => qsa('[data-paihang-editable]').filter((node) => !node.closest('[data-paihang-editor-chrome]'));
+    const mediaTargets = () => qsa('[data-paihang-replaceable-asset]').filter((node) => node.matches('img,video'));
+
+    function resolveSizePlan(carrier) {
+      const router = window.<UserName>_SIZE_ROUTER_V1;
+      if (!router || typeof router.resolveEmbedded !== 'function') throw new Error('尺寸路由运行时缺失');
+      const plan = router.resolveEmbedded(carrier);
+      router.persistPlan(plan);
+      return plan;
+    }
+    function sizeRegistry() { return JSON.parse(qs('[data-paihang-size-registry]')?.textContent || '{}'); }
+
+    function setStatus(message, isError = false, retry = null) {
+      if (!statusNode) return;
+      statusNode.textContent = retry ? `${message}（点击重试）` : message;
+      statusNode.dataset.error = String(isError);
+      statusNode.disabled = !retry;
+      retryAction = retry;
+    }
+    async function runAction(label, action) {
+      setStatus(`${label}处理中…`);
+      try { await action(); }
+      catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        setStatus(`${label}失败：${reason}`, true, () => runAction(label, action));
+      }
+    }
+    function setEditing(enabled) {
+      root.dataset.paihangEditing = String(enabled);
+      qs('[data-paihang-edit-switch]')?.setAttribute('aria-pressed', String(enabled));
+      editableTargets().forEach((node) => { node.contentEditable = String(enabled); node.spellcheck = enabled; });
+      setStatus(enabled ? '编辑模式开启' : '编辑模式关闭');
+    }
+    function enforcePlainTextPaste(event) {
+      event.preventDefault();
+      document.execCommand('insertText', false, event.clipboardData?.getData('text/plain') || '');
+    }
+    function persistDraft() {
+      const fields = editableTargets().map((node, index) => ({ id: node.dataset.paihangFieldId || `field-${String(index + 1).padStart(3, '0')}`, text: node.textContent || '' }));
+      editableTargets().forEach((node, index) => { if (!node.dataset.paihangFieldId) node.dataset.paihangFieldId = fields[index].id; });
+      localStorage.setItem(storageKey, JSON.stringify(fields));
+    }
+    function restoreDraft() {
+      try {
+        const fields = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        const byId = new Map(editableTargets().map((node) => [node.dataset.paihangFieldId, node]));
+        fields.forEach((field) => { const node = byId.get(field.id); if (node && typeof field.text === 'string') node.textContent = field.text; });
+      } catch (_) { setStatus('本地草稿不可读，已使用文件内容', true); }
+    }
+    function safeTitle() { return (document.title || 'paihang-html').replace(/[\\/:*?"<>|]/g, '-').trim() || 'paihang-html'; }
+    function timestamp() {
+      const date = new Date(); const pad = (value) => String(value).padStart(2, '0');
+      return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+    }
+    function fileName(suffix, extension) { return `${safeTitle()}-${suffix}-${timestamp()}.${extension}`; }
+    function downloadFileBlob(blob, filename) {
+      if (!(blob instanceof Blob) || blob.size === 0) throw new Error('生成文件为空');
+      const url = URL.createObjectURL(blob); const link = document.createElement('a');
+      link.href = url; link.download = filename; link.style.display = 'none'; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    }
+    function cleanContentClone() {
+      const clone = exportRoot().cloneNode(true);
+      qsa('[data-paihang-export-exclude], [data-paihang-editor-chrome], script, input, button, select', clone).forEach((node) => node.remove());
+      qsa('[contenteditable], [spellcheck]', clone).forEach((node) => { node.removeAttribute('contenteditable'); node.removeAttribute('spellcheck'); });
+      return clone;
+    }
+    async function exportEditableHtml() {
+      persistDraft();
+      const clone = document.documentElement.cloneNode(true); clone.dataset.paihangEditing = 'false';
+      qsa('[contenteditable], [spellcheck]', clone).forEach((node) => { node.removeAttribute('contenteditable'); node.removeAttribute('spellcheck'); });
+      qs('[data-paihang-asset-panel]', clone)?.setAttribute('hidden', '');
+      const cloneStatus = qs('[data-paihang-status]', clone);
+      if (cloneStatus) { cloneStatus.textContent = '编辑模式关闭'; cloneStatus.dataset.error = 'false'; cloneStatus.setAttribute('disabled', ''); }
+      downloadFileBlob(new Blob(['<!doctype html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' }), fileName('可编辑新版', 'html'));
+      setStatus('已保存可编辑新版 HTML');
+    }
+    function markdownFor(node, depth = 0) {
+      if (node.nodeType === Node.TEXT_NODE) return (node.textContent || '').replace(/\s+/g, ' ');
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      const tag = node.tagName.toLowerCase(); const children = () => Array.from(node.childNodes).map((child) => markdownFor(child, depth + 1)).join(''); const text = () => (node.textContent || '').trim();
+      if (/^h[1-6]$/.test(tag)) return `${'#'.repeat(Number(tag[1]))} ${text()}\n\n`;
+      if (tag === 'p') return `${children() || text()}\n\n`; if (tag === 'br') return '  \n';
+      if (tag === 'strong' || tag === 'b') return `**${children() || text()}**`; if (tag === 'em' || tag === 'i') return `*${children() || text()}*`;
+      if (tag === 'a') return `[${text()}](${node.getAttribute('href') || ''})`;
+      if (tag === 'li') return `${'  '.repeat(Math.max(depth - 1, 0))}- ${children() || text()}\n`;
+      if (tag === 'ul' || tag === 'ol') return `${children()}\n`;
+      if (tag === 'blockquote') return `${text().split('\n').map((line) => `> ${line}`).join('\n')}\n\n`;
+      if (tag === 'img') return `![${node.getAttribute('alt') || '图片'}](${node.getAttribute('src')?.startsWith('data:') ? 'embedded-image' : node.getAttribute('src') || ''})\n\n`;
+      if (tag === 'video') return `![视频缩略图](${node.getAttribute('poster') || 'no-poster'})\n\n[视频：${node.dataset.paihangFilename || 'embedded-video'}]\n\n`;
+      if (tag === 'tr') return `| ${qsa('th,td', node).map((cell) => (cell.textContent || '').trim()).join(' | ')} |\n`;
+      if (tag === 'table') return `${qsa('tr', node).map((row) => markdownFor(row, depth + 1)).join('')}\n`;
+      return children() || text();
+    }
+    async function exportMarkdown() {
+      const markdown = markdownFor(cleanContentClone()).replace(/\n{3,}/g, '\n\n').trim() + '\n';
+      downloadFileBlob(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }), fileName('正文', 'md')); setStatus('已导出 Markdown');
+    }
+    function escapeXml(value) { return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;'); }
+    function wordBlocks(scope) {
+      const blocks = [];
+      qsa('h1,h2,h3,h4,h5,h6,p,li,blockquote,tr,img,video', scope).forEach((node) => {
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'img') blocks.push({ style: 'Normal', text: `[图片] ${node.getAttribute('alt') || '图片'}` });
+        else if (tag === 'video') blocks.push({ style: 'Normal', text: `[视频] ${node.dataset.paihangFilename || 'embedded-video'}；缩略图：${node.getAttribute('poster') || '无'}` });
+        else if (tag === 'tr') blocks.push({ style: 'Normal', text: qsa('th,td', node).map((cell) => (cell.textContent || '').trim()).join(' | ') });
+        else blocks.push({ style: tag === 'h1' ? 'Heading1' : /^h[2-6]$/.test(tag) ? 'Heading2' : 'Normal', text: `${tag === 'li' ? '• ' : ''}${(node.textContent || '').trim()}` });
+      });
+      return blocks.filter((block) => block.text);
+    }
+    async function exportWord() {
+      if (typeof window.JSZip !== 'function') throw new Error('JSZip 离线依赖缺失');
+      const plan = resolveSizePlan('docx');
+      const router = window.<UserName>_SIZE_ROUTER_V1;
+      const registry = sizeRegistry();
+      const page = plan.docx_page || (() => { const converted = router.convertPhysicalBox(plan.physical_box, 'twip', registry); return { width_twips: converted.width, height_twips: converted.height, ...(plan.orientation === 'landscape' ? { orient: 'landscape' } : {}) }; })();
+      const margins = router.normalizeSafeArea(plan.safe_area, 'twip', registry) || { top: 1134, right: 1134, bottom: 1247, left: 1134, unit: 'twip' };
+      const orientation = page.orient === 'landscape' || plan.orientation === 'landscape' ? ' w:orient="landscape"' : '';
+      const zip = new window.JSZip();
+      const paragraphs = wordBlocks(cleanContentClone()).map((block) => `<w:p><w:pPr><w:pStyle w:val="${block.style}"/></w:pPr><w:r><w:t xml:space="preserve">${escapeXml(block.text)}</w:t></w:r></w:p>`).join('');
+      zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`);
+      zip.folder('_rels').file('.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+      zip.folder('word').file('document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="${page.width_twips}" w:h="${page.height_twips}"${orientation}/><w:pgMar w:top="${Math.round(margins.top)}" w:right="${Math.round(margins.right)}" w:bottom="${Math.round(margins.bottom)}" w:left="${Math.round(margins.left)}"/></w:sectPr></w:body></w:document>`);
+      zip.folder('word').file('styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="STSong" w:cs="Arial" w:hint="eastAsia"/><w:lang w:val="zh-CN" w:eastAsia="zh-CN"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style></w:styles>`);
+      const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
+      const signature = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
+      if (signature[0] !== 0x50 || signature[1] !== 0x4b) throw new Error('DOCX ZIP 签名无效');
+      downloadFileBlob(blob, fileName(`Word-${plan.profile_id}`, 'docx')); setStatus(`已导出真实 DOCX：${plan.profile_id}`);
+    }
+    async function waitForVisuals() {
+      if (document.fonts?.ready) await document.fonts.ready;
+      await Promise.all(qsa('img').map((image) => image.complete ? undefined : new Promise((resolve) => { image.addEventListener('load', resolve, { once: true }); image.addEventListener('error', resolve, { once: true }); })));
+    }
+    function fitCanvas(width, height, requestedScale = 2) {
+      let scale = Math.min(requestedScale, MAX_CANVAS_SIDE / Math.max(width, 1), MAX_CANVAS_SIDE / Math.max(height, 1));
+      const pixels = width * height * scale * scale; if (pixels > MAX_CANVAS_PIXELS) scale *= Math.sqrt(MAX_CANVAS_PIXELS / pixels);
+      if (!Number.isFinite(scale) || scale <= 0) throw new Error('页面尺寸无法转换为 Canvas'); return Math.max(scale, 0.1);
+    }
+    async function structuredCanvasFallback(reason) {
+      const canvas = document.createElement('canvas'); const width = 1200; const text = wordBlocks(cleanContentClone()).map((block) => block.text).join('\n');
+      const height = Math.min(8000, Math.max(1600, Math.max(12, Math.ceil(text.length / 32)) * 42 + 240)); canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('Canvas 2D 上下文不可用'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); ctx.fillStyle = '#0f172a';
+      drawTextBox(ctx, text, 96, 96, width - 192, height - 192, 28, 15); canvas.dataset.paihangFallbackReason = reason; return canvas;
+    }
+    function drawTextBox(ctx, text, x, y, width, height, startSize, minSize) {
+      const content = String(text || '').replace(/\r/g, '');
+      for (let size = startSize; size >= minSize; size -= 1) {
+        ctx.font = `${size}px system-ui, sans-serif`; const lineHeight = Math.round(size * 1.45); const maxLines = Math.max(1, Math.floor(height / lineHeight)); const lines = []; let line = ''; let overflow = false;
+        for (const char of Array.from(content)) {
+          if (char === '\n' || (ctx.measureText(line + char).width > width && line)) { lines.push(line); line = char === '\n' ? '' : char; if (lines.length >= maxLines) { overflow = true; break; } }
+          else line += char;
+        }
+        if (line && lines.length < maxLines) lines.push(line);
+        if (!overflow || size === minSize) {
+          if (overflow && lines.length) lines[lines.length - 1] = `${lines[lines.length - 1].replace(/…?$/, '')}…`;
+          ctx.save(); ctx.beginPath(); ctx.rect(x, y, width, height); ctx.clip(); lines.forEach((value, index) => ctx.fillText(value, x, y + index * lineHeight)); ctx.restore(); return;
+        }
+      }
+    }
+    async function createVisualCanvas() {
+      await waitForVisuals(); const scope = exportRoot(); const width = Math.ceil(scope.scrollWidth || scope.getBoundingClientRect().width); const height = Math.ceil(scope.scrollHeight || scope.getBoundingClientRect().height); const scale = fitCanvas(width, height);
+      if (typeof window.html2canvas !== 'function') return structuredCanvasFallback('html2canvas dependency missing');
+      try {
+        return await window.html2canvas(scope, { scale, useCORS: true, allowTaint: false, backgroundColor: null, logging: false, imageTimeout: 15_000,
+          onclone: (cloneDocument) => { cloneDocument.querySelectorAll('[data-paihang-export-exclude], [data-paihang-editor-chrome]').forEach((node) => node.remove()); cloneDocument.documentElement.dataset.paihangEditing = 'false'; }
+        });
+      } catch (error) { return structuredCanvasFallback(error instanceof Error ? error.message : String(error)); }
+    }
+    function canvasToPngBlob(canvas) { return new Promise((resolve, reject) => { try { canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Canvas 返回空 PNG')), 'image/png'); } catch (error) { reject(error); } }); }
+    async function validatePng(blob) { const bytes = new Uint8Array(await blob.slice(0, 8).arrayBuffer()); const magic = [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]; if (!magic.every((value, index) => bytes[index] === value)) throw new Error('PNG 文件签名无效'); }
+    function canvasForPngPlan(source, plan) {
+      const spec = plan.pixel_export;
+      if (!spec) return source;
+      const targetWidth = Number(spec.width);
+      let targetHeight = spec.height === 'dynamic' ? Math.round(source.height * targetWidth / Math.max(source.width, 1)) : Number(spec.height);
+      if (!Number.isFinite(targetWidth) || targetWidth <= 0 || !Number.isFinite(targetHeight) || targetHeight <= 0) throw new Error('PNG profile 像素尺寸无效');
+      const hardMax = Number(spec.hard_max_height || MAX_CANVAS_SIDE);
+      if (targetHeight > hardMax) throw new Error(`PNG 长图高度 ${targetHeight}px 超过 ${hardMax}px；请拆分为多张内容图`);
+      if (targetWidth > MAX_CANVAS_SIDE || targetHeight > MAX_CANVAS_SIDE || targetWidth * targetHeight > MAX_CANVAS_PIXELS) throw new Error('PNG profile 超过浏览器 Canvas 安全预算');
+      const target = document.createElement('canvas'); target.width = Math.round(targetWidth); target.height = Math.round(targetHeight);
+      const context = target.getContext('2d'); if (!context) throw new Error('PNG 尺寸转换 Canvas 不可用');
+      context.fillStyle = '#ffffff'; context.fillRect(0, 0, target.width, target.height);
+      const scale = plan.fit_mode === 'cover' ? Math.max(target.width / source.width, target.height / source.height) : Math.min(target.width / source.width, target.height / source.height);
+      const drawWidth = source.width * scale; const drawHeight = source.height * scale;
+      context.drawImage(source, (target.width - drawWidth) / 2, (target.height - drawHeight) / 2, drawWidth, drawHeight);
+      target.dataset.paihangSizeProfile = plan.profile_id;
+      if (source.dataset.paihangFallbackReason) target.dataset.paihangFallbackReason = source.dataset.paihangFallbackReason;
+      return target;
+    }
+    async function exportPoster() {
+      const plan = resolveSizePlan('png'); const source = await createVisualCanvas(); const canvas = canvasForPngPlan(source, plan); const blob = await canvasToPngBlob(canvas); await validatePng(blob); downloadFileBlob(blob, fileName(`PNG-${plan.profile_id}`, 'png'));
+      setStatus(canvas.dataset.paihangFallbackReason ? `已用结构化 Canvas 兜底导出 PNG ${plan.profile_id}：${canvas.dataset.paihangFallbackReason}` : `已导出 PNG：${plan.profile_id}`);
+    }
+    async function validatePdf(blob) { const bytes = new Uint8Array(await blob.arrayBuffer()); const start = new TextDecoder('latin1').decode(bytes.slice(0, 5)); const end = new TextDecoder('latin1').decode(bytes.slice(Math.max(0, bytes.length - 64))); if (start !== '%PDF-' || !end.includes('%%EOF')) throw new Error('PDF 结构签名无效'); }
+    async function exportPdf() {
+      const JsPdf = window.jspdf?.jsPDF; if (typeof JsPdf !== 'function') throw new Error('jsPDF 离线依赖缺失');
+      const plan = resolveSizePlan('pdf');
+      const router = window.<UserName>_SIZE_ROUTER_V1;
+      const registry = sizeRegistry();
+      const physical = router.convertPhysicalBox(plan.physical_box, 'mm', registry);
+      const margins = router.normalizeSafeArea(plan.safe_area, 'mm', registry) || { top: 20, right: 20, bottom: 22, left: 20, unit: 'mm' };
+      const canvas = await createVisualCanvas(); await validatePng(await canvasToPngBlob(canvas));
+      const format = [Math.min(physical.width, physical.height), Math.max(physical.width, physical.height)];
+      const pdf = new JsPdf({ orientation: plan.orientation, unit: 'mm', format, compress: true }); const pageWidth = physical.width - margins.left - margins.right; const pageHeight = physical.height - margins.top - margins.bottom; const pixelsPerMm = canvas.width / pageWidth; const sliceHeight = Math.max(1, Math.floor(pageHeight * pixelsPerMm)); let offset = 0; let page = 0;
+      while (offset < canvas.height) {
+        const height = Math.min(sliceHeight, canvas.height - offset); const slice = document.createElement('canvas'); slice.width = canvas.width; slice.height = height; const context = slice.getContext('2d'); if (!context) throw new Error('PDF 分页 Canvas 不可用');
+        context.drawImage(canvas, 0, offset, canvas.width, height, 0, 0, canvas.width, height); if (page > 0) pdf.addPage(format, plan.orientation); pdf.addImage(slice, 'PNG', margins.left, margins.top, pageWidth, height / pixelsPerMm, undefined, 'FAST'); offset += height; page += 1;
+      }
+      const blob = pdf.output('blob'); await validatePdf(blob); downloadFileBlob(blob, fileName(`PDF-${plan.profile_id}`, 'pdf'));
+      setStatus(canvas.dataset.paihangFallbackReason ? `已用结构化 Canvas 兜底导出 PDF ${plan.profile_id}：${canvas.dataset.paihangFallbackReason}` : `已导出 PDF：${plan.profile_id}`);
+    }
+    async function exportPptx() {
+      const api = window.<UserName>_PPTX_EXPORT_V1;
+      if (!api || typeof api.build !== 'function') throw new Error('PPTX 导出运行时缺失');
+      const plan = resolveSizePlan('pptx');
+      const result = await api.build(exportRoot(), plan);
+      downloadFileBlob(result.blob, fileName(`可编辑PPTX-${plan.profile_id}`, 'pptx'));
+      setStatus(`已导出 ${result.slideCount} 页可编辑 PPTX（${plan.profile_id}），原生对象 ${result.objectCount} 个`);
+    }
+    function populateAssetTargets() {
+      if (!assetTarget) return; assetTarget.replaceChildren();
+      mediaTargets().forEach((node, index) => {
+        if (!node.dataset.paihangAssetId) node.dataset.paihangAssetId = `asset-${String(index + 1).padStart(3, '0')}`;
+        if (!node.dataset.paihangOriginalSrc) node.dataset.paihangOriginalSrc = node.getAttribute('src') || '';
+        if (node.matches('video') && !node.dataset.paihangOriginalPoster) node.dataset.paihangOriginalPoster = node.getAttribute('poster') || '';
+        const option = document.createElement('option'); option.value = node.dataset.paihangAssetId; option.textContent = `${index + 1}. ${node.getAttribute('alt') || node.dataset.paihangLabel || node.tagName.toLowerCase()}`; assetTarget.appendChild(option);
+      });
+    }
+    function selectedAsset() { return mediaTargets().find((node) => node.dataset.paihangAssetId === assetTarget?.value) || mediaTargets()[0]; }
+    function totalReplacementBytes(excluding = null) { return mediaTargets().reduce((total, node) => total + (node === excluding ? 0 : Number(node.dataset.paihangReplacementBytes || 0)), 0); }
+    async function validateImagePixels(file) {
+      if (!file.type.startsWith('image/')) return;
+      let width = 0;
+      let height = 0;
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bitmap = await createImageBitmap(file);
+          width = bitmap.width;
+          height = bitmap.height;
+          bitmap.close();
+        } catch (_) {}
+      }
+      if (!width || !height) {
+        const url = URL.createObjectURL(file);
+        try {
+          const image = new Image();
+          image.src = url;
+          if (typeof image.decode === 'function') await image.decode();
+          else await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(new Error('图片解码失败')); });
+          width = image.naturalWidth;
+          height = image.naturalHeight;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+      if (!width || !height) throw new Error('图片尺寸不可读');
+      const pixels = width * height;
+      if (pixels > MAX_IMAGE_PIXELS) throw new Error(`图片像素面积 ${pixels} 超过 ${MAX_IMAGE_PIXELS}`);
+    }
+    function readAsDataUrl(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(reader.error || new Error('读取素材失败')); reader.readAsDataURL(file); }); }
+    async function applyAssetFile() {
+      const file = assetInput?.files?.[0]; const target = selectedAsset(); if (!file || !target) throw new Error('未选择素材或目标');
+      const isImage = file.type.startsWith('image/'); const isVideo = file.type.startsWith('video/'); if (!isImage && !isVideo) throw new Error('只支持图片或视频');
+      if (target.matches('img') && !isImage) throw new Error('图片槽位只能替换为图片'); if (target.matches('video') && !isVideo) throw new Error('视频槽位只能替换为视频');
+      const limit = isImage ? IMAGE_LIMIT : VIDEO_LIMIT; if (file.size > limit) throw new Error(`${isImage ? '图片' : '视频'} ${file.size} 字节超过单文件上限 ${limit}`);
+      if (totalReplacementBytes(target) + file.size > TOTAL_MEDIA_LIMIT) throw new Error(`累计替换素材超过 ${TOTAL_MEDIA_LIMIT} 字节`);
+      await validateImagePixels(file); const dataUrl = await readAsDataUrl(file); target.setAttribute('src', String(dataUrl)); target.dataset.paihangReplacementBytes = String(file.size); target.dataset.paihangFilename = file.name; if (target.matches('video')) target.setAttribute('controls', ''); setStatus('素材已替换；保存新版 HTML 后可离线重开');
+    }
+    function restoreSelectedAsset() {
+      const target = selectedAsset(); if (!target) throw new Error('未选择素材目标'); target.setAttribute('src', target.dataset.paihangOriginalSrc || '');
+      if (target.matches('video')) target.setAttribute('poster', target.dataset.paihangOriginalPoster || ''); delete target.dataset.paihangReplacementBytes; delete target.dataset.paihangFilename; setStatus('已恢复原素材');
+    }
+    function openAssetPanel() { populateAssetTargets(); if (!mediaTargets().length) throw new Error('页面没有可替换素材标记'); panel?.removeAttribute('hidden'); }
+    function boot() {
+      if (root.dataset.paihangEditMode !== MARKER || root.dataset.paihangRuntimeRevision !== REVISION) return;
+      resolveSizePlan('html'); restoreDraft(); populateAssetTargets(); editableTargets().forEach((node) => { node.addEventListener('paste', enforcePlainTextPaste); node.addEventListener('input', persistDraft); });
+      qs('[data-paihang-edit-switch]')?.addEventListener('click', () => setEditing(root.dataset.paihangEditing !== 'true'));
+      qs('[data-paihang-asset-replace]')?.addEventListener('click', () => runAction('素材面板', openAssetPanel)); qs('[data-paihang-asset-choose]')?.addEventListener('click', () => assetInput?.click());
+      qs('[data-paihang-asset-restore]')?.addEventListener('click', () => runAction('恢复素材', restoreSelectedAsset)); qs('[data-paihang-asset-close]')?.addEventListener('click', () => panel?.setAttribute('hidden', '')); assetInput?.addEventListener('change', () => runAction('替换素材', applyAssetFile));
+      qs('[data-paihang-export-poster]')?.addEventListener('click', () => runAction('导出海报', exportPoster)); qs('[data-paihang-export-word]')?.addEventListener('click', () => runAction('导出 Word', exportWord)); qs('[data-paihang-export-md]')?.addEventListener('click', () => runAction('导出 MD', exportMarkdown)); qs('[data-paihang-download-pdf]')?.addEventListener('click', () => runAction('下载 PDF', exportPdf)); qs('[data-paihang-export-pptx]')?.addEventListener('click', () => runAction('导出 PPTX', exportPptx)); qs('[data-paihang-edit-save]')?.addEventListener('click', () => runAction('保存新版 HTML', exportEditableHtml));
+      statusNode?.addEventListener('click', () => retryAction?.()); setEditing(false);
+    }
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot, { once: true }) : boot();
+  })();
+  </script>
+</body>
+</html>
+
+<!-- <UserName>_META updated_at=2026-08-30T03:05+08:00 last_verified_at=2026-08-30T03:05+08:00 authority_scope=isolated-candidate source_hash=unknown freshness_status=intake-candidate supersedes=html-edit-mode-module-runtime-revision-3 -->

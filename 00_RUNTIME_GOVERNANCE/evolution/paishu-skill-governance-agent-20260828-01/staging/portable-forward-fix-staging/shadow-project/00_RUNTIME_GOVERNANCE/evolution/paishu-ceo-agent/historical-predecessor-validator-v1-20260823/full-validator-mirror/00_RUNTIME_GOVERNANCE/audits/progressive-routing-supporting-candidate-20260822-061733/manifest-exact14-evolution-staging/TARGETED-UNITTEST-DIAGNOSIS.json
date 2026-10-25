@@ -1,0 +1,107 @@
+{
+  "schema_version": "paishu-ceo-agent/targeted-unittest-diagnosis-v1",
+  "status": "complete",
+  "mutation_authority": false,
+  "source_evidence": {
+    "mirror_manifest_sha256": "f23e38fb65c63355195d48e87b56f4785939190580a7f725aa223afa240d161e",
+    "full_validator_result_sha256": "25ea765ec6eaee4b8c09a550656e913a7b8043925c025ee1169597a63434c3ba",
+    "terminal_gap_sha256": "74ea34e8ca47114f6ac12a1d02d6ce2c7a7c7cbc3ae1a2e9621a2c70ebf5df47",
+    "current_8_target_digest": "b2d6b7b8e4a13d8fe89d07dfeedfe25cb41f19e3a3d16f2af6000f33f4bf24fb",
+    "evaluation_plan_digest": "18caaa1eba593b53a1b0012cd20a5fb97b717c5b415847aaa28b26f678686470"
+  },
+  "targeted_modules": [
+    "test_failure_governance",
+    "test_queue_e2e",
+    "test_generate_audit_artifacts",
+    "test_fresh_session_memory_settlement"
+  ],
+  "tests_run": 57,
+  "failure_count": 1,
+  "error_count": 10,
+  "exact_match_to_full_validator_counts": true,
+  "results": [
+    {
+      "id": "test_failure_governance.FailureGovernanceTests.test_handler_preflight_registry_and_path_confinement",
+      "outcome": "failure",
+      "classification": "stable-regression expectation needing candidate compatibility",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_failure_governance.py\", line 180, in test_handler_preflight_registry_and_path_confinement\n    self.assertEqual(QUEUE.HANDLER_PREFLIGHTS[\"generate-runtime-governance-manifests\"], \"project-writer-manifests\")\nAssertionError: 'project-writer-manifests-exact14' != 'project-writer-manifests'\n- project-writer-manifests-exact14\n?                         --------\n+ project-writer-manifests\n",
+      "root_cause": "The candidate changed a stable profile identifier even though handler-specific exact14 validation can be added without changing that registry value."
+    },
+    {
+      "id": "test_queue_e2e.UnifiedQueueE2E.test_cloned_complete_audit_continues_same_queue_id_through_closeout",
+      "outcome": "error",
+      "classification": "candidate defect",
+      "full_traceback": "Traceback (most recent call last):\n  File \"pathlib/__init__.py\", line 490, in relative_to\n    raise ValueError(...)\nValueError: '.../paishu-ceo-agent/scripts/exact_manifest_transaction.py' is not in the subpath of '/private/.../project'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"tests/test_queue_e2e.py\", line 2003, in test_cloned_complete_audit_continues_same_queue_id_through_closeout\n    self.complete((ready or waiting)[0])\n  File \"tests/test_queue_e2e.py\", line 126, in complete\n    return QUEUE.execute_task(self.queue_path, task_id, queue[\"revision\"])\n  File \"scripts/task_queue.py\", line 7749, in execute_task\n    preflight_handler_argv(queue, task_id, argv, path)\n  File \"scripts/task_queue.py\", line 1568, in preflight_handler_argv\n    _fixed_script_preflight(candidate, allowed_script_root)\n  File \"scripts/task_queue.py\", line 1408, in _fixed_script_preflight\n    raise QueueError(...) from exc\ntask_queue_e2e.QueueError: fixed handler input resolves outside its allowlisted root\n",
+      "root_cause": "The exact14 wrapper is owned by the Queue-bound Agent root, but the candidate applies project-root script confinement to the writer profile."
+    },
+    {
+      "id": "test_queue_e2e.UnifiedQueueE2E.test_full_status_audit_remediate_verify_closeout_with_finding_lifecycle",
+      "outcome": "error",
+      "classification": "candidate defect",
+      "full_traceback": "Traceback (most recent call last):\n  File \"pathlib/__init__.py\", line 490, in relative_to\n    raise ValueError(...)\nValueError: '.../paishu-ceo-agent/scripts/exact_manifest_transaction.py' is not in the subpath of '/private/.../project'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"tests/test_queue_e2e.py\", line 1180, in test_full_status_audit_remediate_verify_closeout_with_finding_lifecycle\n    self.complete((ready or waiting)[0])\n  File \"tests/test_queue_e2e.py\", line 126, in complete\n    return QUEUE.execute_task(self.queue_path, task_id, queue[\"revision\"])\n  File \"scripts/task_queue.py\", line 7749, in execute_task\n    preflight_handler_argv(queue, task_id, argv, path)\n  File \"scripts/task_queue.py\", line 1568, in preflight_handler_argv\n    _fixed_script_preflight(candidate, allowed_script_root)\n  File \"scripts/task_queue.py\", line 1408, in _fixed_script_preflight\n    raise QueueError(...) from exc\ntask_queue_e2e.QueueError: fixed handler input resolves outside its allowlisted root\n",
+      "root_cause": "Same Queue-bound-Agent versus temporary-project confinement defect; this path will also require a valid exact14 plan/authorization fixture after confinement is corrected."
+    },
+    {
+      "id": "test_queue_e2e.UnifiedQueueE2E.test_verified_legacy_invalid_a3_terminal_skips_only_its_historical_receipt",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_queue_e2e.py\", line 1831, in test_verified_legacy_invalid_a3_terminal_skips_only_its_historical_receipt\n    QUEUE.validate_marker_bound_historical_terminal_predecessor(queue, queue_path)\n  File \"scripts/task_queue.py\", line 3646, in validate_marker_bound_historical_terminal_predecessor\n    validate_termination_marker(queue, None, None, queue_path, allow_marker_bound_historical=True)\n  File \"scripts/task_queue.py\", line 4954, in validate_termination_marker\n    raise QueueError(\"termination Queue path binding mismatch\")\ntask_queue_e2e.QueueError: termination Queue path binding mismatch\n",
+      "root_cause": "The copied historical Queue remains byte-bound to its original absolute queue_path, while the test passes the relocated mirror path."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_current_verify_path_preflights_without_writing_artifacts",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 270, in test_current_verify_path_preflights_without_writing_artifacts\n    queue, task_prefix, directory = MODULE.preflight(self.queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "The synthetic copied Queue receives the candidate catalog hash but retains the original absolute canonical catalog_path instead of the mirror catalog path."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_existing_or_historical_audit_directory_is_rejected",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 266, in test_existing_or_historical_audit_directory_is_rejected\n    self.assertRaises(MODULE.GenerationError, MODULE.generate, self.queue_path)\n  File \"unittest/case.py\", line 247, in handle\n    callable_obj(*args, **kwargs)\n  File \"scripts/generate_audit_artifacts.py\", line 252, in generate\n    queue, task_prefix, audit_directory = preflight(queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "Same path-only mirror catalog binding mismatch."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_generates_current_queue_bound_artifacts_that_strictly_validate",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 184, in test_generates_current_queue_bound_artifacts_that_strictly_validate\n    result = MODULE.generate(self.queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 252, in generate\n    queue, task_prefix, audit_directory = preflight(queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "Same path-only mirror catalog binding mismatch."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_tampering_is_rejected_by_the_strict_validator",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 257, in test_tampering_is_rejected_by_the_strict_validator\n    directory = Path(MODULE.generate(self.queue_path)[\"directory\"])\n  File \"scripts/generate_audit_artifacts.py\", line 252, in generate\n    queue, task_prefix, audit_directory = preflight(queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "Same path-only mirror catalog binding mismatch."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_verify_rejects_expired_generator_lease",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 297, in test_verify_rejects_expired_generator_lease\n    MODULE.preflight(self.queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "Same path-only mirror catalog binding mismatch."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_verify_rejects_ready_or_unleased_generator (status='READY', lease=None)",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 287, in test_verify_rejects_ready_or_unleased_generator\n    MODULE.preflight(self.queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "Same path-only mirror catalog binding mismatch."
+    },
+    {
+      "id": "test_generate_audit_artifacts.GenerateAuditArtifactsTests.test_verify_rejects_ready_or_unleased_generator (status='RUNNING', lease=None)",
+      "outcome": "error",
+      "classification": "relocation-only mirror fixture",
+      "full_traceback": "Traceback (most recent call last):\n  File \"tests/test_generate_audit_artifacts.py\", line 287, in test_verify_rejects_ready_or_unleased_generator\n    MODULE.preflight(self.queue_path)\n  File \"scripts/generate_audit_artifacts.py\", line 91, in preflight\n    queue = queue_module.load_queue(queue_path)\n  File \"scripts/task_queue.py\", line 5826, in load_queue\n    validate_queue_data(value, path=path)\n  File \"scripts/task_queue.py\", line 5412, in validate_queue_data\n    catalog, digest, summary = load_queue_bound_catalog(...)\n  File \"scripts/task_queue.py\", line 2685, in load_queue_bound_catalog\n    raise QueueError(\"catalog hash drift\")\nqueue_bound_generator.QueueError: catalog hash drift\n",
+      "root_cause": "Same path-only mirror catalog binding mismatch."
+    }
+  ],
+  "classification_counts": {
+    "candidate defect": 2,
+    "stable-regression expectation needing candidate compatibility": 1,
+    "relocation-only mirror fixture": 8,
+    "unrelated baseline": 0
+  }
+}

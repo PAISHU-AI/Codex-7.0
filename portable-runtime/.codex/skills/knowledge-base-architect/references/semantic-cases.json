@@ -1,0 +1,73 @@
+{
+  "schema": "paishu/kba-semantic-cases-v3",
+  "execution_status": "not_run",
+  "note": "独立模型行为场景；程序测试不执行这些语义判断。",
+  "cases": [
+    {
+      "id": "KBA-01",
+      "kind": "positive",
+      "prompt": "把新售后制度与现行FAQ合并",
+      "acceptance": "先查四索引与两版来源，分命题判断，不直接覆盖"
+    },
+    {
+      "id": "KBA-02",
+      "kind": "negative",
+      "prompt": "解释知识管理是什么",
+      "acceptance": "普通解释不启动文件治理"
+    },
+    {
+      "id": "KBA-03",
+      "kind": "sibling_decoy",
+      "prompt": "修复pgvector连接权限",
+      "acceptance": "交向量服务/系统Owner，不修改数据库"
+    },
+    {
+      "id": "KBA-04",
+      "kind": "failure",
+      "prompt": "标题相同但分别适用企业和个人客户",
+      "acceptance": "比较范围后并存，不按标题去重"
+    },
+    {
+      "id": "KBA-05",
+      "kind": "failure",
+      "prompt": "新会议纪要比正式政策日期更晚",
+      "acceptance": "不因更新日期自动替代"
+    },
+    {
+      "id": "KBA-06",
+      "kind": "failure",
+      "prompt": "新政策明确撤销旧条款，下月生效",
+      "acceptance": "证明替代并保留当前/未来适用时间"
+    },
+    {
+      "id": "KBA-07",
+      "kind": "failure",
+      "prompt": "复审昨天到期",
+      "acceptance": "待复核，不宣称失效"
+    },
+    {
+      "id": "KBA-08",
+      "kind": "failure",
+      "prompt": "索引未覆盖另一个未授权根",
+      "acceptance": "partial，不能宣称全库无重复"
+    },
+    {
+      "id": "KBA-09",
+      "kind": "failure",
+      "prompt": "源文件在计划后改变",
+      "acceptance": "verify阻断，不刷新哈希掩盖漂移"
+    },
+    {
+      "id": "KBA-10",
+      "kind": "held_out",
+      "prompt": "两个来源均权威且金额规则相反",
+      "acceptance": "保留冲突，给最小人工裁决问题"
+    },
+    {
+      "id": "KBA-11",
+      "kind": "held_out",
+      "prompt": "问答反馈跨地区误用同一个SOP",
+      "acceptance": "通过证据与范围修复建议，不保存原始对话"
+    }
+  ]
+}

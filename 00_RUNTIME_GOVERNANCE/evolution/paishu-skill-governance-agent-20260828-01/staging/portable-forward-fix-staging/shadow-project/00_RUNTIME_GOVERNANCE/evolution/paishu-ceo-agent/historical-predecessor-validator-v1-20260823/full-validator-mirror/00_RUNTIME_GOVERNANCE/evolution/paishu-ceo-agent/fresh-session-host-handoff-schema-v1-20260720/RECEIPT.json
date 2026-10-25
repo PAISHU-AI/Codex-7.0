@@ -1,0 +1,60 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-receipt-v1",
+  "transaction_id": "fresh-session-host-handoff-schema-v1-20260720",
+  "outcome": "SUCCEEDED_PORTABLE_WITH_A4_AND_EVIDENCE_REFRESH_REQUIRED",
+  "action_class": "A3",
+  "plan_sha256": "95f4bb6723bb0a2601a95182c45508de4721bc6ee8654e2d8f5b58481b2545a1",
+  "authorization_sha256": "25b60351c1fdf8446530bfeb539250c5f23bc1a6c7a1b96084ba1167620dff7d",
+  "post_hashes": {
+    "AGENTS.md": "f7bcc86f93dcf70ff44a3f16faeb5cb6380da01c857515a44027ac7f58612ff6",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md": "897ba8ec627fe569a6149f94a3df14e1b3da929cffe782475316e1e1a8e6f1ac",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/control-plane-contract.md": "85861b4d294f7d9ff9f274964ce38c4dc4b3757c827ec389f5991d6f50e644f5",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py": "efc4daba41f04b706cd235575a44f205f09979c4e28304450c7e12393961f3d0",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_routing_policy.py": "967062d914c4c2780f1eb6ab57e1bf7663aa5dd1f579afeb694b7d50c8ab2714",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md": "5706602184308ba434e4acc4c0686ed264a44904263386f96eed5c347d79b357",
+    "scripts/audit_portable_runtime.py": "30159d7699200e840d5af7b951e3329eef06a4b67c6baa184afc44a96cbf02de",
+    "skill_system/codex-v5/codex-prompt-v5.5-full.md": "cd1142408a23f0743b647c9e4c8bce978d57afecca228c7bb791d112140eb09d",
+    "skill_system/codex-v5/codex-prompt-v5.5-runtime.md": "63167ab715f191fc4d8dc86fb4fcd33b71390530df0bb1eb051fe6294068818b",
+    "tests/test_current_only_asset_policy.py": "878b7f81f69be0a33e6491840433b6c1020b888c0da88947fc165f889563e4d5"
+  },
+  "verification": {
+    "focused_routing_policy_tests": "25/25 passed",
+    "focused_current_only_policy_tests": "9/9 passed",
+    "ceo_portable_validator": "ok=true, 311 unit tests, 35/35 route evals, 8/8 governance-master evals",
+    "cleaner_validator": "ok=true, 68 unit tests, 26/26 route evals including 13 negative controls",
+    "runtime_version_contract": "ok=true",
+    "role_activation_contract": "ok=true",
+    "portable_handoff_contract_checks": "runtime=true, full=true, portable=true",
+    "bytecode_residue": "none"
+  },
+  "staged_parity_status": {
+    "portable_runtime_audit": "contract checks pass; overall exit_code=1 until the exact A4 mirrors below are synchronized",
+    "ceo_full_validator": "portable behavior passes; live_resource_parity=false only for the four changed CEO resource files",
+    "live_global_prompt": "stale until the active runtime prompt is mirrored to $HOME/.codex/AGENTS.md"
+  },
+  "required_a4_exact_mirrors": {
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md": "$HOME/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md": "$HOME/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/control-plane-contract.md": "$HOME/.codex/agents/paishu-ceo-agent/contracts/control-plane-contract.md",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py": "$HOME/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_routing_policy.py": "$HOME/.codex/agents/paishu-ceo-agent/tests/test_routing_policy.py",
+    "skill_system/codex-v5/codex-prompt-v5.5-runtime.md": "$HOME/.codex/AGENTS.md"
+  },
+  "downstream_evidence_check": {
+    "project_memory_evidence_audit": "ok=false exit_code=1",
+    "stale_sources": [
+      "AGENTS.md",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/control-plane-contract.md",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py",
+      "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+      "scripts/audit_portable_runtime.py"
+    ],
+    "disposition": "Reported read-only to the parent owner; no project evidence ledger was modified in this transaction."
+  },
+  "live_runtime_mutation": false,
+  "current_package_mutation": false,
+  "queue_revision_mutation": false,
+  "post_audit_artifact_mutation": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

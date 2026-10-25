@@ -1,0 +1,22 @@
+# Candidate Governance
+
+- legacy_asset: `07_POLICIES/ecommerce-compliance-reference`
+- legacy_asset_tree_sha256: `sha256:0b1d6b9f5f563a57abf48a8cb97c188ab6b0763d3cc97c9800e4987919ac06c1`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Compliance Owner"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `80-89`
+- jd_category_proposal: `81`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `80-政策风险权利与敏感边界/81-政策法规与平台规则/ecommerce-compliance-reference`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-003-c2ff375ac8ac`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/compliance-boundary.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/platform-rule-entry-map.md`; it is not an independent source.

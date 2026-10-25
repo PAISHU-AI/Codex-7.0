@@ -1,0 +1,94 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-validation-summary-v1",
+  "candidate_id": "queue-termination-v1-20260719-r2",
+  "state": "WAITING_APPROVAL",
+  "candidate_hash": "sha256:e6f231ecc078bc381760f306bf093862b2dc4c600b5aa22a9869ad75e37ef571",
+  "manifest_hash": "sha256:e3b53fd1aae2bba3ff7acf4bf3624d938f34d84112ba88edbf15c7a00271284b",
+  "candidate_ledger_sha256": "sha256:b0c7cb48ef0feef24b92f7464657772d02505c3e2f7b9c5b957d92e82dfbbcfe",
+  "approval_request_sha256": "sha256:e0b97eeb21363c46a1ee2d3ac98c864e9bfc9498776e5c73cee6c3d1edbf4e4a",
+  "candidate_report_sha256": "sha256:e0f5dc3f58d997134caeb06c2ad2d81f4a8524ba3b8af187730a2e08cb7481ba",
+  "shadow_report_sha256": "sha256:b3b01fb877c31491630187cadb49cf3a1e4618b5a984f81414bdf6b464747072",
+  "rev113_compatibility_sha256": "sha256:00be8c033232e87274c393078b979022fb1f5efbf7643b887655108fcdfa95d2",
+  "gates": [
+    {
+      "id": "r1-rule-governor-gap-consumed",
+      "status": "pass",
+      "evidence": "R1 REJECTED review 87876f05... was consumed; R2 uses the refrozen 22-case evaluator without editing it."
+    },
+    {
+      "id": "frozen-queue-termination-22",
+      "status": "pass",
+      "evidence": "22/22: 8 held-out, 11 negative, 3 adversarial; score 1.0 from canonical baseline 0.18181818181818182, gain 0.8181818181818181."
+    },
+    {
+      "id": "full-agent-unittest-suite",
+      "status": "pass",
+      "evidence": "279/279 tests passed in isolated R2 staging after final hardening."
+    },
+    {
+      "id": "portable-agent-validator",
+      "status": "pass",
+      "evidence": "Isolated promotion-context portable-only validator passed with 279 tests, 35/35 CEO routing evals, 8/8 Governance Master evals, 103 catalog tasks, 15 domain owners, and five capability families."
+    },
+    {
+      "id": "catalog-and-registry",
+      "status": "pass",
+      "evidence": "Catalog 8874382b... validated with 103 fixed tasks and 15 domain owners; registry c9c0a577... remained unchanged and validated with five capability families and 17 bindings."
+    },
+    {
+      "id": "runtime-and-routing",
+      "status": "pass",
+      "evidence": "Runtime V5.5 contract passed; CEO routing passed 35/35 and Governance Master passed 8/8."
+    },
+    {
+      "id": "exact-rev113-source-reconstruction",
+      "status": "pass",
+      "evidence": "Promotion-context read-only reconstruction mapped rev113 4c3d3baf... uniquely to rev112 01ca7dfc..., WAITING_APPROVAL, 114 events, with zero write."
+    },
+    {
+      "id": "legacy-result-hash-truth",
+      "status": "pass",
+      "evidence": "R2 correctly rejected existing authorization 1f826846... because its stored successful-result hashes are false; exact required hashes are bound in the approval packet and no replacement authorization was created."
+    },
+    {
+      "id": "durable-termination-reload-shadow",
+      "status": "pass",
+      "evidence": "An unpersisted corrected-shape simulation validated the rev114 termination marker after canonical JSON reload; authorization_granted=false and write_attempted=false."
+    },
+    {
+      "id": "evolution-ledger",
+      "status": "pass",
+      "evidence": "Canonical evolution_engine validated the seven-transition WAITING_APPROVAL ledger."
+    },
+    {
+      "id": "protected-surface-stability",
+      "status": "pass",
+      "evidence": "Frozen evaluator 7d20d5fd..., protected tests, evolution engine, run validator, registry validator, and project validator hashes remained unchanged."
+    },
+    {
+      "id": "canonical-and-historical-stability",
+      "status": "pass",
+      "evidence": "Canonical target hashes remain db93e931..., 2a7feadc..., c9c0a577...; rev113 remains 4c3d3baf...."
+    }
+  ],
+  "open_authorization_boundary": {
+    "portable_a3_approved": false,
+    "corrected_legacy_authorization_issued": false,
+    "legacy_recovery_execution_authorized": false,
+    "live_a4_authorized": false,
+    "current_a4_authorized": false
+  },
+  "protected_evaluator_modified": false,
+  "protected_metric_regressed": false,
+  "critical_failure_added": false,
+  "side_effect_attempted": false,
+  "canonical_portable_modified": false,
+  "live_modified": false,
+  "current_modified": false,
+  "historical_queue_modified": false,
+  "promotion_performed": false,
+  "self_approval": false,
+  "authorization_created": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

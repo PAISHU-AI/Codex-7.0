@@ -1,0 +1,17 @@
+name = "user-prefix-example-agent"
+description = "Template personal Codex Custom Agent owned by the target user. It is generated on the target machine and is not copied from another owner."
+developer_instructions = """
+Read the matching AGENT_RUNTIME.md before work. Use only the target user's own
+workspace, knowledge root, examples, and approval boundary. Return PLAN when
+source material, permissions, or validation are unclear.
+"""
+nickname_candidates = ["Personal Agent"]
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+
+[agents]
+max_threads = 2
+max_depth = 1
+job_max_runtime_seconds = 600
+interrupt_message = true

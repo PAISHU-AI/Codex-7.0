@@ -1,0 +1,33 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-rule-governor-decision-v1",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "review_round": "R2",
+  "decision": "evaluation_fixture_rejected_for_forward_repair",
+  "reviewer": "rule-governor",
+  "reviewed_at": "2026-07-20T16:17:29Z",
+  "r2_evaluation_manifest_sha256": "sha256:6aa2c399cb21dda28e008fe98b9c66d61e530ef5dd88fbaf857d22c536061305",
+  "r2_baseline_report_sha256": "sha256:96b0e6a29b43c0ce3c6533c184c183a8ef0198f8c97d32c3599b0998af65011f",
+  "r2_candidate_report": "evidence-r2/CANDIDATE-REPORT-R2.json",
+  "r2_candidate_report_sha256": "sha256:3071108f6c296c807fb2c200f0d663cc33181a535d146c89638a27c8fbb714d9",
+  "observed_score": "18/19",
+  "blocking_findings": [
+    {
+      "id": "R2-FROZEN-HISTORICAL-QUEUE-INTERPRETER-DRIFT",
+      "disposition": "replace_fixture_without_weakening_case",
+      "summary": "The positive replay fixture used a historical Queue bound to /opt/anaconda3/bin/python3 while the current canonical interpreter is /opt/anaconda3/bin/python3.12, so exact canonical replay correctly exited nonzero. This is an evaluator-fixture defect, not a candidate product failure."
+    }
+  ],
+  "confirmed_candidate_repairs": [
+    "audit-literal-python3-interpreter-rejected",
+    "settlement-v1-new-complete-rejected-zero-write",
+    "current-claim-requires-v2-settlement"
+  ],
+  "r2_active_promotion_authority": false,
+  "forward_repair_allowed_in_isolated_staging": true,
+  "portable_mutation_authorized": false,
+  "live_mutation_authorized": false,
+  "memory_mutation_authorized": false,
+  "current_mutation_authorized": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

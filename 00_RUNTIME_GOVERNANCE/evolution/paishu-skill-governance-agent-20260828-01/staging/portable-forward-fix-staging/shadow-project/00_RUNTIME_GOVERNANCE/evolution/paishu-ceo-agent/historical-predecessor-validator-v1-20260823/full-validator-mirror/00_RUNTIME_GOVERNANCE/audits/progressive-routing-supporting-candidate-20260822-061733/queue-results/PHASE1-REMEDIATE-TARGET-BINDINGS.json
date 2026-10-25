@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-TARGET-BINDINGS",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Bound both selected Findings to ten exact current Phase 1 mutation targets. Six new G06 Registry/Schema/validator/test targets are absent and four G12 scanner targets match the frozen pre-hash. The conditional runtime-version target is intentionally not bound because the Shadow-only candidate is not yet a direct Runtime dependency; runtime-version must remain unchanged.",
+  "evidence_refs": [
+    "external-plan-digest:a235c6db7e2c25dee6729acf60861c42165412e3ee336cbb7a714c6a5e432e51",
+    "authorized-target-set-digest:4a7071f4a4c7285cbe4d88261a899d0fa0e3fbd0c4c4b99d4947c58cad5b2df5",
+    "bound-target-count:10",
+    "conditional-target:runtime-version-unchanged"
+  ],
+  "runtime_mutation": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "finding_bindings": [
+    {
+      "finding_id": "G06-PROGRESSIVE-ROUTING-MACHINE-REGISTRY-ABSENT",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-registry-v1.schema.json",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l1-v1.schema.json",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l2-v1.schema.json",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_progressive_routing.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json": "missing",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-registry-v1.schema.json": "missing",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l1-v1.schema.json": "missing",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l2-v1.schema.json": "missing",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_progressive_routing.py": "missing",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py": "missing"
+      },
+      "compensation_scope": "remove only newly created Phase 1 candidate files if the atomic apply or focused validation fails"
+    },
+    {
+      "finding_id": "G12-NEXT-READ-ZERO-SCAN-FALSE-GREEN",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/skill-forge/scripts/audit_next_read.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/ad-copywriter/scripts/audit_next_read.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/master-voice-writer/scripts/audit_next_read.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/sdse-strategic-diagnosis/scripts/audit_next_read.py"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/skill-forge/scripts/audit_next_read.py": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/ad-copywriter/scripts/audit_next_read.py": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/master-voice-writer/scripts/audit_next_read.py": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/sdse-strategic-diagnosis/scripts/audit_next_read.py": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19"
+      },
+      "compensation_scope": "restore only the four exact scanner pre-images if the atomic apply or focused validation fails"
+    }
+  ]
+}
+

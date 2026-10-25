@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汉石照我｜在两千年前，看见精神的来处</title>
+  <style>
+    :root {
+      --paper: #f4efe3;
+      --paper-deep: #e7dcc8;
+      --ink: #201a14;
+      --ink-soft: #5f5245;
+      --muted: #8b7d6b;
+      --cinnabar: #8d2f22;
+      --cinnabar-deep: #5b1b18;
+      --bronze: #9b782f;
+      --jade: #406f62;
+      --line: rgba(64, 44, 28, 0.18);
+      --panel: rgba(255, 252, 244, 0.74);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #d7cab7;
+      color: var(--ink);
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      min-height: 3840px;
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(91, 27, 24, 0.08), transparent 18%, transparent 82%, rgba(155, 120, 47, 0.12)),
+        radial-gradient(circle at 50% 0%, rgba(155, 120, 47, 0.18), transparent 32%),
+        linear-gradient(180deg, #f7f1e7 0%, var(--paper) 42%, #eee2cf 100%);
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      background-image:
+        linear-gradient(rgba(32, 26, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(32, 26, 20, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px, 46px 46px;
+      mix-blend-mode: multiply;
+    }
+
+    .poster::after {
+      content: "汉";
+      position: absolute;
+      right: -60px;
+      top: 180px;
+      font-size: 520px;
+      line-height: 1;
+      color: rgba(91, 27, 24, 0.055);
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .inner {
+      position: relative;
+      z-index: 1;
+      padding: 86px 94px 74px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 62px;
+      color: var(--cinnabar-deep);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .topline::before,
+    .topline::after {
+      content: "";
+      height: 1px;
+      background: var(--bronze);
+      flex: 1;
+      opacity: 0.52;
+    }
+
+    .hero {
+      padding-bottom: 76px;
+      border-bottom: 2px solid rgba(91, 27, 24, 0.18);
+    }
+
+    .eyebrow {
+      color: var(--bronze);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 850px;
+      line-height: 1.16;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--cinnabar-deep);
+    }
+
+    .title-primary,
+    .title-secondary {
+      display: block;
+    }
+
+    .title-primary {
+      font-size: 86px;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .title-secondary {
+      font-size: 60px;
+      line-height: 1.22;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 34px 0 0;
+      max-width: 780px;
+      font-size: 30px;
+      line-height: 1.72;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    .seal-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 48px;
+    }
+
+    .seal {
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      background: var(--cinnabar);
+      color: #fff7ec;
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 700;
+      border: 5px double rgba(255, 247, 236, 0.72);
+    }
+
+    .seal-note {
+      color: var(--muted);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .content {
+      padding-top: 56px;
+      display: grid;
+      gap: 34px;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      gap: 28px;
+      padding: 38px 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .num {
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(155, 120, 47, 0.55);
+      background: rgba(255, 252, 244, 0.42);
+      color: var(--bronze);
+      font-family: "Noto Sans Mono CJK SC", "Source Han Mono SC", monospace;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--jade);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .tag::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--jade);
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      color: var(--ink);
+      font-size: 36px;
+      line-height: 1.38;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .body-copy {
+      position: relative;
+      margin: 0;
+      padding: 26px 30px 28px;
+      background: var(--panel);
+      border-left: 5px solid var(--cinnabar);
+      color: var(--ink-soft);
+      font-size: 24px;
+      line-height: 1.92;
+      font-weight: 300;
+      box-shadow: inset 0 0 0 1px rgba(155, 120, 47, 0.12);
+    }
+
+    .body-copy strong {
+      color: var(--cinnabar-deep);
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 2px solid rgba(91, 27, 24, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      color: var(--muted);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .footer strong {
+      color: var(--cinnabar-deep);
+      font-weight: 700;
+    }
+
+    @media print {
+      body { background: var(--paper); }
+      .poster {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="汉文化长海报">
+    <div class="inner">
+      <div class="topline">汉画像石观展思考长海报</div>
+
+      <header class="hero">
+        <div class="eyebrow">从身份、生活、工艺到信息时代的自我重建</div>
+        <h1>
+          <span class="title-primary">汉石照我</span>
+          <span class="title-secondary">在两千年前，看见精神的来处</span>
+        </h1>
+        <p class="subtitle">那些被现代生活遮住的古老底色，不在口号里，也不只在课本里，而在器物、画像、信仰与日常之间，重新照见我们是谁。</p>
+        <div class="seal-row">
+          <div class="seal">汉石<br>照我</div>
+          <div class="seal-note">五个问题，五条回路：从熟悉的身份出发，走向陌生的古代生活，再回到今天的身心、节奏与选择。</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <article class="section">
+          <div class="num">01</div>
+          <div>
+            <div class="tag">汉族身份</div>
+            <h2>熟悉与陌生，我才第一次真正“看见”了自己的来处</h2>
+            <p class="body-copy"><strong>【汉族身份】</strong>进馆前，你是否觉得“汉族”是一个太熟悉、太普通、甚至有些“土气”的标签？请描述一个具体的展品如何让你感到陌生（比如汉代人的生死观、他们对星象的痴迷）。这份“陌生感”如何反而让你意识到，自己血脉里的“汉族基因”并非简单的身份证登记，而是一种被现代生活掩盖的、古老的精神底色；</p>
+          </div>
+        </article>
+
+        <article class="section">
+          <div class="num">02</div>
+          <div>
+            <div class="tag">与古代生活链接</div>
+            <h2>原来“视死如生”是在教我们：把每一天都过成庆典</h2>
+            <p class="body-copy"><strong>【与古代生活链接】</strong>对比你现在的身体与精神状态与汉代人为了生存所需的体能，视死如生的精神信仰，这种对比让你对“汉文化”有了什么新的理解？传承不仅是背诗词，还得把身子骨练硬朗，把心胸练开阔；</p>
+          </div>
+        </article>
+
+        <article class="section">
+          <div class="num">03</div>
+          <div>
+            <div class="tag">历史觉醒</div>
+            <h2>汉代工匠用专注凿出的从容，恰恰是我们这个时代最缺的“精神镇静剂”</h2>
+            <p class="body-copy"><strong>【历史觉醒】</strong>我们刷短视频、听流行歌，脑子里充满了快节奏的“噪音”，但当你凝视一件2000年前的画像石，你是否产生了一种奇异的安静感？ 那一刻，你联想到自己当下的生活烦恼，眼睛发酸？喉咙发紧？还是不由自主地深呼吸了一口？汉代工匠一锤一錾刻下这块石头时的专注与虔诚，留下了如此从容的艺术，学习这种沉淀的精神；</p>
+          </div>
+        </article>
+
+        <article class="section">
+          <div class="num">04</div>
+          <div>
+            <div class="tag">传承实践</div>
+            <h2>真正的传承，是让千年前的烟火气住进今天的日子里</h2>
+            <p class="body-copy"><strong>【传承实践】</strong> 传承不是喊口号，也不是把汉服穿成奇装异服。面对古朴的汉画像石，你想要怎么传承这份千年文化，在“效率至上”的今天还有没有传统文化的出路？</p>
+          </div>
+        </article>
+
+        <article class="section">
+          <div class="num">05</div>
+          <div>
+            <div class="tag">进阶思辨</div>
+            <h2>反思“信息过载”，或许该向2000年前的生存智慧借一面镜子</h2>
+            <p class="body-copy"><strong>【进阶思辨】</strong>现代社会信息越来越多，AI工具也逐渐普遍，导致很多人比较焦虑或者躺平，而汉代人面对简单的生产工具，却创造了稳定的社会结构和绚烂的文化。反思你正在学的某个现代理论或社会现象（比如大数据、内卷、消费主义），思考汉代人在“资源匮乏”下的生存智慧，是否能成为我们应对“信息过载”的一剂解药？</p>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <div><strong>汉源博物馆</strong><br>文化观察 · 长海报</div>
+        <div>Copyright © 2026 by 汉源博物馆. All rights reserved.</div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

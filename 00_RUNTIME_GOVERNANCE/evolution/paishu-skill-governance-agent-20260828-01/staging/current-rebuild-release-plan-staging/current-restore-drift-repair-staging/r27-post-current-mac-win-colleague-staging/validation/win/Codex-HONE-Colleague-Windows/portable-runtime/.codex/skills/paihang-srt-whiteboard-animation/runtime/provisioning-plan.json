@@ -1,0 +1,47 @@
+{
+  "schema": "paihang-whiteboard-provisioning-plan/v1",
+  "plan_id": "whiteboard-external-cache-provision-v1",
+  "status": "waiting_approval",
+  "target": "caller-supplied external cache root outside every Skill tree",
+  "preconditions": [
+    "exact external cache root and platform are approved",
+    "source commit and both renderer hashes match",
+    "network package download is separately authorized",
+    "wheelhouse and environment paths do not exist",
+    "only binary wheels are accepted",
+    "wheel filename and SHA-256 are frozen before installation"
+  ],
+  "steps": [
+    "copy the two reviewed renderer files from fixed commit 696a7243 into the external source cache and verify hashes",
+    "download exact pinned wheels into a new temporary external wheelhouse without installing",
+    "record platform tag, wheel filenames, SHA-256 values and PyPI source URLs",
+    "create a new external virtual environment with venv --copies; never create it under the Skill",
+    "install only from the frozen wheelhouse with index access disabled and hashes required",
+    "verify imports cv2 and numpy, record package versions, and prove the environment contains zero symlinks",
+    "resolve ffmpeg, hash the binary and hash its version output",
+    "run renderer_adapter.py check and the offline unit suite",
+    "emit a complete paihang-whiteboard-runtime-receipt/v1; do not promote Portable or synchronize Live"
+  ],
+  "receipt_contract": {
+    "schema": "paihang-whiteboard-runtime-receipt/v1",
+    "lock_id": "whiteboard-py314-lock-v1",
+    "status": "complete",
+    "required_bindings": [
+      "exact renderer source hash map",
+      "current interpreter path, version and executable SHA-256",
+      "exact installed package versions plus frozen wheel SHA-256 values",
+      "ffmpeg resolved path, binary SHA-256 and version-output SHA-256"
+    ]
+  },
+  "forbidden": [
+    "pip install from an index during environment installation",
+    "source distributions",
+    "dependency upgrade",
+    "Skill-tree .venv or cache",
+    "symlink",
+    "overwrite",
+    "delete or cleanup",
+    "Portable, Live or Current mutation"
+  ],
+  "mutation_authority": false
+}

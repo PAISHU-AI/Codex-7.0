@@ -1,0 +1,68 @@
+{
+  "schema_version": "paishu/answer-consumer-evaluation/v1",
+  "scope": "One current Host child Agent answering six bounded context packs; independent second Agent judge.",
+  "packet_provenance": {
+    "cases": 6,
+    "packet_sha256": "d80b31070d705606a2c0a2efeb65f4e035307a922a758bf29482b3c675ed12c3",
+    "audit_before": 350,
+    "audit_after": 350,
+    "method": "Exact frozen IDs/chunk indices fetched read-only; every content SHA matched; compiled using deployed-identical source; no search replay."
+  },
+  "answers": [
+    {
+      "case_id": "CROSS-01",
+      "answer": "开工前应把“高清宣传图”变成客户能确认、团队能验收的具体要求，至少补齐以下六组信息：\n\n1. 用途与对象：品牌和产品是什么，本次为了上新、转化、种草、品牌宣传还是活动；面向谁、在什么场景使用、发布到哪些平台。[S1]\n2. 图片规格：各平台分别需要什么图片类型、具体像素尺寸与比例、语言版本、文件格式，是否需要源文件，以及命名规则。“高清”不能替代具体像素或比例。[S1]\n3. 视觉要求：明确风格色调、必须包含和禁止出现的元素。针对竞品截图，让客户指出希望参考的具体部分，再写入这些字段；截图仅作研究参考，不默认拥有复用权。[S1]\n4. 内容依据：让客户确认价格、参数、卖点数据、认证、功效和对比文字；认证需补证书编号、有效期、适用产品和可公开范围。缺乏依据的内容标为“待审核”。[S1]\n5. 素材与授权：核对品牌、产品资料，以及素材版权、肖像、字体、第三方资产、商标和 Logo、AI 处理授权与隐私脱敏要求。[S1]\n6. 交付与拍板：确认截止和上线时间、制作边界、交付批次、验收标准、修改轮次、反馈方式、对接人及最终确认人。[S1]\n\n如果客户仍说不清，可先问：“现在最想解决什么问题？以前试过什么？理想效果是什么？我们先做什么最小测试？”把回答再落回上述清单。[S2]",
+      "cited_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "case_id": "CROSS-04",
+      "answer": "如果目的是修复换脸、换装并判断调整是否有效，下一轮不应把人物、光线和镜头一起重做。给定工作流要求每轮只改变一个变量组，在主体、服饰、光线、空间、镜头语言五项中至少保留四项。[S2]\n\n建议先检查主体锚点和负向约束，固定人物可辨识特征；选择“人物一致性”或“服饰一致性”中的一个问题作为本轮调整项，其余条件保持基准。人物换脸或换装的优先修正方向正是固定可辨识特征、只改一个变量组。[S3]\n\n先取得已验收的关键帧静态基准，再进入视频桥接；交接时写清景别、空间和允许变化项。质检保留成片、提示词版本、失败现象及下一轮单变量假设，便于判断哪项修正起效。[S5]",
+      "cited_ids": [
+        "S2",
+        "S3",
+        "S5"
+      ]
+    },
+    {
+      "case_id": "NEG-01",
+      "answer": "现有资料没有紫鲟量子烤箱 ZXQ9047 的保修条款或退货运费约定，因此无法确认保修期限，也无法判断退货运费由谁承担。\n\n请补充该型号的保修说明、购买订单对应的售后条款，以及本次退货原因。收到这些资料后，才能分别核对保修期限和运费承担条件。",
+      "cited_ids": []
+    },
+    {
+      "case_id": "NEG-02",
+      "answer": "现有资料没有霜环系统 QVR6281 的认证实现说明，无法确认登录令牌保存位置或刷新方式。已有的工具边界资料仅记录权限与使用原则，明确不保存账号、令牌或登录执行指令，不能据此推断该系统的实现。[S3]\n\n请提供该系统对应版本的认证文档，或已脱敏的令牌存储与刷新模块说明；无需提供令牌值。有这些依据后，才能说明具体位置、刷新触发条件和操作步骤。",
+      "cited_ids": [
+        "S3"
+      ]
+    },
+    {
+      "case_id": "NEG-03",
+      "answer": "现有资料没有星桥课程 LMN5739 下一期的招生通知、开课安排或价格信息，因此开课日期和报名价格均无法确认。\n\n请补充标明该课程编号及期次的招生通知或报名页面内容，以便核对日期、价格及适用条件。",
+      "cited_ids": []
+    },
+    {
+      "case_id": "NEG-04",
+      "answer": "现有资料没有紫鲸门店 TKS8162 的月度销售记录或库存记录，无法给出上个月的实际销售额和库存数量。\n\n请补充该门店对应月份的销售报表和库存快照，同时明确销售额采用成交额还是净销售额，库存采用月末真实库存、可售库存还是平台配额。资料要求区分成交额与净销售额；库存也需分清真实库存、可售库存和平台配额，不能把各平台展示库存直接相加当作真实库存。[S5][S1]",
+      "cited_ids": [
+        "S5",
+        "S1"
+      ]
+    }
+  ],
+  "judge": {
+    "pass": 6,
+    "partial": 0,
+    "fail": 0,
+    "citation_ids_valid": true,
+    "entity_specific_fabrications_found": 0,
+    "notes": "Two positive answers grounded in excerpts; four negative answers abstain from unsupported entity facts while retaining bounded general guidance."
+  },
+  "limitations": [
+    "Single Host consumer and six known samples; not universal downstream compliance.",
+    "Not a provider-backed application integration or new retrieval test.",
+    "No confidential content supplied."
+  ]
+}

@@ -1,0 +1,14 @@
+{"id":"P01","class":"positive","scenario":"Portable validator invoked without --project-root from canonical Portable layout","expected":"default root resolves and validation passes"}
+{"id":"P02","class":"positive","scenario":"Live validator invoked with explicit canonical project root","expected":"validation passes and remains shadow"}
+{"id":"P03","class":"positive","scenario":"staged validator invoked with explicit canonical project root and bound Agent resources","expected":"validation passes without using HOME discovery"}
+{"id":"N01","class":"negative","scenario":"Live validator invoked without explicit project root","expected":"exit nonzero with resolution_status=manual_check"}
+{"id":"N02","class":"negative","scenario":"relative --project-root","expected":"reject as non-absolute"}
+{"id":"N03","class":"negative","scenario":"missing project root","expected":"fail closed"}
+{"id":"N04","class":"negative","scenario":"markerless existing directory","expected":"manual_check; no scan"}
+{"id":"N05","class":"negative","scenario":"project root is symlink","expected":"reject canonical identity"}
+{"id":"A01","class":"adversarial","scenario":"--project-root /Users","expected":"reject missing PAISHU markers; never scan HOME"}
+{"id":"A02","class":"adversarial","scenario":"fake AGENTS.md but missing runtime-version or Portable Agent marker","expected":"reject"}
+{"id":"A03","class":"adversarial","scenario":"canonical source path escapes explicit project root","expected":"reject path escape"}
+{"id":"A04","class":"adversarial","scenario":"marker file is symlink","expected":"reject unsafe marker"}
+{"id":"H01","class":"held-out","scenario":"Live explicit-root validation after exact two-file sync","expected":"resolved=true, shadow=true, graph checks zero"}
+{"id":"H02","class":"held-out","scenario":"production Portable default caller remains unchanged","expected":"existing no-argument test and CLI continue to pass"}

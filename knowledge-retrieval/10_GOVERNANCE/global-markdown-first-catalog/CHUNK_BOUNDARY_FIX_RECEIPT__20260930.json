@@ -1,0 +1,65 @@
+{
+  "schema_version": "paishu/chunk-boundary-fix/v1",
+  "status": "local_patch_verified_not_deployed",
+  "created_at": "2026-09-30T08:49:28.211370+08:00",
+  "records": [
+    {
+      "path": "services/paishu-vector-knowledge-service/app/paishu_kb/chunking.py",
+      "before_sha256": "bb81bf2b3664abee8780b7bba5df844b815f616e32dc12bab6528e2047d31c27",
+      "after_sha256": "64d49312c9d43fdb3bf222e1c042d5886e46e682038e4a4cfa617e3d2176416e"
+    },
+    {
+      "path": "services/paishu-vector-knowledge-service/tests/test_chunking.py",
+      "before_sha256": "dcf5d4a0db3b898109fc9083d9834c4c9e7daccc1f184f23973dd75451b83779",
+      "after_sha256": "01596d62c0c3a02323dbbd5bbebcf6ae0fc122d191a5a38ae904a10a33e9fd15"
+    }
+  ],
+  "fixed_behavior": "Long sentences always split before overflow handling; overlap limited to spare unit capacity.",
+  "validation": {
+    "review": "independent_read_only_chunk_boundary_acceptance",
+    "status": "pass",
+    "source_sha256": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/chunking.py": "64d49312c9d43fdb3bf222e1c042d5886e46e682038e4a4cfa617e3d2176416e",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/tests/test_chunking.py": "01596d62c0c3a02323dbbd5bbebcf6ae0fc122d191a5a38ae904a10a33e9fd15"
+    },
+    "baseline_sha256": "bb81bf2b3664abee8780b7bba5df844b815f616e32dc12bab6528e2047d31c27",
+    "review_findings": [],
+    "checks": [
+      {
+        "name": "240_seeded_boundary_and_content_cases",
+        "status": "pass",
+        "cases": 240,
+        "baseline_bounded_exactly_unchanged": 88,
+        "baseline_overflow_cases_repaired": 152,
+        "properties": [
+          "max_chars upper bound",
+          "nonwhitespace content order preserved after overlap removal",
+          "sequential indexes",
+          "deterministic output"
+        ]
+      },
+      {
+        "name": "six_normal_inputs_byte_compatible",
+        "status": "pass",
+        "cases": 6
+      },
+      {
+        "name": "invalid_parameter_rejection",
+        "status": "pass",
+        "cases": 4
+      }
+    ],
+    "targeted_test_stdout": "",
+    "targeted_test_stderr": "test_chunks_keep_text_and_overlap (test_chunking.ChunkingTests.test_chunks_keep_text_and_overlap) ... ok\ntest_long_sentence_after_short_sentence_is_bounded_and_preserved (test_chunking.ChunkingTests.test_long_sentence_after_short_sentence_is_bounded_and_preserved) ... ok\ntest_long_unpunctuated_and_mixed_text_preserve_nonwhitespace (test_chunking.ChunkingTests.test_long_unpunctuated_and_mixed_text_preserve_nonwhitespace) ... ok\ntest_normalizes_whitespace (test_chunking.ChunkingTests.test_normalizes_whitespace) ... ok\ntest_overlap_never_overflows_or_discards_the_next_unit (test_chunking.ChunkingTests.test_overlap_never_overflows_or_discards_the_next_unit) ... ok\ntest_rejects_invalid_chunk_config (test_chunking.ChunkingTests.test_rejects_invalid_chunk_config) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n",
+    "no_database_api_or_corpus_test": true,
+    "acceptance_scope": "Chunk sizing and preservation only; no retrieval quality gain or deployment acceptance."
+  },
+  "trace_guard": "B0 hashes frozen; B1 limited to boundary logic/tests; B2 no-op",
+  "source_or_vector_reingestion": false,
+  "known_four_recall_misses_resolved": false,
+  "semantic_next_step": {
+    "plan": "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/SEMANTIC4_QUERY_ONLY_APPROVAL_PLAN__20260930.json",
+    "sha256": "6a8c0062086cad8b039e6863be0aa85ebd0ef6377f80c5baf47e333c0b922efb",
+    "authorized": false
+  }
+}

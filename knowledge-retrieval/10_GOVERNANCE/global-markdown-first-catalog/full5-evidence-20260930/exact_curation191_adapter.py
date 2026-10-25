@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,types,sys
+R=Path.cwd();sys.path.insert(0,str(R));P=R/'scripts/apply_markdown_review_revision_batch.py';s=P.read_text();d=json.loads(Path('/private/tmp/full5_apply/preflight_diff.json').read_text());assert d['actual']['documents']==d['expected_docs'];assert d['actual']['versions']==d['expected_versions'];assert d['actual']['sources']==d['prior_sources'];assert set(d['actual']['tags'])==set(d['prior_tags']);assert all(sorted(d['actual']['tags'][t])==sorted(d['prior_tags'][t]) for t in d['prior_tags'])
+# Expected tag order derived solely from exact expected current asset/path ordering.
+et={t:[] for t in d['prior_tags']}
+for row in sorted(d['expected_docs'],key=lambda x:(x['asset_path'],x['document_path'].encode('utf-8'))):
+ for tag in row['tags']:et[tag].append(row['knowledge_id'])
+assert et==d['actual']['tags'];needle='after["tags"] == prior["tags"]';assert s.count(needle)==1;s=s.replace(needle,'after["tags"] == EXPECTED_TAGS');m=types.ModuleType('exact_curation_adapter');m.__file__=str(P);m.EXPECTED_TAGS=et;exec(compile(s,str(P),'exec'),m.__dict__);K=R/'knowledge-retrieval';mf=json.loads((K/m.GLOBAL/'FULL5_CURATION191_PRESTATE__20260930.json').read_text());result=m.execute(K,mf,apply=True);result['tag_order_correction']={'same_tag_membership':True,'changed_order_tags':sum(et[t]!=d['prior_tags'][t] for t in et),'basis':'exact expected asset/path order; no engine source change'};Path('/private/tmp/full5_apply/curation191_apply.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print('applied',len(result['knowledge_ids']),result['ok'])

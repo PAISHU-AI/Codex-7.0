@@ -1,0 +1,144 @@
+/*
+ * PAISHU document print adapter.
+ * Route: HTML design source -> local Chrome headless print -> PDF.
+ */
+
+@page {
+  size: A4;
+  margin: 20mm 22mm 18mm;
+  background: var(--doc-paper);
+}
+
+@page cover {
+  size: A4;
+  margin: 0;
+  background: var(--doc-cover-bg);
+}
+
+@page content {
+  size: A4;
+  margin: 20mm 22mm 18mm;
+  background: var(--doc-paper);
+  @top-left {
+    content: attr(data-doc-title);
+    color: #4f5a5a;
+    font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    font-size: 7.5pt;
+  }
+  @top-right {
+    content: "PAISHU";
+    color: #4f5a5a;
+    font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+  }
+  @bottom-right {
+    content: counter(page);
+    color: #6b7474;
+    font-size: 7.5pt;
+  }
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    color: var(--doc-ink) !important;
+    background: var(--doc-paper) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-document,
+  .doc-page,
+  .doc-cover,
+  .doc-card,
+  .doc-callout,
+  .doc-kpi,
+  .doc-table th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-page {
+    page: content;
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+    background: var(--doc-paper) !important;
+  }
+
+  .doc-cover {
+    page: cover;
+    box-sizing: border-box;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 28mm 24mm;
+    color: var(--doc-cover-ink) !important;
+    background:
+      radial-gradient(circle at 18% 14%, color-mix(in srgb, var(--doc-accent) 18%, transparent), transparent 28%),
+      linear-gradient(135deg, var(--doc-cover-bg), color-mix(in srgb, var(--doc-cover-bg) 78%, var(--doc-accent) 22%)) !important;
+  }
+
+  .doc-flow {
+    page: content;
+    padding: 0;
+  }
+
+  .doc-section {
+    break-inside: auto;
+    page-break-inside: auto;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .doc-card,
+  .doc-callout,
+  .doc-kpi,
+  .doc-table tr,
+  figure,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  .doc-section-title,
+  .doc-card-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    color: var(--doc-accent-2) !important;
+    text-decoration-thickness: .06em;
+  }
+
+  .doc-grid {
+    gap: 10pt;
+  }
+
+  .doc-card,
+  .doc-callout,
+  .doc-kpi {
+    background: color-mix(in srgb, var(--doc-card) 94%, #ffffff) !important;
+    border-color: var(--doc-line) !important;
+  }
+
+  .doc-table th {
+    background: color-mix(in srgb, var(--doc-card-2) 88%, #ffffff) !important;
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/negative-control-receipt-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "review_round": 2,
+  "generated_at": "2026-08-27T11:37:20Z",
+  "owner": "paishu-cqo-agent",
+  "verdict": "reject",
+  "circuit_breaker": true,
+  "blocks_portable_plan": true,
+  "mutation_authority": false,
+  "candidate_tree_integrity": {
+    "09-testing": "pass",
+    "40-qa-pro": "pass",
+    "inventory_match": true
+  },
+  "critical_contamination_controls": {
+    "node_runtime_files_dependencies_package_json_npm_imports_js_modules": {"status": "pass", "hits": []},
+    "education_domain_terms_or_contracts": {"status": "pass", "hits": []},
+    "project_service_copy": {"status": "pass", "candidate_file_count": 7, "compared_service_tree_file_count": 43, "exact_file_sha256_overlap": []},
+    "absolute_project_or_service_paths": {"status": "pass", "hits": []},
+    "hard_dependency_or_name_paishu_neutral_capability_runtime": {"status": "pass", "hits": []},
+    "provider_adapter_schema_or_endpoint": {"status": "pass", "hits": []},
+    "generic_optional_host_optimization": {"status": "not_present", "named_service_dependency": false},
+    "deterministic_standalone_local_fallback": {"status": "fail", "reason": "unrelated nonempty graph can bypass fallback mode when direct catalog coverage exists"}
+  },
+  "execution_surface_controls": {
+    "python_ast_parse": "pass",
+    "standard_library_imports": ["__future__", "argparse", "collections", "hashlib", "json", "pathlib", "re", "sys", "typing"],
+    "process_execution_calls": [],
+    "shell_evaluation_calls": [],
+    "network_calls": [],
+    "provider_calls": [],
+    "credential_reads": [],
+    "commands_remain_inert_token_arrays": "pass",
+    "optional_llm_model_runs": 0,
+    "fabricated_model_results": 0
+  },
+  "negative_probes": [
+    {"id": "NEG-R2-EXACT-HASH-BINDING", "expected": "three-way equality", "actual": "three-way equality", "status": "pass"},
+    {"id": "NEG-R2-ASSERTION-UNSAFE-RETRY", "expected": "reject", "actual": "rejected semantic mismatch", "status": "pass"},
+    {"id": "NEG-R2-OPEN-SCOPE", "expected": "reject unexpected nested property", "actual": "accepted valid=true", "status": "fail"},
+    {"id": "NEG-R2-OPEN-MODEL-EVALUATION", "expected": "reject unconstrained nested objects/results", "actual": "accepted valid=true", "status": "fail"},
+    {"id": "NEG-R2-UNRELATED-GRAPH-DIRECT-COVER", "expected": "absent_graph_fallback", "actual": "dependency_graph", "status": "fail"},
+    {"id": "NEG-R2-SHELL-LIKE-TOKEN", "expected": "remain inert data", "actual": "remained inert data", "status": "pass"}
+  ],
+  "summary": {
+    "hard_contamination_hits": 0,
+    "provider_invocation_count": 0,
+    "command_execution_count": 0,
+    "negative_probe_failures": 3,
+    "final_status": "reject",
+    "circuit_breaker": true
+  }
+}

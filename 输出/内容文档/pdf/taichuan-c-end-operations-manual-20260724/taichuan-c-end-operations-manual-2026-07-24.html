@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太川C端运营执行标准手册</title>
+  <style>
+    :root{--paper:#f4f0e8;--ink:#1c1a17;--ink2:#4a453d;--ink3:#6b645b;--wine:#6b1f2a;--cover-wine:#541622;--gold:#a8842c;--gold2:#c4a04a;--line:#d8d0c0;--card:#fbf9f4;--green:#4a7c59;--amber:#b8862f;--red:#a83246;--blue:#4a6b7c}
+    @page{size:A4;margin:0;background:var(--paper)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","STHeiti",sans-serif;font-size:9pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .page{width:210mm;height:297mm;padding:18mm 20mm 16mm;page-break-after:always;position:relative;background:var(--paper);overflow:hidden}
+    .page:last-child{page-break-after:auto}
+    .cover{padding:24mm 22mm 18mm;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),linear-gradient(90deg,var(--cover-wine),#48111d 62%,#35101a);color:white;display:flex;flex-direction:column;justify-content:space-between}
+    .cover:after{content:"";position:absolute;left:22mm;right:22mm;bottom:42mm;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+    .eyebrow{color:var(--gold2);letter-spacing:.14em;font-size:8.4pt;font-weight:700}
+    h1,h2,h3{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","Songti TC",serif;margin:0;letter-spacing:0}
+    h1{font-size:31pt;line-height:1.13;max-width:150mm;margin-top:30mm;font-weight:900}
+    .cover-sub{width:138mm;margin-top:9mm;color:rgba(255,255,255,.84);font-size:11pt;line-height:1.65}
+    .cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:8mm;color:rgba(255,255,255,.76);font-size:8.3pt}
+    .cover-meta strong{display:block;color:white;font-size:10.6pt;margin-bottom:1mm}
+    .header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:3mm;margin-bottom:8mm;color:var(--ink2);font-size:7.6pt}
+    .header b{color:var(--wine)}
+    .footer{position:absolute;left:20mm;right:20mm;bottom:7mm;display:flex;justify-content:space-between;color:var(--ink3);font-size:7.2pt;border-top:1px solid var(--line);padding-top:2.3mm}
+    .code{color:var(--gold);font-size:8.3pt;font-weight:700;letter-spacing:.13em;margin-bottom:2mm}
+    h2{color:var(--wine);font-size:18pt;line-height:1.22;margin-bottom:5mm}
+    h3{color:var(--ink);font-size:12pt;line-height:1.25;margin:5mm 0 2mm}
+    p{margin:0 0 2.6mm;color:var(--ink2)}
+    .lead{background:var(--card);border-left:4px solid var(--wine);padding:4mm 5mm;color:var(--ink);font-size:10.8pt;line-height:1.6;margin-bottom:5mm}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4.2mm}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.8mm}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+    .card{background:var(--card);border:1px solid var(--line);padding:4mm;break-inside:avoid}
+    .card .label{color:var(--gold);font-size:7pt;letter-spacing:.12em;font-weight:700;margin-bottom:1mm}
+    .card strong{display:block;color:var(--ink);font-size:10.7pt;line-height:1.32;margin-bottom:1.2mm}
+    .card p{font-size:8.25pt;margin:0;color:var(--ink2)}
+    table{width:100%;border-collapse:collapse;margin:3.2mm 0 4.8mm;background:var(--card);font-size:7.75pt}
+    th{background:#eadfc9;color:var(--wine);font-weight:700;text-align:left}
+    th,td{border:1px solid var(--line);padding:1.8mm 2.2mm;vertical-align:top}
+    td{color:var(--ink2)}
+    .ok{border-left:4px solid var(--green)}.warn{border-left:4px solid var(--amber)}.risk{border-left:4px solid var(--red)}.blue{border-left:4px solid var(--blue)}
+    .step{display:grid;grid-template-columns:23mm 1fr;gap:3.5mm;margin-bottom:3.5mm}
+    .step .no{background:var(--wine);color:white;padding:2.6mm 2mm;text-align:center;font-weight:700}
+    .step .body{background:var(--card);border-left:3px solid var(--gold);padding:2.8mm 3.5mm}
+    .check li{margin-bottom:1.6mm;color:var(--ink2)}
+    .mini{font-size:7.4pt;color:var(--ink3)}
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <div class="eyebrow">TAICHUAN C-END OPERATIONS MANUAL</div>
+      <h1>太川 C 端运营执行标准手册</h1>
+      <div class="cover-sub">面向自在家 C 端业务的一线运营 SOP：社区启动、用户转化、套餐销售、安装履约、售后工单、平台订阅、数据复盘与异常处理。</div>
+    </div>
+    <div class="cover-meta">
+      <div><strong>适用对象</strong>C端运营 / 社区运营 / 销售 / 安装 / 售后 / 平台</div>
+      <div><strong>文件性质</strong>执行标准手册 / SOP</div>
+      <div><strong>生成日期</strong>2026-07-24</div>
+      <div><strong>名称口径</strong>正文统一简称“自在家”</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 01</b></div>
+    <div class="code">// 01 EXECUTION PRINCIPLES</div>
+    <h2>这份手册只解决一件事：让 C 端业务能被标准化执行。</h2>
+    <div class="lead">太川 C 端运营必须坚持“社区入口优先、轻改套装优先、服务闭环优先、数据复盘优先”。所有团队不得把 C 端简单做成硬件零售，也不得绕过安装、售后、云服务和复购闭环。</div>
+    <div class="grid2">
+      <div class="card ok"><div class="label">RULE 01</div><strong>先社区，后公域。</strong><p>优先从太川已交付社区、物业合作社区和本地服务网络获取第一批家庭用户。</p></div>
+      <div class="card ok"><div class="label">RULE 02</div><strong>先轻改，后全屋。</strong><p>第一阶段主推家庭安防、老人儿童看护和轻智能改造，不做重装修大包。</p></div>
+      <div class="card ok"><div class="label">RULE 03</div><strong>先闭环，后扩张。</strong><p>触达、成交、安装、培训、售后、续费跑通前，不做大规模铺货。</p></div>
+      <div class="card ok"><div class="label">RULE 04</div><strong>先数据，后判断。</strong><p>每个社区必须沉淀触达率、线索率、成交率、工单率、续费率。</p></div>
+    </div>
+    <h3>名称口径</h3>
+    <p>本手册中，子公司业务板块统一简称“自在家”。对外运营文件统一使用该简称，不展开工商主体全称。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 02</b></div>
+    <div class="code">// 02 OPERATING FLOW</div>
+    <h2>标准流程：从社区筛选到复购续费，必须闭环。</h2>
+    <div class="step"><div class="no">01</div><div class="body"><strong>社区筛选</strong><p>评估户数、入住率、物业配合、太川设备基础、老人儿童家庭占比和安装条件。</p></div></div>
+    <div class="step"><div class="no">02</div><div class="body"><strong>物业共识</strong><p>确认推广窗口、通知渠道、现场点位、服务商进场、活动安全和收益分配。</p></div></div>
+    <div class="step"><div class="no">03</div><div class="body"><strong>用户触达</strong><p>通过物业通知、业主群、海报、门岗展示、样板体验和家庭安全问诊触达用户。</p></div></div>
+    <div class="step"><div class="no">04</div><div class="body"><strong>套餐成交</strong><p>销售顾问根据家庭场景推荐套餐，用户通过小程序下单并预约安装。</p></div></div>
+    <div class="step"><div class="no">05</div><div class="body"><strong>安装履约</strong><p>服务商完成上门问诊、安装、调试、用户培训和交付确认。</p></div></div>
+    <div class="step"><div class="no">06</div><div class="body"><strong>服务复购</strong><p>客服和平台运营跟进工单、云服务开通、年度续费、耗材增购和家庭加装。</p></div></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 03</b></div>
+    <div class="code">// 03 ROLE OWNERSHIP</div>
+    <h2>岗位边界必须清楚，不能所有人都只盯成交。</h2>
+    <table>
+      <tr><th>岗位</th><th>核心职责</th><th>必须交付</th><th>核心KPI</th></tr>
+      <tr><td>C端运营负责人</td><td>目标、节奏、预算、复盘、跨部门协调</td><td>周计划、月复盘、经营看板</td><td>成交额、毛利、续费、复购</td></tr>
+      <tr><td>社区运营</td><td>社区准入、物业沟通、活动执行</td><td>社区档案、活动排期、触达数据</td><td>触达率、线索率、活动到场率</td></tr>
+      <tr><td>销售顾问</td><td>需求问诊、套餐推荐、下单转化</td><td>问诊记录、订单、异议记录</td><td>成交率、客单价、退款率</td></tr>
+      <tr><td>安装服务商</td><td>上门勘测、安装调试、用户培训</td><td>安装单、交付确认、问题照片</td><td>一次安装成功率、工单率</td></tr>
+      <tr><td>售后客服</td><td>工单接收、派单、跟进、回访</td><td>工单台账、回访记录</td><td>响应时长、关闭率、满意度</td></tr>
+      <tr><td>平台运营</td><td>小程序、云服务、续费、增购</td><td>开通表、续费表、增购表</td><td>云服务开通率、续费率</td></tr>
+    </table>
+    <div class="lead">任何订单必须能追溯到“社区-线索-顾问-安装-售后-续费”六个责任点。缺任何一个环节，订单不得计入标准闭环样本。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 04</b></div>
+    <div class="code">// 04 COMMUNITY ENTRY STANDARD</div>
+    <h2>社区启动前必须过准入评估，不合格不进场。</h2>
+    <table>
+      <tr><th>评估项</th><th>合格标准</th><th>证据材料</th><th>责任人</th></tr>
+      <tr><td>户数和入住率</td><td>户数足够，入住率可支撑活动转化</td><td>物业数据或现场估算表</td><td>社区运营</td></tr>
+      <tr><td>物业配合度</td><td>愿意发通知、开放场地、协助业主沟通</td><td>物业确认表</td><td>社区运营</td></tr>
+      <tr><td>用户结构</td><td>存在老人、儿童、旧改或家庭安防需求</td><td>用户画像记录</td><td>销售顾问</td></tr>
+      <tr><td>安装条件</td><td>网络、电源、门体、墙体基本可安装</td><td>服务商勘测表</td><td>安装服务商</td></tr>
+      <tr><td>投诉风险</td><td>活动不扰民，价格和售后口径清晰</td><td>活动方案和话术</td><td>C端运营负责人</td></tr>
+    </table>
+    <h3>禁止进入</h3>
+    <div class="grid2">
+      <div class="card risk"><strong>物业不配合</strong><p>无法发通知、无法进场、无法协调售后，不启动。</p></div>
+      <div class="card risk"><strong>安装条件不明</strong><p>未做勘测就推广高施工产品，不启动。</p></div>
+      <div class="card risk"><strong>价格口径不清</strong><p>硬件、安装、云服务、售后权益没分清，不启动。</p></div>
+      <div class="card risk"><strong>服务商未认证</strong><p>没有培训、没有工单闭环、没有响应时限，不启动。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 05</b></div>
+    <div class="code">// 05 LAUNCH MATERIALS</div>
+    <h2>社区启动物料必须统一，不能现场临时发挥。</h2>
+    <div class="grid3">
+      <div class="card"><div class="label">M01</div><strong>社区通知模板</strong><p>说明活动时间、地点、服务内容、预约方式和售后承诺。</p></div>
+      <div class="card"><div class="label">M02</div><strong>套餐一页纸</strong><p>每个套餐只讲适用家庭、包含设备、安装权益和云服务。</p></div>
+      <div class="card"><div class="label">M03</div><strong>现场演示清单</strong><p>门铃、门磁、烟感、水浸、求救器、中控屏逐项演示。</p></div>
+      <div class="card"><div class="label">M04</div><strong>问诊表</strong><p>记录家庭成员、老人儿童、门体、网络、预算和安装时间。</p></div>
+      <div class="card"><div class="label">M05</div><strong>安装SOP卡</strong><p>上门前、上门中、交付后每一步都有检查项。</p></div>
+      <div class="card"><div class="label">M06</div><strong>售后权益卡</strong><p>写清响应时限、工单入口、保修范围和云服务权益。</p></div>
+    </div>
+    <h3>现场标准</h3>
+    <table>
+      <tr><th>场景</th><th>标准动作</th><th>验收</th></tr>
+      <tr><td>门岗/大堂</td><td>放置易懂海报和预约二维码</td><td>二维码可扫，咨询路径清晰</td></tr>
+      <tr><td>样板演示</td><td>真实演示报警、提醒、门铃通话</td><td>用户能看到手机提醒</td></tr>
+      <tr><td>业主群</td><td>统一文案发送，不刷屏</td><td>物业确认后发布</td></tr>
+      <tr><td>成交现场</td><td>顾问必须说明安装和售后</td><td>用户签收权益说明</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 06</b></div>
+    <div class="code">// 06 PRODUCT PACKAGE STANDARD</div>
+    <h2>产品按家庭场景包销售，不允许散点式推销。</h2>
+    <table>
+      <tr><th>套餐</th><th>适用用户</th><th>核心构成</th><th>销售重点</th></tr>
+      <tr><td>家庭安防入门包</td><td>普通家庭、快递访客频繁家庭</td><td>AI可视门铃、门磁、烟感/燃气/水浸、云提醒</td><td>不在家也知道门口和家里异常</td></tr>
+      <tr><td>老人儿童看护包</td><td>老人独居、儿童独自在家</td><td>紧急呼叫、出入提醒、活动感知、家属通知</td><td>让家人及时知道异常</td></tr>
+      <tr><td>智慧家庭轻改包</td><td>新房、旧房轻改用户</td><td>中控屏、照明、窗帘、空调/暖通联动</td><td>少施工、快交付、够实用</td></tr>
+      <tr><td>社区家庭服务包</td><td>物业合作社区业主</td><td>物业入口、报修、通知、设备运维、增购商城</td><td>把社区服务和家庭安全接起来</td></tr>
+    </table>
+    <div class="lead">销售顾问不得只报设备名。每次推荐必须包含“适用家庭 - 解决问题 - 包含设备 - 安装方式 - 云服务 - 售后权益”。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 07</b></div>
+    <div class="code">// 07 SALES CONSULTATION SOP</div>
+    <h2>销售问诊先问家庭场景，再推荐套餐。</h2>
+    <div class="step"><div class="no">问1</div><div class="body"><strong>家里谁住？</strong><p>是否有老人、儿童、独居、宠物、租住或新装修场景。</p></div></div>
+    <div class="step"><div class="no">问2</div><div class="body"><strong>最担心什么？</strong><p>门口陌生人、老人求助、燃气烟感、水浸、孩子独自在家、夜间安全。</p></div></div>
+    <div class="step"><div class="no">问3</div><div class="body"><strong>家里能不能装？</strong><p>门体、网络、电源、墙体、是否接受布线、是否需要免布线方案。</p></div></div>
+    <div class="step"><div class="no">问4</div><div class="body"><strong>谁接收提醒？</strong><p>本人、配偶、子女、老人家属、物业或紧急联系人。</p></div></div>
+    <div class="step"><div class="no">问5</div><div class="body"><strong>什么时候安装？</strong><p>确认上门时间、联系人、地址、停车/入户条件。</p></div></div>
+    <h3>推荐标准</h3>
+    <table>
+      <tr><th>用户答案</th><th>优先推荐</th><th>禁止做法</th></tr>
+      <tr><td>担心门口安全</td><td>家庭安防入门包</td><td>直接推高价全屋包</td></tr>
+      <tr><td>家有老人</td><td>老人儿童看护包</td><td>只卖单个门铃</td></tr>
+      <tr><td>想少施工</td><td>轻改免布线方案</td><td>承诺无法实现的安装效果</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 08</b></div>
+    <div class="code">// 08 ORDER STANDARD</div>
+    <h2>下单必须同时锁定产品、安装、权益和时间。</h2>
+    <table>
+      <tr><th>订单字段</th><th>填写标准</th><th>缺失处理</th></tr>
+      <tr><td>用户信息</td><td>姓名、电话、社区、楼栋、门牌、紧急联系人</td><td>不得派单</td></tr>
+      <tr><td>套餐信息</td><td>套餐名、设备清单、数量、云服务权益、延保权益</td><td>退回销售补齐</td></tr>
+      <tr><td>安装信息</td><td>预约时间、门体/墙体/网络/电源条件、是否免布线</td><td>转安装预审</td></tr>
+      <tr><td>付款信息</td><td>硬件、安装、云服务、优惠、实付金额</td><td>财务不确认收入</td></tr>
+      <tr><td>售后承诺</td><td>保修范围、响应时限、工单入口</td><td>不得完成交付确认</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="card warn"><strong>订单审核</strong><p>平台运营每日两次审核新订单：12:00 前、18:00 前。异常订单必须当天退回。</p></div>
+      <div class="card warn"><strong>派单标准</strong><p>订单信息完整、用户已付款或符合授信规则、安装条件明确后，才可派给服务商。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 09</b></div>
+    <div class="code">// 09 INSTALLATION SOP</div>
+    <h2>安装不是施工动作，是用户体验交付。</h2>
+    <table>
+      <tr><th>阶段</th><th>标准动作</th><th>必须留痕</th></tr>
+      <tr><td>上门前</td><td>电话确认时间、地址、设备、网络、电源、联系人</td><td>确认记录</td></tr>
+      <tr><td>到场</td><td>出示身份，复核安装位置和用户需求</td><td>现场照片</td></tr>
+      <tr><td>安装</td><td>按设备清单安装，布线整洁，避免破坏墙体</td><td>设备照片</td></tr>
+      <tr><td>调试</td><td>联网、账号绑定、提醒测试、权限测试</td><td>测试截图</td></tr>
+      <tr><td>培训</td><td>教会用户查看提醒、处理报警、提交售后</td><td>培训确认</td></tr>
+      <tr><td>交付</td><td>用户确认设备可用、权益清楚、售后入口清楚</td><td>交付签收</td></tr>
+    </table>
+    <h3>一次安装成功标准</h3>
+    <ul class="check">
+      <li>设备全部通电并稳定联网。</li>
+      <li>用户和家庭成员账号绑定成功。</li>
+      <li>门铃、传感器、呼叫器等关键事件能触发提醒。</li>
+      <li>用户知道在哪里查看提醒、报修、续费和增购。</li>
+      <li>安装后 7 日内无因安装质量导致的二次上门。</li>
+    </ul>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 10</b></div>
+    <div class="code">// 10 AFTER-SALES SOP</div>
+    <h2>售后工单必须有时限、责任人和关闭标准。</h2>
+    <table>
+      <tr><th>问题等级</th><th>定义</th><th>响应时限</th><th>处理标准</th></tr>
+      <tr><td>P1 安全类</td><td>燃气、烟感、水浸、求救器异常或失效</td><td>30分钟内响应</td><td>优先远程排查，必要时当天上门</td></tr>
+      <tr><td>P2 核心设备</td><td>门铃、门磁、中控屏、联网失效</td><td>2小时内响应</td><td>24小时内给出解决方案</td></tr>
+      <tr><td>P3 使用咨询</td><td>账号、权限、提醒设置、续费问题</td><td>4小时内响应</td><td>远程指导关闭</td></tr>
+      <tr><td>P4 投诉建议</td><td>价格、体验、服务态度、活动投诉</td><td>当天响应</td><td>客服记录，运营复盘</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="card risk"><strong>禁止关闭</strong><p>用户未确认、问题未解决、责任未明确、无处理记录的工单不得关闭。</p></div>
+      <div class="card ok"><strong>必须回访</strong><p>P1/P2 工单关闭后 24 小时内回访；出现二次投诉必须升级运营负责人。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>10</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 11</b></div>
+    <div class="code">// 11 CLOUD SERVICE SOP</div>
+    <h2>云服务开通必须变成交付动作，而不是售后补救。</h2>
+    <table>
+      <tr><th>动作</th><th>执行标准</th><th>责任人</th></tr>
+      <tr><td>账号创建</td><td>安装现场完成主账号创建和家庭成员绑定</td><td>安装服务商</td></tr>
+      <tr><td>事件提醒</td><td>门铃、门磁、烟感、燃气、水浸、求救器逐项测试</td><td>安装服务商</td></tr>
+      <tr><td>权益说明</td><td>讲清免费期、年费权益、续费时间、过期影响</td><td>销售顾问</td></tr>
+      <tr><td>续费提醒</td><td>到期前30天、7天、1天触达用户</td><td>平台运营</td></tr>
+      <tr><td>增购推荐</td><td>基于用户设备和家庭场景推荐加购</td><td>平台运营</td></tr>
+    </table>
+    <div class="lead">云服务的价值要落在三句话：异常能提醒，家人能收到，售后能找到。不能把云服务讲成抽象平台能力。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>11</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 12</b></div>
+    <div class="code">// 12 PRIVATE TRAFFIC SOP</div>
+    <h2>私域运营只做三件事：提醒、答疑、复购。</h2>
+    <div class="grid3">
+      <div class="card blue"><div class="label">CONTENT 01</div><strong>家庭安全提醒</strong><p>燃气、烟感、水浸、门口陌生人、老人求助等场景教育。</p></div>
+      <div class="card blue"><div class="label">CONTENT 02</div><strong>使用答疑</strong><p>账号绑定、提醒设置、误报处理、售后入口。</p></div>
+      <div class="card blue"><div class="label">CONTENT 03</div><strong>复购增购</strong><p>根据已购设备推荐门磁、传感器、云服务和延保。</p></div>
+    </div>
+    <h3>业主群发布规范</h3>
+    <table>
+      <tr><th>类型</th><th>频率</th><th>禁止</th></tr>
+      <tr><td>活动通知</td><td>活动前3天、前1天、当天各一次</td><td>连续刷屏</td></tr>
+      <tr><td>安全科普</td><td>每周1-2次</td><td>恐吓式营销</td></tr>
+      <tr><td>售后提醒</td><td>按需发布</td><td>公开用户隐私</td></tr>
+      <tr><td>促销信息</td><td>每次活动不超过2次</td><td>夸大承诺</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>12</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 13</b></div>
+    <div class="code">// 13 PROPERTY COOPERATION</div>
+    <h2>物业合作要有边界，不能把责任说不清。</h2>
+    <table>
+      <tr><th>事项</th><th>太川/自在家责任</th><th>物业责任</th><th>边界</th></tr>
+      <tr><td>活动通知</td><td>提供文案、物料、二维码</td><td>审核后发布</td><td>不得未经物业发布</td></tr>
+      <tr><td>现场活动</td><td>人员、设备、演示、成交</td><td>场地和秩序协助</td><td>安全责任明确</td></tr>
+      <tr><td>安装入户</td><td>服务商履约</td><td>协助门禁和入场</td><td>用户同意后入户</td></tr>
+      <tr><td>售后处理</td><td>工单处理和回访</td><td>协助联系用户</td><td>不得把售后转嫁物业</td></tr>
+      <tr><td>收益分配</td><td>按合作政策结算</td><td>按协议执行</td><td>不得口头承诺</td></tr>
+    </table>
+    <div class="lead">物业是触达和信任入口，不是售后替代方。所有用户承诺必须由太川/自在家体系承担并留痕。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>13</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 14</b></div>
+    <div class="code">// 14 SERVICE PROVIDER MANAGEMENT</div>
+    <h2>服务商没有认证，不得承接 C 端家庭订单。</h2>
+    <table>
+      <tr><th>认证项</th><th>通过标准</th><th>复核频率</th></tr>
+      <tr><td>产品培训</td><td>会安装、会调试、会教用户使用</td><td>每季度</td></tr>
+      <tr><td>服务规范</td><td>着装、话术、入户礼仪、隐私规则合格</td><td>每季度</td></tr>
+      <tr><td>工单系统</td><td>会接单、反馈、上传照片、关闭工单</td><td>每月</td></tr>
+      <tr><td>质量指标</td><td>一次安装成功率、7日工单率达标</td><td>每月</td></tr>
+      <tr><td>投诉记录</td><td>无重大服务投诉和隐私违规</td><td>实时</td></tr>
+    </table>
+    <h3>退出标准</h3>
+    <ul class="check">
+      <li>连续两月一次安装成功率不达标。</li>
+      <li>出现重大服务态度、入户安全或隐私投诉。</li>
+      <li>私下收费、乱承诺、截留用户订单。</li>
+      <li>拒绝使用统一工单和交付确认流程。</li>
+    </ul>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>14</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 15</b></div>
+    <div class="code">// 15 DATA DASHBOARD</div>
+    <h2>每周复盘只看真实漏斗，不看热闹动作。</h2>
+    <table>
+      <tr><th>模块</th><th>指标</th><th>计算口径</th><th>复盘频率</th></tr>
+      <tr><td>触达</td><td>社区触达率</td><td>有效触达户数 / 社区总户数</td><td>每周</td></tr>
+      <tr><td>线索</td><td>线索率</td><td>咨询户数 / 有效触达户数</td><td>每周</td></tr>
+      <tr><td>成交</td><td>成交率</td><td>成交户数 / 咨询户数</td><td>每周</td></tr>
+      <tr><td>履约</td><td>一次安装成功率</td><td>一次完成订单 / 安装订单</td><td>每周</td></tr>
+      <tr><td>售后</td><td>7日工单率</td><td>安装后7日工单 / 安装订单</td><td>每周</td></tr>
+      <tr><td>留存</td><td>云服务开通率</td><td>开通云服务用户 / 成交用户</td><td>每周</td></tr>
+      <tr><td>复购</td><td>增购率和续费率</td><td>增购/续费用户 / 已购用户</td><td>每月</td></tr>
+    </table>
+    <div class="lead">日报记录动作，周报判断问题，月报决定是否复制。没有数据闭环的社区活动，不得进入规模化复制名单。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>15</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 16</b></div>
+    <div class="code">// 16 REPORTING CADENCE</div>
+    <h2>日报、周报、月报各有用途，不能混写。</h2>
+    <table>
+      <tr><th>报告</th><th>提交人</th><th>内容</th><th>截止时间</th></tr>
+      <tr><td>社区日报</td><td>社区运营</td><td>触达、咨询、成交、活动问题、物业反馈</td><td>每日20:00</td></tr>
+      <tr><td>销售日报</td><td>销售顾问</td><td>线索、问诊、报价、成交、异议、退款风险</td><td>每日20:00</td></tr>
+      <tr><td>安装日报</td><td>服务商</td><td>预约、上门、完成、失败原因、工单风险</td><td>每日21:00</td></tr>
+      <tr><td>售后日报</td><td>客服</td><td>新增工单、超时工单、投诉、回访</td><td>每日21:00</td></tr>
+      <tr><td>经营周报</td><td>C端运营负责人</td><td>漏斗数据、问题社区、服务质量、下周计划</td><td>每周一12:00</td></tr>
+      <tr><td>经营月报</td><td>C端负责人</td><td>收入、毛利、复购、续费、复制建议</td><td>每月5日前</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>16</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 17</b></div>
+    <div class="code">// 17 RISK AND COMPLIANCE</div>
+    <h2>C 端运营不能用模糊承诺换成交。</h2>
+    <div class="grid2">
+      <div class="card risk"><strong>隐私边界</strong><p>不得公开用户门牌、家庭成员、视频画面、报警记录和联系方式。</p></div>
+      <div class="card risk"><strong>安全承诺</strong><p>不得承诺“绝对安全”“一定防盗”“100%无误报”。</p></div>
+      <div class="card risk"><strong>价格边界</strong><p>不得私下改价、私收安装费、口头承诺免费续费。</p></div>
+      <div class="card risk"><strong>售后边界</strong><p>不得把硬件故障、安装问题和云服务问题推给物业。</p></div>
+    </div>
+    <h3>必须明示</h3>
+    <table>
+      <tr><th>事项</th><th>明示内容</th></tr>
+      <tr><td>云服务</td><td>免费期、收费期、续费方式、到期影响</td></tr>
+      <tr><td>安装</td><td>是否需要布线、是否可能二次上门、特殊墙体费用</td></tr>
+      <tr><td>售后</td><td>保修范围、响应时限、非保修范围</td></tr>
+      <tr><td>数据</td><td>提醒、录像、家庭成员权限的使用边界</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>17</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 18</b></div>
+    <div class="code">// 18 STANDARD SCRIPTS</div>
+    <h2>统一话术：少讲参数，多讲家庭场景。</h2>
+    <table>
+      <tr><th>场景</th><th>推荐话术</th></tr>
+      <tr><td>门口安全</td><td>这套不是单纯换门铃，而是让您不在家时也能知道谁来过、有没有异常。</td></tr>
+      <tr><td>老人看护</td><td>重点不是监控老人，而是老人遇到事能及时通知到家人。</td></tr>
+      <tr><td>燃气烟感</td><td>这些设备解决的是“异常能不能第一时间被知道”的问题。</td></tr>
+      <tr><td>轻智能改造</td><td>我们先做少施工、快安装、能马上用的部分，不建议一开始做复杂大改。</td></tr>
+      <tr><td>云服务</td><td>云服务的价值是提醒、权限、售后和家人通知，不是单纯多一个App。</td></tr>
+      <tr><td>价格异议</td><td>您看的不是单个设备价，而是设备、安装、调试、培训和售后服务的完整交付。</td></tr>
+    </table>
+    <div class="lead">禁止用恐吓、夸大、绝对化安全承诺推动成交。所有话术必须能被产品能力、安装能力和售后能力支撑。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>18</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 19</b></div>
+    <div class="code">// 19 DAILY CHECKLIST</div>
+    <h2>一线每日检查表。</h2>
+    <table>
+      <tr><th>角色</th><th>每日必查</th><th>异常上报</th></tr>
+      <tr><td>社区运营</td><td>物业通知是否发出、现场物料是否齐全、活动数据是否记录</td><td>物业投诉、触达低于预期</td></tr>
+      <tr><td>销售顾问</td><td>线索是否回访、问诊是否完整、订单是否规范</td><td>退款风险、价格争议</td></tr>
+      <tr><td>安装服务商</td><td>预约是否确认、设备是否备齐、交付是否签收</td><td>安装失败、用户不满意</td></tr>
+      <tr><td>售后客服</td><td>工单是否超时、P1/P2是否升级、回访是否完成</td><td>重复投诉、安全类故障</td></tr>
+      <tr><td>平台运营</td><td>云服务是否开通、提醒是否可用、续费触达是否执行</td><td>系统异常、支付异常</td></tr>
+      <tr><td>C端负责人</td><td>日报是否齐全、关键指标是否异常、次日动作是否明确</td><td>连续两日指标异常</td></tr>
+    </table>
+    <div class="lead">每日没有检查表，周报就只会变成结果解释。C 端运营必须把问题暴露在当天，而不是月底才发现。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>19</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川C端运营执行标准手册</span><b>PAISHU · 20</b></div>
+    <div class="code">// 20 ACCEPTANCE AND BOUNDARY</div>
+    <h2>手册执行验收：能复制，才算跑通。</h2>
+    <div class="grid2">
+      <div class="card ok"><strong>社区可复制</strong><p>同一套社区启动流程能在不同社区复用，不依赖某个强人临场发挥。</p></div>
+      <div class="card ok"><strong>销售可复制</strong><p>顾问按照问诊表和套餐一页纸，就能完成标准成交。</p></div>
+      <div class="card ok"><strong>安装可复制</strong><p>服务商按 SOP 完成安装、调试、培训和交付确认。</p></div>
+      <div class="card ok"><strong>数据可复制</strong><p>每个社区能沉淀同一套漏斗指标和复盘结论。</p></div>
+    </div>
+    <h3>使用边界</h3>
+    <p>本手册是太川 C 端运营执行标准草案，基于公开资料、前序 C 端专项方案和经营模型推演形成。落地前需结合太川内部产品成本、正式价格政策、库存、服务商合同、平台功能和真实试点数据二次校准。</p>
+    <div class="lead">最终标准：任何一个社区、任何一名顾问、任何一个服务商，都能按同一套流程完成触达、成交、安装、售后和续费闭环。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>20</span></div>
+  </section>
+</body>
+</html>

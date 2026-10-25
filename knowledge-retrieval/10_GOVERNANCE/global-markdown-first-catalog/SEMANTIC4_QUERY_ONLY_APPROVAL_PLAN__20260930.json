@@ -1,0 +1,101 @@
+{
+  "schema_version": "paishu/query-only-semantic-probe-plan/v1",
+  "status": "awaiting_exact_provider_authorization",
+  "created_at": "2026-09-30T08:49:28.211370+08:00",
+  "provider": "siliconflow",
+  "endpoint": "https://api.siliconflow.cn/v1/embeddings",
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "dimensions": 768,
+  "provider_requests_max": 1,
+  "automatic_retries": 0,
+  "query_prefix": "",
+  "queries": [
+    {
+      "id": "ECOM-02",
+      "query": "一个品类已经成熟，我们刚推出的新产品和SKU能直接按成熟阶段管理吗？",
+      "expected_knowledge_ids": [
+        "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E"
+      ]
+    },
+    {
+      "id": "CROSS-03",
+      "query": "经营复盘哪些事情每周看，哪些每月或每季看，什么时候要临时加一次复核？",
+      "expected_knowledge_ids": [
+        "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-10-REVIEW-CADENCE-AND-DECISION-GATES-A94CA7FE3D17"
+      ]
+    },
+    {
+      "id": "CROSS-06",
+      "query": "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+      "expected_knowledge_ids": [
+        "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-02-CODE-WORKFLOW-SOP-52758F7CE847"
+      ]
+    },
+    {
+      "id": "FULL80-032",
+      "query": "电商日常、周会、月度及季度复盘，各自应交付什么结果？",
+      "expected_knowledge_ids": [
+        "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-05-OPERATOR-CADENCE-4C5F1782CDB0"
+      ]
+    }
+  ],
+  "total_query_characters": 133,
+  "external_payload": {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "input": [
+      "一个品类已经成熟，我们刚推出的新产品和SKU能直接按成熟阶段管理吗？",
+      "经营复盘哪些事情每周看，哪些每月或每季看，什么时候要临时加一次复核？",
+      "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+      "电商日常、周会、月度及季度复盘，各自应交付什么结果？"
+    ],
+    "encoding_format": "float",
+    "dimensions": 768
+  },
+  "local_evaluation": {
+    "collection": "paishu-global-v4-siliconflow-qwen3-text06b",
+    "modes": [
+      "semantic",
+      "hybrid"
+    ],
+    "top_k": 5,
+    "access_tiers": [
+      "internal"
+    ],
+    "cases": 4,
+    "sql_searches": 8,
+    "connection": "default_transaction_read_only=on",
+    "audit_event_inserts": 0,
+    "provider_vectors_persisted": false,
+    "acceptance": "Original case wording and expected IDs fixed; report rank, actual evidence and negative result honestly; no deployment or corpus-quality claim from four cases."
+  },
+  "prestate_sha256": {
+    "services/paishu-vector-knowledge-service/app/paishu_kb/db.py": "239ec0c3c9b07907ab29c0ed05ed725c0ba85243728c55a4c6fd5c6e11c3dd61",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/embeddings.py": "842dbbcadf4a291fb2d57d9e45822eee9c281fa0d57bc528c5e7456dba35a189",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/knowledge_os.py": "73a13572ad7ccd370d198d94bd21b26106238c3641d43fc7db8b434249ffae07",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/config.py": "f4238e8143ab79082f2c8b12090bdee81a255c7957947c2ade6c4996f6fcbac5",
+    "knowledge-retrieval/10_GOVERNANCE/vector-publish-current-manifest.json": "178ec10227e211b16d566eef11669d03af81b4b4271a7a264a728d9419f09c90"
+  },
+  "rights": "Only four generic, already disclosed diagnostic questions sent; no source excerpts, personal records, confidential/restricted knowledge, passwords or knowledge corpus sent. Credential used internally via existing configuration and never persisted in evidence.",
+  "cost_boundary": "One request containing four short inputs; billed, if applicable, under existing provider account. No prepaid spend or price claim.",
+  "mutation_exclusions": [
+    "database",
+    "vectors",
+    "collection",
+    "knowledge_state",
+    "access_tier",
+    "service_deployment",
+    "Portable",
+    "Live",
+    "Current",
+    "delete",
+    "publish"
+  ],
+  "backup": "No persistent service/database/knowledge mutation; backup/restore is not part of this query-only plan.",
+  "stop_conditions": [
+    "source/model/endpoint/collection binding drift",
+    "provider failure",
+    "invalid vector count/dimensions",
+    "read-only connection unavailable"
+  ],
+  "prior_continue_is_not_provider_approval": true
+}

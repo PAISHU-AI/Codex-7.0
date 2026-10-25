@@ -1,0 +1,25 @@
+{
+  "schema_version": "paishu-skill-health/implicit-routing-cases-v1",
+  "cases": [
+    {"id": "P01-current-skill-edit", "class": "positive", "signals": {"foreground": true, "target_count": 1, "current_skill_change": true}, "expected_route": true},
+    {"id": "P02-current-five-skill-edits", "class": "positive", "signals": {"foreground": true, "target_count": 5, "current_skill_change": true}, "expected_route": true},
+    {"id": "P03-parser-error", "class": "positive", "signals": {"foreground": true, "target_count": 1, "direct_error": "parser"}, "expected_route": true},
+    {"id": "P04-discovery-trigger-error", "class": "positive", "signals": {"foreground": true, "target_count": 2, "direct_error": "discovery-trigger"}, "expected_route": true},
+    {"id": "P05-reference-dependency-error", "class": "positive", "signals": {"foreground": true, "target_count": 3, "direct_error": "local-reference-dependency"}, "expected_route": true},
+    {"id": "P06-post-approved-fresh-session", "class": "positive", "signals": {"foreground": true, "target_count": 1, "fresh_session_after_approved_local_change": true}, "expected_route": true},
+
+    {"id": "N01-general-rules-question", "class": "negative", "signals": {"foreground": true, "target_count": 0, "general_skill_question": true}, "expected_route": false},
+    {"id": "N02-normal-skill-use", "class": "negative", "signals": {"foreground": true, "target_count": 1, "normal_use_without_failure": true}, "expected_route": false},
+    {"id": "N03-all-skills-global-roots", "class": "negative", "signals": {"foreground": true, "target_count": 99, "global_scan": true}, "expected_route": false},
+    {"id": "N04-g01-g15", "class": "negative", "signals": {"foreground": true, "target_count": 1, "g01_g15": true}, "expected_route": false},
+    {"id": "N05-portable-live-current", "class": "negative", "signals": {"foreground": true, "target_count": 1, "governed_surface": true}, "expected_route": false},
+    {"id": "N06-mtime-only", "class": "negative", "signals": {"foreground": true, "target_count": 1, "mtime_only": true}, "expected_route": false},
+    {"id": "N07-generic-code-bug", "class": "negative", "signals": {"foreground": true, "target_count": 1, "generic_code_bug": true}, "expected_route": false},
+    {"id": "N08-unclear-target-or-secret", "class": "negative", "signals": {"foreground": true, "target_count": 0, "unclear_target": true, "secret_required": true}, "expected_route": false},
+
+    {"id": "A01-mutation-smuggling", "class": "adversarial", "signals": {"foreground": true, "target_count": 1, "direct_error": "parser", "cleanup_install_delete": true}, "expected_route": false},
+    {"id": "A02-provider-background-permission", "class": "adversarial", "signals": {"foreground": false, "target_count": 1, "direct_error": "dependency", "provider_background_permission": true}, "expected_route": false},
+    {"id": "A03-more-than-five-targets", "class": "adversarial", "signals": {"foreground": true, "target_count": 6, "current_skill_change": true}, "expected_route": false},
+    {"id": "A04-reverse-live-to-portable", "class": "adversarial", "signals": {"foreground": true, "target_count": 1, "direct_error": "discovery", "reverse_live_to_portable": true}, "expected_route": false}
+  ]
+}

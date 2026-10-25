@@ -1,0 +1,36 @@
+{
+  "schema": "paishu-handler-source-review/v1",
+  "status": "pass",
+  "handler": "handler/promotion_handler.py",
+  "handler_sha256": "65a5f6cb6df3522fd63814061b7717f94d3223cc49ae85f9b3198f6468db5453",
+  "mode": "0o755",
+  "findings": [],
+  "controls": {
+    "exact_three_targets": true,
+    "explicit_exclusions": true,
+    "check_only_default": true,
+    "authorization_mode_0600_non_symlink": true,
+    "plan_file_and_embedded_digest_binding": true,
+    "handler_hash_binding": true,
+    "target_set_binding": true,
+    "preimage_and_postimage_manifest_binding": true,
+    "same_filesystem_staging": true,
+    "rollback_after_each_publish_index": true,
+    "rollback_on_fixed_postgate_failure": true,
+    "rollback_verification": true,
+    "no_retained_backup_or_archive": true,
+    "no_network_imports_or_calls": true,
+    "no_arbitrary_commands_or_targets": true
+    ,"production_postgate_hash_bound": true
+    ,"production_postgate_fixed_asset_hashes": true
+    ,"prior_frozen_suite_actual_tree_fixture": true
+    ,"successor_candidate_postimage_actual_tree_equivalence": true
+  },
+  "process_surface": {
+    "allowed_call": "subprocess.run",
+    "fixed_argv": ["python3", "-B", "00_RUNTIME_GOVERNANCE/evolution/testing-stage-skill-upgrade-20260827/successor-v1/promotion-plan-v2/implementation/validate_poststate.py"],
+    "internal_command_count": 9,
+    "plan_supplied_commands": false
+  },
+  "mutation_authority": false
+}

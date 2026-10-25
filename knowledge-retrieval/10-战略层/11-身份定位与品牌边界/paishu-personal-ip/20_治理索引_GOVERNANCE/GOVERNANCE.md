@@ -1,0 +1,23 @@
+# Candidate Governance
+
+- legacy_asset: `03_PEOPLE/paishu-personal-ip`
+- legacy_asset_tree_sha256: `sha256:1759dd3c211a1d399755f50ba961bb9441277a75ee6e6f46d6ec1b75407f2eb0`
+- legacy_status_evidence: `active_internal`
+- legacy_owner_evidence: `"曾宪泽 / PAISHU"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `10-19`
+- jd_category_proposal: `11`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `10-战略层/11-身份定位与品牌边界/paishu-personal-ip`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-001-522b66d6b160`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/profile-card.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/ip-commercial-loop.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/retrieval-cards.md`; it is not an independent source.

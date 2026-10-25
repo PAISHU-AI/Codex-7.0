@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "image-generation-registry/v1",
+  "title": "PAISHU Image Generation Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "engine", "job_contract", "result_contract", "generated_from", "vertical_count", "verticals"],
+  "properties": {
+    "schema_version": {"const": "image-generation-registry/v1"},
+    "engine": {"const": "gpt-image-2-visual-engine"},
+    "job_contract": {"const": "paishu-image-job/v1"},
+    "result_contract": {"const": "paishu-image-result/v1"},
+    "generated_from": {"const": "per-vertical-manifests"},
+    "vertical_count": {"type": "integer", "minimum": 1},
+    "verticals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["skill_name", "owner", "manifest_path", "manifest_sha256", "invocation_policy", "demand_classes", "operations", "qa_profile"],
+        "properties": {
+          "skill_name": {"type": "string"},
+          "owner": {"type": "string"},
+          "manifest_path": {"type": "string"},
+          "manifest_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "invocation_policy": {"enum": ["intent-routed", "explicit-only"]},
+          "demand_classes": {"type": "array", "items": {"type": "string"}},
+          "operations": {"type": "array", "items": {"enum": ["generate", "edit"]}},
+          "qa_profile": {"type": "string"}
+        }
+      }
+    }
+  }
+}

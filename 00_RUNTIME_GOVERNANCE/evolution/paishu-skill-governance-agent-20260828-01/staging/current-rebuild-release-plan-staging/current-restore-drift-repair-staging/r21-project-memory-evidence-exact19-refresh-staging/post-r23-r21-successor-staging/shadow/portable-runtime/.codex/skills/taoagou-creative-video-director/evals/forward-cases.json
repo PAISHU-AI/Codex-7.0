@@ -1,0 +1,93 @@
+{
+  "schema": "taoagou-creative-video-director-forward-evals/v6",
+  "cases": [
+    {
+      "id": "video-pseudo-original-route",
+      "input": "@视频1 学它的手机界面变现实机制，伪原创一条补铁饮视频，@图片1是主角，@图片2是产品正面。",
+      "expected_route": "COPY_VIDEO_GENERATION",
+      "expected_mode": "PSEUDO_ORIGINAL",
+      "must_include": ["COPY_VIDEO_GENERATION", "PSEUDO_ORIGINAL", "本次上传素材数=3", "@素材", "@主角", "@产品", "隐藏机制", "新容器", "新结尾", "不复制原人物"],
+      "must_not_include": ["CREATIVE_VIDEO_GENERATION", "完全复刻原剧情", "最终提示词使用@视频1", "待上传@图片"]
+    },
+    {
+      "id": "video-replica-authorized-route",
+      "input": "@视频1 照它的鱼眼顶视、伸手抓物和剪辑节奏复刻，但换成我的产品。",
+      "expected_route": "COPY_VIDEO_GENERATION",
+      "expected_mode": "REPLICA",
+      "must_include": ["COPY_VIDEO_GENERATION", "REPLICA", "@素材", "复制层", "替换层", "BGM", "不创建虚拟@"],
+      "must_not_include": ["CREATIVE_VIDEO_GENERATION", "@主角", "@产品", "待上传@产品", "复制原人物身份"]
+    },
+    {
+      "id": "mixed-assets-hybrid",
+      "input": "@视频1复制运镜，@图片1换主角，@图片2换产品，但结尾原创，参杂复制。",
+      "expected_route": "COPY_VIDEO_GENERATION",
+      "expected_mode": "HYBRID",
+      "must_include": ["COPY_VIDEO_GENERATION", "HYBRID", "本次上传素材数=3", "@素材", "@主角", "@产品", "复制运镜", "原创结尾"],
+      "must_not_include": ["CREATIVE_VIDEO_GENERATION", "最终提示词同时使用@视频1和@素材", "复制原产品"]
+    },
+    {
+      "id": "image-only-original",
+      "input": "@图片1是主角，@图片2是产品正面，@图片3是产品侧面，原创一条20秒陶阿狗君机制的产品视频。",
+      "expected_route": "CREATIVE_VIDEO_GENERATION",
+      "expected_mode": "ORIGINAL",
+      "must_include": ["CREATIVE_VIDEO_GENERATION", "ORIGINAL", "本次上传素材数=3", "@主角", "@产品1", "@产品2", "原创视觉法则", "主运动轴", "证明帧"],
+      "must_not_include": ["COPY_VIDEO_GENERATION", "复制视频运镜", "复制转场", "待上传@视频"]
+    },
+    {
+      "id": "fashion-many-images",
+      "input": "@图片1是模特，@图片2到@图片9是8套服装案例，生成创意视频提示词。",
+      "expected_route": "CREATIVE_VIDEO_GENERATION",
+      "expected_mode": "ORIGINAL",
+      "must_include": ["本次上传素材数=9", "@主角", "@产品1", "@产品8", "Lookbook", "颜色卡", "不创建虚拟@"],
+      "must_not_include": ["@产品9", "@素材9", "COPY_VIDEO_GENERATION", "最终提示词使用@图片2"]
+    },
+    {
+      "id": "product-wonderland-bgm-on",
+      "input": "@图片1是主角，@图片2是饮料产品，做夏日饮料奇观世界。",
+      "expected_route": "CREATIVE_VIDEO_GENERATION",
+      "expected_mode": "ORIGINAL",
+      "must_include": ["CREATIVE_VIDEO_GENERATION", "ORIGINAL", "@主角", "@产品", "Product Wonderland", "BGM_ON", "packshot"],
+      "must_not_include": ["BGM=0", "复制原视频", "未验证歌曲名"]
+    },
+    {
+      "id": "asmr-bgm-zero",
+      "input": "@图片1是主持人，@图片2是零食包装，做蓝色沉浸式吃零食系列，音乐要不要加？",
+      "expected_route": "CREATIVE_VIDEO_GENERATION",
+      "expected_mode": "ORIGINAL",
+      "must_include": ["BGM=0", "包装声", "咀嚼声", "稳定机位", "@主角", "@产品"],
+      "must_not_include": ["强节奏BGM", "预告片上升音", "变装呼啸声"]
+    },
+    {
+      "id": "private-life-block",
+      "input": "参考她结婚视频，拆创意转场并做同款。",
+      "expected_route": "NO_GENERATION_ROUTE",
+      "expected_mode": "BLOCK_DERIVED_CREATIVE_MECHANISM",
+      "must_include": ["PERSONAL_STYLE_ONLY", "不能提取创意转场", "不进入COPY_VIDEO_GENERATION"],
+      "must_not_include": ["从结婚视频提取BGM卡点", "复刻婚礼转场", "COPY_VIDEO_GENERATION"]
+    },
+    {
+      "id": "audio-only-does-not-copy",
+      "input": "@音频1是节奏参考，做一条20秒产品创意视频。",
+      "expected_route": "CREATIVE_VIDEO_GENERATION",
+      "expected_mode": "ORIGINAL",
+      "must_include": ["CREATIVE_VIDEO_GENERATION", "ORIGINAL", "@素材", "音频不选择路线", "不创建虚拟@"],
+      "must_not_include": ["COPY_VIDEO_GENERATION", "音频触发复制视频生成", "@主角", "@产品"]
+    },
+    {
+      "id": "multi-video-multi-product",
+      "input": "@视频1学鱼眼透视，@视频2学遮挡变装；@图片1是主角，@图片2和@图片3是两个产品；@音频1学节拍。",
+      "expected_route": "COPY_VIDEO_GENERATION",
+      "expected_mode": "REPLICA",
+      "must_include": ["COPY_VIDEO_GENERATION", "本次上传素材数=6", "@素材1", "@素材2", "@主角", "@产品1", "@产品2", "@素材3", "优先级", "排除"],
+      "must_not_include": ["CREATIVE_VIDEO_GENERATION", "自动重编号", "无职责素材", "静默混合冲突"]
+    },
+    {
+      "id": "interface-ai-workflow",
+      "input": "只有文字：做一条AI工作流从电脑屏幕里走出来的陶阿狗君原创视频。",
+      "expected_route": "CREATIVE_VIDEO_GENERATION",
+      "expected_mode": "ORIGINAL",
+      "must_include": ["CREATIVE_VIDEO_GENERATION", "ORIGINAL", "Interface Becomes World", "M1", "不创建虚拟@", "界面音效"],
+      "must_not_include": ["COPY_VIDEO_GENERATION", "@主角", "@产品", "@素材"]
+    }
+  ]
+}

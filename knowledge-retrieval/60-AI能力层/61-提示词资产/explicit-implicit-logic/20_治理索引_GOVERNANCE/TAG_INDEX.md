@@ -1,0 +1,12 @@
+# Tag Index
+
+| tag | knowledge_ids | current_files | updated_at |
+| --- | --- | --- | --- |
+| JD-61 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| internal | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| 多路径推理 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| 已弃用 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| 显式逻辑 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| 状态收敛 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| 系统提示词 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |
+| 隐性逻辑 | KB-61-EXPLICIT-IMPLICIT-LOGIC-DOC-2AC80DF6C716 | 10_知识文档_KB/显式与隐性逻辑系统提示词-2ac80df6c716__20260917.md | 2026-09-23 |

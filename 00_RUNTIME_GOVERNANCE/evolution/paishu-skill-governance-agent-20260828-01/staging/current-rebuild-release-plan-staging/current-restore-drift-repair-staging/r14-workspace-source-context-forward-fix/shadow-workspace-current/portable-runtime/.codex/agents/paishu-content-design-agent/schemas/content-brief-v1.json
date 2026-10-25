@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-design-agent/schemas/content-brief-v1.json",
+  "title": "paishu-content-design-agent/content-brief-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "task_type",
+    "subject",
+    "audience",
+    "use_case",
+    "carriers",
+    "acceptance_criteria",
+    "constraints"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-content-design-agent/content-brief-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "task_type": {"type": "string", "enum": ["article", "copy", "poster_package", "deck", "document", "report", "campaign", "multi_carrier_package", "review", "repair"]},
+    "subject": {"type": "string", "minLength": 1},
+    "audience": {"type": "string", "minLength": 1},
+    "use_case": {"type": "string", "minLength": 1},
+    "style": {"type": "string"},
+    "carriers": {"type": "array", "items": {"type": "string", "enum": ["markdown", "text", "html", "web_deck", "pdf", "pptx", "docx", "xlsx", "still_image"]}, "minItems": 1, "uniqueItems": true},
+    "source_material_digest": {"type": "string"},
+    "acceptance_criteria": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "constraints": {"type": "array", "items": {"type": "string"}, "default": []}
+  }
+}

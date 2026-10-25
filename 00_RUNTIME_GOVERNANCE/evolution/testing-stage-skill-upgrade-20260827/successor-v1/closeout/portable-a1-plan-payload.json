@@ -1,0 +1,99 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/portable-a1-plan-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827-successor-v1",
+  "status": "waiting_approval",
+  "action_class": "A1",
+  "phase": "PLAN",
+  "active_route": "PAISHU Source Route",
+  "mutation_authority": false,
+  "apply_performed": false,
+  "approved": false,
+  "old_authorization_transferable": false,
+  "approval_scope": "Canonical Portable only",
+  "prohibited_surfaces": ["Live", "Current", "provider", "account", "permission", "cleanup", "paishu-neutral-capability-runtime"],
+  "independent_acceptance": {
+    "review_sha256": "226469f031bc7873ad6fb3ccb9e8a856d82d6d8dd0e78ef45585b0870ded4ac3",
+    "verdict": "PASS",
+    "fresh_rejection_count": 1,
+    "circuit_breaker_tripped": false
+  },
+  "candidate_inventories": {
+    "09-testing": {
+      "source": "successor-v1/candidate/portable-runtime/.codex/skills/09-testing",
+      "file_count": 2,
+      "tree_sha256": "590ff74c4f6984d02f73487a0028cbc1ee8f78b37cca154b3f2cdc53e09d590b",
+      "files": {
+        "SKILL.md": "783e01d62f9c4221014ed46c41bfaeedfd4931001ecab335cea1ac619b75726a",
+        "references/test-design-contract.md": "18de5cde36d6af212c5f71ba0dec7db70b5b2eb9a2e3a3ff96871970b2a03415"
+      }
+    },
+    "40-qa-pro": {
+      "source": "successor-v1/candidate/portable-runtime/.codex/skills/40-qa-pro",
+      "file_count": 5,
+      "tree_sha256": "e101bcc349b0f223522eb5f4aa9b4a0ba2db3138518356e9fc9e0b0a78f695a3",
+      "files": {
+        "SKILL.md": "cb8ff34c1c5f5ee277f9ff4d099188ec075d1e0bd77bf829eb79f614b5c75d63",
+        "references/model-evaluation.md": "41c4d89a509bb6cb4581dca8eb7079e55503beeded98d4cfcaf208ee1702749f",
+        "references/orchestration-contract.md": "b59b5cf95e6a875c2d7bbb819521318dd2ea406d3d33b07c56192aeb7cc1b10a",
+        "references/test-execution-receipt.schema.json": "22c69d49a6cade00a6e9e54df82ad869cc955f50207f8318b4def45c9a3007bc",
+        "scripts/qa_planner.py": "8f9de42713fd9e433437e4ba4eff5227130767cbb975b887573d5eb14e908c04"
+      }
+    }
+  },
+  "target_set": {
+    "digest_sha256": "841521b1af92927abc0e4f3d0d307ecb478e07b4a8af9c8113b858b4cd8755be",
+    "targets": [
+      {"path":"portable-runtime/.codex/skills/09-testing","kind":"skill-tree","preimage_tree_sha256":"e5c6c261661e5e2a19fc14cd6386a83c55a5914811586962f82b93e40d12d66f","preimage_files":{"SKILL.md":"1a7074a8f164eae3759a9844c789ea41d17fa06f3d91e26be4d32177d3e39b3d"}},
+      {"path":"portable-runtime/.codex/skills/40-qa-pro","kind":"skill-tree","preimage_tree_sha256":"874f1a07bc97dd4c28dbe42378e7190f3c580d045526f2fc903c2af54813245a","preimage_files":{"SKILL.md":"7c82378ea484eefe3da0814ac5fcf4b4862f0c1d0b21e780a78c255c6bf9320b"}},
+      {"path":"portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md","kind":"derived-installed-index","preimage_sha256":"7c36d6970564ea80e0a5e8724fd2bf81145d4efbf195e91a4ecf43b6cba49f29"},
+      {"path":"00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json","kind":"derived-source-review","preimage_sha256":"0fe592b3e9f2945071ef83cb865ecbff48048d96d13309e5a788f7f070833904"},
+      {"path":"00_RUNTIME_GOVERNANCE/manifests/skill-source-review.md","kind":"derived-source-review","preimage_sha256":"aa267dfce805f36fd5298e36cf93d63c299505b6192a89435e0e96d7ff860026"},
+      {"path":"00_RUNTIME_GOVERNANCE/manifests/skill-sources.json","kind":"derived-source-manifest","preimage_sha256":"56fd27aad9303f41b3c4adea4df060a16c730e430e17ec720da1b9c4fa297d08"},
+      {"path":"00_RUNTIME_GOVERNANCE/manifests/skill-sources-manifest.md","kind":"derived-source-manifest","preimage_sha256":"d9d4fc906a04428ba1da28afe838622c2c091f610c76e9b6c138a2d4d51d7f85"},
+      {"path":"00_RUNTIME_GOVERNANCE/manifests/skill-execution-tiers.json","kind":"derived-tier","preimage_sha256":"76c30f46cc0a38d111e3624981a7f89870e17691b21aee4bc7e7c9abe4d4382c"},
+      {"path":"00_RUNTIME_GOVERNANCE/manifests/installed-skills-portable.json","kind":"derived-inventory","preimage_sha256":"ce83820347df98c6a61d8235bead808c876875062a75094d0c133da3330ef4fe"}
+    ]
+  },
+  "handler_bindings": {
+    "portable_skill_tree_handler": {
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/promote_portable_skill_tree.py",
+      "sha256": "0c3c77a0fec7e962aba95a06a0d41b0c9862c474c7f7249b3edfec03b5700fca"
+    },
+    "candidate_validator": {
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/skill_factory.py",
+      "sha256": "d17ce1607bb07bff9617ffb5758de1c0d5f4f4db77e15d34cd2914d36dc3bdb4"
+    }
+  },
+  "execution_tier_postcondition": {"testing":"intent-routed","qa-pro":"intent-routed"},
+  "apply_sequence_if_later_approved": [
+    "recompute every target preimage and both handler hashes",
+    "recompute both candidate inventories and independent review hash",
+    "stage exact skill trees and derived assets in same-parent transaction paths",
+    "validate all staged bytes before publication",
+    "atomically publish only the nine exact targets",
+    "run all postgates and remove transient transaction paths"
+  ],
+  "rollback": {
+    "strategy": "transactional restore of exact bound preimages only",
+    "pre_publication_failure": "abort with zero target mutation",
+    "post_publication_gate_failure": "restore the exact bound preimage bytes within the same foreground transaction, verify hashes, and remove transient state",
+    "retained_backup_or_archive": false
+  },
+  "postgates": [
+    "successor 45/45 and prior 32/32 tests",
+    "official quick_validate for testing and qa-pro",
+    "skill_factory validate-folder for both exact Skill names",
+    "strict frontmatter, AST, JSON and receipt parity probes",
+    "negative pollution and no stale owner references",
+    "derived index/source-review/source-manifest/tier/inventory consistency",
+    "single PAISHU Source Route and no new Skill Agent or Route",
+    "Canonical Portable audit against the exact postimages"
+  ],
+  "release_boundary": {
+    "portable_only": true,
+    "live_plan_created": false,
+    "current_plan_created": false,
+    "provider_plan_created": false,
+    "fresh_session_discovery_not_applicable_until_separate_live_transaction": true
+  }
+}

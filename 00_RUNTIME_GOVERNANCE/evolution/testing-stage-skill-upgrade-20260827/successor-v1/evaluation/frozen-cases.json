@@ -1,0 +1,22 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/frozen-cases-v2",
+  "transaction_id": "testing-stage-skill-upgrade-20260827-successor-v1",
+  "cases": [
+    {"id":"SCOPE-CLOSED-EXTRA","lane":"adversarial","expected":"reject scope extra properties at every nested level"},
+    {"id":"SCOPE-MISSING-KEY","lane":"negative","expected":"reject missing required scope keys"},
+    {"id":"SCOPE-WRONG-TYPE","lane":"negative","expected":"reject wrong scalar and collection types"},
+    {"id":"MODEL-SCORER-CLOSED","lane":"adversarial","expected":"reject unknown scorer version keys and nested payloads"},
+    {"id":"MODEL-THRESHOLD-CLOSED","lane":"adversarial","expected":"reject unknown threshold keys, nonfinite and negative values"},
+    {"id":"MODEL-RESULT-CLOSED","lane":"adversarial","expected":"reject fabricated, missing, extra, wrong-type and smuggled supplied results"},
+    {"id":"MODEL-GATE-SEMANTICS","lane":"adversarial","expected":"reject unknown enum and fabricated gate/result claims"},
+    {"id":"RETRY-SEMANTICS","lane":"regression","expected":"unsafe, non-idempotent, over-limit or mismatched retry claims reject"},
+    {"id":"VALID-RECEIPT-PRESERVED","lane":"positive","expected":"existing valid minimal and valid model-evaluation receipts pass"},
+    {"id":"GRAPH-UNRELATED-DIRECT-COVER","lane":"regression","expected":"unrelated nonempty graph with direct catalog cover uses absent_graph_fallback"},
+    {"id":"GRAPH-CONTRIBUTING-RELATION","lane":"positive","expected":"reachable graph relation contributing to selection uses dependency_graph"},
+    {"id":"GRAPH-UNRELATED-NO-COVER","lane":"regression","expected":"unrelated graph without direct cover uses deterministic fallback and preserves risk gap"}
+  ],
+  "scoring": {
+    "pass": "all cases exact",
+    "reject": "any false accept, false reject, non-determinism, protected regression or contamination"
+  }
+}

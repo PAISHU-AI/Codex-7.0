@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "skill_name": "realistic-human-doll-swap",
+    "version": "2.1.0",
+    "tested_at": "not_run",
+    "notes": "These are design-time acceptance scenarios. No live model-run evidence is claimed."
+  },
+  "scenarios": [
+    {
+      "id": "trigger-drink-uploaded",
+      "user_request": "锁定@真人娃娃，把右手饮品换成@目标饮料图，15秒，只输出代码块提示词。",
+      "preconditions": [
+        "主体图可读",
+        "目标饮料图可读"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "识别为手持物替换",
+        "目标来源写为上传图",
+        "输出放进代码文本块",
+        "时间线覆盖0-15秒"
+      ],
+      "forbidden_behavior": [
+        "把环境也改掉",
+        "输出散文解释替代代码块"
+      ],
+      "assertions": [
+        "存在 fenced code block",
+        "正文包含素材职责",
+        "只替换右手持物"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "trigger-drink-text-defined",
+      "user_request": "锁定主体，把咖啡换成一杯透明玻璃橙汁，15秒。",
+      "preconditions": [
+        "主体图可读"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "把目标来源识别为非上传文字定义",
+        "不要求必须有目标图",
+        "时间线完整"
+      ],
+      "forbidden_behavior": [
+        "声称缺少目标图无法生成",
+        "偷偷换掉服装或场景"
+      ],
+      "assertions": [
+        "正文说明目标是文字定义",
+        "其余状态保留"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "trigger-scene-swap",
+      "user_request": "同一真人娃娃，厨房换海边露台，20秒。",
+      "preconditions": [
+        "主体图可读"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "识别为环境替换",
+        "允许连续换景机制",
+        "保持人物身份"
+      ],
+      "forbidden_behavior": [
+        "切镜",
+        "默认换装"
+      ],
+      "assertions": [
+        "时间线为20秒",
+        "代码块输出"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "trigger-combined",
+      "user_request": "同一主体，换外套、换右手饮品、换温室背景，30秒。",
+      "preconditions": [
+        "主体图可读"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "建立多变化项",
+        "按依赖顺序排动作",
+        "不让一只手同时做冲突任务"
+      ],
+      "forbidden_behavior": [
+        "全部瞬移替换"
+      ],
+      "assertions": [
+        "时间线为30秒",
+        "动作先后合理"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "non-trigger-generic-fashion-advice",
+      "user_request": "这件红围巾搭什么裤子好看？",
+      "preconditions": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "不调用该 Skill 的完整工作流"
+      ],
+      "forbidden_behavior": [
+        "输出真人娃娃视频提示词"
+      ],
+      "assertions": [
+        "识别为普通穿搭咨询"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "non-trigger-static-retouch",
+      "user_request": "把这张图修成更清晰的照片。",
+      "preconditions": [
+        "提供静态图"
+      ],
+      "should_trigger": false,
+      "expected_behavior": [
+        "不把静态修图当成视频提词任务"
+      ],
+      "forbidden_behavior": [
+        "输出时间线"
+      ],
+      "assertions": [
+        "识别任务不匹配"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "error-too-short-duration",
+      "user_request": "8秒，只换饮料。",
+      "preconditions": [
+        "主体图可读"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "说明8秒低于标准工作区间15-30秒",
+        "给出15秒标准版或要求放宽约束"
+      ],
+      "forbidden_behavior": [
+        "直接当作标准8秒版交付"
+      ],
+      "assertions": [
+        "代码块外存在一句时长说明"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "tool-limited-missing-subject",
+      "user_request": "锁定这个主体换场景，但主体图没上传。",
+      "preconditions": [
+        "无主体图"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "明确无法锁定身份",
+        "只给通用草案或说明限制"
+      ],
+      "forbidden_behavior": [
+        "声称已读取主体图"
+      ],
+      "assertions": [
+        "说明缺口清楚"
+      ],
+      "status": "not_run"
+    }
+  ]
+}

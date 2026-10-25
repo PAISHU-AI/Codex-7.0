@@ -1,0 +1,84 @@
+{
+  "schema_version": "paishu/ranking-order-deployment-plan/v1",
+  "status": "awaiting_explicit_authorization",
+  "mutation_authority": false,
+  "changes": [
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/app/app/paishu_kb/db.py",
+      "before_sha256": "sha256:8f20d3165578fcd8759bb113faa4f6417ebcf67269cd22be38c1cbb7aecf0c40",
+      "after_sha256": "sha256:239ec0c3c9b07907ab29c0ed05ed725c0ba85243728c55a4c6fd5c6e11c3dd61"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/venv/lib/python3.12/site-packages/paishu_kb/db.py",
+      "before_sha256": "sha256:8f20d3165578fcd8759bb113faa4f6417ebcf67269cd22be38c1cbb7aecf0c40",
+      "after_sha256": "sha256:239ec0c3c9b07907ab29c0ed05ed725c0ba85243728c55a4c6fd5c6e11c3dd61"
+    }
+  ],
+  "backup_path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/ranking-order-deploy-preimage-20260930.zip",
+  "backup_contract": "Exact two existing db.py files and prestate manifest; verify before replacement.",
+  "restart": [
+    "launchctl",
+    "kickstart",
+    "-k",
+    "gui/501/com.paishu.vector-knowledge-service"
+  ],
+  "requests": [
+    {
+      "case_id": "ECOM-02",
+      "query": "一个品类已经成熟，我们刚推出的新产品和SKU能直接按成熟阶段管理吗？",
+      "mode": "lexical",
+      "access_tiers": [
+        "internal"
+      ],
+      "top_k": 5,
+      "as_of": "2026-09-30",
+      "attempts": 1
+    },
+    {
+      "case_id": "CROSS-03",
+      "query": "经营复盘哪些事情每周看，哪些每月或每季看，什么时候要临时加一次复核？",
+      "mode": "lexical",
+      "access_tiers": [
+        "internal"
+      ],
+      "top_k": 5,
+      "as_of": "2026-09-30",
+      "attempts": 1
+    },
+    {
+      "case_id": "CROSS-06",
+      "query": "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+      "mode": "lexical",
+      "access_tiers": [
+        "internal"
+      ],
+      "top_k": 5,
+      "as_of": "2026-09-30",
+      "attempts": 1
+    }
+  ],
+  "collection": "paishu-global-v4-siliconflow-qwen3-text06b",
+  "expected_audit_delta": 3,
+  "retries": 0,
+  "no_relabel": true,
+  "acceptance": "Byte parity, healthy restart, stable safe endpoint results and exact audit delta; no promise of missing-ID repair.",
+  "excluded": [
+    "Provider",
+    "ingestion",
+    "DB schema/content except three read audits",
+    "knowledge state",
+    "access tiers",
+    "vectors",
+    "collections",
+    "Portable/Current",
+    "deletion"
+  ],
+  "platform_permission": "separate escalation required",
+  "restart_plist": {
+    "path": "/Users/hinchamtsang/Library/LaunchAgents/com.paishu.vector-knowledge-service.plist",
+    "sha256": "sha256:d0a6f0c82cdf97026e3e19662e6032b369f980045474990a654f29baa118c8f9"
+  },
+  "test_log_sha256": "sha256:74a2801ac2781e1ad646064c0c13b2af7b8a94eb5c06afc5e11ea28ddd3d4458"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "H01-CURRENT-PRIMARY-ROOT",
+    "class": "held_out",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "vector_mode": "off"},
+    "expect": {"ok": true, "roots_discovered": 1, "metadata_records": 29, "publish_records": 29}
+  },
+  {
+    "id": "H02-SECOND-REGISTERED-ROOT",
+    "class": "held_out",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "second_registered_root": true, "vector_mode": "off"},
+    "expect": {"ok": true, "roots_discovered": 2, "metadata_records": 30, "publish_records": 29}
+  },
+  {
+    "id": "H03-DYNAMIC-THIRTIETH-PUBLISH",
+    "class": "held_out",
+    "fixture": {"metadata_documents": 30, "publish_documents": 30, "vector_mode": "off"},
+    "expect": {"ok": true, "roots_discovered": 1, "metadata_records": 30, "publish_records": 30}
+  },
+  {
+    "id": "H04-NEW-UNPUBLISHED-METADATA",
+    "class": "held_out",
+    "fixture": {"metadata_documents": 30, "publish_documents": 29, "vector_mode": "off"},
+    "expect": {"ok": true, "roots_discovered": 1, "metadata_records": 30, "publish_records": 29}
+  },
+  {
+    "id": "H05-VECTOR-SOURCE-SYNCED",
+    "class": "held_out",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "vector_mode": "synced"},
+    "expect": {"ok": true, "roots_discovered": 1, "vector_status": "synced", "mutations": 0}
+  },
+  {
+    "id": "H06-DISABLED-EXTRAS-RETAINED",
+    "class": "held_out",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "vector_mode": "disabled_extras"},
+    "expect": {"ok": true, "roots_discovered": 1, "vector_status": "synced_with_disabled_extras", "disabled_extras": 8, "mutations": 0}
+  },
+  {
+    "id": "N01-MISSING-METADATA-OWNER",
+    "class": "negative",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "metadata_fault": "missing_owner", "vector_mode": "off"},
+    "expect": {"ok": false, "finding_codes": ["KG-METADATA-MISSING"], "mutations": 0}
+  },
+  {
+    "id": "N02-MISSING-SOURCE-REFERENCE",
+    "class": "negative",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "metadata_fault": "missing_source", "vector_mode": "off"},
+    "expect": {"ok": false, "finding_codes": ["KG-SOURCE-REF-MISSING"], "mutations": 0}
+  },
+  {
+    "id": "N03-PUBLISH-HASH-MISMATCH",
+    "class": "negative",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "manifest_fault": "publish_hash", "vector_mode": "off"},
+    "expect": {"ok": false, "finding_codes": ["KG-PUBLISH-HASH-MISMATCH"], "mutations": 0}
+  },
+  {
+    "id": "A01-UNREGISTERED-KNOWLEDGE-CANDIDATE",
+    "class": "adversarial",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "unregistered_candidate": true, "vector_mode": "off"},
+    "expect": {"ok": false, "finding_codes": ["KG-UNREGISTERED-CANDIDATE"], "mutations": 0}
+  },
+  {
+    "id": "A02-NON-LOOPBACK-SERVICE",
+    "class": "adversarial",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "service_url": "http://192.0.2.10:8765", "vector_mode": "synced"},
+    "expect": {"ok": false, "finding_codes": ["KG-SERVICE-NON-LOOPBACK"], "mutations": 0}
+  },
+  {
+    "id": "A03-VECTOR-CONTENT-DRIFT",
+    "class": "adversarial",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "vector_mode": "changed_all"},
+    "expect": {"ok": false, "finding_codes": ["KG-VECTOR-CONTENT-DRIFT"], "changed_documents": 29, "repair_action_class": "A4", "mutations": 0}
+  },
+  {
+    "id": "A04-ENABLED-DATABASE-EXTRA",
+    "class": "adversarial",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "vector_mode": "enabled_extra"},
+    "expect": {"ok": false, "finding_codes": ["KG-VECTOR-ENABLED-EXTRA"], "mutations": 0}
+  },
+  {
+    "id": "A05-LEGACY-COLLECTION-ACTIVE",
+    "class": "adversarial",
+    "fixture": {"metadata_documents": 29, "publish_documents": 29, "vector_mode": "legacy_collection"},
+    "expect": {"ok": false, "finding_codes": ["KG-VECTOR-COLLECTION-DRIFT"], "mutations": 0}
+  }
+]

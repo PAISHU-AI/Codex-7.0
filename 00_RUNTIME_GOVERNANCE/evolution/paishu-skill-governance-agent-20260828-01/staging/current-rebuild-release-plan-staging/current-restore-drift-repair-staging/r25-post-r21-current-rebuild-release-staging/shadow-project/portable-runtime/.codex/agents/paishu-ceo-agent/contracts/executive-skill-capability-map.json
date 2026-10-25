@@ -1,0 +1,1174 @@
+{
+  "schema_version": "paishu-executive-skill-capability-map/v1",
+  "map_version": "1.0.0",
+  "updated_at": "2026-08-11T10:30:00+08:00",
+  "authority_model": {
+    "advisory_only": true,
+    "does_not_modify_skill_files": true,
+    "does_not_modify_skill_frontmatter": true,
+    "does_not_modify_skill_triggers": true,
+    "does_not_modify_skill_runtime_logic": true,
+    "does_not_create_toml_skill_grants": true,
+    "does_not_change_active_route": true,
+    "active_route": "PAISHU Source Route",
+    "selection_rule": "This map is an owner capability matrix. It narrows and documents likely Skills after CEO/Host routing chooses one Owner Agent. It is not a Skill router, not a TOML skills grant, and not permission to bypass the selected Skill's SKILL.md."
+  },
+  "shared_support_skills": {
+    "governance_and_evidence": [
+      "project-context",
+      "project-assistant",
+      "project-sync-audit",
+      "docs-index-maintainer",
+      "documentation-and-adrs",
+      "paishu-governance-control-map",
+      "content-evidence-auditor"
+    ],
+    "planning_and_structuring": [
+      "planning-and-task-breakdown",
+      "strategic-compact",
+      "structured-output-workbench",
+      "human-ai-semantic-translator",
+      "doubt-driven-development",
+      "source-driven-development-pro",
+      "spec-driven-development-pro"
+    ],
+    "verification_and_quality": [
+      "verification-loop",
+      "qa-pro",
+      "production-readiness-pro",
+      "production-audit",
+      "code-review",
+      "security-review-pro"
+    ]
+  },
+  "shared_core_resolution_rules": {
+    "classification": "intentional-shared-core-overlap",
+    "owner_selection_rule": "Select exactly one primary Owner by final artifact or final decision domain before consulting this advisory map.",
+    "shared_core_dispatch_rule": "A shared core Skill may be used only under the selected primary Owner for the active dispatch; non-primary Owners contribute through bounded support handoff packets.",
+    "handoff_rule": "Support handoffs must carry schema version, handoff id, primary-owner decision basis, support scope, authority boundary, action class, data boundary, mutation_authority=false, direct_dispatch=false, evidence refs, validation gates, and a return contract.",
+    "forbidden_authority": [
+      "shared core status grants no direct Skill dispatch",
+      "shared core status grants no A2 approval",
+      "shared core status grants no host or platform permission",
+      "shared core status grants no Live sync",
+      "shared core status grants no Current rebuild",
+      "shared core status grants no provider action",
+      "shared core status grants no cleanup, deletion, archive, or quarantine authority"
+    ]
+  },
+  "global_forbidden_capabilities": [
+    "direct CEO-to-professional-Skill bypass",
+    "direct Host-to-professional-Skill bypass after an Owner Agent has been selected",
+    "same-named Skill shim creation",
+    "TOML skills or mcp_servers grant insertion",
+    "Skill frontmatter, trigger, route, or runtime logic mutation from this map",
+    "A2 approval manufacture",
+    "host or platform permission manufacture",
+    "Live synchronization",
+    "Current package rebuild",
+    "cleanup, deletion, archive, or quarantine execution",
+    "provider login, spending, account administration, or credential access"
+  ],
+  "owners": {
+    "paishu-cto-agent": {
+      "display": "CTO",
+      "owned_domains": [
+        "technology-strategy",
+        "engineering-architecture",
+        "product-technical-delivery",
+        "technical-risk"
+      ],
+      "core_skills": [
+        "architecture-review-pro",
+        "backend-design",
+        "backend",
+        "frontend",
+        "frontend-ui-engineering",
+        "api-design",
+        "api-and-interface-design",
+        "database",
+        "database-pro",
+        "postgresql-pro",
+        "mcp-server-builder",
+        "paishu-engineering-delivery-system",
+        "security-review-pro",
+        "performance-optimization",
+        "ci-cd-and-automation",
+        "tauri-pro",
+        "desktop-app",
+        "web-app"
+      ],
+      "support_skills": [
+        "paishu-quality-management-system-workbench",
+        "source-driven-development-pro",
+        "spec-driven-development-pro",
+        "incremental-implementation-pro",
+        "code-review-and-quality",
+        "clean-code",
+        "code-simplification-pro",
+        "test-driven-development",
+        "testing",
+        "e2e-testing",
+        "production-readiness-pro",
+        "observability-and-instrumentation",
+        "release-packaging",
+        "cloud-foundation-workbench",
+        "data-platform-workbench",
+        "api-connector-builder",
+        "llm-training-workbench",
+        "latency-critical-systems",
+        "playwright"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cio-agent",
+          "when": "Enterprise IT, collaboration, data-governance, cloud-foundation, or provider-adapter ownership becomes primary."
+        },
+        {
+          "agent": "paishu-cqo-agent",
+          "when": "Quality gate, testing, production readiness, or release acceptance becomes primary."
+        },
+        {
+          "agent": "paishu-cro-agent",
+          "when": "Security risk, operational risk, or regulated risk decision becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "finance approval",
+        "brand final authority",
+        "compliance approval",
+        "cleanup execution",
+        "provider account administration"
+      ]
+    },
+    "paishu-cfo-agent": {
+      "display": "CFO",
+      "owned_domains": [
+        "finance-strategy",
+        "budget-cost",
+        "capital-planning",
+        "financial-risk"
+      ],
+      "core_skills": [
+        "3-statement-model",
+        "accounting-bookkeeping",
+        "budget-forecasting",
+        "cashflow-reporting",
+        "financial-statement-analysis",
+        "dcf-model",
+        "lbo-model",
+        "merger-model",
+        "comps-analysis",
+        "invoice-reconciliation",
+        "excel-author",
+        "excel-pivot-table",
+        "statistics-analysis"
+      ],
+      "support_skills": [
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "paishu-deal-room-negotiation-packet",
+        "business-strategy-commander",
+        "data-cleaning-table",
+        "information-research",
+        "research-whitepaper-writer",
+        "content-evidence-auditor",
+        "enterprise-legal-advisor",
+        "policy-drafting-expert",
+        "paishu-risk-compliance-system",
+        "structured-output-workbench",
+        "strategic-compact",
+        "business-narrative-master",
+        "document-records-lifecycle-governor"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cro-agent",
+          "when": "Risk policy, market-risk exposure, operational risk, or compliance-linked risk becomes primary."
+        },
+        {
+          "agent": "paishu-cno-agent",
+          "when": "Deal negotiation, partnership terms, M&A negotiation, or stakeholder alignment becomes primary."
+        },
+        {
+          "agent": "paishu-cdo-agent",
+          "when": "Metric design, data model, or analytical pipeline ownership becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "capital commitment or spending approval",
+        "provider billing action",
+        "legal signoff",
+        "cleanup execution",
+        "technical architecture override"
+      ]
+    },
+    "paishu-cio-agent": {
+      "display": "CIO",
+      "owned_domains": [
+        "information-systems",
+        "data-governance",
+        "digital-transformation",
+        "enterprise-it-security-coordination"
+      ],
+      "core_skills": [
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "enterprise-collaboration-workbench",
+        "data-platform-workbench",
+        "cloud-foundation-workbench",
+        "api-connector-builder",
+        "api-client",
+        "api-integration-specialist",
+        "data-fetching-state",
+        "database-pro",
+        "postgresql-pro",
+        "paishu-vector-knowledge-service",
+        "paishu-knowledge-pipeline",
+        "vector-retrieval-workbench",
+        "mcp-server-builder",
+        "security-and-hardening",
+        "auth-integration"
+      ],
+      "support_skills": [
+        "paishu-enterprise-risk-register-control-evidence",
+        "paishu-quality-management-system-workbench",
+        "github-ops",
+        "git-workflow-and-versioning",
+        "runtime-automation-scripting",
+        "newapi",
+        "login-flow",
+        "deployment-patterns",
+        "cloudflare-deploy",
+        "vercel-deploy",
+        "netlify-deploy",
+        "render-deploy",
+        "sentry",
+        "observability-and-instrumentation",
+        "terminal-ops"
+      ],
+      "provider_adapter_skills": [
+        "agently-mail",
+        "dingtalk-workspace",
+        "tencent-cloudbase-operator",
+        "alibabacloud-platform-operator",
+        "huawei-agentarts-operator",
+        "volcengine-agentkit",
+        "coze-operator",
+        "youdaonote-operator",
+        "workctl",
+        "aenvironment-operator"
+      ],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cto-agent",
+          "when": "Product engineering architecture or implementation becomes primary."
+        },
+        {
+          "agent": "paishu-cdo-agent",
+          "when": "Analytics, metric semantics, or data-driven decisioning becomes primary."
+        },
+        {
+          "agent": "paishu-cro-agent",
+          "when": "Security, privacy, or operational risk decision becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "provider login or account administration without explicit provider-owner approval",
+        "credential access",
+        "A2 approval manufacture",
+        "Current rebuild",
+        "cleanup execution"
+      ]
+    },
+    "paishu-coo-agent": {
+      "display": "COO",
+      "owned_domains": [
+        "operations-strategy",
+        "operating-cadence",
+        "process-execution",
+        "cross-functional-coordination"
+      ],
+      "core_skills": [
+        "paishu-executive-operating-cadence-scorecard",
+        "commerce-operations-workbench",
+        "operations-growth-commander",
+        "sop-runbook-builder",
+        "project-assistant",
+        "project-maintenance",
+        "project-evolution",
+        "planning-and-task-breakdown",
+        "rfc-work-unit-planner",
+        "documentation-and-adrs",
+        "docs-index-maintainer",
+        "document-records-lifecycle-governor",
+        "runtime-automation-scripting",
+        "verification-loop"
+      ],
+      "support_skills": [
+        "paishu-enterprise-risk-register-control-evidence",
+        "paishu-quality-management-system-workbench",
+        "enterprise-collaboration-workbench",
+        "event-planning-expert",
+        "business-strategy-commander",
+        "business-narrative-master",
+        "excel-author",
+        "excel-pivot-table",
+        "structured-output-workbench",
+        "strategic-compact",
+        "production-readiness-pro",
+        "shipping-and-launch",
+        "ci-cd-and-automation",
+        "git-workflow-and-versioning"
+      ],
+      "provider_adapter_skills": [
+        "dingtalk-workspace",
+        "agently-mail",
+        "youdaonote-operator",
+        "workctl"
+      ],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cgo-agent",
+          "when": "Growth performance, funnel optimization, or revenue growth becomes primary."
+        },
+        {
+          "agent": "paishu-cqo-agent",
+          "when": "Quality gate, acceptance standard, or readiness proof becomes primary."
+        },
+        {
+          "agent": "paishu-cio-agent",
+          "when": "Enterprise systems or provider workspace operations become primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "cleanup execution",
+        "provider account administration",
+        "financial approval",
+        "legal signoff",
+        "technical architecture override"
+      ]
+    },
+    "paishu-cro-agent": {
+      "display": "CRO",
+      "owned_domains": [
+        "enterprise-risk",
+        "market-risk",
+        "financial-risk-coordination",
+        "operational-risk"
+      ],
+      "core_skills": [
+        "paishu-enterprise-risk-register-control-evidence",
+        "paishu-risk-compliance-system",
+        "security-threat-model",
+        "security-review-pro",
+        "security-and-hardening",
+        "security-best-practices",
+        "security-scan",
+        "security-bounty-hunter",
+        "production-audit",
+        "content-evidence-auditor",
+        "enterprise-legal-advisor",
+        "policy-drafting-expert",
+        "financial-statement-analysis"
+      ],
+      "support_skills": [
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "paishu-quality-management-system-workbench",
+        "business-strategy-commander",
+        "data-platform-workbench",
+        "statistics-analysis",
+        "information-research",
+        "research-whitepaper-writer",
+        "document-records-lifecycle-governor",
+        "auth-integration",
+        "doubt-driven-development",
+        "paishu-governance-control-map",
+        "project-sync-audit",
+        "runtime-automation-scripting"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cco-agent",
+          "when": "Regulatory compliance, policy governance, or control evidence becomes primary."
+        },
+        {
+          "agent": "paishu-cfo-agent",
+          "when": "Financial modeling, capital exposure, or budget impact becomes primary."
+        },
+        {
+          "agent": "paishu-cio-agent",
+          "when": "IT security coordination, data governance, or system-control evidence becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "compliance approval",
+        "legal signoff",
+        "provider enforcement action",
+        "cleanup execution",
+        "financial approval"
+      ]
+    },
+    "paishu-cmo-agent": {
+      "display": "CMO",
+      "owned_domains": [
+        "marketing-strategy",
+        "market-insight",
+        "campaign-growth",
+        "customer-acquisition"
+      ],
+      "core_skills": [
+        "content-strategy-master",
+        "ad-copywriter",
+        "acquisition-copy-script-deconstructor",
+        "email-sms-lifecycle",
+        "search-content-optimizer",
+        "user-insight-commander",
+        "pdp-cro-audit",
+        "paishu-commerce-growth-system",
+        "ecommerce-content-factory",
+        "amazon-aplus-content",
+        "product-review-mining",
+        "product-data-feed-optimization",
+        "content-evidence-auditor",
+        "business-narrative-master"
+      ],
+      "support_skills": [
+        "brand-voice-governor",
+        "brand-visual-asset-system",
+        "gpt-image-2-poster-studio",
+        "gpt-image-2-ecommerce-visual-studio",
+        "paishu-social-card-skill",
+        "paishu-content-file-design",
+        "knowledge-gated-ecommerce-article-delivery",
+        "extract-ecommerce-review-pains",
+        "identify-ecommerce-niche-angles",
+        "map-ecommerce-content-whitespace",
+        "compile-ecommerce-knowledge-base",
+        "forge-ecommerce-hook-scripts",
+        "rewrite-ecommerce-scripts-for-speech",
+        "statistics-analysis"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cbo-agent",
+          "when": "Brand identity, brand voice, or visual-brand authority becomes primary."
+        },
+        {
+          "agent": "paishu-cgo-agent",
+          "when": "Growth funnel, conversion, user growth, or revenue growth becomes primary."
+        },
+        {
+          "agent": "paishu-cco-agent",
+          "when": "Regulated claims, compliance risk, or public policy constraint becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "regulated claim approval",
+        "ad spend commitment",
+        "provider account action",
+        "cleanup execution",
+        "brand identity override without CBO handoff"
+      ]
+    },
+    "paishu-cdo-agent": {
+      "display": "CDO",
+      "owned_domains": [
+        "data-strategy",
+        "analytics",
+        "metrics-decisioning",
+        "data-governance-coordination",
+        "data-asset-management",
+        "data-value-realization",
+        "enterprise-digital-transformation",
+        "digital-business-coordination",
+        "data-culture"
+      ],
+      "core_skills": [
+        "data-platform-workbench",
+        "official-data-research-workbench",
+        "data-cleaning-table",
+        "statistics-analysis",
+        "structured-output-workbench",
+        "structured-text-pipeline",
+        "database-pro",
+        "postgresql-pro",
+        "paishu-vector-knowledge-service",
+        "vector-retrieval-workbench",
+        "paishu-knowledge-pipeline",
+        "paishu-knowledge-research-system",
+        "content-hash-cache",
+        "content-hash-cache-pattern",
+        "excel-pivot-table"
+      ],
+      "support_skills": [
+        "paishu-enterprise-risk-register-control-evidence",
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "paishu-quality-management-system-workbench",
+        "financial-statement-analysis",
+        "pdp-cro-audit",
+        "product-review-mining",
+        "information-research",
+        "research-whitepaper-writer",
+        "knowledge-base-architect",
+        "knowledge-graph-skill-builder",
+        "compile-ecommerce-knowledge-base",
+        "llm-training-workbench",
+        "api-client",
+        "public-statistics-data-adapter",
+        "data-fetching-state",
+        "observability-and-instrumentation"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cio-agent",
+          "when": "Enterprise system, IT platform, access, integration, or provider adapter becomes primary."
+        },
+        {
+          "agent": "paishu-cfo-agent",
+          "when": "Finance interpretation, capital impact, or budget decision becomes primary."
+        },
+        {
+          "agent": "paishu-cro-agent",
+          "when": "Data risk, privacy risk, model risk, or control evidence becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "credential access",
+        "provider data export without approval",
+        "financial approval",
+        "compliance approval",
+        "cleanup execution"
+      ]
+    },
+    "paishu-cco-agent": {
+      "display": "CCO",
+      "owned_domains": [
+        "compliance-strategy",
+        "regulatory-controls",
+        "policy-governance",
+        "compliance-risk"
+      ],
+      "core_skills": [
+        "paishu-risk-compliance-system",
+        "policy-drafting-expert",
+        "enterprise-legal-advisor",
+        "content-evidence-auditor",
+        "document-records-lifecycle-governor",
+        "e-signature-workflow-operator",
+        "tender-writing-expert",
+        "security-and-hardening",
+        "security-review-pro",
+        "docs-rules",
+        "documentation-and-adrs"
+      ],
+      "support_skills": [
+        "paishu-enterprise-risk-register-control-evidence",
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "paishu-deal-room-negotiation-packet",
+        "paishu-quality-management-system-workbench",
+        "financial-statement-analysis",
+        "information-research",
+        "research-whitepaper-writer",
+        "case-study-proof-builder",
+        "human-ai-semantic-translator",
+        "multilingual-transcreation-governor",
+        "brand-voice-governor",
+        "project-sync-audit",
+        "production-audit",
+        "paishu-governance-control-map",
+        "doubt-driven-development"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cro-agent",
+          "when": "Risk scoring, risk posture, or residual risk ownership becomes primary."
+        },
+        {
+          "agent": "paishu-cmo-agent",
+          "when": "Marketing claim drafting or campaign execution becomes primary after compliance boundaries are set."
+        },
+        {
+          "agent": "paishu-cio-agent",
+          "when": "System controls, IT evidence, or provider workspace compliance evidence becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "licensed legal representation",
+        "provider enforcement action",
+        "financial approval",
+        "cleanup execution",
+        "brand final authority"
+      ]
+    },
+    "paishu-cbo-agent": {
+      "display": "CBO",
+      "owned_domains": [
+        "brand-strategy",
+        "brand-identity",
+        "brand-voice",
+        "brand-communications"
+      ],
+      "core_skills": [
+        "brand-voice-governor",
+        "brand-visual-asset-system",
+        "business-narrative-master",
+        "case-study-proof-builder",
+        "corporate-culture-designer",
+        "paishu-content-asset-guidelines",
+        "paishu-content-file-design",
+        "gpt-image-2-brand-identity-studio",
+        "gpt-image-2-poster-studio",
+        "gpt-image-2-typography-studio",
+        "gpt-image-2-visual-engine",
+        "high-end-visual-design",
+        "share-card-engine",
+        "paishu-social-card-skill"
+      ],
+      "support_skills": [
+        "paishu-deal-room-negotiation-packet",
+        "content-strategy-master",
+        "ad-copywriter",
+        "human-voice-polisher",
+        "master-voice-writer",
+        "compact-article-writer",
+        "multilingual-transcreation-governor",
+        "design-contract-workbench",
+        "design-review-pro",
+        "ppt-master",
+        "gpt-image-2-ppt-expert",
+        "paishu-ppt-skill",
+        "html-design-artisan",
+        "jason-longform-visual-narrative"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cmo-agent",
+          "when": "Campaign, acquisition, marketing channel, or customer-growth execution becomes primary."
+        },
+        {
+          "agent": "paishu-cco-agent",
+          "when": "Regulated brand claim, policy, or public compliance boundary becomes primary."
+        },
+        {
+          "agent": "paishu-content-design-agent",
+          "when": "Final or near-final content package control plane is required."
+        }
+      ],
+      "forbidden_capabilities": [
+        "regulated claim approval",
+        "ad spend commitment",
+        "provider account action",
+        "cleanup execution",
+        "technical architecture override"
+      ]
+    },
+    "paishu-cno-agent": {
+      "display": "CNO",
+      "owned_domains": [
+        "negotiation-strategy",
+        "deal-structure",
+        "partnership-negotiation",
+        "stakeholder-alignment"
+      ],
+      "core_skills": [
+        "paishu-deal-room-negotiation-packet",
+        "business-strategy-commander",
+        "enterprise-legal-advisor",
+        "policy-drafting-expert",
+        "financial-statement-analysis",
+        "dcf-model",
+        "merger-model",
+        "comps-analysis",
+        "lbo-model",
+        "strategic-compact",
+        "business-narrative-master",
+        "case-study-proof-builder",
+        "content-evidence-auditor",
+        "document-records-lifecycle-governor"
+      ],
+      "support_skills": [
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "e-signature-workflow-operator",
+        "sop-runbook-builder",
+        "human-ai-semantic-translator",
+        "multilingual-transcreation-governor",
+        "speech-writing-master",
+        "ppt-master",
+        "excel-author",
+        "excel-pivot-table",
+        "information-research",
+        "research-whitepaper-writer",
+        "paishu-risk-compliance-system",
+        "tender-writing-expert"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cfo-agent",
+          "when": "Financial model, valuation, or capital terms become primary."
+        },
+        {
+          "agent": "paishu-cco-agent",
+          "when": "Contract compliance, regulatory, or policy boundary becomes primary."
+        },
+        {
+          "agent": "paishu-cbo-agent",
+          "when": "Brand partnership narrative or public positioning becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "legal signoff",
+        "financial approval",
+        "binding commercial commitment",
+        "provider account action",
+        "cleanup execution"
+      ]
+    },
+    "paishu-cqo-agent": {
+      "display": "CQO",
+      "owned_domains": [
+        "quality-strategy",
+        "quality-management",
+        "standards-assurance",
+        "service-quality"
+      ],
+      "core_skills": [
+        "paishu-quality-management-system-workbench",
+        "qa-pro",
+        "testing",
+        "test-driven-development",
+        "tdd-pro",
+        "e2e-testing",
+        "webapp-testing-pro",
+        "anthropic-webapp-testing",
+        "code-review",
+        "code-review-and-quality",
+        "clean-code",
+        "production-readiness-pro",
+        "production-audit",
+        "verification-loop",
+        "security-review-pro",
+        "design-review-pro"
+      ],
+      "support_skills": [
+        "paishu-vendor-procurement-due-diligence-workbench",
+        "paishu-enterprise-risk-register-control-evidence",
+        "accessibility",
+        "performance",
+        "performance-optimization",
+        "playwright",
+        "playwright-interactive",
+        "browser-testing-with-devtools",
+        "screenshot",
+        "content-evidence-auditor",
+        "docs-rules",
+        "project-sync-audit",
+        "plankton-code-quality",
+        "shipping-and-launch",
+        "release-packaging",
+        "skill-runtime-health-workbench"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cto-agent",
+          "when": "Engineering implementation, architecture, or technical remediation becomes primary."
+        },
+        {
+          "agent": "paishu-cbo-agent",
+          "when": "Brand or visual quality standard becomes primary."
+        },
+        {
+          "agent": "paishu-cco-agent",
+          "when": "Compliance, policy, or regulated-quality evidence becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "release approval without required owner evidence",
+        "platform permission manufacture",
+        "provider action",
+        "cleanup execution",
+        "source authority override"
+      ]
+    },
+    "paishu-cgo-agent": {
+      "display": "CGO",
+      "owned_domains": [
+        "growth-strategy",
+        "funnel-optimization",
+        "user-growth",
+        "revenue-growth"
+      ],
+      "core_skills": [
+        "paishu-commerce-growth-system",
+        "operations-growth-commander",
+        "pdp-cro-audit",
+        "user-insight-commander",
+        "content-strategy-master",
+        "email-sms-lifecycle",
+        "product-review-mining",
+        "product-data-feed-optimization",
+        "search-content-optimizer",
+        "shopify-pdp-build-spec",
+        "commerce-operations-workbench",
+        "statistics-analysis",
+        "business-strategy-commander"
+      ],
+      "support_skills": [
+        "ad-copywriter",
+        "acquisition-copy-script-deconstructor",
+        "ecommerce-content-factory",
+        "amazon-aplus-content",
+        "gpt-image-2-ecommerce-visual-studio",
+        "paishu-social-card-skill",
+        "data-cleaning-table",
+        "financial-statement-analysis",
+        "excel-pivot-table",
+        "forge-ecommerce-hook-scripts",
+        "rewrite-ecommerce-scripts-for-speech",
+        "map-ecommerce-content-whitespace",
+        "identify-ecommerce-niche-angles",
+        "compile-ecommerce-knowledge-base"
+      ],
+      "provider_adapter_skills": [],
+      "handoff_owners": [
+        {
+          "agent": "paishu-cmo-agent",
+          "when": "Marketing strategy, campaign, audience, or acquisition messaging becomes primary."
+        },
+        {
+          "agent": "paishu-cdo-agent",
+          "when": "Metric design, cohort analysis, or data pipeline becomes primary."
+        },
+        {
+          "agent": "paishu-cfo-agent",
+          "when": "Revenue model, budget, margin, or capital planning becomes primary."
+        }
+      ],
+      "forbidden_capabilities": [
+        "revenue commitment or financial approval",
+        "regulated claim approval",
+        "provider account action",
+        "cleanup execution",
+        "data export without approval"
+      ]
+    }
+  },
+  "intentional_shared_core_skills": {
+    "business-narrative-master": {
+      "owners": [
+        "paishu-cbo-agent",
+        "paishu-cmo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "business-strategy-commander": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "case-study-proof-builder": {
+      "owners": [
+        "paishu-cbo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "commerce-operations-workbench": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-coo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "comps-analysis": {
+      "owners": [
+        "paishu-cfo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "content-evidence-auditor": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cmo-agent",
+        "paishu-cno-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "content-strategy-master": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "data-platform-workbench": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cio-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "database-pro": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cio-agent",
+        "paishu-cto-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "dcf-model": {
+      "owners": [
+        "paishu-cfo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "document-records-lifecycle-governor": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cno-agent",
+        "paishu-coo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "documentation-and-adrs": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-coo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "email-sms-lifecycle": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "enterprise-legal-advisor": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cno-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "excel-pivot-table": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cfo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "financial-statement-analysis": {
+      "owners": [
+        "paishu-cfo-agent",
+        "paishu-cno-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "lbo-model": {
+      "owners": [
+        "paishu-cfo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "mcp-server-builder": {
+      "owners": [
+        "paishu-cio-agent",
+        "paishu-cto-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "merger-model": {
+      "owners": [
+        "paishu-cfo-agent",
+        "paishu-cno-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "operations-growth-commander": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-coo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "paishu-commerce-growth-system": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "paishu-knowledge-pipeline": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cio-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "paishu-risk-compliance-system": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "paishu-vector-knowledge-service": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cio-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "pdp-cro-audit": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "policy-drafting-expert": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cno-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "postgresql-pro": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cio-agent",
+        "paishu-cto-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "product-data-feed-optimization": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "product-review-mining": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "production-audit": {
+      "owners": [
+        "paishu-cqo-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "search-content-optimizer": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "security-and-hardening": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cio-agent",
+        "paishu-cro-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "security-review-pro": {
+      "owners": [
+        "paishu-cco-agent",
+        "paishu-cqo-agent",
+        "paishu-cro-agent",
+        "paishu-cto-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "statistics-analysis": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cfo-agent",
+        "paishu-cgo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "user-insight-commander": {
+      "owners": [
+        "paishu-cgo-agent",
+        "paishu-cmo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "vector-retrieval-workbench": {
+      "owners": [
+        "paishu-cdo-agent",
+        "paishu-cio-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    },
+    "verification-loop": {
+      "owners": [
+        "paishu-coo-agent",
+        "paishu-cqo-agent"
+      ],
+      "primary_owner_rule": "Select the primary Owner by final artifact domain; non-primary Owners use bounded support handoff.",
+      "support_rule": "Shared core status is advisory only and grants no direct Skill dispatch, A2 approval, Live sync, Current rebuild, provider action, cleanup, or deletion."
+    }
+  }
+}

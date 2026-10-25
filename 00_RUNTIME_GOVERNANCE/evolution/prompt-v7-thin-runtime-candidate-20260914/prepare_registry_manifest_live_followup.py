@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import hashlib,importlib.util,json,os
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+PROJECT=Path(__file__).resolve().parents[3];QUEUE=PROJECT/"00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-registry-repair-successor.json";PORTABLE_MANIFEST=PROJECT/"portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json";LIVE_MANIFEST=Path("/Users/hinchamtsang/.codex/skills/yonghu-preferences/references/runtime-manifest.json");PORTABLE_REGISTRY=PROJECT/"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json";LIVE_REGISTRY=Path("/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json");CANDIDATE_ROOT=Path("/private/tmp/paishu-v7-runtime-manifest-rebind-rev165");CANDIDATE=CANDIDATE_ROOT/"portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json";OUTPUT=Path(__file__).resolve().parent/"V7-REGISTRY-RUNTIME-MANIFEST-LIVE-FOLLOWUP-PLAN-CANDIDATE-rev165.json";KEY="portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json";OLD="bffbe4e42c022c79d2cec0769bfa9375c9a0a278c3c8fbc5a5b606cd225b4897";NEW="a066a50f1282b7dceb3f3d80843e9c1e5bee89db1778cb46fd7939c22dc33559"
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def canon(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+def main():
+ if CANDIDATE_ROOT.exists() or CANDIDATE_ROOT.is_symlink() or OUTPUT.exists() or OUTPUT.is_symlink():raise SystemExit("output collision")
+ q=json.loads(QUEUE.read_text());
+ if q["revision"]!=165 or sha(QUEUE)!="7fa9e79fe53bf58326c8d8a80a296eee6f9f4a56e5064b862030dfdb22235216" or any(x.get("lease") is not None for x in q["tasks"].values()):raise SystemExit("queue drift")
+ if sha(PORTABLE_MANIFEST)!="0940fb3b8717c14cd640eb6a373c0ffd85f2b8d1ad863ee385342d83d0ca66e0" or sha(LIVE_MANIFEST)!="0940fb3b8717c14cd640eb6a373c0ffd85f2b8d1ad863ee385342d83d0ca66e0":raise SystemExit("manifest prehash drift")
+ if sha(PORTABLE_REGISTRY)!=NEW or sha(LIVE_REGISTRY)!=OLD:raise SystemExit("registry prehash drift")
+ data=json.loads(PORTABLE_MANIFEST.read_text());e=data["source_evidence_sha256"]
+ if e.get(KEY)!=OLD:raise SystemExit("source evidence prevalue drift")
+ e[KEY]=NEW;CANDIDATE.parent.mkdir(parents=True);CANDIDATE.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n");post=sha(CANDIDATE)
+ validator_path=PROJECT/"scripts/validate_runtime_manifest.py";s=importlib.util.spec_from_file_location("manifest_validator",validator_path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);validation=m.validate(PROJECT,CANDIDATE_ROOT)
+ if not validation["ok"]:raise SystemExit(f"candidate invalid: {validation['failures']}")
+ stamp=datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
+ portable_target={"realpath":str(PORTABLE_MANIFEST),"pre_sha256":sha(PORTABLE_MANIFEST),"pre_mode":420,"candidate_path":str(CANDIDATE),"candidate_post_sha256":post,"field_changes":[{"json_pointer":"/source_evidence_sha256/portable-runtime~1.codex~1agents~1paishu-ceo-agent~1contracts~1progressive-routing-registry.json","from":OLD,"to":NEW}]}
+ live_targets=[{"realpath":str(LIVE_REGISTRY),"pre_sha256":sha(LIVE_REGISTRY),"pre_mode":420,"portable_source":str(PORTABLE_REGISTRY),"expected_post_sha256":sha(PORTABLE_REGISTRY)},{"realpath":str(LIVE_MANIFEST),"pre_sha256":sha(LIVE_MANIFEST),"pre_mode":420,"portable_source":str(PORTABLE_MANIFEST),"post_source_after_a1":str(CANDIDATE),"expected_post_sha256":post}]
+ plan={"schema_version":"paishu-prompt-v7/registry-manifest-live-followup-plan-candidate-v1","status":"waiting_user_authorization","active_queue":{"path":str(QUEUE),"queue_id":q["queue_id"],"run_id":q["run_id"],"revision":q["revision"],"sha256":sha(QUEUE),"post_audit_id":q["post_audit_lineage"]["audit_id"],"post_audit_artifact_set_sha256":q["post_audit_lineage"]["artifact_set_sha256"],"next_task":"VERIFY-REGISTRY-DISCOVERY","lease_count":0},"ordered_actions":[{"order":1,"user_action_class":"A1","legacy_queue_phase":"A3","approval_required":True,"targets":[portable_target],"target_set_digest":hashlib.sha256(canon([portable_target["realpath"]])).hexdigest(),"validation":{"runtime_manifest_candidate_ok":True,"candidate_post_sha256":post}},{"order":2,"user_action_class":"A2","legacy_queue_phase":"A4","approval_required":True,"platform_permission_required":True,"prerequisite":"A1 runtime-manifest target applied and source-only validation passes","targets":live_targets,"target_set_digest":hashlib.sha256(canon([x["realpath"] for x in live_targets])).hexdigest(),"compensation":"Retain both Live preimages and modes in process memory; same-directory temporary files, fsync and atomic replace; on any write or post-hash failure restore both targets in reverse order; retain no backup."}],"g09_disposition":"manual_check_report_only_no_targets","verification":["runtime-manifest candidate validation","source-only audit","two Live post-hashes","Portable/Live non-memory parity","fresh-session registry discovery","read-only memory settlement"],"blocked_until_authorized":["Portable runtime-manifest A1","Live two-target A2"],"excluded":["Current","Host memory","provider","install","cleanup","deletion","publish"],"mutation_authority":False,"execution_performed":False,"generated_at":stamp};plan["plan_digest"]=hashlib.sha256(canon(plan)).hexdigest()
+ fd=os.open(OUTPUT,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644)
+ try:os.write(fd,(json.dumps(plan,ensure_ascii=False,indent=2)+"\n").encode());os.fsync(fd)
+ finally:os.close(fd)
+ print(json.dumps({"ok":True,"candidate":str(CANDIDATE),"candidate_sha256":post,"plan":str(OUTPUT),"plan_sha256":sha(OUTPUT),"plan_digest":plan["plan_digest"],"mutation_authority":False},ensure_ascii=False,indent=2));return 0
+if __name__=="__main__":raise SystemExit(main())

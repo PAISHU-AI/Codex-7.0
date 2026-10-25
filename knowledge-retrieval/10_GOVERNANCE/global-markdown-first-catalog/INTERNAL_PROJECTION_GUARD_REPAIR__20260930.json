@@ -1,0 +1,41 @@
+{
+  "schema_version": "paishu/internal-projection-local-guard-repair/v1",
+  "updated_at": "2026-09-30T06:32:12+08:00",
+  "authority_scope": "project-source",
+  "status": "accepted_local_source_fix",
+  "files": [
+    {
+      "path": "scripts/build_markdown_first_vector_projection.py",
+      "before_sha256": "sha256:ba7170b95202d3dd6b17c44649ac618546070baa61f6bc4e0df85262bd57908b",
+      "after_sha256": "sha256:4bb8602f7f74369f9048d41b7375cfdb9fd9fd290fe310946b1439d84e89a261"
+    },
+    {
+      "path": "tests/test_build_markdown_first_vector_projection.py",
+      "before_sha256": "not_captured",
+      "after_sha256": "sha256:49e56032950b8eacc14f4bdeb7586ed8c3e0dfb9a1d5a30f18cae96feedbadeb",
+      "new_test_methods": 2
+    }
+  ],
+  "reproduction": {
+    "old_all_active_selection": 93,
+    "old_confidential_selection": 13,
+    "new_all_active_selection": 80,
+    "new_non_internal_selection": 0,
+    "actual_production_build_executed": false
+  },
+  "tests": {
+    "command": "python3 -B -m unittest tests.test_build_markdown_first_vector_projection",
+    "exit_code": 0,
+    "test_methods_total": 5,
+    "new_test_methods": 2,
+    "explicit_rejection_subcases": 12,
+    "red_baseline_failed_before_fix": true,
+    "green_stdout": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.057s\n\nOK\n"
+  },
+  "independent_review": "passed",
+  "database_accessed": false,
+  "provider_called": false,
+  "formal_kb_changed": false,
+  "production_projection_changed": false,
+  "runtime_deployed": false
+}

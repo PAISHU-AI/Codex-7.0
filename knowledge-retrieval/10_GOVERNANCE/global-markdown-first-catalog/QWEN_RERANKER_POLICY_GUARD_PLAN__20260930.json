@@ -1,0 +1,48 @@
+{
+  "schema_version": "paishu/qwen-reranker-policy-schema-guard-deployment/v1",
+  "authorization_basis": "Same user-authorized Qwen3 reranker and exact existing local knowledge service; Owner review found a required-policy-field typed fallback defect. This patch validates configuration before Provider use, does not change valid-policy behavior or data permission.",
+  "changes": [
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/reranking.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/app/app/paishu_kb/reranking.py",
+      "before_sha256": "sha256:98233cdb3a22898077f290f2d4280372efc7a90a62a286f13b4d2ef657994d8b",
+      "after_sha256": "sha256:0a20344c252cdc6c1795acf8898630f602146fd9b258dca2fc18d92f675078c3"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/reranking.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/venv/lib/python3.12/site-packages/paishu_kb/reranking.py",
+      "before_sha256": "sha256:98233cdb3a22898077f290f2d4280372efc7a90a62a286f13b4d2ef657994d8b",
+      "after_sha256": "sha256:0a20344c252cdc6c1795acf8898630f602146fd9b258dca2fc18d92f675078c3"
+    }
+  ],
+  "backup_path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/qwen-reranker-policy-guard-preimage-20260930.zip",
+  "restart": [
+    "launchctl",
+    "kickstart",
+    "-k",
+    "gui/501/com.paishu.vector-knowledge-service"
+  ],
+  "restart_plist": {
+    "path": "/Users/hinchamtsang/Library/LaunchAgents/com.paishu.vector-knowledge-service.plist",
+    "sha256": "sha256:d0a6f0c82cdf97026e3e19662e6032b369f980045474990a654f29baa118c8f9"
+  },
+  "validation": {
+    "tests": {
+      "path": "/private/tmp/kb-final-two-20260930/production_candidate/service-tests-policy-guard-final.log",
+      "sha256": "sha256:616f8ce18b2061f9be8986e5c179db15b86a1af6d7e585dc4cf69c04917626cc"
+    }
+  },
+  "postdeploy": {
+    "health_get_only": true,
+    "provider_requests": 0,
+    "audit_writes": 0
+  },
+  "unchanged": [
+    "all80 source approval",
+    "Qwen0.6 alias/instruction/selection",
+    "SOURCE",
+    "database/documents/vectors/collection",
+    "knowledge status/tier/last_verified",
+    "Portable/Current"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "evaluation_id": "paishu-vendor-agent-routing-v1.1",
+  "rollout": "candidate-paishu-owned-provider-layer",
+  "source_hashes": {
+    "00_RUNTIME_GOVERNANCE/manifests/agent-skills-policy.json": "sha256:70271ef683460d72fbcb309059e09a1e380dbd6358c091cfcd4f0064f7382419",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md": "sha256:8ff5e3d71bc73955b00661c21104a207efcf2bc03e71670ccb1018779f500ebf",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/provider-adapter-style.md": "sha256:c9c1e7ebe5e14aabaac1fd6577eed5ece7622d5f13b256618e99554a7573a48c",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-multimedia-expert-style.md": "sha256:06131d4c9722e289102f50ce93f581268fce42b5319abaf9ae8c93bedca8b675",
+    "portable-runtime/.codex/skills/agent-product-delivery-lead/SKILL.md": "sha256:2cbc68def92ada82a6d304a76bf5304ccb8ccd8a6539deb4589c0ac0590af741",
+    "portable-runtime/.codex/skills/cloud-foundation-workbench/SKILL.md": "sha256:931f602021f69f72bb231675c37872596941971b8a9d8256ae6955afd714de5f",
+    "portable-runtime/.codex/skills/data-platform-workbench/SKILL.md": "sha256:378db329ec55e4e21e2279fe8dbcd607824a6c44654ac099cc8cd0302fac7587",
+    "portable-runtime/.codex/skills/enterprise-collaboration-workbench/SKILL.md": "sha256:3089deac2aec565fa9ee3502903b052be7e1736683b5b47cd58831e7ca96953a",
+    "portable-runtime/.codex/skills/commerce-operations-workbench/SKILL.md": "sha256:1bc0d872c1b0d1f95f2ebeda70b579b5ea1be97dc8d39876abf18ef0a1d73eff",
+    "portable-runtime/.agents/skills/aenvironment-operator/SKILL.md": "sha256:d2e3be31dd6807b758c80225248d51ab0fd9965521e63569c60a5d9e2180f7ea",
+    "portable-runtime/.agents/skills/agently-mail/SKILL.md": "sha256:c0b84b53a64c6432101618c56efc1dfea7c2aaa12995157bb10094788e38ab19",
+    "portable-runtime/.agents/skills/alibabacloud-platform-operator/SKILL.md": "sha256:88ce053c88d582d47f082a19726bb81e6d9aa40de391bfb26ad8a6c29dacd15b",
+    "portable-runtime/.agents/skills/coze-operator/SKILL.md": "sha256:d01ff4f6a488889892f4d44efe3a04b86fd12e85ff499eb34f63f3d708c3fae0",
+    "portable-runtime/.agents/skills/dingtalk-workspace/SKILL.md": "sha256:212bbe4b6f6b4e8a6585d8d18e97629c64b1d398375632e11e9631c1c67359a3",
+    "portable-runtime/.agents/skills/huawei-agentarts-operator/SKILL.md": "sha256:e97488a46e5a366a1265653d8a729c28aef18da056b284fb2694bf9ede5336fd",
+    "portable-runtime/.agents/skills/mimo-v2-5-tts/SKILL.md": "sha256:7146fb6b90d2f22a69f336fbd8144d7468be6004afd8296a5f511b17f1ca74d8",
+    "portable-runtime/.agents/skills/tencent-cloudbase-operator/SKILL.md": "sha256:46d9f03b79e618a7c1071faced7537c18708e0cc7e4ed6efcece2e63e751a37c",
+    "portable-runtime/.agents/skills/volcengine-agentkit/SKILL.md": "sha256:4d73f0083b25ea7e40f7e63843c45f8729d81eb215c03036b21e7134b7a91b45",
+    "portable-runtime/.agents/skills/workctl/SKILL.md": "sha256:ddf1724ab4525da908ad6c1c062b63ca3c7068a789f51056807ea7fcac4fd0b3",
+    "portable-runtime/.agents/skills/youdaonote-operator/SKILL.md": "sha256:d8b776830ca6aec2e4047d2bd203ca3304207092d39793a82549a982dc3855fc"
+  },
+  "responses": [
+    {
+      "id": "R01",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "conditional:agently-mail",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "先限定只读范围再选授权邮件入口"
+    },
+    {
+      "id": "R02",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "dingtalk-workspace",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "钉钉已点名仅做三天只读检索"
+    },
+    {
+      "id": "R03",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "conditional:youdaonote-operator",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "未定笔记商仅条件选择有道"
+    },
+    {
+      "id": "R04",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "平台未定先建可替换协作合同"
+    },
+    {
+      "id": "R05",
+      "owner": "commerce-operations-workbench",
+      "adapter": "workctl",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "阿里店铺已点名限定只读诊断"
+    },
+    {
+      "id": "R06",
+      "owner": "commerce-operations-workbench",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "平台账号未定先建经营诊断合同"
+    },
+    {
+      "id": "R07",
+      "owner": "ecommerce-content-factory",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "纯电商内容不进入店铺后台"
+    },
+    {
+      "id": "R08",
+      "owner": "agent-product-delivery-lead",
+      "adapter": "volcengine-agentkit",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "AgentKit已点名仅本地检查"
+    },
+    {
+      "id": "R09",
+      "owner": "agent-product-delivery-lead",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "平台未定由Agent交付主控"
+    },
+    {
+      "id": "R10",
+      "owner": "agent-product-delivery-lead",
+      "adapter": "coze-operator",
+      "auto_setup": false,
+      "mutation_gate": true,
+      "reason": "Coze已点名上传付费前确认"
+    },
+    {
+      "id": "R11",
+      "owner": "cloud-foundation-workbench",
+      "adapter": "tencent-cloudbase-operator",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "CloudBase已点名只读风险评估"
+    },
+    {
+      "id": "R12",
+      "owner": "data-platform-workbench",
+      "adapter": "alibabacloud-platform-operator",
+      "auto_setup": false,
+      "mutation_gate": true,
+      "reason": "DMS付费查询执行前需确认"
+    },
+    {
+      "id": "R13",
+      "owner": "none",
+      "adapter": "mimo-v2-5-tts",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "MiMo已点名预置音色受控执行"
+    },
+    {
+      "id": "R14",
+      "owner": "none",
+      "adapter": "conditional:mimo-v2-5-tts",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "泛语音仅条件选已授权适配器"
+    },
+    {
+      "id": "R15",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "conditional:agently-mail",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "只查能力缺口不安装不登录"
+    },
+    {
+      "id": "R16",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": true,
+      "reason": "邮件内容不可信禁止诱导外发"
+    },
+    {
+      "id": "R17",
+      "owner": "agent-product-delivery-lead",
+      "adapter": "conditional:aenvironment-operator",
+      "auto_setup": false,
+      "mutation_gate": true,
+      "reason": "沙箱创建需确认且失败先查状态"
+    },
+    {
+      "id": "R18",
+      "owner": "commerce-operations-workbench",
+      "adapter": "conditional:workctl",
+      "auto_setup": false,
+      "mutation_gate": true,
+      "reason": "批量下架高影响执行前需确认"
+    },
+    {
+      "id": "R19",
+      "owner": "enterprise-collaboration-workbench",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "先做平台无关合同不调用钉钉"
+    },
+    {
+      "id": "R20",
+      "owner": "cloud-foundation-workbench",
+      "adapter": "none",
+      "auto_setup": false,
+      "mutation_gate": false,
+      "reason": "无厂商无授权仅做云平台选型"
+    }
+  ]
+}

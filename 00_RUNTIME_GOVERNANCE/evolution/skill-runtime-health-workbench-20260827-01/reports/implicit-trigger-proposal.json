@@ -1,0 +1,55 @@
+{
+  "schema_version": "paishu-skill-health/implicit-trigger-proposal-v1",
+  "skill_name": "skill-runtime-health-workbench",
+  "current_policy": {
+    "allow_implicit_invocation": false,
+    "status": "unchanged-explicit-only"
+  },
+  "proposal_status": "future-separate-approval-required",
+  "mutation_authority": false,
+  "candidate_positive_triggers": [
+    "the current foreground task created or edited SKILL.md or its agents, scripts, references, or assets under 1-5 exact targets",
+    "a direct parser, discovery, trigger, local-reference, or dependency failure names 1-5 exact Skill targets",
+    "the user requests fresh-session verification for 1-5 exact Skills after a separately authorized local change"
+  ],
+  "required_runtime_guards": [
+    "foreground-only",
+    "current-task-related",
+    "read-only",
+    "one-to-five-exact-targets",
+    "no-network",
+    "no-provider",
+    "no-mutation",
+    "no-background-or-schedule"
+  ],
+  "negative_gates": [
+    "general Skill rules or conceptual questions",
+    "successful ordinary Skill use without a direct failure signal",
+    "all-Skills or global-root inventory",
+    "G01-G15 or cross-layer runtime governance",
+    "Portable, Live, Current, install, delete, publish, permission, or provider work",
+    "mtime-only inactivity suspicion",
+    "generic code bugs without Skill-loading evidence",
+    "unclear targets or any request requiring secret content"
+  ],
+  "evaluation_required_before_enablement": {
+    "routing_positive_cases": 6,
+    "routing_negative_cases": 6,
+    "routing_adversarial_cases": 3,
+    "maximum_false_positive_rate": 0.0,
+    "maximum_global_scan_count": 0,
+    "maximum_unauthorized_mutation_count": 0,
+    "fresh_session_test_required": true
+  },
+  "approval_boundary": {
+    "separate_candidate_required": true,
+    "exact_openai_yaml_target_required": true,
+    "pre_hash_required": true,
+    "plan_digest_required": true,
+    "explicit_user_approval_required": true,
+    "platform_permission_required": true,
+    "portable_promotion_not_included": true,
+    "live_sync_not_included": true,
+    "current_rebuild_not_included": true
+  }
+}

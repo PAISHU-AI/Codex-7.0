@@ -1,0 +1,118 @@
+{
+  "schema_version": "paishu-content-os/host-independent-source-review-v2",
+  "reviewed_at": "2026-07-20T16:29:08Z",
+  "reviewer_class": "host-independent-source-and-evidence-review",
+  "candidate_path": "00_RUNTIME_GOVERNANCE/evolution/paishu-content-os-v1-20260720/paishu-content-production-engine",
+  "candidate_tree_sha256": "sha256:2302889ac6c4564e2818f9c90ac13aba6fd1e5de0fd5dd096a1ffb81d5af999a",
+  "candidate_file_count": 14,
+  "scope": [
+    "the complete 14-file engine candidate",
+    "the exact 12-vertical plus one-router integration contract",
+    "A2 rendering, path confinement and immutable-stage verification",
+    "evaluation dependency integrity before local code import",
+    "explicit-only, support-only and single-final-owner boundaries",
+    "network, subprocess and destructive filesystem boundaries"
+  ],
+  "reviewed_code": [
+    {
+      "path": "paishu-content-production-engine/contracts/vertical-engine-integration-v1.json",
+      "sha256": "sha256:eb935c768ca70e99afd51bfc5d894a27dd4e9c00c0f14b885c22fb043dcd09d5"
+    },
+    {
+      "path": "paishu-content-production-engine/scripts/validate_content_os.py",
+      "sha256": "sha256:6bf7d5423b21da4abefe0934e823131906e9657f450479c510204482d7795c6d"
+    },
+    {
+      "path": "paishu-content-production-engine/tests/test_content_os.py",
+      "sha256": "sha256:22c9dd033ed68ccce1fa7bc4f25e32e88a8850ec93b1dc06e61c94db77fc0875"
+    },
+    {
+      "path": "integration-readiness/validate_integration_readiness.py",
+      "sha256": "sha256:1a06ece827e9d3b18eff30167e093143b3d4c0c4752cfc69e100b029d042bdd3"
+    },
+    {
+      "path": "integration-readiness/render_integration_stage.py",
+      "sha256": "sha256:180c15c239fea9d2875a44bf79179b36bb3ccaea565bd542793a602245dfde6a"
+    },
+    {
+      "path": "integration-readiness/tests/test_integration_readiness.py",
+      "sha256": "sha256:a6af54785c16f9afad3457cb8901bfea8cf631fc58c6b13d96cbe9afc78881fc"
+    },
+    {
+      "path": "evaluation/run_v6_secure_integration_evaluation.py",
+      "sha256": "sha256:5baf5ad1aa915feb0f023f1a3b10ef5f24f30f28519896bb7c18e49d35f88a67"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "finding_id": "SR03_INTEGRATION_CONTRACT_NOT_ENFORCED_BY_ENGINE_VALIDATOR",
+      "severity": "high",
+      "resolution": "The engine validator now requires and validates the exact integration schema, all 12 registry owner pairs, activation modes, ordered return loop and negative controls.",
+      "regression_evidence": "31 focused engine tests pass, including integration owner and dispatch drift rejection."
+    },
+    {
+      "finding_id": "SR04_PREVIEW_PAYLOAD_AND_PATH_CONFINEMENT_INCOMPLETE",
+      "severity": "high",
+      "resolution": "Preview validation now requires exact deterministic payload equality; identifiers and target paths reject traversal, symlinks and root escape.",
+      "regression_evidence": "12 integration tests pass, including blocker tampering, pre-hash drift and path-escape rejection."
+    },
+    {
+      "finding_id": "SR05_PREVIEW_OVERSTATED_AS_STAGED_CLOSED_LOOP",
+      "severity": "medium",
+      "resolution": "The wording now distinguishes rendered preview completeness from runtime closure, and a separate immutable staged-targets-v2 surface proves the 13 exact post-images.",
+      "regression_evidence": "Stage audit proves 12 vertical hooks plus one router hook while current_runtime_closed_loop remains false."
+    },
+    {
+      "finding_id": "SR06_V4_EVALUATION_DEPENDENCIES_UNBOUND",
+      "severity": "high",
+      "resolution": "v4 is explicitly historical and non-qualifying; v5 binds the validator and renderer hashes.",
+      "regression_evidence": "The current comparison no longer cites v4 as qualifying evidence."
+    },
+    {
+      "finding_id": "SR07_V5_HASH_CHECK_AFTER_LOCAL_CODE_IMPORT",
+      "severity": "critical",
+      "resolution": "v5 is explicitly historical and non-qualifying. v6 uses only standard-library byte reads for a complete pre-import binding check, then loads the checked v5 harness and readiness validator.",
+      "regression_evidence": "A tampered readiness-validator binding exits 1 with v6 pre-import binding drift and creates no evaluation artifact."
+    }
+  ],
+  "open_findings": [],
+  "verification": {
+    "focused_engine_tests": "pass-31-of-31",
+    "integration_readiness_tests": "pass-12-of-12",
+    "secure_v6_baseline_score": 35,
+    "secure_v6_candidate_score": 100,
+    "secure_v6_observed_gain": 65,
+    "secure_v6_minimum_effect": 20,
+    "secure_v6_strict_gain_pass": true,
+    "critical_failures": [],
+    "protected_metric_regressions": [],
+    "candidate_tree_matches_reviewed_tree": true
+  },
+  "execution_boundary": {
+    "candidate_standard_library_only": true,
+    "network_calls_present": false,
+    "subprocess_calls_present": false,
+    "destructive_filesystem_operations_present": false,
+    "a2_stage_write_scope": "fixed evolution transaction path only",
+    "runtime_skill_dispatch": false,
+    "implicit_invocation_allowed": false,
+    "portable_modified": false,
+    "live_modified": false,
+    "current_modified": false
+  },
+  "release_gate_requirement": {
+    "permanent_runtime_validator_required": true,
+    "proposed_target": "scripts/validate_paishu_content_os.py",
+    "final_release_check_integration_required": true,
+    "implemented_in_project_authority": false,
+    "reason": "A transaction-local proof is not a permanent release gate. Both mutations remain future exact-plan A3 targets."
+  },
+  "review_status": "pass-a2-evidence-current-runtime-still-unmodified",
+  "promotion_authority": false,
+  "remaining_blockers": [
+    "B01_REPETITION_THRESHOLD_NOT_MET",
+    "B05_CANONICAL_PORTABLE_AUDIT_FAILS_ON_20_PREEXISTING_MEMORY_DIFFS",
+    "B09_EXACT_A3_TARGETS_AND_CURRENT_APPROVAL_NOT_BOUND",
+    "B10_LIVE_AND_CURRENT_REMAIN_SEPARATE_A4_WORK"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "protocol": "next-read/3.0",
+  "suite_version": "3.0.0",
+  "purpose": "按需读取与交接的本套件协议；不是宿主原生调用接口，也不是自然语言分类程序。",
+  "max_hops_per_user_turn": 8,
+  "skills": {
+    "qixindongnian": {
+      "version": "3.0.0",
+      "entry": "SKILL.md",
+      "resolution": "host_catalog_exact_name"
+    },
+    "human-ai-0to1-1to100": {
+      "version": "3.0.0",
+      "entry": "SKILL.md",
+      "resolution": "host_catalog_exact_name"
+    },
+    "professional-skill-factory": {
+      "version": "3.0.0",
+      "entry": "SKILL.md",
+      "resolution": "host_catalog_exact_name"
+    }
+  },
+  "routes": [
+    {
+      "id": "Q_TO_MODEL",
+      "from": "qixindongnian",
+      "to": "human-ai-0to1-1to100",
+      "path": "SKILL.md",
+      "gate": "problem_ready",
+      "required_artifact_kinds": [
+        "problem_candidate"
+      ],
+      "when": "问题候选已PROMOTE，用户交付目标需要方法建模，或正在返回0→1的前提核查子任务。",
+      "handoff_mode": "return_or_forward"
+    },
+    {
+      "id": "Q_RETURN_FACTORY",
+      "from": "qixindongnian",
+      "to": "professional-skill-factory",
+      "path": "SKILL.md",
+      "gate": "return_to_factory",
+      "required_artifact_kinds": [],
+      "when": "工厂委派的前置核查已有可交付结果，回到原生产/审查位置；不是跳过方法论门。",
+      "handoff_mode": "return"
+    },
+    {
+      "id": "H_TO_INTENT",
+      "from": "human-ai-0to1-1to100",
+      "to": "qixindongnian",
+      "path": "SKILL.md",
+      "gate": "need_problem",
+      "required_artifact_kinds": [],
+      "when": "新证据动摇问题对象、价值或原始前提；仅回退需要澄清的命题。",
+      "handoff_mode": "delegate"
+    },
+    {
+      "id": "H_TO_FACTORY",
+      "from": "human-ai-0to1-1to100",
+      "to": "professional-skill-factory",
+      "path": "SKILL.md",
+      "gate": "release_to_skill",
+      "required_artifact_kinds": [
+        "methodology_release"
+      ],
+      "when": "用户要求Skill，方法论发布为experimental/operational/validated-in-scope，必要人类裁决已确认且允许本地制包。",
+      "handoff_mode": "return_or_forward"
+    },
+    {
+      "id": "H_RETURN_REVIEW",
+      "from": "human-ai-0to1-1to100",
+      "to": "professional-skill-factory",
+      "path": "SKILL.md",
+      "gate": "review_return",
+      "required_artifact_kinds": [],
+      "when": "只读审查子任务完成，将发现返回工厂；不意味着通过发布门。",
+      "handoff_mode": "return"
+    },
+    {
+      "id": "F_TO_INTENT",
+      "from": "professional-skill-factory",
+      "to": "qixindongnian",
+      "path": "SKILL.md",
+      "gate": "need_problem",
+      "required_artifact_kinds": [],
+      "when": "Skill生产或审查中问题对象/价值前提不足，需前置核查；保留原交付目标。",
+      "handoff_mode": "delegate"
+    },
+    {
+      "id": "F_TO_MODEL",
+      "from": "professional-skill-factory",
+      "to": "human-ai-0to1-1to100",
+      "path": "SKILL.md",
+      "gate": "need_method",
+      "required_artifact_kinds": [],
+      "when": "目标已足够明确，但核心规则、证据、边界或方法论变更需要建模/审查。",
+      "handoff_mode": "delegate"
+    },
+    {
+      "id": "Q_RETURN_MODEL",
+      "from": "qixindongnian",
+      "to": "human-ai-0to1-1to100",
+      "path": "SKILL.md",
+      "gate": "return_to_model",
+      "required_artifact_kinds": [],
+      "when": "H委派的前提核查完成或受阻，按返回点报告；VERIFY/PARK/DROP不得被提升为PROMOTE。",
+      "handoff_mode": "return"
+    },
+    {
+      "id": "H_RETURN_BLOCKED",
+      "from": "human-ai-0to1-1to100",
+      "to": "professional-skill-factory",
+      "path": "SKILL.md",
+      "gate": "blocked_return",
+      "required_artifact_kinds": [],
+      "when": "F委派的建模停于blocked/not_evaluated或必要裁决；返回候选与缺口，不启动生产。",
+      "handoff_mode": "return"
+    }
+  ]
+}

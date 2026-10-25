@@ -1,0 +1,125 @@
+{
+  "schema_version": "paishu-independent-cqo/contamination-review-v1",
+  "status": "promotion_review_pass",
+  "review_mode": "REVIEW",
+  "source_content_included": false,
+  "source_archive_binding": {
+    "source_archive_sha256": "d52cb2b6579f2fd600a8b0d5d011d45415ead5f2f5fdc3d1de66cb4c56d1c898",
+    "denylist_archive_hash_match": true,
+    "outer_member_count": 4,
+    "outer_member_path_safety_findings": 0,
+    "nested_archive_count": 2,
+    "nested_archive_hashes": [
+      "213e0b60015c7c05363d40e03c7ae64f1070cc1954b11b55b86d046430719f83",
+      "2aa6b54f3b7cad89462119a336680e1614799e6fe164dabf1c94eaa82669681e"
+    ],
+    "nested_member_path_safety_findings": 0,
+    "fresh_extraction_file_count": 112,
+    "fresh_extraction_unique_file_hash_count": 85,
+    "denylist_exact_hash_count": 38,
+    "denylist_exact_hashes_present_in_extraction": 38,
+    "denylist_exact_hashes_missing": 0
+  },
+  "candidate_binding": {
+    "implementation_payload_tree_sha256": "14e7294c0bf54e7417623be392a7146f3ebf7f4bdc974f11499456aa5816dccb",
+    "candidate_manifest_sha256": "2a2b24fe5c7776eca37148a1e6cc4af6d328d9833f6fce36fed604d3234131fa",
+    "comparison_text_file_count_excluding_receipts": 28
+  },
+  "methods": [
+    "exact SHA-256 file comparison",
+    "case-normalized token multiset cosine",
+    "normalized token 5-gram Jaccard",
+    "protected-expression 8-token shingle comparison",
+    "snake-case and camel-case normalized identifier Jaccard",
+    "file-tree and prohibited-shape comparison",
+    "hashed source roster and name-token comparison",
+    "bounded human semantic category inspection"
+  ],
+  "similarity_results": {
+    "exact_source_file_hash_matches": 0,
+    "shared_protected_8_token_shingles": 0,
+    "maximum_token_cosine": 0.344591040814546,
+    "maximum_token_5gram_jaccard": 0.0,
+    "maximum_normalized_identifier_jaccard": 0.1514500537056928,
+    "pair_count_token_cosine_at_or_above_0_70": 0,
+    "pair_count_token_5gram_jaccard_at_or_above_0_20": 0,
+    "pair_count_identifier_jaccard_at_or_above_0_50": 0,
+    "pair_count_with_3_or_more_shared_8grams": 0
+  },
+  "category_review": [
+    {
+      "category": "protected_expression_code_comments",
+      "result": "pass",
+      "evidence": "zero exact hashes and zero shared 8-token shingles"
+    },
+    {
+      "category": "source_specific_names_and_commands",
+      "result": "pass",
+      "evidence": "no source Skill name roster was reproduced; observed name hits were generic review vocabulary only"
+    },
+    {
+      "category": "file_structure",
+      "result": "pass",
+      "evidence": "candidate is a Python project-service core and does not reproduce the source command, Agent, runtime-package, or installer tree"
+    },
+    {
+      "category": "agent_roster",
+      "result": "pass",
+      "evidence": "candidate Agent files and Agent TOML count are zero"
+    },
+    {
+      "category": "skill_or_route_clone",
+      "result": "pass",
+      "evidence": "SKILL.md count zero, candidate Skill target count zero, and route count unchanged"
+    },
+    {
+      "category": "installers_and_package_managers",
+      "result": "pass",
+      "evidence": "candidate installer and package manifest count zero"
+    },
+    {
+      "category": "provider_schema_endpoints_credentials",
+      "result": "pass",
+      "evidence": "no vendor schema, URL literal, credential assignment, or provider package exists in the payload"
+    },
+    {
+      "category": "visual_or_binary_assets",
+      "result": "pass",
+      "evidence": "candidate visual and binary asset count zero"
+    },
+    {
+      "category": "education_only_scope",
+      "result": "pass",
+      "evidence": "source education-domain category appeared in 57 reviewed source files while candidate hits for education roles, xAPI, LRS, learning records, minors, and education schemas were zero"
+    },
+    {
+      "category": "functional_concept_overlap",
+      "result": "allowed",
+      "evidence": "shared concepts are neutral mechanisms such as authorization, gateway, cache, accounting, localization, testing, and audit; measured expression and structural similarity stayed below review thresholds"
+    }
+  ],
+  "human_semantic_review": {
+    "status": "promotion_review_pass",
+    "bounded_categories_reviewed": [
+      "protected expression",
+      "code and comments",
+      "names and commands",
+      "file structure",
+      "agent roster",
+      "installers",
+      "provider schemas",
+      "assets",
+      "education-only domain scope"
+    ],
+    "copied_source_prose_or_code_in_review": false
+  },
+  "residual_risk": [
+    "Similarity methods are bounded heuristics and do not constitute a legal non-infringement opinion.",
+    "The conclusion is bound only to the reviewed archive hash and the exact implementation payload tree hash.",
+    "Process separation claimed by the source provenance declaration cannot be reconstructed solely from final artifacts, although the independent source-to-candidate result found no protected-expression contamination."
+  ],
+  "decision": {
+    "contamination_blocks_promotion": false,
+    "security_or_quality_may_still_block_promotion": true
+  }
+}

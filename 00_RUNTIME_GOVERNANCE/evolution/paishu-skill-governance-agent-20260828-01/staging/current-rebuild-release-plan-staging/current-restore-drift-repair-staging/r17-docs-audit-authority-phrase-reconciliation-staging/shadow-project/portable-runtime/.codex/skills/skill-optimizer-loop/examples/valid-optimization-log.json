@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.2",
+  "run": {
+    "doc_name": "spreadsheet-agent.md",
+    "scoring_criterion": "Exact match of final cell values",
+    "metric_direction": "higher_is_better",
+    "minimum_effect": 0.02,
+    "train_size": 30,
+    "heldout_size": 20,
+    "test_slice_size": 0,
+    "round_budget": 5,
+    "source_doc_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "evaluation_manifest": {
+      "task_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluator_version": "exact-match-v1",
+      "harness_version": "spreadsheet-harness-v2",
+      "model_config_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seeds": [11],
+      "protected_metrics": {"workbook_integrity": 1.0},
+      "critical_task_ids": ["task-007"]
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "source_doc_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "candidate_doc_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "candidate_artifact": "artifacts/spreadsheet-agent-round-1.md",
+      "edits": [
+        {
+          "id": "edit-001",
+          "op": "add",
+          "rule": "Write computed static values when the harness does not recalculate formulas.",
+          "targets_symptom": "formula-not-evaluated",
+          "expected_effect": "Increase exact-match accuracy without reducing workbook integrity."
+        }
+      ],
+      "heldout_before": 0.41,
+      "heldout_after": 0.79,
+      "measured_gain": 0.38,
+      "verdict": "accept",
+      "reason": "Gain exceeds 0.02 and protected checks pass.",
+      "heldout_reuse_count": 1,
+      "rotation_recorded": false,
+      "protected_metric_regressions": [],
+      "new_critical_failures": []
+    }
+  ],
+  "rejected_edit_log": [],
+  "epochs": [],
+  "final": {
+    "final_doc_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "doc_token_estimate": 70,
+    "total_accepted": 1,
+    "total_rejected": 0,
+    "stop_condition": "user_stop",
+    "test_slice_score": null
+  }
+}

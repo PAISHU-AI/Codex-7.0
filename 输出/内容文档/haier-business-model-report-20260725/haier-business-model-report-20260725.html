@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海尔集团商业模型诊断报告</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --card: #fbf9f4;
+      --ink: #1c1a17;
+      --ink2: #4a453d;
+      --muted: #6d675d;
+      --line: #d8d0c0;
+      --wine: #6b1f2a;
+      --wine2: #8a2a38;
+      --gold: #a8842c;
+      --blue: #264d63;
+      --green: #4a7c59;
+      --red: #a83246;
+    }
+    @page {
+      size: A4;
+      margin: 20mm 22mm 18mm 22mm;
+      background: var(--paper);
+    }
+    @page:first {
+      size: A4;
+      margin: 0;
+      background: #541622;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.74;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover {
+      page-break-after: always;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      padding: 34mm 26mm 24mm;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,0) 42%),
+        linear-gradient(160deg, #541622 0%, #672131 48%, #1c1a17 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover:after {
+      content: "";
+      position: absolute;
+      left: 26mm;
+      right: 26mm;
+      bottom: 28mm;
+      height: 1.2mm;
+      background: linear-gradient(90deg, var(--gold), rgba(168,132,44,0));
+    }
+    .eyebrow {
+      color: #d7c17b;
+      font-size: 8.5pt;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 24mm;
+    }
+    h1, h2, h3 {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .cover h1 {
+      color: #fff;
+      font-size: 34pt;
+      font-weight: 900;
+      max-width: 134mm;
+      letter-spacing: 0;
+    }
+    .cover .sub {
+      margin-top: 12mm;
+      width: 124mm;
+      font-size: 14pt;
+      line-height: 1.65;
+      color: #f3e8d8;
+    }
+    .cover .meta {
+      position: absolute;
+      left: 26mm;
+      bottom: 38mm;
+      color: #eadfcb;
+      font-size: 9pt;
+      line-height: 1.8;
+    }
+    .running {
+      color: var(--wine);
+      border-bottom: .5pt solid var(--line);
+      margin: 0 0 8mm 0;
+      padding-bottom: 2.5mm;
+      display: flex;
+      justify-content: space-between;
+      gap: 10mm;
+      font-size: 7.5pt;
+      letter-spacing: .04em;
+    }
+    section { break-inside: auto; margin: 0 0 10mm; }
+    .page-break { page-break-before: always; }
+    h2 {
+      font-size: 18pt;
+      font-weight: 900;
+      color: var(--wine);
+      margin: 0 0 5mm;
+    }
+    h3 {
+      font-size: 12.8pt;
+      font-weight: 700;
+      margin: 7mm 0 2.5mm;
+      color: var(--ink);
+    }
+    p { margin: 0 0 3.2mm; }
+    .lead {
+      font-size: 12.4pt;
+      line-height: 1.7;
+      color: var(--ink);
+      border-left: 3pt solid var(--wine);
+      padding-left: 5mm;
+      margin-bottom: 7mm;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+      margin: 5mm 0 7mm;
+    }
+    .card {
+      background: var(--card);
+      border: .7pt solid var(--line);
+      border-radius: 3mm;
+      padding: 4.2mm;
+      break-inside: avoid;
+    }
+    .card strong {
+      display: block;
+      color: var(--wine);
+      font-size: 8pt;
+      letter-spacing: .08em;
+      margin-bottom: 1.8mm;
+      text-transform: uppercase;
+    }
+    .num {
+      font-family: "Noto Sans Mono CJK SC", "Source Han Mono SC", monospace;
+      font-weight: 700;
+      font-size: 17pt;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .caption {
+      color: var(--ink2);
+      font-size: 8pt;
+      line-height: 1.55;
+      margin-top: 1.5mm;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4mm 0 7mm;
+      break-inside: avoid;
+      background: rgba(251,249,244,.55);
+    }
+    th, td {
+      border-bottom: .6pt solid var(--line);
+      padding: 2.5mm 2mm;
+      vertical-align: top;
+    }
+    th {
+      color: var(--wine);
+      font-size: 8.2pt;
+      text-align: left;
+      letter-spacing: .06em;
+      background: rgba(107,31,42,.06);
+    }
+    td { font-size: 9.3pt; }
+    .tag {
+      display: inline-block;
+      border: .6pt solid var(--line);
+      border-radius: 2mm;
+      padding: .5mm 1.8mm;
+      margin: 0 1.5mm 1.5mm 0;
+      background: #fffaf0;
+      color: var(--ink2);
+      font-size: 7.6pt;
+      white-space: nowrap;
+    }
+    .model-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3.5mm;
+      margin: 5mm 0 8mm;
+    }
+    .pillar {
+      background: var(--card);
+      border-top: 3pt solid var(--wine);
+      padding: 4mm;
+      border-radius: 3mm;
+      border-left: .7pt solid var(--line);
+      border-right: .7pt solid var(--line);
+      border-bottom: .7pt solid var(--line);
+      min-height: 38mm;
+    }
+    .pillar h3 {
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-size: 11pt;
+      margin: 0 0 2mm;
+      color: var(--ink);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 38mm 1fr 18mm;
+      gap: 3mm;
+      align-items: center;
+      margin: 2.6mm 0;
+      font-size: 8.7pt;
+    }
+    .bar-track {
+      height: 5.2mm;
+      background: #e8dfcf;
+      border-radius: 1.4mm;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--wine), var(--gold));
+    }
+    .note {
+      border-left: 2.4pt solid var(--gold);
+      padding: 3mm 4mm;
+      background: rgba(168,132,44,.08);
+      margin: 5mm 0 7mm;
+      break-inside: avoid;
+    }
+    ul { margin: 0 0 4mm 4.5mm; padding: 0; }
+    li { margin-bottom: 1.8mm; }
+    .risk {
+      display: grid;
+      grid-template-columns: 20mm 1fr;
+      gap: 3mm;
+      padding: 3mm 0;
+      border-bottom: .6pt solid var(--line);
+    }
+    .risk b { color: var(--wine); }
+    .footer {
+      margin-top: 8mm;
+      padding-top: 4mm;
+      border-top: .7pt solid var(--line);
+      color: var(--ink2);
+      font-size: 8pt;
+    }
+    .sources li { margin-bottom: 2.8mm; word-break: break-word; }
+    a { color: var(--wine); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <div class="eyebrow">Business Model Diagnostic Report</div>
+    <h1>海尔集团商业模型诊断报告</h1>
+    <div class="sub">从家电规模领先，到全球本土化运营，再到六大产业生态：海尔的核心问题不是有没有增长，而是生态扩张能否继续被用户场景、组织能力和财务质量同时托住。</div>
+    <div class="meta">
+      研究对象：海尔集团及核心上市平台海尔智家<br>
+      报告日期：2026-07-25<br>
+      交付格式：PDF 正式阅读版<br>
+      文 / PAISHU
+    </div>
+  </div>
+
+  <main>
+    <div class="running"><span>海尔集团商业模型诊断</span><span>PAISHU · 2026-07-25</span></div>
+
+    <section>
+      <h2>核心判断：海尔的模型是“硬制造现金流 + 全球本土化操作系统 + 生态期权”</h2>
+      <p class="lead">海尔不是单纯的家电制造商，也还不是所有生态板块都充分财务化的平台公司。更准确的判断是：海尔用智慧家庭和白电主业提供现金流与全球入口，用本土化研发、制造、渠道和多品牌矩阵稳定经营质量，再把大健康、数字经济、机器人、新能源、汽车等板块作为生态期权。</p>
+      <div class="grid">
+        <div class="card"><strong>集团规模</strong><div class="num">4268 亿元</div><div class="caption">海尔集团 2025 年全球收入，利润总额 322 亿元，员工 14.6 万名。来源：海尔集团官网。</div></div>
+        <div class="card"><strong>核心现金流</strong><div class="num">3023 亿元</div><div class="caption">海尔智家 2025 年收入，归母净利润 195.53 亿元。来源：海尔智家 2025 年报。</div></div>
+        <div class="card"><strong>海外结构</strong><div class="num">51.5%</div><div class="caption">海尔智家 2025 年海外收入约 1557.92 亿元，占收入约 51.5%。来源：2025 年报。</div></div>
+      </div>
+      <p>这套模型的强项，是把中国家电企业常见的“制造 + 渠道”升级成“品牌组合 + 本土化供应链 + 用户场景 + 数字化效率”。它的短板，是集团生态叙事大于部分板块的公开财务颗粒度，外部投资者和合作方很难一眼判断六大生态中哪些已经成为第二增长曲线，哪些仍处在战略孵化阶段。</p>
+    </section>
+
+    <section>
+      <h2>一、事实底座：集团生态很大，但可量化引擎主要仍在海尔智家</h2>
+      <p>海尔集团官网将集团定位为“全球领先的美好生活和数字化转型解决方案服务商”，并披露六大产业生态、10 大研发中心、71 个研究院、35 个工业园、173 个制造中心和 23 万个销售网络。集团旗下有 8 家上市公司，包括海尔智家、雷神科技、海尔生物、盈康生命、上海莱士、新时达、汽车之家、众淼控股。</p>
+      <p>但从商业模型诊断看，集团生态不能被平均看待。海尔智家仍是最清晰、最大体量、财务披露最完整的主引擎。它承担三类任务：提供规模收入，沉淀全球品牌和本地运营能力，为其他生态板块提供用户、场景、供应链和技术协同入口。</p>
+      <table>
+        <thead><tr><th>事实层</th><th>已公开证据</th><th>商业含义</th></tr></thead>
+        <tbody>
+          <tr><td>集团层</td><td>2025 年收入 4268 亿元，利润总额 322 亿元；六大产业生态；8 家上市公司。</td><td>海尔已从单一白电公司变成多生态控股型产业集团。</td></tr>
+          <tr><td>海尔智家层</td><td>2025 年收入 3023.29 亿元，归母净利润 195.53 亿元；海外收入 1557.92 亿元。</td><td>智慧家庭仍是集团现金流和全球入口。</td></tr>
+          <tr><td>2026Q1 最新波动</td><td>海尔智家 Q1 收入 736.87 亿元，归母净利润 46.52 亿元；北美受天气和贸易政策影响。</td><td>模型具备全球分散能力，但北美敞口仍会阶段性拖累利润。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="page-break">
+      <div class="running"><span>商业模型拆解</span><span>PAISHU · 经营诊断</span></div>
+      <h2>二、海尔的商业模式画布：真正资产不是工厂，而是“用户场景的组织化能力”</h2>
+      <table>
+        <thead><tr><th>模块</th><th>诊断</th></tr></thead>
+        <tbody>
+          <tr><td>目标客户</td><td>家庭用户、政企与产业客户、医疗科研机构、汽车消费用户、新能源与城市治理客户。主客户仍是全球家庭用户。</td></tr>
+          <tr><td>价值主张</td><td>从单品家电，升级为全场景智慧生活、综合暖通、家庭用水、适老、医疗、产业数字化和车家生活解决方案。</td></tr>
+          <tr><td>收入来源</td><td>硬件销售、渠道综合服务、物流和服务、商用暖通与制冷、产业数字化解决方案、医疗和汽车相关服务。</td></tr>
+          <tr><td>关键资源</td><td>全球品牌矩阵、本地化研发制造网络、用户共创机制、数字化库存和营销系统、工业互联网平台、并购整合能力。</td></tr>
+          <tr><td>关键活动</td><td>产品创新、全球本地化经营、DTC 和统仓 To-C 改造、供应链重构、生态伙伴协同、AI 与数字能力嵌入运营。</td></tr>
+          <tr><td>成本结构</td><td>制造成本、原材料、全球供应链、渠道费用、研发投入、并购整合成本、关税和区域合规成本。</td></tr>
+        </tbody>
+      </table>
+      <div class="model-map">
+        <div class="pillar"><h3>第一层：硬制造现金流</h3><p>冰箱、洗衣机、空调、厨电、水家电等核心品类提供规模、渠道和现金流，是集团生态的底盘。</p></div>
+        <div class="pillar"><h3>第二层：全球本土化系统</h3><p>GE Appliances、Fisher & Paykel、Candy、AQUA 等品牌不是简单贴牌，而是本地研发、制造和商业执行网络。</p></div>
+        <div class="pillar"><h3>第三层：生态期权组合</h3><p>大健康、数字经济、机器人、新能源、汽车等板块承接未来增长，但需要持续证明协同效率和财务回报。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>三、收入结构：海尔智家的增长来自“品类稳盘 + 海外扩张 + 其他业务抬升”</h2>
+      <p>海尔智家 2025 年收入增长 5.7%，不是某一个爆品单点驱动，而是多品类、多区域共同托底。年报中，空气解决方案增长 9.6%，水解决方案增长 11.1%，其他业务增长 15.0%；冰箱和厨电增速较低，但仍提供大体量基本盘。</p>
+      <div class="bar-row"><span>冰箱冷柜</span><div class="bar-track"><div class="bar" style="width: 62%;"></div></div><span>847.63 亿</span></div>
+      <div class="bar-row"><span>洗护</span><div class="bar-track"><div class="bar" style="width: 48%;"></div></div><span>655.65 亿</span></div>
+      <div class="bar-row"><span>空气方案</span><div class="bar-track"><div class="bar" style="width: 40%;"></div></div><span>543.91 亿</span></div>
+      <div class="bar-row"><span>厨电</span><div class="bar-track"><div class="bar" style="width: 30%;"></div></div><span>415.38 亿</span></div>
+      <div class="bar-row"><span>水方案</span><div class="bar-track"><div class="bar" style="width: 13%;"></div></div><span>179.64 亿</span></div>
+      <div class="caption">注：上图按 2025 年报披露的产品/业务收入绘制，数值单位为人民币；“其他业务”与分部抵消未纳入该条形图，避免误读为终端品类结构。</div>
+      <p>区域上，海尔智家 2025 年中国收入 1465.37 亿元，海外收入 1557.92 亿元。海外收入已经略高于中国市场，这意味着海尔的商业模型不再只是中国制造出口，而是全球市场内生经营。它的代价也更清楚：关税、区域需求、汇率、供应链和本地竞争都会直接进入利润表。</p>
+    </section>
+
+    <section class="page-break">
+      <div class="running"><span>护城河与风险</span><span>PAISHU · 商业模型诊断</span></div>
+      <h2>四、护城河：海尔最强的壁垒，是把多品牌全球化做成了可复制组织能力</h2>
+      <h3>1. 多品牌不是多商标，而是多价格带和多文化市场的入口</h3>
+      <p>海尔、卡萨帝、统帅、GE Appliances、Fisher & Paykel、AQUA、Candy 等品牌覆盖不同区域和消费层级。卡萨帝在中国高端洗衣机和高端冰箱价位段保持强份额，Leader 统帅在年轻用户中放量，GE Appliances 继续支撑北美市场。多品牌的价值在于减少单一品牌拉伸过度，也让集团能用不同品牌承接不同消费心理。</p>
+      <h3>2. 本地化经营降低了全球化的脆弱性</h3>
+      <p>海尔智家管理层把“中央平台 + 本地研发、制造、商业执行”视为核心竞争力。2026Q1 北美承压，但欧洲、南亚、东南亚仍增长，说明多区域结构能部分对冲单一区域波动。这是海尔和纯出口型制造企业的关键差别。</p>
+      <h3>3. 用户共创和 DTC 改造开始改变渠道效率</h3>
+      <p>海尔智家披露，2025 年中国 DTC 履约订单占总量 57%，空调品类中 DTC 经销商收入增长超过 130%。这说明海尔正在把传统分销体系改成更靠近用户的履约和库存系统，短期看是费用率改善，长期看是用户数据和场景复购能力。</p>
+      <h3>4. 技术创新是“产品爆款化”的必要条件</h3>
+      <p>海尔官网披露其 10+N 创新生态、2.8 万名以上全球研发人员、10 个全球研发中心和 71 个研究院。技术资源本身不是护城河，只有当它能转化为高端份额、节能产品、AI 家庭场景、商用暖通和工业数字化解决方案时，才成为可经营的壁垒。</p>
+    </section>
+
+    <section>
+      <h2>五、风险诊断：海尔现在最危险的不是规模，而是生态复杂度</h2>
+      <div class="risk"><b>R1</b><span><b>生态扩张的财务可见度不足。</b>集团六大生态覆盖面很宽，但公开材料中各生态对收入、利润、现金流的贡献口径不够统一。外部很容易看到愿景，却难以量化每条曲线的投入产出。</span></div>
+      <div class="risk"><b>R2</b><span><b>北美和关税仍是利润波动源。</b>2026Q1 海尔智家收入和利润同比下滑，管理层明确指出北美受到贸易政策和极端天气影响。全球本地化能缓冲风险，但不能消除区域利润冲击。</span></div>
+      <div class="risk"><b>R3</b><span><b>家电主业毛利承压。</b>2025 年报披露整体毛利率约 26.1%，同比下降 1.1 个百分点。海尔可以通过高端化和数字化效率抵消一部分压力，但价格竞争和原材料成本仍会压缩经营弹性。</span></div>
+      <div class="risk"><b>R4</b><span><b>并购整合能力会被持续考试。</b>GE Appliances、Candy、CCR、Kwikot 等案例证明海尔擅长跨境整合，但并购越多，组织一致性、协同兑现和资本纪律越重要。</span></div>
+      <div class="risk"><b>R5</b><span><b>“生态品牌”容易变成叙事溢价。</b>如果生态板块不能持续沉淀用户关系、复购服务、数据资产和利润贡献，生态就会停留在品牌语言，而不是商业模型。</span></div>
+    </section>
+
+    <section class="page-break">
+      <div class="running"><span>战略建议</span><span>PAISHU · 经营建议</span></div>
+      <h2>六、下一阶段建议：从“生态有多大”，转向“每个生态怎样赚钱”</h2>
+      <h3>1. 把六大生态拆成三类管理，不要平均用力</h3>
+      <table>
+        <thead><tr><th>分类</th><th>应放入的业务</th><th>管理重点</th></tr></thead>
+        <tbody>
+          <tr><td>现金流核心</td><td>智慧家庭、智慧暖通、核心白电、多品牌渠道</td><td>毛利率、库存周转、用户复购、全球供应链韧性。</td></tr>
+          <tr><td>协同增长</td><td>大健康、数字经济、商用制冷、城市治理</td><td>证明与制造、数据、服务网络之间的真实协同。</td></tr>
+          <tr><td>战略期权</td><td>机器人、新能源、汽车生态中的早期或转型板块</td><td>设定阶段性验证指标，避免非关联扩张消耗主业资源。</td></tr>
+        </tbody>
+      </table>
+      <h3>2. 对外叙事要从“生态品牌”改成“生态经营指标”</h3>
+      <p>建议海尔在集团层面对六大生态建立更清晰的披露框架：收入、利润、经营现金流、活跃用户、生态伙伴、复购率、解决方案订单、服务收入占比。这样可以把“生态”从抽象概念变成可追踪的经营资产。</p>
+      <h3>3. 北美市场要把短期应对变成结构重构</h3>
+      <p>2026Q1 的北美压力不是一次性噪声。关税、供应链和需求波动会长期存在。海尔需要继续推进本地供应链、价格带上移、成本生产率和产品组合升级，把北美从“规模市场”改造成“利润质量市场”。</p>
+      <h3>4. AI 不宜只做卖点，应优先进入运营系统</h3>
+      <p>海尔在 2026 年提出 AI 嵌入智慧家庭和运营效率。更高价值路径不是把 AI 当成产品宣传词，而是把它用于需求预测、库存、售后、用户场景推荐、能耗管理、工厂排产和商用暖通节能。AI 若不能降低成本或提高复购，就只是功能包装。</p>
+      <div class="note"><b>PAISHU 判断：</b>海尔未来 3 年的胜负手，不是再证明自己会做家电，而是证明“生态扩张仍然遵守商品力和市场关联”。只要新生态能复用海尔的用户、技术、制造、服务和本地化能力，它就是扩张；如果不能复用这些能力，它就是非关联多元化。</div>
+    </section>
+
+    <section>
+      <h2>七、结论：海尔的商业模型已经进入第二次压力测试</h2>
+      <p>第一次压力测试，是从中国家电品牌走向全球品牌。海尔通过海外并购、本地化运营和多品牌矩阵基本完成了这一步。</p>
+      <p>第二次压力测试，是从全球家电集团走向生态型产业集团。这一步更难，因为它不只要求规模增长，还要求每一个生态都能回答三个问题：用户是否真实存在，能力是否可复用，利润是否能沉淀。</p>
+      <p>因此，对海尔集团最准确的商业模型评价是：主业强、全球化深、组织能力稀缺，但生态扩张必须继续接受财务质量和协同效率的检验。海尔真正要守住的，不是“六大生态”的完整性，而是“用户中心 + 本地化经营 + 技术转化 + 资本纪律”这四个底层变量。</p>
+      <div class="footer">文 / PAISHU<br>Copyright © 2026 by PAISHU. All rights reserved.</div>
+    </section>
+
+    <section class="page-break">
+      <div class="running"><span>来源与口径</span><span>PAISHU · Evidence</span></div>
+      <h2>主要来源</h2>
+      <ul class="sources">
+        <li>[S1] 海尔集团官网：《关于海尔》，披露集团定位、六大产业生态、8 家上市公司、2025 年集团收入 4268 亿元、利润总额 322 亿元等。<br><a href="https://www.haier.com/about-haier/">https://www.haier.com/about-haier/</a></li>
+        <li>[S2] Haier Group official website: Haier Smart Home Reports Full-Year 2025 Results, 2026-03-26，披露海尔智家 2025 年收入、净利润、品牌、DTC、海外和新业务信息。<br><a href="https://www.haier.com/global/press-events/news/20260402_288863.shtml">https://www.haier.com/global/press-events/news/20260402_288863.shtml</a></li>
+        <li>[S3] FinancialReports.eu: Haier Smart Home Co., Ltd. Annual Report 2025，披露 2025 年收入、品类、区域、毛利率、费用率、资产和风险。<br><a href="https://financialreports.eu/filings/haier-smart-home-co-ltd/annual-report/2026/33050059/">https://financialreports.eu/filings/haier-smart-home-co-ltd/annual-report/2026/33050059/</a></li>
+        <li>[S4] 海尔集团官网：《海尔生态》，披露智慧家庭、大健康、数字经济、机器人、新能源、汽车六大生态及子方向。<br><a href="https://www.haier.com/haier-ecosystem/">https://www.haier.com/haier-ecosystem/</a></li>
+        <li>[S5] MarketScreener / EQS: Haier Smart Home Reports Q1 2026 Results, 2026-04-27，披露 2026Q1 收入、归母净利润、北美压力和新增长业务。<br><a href="https://www.marketscreener.com/news/haier-smart-home-reports-q1-2026-results-ce7f59ddd98cf320">https://www.marketscreener.com/news/haier-smart-home-reports-q1-2026-results-ce7f59ddd98cf320</a></li>
+        <li>[S6] Haier Global Tech Innovation，披露 10+N 创新生态、研发人员、研发中心、研究院、开放创新资源和原创技术。<br><a href="https://www.haier.com/global/tech/">https://www.haier.com/global/tech/</a></li>
+        <li>[S7] 项目本地知识库：PAISHU 商学方法论中“多样化战略和多元化战略”条目，用作扩张边界的分析框架参考，不作为海尔集团当前经营事实来源。</li>
+      </ul>
+      <h3>口径说明</h3>
+      <p>本报告把“海尔集团”与“海尔智家”分开处理。海尔集团用于判断产业生态、组织和战略方向；海尔智家用于分析可量化的收入、利润、区域、品类、渠道和经营波动。除非来源明确披露，本报告不把集团生态板块的愿景描述等同于已实现收入或利润贡献。</p>
+      <p>本报告为商业模型分析，不构成证券投资建议、财务审计意见或法律意见。</p>
+    </section>
+  </main>
+</body>
+</html>

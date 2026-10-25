@@ -1,0 +1,446 @@
+{
+  "schema_version": "paishu-ceo-agent/read-only-merge-handoff-v1",
+  "created_at": "2026-07-20T05:45:24Z",
+  "source_thread_id": "019f7aa8-fd71-7901-9595-0aee7291b130",
+  "purpose": "Freeze the V6.0 source queue at its read-only AUDIT boundary and hand its evidence to the single future fresh GLOBAL_CONTROL_PLANE queue.",
+  "coordination_disposition": {
+    "frozen": true,
+    "mutation_authority": false,
+    "approval_authority": false,
+    "direct_dispatch": false,
+    "resume_source_queue": false,
+    "supersede_source_queue": false,
+    "create_second_queue": false,
+    "expected_consumer": "the single fresh GLOBAL_CONTROL_PLANE queue created after task_queue, catalog, restore, and freshness repair",
+    "absorption_rule": "Re-audit on the consumer catalog, assign fresh Finding IDs and bindings, and treat this packet only as hash-pinned read-only evidence."
+  },
+  "source_queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260720-132718-v6-runtime-upgrade.json",
+    "queue_id": "queue-ff37c1403f5dd26805f2a8bd",
+    "run_id": "v6-runtime-upgrade-20260720-132718",
+    "target_mode": "REMEDIATE",
+    "state": "RUNNING",
+    "current_stage": "AUDIT",
+    "revision": 54,
+    "updated_at": "2026-07-20T05:37:44+00:00",
+    "queue_pre_hash_sha256": "3cb62b0d638ec8dcdded7972e7c002ca3ccb20cd75ccdc8ed6acc0025bf9f520",
+    "catalog_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+    "catalog_sha256": "8874382b127ff41549d5837b01ad66b8643d65876945dab10ea6f261b123dd7b",
+    "plan_digest": null,
+    "finding_snapshot_sha256": null,
+    "audit_lineage": null,
+    "post_audit_lineage": null,
+    "target_bindings_digest": null,
+    "phase_slice_bindings_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "counts": {
+      "BLOCKED": 0,
+      "CANCELLED": 0,
+      "FAILED": 0,
+      "MANUAL_CHECK": 0,
+      "PENDING": 48,
+      "READY": 15,
+      "RUNNING": 0,
+      "SKIPPED": 0,
+      "SUCCEEDED": 28,
+      "WAITING_APPROVAL": 0
+    },
+    "running_tasks": [],
+    "waiting_approval_tasks": [],
+    "freeze_note": "The queue ledger was not cancelled, resumed, approved, rewritten, or superseded. It remains byte-frozen at revision 54 by coordination instruction."
+  },
+  "completed_tasks": {
+    "succeeded_count": 28,
+    "succeeded_without_result": [
+      "QUEUE-INIT"
+    ],
+    "successful_result_count": 27,
+    "successful_result_set_sha256": "5cec10bcd5e2d816e1e7cc864da53258cbec3fd14c6b8ce9c21372ab9009da33",
+    "successful_result_hashes": [
+      {
+        "task_id": "AUDIT-AUTOMATION-SCRIPTS",
+        "result_sha256": "d8cbfbddb9a5916f4ab75e5347533bc64432d90532eb97b0eeb8855dbb061376"
+      },
+      {
+        "task_id": "AUDIT-COMMERCIAL-CONTENT",
+        "result_sha256": "3f62599e5ff15023028514a3c94f280c994b3326d053f37eae1d08f6ba3569c9"
+      },
+      {
+        "task_id": "AUDIT-GLOBAL-MEMORY",
+        "result_sha256": "b3c610e83b6dea992765bb7528ceb258c3fb90de2941caec9c8d81b2ae0bedc4"
+      },
+      {
+        "task_id": "AUDIT-KNOWLEDGE",
+        "result_sha256": "1c2e89b9fe9fee7e9611cb5fd9e97dfc4fafa061d44af19e9acdac7ee6444bf2"
+      },
+      {
+        "task_id": "AUDIT-PACKAGE-FRESHNESS",
+        "result_sha256": "bb8fb0d4759d3742c26179beddf055e8073d7a6578e025f7bb659120ef28926a"
+      },
+      {
+        "task_id": "AUDIT-PREFLIGHT",
+        "result_sha256": "6dbdfc5b0d275be78aed357a49914c72927ddd155459d427d4a307fb449f2e7f"
+      },
+      {
+        "task_id": "AUDIT-PRIVACY",
+        "result_sha256": "b67b15eee0904f3521461df7150d3b9de27bb047b948aed2b26fd74b9cda6e1b"
+      },
+      {
+        "task_id": "AUDIT-PROJECT-MEMORY",
+        "result_sha256": "ab5a5e0f73f49105fb9cee93bed9ac001534e535483a0bde4e5b50545ac7921b"
+      },
+      {
+        "task_id": "AUDIT-PROJECT-RULES",
+        "result_sha256": "2499c1addd57f5c02eb4637496a6981c1f0813929132d5d2e8090ed77e957189"
+      },
+      {
+        "task_id": "AUDIT-RESTORE-DRY-RUN",
+        "result_sha256": "c2f52041ba65f18929664aec5a7d4cfa05f86ab9228856f64b67c6a8292742ec"
+      },
+      {
+        "task_id": "AUDIT-SKILL-FRONTMATTER",
+        "result_sha256": "bf854afe03ea5a42a4ba75f994fc4b1b8fab26bee101b09cde9b531effbca1d6"
+      },
+      {
+        "task_id": "AUDIT-SKILL-ROUTES",
+        "result_sha256": "0d0d6ed6ba2e0d26ab19645be2c88fbe40923776da12ab90fe036bfb313b902a"
+      },
+      {
+        "task_id": "AUDIT-SKILL-SOURCE-REVIEW",
+        "result_sha256": "c79ac0da66f3a317ae07c8a4499cacd70b2ad2bb255a7738de5e56e80f0d084d"
+      },
+      {
+        "task_id": "AUDIT-SKILL-TIERS",
+        "result_sha256": "fdf50f3939f10b19ee7aef6918702780a4b595d0454f392848fa4b77b0b2b7a6"
+      },
+      {
+        "task_id": "AUDIT-TOOLS-APPS",
+        "result_sha256": "a2aee36c3e4b36ac3276077845f2b7040a76641cae32cee06d70192bb8f896e0"
+      },
+      {
+        "task_id": "STATUS-AGENT-INTEGRITY",
+        "result_sha256": "8d10e8153c90be0689c3bacfccd687f35bc90bb02ef7ed8e805eb733c9785e75"
+      },
+      {
+        "task_id": "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+        "result_sha256": "023be8356e924281984c80691c50c97b4e484c6fe4d6e1787facc26df9d6e3db"
+      },
+      {
+        "task_id": "STATUS-CAPABILITY-SURFACES",
+        "result_sha256": "e7a0eb5a9eaf4097dc07278f4a658f4a3a1d64684897f202cd7913d3a72a9422"
+      },
+      {
+        "task_id": "STATUS-MEMORY-EVIDENCE",
+        "result_sha256": "b517ced7d0d424232d9b7ea28d62883cf01c59721d72322c2accd253158eef2a"
+      },
+      {
+        "task_id": "STATUS-NEXT-TASK",
+        "result_sha256": "71738e9447ea91c77dd0b314f0a02706be48883a33c3e4f6ca3972e4289a2099"
+      },
+      {
+        "task_id": "STATUS-PACKAGE-FRESHNESS",
+        "result_sha256": "afb337cfdf4fa9d661dfb0fe2d5b9ed236640431d38e8dd4ecc2b4ff7fe5412e"
+      },
+      {
+        "task_id": "STATUS-RESTORE-READINESS",
+        "result_sha256": "500f945bdd447dfee041e5cd4031599664b02b7fd2e5c57ca073c80692e53e85"
+      },
+      {
+        "task_id": "STATUS-ROLE-ROUTING",
+        "result_sha256": "8766ea878b3c1696197746287f89ce9a189d6dcde0da4fbcc3b80a6fc2a670e5"
+      },
+      {
+        "task_id": "STATUS-RUNTIME-PARITY",
+        "result_sha256": "220e2778fd609416d1240de902bc6b0a2453663028778e9d5bebec3a74617c0b"
+      },
+      {
+        "task_id": "STATUS-RUNTIME-VERSION",
+        "result_sha256": "af74297d062ddc806f03add080faa67d4117a1a23979439cfaf32fd4b0d0b7c5"
+      },
+      {
+        "task_id": "STATUS-SKILL-LIFECYCLE",
+        "result_sha256": "664f22b6e963d345ffd227e9a2b59a03c940c20df34107203ca530e8f4a537b1"
+      },
+      {
+        "task_id": "STATUS-USER-PREFERENCES",
+        "result_sha256": "ba2425beaf164a768485f8b968a428301c79c89a2619ecf5765b75dc6c3c8bdf"
+      }
+    ]
+  },
+  "prepared_uncommitted_domain_payloads": {
+    "authority": false,
+    "queue_status": "AUDIT-G01 through AUDIT-G15 remain READY, not SUCCEEDED",
+    "use": "Candidate evidence only. The consumer must reassess and cannot copy their outcome as a stable Finding or approval.",
+    "files": [
+      {
+        "task_id": "AUDIT-G01",
+        "file_sha256": "999e21c59d8d9953e230c8fbaceb072ff6647540532110d781ff9e350579c806"
+      },
+      {
+        "task_id": "AUDIT-G02",
+        "file_sha256": "d8c853c8869b9d0b5f39ee49d5ee38ee41e9d065e7ca82b110cf8940eb797246"
+      },
+      {
+        "task_id": "AUDIT-G03",
+        "file_sha256": "192b38b1f60fd9c4e0483d32fbb40e5a6e9406834ce86444101bb11817d49044"
+      },
+      {
+        "task_id": "AUDIT-G04",
+        "file_sha256": "1dedfcaba99d0c8a6899b8caf79892a23b50abeee18f6faccf163eb2755d7e8f"
+      },
+      {
+        "task_id": "AUDIT-G05",
+        "file_sha256": "cd2dcb1e310112c40535fcbd518b3a5da798432c39a0e5681f8ac576c2552622"
+      },
+      {
+        "task_id": "AUDIT-G06",
+        "file_sha256": "fa0e7f70fcd0e1f628acbcea18153e725f3fb619109b44b639b262b2d6a979b0"
+      },
+      {
+        "task_id": "AUDIT-G07",
+        "file_sha256": "8d22f25b1fc0cfb3a2e14d8e352fb77ab030c4d60a75f6f6f118da9159655dcc"
+      },
+      {
+        "task_id": "AUDIT-G08",
+        "file_sha256": "ab20f3f3650674f71c2e66b701e181e909348369a29fc59b34964b90f994d3bd"
+      },
+      {
+        "task_id": "AUDIT-G09",
+        "file_sha256": "f23724fdd14c89850b47881826ad71e189087bdfaef9cd6dfeff0be0791e1cdc"
+      },
+      {
+        "task_id": "AUDIT-G10",
+        "file_sha256": "ad00c2ed0f4e3ce39747a3c2038c54d65d8b54beaf38470da6a9774412efb6db"
+      },
+      {
+        "task_id": "AUDIT-G11",
+        "file_sha256": "3040a351d4eca3b41a17b683d3b1ee97b305e2a9d9b6ca0e3a24bb50dae7c4bf"
+      },
+      {
+        "task_id": "AUDIT-G12",
+        "file_sha256": "93a0dc4ff16908b5954093750d290f72f5278d343264068779b8ef2b930e82b4"
+      },
+      {
+        "task_id": "AUDIT-G13",
+        "file_sha256": "b6edbaeaa0a54d92665c172ddc86aeec1c604fe93db59ef710414fac3925acb8"
+      },
+      {
+        "task_id": "AUDIT-G14",
+        "file_sha256": "ed139bb95dac4c052533ae962df251134fe3c15d423c0e5d9a972165c03f82da"
+      },
+      {
+        "task_id": "AUDIT-G15",
+        "file_sha256": "55f8bf7e0837266192669ae0062d8c1c730c26684a0c6bc3b018dbc1455bb753"
+      }
+    ]
+  },
+  "stable_findings": {
+    "ids": [],
+    "reason": "AUDIT-SYNTHESIZE, the seven audit artifacts, AUDIT-VALIDATE-ARTIFACTS, finding_snapshot_sha256, plan_digest, and target bindings were never produced. No stable Finding ID or approval exists to transfer."
+  },
+  "observed_current_state": {
+    "active_runtime_version": "5.5",
+    "v5_runtime_version_contract": "pass",
+    "v5_role_activation_contract": "pass with 16 roles and Portable/Live role-mesh parity",
+    "portable_live_runtime_parity": "pass at the frozen STATUS snapshot",
+    "restore_dry_run": "pass at the frozen STATUS/AUDIT snapshot",
+    "project_memory_evidence": "manual_check: inv.2026-07-19.035 references the currently missing PAISHU-Codex-Current.SHA256.txt",
+    "current_package": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current": "missing",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.zip": "missing",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.SHA256.txt": "missing"
+    },
+    "v6_status": "requested future target, not active and not written"
+  },
+  "v6_exact_impact_surface": {
+    "bounded_default": "Keep skill_system/codex-v5 as the lineage directory; replace only the current prompt pair and version markers. A codex-v6 directory migration is excluded unless the fresh audit explicitly expands scope.",
+    "a3_canonical_source_targets": [
+      {
+        "path": "skill_system/codex-v5/codex-prompt-v5.5-runtime.md",
+        "pre_hash": "63167ab715f191fc4d8dc86fb4fcd33b71390530df0bb1eb051fe6294068818b",
+        "operation": "replace current-only after the V6.0 runtime file validates"
+      },
+      {
+        "path": "skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+        "pre_hash": "missing",
+        "operation": "create as the active formal V6.0 runtime prompt"
+      },
+      {
+        "path": "skill_system/codex-v5/codex-prompt-v5.5-full.md",
+        "pre_hash": "cd1142408a23f0743b647c9e4c8bce978d57afecca228c7bb791d112140eb09d",
+        "operation": "replace current-only after the V6.0 full reference validates"
+      },
+      {
+        "path": "skill_system/codex-v5/codex-prompt-v6.0-full.md",
+        "pre_hash": "missing",
+        "operation": "create as the active formal V6.0 full reference"
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+        "pre_hash": "e7d550823fb7dd7e415167c2af5bb5cb507b1c1bacb96415dc37ff2d5402d583",
+        "operation": "set runtime_version 6.0, active prompt filenames, and V6.0 role-mesh markers without weakening release contracts"
+      },
+      {
+        "path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+        "pre_hash": "03eafc5fef9d4e2c9b8bb8d1c8a8045da8723365941e2857455b8d5d2a5af7df",
+        "operation": "change the active role-mesh declaration and title examples to V6.0; preserve the 16-role registry"
+      },
+      {
+        "path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md",
+        "pre_hash": "df153242fac3723ab9cdc4a67214810723b22a9b91723c9adfadaa08470b1bd4",
+        "operation": "update only the active role-mesh description to V6.0"
+      },
+      {
+        "path": "AGENTS.md",
+        "pre_hash": "f7bcc86f93dcf70ff44a3f16faeb5cb6380da01c857515a44027ac7f58612ff6",
+        "operation": "update active V5.5 runtime and role-mesh declarations to V6.0 while preserving current governance behavior"
+      },
+      {
+        "path": ".ai_project.md",
+        "pre_hash": "45cf18a594c9e873b185766939652f15aee160482c90687cc0c953761eabb3bf",
+        "operation": "supersede the active Current Prompt Contract only after verified convergence"
+      },
+      {
+        "path": "docs/CURRENT_OPERATING_STATE.md",
+        "pre_hash": "a0f17946bf503feb09b3cefb122ff26a50df33a16bbaad865d418f46cd03836a",
+        "operation": "record V6.0 as current only after its runtime and package gates pass"
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/audits/CURRENT_RUNTIME.md",
+        "pre_hash": "8869e99f9e955c89cd1e9fd1a394a3f8e39ea8e8df786559f756485cd93ded22",
+        "operation": "update current-version conclusions without rewriting historical V5.5 evidence"
+      },
+      {
+        "path": "portable-runtime/MANIFEST.md",
+        "pre_hash": "18930b3e6c264a7d6aa33ab516920cd2df64b2a1d7f75981450e4d39adddf1af",
+        "operation": "declare the V6.0 runtime contract after validation"
+      },
+      {
+        "path": "docs/project-structure.md",
+        "pre_hash": "c3252a5ee25ebf514779ca7e8ffe45b18ad461f39f1d6a2a45749f32d6862843",
+        "operation": "update the active prompt-pair description only"
+      }
+    ],
+    "l3_kg3_evidence_targets": [
+      {
+        "path": "docs/knowledge/project-graph.json",
+        "pre_hash": "1a0ce1d9dce49c98386ed1c0ff5e34051242924ad31a1b90b521e00e7f772be0"
+      },
+      {
+        "path": "docs/knowledge/graph-index.md",
+        "pre_hash": "b90e8b62b2b4e1ae5c008482df9e3e8d50f59d87ded8788ae7521153cb2828fa"
+      },
+      {
+        "path": "docs/memory/evidence/index.jsonl",
+        "pre_hash": "7e9b3dc4fe00c31d08a199206b034edde94b495e10507e46a9462f3e08b2985e"
+      },
+      {
+        "path": "docs/memory/invalidations.jsonl",
+        "pre_hash": "ffa5009adfc15f8401b5955b7329f9186a535736f414fdd915a3221461187ad9"
+      },
+      {
+        "path": "docs/memory/retrieval-index.json",
+        "pre_hash": "ccc251db17a490769ff92638c835987f70e678186cbaa2ff1c11c732f6a53193"
+      }
+    ],
+    "a4_live_and_current_targets": [
+      {
+        "path": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+        "pre_hash": "03eafc5fef9d4e2c9b8bb8d1c8a8045da8723365941e2857455b8d5d2a5af7df",
+        "operation": "exact mirror from verified Portable"
+      },
+      {
+        "path": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/INDEX.md",
+        "pre_hash": "df153242fac3723ab9cdc4a67214810723b22a9b91723c9adfadaa08470b1bd4",
+        "operation": "exact mirror from verified Portable"
+      },
+      {
+        "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current",
+        "pre_hash": "missing",
+        "operation": "build the sole Current directory from converged V6.0 sources"
+      },
+      {
+        "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.zip",
+        "pre_hash": "missing",
+        "operation": "build and verify the sole Current ZIP"
+      },
+      {
+        "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.SHA256.txt",
+        "pre_hash": "missing",
+        "operation": "generate and verify final checksum authority"
+      }
+    ],
+    "explicit_exclusions": [
+      "historical V5.5 queues, audits, hardening notes, manuals, and rollout evidence",
+      "Suno or any third-party product/model references containing v5.5",
+      "output and archived package trees",
+      "the frozen executable-task-catalog.json in this source queue",
+      "a skill_system/codex-v6 directory migration unless the fresh audit separately approves it"
+    ]
+  },
+  "unexecuted_actions": [
+    "AUDIT-G01 through AUDIT-G15 were not claimed or completed in the ledger.",
+    "AUDIT-SYNTHESIZE and the strict seven-artifact audit set were not generated or validated.",
+    "No stable Finding ID, audit lineage, finding snapshot, remediation plan, target binding, phase slice, or approval was created.",
+    "No V6.0 prompt file was created and no V5.5 prompt file was changed, moved, or deleted.",
+    "runtime-version.json, role mesh, INDEX, AGENTS.md, project state, manifests, project memory, and KG were not changed.",
+    "No Portable-to-Live synchronization occurred.",
+    "No Current directory, ZIP, or checksum was built.",
+    "No final-release, V6 restore, package-freshness, checksum, post-audit, closeout, cleanup, or memory-sync action ran.",
+    "The source queue was not cancelled or superseded."
+  ],
+  "recommended_phase_slices": [
+    {
+      "phase": "FRESH-REBASE",
+      "action_class": "A1/A2",
+      "authority": "fresh consumer queue only",
+      "actions": [
+        "Load the repaired task_queue and new catalog.",
+        "Verify every source pre-hash and re-run STATUS plus the relevant G01-G15 audit.",
+        "Import the completed result hashes and prepared domain payload hashes as evidence only.",
+        "Assign fresh stable Finding IDs, audit lineage, finding snapshot, target bindings, and plan digest."
+      ]
+    },
+    {
+      "phase": "V6-SOURCE-CUTOVER",
+      "action_class": "A3",
+      "authority": "fresh plan-bound approval",
+      "actions": [
+        "Create the V6.0 runtime/full prompt pair.",
+        "Update runtime-version.json and the canonical Portable role-mesh/INDEX markers.",
+        "Update only active project rules and current-state declarations.",
+        "Remove the V5.5 prompt pair only after the V6 pair and contract validate under current-only policy."
+      ]
+    },
+    {
+      "phase": "V6-EVIDENCE-KG",
+      "action_class": "A2/A3",
+      "authority": "fresh plan-bound approval where required",
+      "actions": [
+        "Record the superseded V5.5 active relationship and the new V6.0 relationship without rewriting historical evidence.",
+        "Update project evidence, invalidations, retrieval index, KG3 relationships, and current-state source hashes.",
+        "Keep the absent Current checksum reference unresolved until the Current build succeeds."
+      ]
+    },
+    {
+      "phase": "V6-LIVE-CURRENT-CONVERGENCE",
+      "action_class": "A4",
+      "authority": "fresh exact-target approval",
+      "actions": [
+        "Synchronize the verified Portable role-mesh/INDEX to Live.",
+        "Build a V6.0 Current directory, ZIP, and checksum before any parity gate that requires Current to match the new sources.",
+        "Use the repaired catalog ordering so pre-build parity cannot deadlock Current construction."
+      ]
+    },
+    {
+      "phase": "V6-VERIFY-CLOSEOUT",
+      "action_class": "A1/A2 with any catalog-declared A4 rebuild kept exact-bound",
+      "authority": "fresh consumer queue",
+      "actions": [
+        "Run runtime-version, role activation, Portable/Live/Current parity, restore, freshness, checksum, and final release gates.",
+        "Generate and validate the independent post-remediation audit set.",
+        "Resolve the Current-checksum evidence gap only from the verified new checksum.",
+        "Close out the fresh queue and then apply current-only cleanup under its own approved bindings."
+      ]
+    }
+  ]
+}

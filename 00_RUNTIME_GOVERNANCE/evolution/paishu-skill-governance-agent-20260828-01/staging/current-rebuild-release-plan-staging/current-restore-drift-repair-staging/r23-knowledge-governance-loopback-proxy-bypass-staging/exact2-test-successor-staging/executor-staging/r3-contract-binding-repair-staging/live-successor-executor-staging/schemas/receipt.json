@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract_digest": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "contract_sha256": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "durable": {"const": true, "type": "boolean"},
+    "executor_sha256": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "further_target_mutation_allowed": {"const": false, "type": "boolean"},
+    "live_exact2_parity": {"const": true, "type": "boolean"},
+    "live_target_binding_digest": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "mutation_count": {"const": 2, "type": "integer"},
+    "ordered_poststate": {"maxItems": 2, "minItems": 2, "type": "array"},
+    "parent_core_receipt_sha256": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "parent_core_receipt_verified": {"const": true, "type": "boolean"},
+    "portable_source_receipt_sha256": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "receipt_schema_sha256": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "schema_version": {"const": "paishu/r23-live-exact2-receipt-v1", "type": "string"},
+    "seal": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "source_set_digest": {"pattern": "^sha256:[0-9a-f]{64}$", "type": "string"},
+    "state": {"const": "COMMITTED", "type": "string"},
+    "terminal": {"const": true, "type": "boolean"}
+  },
+  "required": ["schema_version","state","terminal","mutation_count","further_target_mutation_allowed","durable","live_exact2_parity","portable_source_receipt_sha256","source_set_digest","live_target_binding_digest","ordered_poststate","parent_core_receipt_verified","parent_core_receipt_sha256","executor_sha256","contract_sha256","contract_digest","receipt_schema_sha256","seal"],
+  "type": "object"
+}

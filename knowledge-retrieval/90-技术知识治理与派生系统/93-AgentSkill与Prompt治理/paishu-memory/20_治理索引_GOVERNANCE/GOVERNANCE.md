@@ -1,0 +1,21 @@
+# Candidate Governance
+
+- legacy_asset: `09_RAG_MATERIALS/paishu-memory`
+- legacy_asset_tree_sha256: `sha256:f541129141324c95165188ce03d779106df50693217a2b60363997593aec9f51`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `90-99`
+- jd_category_proposal: `93`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `90-技术知识治理与派生系统/93-AgentSkill与Prompt治理/paishu-memory`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-004-f871ee771a8d`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/paishu-memory-card.md`; it is not an independent source.

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="paishu-method-source" content="从诊断到资产化_90天陪跑_暗场短剧工作台版_v2">
+  <title>健康食品与保健品产业数据资产化升级方案｜90天陪跑｜PAISHU</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root {
+      --ink: #06111a;
+      --paper: #f4f7f6;
+      --paper2: #e7efec;
+      --line: rgba(10, 43, 53, .18);
+      --white: #f6faf9;
+      --muted: #a8bbb8;
+      --cyan: #7ce7d8;
+      --cyan2: #0da99e;
+      --pink: #fe837b;
+      --sun: #f5ca65;
+      --blue: #7bc5fb;
+      --dark: #061118;
+      --dark2: #0b2025;
+      --danger: #f06c70;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dce4e1; color: var(--ink); font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", sans-serif; }
+    .page {
+      position: relative; width: 210mm; height: 297mm; overflow: hidden;
+      padding: 18mm 20mm 16mm; background:
+        radial-gradient(circle at 90% 8%, rgba(124,231,216,.17), transparent 26%),
+        radial-gradient(circle at 4% 92%, rgba(254,131,123,.12), transparent 28%),
+        linear-gradient(135deg, #07141a, #0a252a 53%, #081619);
+      color: var(--white); break-after: page; page-break-after: always;
+    }
+    .page::before { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size: 10mm 10mm; mask-image: linear-gradient(to bottom, black, transparent 88%); pointer-events:none; }
+    .page.light { background: var(--paper); color: var(--ink); }
+    .page.light::before { background-image: linear-gradient(rgba(6,17,26,.035) 1px,transparent 1px), linear-gradient(90deg,rgba(6,17,26,.035) 1px,transparent 1px); }
+    .page.cyan-page { background: linear-gradient(135deg,#06181d,#0c3f42 58%,#145f62); }
+    .page.rose-page { background: linear-gradient(135deg,#1b1320,#592c35 63%,#202022); }
+    .page.sand-page { background: linear-gradient(135deg,#f4ecd5,#eee1bd 56%,#dbd4ba); color: #17262b; }
+    .page > * { position: relative; z-index: 1; }
+    .nav { height: 9mm; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.18); font-size:8.5pt; letter-spacing:.12em; color: var(--muted); }
+    .light .nav, .sand-page .nav { border-color:var(--line); color:#53726d; }
+    .brand { display:flex; gap:2.5mm; align-items:center; font-weight:800; letter-spacing:.1em; }
+    .mark { width:5.2mm; height:5.2mm; border-radius:50%; background:var(--cyan); color:var(--dark); display:grid; place-items:center; font-size:7pt; letter-spacing:0; font-weight:900; }
+    .nav-right { font-size:7.5pt; letter-spacing:.09em; }
+    .footer { position:absolute; left:20mm; right:20mm; bottom:8.5mm; display:flex; justify-content:space-between; color:rgba(232,246,244,.6); font-size:7.5pt; letter-spacing:.08em; }
+    .light .footer, .sand-page .footer { color:#55706c; }
+    .kicker { margin-top:13mm; color:var(--cyan); font-size:10pt; font-weight:800; letter-spacing:.15em; }
+    h1,h2,h3,p { margin:0; }
+    h1 { margin-top:8mm; max-width:135mm; font-size:34pt; line-height:1.18; letter-spacing:-.04em; font-weight:900; }
+    h2 { font-size:23pt; line-height:1.25; letter-spacing:-.035em; font-weight:900; }
+    h3 { font-size:12.5pt; line-height:1.35; font-weight:800; }
+    .lead { margin-top:5mm; max-width:137mm; font-size:12pt; line-height:1.7; color:#c2d8d5; }
+    .light .lead, .sand-page .lead { color:#4c6966; }
+    .rule { width:31mm; height:2px; margin:8mm 0; background:linear-gradient(90deg,var(--pink),var(--cyan),transparent); }
+    .cover-ring { position:absolute; width:134mm; height:134mm; right:-42mm; bottom:-24mm; border:1px solid rgba(124,231,216,.45); border-radius:50%; box-shadow: inset 0 0 0 15mm rgba(124,231,216,.04), inset 0 0 0 31mm rgba(124,231,216,.05), 0 0 35mm rgba(124,231,216,.12); }
+    .cover-block { position:absolute; bottom:29mm; left:20mm; width:119mm; border-left:2px solid var(--pink); padding:4mm 0 4mm 5mm; color:#d2e6e2; font-size:11pt; line-height:1.75; }
+    .cover-meta { position:absolute; right:20mm; bottom:22mm; text-align:right; color:#a7cbc6; font-size:8pt; line-height:1.8; letter-spacing:.1em; }
+    .page-title { margin-top:13mm; display:flex; gap:5mm; align-items:flex-start; }
+    .page-no { flex:0 0 auto; color:var(--pink); font-weight:900; letter-spacing:.06em; font-size:16pt; line-height:1.2; }
+    .page-title p { margin-top:3mm; max-width:139mm; color:#c6dbd7; line-height:1.65; font-size:11.2pt; }
+    .light .page-title p, .sand-page .page-title p { color:#4c6864; }
+    .grid { display:grid; gap:4mm; margin-top:9mm; }
+    .g2 { grid-template-columns:repeat(2,1fr); }
+    .g3 { grid-template-columns:repeat(3,1fr); }
+    .card { min-height:35mm; padding:5mm; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.055); border-radius:2.5mm; }
+    .light .card, .sand-page .card { background:rgba(255,255,255,.5); border-color:var(--line); }
+    .card .mini { display:block; margin-bottom:3mm; color:var(--cyan); font-size:8pt; font-weight:900; letter-spacing:.13em; }
+    .light .card .mini, .sand-page .card .mini { color:#087c76; }
+    .card p { margin-top:2mm; font-size:9.6pt; line-height:1.6; color:#c3d7d4; }
+    .light .card p, .sand-page .card p { color:#4c6765; }
+    .card.pink { border-top:3px solid var(--pink); }
+    .card.yellow { border-top:3px solid var(--sun); }
+    .card.blue { border-top:3px solid var(--blue); }
+    .card.cyan { border-top:3px solid var(--cyan); }
+    .statement { margin-top:9mm; padding:5.5mm 6mm; background:rgba(124,231,216,.1); border-left:3px solid var(--cyan); color:#dff4ef; font-size:12pt; line-height:1.6; font-weight:700; }
+    .light .statement, .sand-page .statement { background:rgba(13,169,158,.12); color:#173d3a; }
+    .nine { display:grid; grid-template-columns:repeat(3,1fr); gap:3.5mm; margin-top:8mm; }
+    .nine > div { min-height:31mm; border:1px solid rgba(255,255,255,.21); border-radius:2.5mm; padding:4.5mm; background:rgba(255,255,255,.06); }
+    .nine b { display:block; color:var(--cyan); font-size:13pt; line-height:1; }
+    .nine span { display:block; margin-top:2.5mm; font-weight:800; font-size:9.5pt; line-height:1.45; }
+    .scope { margin-top:7mm; padding:4.5mm 5mm; border:1px dashed rgba(124,231,216,.7); color:#d4ece8; font-size:9.7pt; line-height:1.55; }
+    .light .nine > div, .sand-page .nine > div { background:rgba(255,255,255,.58); border-color:var(--line); }
+    .light .nine b, .sand-page .nine b { color:#087c76; }
+    .light .nine span, .sand-page .nine span { color:#173330; }
+    .light .scope, .sand-page .scope { color:#164642; border-color:rgba(13,169,158,.55); background:rgba(13,169,158,.08); }
+    .flow { margin-top:12mm; display:flex; align-items:stretch; gap:0; }
+    .flow-item { position:relative; flex:1; padding:5.5mm 3.5mm 4.5mm; min-height:40mm; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); }
+    .flow-item + .flow-item { border-left:0; }
+    .flow-item b { color:var(--cyan); font-size:8pt; letter-spacing:.1em; }
+    .flow-item span { display:block; margin-top:3mm; font-size:10pt; line-height:1.45; font-weight:800; }
+    .flow-item small { display:block; margin-top:2mm; font-size:8.2pt; line-height:1.45; color:#b6ceca; }
+    .build-lane { margin-top:8mm; display:grid; grid-template-columns:25mm 1fr; gap:4mm; }
+    .lane-num { color:var(--cyan); font-size:23pt; font-weight:900; line-height:1; }
+    .lane-row { display:grid; grid-template-columns:31mm 1fr 42mm; gap:3mm; padding:3.4mm 0; border-top:1px solid rgba(255,255,255,.16); font-size:9.5pt; line-height:1.45; }
+    .lane-row b { color:#eaf8f5; } .lane-row span { color:#b9d0cc; } .lane-row em { color:var(--sun); font-style:normal; font-size:8.4pt; }
+    .light .lane-row { border-color:var(--line); } .light .lane-row b { color:#13302f; } .light .lane-row span { color:#4d6966; } .light .lane-row em { color:#9a6820; }
+    .table { margin-top:8mm; border-top:1px solid rgba(255,255,255,.28); }
+    .tr { display:grid; grid-template-columns:28mm 1fr 43mm; border-bottom:1px solid rgba(255,255,255,.18); min-height:16mm; }
+    .tr div { padding:3.5mm 3mm; font-size:9.2pt; line-height:1.45; }
+    .tr .head { color:var(--cyan); font-weight:900; font-size:8.3pt; letter-spacing:.09em; }
+    .tr div:last-child { color:var(--sun); }
+    .light .table,.light .tr { border-color:var(--line); } .light .tr .head { color:#087c76; } .light .tr div:last-child { color:#9a6820; }
+    .asset-board { margin-top:8mm; display:grid; grid-template-columns:1.2fr .8fr; gap:5mm; }
+    .asset-stage { min-height:122mm; border:1px solid rgba(255,255,255,.26); border-radius:3mm; padding:7mm; background:linear-gradient(145deg, rgba(124,231,216,.13), rgba(255,255,255,.035)); }
+    .asset-stage .dots { height:50mm; display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+    .asset-stage .dot { border-radius:50%; border:1px solid rgba(255,255,255,.4); background:radial-gradient(circle at 32% 30%, rgba(124,231,216,.8), rgba(124,231,216,.05) 65%); }
+    .asset-stage .dot:nth-child(2) { background:radial-gradient(circle at 32% 30%, rgba(254,131,123,.8), rgba(254,131,123,.04) 65%); }
+    .asset-stage .dot:nth-child(3) { background:radial-gradient(circle at 32% 30%, rgba(245,202,101,.75), rgba(245,202,101,.04) 65%); }
+    .asset-stage h3 { margin-top:5mm; font-size:15pt; } .asset-stage p { margin-top:3mm; color:#c4dad6; font-size:10pt; line-height:1.65; }
+    .asset-list { display:grid; gap:3.5mm; align-content:start; }
+    .asset-list .card { min-height:27mm; }
+    .film { margin-top:8mm; height:39mm; border-top:2px dashed rgba(255,255,255,.65); border-bottom:2px dashed rgba(255,255,255,.65); display:grid; grid-template-columns:repeat(7,1fr); gap:2mm; padding:4mm 0; }
+    .film div { background:linear-gradient(145deg,rgba(254,131,123,.55),rgba(124,231,216,.2)); border-radius:1.5mm; }
+    .film div:nth-child(even) { background:linear-gradient(145deg,rgba(124,197,251,.52),rgba(245,202,101,.18)); }
+    .triptych { margin-top:9mm; display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+    .triptych > div { min-height:75mm; padding:5mm; border-radius:3mm; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); }
+    .triptych b { font-size:16pt; color:var(--cyan); } .triptych p { margin-top:5mm; color:#c5dad7; font-size:10pt; line-height:1.65; }
+    .loop { margin:13mm auto 0; width:138mm; height:138mm; position:relative; border:2px solid rgba(124,231,216,.66); border-radius:50%; box-shadow:inset 0 0 0 10mm rgba(124,231,216,.05), 0 0 18mm rgba(124,231,216,.1); }
+    .loop-core { position:absolute; inset:42mm; display:grid; place-items:center; border-radius:50%; background:rgba(124,231,216,.15); text-align:center; font-weight:900; line-height:1.5; }
+    .tag { position:absolute; width:44mm; padding:3.5mm; border:1px solid rgba(255,255,255,.24); border-radius:2mm; background:#0d282d; font-size:8.7pt; line-height:1.45; }
+    .tag b { color:var(--cyan); }
+    .tag.a { top:-3mm; left:45mm; } .tag.b { top:48mm; right:-27mm; } .tag.c { bottom:-3mm; left:45mm; } .tag.d { top:48mm; left:-27mm; }
+    .gates { margin-top:10mm; display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+    .gate { min-height:34mm; padding:4mm; background:rgba(255,255,255,.06); border-top:3px solid var(--cyan); }
+    .gate:nth-child(2) { border-color:var(--pink); } .gate:nth-child(3) { border-color:var(--sun); } .gate:nth-child(4) { border-color:var(--blue); }
+    .gate b { font-size:10pt; } .gate p { margin-top:2mm; color:#c2d8d4; font-size:8.5pt; line-height:1.5; }
+    .closing { margin-top:22mm; max-width:140mm; font-size:28pt; font-weight:900; line-height:1.28; letter-spacing:-.035em; }
+    .closing span { color:var(--cyan); }
+    .check { margin-top:11mm; display:grid; grid-template-columns:repeat(2,1fr); gap:3mm; }
+    .check div { padding:4mm; border-left:2px solid var(--pink); background:rgba(255,255,255,.06); font-size:9.5pt; line-height:1.55; }
+    .check b { color:var(--cyan); }
+    @media screen { .page { margin:12px auto; box-shadow:0 12px 35px rgba(6,17,26,.22); } }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="cover-ring"></div>
+    <div class="nav"><div class="brand"><span class="mark">P</span>PAISHU / HEALTH FOOD</div><div class="nav-right">90 天陪跑 · 产业专属版</div></div>
+    <div class="kicker">HEALTH FOOD / 90-DAY ASSET OPERATING SYSTEM</div>
+    <h1>健康食品与保健品产业<br>数据资产化升级方案</h1>
+    <div class="rule"></div>
+    <p class="lead">面向保健食品、营养补充剂、功能性食品、药食同源产品与有机食材的研发、生产与销售。用 90 天把产品资料、品牌表达、渠道协作与反馈更新，建设成可持续调用的经营资产系统。</p>
+    <div class="cover-block">7 天面对面完成诊断、盘点与方案冻结，83 天线上共建、训练、复盘与交付；以一条产品线为首个建设单元，完整走通九项资产链路。</div>
+    <div class="cover-meta">PAISHU<br>CONTENT &amp; DATA ASSET WORKBENCH<br>2026</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01</span></div>
+  </section>
+
+  <section class="page cyan-page">
+    <div class="nav"><div class="brand"><span class="mark">90</span>90-DAY DELIVERY RHYTHM</div><div class="nav-right">7 天现场起盘 · 83 天线上落地</div></div>
+    <div class="page-title"><div class="page-no">90</div><div><h2>90 天三幕陪跑：把九项资产<br>从诊断带到团队接管</h2><p>90 天是完整项目周期，不是 90 天驻场；前 7 天完成深度面对面共创，后 83 天以线上辅导、协作迭代、作业复盘和资产交付推进。</p></div></div>
+    <div class="flow">
+      <div class="flow-item"><b>第 0–7 天</b><span>第一幕 · 现场起盘</span><small>产品线诊断、业务访谈、资料盘点、短剧化方向共创与 90 天执行方案冻结。</small></div>
+      <div class="flow-item"><b>第 8–35 天</b><span>第二幕 · 智能资产</span><small>共建企业 Agent、九类知识库与优先 AI 流程助手。</small></div>
+      <div class="flow-item"><b>第 36–63 天</b><span>第二幕 · 表达资产</span><small>共建产品视觉、产品短剧化与 AI 3D 延展资产。</small></div>
+      <div class="flow-item"><b>第 64–90 天</b><span>第三幕 · 训练闭环</span><small>渠道分发训练、聚合反馈复盘、知识更新与团队接管验收。</small></div>
+    </div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">CORE VALUE</span><h3>产品短剧化仍是核心表达</h3><p>让研发故事、产品场景、消费者问题与品牌价值进入连续、可复用的内容表达。</p></div>
+      <div class="card yellow"><span class="mini">INDUSTRY ADAPTATION</span><h3>产业资料决定边界</h3><p>行业适配发生在产品线、标签、来源、审校和渠道资料上；九项资产化主链保持完整。</p></div>
+      <div class="card cyan"><span class="mini">DELIVERY LOGIC</span><h3>陪跑必须形成可验收资产</h3><p>每一阶段都绑定输入、责任人、交付物与抽样调用；未通过验收的资产不进入下一阶段稳定使用。</p></div>
+    </div>
+    <div class="statement">建设对象是“可追溯、可调用、可审校、可更新”的产品经营资产；不构成功效、安全性、适用性或合规结论。</div>
+    <div class="footer"><span>PAISHU · 健康食品与保健品产业资产化</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">Ⅰ</span>HEALTH FOOD BOUNDARY</div><div class="nav-right">九大领域中的产业专属线</div></div>
+    <div class="page-title"><div class="page-no">Ⅰ</div><div><h2>健康食品与保健品产业：从产品资料到可信经营资产</h2><p>本专属方案聚焦保健食品、营养补充剂、功能性食品、药食同源产品与有机食材的研发、生产与销售；九大领域仅作为协同边界。</p></div></div>
+    <div class="nine">
+      <div><b>01</b><span>医疗服务与医疗产业</span></div>
+      <div><b>02</b><span>医药与医疗器械产业</span></div>
+      <div><b>03</b><span>健康管理与预防产业</span></div>
+      <div><b>04</b><span>健康食品与保健品产业</span></div>
+      <div><b>05</b><span>健康养老与康养产业</span></div>
+      <div><b>06</b><span>健康科技与数字医疗产业</span></div>
+      <div><b>07</b><span>健康旅游与养生产业</span></div>
+      <div><b>08</b><span>运动健康与休闲产业</span></div>
+      <div><b>09</b><span>健康保险与金融产业</span></div>
+    </div>
+    <div class="scope"><b>范围规则：</b>一次先锚定一条产品/服务线，例如一个品类、一套配方资料或一类渠道承接；涉及跨领域经营时分别界定事实、产品资料、数据边界、责任、流程与验收。</div>
+    <div class="footer"><span>PAISHU · 产业全景 / 业务线选择</span><span>03</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">A</span>FORMAT SELECTION</div><div class="nav-right">从全景到一条产品线</div></div>
+    <div class="page-title"><div class="page-no">A</div><div><h2>从产业全景中，选定一条产品线独立打造</h2><p>先把产品线、资料状态与渠道场景说清楚，才谈资产化。产品线是研发、生产、内容、渠道、责任与验收的共同边界。</p></div></div>
+    <div class="build-lane">
+      <div class="lane-num">01</div>
+      <div>
+        <div class="lane-row"><b>选定对象</b><span>品类/产品线、研发或生产环节、目标渠道与品牌表达场景。</span><em>范围清晰</em></div>
+        <div class="lane-row"><b>明确可用资料</b><span>配方/原料资料、标签与包装信息、品牌材料、FAQ、SOP 与审批记录。</span><em>授权后纳入</em></div>
+        <div class="lane-row"><b>设定责任</b><span>产品、质量、品牌、渠道与标签/广告合规责任人。</span><em>明确到人</em></div>
+        <div class="lane-row"><b>冻结首批场景</b><span>产品说明、内容主题、渠道承接、消费者常见问题与协作动作。</span><em>可验收</em></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card cyan"><span class="mini">IN SCOPE</span><h3>方法可复用</h3><p>诊断、产品资产、流程、表达、渠道反馈和更新的方法可以复用。</p></div>
+      <div class="card pink"><span class="mini">SEPARATE BOUNDARY</span><h3>事实边界必须分开</h3><p>跨领域时，不能把集团标签、资料或数据混作同一条业务线的事实。</p></div>
+    </div>
+    <div class="footer"><span>PAISHU · 范围与责任冻结</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">00</span>FORMAT DIAGNOSIS</div><div class="nav-right">第一幕 · 第 0–7 天</div></div>
+    <div class="page-title"><div class="page-no">00</div><div><h2>产业诊断：先看清产品、资料、渠道链与责任</h2><p>诊断先行：识别研发、生产、产品资料、渠道表达与反馈断点，再确定建设优先级。</p></div></div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">A / 经营体检</span><h3>产品与渠道</h3><p>识别研发、生产、标签、渠道协作、消费者问题与内容承接的真实断点。</p></div>
+      <div class="card yellow"><span class="mini">B / 资产盘点</span><h3>资料与版本</h3><p>盘清原料/产品资料、包装与标签、品牌表达、SOP、历史内容、视觉素材与授权状态。</p></div>
+      <div class="card blue"><span class="mini">C / 方案冻结</span><h3>优先级与接口</h3><p>确定首批产品 Agent、知识库、流程助手、视觉与短剧化资产及人工复核接口。</p></div>
+    </div>
+    <div class="table">
+      <div class="tr"><div class="head">诊断对象</div><div class="head">需要回答的问题</div><div class="head">产出</div></div>
+      <div class="tr"><div>产品线</div><div>哪一品类、产品阶段或渠道场景最需要统一产品信息与表达？</div><div>产品线资产地图</div></div>
+      <div class="tr"><div>资料</div><div>哪些原料、标签、包装、生产与品牌材料有版本、授权与责任人？</div><div>资料清单与缺口</div></div>
+      <div class="tr"><div>风险</div><div>哪些功效、标签、广告与食品质量事项只可进入人工审校？</div><div>边界与复核清单</div></div>
+    </div>
+    <div class="footer"><span>PAISHU · 诊断不是问卷，是建设入口</span><span>05</span></div>
+  </section>
+
+  <section class="page cyan-page">
+    <div class="nav"><div class="brand"><span class="mark">01</span>ENTERPRISE AGENT</div><div class="nav-right">第二幕 · 第 8–21 天</div></div>
+    <div class="page-title"><div class="page-no">01</div><div><h2>企业 Agent：让定版产品口径进入高频动作</h2><p>企业 Agent 采用老板、团队、关键角色的协作架构，用于调用定版产品、渠道与品牌资料，并提示待审规则。</p></div></div>
+    <div class="grid g3">
+      <div class="card cyan"><span class="mini">BOSS</span><h3>产品经营 Agent</h3><p>沉淀品类定位、产品线优先级、品牌表达与定版判断标准。</p></div>
+      <div class="card yellow"><span class="mini">TEAM</span><h3>研发生产协作 Agent</h3><p>产品、质量、品牌、渠道、客服与销售使用同一套资料上下文与协作口径。</p></div>
+      <div class="card pink"><span class="mini">ROLE</span><h3>渠道场景 Agent</h3><p>按渠道配置产品资料检索、草拟、分流、留痕与待审提醒。</p></div>
+    </div>
+    <div class="statement">Agent 只用于检索、调用、草拟、分流与提示待审项；不替代产品质量、标签、广告、法律或业务责任人。</div>
+    <div class="footer"><span>PAISHU · 企业 Agent 架构</span><span>06</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">02</span>KNOWLEDGE ASSETS</div><div class="nav-right">第二幕 · 第 8–21 天</div></div>
+    <div class="page-title"><div class="page-no">02</div><div><h2>九类产品知识库：把分散资料变成可用记忆</h2><p>企业知识应随时可查、可写、可复用；产品资料必须具备来源、版本、授权与责任。</p></div></div>
+    <div class="nine">
+      <div><b>01</b><span>产业与企业故事库</span></div><div><b>02</b><span>品牌与包装资产库</span></div><div><b>03</b><span>研发/生产项目库</span></div>
+      <div><b>04</b><span>产品、原料与标签资料库</span></div><div><b>05</b><span>渠道与消费者问题库</span></div><div><b>06</b><span>咨询与承接话术库</span></div>
+      <div><b>07</b><span>生产/质控/SOP 库</span></div><div><b>08</b><span>历史内容与物料库</span></div><div><b>09</b><span>资料来源与审校库</span></div>
+    </div>
+    <div class="scope"><b>纳入规则：</b>仅纳入有来源、版本、授权和责任人的产品、原料、包装、渠道与品牌资料。个体健康信息与未经审校的功效/安全资料不得进入知识库。</div>
+    <div class="footer"><span>PAISHU · 可追溯知识资产</span><span>07</span></div>
+  </section>
+
+  <section class="page rose-page">
+    <div class="nav"><div class="brand"><span class="mark">03</span>AI PROCESS ASSISTANTS</div><div class="nav-right">第二幕 · 第 22–35 天</div></div>
+    <div class="page-title"><div class="page-no">03</div><div><h2>AI 流程助手：把资料、渠道与反馈<br>接成协作链</h2><p>让 SOP 可调用、可复用；流程助手将产品资料、内容表达、渠道承接与更新拆成协作链。</p></div></div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">01</span><h3>产品资料接入助手</h3><p>归集定版产品、原料、标签、包装与渠道资料，并标记版本和来源。</p></div>
+      <div class="card yellow"><span class="mini">02</span><h3>选题脚本助手</h3><p>把研发故事、食用场景、消费者问题与品牌价值写成待审表达草案。</p></div>
+      <div class="card blue"><span class="mini">03</span><h3>包装物料助手</h3><p>按统一视觉与授权素材规则，准备封面、包装延展和渠道信息物料。</p></div>
+      <div class="card cyan"><span class="mini">04</span><h3>咨询承接助手</h3><p>把评论、私信与渠道 FAQ 整理为非个体化的承接和人工转交口径。</p></div>
+      <div class="card pink"><span class="mini">05</span><h3>反馈复盘助手</h3><p>归集渠道反馈、失效表达与待验证问题，不自动输出功效或经营结论。</p></div>
+      <div class="card yellow"><span class="mini">06</span><h3>知识更新助手</h3><p>将已复核资料回写知识库，保留版本、来源与责任人。</p></div>
+    </div>
+    <div class="footer"><span>PAISHU · SOP 变成可调用协作链</span><span>08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">04</span>AI VISUAL ASSETS</div><div class="nav-right">第二幕 · 第 36–49 天</div></div>
+    <div class="page-title"><div class="page-no">04</div><div><h2>企业 AI 视觉资产：让产品识别与品牌表达可复用</h2><p>将真人、产品、道具、场景与周边纳入同一资产库；视觉只承载已授权、定版的产品与品牌事实。</p></div></div>
+    <div class="asset-board">
+      <div class="asset-stage"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><h3>从一次性素材，变成可持续调用的产品视觉资产组</h3><p>产品包装、原料/食材场景、信息物料、陈列道具、品牌符号与活动组件均可形成版本化资产。</p></div>
+      <div class="asset-list">
+        <div class="card cyan"><span class="mini">PRODUCT</span><h3>产品与包装</h3><p>产品外观、包装信息、规格和陈列资产以定版资料为准。</p></div>
+        <div class="card yellow"><span class="mini">SCENE</span><h3>食材与消费场景</h3><p>已授权原料、食材、餐桌与日常消费场景；不制造医学暗示。</p></div>
+        <div class="card blue"><span class="mini">MATERIAL</span><h3>渠道信息物料</h3><p>品牌信息、活动物料、渠道封面与定版产品元素。</p></div>
+        <div class="card pink"><span class="mini">PROP</span><h3>品牌道具</h3><p>展陈、直播、活动和内容表达中可反复出现的品牌物件。</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>PAISHU · 视觉资产不是功效或质量证据</span><span>09</span></div>
+  </section>
+
+  <section class="page cyan-page">
+    <div class="nav"><div class="brand"><span class="mark">05</span>SHORT DRAMA ENGINE</div><div class="nav-right">第二幕 · 第 36–63 天</div></div>
+    <div class="page-title"><div class="page-no">05</div><div><h2>企业 IP、品牌与产品短剧化：<br>以真实消费情境建立可信表达</h2><p>短剧化是方案的核心表达机制：把企业从单次发内容，升级为让人物、研发故事、产品价值与日常消费场景连续呈现。</p></div></div>
+    <div class="film"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="triptych">
+      <div><b>角色</b><p>谁在说：创始人、研发/品牌角色、渠道伙伴或真实授权的业务角色，建立连续出场与稳定表达。</p></div>
+      <div><b>情境</b><p>说什么：研发故事、产品信息、日常消费场景、常见问题与品牌价值，不以健康焦虑制造戏剧冲突。</p></div>
+      <div><b>承接</b><p>如何继续：评论、私信、渠道 FAQ 与人工转交，进入明确责任人的后续动作。</p></div>
+    </div>
+    <div class="scope"><b>内容红线：</b>不写功效、安全性、疾病预防/治疗、个体适用性或未经审校的产品承诺；所有标签、广告和对外表达进入对应责任人审校流程。</div>
+    <div class="footer"><span>PAISHU · 有故事 / 有服务 / 有承接</span><span>10</span></div>
+  </section>
+
+  <section class="page sand-page">
+    <div class="nav"><div class="brand"><span class="mark">06</span>AI 3D EXTENSION</div><div class="nav-right">第二幕 · 第 50–63 天</div></div>
+    <div class="page-title"><div class="page-no">06</div><div><h2>AI 3D 周边：把包装、产品、场景与道具沉淀为可调用资产</h2><p>稳定的产品包装、消费场景与品牌符号可延展为周边、展示模型和宣传物料。</p></div></div>
+    <div class="grid g3">
+      <div class="card yellow"><span class="mini">01 / BRAND</span><h3>品牌周边</h3><p>IP 形象、品牌符号、活动礼品与社群物料，形成可展示、可传播的资产。</p></div>
+      <div class="card blue"><span class="mini">02 / 3D</span><h3>AI 3D 包装与产品</h3><p>定版包装、产品、陈列场景或品牌道具的展示模型，为视频、直播与展陈提供接口。</p></div>
+      <div class="card cyan"><span class="mini">03 / MATERIAL</span><h3>渠道物料</h3><p>将标准资产转为封面、展架、活动页、社群预告与渠道信息物料，减少重复设计。</p></div>
+    </div>
+    <div class="table">
+      <div class="tr"><div class="head">延展方向</div><div class="head">业务用途</div><div class="head">回到资产库</div></div>
+      <div class="tr"><div>展示模型</div><div>业务介绍、展厅、活动与服务说明。</div><div>产品/服务与视觉资产库</div></div>
+      <div class="tr"><div>品牌道具</div><div>短剧伏笔、直播、活动与社群内容。</div><div>道具与剧情资产库</div></div>
+      <div class="tr"><div>宣传组件</div><div>内容封面、预告、展架与活动传播。</div><div>品牌物料与历史内容库</div></div>
+    </div>
+    <div class="scope"><b>表达边界：</b>设计表现不等于医疗安全、疗效、专业资质或服务承诺的证据。</div>
+    <div class="footer"><span>PAISHU · AI 3D 与品牌资产延展</span><span>11</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">07</span>GROWTH DISTRIBUTION</div><div class="nav-right">第三幕 · 第 64–77 天</div></div>
+    <div class="page-title"><div class="page-no">07</div><div><h2>内容分发增长培训：让已审校产品表达被团队正确使用</h2><p>训练围绕反馈、内容与承接展开，交付团队可执行、可复盘的渠道运营能力，而非结果承诺。</p></div></div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">FEEDBACK</span><h3>反馈归集</h3><p>把评论、私信、渠道咨询、评价与产品问题按来源、场景与责任人归集。</p></div>
+      <div class="card yellow"><span class="mini">CONTENT</span><h3>内容适配</h3><p>将短剧切片、图文、直播脚本、FAQ 与渠道素材按审校口径进行改写。</p></div>
+      <div class="card cyan"><span class="mini">HANDOFF</span><h3>承接与转交</h3><p>建立欢迎语、分层、FAQ 与人工升级的统一协作动作；不输出个体化建议。</p></div>
+    </div>
+    <div class="statement">团队训练交付“正确使用已审校产品表达与流程”的能力，不承诺流量、转化、复购或平台结果，也不自动发布。</div>
+    <div class="footer"><span>PAISHU · 分发、承接与团队训练</span><span>12</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">08</span>DATA RETURN LOOP</div><div class="nav-right">第三幕 · 第 78–90 天</div></div>
+    <div class="page-title"><div class="page-no">08</div><div><h2>数据复盘与知识更新：让获授权产品信号驱动下一次迭代</h2><p>诊断 → 资产 → 短剧 → 分发 → 反馈 → 知识更新构成持续运行的闭环；仅使用最小必要、获授权的聚合经营与渠道信号。</p></div></div>
+    <div class="loop">
+      <div class="loop-core">经营资产<br>持续更新</div>
+      <div class="tag a"><b>有效选题</b><br>进入脚本库与渠道内容资产库。</div>
+      <div class="tag b"><b>产品问题</b><br>进入 FAQ、话术与人工分流规则。</div>
+      <div class="tag c"><b>渠道反馈</b><br>进入资料更新、流程改进与待验证清单。</div>
+      <div class="tag d"><b>失效原因</b><br>进入复盘库与下一轮优化假设。</div>
+    </div>
+    <div class="footer"><span>PAISHU · 聚合反馈 / 版本化知识更新</span><span>13</span></div>
+  </section>
+
+  <section class="page rose-page">
+    <div class="nav"><div class="brand"><span class="mark">V</span>VALIDATION &amp; REVIEW</div><div class="nav-right">第三幕 · 验收与接管</div></div>
+    <div class="page-title"><div class="page-no">V</div><div><h2>验证、审校与团队接管：<br>产品资产如何持续运行</h2><p>不以“做完一轮”为结束，而是为每项产品资产建立来源、版本、责任、可调用性、审校与更新门，交由团队继续使用与维护。</p></div></div>
+    <div class="gates">
+      <div class="gate"><b>范围门</b><p>产品线、渠道、首批场景与资料范围明确。</p></div>
+      <div class="gate"><b>来源门</b><p>产品资料有版本、授权、来源与可追溯责任。</p></div>
+      <div class="gate"><b>表达门</b><p>包装、标签、广告与对外内容经过对应责任人审校。</p></div>
+      <div class="gate"><b>更新门</b><p>渠道反馈、未知与新资料进入版本化更新流程。</p></div>
+    </div>
+    <div class="table">
+      <div class="tr"><div class="head">事项</div><div class="head">系统可做什么</div><div class="head">必须人工复核</div></div>
+      <div class="tr"><div>产品与资料</div><div>检索、草拟、分流、记录来源、版本与提示缺口。</div><div>质量、标签、广告与业务表达</div></div>
+      <div class="tr"><div>渠道与反馈</div><div>归集最小必要聚合信号，输出观察与待验证假设。</div><div>数据授权与经营判断</div></div>
+      <div class="tr"><div>敏感事项</div><div>标记并转交对应责任人，不自动处理。</div><div>功效、安全、食品质量与跨境事项</div></div>
+    </div>
+    <div class="footer"><span>PAISHU · 资产可运行，责任不外包</span><span>14</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">R</span>READINESS CHECK</div><div class="nav-right">启动与阶段验收条件</div></div>
+    <div class="page-title"><div class="page-no">90</div><div><h2>90 天陪跑行动表：从产品线诊断<br>到团队可独立运转</h2><p>四阶段共享同一条产品线、同一套资料边界和同一组责任人；范围变化时回到诊断节点，不以赶进度替代审校。</p></div></div>
+    <div class="check">
+      <div><b>第 0–7 天 / 诊断与冻结</b><br>完成产品线体检、资料盘点、责任人、风险边界、首批场景与 90 天任务清单。</div>
+      <div><b>第 8–21 天 / Agent 与知识底座</b><br>配置优先角色，建立九类知识结构，完成来源、版本、授权和缺口登记。</div>
+      <div><b>第 22–35 天 / 流程助手</b><br>将产品资料、选题脚本、包装物料、咨询承接、复盘与更新转为可调用协作链。</div>
+      <div><b>第 36–63 天 / 视觉与短剧资产</b><br>形成产品、包装、消费场景、品牌道具、连续叙事模板与 AI 3D 延展接口。</div>
+      <div><b>第 64–77 天 / 分发增长训练</b><br>围绕内容适配、渠道反馈、FAQ、人工转交与责任留痕完成团队实操。</div>
+      <div><b>第 78–90 天 / 复盘与接管</b><br>完成抽样调用、阶段复盘、知识更新、资产清单、维护规则与团队接管验收。</div>
+    </div>
+    <div class="statement">90 天交付的是一套能继续运转的产品经营资产系统；流量、转化、复购与平台结果不作为未经基线验证的承诺。</div>
+    <div class="footer"><span>PAISHU · 90 天陪跑 / 四阶段验收</span><span>15</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">P</span>PAISHU / HEALTH FOOD</div><div class="nav-right">持续迭代</div></div>
+    <div class="closing">90 天走通一条产品线，<br>交付<span>可复制、可审校、可更新</span>的健康食品与保健品<br>产业资产系统。</div>
+    <div class="rule"></div>
+    <p class="lead">诊断、Agent、知识库、流程助手、视觉资产、IP/品牌/产品短剧化、AI 3D 周边、内容分发增长培训与数据复盘知识更新，共同构成持续运行的产品经营资产系统。</p>
+    <div class="check">
+      <div><b>一条产品线</b><br>先完成一个可验证、可使用的建设单元。</div>
+      <div><b>九项资产链路</b><br>让业务判断、表达和协作不再散落在个人经验中。</div>
+      <div><b>人工责任在场</b><br>专业、隐私、广告、法务与业务判断始终由指定责任人把关。</div>
+      <div><b>持续更新</b><br>用获授权反馈修正知识、流程和下一轮表达。</div>
+    </div>
+    <div class="cover-meta">PAISHU<br>HEALTH FOOD ASSET OPERATING SYSTEM<br>FROM DIAGNOSIS TO ASSETIZATION</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>16</span></div>
+  </section>
+</body>
+</html>

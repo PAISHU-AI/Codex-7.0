@@ -1,0 +1,83 @@
+{
+  "schema_version": "records-lifecycle/v1",
+  "status": "authorized-handoff",
+  "scope": {
+    "inventory_id": "health-pdf-source-delete:61b60bf37306d46d",
+    "owner": "PAISHU",
+    "jurisdiction": "user-controlled local research archive; PRC personal workspace",
+    "effective_date": "2026-08-11",
+    "source_systems": [
+      "/Users/hinchamtsang/Downloads/行业文件/保健",
+      "/Users/hinchamtsang/Downloads/行业文件/功能性食品饮料",
+      "/Users/hinchamtsang/Downloads/行业文件/康养",
+      "/Users/hinchamtsang/Downloads/行业文件/养老"
+    ]
+  },
+  "execution": {
+    "mode": "proposal-only",
+    "remote_action_performed": false
+  },
+  "naming_policy": {
+    "pattern": "historical source_filename retained in Markdown and ledger",
+    "version_rule": "SHA-256 identifies the converted source version",
+    "collision_rule": "541 canonical source paths and hashes must remain unique"
+  },
+  "record_classes": [
+    {
+      "id": "health-report-canonical-pdf-source",
+      "name": "大健康行业报告 canonical PDF 原件",
+      "business_owner": "PAISHU",
+      "authoritative_copy": "Markdown derivative plus SHA-256 ledger after approved source destruction",
+      "access_tier": "internal",
+      "retention": {
+        "trigger": "verified Markdown conversion and explicit owner disposition confirmation",
+        "duration": 1,
+        "unit": "days",
+        "authority": "explicit user instruction dated 2026-08-11",
+        "review_status": "approved"
+      }
+    }
+  ],
+  "duplicate_candidates": [],
+  "legal_holds": [],
+  "disposition_proposals": [
+    {
+      "id": "review-delete:61b60bf37306d46d",
+      "record_class_id": "health-report-canonical-pdf-source",
+      "action": "review-delete",
+      "affected_count": 541,
+      "evidence": "source/pdf-source-deletion-ledger.json; 4203774526 bytes; user confirmation captured",
+      "legal_hold_checked": true,
+      "approval_status": "approved"
+    }
+  ],
+  "permissions_plan": [],
+  "gates": [
+    {
+      "name": "inventory",
+      "status": "passed",
+      "evidence": "source/pdf-source-deletion-ledger.json"
+    },
+    {
+      "name": "retention",
+      "status": "passed",
+      "evidence": "explicit owner disposition after verified conversion"
+    },
+    {
+      "name": "holds",
+      "status": "passed",
+      "evidence": "scope is a user-controlled collection of external research copies; no active hold was asserted"
+    },
+    {
+      "name": "owner-approval",
+      "status": "passed",
+      "evidence": "确认删除541份原始PDF（3.915 GiB），接受失去原页、图表及OCR复核能力，并允许知识库改为仅保留Markdown与SHA-256存证。"
+    },
+    {
+      "name": "handoff",
+      "status": "passed",
+      "evidence": "exact plan digest and platform permission required before implementation"
+    }
+  ],
+  "unknowns": []
+}

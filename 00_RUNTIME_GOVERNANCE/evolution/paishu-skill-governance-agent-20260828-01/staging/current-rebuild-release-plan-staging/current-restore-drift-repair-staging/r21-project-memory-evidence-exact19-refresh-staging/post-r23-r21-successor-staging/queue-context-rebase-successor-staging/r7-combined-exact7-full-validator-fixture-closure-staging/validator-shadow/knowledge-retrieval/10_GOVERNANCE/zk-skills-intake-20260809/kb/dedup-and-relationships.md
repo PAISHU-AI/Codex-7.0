@@ -1,0 +1,51 @@
+# 去重与关系账本
+
+## Read When
+
+当要更新来源、避免方法卡重复、或判断新来源应 merge / delta / hold 时读取。
+
+## Owner
+
+PAISHU CDO + Knowledge Base Architect。
+
+## Update Trigger
+
+来源哈希、文本相似/重复关系或现有 PAISHU 知识资产覆盖改变。
+
+## Validation
+
+字节级重复组由同一次 ZIP 扫描得出；方法层合并保持所有来源 ID 可追溯。
+
+## 字节级跨归档重复
+
+- D01 · `sha256:08eba9e83e405e0c…`：`ai-storyboard.zip` → `ai-storyboard/references/visual-language.md`；`storyboard-creation.zip` → `ai-storyboard/references/visual-language.md`
+- D02 · `sha256:21e8d445b6a8025d…`：`ai-storyboard.zip` → `ai-storyboard/references/directing-sharp-edges.md`；`storyboard-creation.zip` → `ai-storyboard/references/directing-sharp-edges.md`
+- D03 · `sha256:2f165bc340b5e374…`：`ai-storyboard.zip` → `ai-storyboard/references/image-to-storyboard.md`；`storyboard-creation.zip` → `ai-storyboard/references/image-to-storyboard.md`
+- D04 · `sha256:75ee72648b1191f5…`：`ai-storyboard.zip` → `ai-storyboard/references/composite-image-guide.md`；`storyboard-creation.zip` → `ai-storyboard/references/composite-image-guide.md`
+- D05 · `sha256:7653f0a2f60f6d04…`：`critique.zip` → `critique/reference/cognitive-load.md`；`impeccable.zip` → `impeccable/reference/cognitive-load.md`
+- D06 · `sha256:76f6672ab80e3208…`：`ai-storyboard.zip` → `ai-storyboard/references/directing-patterns.md`；`storyboard-creation.zip` → `ai-storyboard/references/directing-patterns.md`
+- D07 · `sha256:ad5807301cae2846…`：`ai-storyboard.zip` → `ai-storyboard/references/video-prompt-guide.md`；`storyboard-creation.zip` → `ai-storyboard/references/video-prompt-guide.md`
+- D08 · `sha256:bc0993d3a7b6f619…`：`ai-storyboard.zip` → `ai-storyboard/references/character-scene-design.md`；`storyboard-creation.zip` → `ai-storyboard/references/character-scene-design.md`
+- D09 · `sha256:c047724521f6f73e…`：`critique.zip` → `critique/reference/heuristics-scoring.md`；`impeccable.zip` → `impeccable/reference/heuristics-scoring.md`
+- D10 · `sha256:c06060f5fbe7463e…`：`ai-storyboard.zip` → `ai-storyboard/references/cinematography-techniques.md`；`storyboard-creation.zip` → `ai-storyboard/references/cinematography-techniques.md`
+- D11 · `sha256:c493df4615a167b0…`：`ai-storyboard.zip` → `ai-storyboard/references/scene-templates.md`；`storyboard-creation.zip` → `ai-storyboard/references/scene-templates.md`
+- D12 · `sha256:cac02b735eee6941…`：`critique.zip` → `critique/reference/personas.md`；`impeccable.zip` → `impeccable/reference/personas.md`
+- D13 · `sha256:dda0752731e204ae…`：`ai-storyboard.zip` → `ai-storyboard/references/storyboard-methodology.md`；`storyboard-creation.zip` → `ai-storyboard/references/storyboard-methodology.md`
+- D14 · `sha256:fe283def177a721e…`：`ai-storyboard.zip` → `ai-storyboard/references/directing-validations.md`；`storyboard-creation.zip` → `ai-storyboard/references/directing-validations.md`
+
+## 方法层合并规则
+
+- `ai-storyboard.zip` 与 `storyboard-creation.zip`：保留为同一分镜方法核的两个来源，避免重复正文。
+- 电商渲染族（`ecom-amazon-baby-care-pdp-renderer.zip`, `ecom-jd-consumer-electronics-selling-point-renderer.zip`, `ecom-taobao-tmall-haircare-hero-renderer.zip`, `ecom-taobao-tmall-skincare-hero-renderer.zip`, `ecom-xiaohongshu-shop-cosmetics-hero-renderer.zip`, `ecom-xiaohongshu-shop-pet-care-campaign-renderer.zip`）：归入同一“商品事实 → 图组规划 → 渠道/品类参数”方法核，保留渠道×品类差异为参数卡。
+- `humanizer*`、`copy-editing`、`copywriting`、`polish`：只形成“语言质量检查”方法核，排除风格模仿和规避检测主张。
+- PM 四件套：作为“拆解 → 比较 → 设计审查 → 分析报告”的评审矩阵，而不是四份独立结论。
+- 高风险来源：仅保留边界卡，不与任何执行型方法合并。
+
+## 与现有 PAISHU 资产的关系
+
+- 分镜/视频：补充 `knowledge-retrieval/06_RESEARCH/ai-visual-storyboarding-knowledge-system/` 与 `knowledge-retrieval/02_SOP/video-generation-prompt-director-framework/`。
+- 视觉与电商图组：补充 `knowledge-retrieval/09_RAG_MATERIALS/aigc-visual-production/` 和长图/视觉 SOP；不能覆盖 GPT-Image-2 生成治理。
+- 写作/内容：补充既有 `writing-skills` 等资产，不覆盖 PAISHU 内容风格与事实边界。
+- Agent/Skill 元方法：补充现有治理审查资产，不构成 runtime Skill 或安装决定。
+
+<!-- PAISHU_META updated_at=2026-08-09T02:14+08:00 last_verified_at=2026-08-09T02:14+08:00 authority_scope=project source_hash=sha256:abbcc4eaf4dc3fa3b61551bbf5ab3cddccad535811ed3ede82733dbf45087a1c freshness_status=current supersedes=none -->

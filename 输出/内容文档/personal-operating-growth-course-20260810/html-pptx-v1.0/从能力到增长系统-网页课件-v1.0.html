@@ -1,0 +1,2536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="从真实经验到稳定获客、交付和协同经营系统的一日实战课件">
+<title>从能力到增长系统｜网页课件</title>
+<style>
+@font-face{font-family:"Noto Sans SC";src:url("assets/fonts/NotoSansSC-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("assets/fonts/NotoSerifSC-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--page:#F8F7F2;--surface:#FFFFFF;--inverse:#1C1A18;--primary:#1E4D3B;--secondary:#3E7A5E;--accent:#C2703E;--text:#2E2B28;--muted:#6B6661;--border:#D6D3D0;--pale-green:#E6EEE9;--pale-orange:#F2E3D8;--nav-h:58px;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#D9D7D0;color:var(--text);font-family:"Noto Sans SC",sans-serif}body{overflow:hidden}
+button{font:inherit}.app{height:100vh;display:grid;grid-template-rows:1fr var(--nav-h)}.viewport{display:grid;place-items:center;min-height:0;padding:12px}.stage{position:relative;aspect-ratio:16/9;height:min(calc(100vh - var(--nav-h) - 24px),1080px);max-width:calc(100vw - 24px);background:var(--page);overflow:hidden;outline:1px solid rgba(28,26,24,.12)}
+.slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;overflow:hidden;background:var(--page);transition:opacity .24s ease}.slide.is-active{opacity:1;pointer-events:auto}.slide-bg{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 74%,rgba(30,77,59,.035) 74% 100%)}
+.slide-inner{position:relative;z-index:2;height:100%;padding:5.8% 6.2% 4.5%;display:flex;flex-direction:column}.running-head{display:flex;justify-content:space-between;color:var(--primary);font-size:15px;font-weight:700;letter-spacing:.08em;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:28px}.title-block{max-width:78%}.title-block h1,.title-block h2{margin:0;color:var(--text);font-weight:760;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}.title-block h1{font-size:72px}.title-block h2{font-size:48px}.lead{margin:22px 0 0;max-width:980px;font-size:25px;line-height:1.55;color:var(--muted)}
+.body-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;min-height:0;flex:1;margin-top:34px}.body-layout:has(.side-visual){grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr)}.content{min-width:0;display:flex;flex-direction:column;gap:20px;justify-content:center}.visual{margin:0;overflow:hidden;background:var(--surface)}.visual img{display:block;width:100%;height:100%;object-fit:cover}.side-visual{min-height:0;border-left:4px solid var(--accent)}
+.atlas-visual{position:relative;overflow:hidden}.atlas-visual img{position:absolute;width:416%;height:208%;max-width:none;object-fit:fill;left:calc(var(--atlas-x) * -104%);top:calc(var(--atlas-y) * -104%)}
+.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.item-grid.count-3,.item-grid.count-5{grid-template-columns:repeat(3,minmax(0,1fr))}.item-grid.count-6{grid-template-columns:repeat(3,minmax(0,1fr))}.item{position:relative;border-top:3px solid var(--primary);padding:18px 14px 10px;background:rgba(255,255,255,.6);min-height:96px}.item::after{content:attr(data-index);position:absolute;right:10px;top:10px;color:var(--border);font-size:18px;font-weight:700}.item-label{color:var(--primary);font-size:18px;font-weight:750;margin-bottom:8px}.item-text{font-size:23px;line-height:1.45;font-weight:520}.formula{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.formula-node{min-height:64px;display:flex;align-items:center;justify-content:center;padding:12px 18px;background:var(--primary);color:white;font-size:21px;font-weight:700;flex:1 1 135px;text-align:center}.formula-arrow{color:var(--accent);font-size:30px;font-weight:700}.table-wrap{overflow:hidden;border-top:4px solid var(--primary)}table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.72);font-size:20px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:top}th{color:white;background:var(--primary);font-size:17px}td:first-child{font-weight:700;color:var(--primary)}
+.pending{border:2px dashed var(--accent);background:var(--pale-orange);padding:15px 18px;font-size:19px;line-height:1.45;color:#71391F}.pending span{display:inline-block;margin-right:12px;padding:3px 8px;background:var(--accent);color:white;font-size:14px;font-weight:750}.callout{border-left:6px solid var(--accent);padding:12px 18px;background:rgba(194,112,62,.09);font-size:20px;line-height:1.5;font-weight:650}.page-no{position:absolute;right:6.2%;bottom:3.2%;font-size:14px;color:var(--muted);letter-spacing:.12em}
+.type-cover,.type-section_divider,.type-closing{color:white;background:var(--inverse)}.type-cover .slide-inner,.type-closing .slide-inner{justify-content:center;width:54%;padding-right:5%}.type-cover .title-block,.type-closing .title-block{max-width:none}.type-cover h1,.type-section_divider h2,.type-closing h2{color:white}.type-cover .lead,.type-section_divider .lead,.type-closing .lead{color:rgba(255,255,255,.82)}.full-visual{position:absolute;z-index:0;inset:0 0 0 46%}.full-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--inverse),rgba(28,26,24,.18) 42%,rgba(28,26,24,0))}.type-cover .callout,.type-closing .callout{margin-top:34px;color:white;background:rgba(255,255,255,.1);border-color:var(--accent);font-size:22px}.type-cover .page-no{display:none}
+.type-section_divider .slide-inner{justify-content:center;width:58%}.type-section_divider .chapter-no{font-size:22px;letter-spacing:.12em;color:var(--accent);font-weight:800;margin-bottom:20px}.type-section_divider h2{font-size:64px}.type-section_divider .full-visual{inset:0 0 0 52%}.type-section_divider .full-visual::after{background:linear-gradient(90deg,var(--inverse),rgba(28,26,24,.34),rgba(28,26,24,.02))}
+.type-closing .full-visual{inset:0 0 0 48%}.type-table_of_contents .body-layout{grid-template-columns:1.05fr .95fr}.type-table_of_contents .item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.type-table_of_contents .item{min-height:72px;padding:12px}.type-table_of_contents .item-text{font-size:19px}
+.is-exercise .slide-bg{background:linear-gradient(90deg,var(--pale-orange) 0 18%,transparent 18% 100%)}.is-exercise .running-head{color:var(--accent)}.is-exercise .title-block h2::before{content:"WORKSHOP";display:block;font-size:15px;letter-spacing:.16em;color:var(--accent);margin-bottom:12px}.is-exercise .item{border-top-color:var(--accent)}.is-exercise .item-label{color:var(--accent)}
+.nav{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:10px;background:var(--inverse);color:white;padding:0 14px;position:relative}.nav button{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.22);background:transparent;color:white;cursor:pointer}.nav button:hover,.nav button:focus-visible{background:var(--primary);outline:2px solid white;outline-offset:2px}.nav-status{display:flex;align-items:center;gap:14px;min-width:0}.progress{height:4px;background:rgba(255,255,255,.18);flex:1;overflow:hidden}.progress>span{display:block;height:100%;background:var(--accent);width:0}.counter{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}.nav-help{font-size:12px;color:rgba(255,255,255,.62);white-space:nowrap}
+.index-panel{position:fixed;z-index:20;inset:0;background:rgba(28,26,24,.96);display:none;padding:5vh 6vw;color:white;overflow:auto}.index-panel.is-open{display:block}.index-panel h2{font-size:42px;margin:0 0 28px}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.index-link{text-align:left;border:1px solid rgba(255,255,255,.2);background:transparent;color:white;padding:18px;display:grid;grid-template-columns:48px 1fr;gap:4px 14px;cursor:pointer}.index-link:hover,.index-link:focus-visible{background:var(--primary);outline:2px solid white}.index-link span{grid-row:1/3;color:var(--accent);font-weight:800}.index-link strong{font-size:20px}.index-link small{color:rgba(255,255,255,.62)}.index-close{position:fixed;right:24px;top:24px;width:48px;height:48px;border:1px solid white;background:transparent;color:white;font-size:24px}
+body.low-power .slide{transition:none}
+@media (prefers-reduced-motion:reduce){.slide{transition:none!important}}
+@media (max-width:900px){body{overflow:auto}.app{height:auto;display:block}.viewport{display:block;padding:0}.stage{height:auto;max-width:none;width:100%;aspect-ratio:auto;overflow:visible;outline:0}.slide{position:relative;opacity:1;pointer-events:auto;width:100%;height:auto;min-height:0;padding:0;overflow:visible;border-bottom:10px solid #D9D7D0}.slide-inner{padding:34px 20px 30px;min-height:0}.slide-bg{display:none}.running-head{font-size:12px;margin-bottom:20px}.title-block{max-width:none}.title-block h1{font-size:46px}.title-block h2{font-size:34px}.lead{font-size:18px;margin-top:14px}.body-layout,.body-layout:has(.side-visual),.type-table_of_contents .body-layout{display:flex;flex-direction:column;margin-top:24px}.content{gap:14px}.item-grid,.item-grid.count-3,.item-grid.count-5,.item-grid.count-6,.type-table_of_contents .item-grid{grid-template-columns:1fr}.item{min-height:0}.item-text{font-size:18px}.formula{display:grid;grid-template-columns:1fr}.formula-arrow{transform:rotate(90deg);text-align:center}.table-wrap{overflow-x:auto}.table-wrap table{min-width:620px;font-size:16px}.pending,.callout{font-size:16px}.side-visual{height:220px;order:-1;border-left:0;border-top:4px solid var(--accent)}.type-cover,.type-section_divider,.type-closing{min-height:650px}.type-cover .slide-inner,.type-section_divider .slide-inner,.type-closing .slide-inner{width:100%;justify-content:flex-end;padding:36px 20px}.type-cover .full-visual,.type-section_divider .full-visual,.type-closing .full-visual{inset:0}.full-visual::after,.type-section_divider .full-visual::after{background:linear-gradient(0deg,var(--inverse),rgba(28,26,24,.28) 70%,rgba(28,26,24,.05))}.type-section_divider h2{font-size:42px}.page-no{right:20px;bottom:14px}.nav{display:none}.index-grid{grid-template-columns:1fr}}
+@media print{body{background:white;overflow:visible}.app{display:block;height:auto}.viewport{display:block;padding:0}.stage{height:auto;width:auto;max-width:none;aspect-ratio:auto;overflow:visible;outline:0}.slide{position:relative;opacity:1;pointer-events:auto;width:13.333in;height:7.5in;page-break-after:always;break-after:page}.nav,.index-panel{display:none!important}@page{size:13.333in 7.5in;margin:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="viewport"><div class="stage" id="stage"><section class="slide type-cover layout-hero-split" data-slide-id="S001" data-layout="hero-split" data-chapter="0" aria-label="第 1 页：从能力到增长系统">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual full-visual"><img src="assets/images/01-cover-hero.png" alt="经营现场与内容生产工作台"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        
+        <h1>从能力到<br>增长系统</h1>
+        <p class="lead">个人品牌、精准获客与 AI 协同实战课</p>
+      </div>
+      <div class="callout">真实经验 → 内容 → 线索 → 业务 → 可复制系统</div>
+      
+    </div>
+  </section>
+<section class="slide type-body layout-diagnosis-four" data-slide-id="S002" data-layout="diagnosis-four" data-chapter="0" aria-label="第 2 页：多数增长问题，不是流量问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>系统地图</span><span>S002</span></div>
+      <div class="title-block">
+        
+        <h2>多数增长问题，<br>不是流量问题</h2>
+        <p class="lead">先分清断点，再决定该修哪里。</p>
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">没流量</div>
+      <div class="item-text">内容不成立</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">没线索</div>
+      <div class="item-text">定位与承接不清</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">不精准</div>
+      <div class="item-text">人群定义过泛</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">不成交</div>
+      <div class="item-text">信任与交付证据不足</div>
+    </article></div></div></div>
+      <div class="page-no">02</div>
+    </div>
+  </section>
+<section class="slide type-body layout-audience-lines" data-slide-id="S003" data-layout="audience-lines" data-chapter="0" aria-label="第 3 页：这门课适合有经验、缺系统的人">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>系统地图</span><span>S003</span></div>
+      <div class="title-block">
+        
+        <h2>这门课适合<br>有经验、缺系统的人</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">有业务</div>
+      <div class="item-text">有产品或服务，却没有稳定获客入口</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">有内容</div>
+      <div class="item-text">持续发布，却卡在流量、线索或成交</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">要协同</div>
+      <div class="item-text">正在从个人作战走向小团队</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">在用 AI</div>
+      <div class="item-text">但还停留在聊天与零散尝试</div>
+    </article></div><div class="callout">边界：所有起始值都要结合真实业务测试。</div></div></div>
+      <div class="page-no">03</div>
+    </div>
+  </section>
+<section class="slide type-body layout-outcomes-six" data-slide-id="S004" data-layout="outcomes-six" data-chapter="0" aria-label="第 4 页：离场时，要带走六个可用成果">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>系统地图</span><span>S004</span></div>
+      <div class="title-block">
+        
+        <h2>离场时，<br>要带走六个可用成果</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-6">
+    <article class="item" data-index="01">
+      <div class="item-label">01</div>
+      <div class="item-text">精准客户定义</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">02</div>
+      <div class="item-text">增长链路图</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">03</div>
+      <div class="item-text">四类内容矩阵</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">04</div>
+      <div class="item-text">主页改造清单</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">05</div>
+      <div class="item-text">人、团队、AI 分工表</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">06</div>
+      <div class="item-text">30 天作战计划</div>
+    </article></div></div></div>
+      <div class="page-no">04</div>
+    </div>
+  </section>
+<section class="slide type-table_of_contents layout-toc-map" data-slide-id="S005" data-layout="toc-map" data-chapter="0" aria-label="第 5 页：八个模块，共同组成一套经营系统">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>系统地图</span><span>S005</span></div>
+      <div class="title-block">
+        
+        <h2>八个模块，<br>共同组成一套经营系统</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-8">
+    <article class="item" data-index="01">
+      <div class="item-label">01</div>
+      <div class="item-text">看清增长系统</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">02</div>
+      <div class="item-text">精准客户与产品阶梯</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">03</div>
+      <div class="item-text">主页、证据与账号矩阵</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">04</div>
+      <div class="item-text">从业务现场稳定提取选题</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">05</div>
+      <div class="item-text">把内容变成流水线</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">06</div>
+      <div class="item-text">从播放走到成交与交付</div>
+    </article>
+    <article class="item" data-index="07">
+      <div class="item-label">07</div>
+      <div class="item-text">团队、机制与 AI 协同</div>
+    </article>
+    <article class="item" data-index="08">
+      <div class="item-label">08</div>
+      <div class="item-text">跑出流程、框架和稳定路径</div>
+    </article></div></div><figure class="visual side-visual"><img src="assets/images/02-toc-map.png" alt="八张任务卡连接成课程系统地图"></figure></div>
+      <div class="page-no">05</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S006" data-layout="section-visual" data-chapter="1" aria-label="第 6 页：先找断点，再追增长">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="带断点和修复节点的管道"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:0"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">01</div>
+        <h2>先找断点，<br>再追增长</h2>
+        <p class="lead">增长不是一条内容的输赢，而是一条链路有没有断点。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-diagnosis-four" data-slide-id="S007" data-layout="diagnosis-four" data-chapter="1" aria-label="第 7 页：四种失败，不能用同一种药">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S007</span></div>
+      <div class="title-block">
+        
+        <h2>四种失败，<br>不能用同一种药</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">没流量</div>
+      <div class="item-text">修选题、开头、结构与场景</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">没线索</div>
+      <div class="item-text">修主页、产品、入口与承接</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">不精准</div>
+      <div class="item-text">修阶段、问题、意愿与承诺</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">不成交</div>
+      <div class="item-text">修案例、过程、判断与边界</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="四类症状对应四处修复节点"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:0"></figure></div>
+      <div class="page-no">07</div>
+    </div>
+  </section>
+<section class="slide type-body layout-matrix" data-slide-id="S008" data-layout="matrix" data-chapter="1" aria-label="第 8 页：表面症状，决定不了真正问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S008</span></div>
+      <div class="title-block">
+        
+        <h2>表面症状，<br>决定不了真正问题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="table-wrap"><table><thead><tr><th>表面症状</th><th>真正问题</th><th>优先修复</th></tr></thead><tbody><tr><td>长期没流量</td><td>内容不成立</td><td>选题与表达</td></tr><tr><td>有流量没线索</td><td>定位不清</td><td>主页与路径</td></tr><tr><td>有线索不精准</td><td>人群过泛</td><td>阶段与问题</td></tr><tr><td>人群准不成交</td><td>信任不足</td><td>证据与边界</td></tr></tbody></table></div><div class="callout">错误用药只会放大原来的浪费。</div></div></div>
+      <div class="page-no">08</div>
+    </div>
+  </section>
+<section class="slide type-body layout-formula" data-slide-id="S009" data-layout="formula" data-chapter="1" aria-label="第 9 页：触达是四个环节相乘的结果">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S009</span></div>
+      <div class="title-block">
+        
+        <h2>触达是四个环节<br>相乘的结果</h2>
+        <p class="lead">任何一项长期接近零，最终结果都会被短板拖住。</p>
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">内容供给</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">第一轮启动</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">推荐放大</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">付费助推</div></div><div class="callout">诊断表达，不是统计模型。</div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="多段管道共同决定最终流量"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:0"></figure></div>
+      <div class="page-no">09</div>
+    </div>
+  </section>
+<section class="slide type-body layout-formula" data-slide-id="S010" data-layout="formula" data-chapter="1" aria-label="第 10 页：有效线索，比播放多五个条件">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S010</span></div>
+      <div class="title-block">
+        
+        <h2>有效线索，<br>比播放多五个条件</h2>
+        <p class="lead">播放只是中间产物，后半程才决定内容能否进入业务。</p>
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">触达结果</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">主页理解度</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">联系便利度</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">客户匹配度</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">首次响应</div></div><div class="callout">诊断表达，不是财务预测。</div></div></div>
+      <div class="page-no">10</div>
+    </div>
+  </section>
+<section class="slide type-body layout-evidence-list" data-slide-id="S011" data-layout="evidence-list" data-chapter="1" aria-label="第 11 页：单条爆款，不能证明系统稳定">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S011</span></div>
+      <div class="title-block">
+        
+        <h2>单条爆款，<br>不能证明系统稳定</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">看中位数</div>
+      <div class="item-text">单条播放中位数是否提高</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">看重复</div>
+      <div class="item-text">哪些主题能持续获得有效互动</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">看后程</div>
+      <div class="item-text">哪些内容带来主页访问和匹配客户</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">看承接</div>
+      <div class="item-text">供给、成交与交付是否跟得上</div>
+    </article></div><div class="callout">连续多周可重复，才有资格进入方法库。</div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="一次高峰与长期稳定曲线的对照"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:0"></figure></div>
+      <div class="page-no">11</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S012" data-layout="exercise" data-chapter="1" aria-label="第 12 页：练习：只圈出一个第一漏点">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S012</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>只圈出一个第一漏点</h2>
+        <p class="lead">内容供给 → 第一轮分发 → 推荐放大 → 主页承接 → 联系入口 → 首次沟通</p>
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">症状</div>
+      <div class="item-text">当前最明显的问题是什么？</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">证据</div>
+      <div class="item-text">什么数据或客户反馈支持判断？</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">动作</div>
+      <div class="item-text">接下来七天，只改哪一件事？</div>
+    </article></div><div class="callout">不要一次改完全部，否则无法判断哪个变化有效。</div></div></div>
+      <div class="page-no">12</div>
+    </div>
+  </section>
+<section class="slide type-body layout-pitfalls-summary" data-slide-id="S013" data-layout="pitfalls-summary" data-chapter="1" aria-label="第 13 页：别让错误归因掩盖真正断点">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>增长诊断</span><span>S013</span></div>
+      <div class="title-block">
+        
+        <h2>别让错误归因<br>掩盖真正断点</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">低播放</div>
+      <div class="item-text">先查供给与内容，不急着换赛道</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">少线索</div>
+      <div class="item-text">先查主页，不急着加预算</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">不成交</div>
+      <div class="item-text">先查交付证据，不只怪销售</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">多变量</div>
+      <div class="item-text">一次只改一个关键动作</div>
+    </article></div><div class="callout">本章结论：增长是一条链路，不是一条内容。</div></div></div>
+      <div class="page-no">13</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S014" data-layout="section-visual" data-chapter="2" aria-label="第 14 页：精准客户，要写阶段与问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="从宽泛人群中逐级筛选有效信号"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:0"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">02</div>
+        <h2>精准客户，<br>要写阶段与问题</h2>
+        <p class="lead">人群越具体，内容越容易落地，成交也越容易筛选。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-four-dim" data-slide-id="S015" data-layout="four-dim" data-chapter="2" aria-label="第 15 页：精准客户至少包含四个维度">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S015</span></div>
+      <div class="title-block">
+        
+        <h2>精准客户<br>至少包含四个维度</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">身份</div>
+      <div class="item-text">他是谁</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">阶段</div>
+      <div class="item-text">正处于什么阶段</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">问题</div>
+      <div class="item-text">被什么具体问题卡住</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">意愿</div>
+      <div class="item-text">是否重要、紧急并愿意行动</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="四层筛选器逐步缩小客户范围"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:0"></figure></div>
+      <div class="page-no">15</div>
+    </div>
+  </section>
+<section class="slide type-body layout-template" data-slide-id="S016" data-layout="template" data-chapter="2" aria-label="第 16 页：一句话，把客户写到可执行">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S016</span></div>
+      <div class="title-block">
+        
+        <h2>一句话，<br>把客户写到可执行</h2>
+        <p class="lead">我服务的是处在【阶段】、正在被【具体问题】卡住、希望通过【目标变化】走到下一步的【人群】。</p>
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">不要只写</div>
+      <div class="item-text">老板、宝妈、创业者、门店主</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">必须补上</div>
+      <div class="item-text">阶段、问题、目标变化与行动意愿</div>
+    </article></div><div class="callout">能直接指导选题、案例与产品表达，才算有效定义。</div></div></div>
+      <div class="page-no">16</div>
+    </div>
+  </section>
+<section class="slide type-body layout-three-states" data-slide-id="S017" data-layout="three-states" data-chapter="2" aria-label="第 17 页：客户通常经历三个状态">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S017</span></div>
+      <div class="title-block">
+        
+        <h2>客户通常经历<br>三个状态</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">潜在</div>
+      <div class="item-text">有问题感，也只有一点好奇</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">观望</div>
+      <div class="item-text">评估你是否专业、真实、可靠</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">行动</div>
+      <div class="item-text">需求足够重要，愿意联系或购买</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="三个台阶代表客户行动意愿递进"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:0"></figure></div>
+      <div class="page-no">17</div>
+    </div>
+  </section>
+<section class="slide type-body layout-journey" data-slide-id="S018" data-layout="journey" data-chapter="2" aria-label="第 18 页：从看见到买单，需要四次判断">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S018</span></div>
+      <div class="title-block">
+        
+        <h2>从看见到买单，<br>需要四次判断</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">看到你</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">喜欢你</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">连接你</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">买单</div></div><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">相关</div>
+      <div class="item-text">这跟我有关吗</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">信任</div>
+      <div class="item-text">这个人值得继续看吗</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">证据</div>
+      <div class="item-text">他真的做过吗</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">行动</div>
+      <div class="item-text">现在是否适合下一步</div>
+    </article></div></div></div>
+      <div class="page-no">18</div>
+    </div>
+  </section>
+<section class="slide type-body layout-matrix" data-slide-id="S019" data-layout="matrix" data-chapter="2" aria-label="第 19 页：每个阶段，需要不同证据">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S019</span></div>
+      <div class="title-block">
+        
+        <h2>每个阶段，<br>需要不同证据</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="table-wrap"><table><thead><tr><th>阶段</th><th>客户判断</th><th>内容任务</th></tr></thead><tbody><tr><td>看到</td><td>是否相关</td><td>痛点与反常识</td></tr><tr><td>喜欢</td><td>是否值得看</td><td>专业、真诚与价值观</td></tr><tr><td>连接</td><td>是否做过</td><td>案例、过程与边界</td></tr><tr><td>买单</td><td>是否行动</td><td>对象、方式与下一步</td></tr></tbody></table></div></div></div>
+      <div class="page-no">19</div>
+    </div>
+  </section>
+<section class="slide type-body layout-ratio" data-slide-id="S020" data-layout="ratio" data-chapter="2" aria-label="第 20 页：内容配比，只是冷启动起始值">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S020</span></div>
+      <div class="title-block">
+        
+        <h2>内容配比，<br>只是冷启动起始值</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">约 50%</div>
+      <div class="item-text">负责被看见</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">约 30%</div>
+      <div class="item-text">负责建立信任</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">约 20%</div>
+      <div class="item-text">负责明确需求与下一步</div>
+    </article></div><div class="callout">这不是平台定律，必须用真实线索质量修正。</div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="三种内容任务的起始配重"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:0"></figure></div>
+      <div class="page-no">20</div>
+    </div>
+  </section>
+<section class="slide type-body layout-if-then" data-slide-id="S021" data-layout="if-then" data-chapter="2" aria-label="第 21 页：配比要随增长阶段动态调整">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S021</span></div>
+      <div class="title-block">
+        
+        <h2>配比要随增长阶段<br>动态调整</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">触达不稳</div>
+      <div class="item-text">提高问题型与流量型内容</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">转化偏弱</div>
+      <div class="item-text">提高案例、过程和判断</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">迟迟不动</div>
+      <div class="item-text">增加适用对象、服务方式与下一步</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">泛客过多</div>
+      <div class="item-text">增加筛选条件与服务边界</div>
+    </article></div></div></div>
+      <div class="page-no">21</div>
+    </div>
+  </section>
+<section class="slide type-body layout-ladder" data-slide-id="S022" data-layout="ladder" data-chapter="2" aria-label="第 22 页：产品阶梯，让不同需求各就其位">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S022</span></div>
+      <div class="title-block">
+        
+        <h2>产品阶梯，<br>让不同需求各就其位</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">入口层</div>
+      <div class="item-text">低成本理解方法</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">核心层</div>
+      <div class="item-text">解决明确可交付问题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">深度层</div>
+      <div class="item-text">承接复杂、高风险或个性化问题</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">持续层</div>
+      <div class="item-text">长期陪跑、复盘或资源协同</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：具体业务是否需要]</div><div class="callout">产品可以分层，内容不能长期只承诺便宜。</div></div></div>
+      <div class="page-no">22</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S023" data-layout="exercise" data-chapter="2" aria-label="第 23 页：练习：完成一张精准客户卡">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>精准客户</span><span>S023</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>完成一张精准客户卡</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">客户</div>
+      <div class="item-text">我想找到的客户是谁？</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">问题</div>
+      <div class="item-text">他最想解决的三个问题是什么？</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">证据</div>
+      <div class="item-text">我亲自做过、最能证明价值的事是什么？</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">内容</div>
+      <div class="item-text">接下来五条分别讲什么？</div>
+    </article></div><div class="callout">本章结论：人群越具体，越容易筛出真正需求。</div></div></div>
+      <div class="page-no">23</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S024" data-layout="section-visual" data-chapter="3" aria-label="第 24 页：信任，要被设计成看得见的证据">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="三点稳定支撑形成可通行结构"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:0"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">03</div>
+        <h2>信任，<br>要被设计成看得见的证据</h2>
+        <p class="lead">信任不是说自己厉害，而是让客户看见你如何解决问题。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-triangle" data-slide-id="S025" data-layout="triangle" data-chapter="3" aria-label="第 25 页：高转化账号，由三条边共同支撑">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S025</span></div>
+      <div class="title-block">
+        
+        <h2>高转化账号，<br>由三条边共同支撑</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">对谁说</div>
+      <div class="item-text">精准人群与具体处境</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">解决什么</div>
+      <div class="item-text">产品、服务、案例与方法</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">为何信</div>
+      <div class="item-text">真实经历、判断、过程与人格</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="人群、能力、信任形成稳定三角"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:0"></figure></div>
+      <div class="page-no">25</div>
+    </div>
+  </section>
+<section class="slide type-body layout-missing-edge" data-slide-id="S026" data-layout="missing-edge" data-chapter="3" aria-label="第 26 页：缺一条边，账号就会失衡">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S026</span></div>
+      <div class="title-block">
+        
+        <h2>缺一条边，<br>账号就会失衡</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">只喊人群</div>
+      <div class="item-text">容易变成情绪内容</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">只讲专业</div>
+      <div class="item-text">容易变成知识广播</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">只有案例</div>
+      <div class="item-text">认可结果，却未必愿意长期连接</div>
+    </article></div><div class="callout">三条边必须同时回答：相关、能力、可信。</div></div></div>
+      <div class="page-no">26</div>
+    </div>
+  </section>
+<section class="slide type-body layout-four-questions" data-slide-id="S027" data-layout="four-questions" data-chapter="3" aria-label="第 27 页：主页必须让客户马上看懂四件事">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S027</span></div>
+      <div class="title-block">
+        
+        <h2>主页必须让客户<br>马上看懂四件事</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">你是谁</div>
+      <div class="item-text">身份与领域</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">服务谁</div>
+      <div class="item-text">明确人群与阶段</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">解决什么</div>
+      <div class="item-text">问题与服务方式</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">怎么开始</div>
+      <div class="item-text">信任理由与联系入口</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="主页成为内容链路的承接页"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:0"></figure></div>
+      <div class="page-no">27</div>
+    </div>
+  </section>
+<section class="slide type-body layout-check-table" data-slide-id="S028" data-layout="check-table" data-chapter="3" aria-label="第 28 页：主页六个位置，都承担转化任务">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S028</span></div>
+      <div class="title-block">
+        
+        <h2>主页六个位置，<br>都承担转化任务</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="table-wrap"><table><thead><tr><th>位置</th><th>目标</th><th>检查</th></tr></thead><tbody><tr><td>头像</td><td>清晰可信</td><td>自然、易识别</td></tr><tr><td>昵称</td><td>领域线索</td><td>不只写花名</td></tr><tr><td>封面</td><td>展示现场</td><td>与承诺一致</td></tr><tr><td>简介</td><td>人群与证据</td><td>不堆口号</td></tr><tr><td>置顶</td><td>证明能力</td><td>有案例与服务</td></tr><tr><td>入口</td><td>降低摩擦</td><td>明确且合规</td></tr></tbody></table></div></div></div>
+      <div class="page-no">28</div>
+    </div>
+  </section>
+<section class="slide type-body layout-evidence-list" data-slide-id="S029" data-layout="evidence-list" data-chapter="3" aria-label="第 29 页：人设不是完美，而是可理解">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S029</span></div>
+      <div class="title-block">
+        
+        <h2>人设不是完美，<br>而是可理解</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">判断</div>
+      <div class="item-text">你为什么不同意行业常见做法</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">过程</div>
+      <div class="item-text">一次交付如何处理难题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">反思</div>
+      <div class="item-text">犯过什么错，后来改了什么</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">边界</div>
+      <div class="item-text">利益冲突时守住了什么</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：讲师真实经历]</div><div class="callout">没有真实素材就不写，不用虚构故事补洞。</div></div></div>
+      <div class="page-no">29</div>
+    </div>
+  </section>
+<section class="slide type-body layout-four-step" data-slide-id="S030" data-layout="four-step" data-chapter="3" aria-label="第 30 页：私域动态，用四步形成长期认识">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S030</span></div>
+      <div class="title-block">
+        
+        <h2>私域动态，<br>用四步形成长期认识</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">真实事件</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">个人判断</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">用户价值</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">互动问题</div></div><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">长期稳定</div>
+      <div class="item-text">专业经验、真实经历、行业观察</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">最终回答</div>
+      <div class="item-text">你希望别人持续把你记成谁</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="四段表达形成持续信任"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:0"></figure></div>
+      <div class="page-no">30</div>
+    </div>
+  </section>
+<section class="slide type-body layout-roles-four" data-slide-id="S031" data-layout="roles-four" data-chapter="3" aria-label="第 31 页：账号矩阵，本质是角色分工">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S031</span></div>
+      <div class="title-block">
+        
+        <h2>账号矩阵，<br>本质是角色分工</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">个人</div>
+      <div class="item-text">经验、判断、案例与价值观</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">组织</div>
+      <div class="item-text">产品、活动与正式信息</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">员工</div>
+      <div class="item-text">服务过程、现场与专业细节</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">客户视角</div>
+      <div class="item-text">真实体验、变化与使用场景</div>
+    </article></div></div></div>
+      <div class="page-no">31</div>
+    </div>
+  </section>
+<section class="slide type-body layout-sequence" data-slide-id="S032" data-layout="sequence" data-chapter="3" aria-label="第 32 页：先跑稳一个主账号，再扩矩阵">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S032</span></div>
+      <div class="title-block">
+        
+        <h2>先跑稳一个主账号，<br>再扩矩阵</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">内容</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">主页</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">联系</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">沟通</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">第二角色</div></div><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">扩展条件</div>
+      <div class="item-text">主账号已有稳定供给与可判断数据</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">常见代价</div>
+      <div class="item-text">过早铺满，角色差异和供给一起失控</div>
+    </article></div></div></div>
+      <div class="page-no">32</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S033" data-layout="exercise" data-chapter="3" aria-label="第 33 页：练习：只看主页，回答五个问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>信任设计</span><span>S033</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>只看主页，回答五个问题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">01</div>
+      <div class="item-text">你是谁？</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">02</div>
+      <div class="item-text">你服务谁？</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">03</div>
+      <div class="item-text">你最擅长解决什么？</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">04</div>
+      <div class="item-text">我为什么相信你？</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">05</div>
+      <div class="item-text">下一步怎么联系？</div>
+    </article></div><div class="callout">答不出来的每一题，都是一个主页漏水点。</div></div></div>
+      <div class="page-no">33</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S034" data-layout="section-visual" data-chapter="4" aria-label="第 34 页：最稳定的内容，来自真实业务现场">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="工作现场记录被整理进内容抽屉"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:0"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">04</div>
+        <h2>最稳定的内容，<br>来自真实业务现场</h2>
+        <p class="lead">你活过的业务现场，比坐着想出来的内容更值钱。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-drawers-five" data-slide-id="S035" data-layout="drawers-five" data-chapter="4" aria-label="第 35 页：五个抽屉，装下稳定选题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S035</span></div>
+      <div class="title-block">
+        
+        <h2>五个抽屉，<br>装下稳定选题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">问题</div>
+      <div class="item-text">客户反复问什么</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">错误</div>
+      <div class="item-text">客户最常做错什么</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">判断</div>
+      <div class="item-text">你不同意什么常规</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">过程</div>
+      <div class="item-text">你如何解决问题</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">变化</div>
+      <div class="item-text">客户前后发生什么</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="五个内容抽屉保存业务原料"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:0"></figure></div>
+      <div class="page-no">35</div>
+    </div>
+  </section>
+<section class="slide type-body layout-two-layer" data-slide-id="S036" data-layout="two-layer" data-chapter="4" aria-label="第 36 页：内容先分业务任务，再分信任阶段">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S036</span></div>
+      <div class="title-block">
+        
+        <h2>内容先分业务任务，<br>再分信任阶段</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">第一层</div>
+      <div class="item-text">流量型、营销型：决定内容在业务链路做什么</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">第二层</div>
+      <div class="item-text">流量、信任、案例、转化：决定客户需要什么证据</div>
+    </article></div><div class="callout">不是每条都要成交，也不是每条只负责热闹。</div></div></div>
+      <div class="page-no">36</div>
+    </div>
+  </section>
+<section class="slide type-body layout-sources-four" data-slide-id="S037" data-layout="sources-four" data-chapter="4" aria-label="第 37 页：四种来源，最值得反复复用">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S037</span></div>
+      <div class="title-block">
+        
+        <h2>四种来源，<br>最值得反复复用</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">讨论型</div>
+      <div class="item-text">把真实分歧说清楚</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">交付即内容</div>
+      <div class="item-text">展示服务、制作、分析与修复</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">问题库</div>
+      <div class="item-text">积累客户最常问、最担心的事</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">客户案例</div>
+      <div class="item-text">处境—问题—过程—变化—边界</div>
+    </article></div></div></div>
+      <div class="page-no">37</div>
+    </div>
+  </section>
+<section class="slide type-body layout-compare" data-slide-id="S038" data-layout="compare" data-chapter="4" aria-label="第 38 页：讨论制造参与，交付证明能力">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S038</span></div>
+      <div class="title-block">
+        
+        <h2>讨论制造参与，<br>交付证明能力</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">讨论型</div>
+      <div class="item-text">不制造争吵，只把真实分歧说透</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">交付型</div>
+      <div class="item-text">不夸自己，用真实过程说明如何做事</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="观点讨论与真实交付并列"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:0"></figure></div>
+      <div class="page-no">38</div>
+    </div>
+  </section>
+<section class="slide type-body layout-case-structure" data-slide-id="S039" data-layout="case-structure" data-chapter="4" aria-label="第 39 页：案例只讲一条可验证的变化">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S039</span></div>
+      <div class="title-block">
+        
+        <h2>案例只讲一条<br>可验证的变化</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">原来处境</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">关键问题</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">处理过程</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">发生变化</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">证据边界</div></div><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">问题库</div>
+      <div class="item-text">问题越具体，内容越不容易断</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">事实边界</div>
+      <div class="item-text">材料没有的身份和数据不补造</div>
+    </article></div></div></div>
+      <div class="page-no">39</div>
+    </div>
+  </section>
+<section class="slide type-body layout-four-step" data-slide-id="S040" data-layout="four-step" data-chapter="4" aria-label="第 40 页：痛点内容，用四段把经验讲清">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S040</span></div>
+      <div class="title-block">
+        
+        <h2>痛点内容，<br>用四段把经验讲清</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">反常识开头</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">证据落地</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">模型化方法</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">留白收尾</div></div><div class="callout">反常识不是说狠话；没有观点变化，情绪也不会形成价值。</div></div></div>
+      <div class="page-no">40</div>
+    </div>
+  </section>
+<section class="slide type-body layout-pipeline" data-slide-id="S041" data-layout="pipeline" data-chapter="4" aria-label="第 41 页：从业务现场到发布，只做四步">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S041</span></div>
+      <div class="title-block">
+        
+        <h2>从业务现场到发布，<br>只做四步</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">记录</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">挑选</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">批量表达</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">发布测试</div></div><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">记录</div>
+      <div class="item-text">语音、聊天、答疑、会议与交付进入语料池</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">测试</div>
+      <div class="item-text">用真实反馈决定下一轮保留什么</div>
+    </article></div></div></div>
+      <div class="page-no">41</div>
+    </div>
+  </section>
+<section class="slide type-body layout-ai-can" data-slide-id="S042" data-layout="ai-can" data-chapter="4" aria-label="第 42 页：AI 适合机械整理与结构转换">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S042</span></div>
+      <div class="title-block">
+        
+        <h2>AI 适合<br>机械整理与结构转换</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">整理</div>
+      <div class="item-text">把语音和记录变成可检索文本</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">聚类</div>
+      <div class="item-text">从问题库中发现主题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">改写</div>
+      <div class="item-text">把一个观点整理成不同结构</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">检查</div>
+      <div class="item-text">发现啰嗦、重复或缺步骤</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">记录</div>
+      <div class="item-text">保存人群、主题、阶段与反馈</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="AI 在内容生产台承担重复工作"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:0"></figure></div>
+      <div class="page-no">42</div>
+    </div>
+  </section>
+<section class="slide type-body layout-ai-boundary" data-slide-id="S043" data-layout="ai-boundary" data-chapter="4" aria-label="第 43 页：真实经历与公开责任，不能外包">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S043</span></div>
+      <div class="title-block">
+        
+        <h2>真实经历与公开责任，<br>不能外包</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">经历</div>
+      <div class="item-text">本人真实做过什么</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">判断</div>
+      <div class="item-text">如何理解客户问题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">承诺</div>
+      <div class="item-text">愿意承担什么服务责任</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">证据</div>
+      <div class="item-text">案例事实是否可靠</div>
+    </article></div><div class="callout">AI 提效，不等于 AI 替你成为事实主体。</div></div></div>
+      <div class="page-no">43</div>
+    </div>
+  </section>
+<section class="slide type-body layout-workflow" data-slide-id="S044" data-layout="workflow" data-chapter="4" aria-label="第 44 页：人机协作，要有完整复核流程">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S044</span></div>
+      <div class="title-block">
+        
+        <h2>人机协作，<br>要有完整复核流程</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">语音转文字</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">参考有效结构</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">AI 重组</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">本人重写</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">事实复核</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">发布</div></div><div class="callout">判断和经历属于本人，机械整理交给工具。</div></div></div>
+      <div class="page-no">44</div>
+    </div>
+  </section>
+<section class="slide type-body layout-variables" data-slide-id="S045" data-layout="variables" data-chapter="4" aria-label="第 45 页：复用结构，替换变量，不复制观点">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S045</span></div>
+      <div class="title-block">
+        
+        <h2>复用结构，替换变量，<br>不复制观点</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">可替换</div>
+      <div class="item-text">人群、场景、问题、结果表达</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">不可复制</div>
+      <div class="item-text">别人的判断、案例和本人未经历的故事</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">封面检查</div>
+      <div class="item-text">颜色、字体、重点、手机尺寸预览</div>
+    </article></div></div></div>
+      <div class="page-no">45</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S046" data-layout="exercise" data-chapter="4" aria-label="第 46 页：练习：从七天业务里写出五条内容">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>内容发动机</span><span>S046</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>从七天业务里写出五条内容</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">问题</div>
+      <div class="item-text">客户问了什么</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">错误</div>
+      <div class="item-text">客户做错了什么</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">判断</div>
+      <div class="item-text">你如何看</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">过程</div>
+      <div class="item-text">你做了什么</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">变化</div>
+      <div class="item-text">客户发生了什么</div>
+    </article></div><div class="callout">每条只写三行：谁的问题、你的结论、真实依据。</div></div></div>
+      <div class="page-no">46</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S047" data-layout="section-visual" data-chapter="5" aria-label="第 47 页：稳定供给靠 SOP，不靠每天鼓劲">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="模块化生产线按节奏出站"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:1"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">05</div>
+        <h2>稳定供给靠 SOP，<br>不靠每天鼓劲</h2>
+        <p class="lead">把内容从作品，改造成可持续的获客流水线。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-compare" data-slide-id="S048" data-layout="compare" data-chapter="5" aria-label="第 48 页：获客思维，关心系统能否长期在场">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S048</span></div>
+      <div class="title-block">
+        
+        <h2>获客思维，<br>关心系统能否长期在场</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">作品思维</div>
+      <div class="item-text">这一条够不够漂亮</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">获客思维</div>
+      <div class="item-text">能否持续在场并带客户到下一步</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="单件作品与连续生产线对照"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:1"></figure></div>
+      <div class="page-no">48</div>
+    </div>
+  </section>
+<section class="slide type-body layout-boundaries" data-slide-id="S049" data-layout="boundaries" data-chapter="5" aria-label="第 49 页：高频是训练机制，不是永久 KPI">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S049</span></div>
+      <div class="title-block">
+        
+        <h2>高频是训练机制，<br>不是永久 KPI</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">适合高频</div>
+      <div class="item-text">冷启动、找题材、克服完美主义</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">转向可持续</div>
+      <div class="item-text">框架稳定后，主理人回到产品与关键决策</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">判断标准</div>
+      <div class="item-text">当前需要多少测试机会，团队能否稳定完成</div>
+    </article></div></div></div>
+      <div class="page-no">49</div>
+    </div>
+  </section>
+<section class="slide type-body layout-sop-five" data-slide-id="S050" data-layout="sop-five" data-chapter="5" aria-label="第 50 页：一周集中生产，把焦虑压成批处理">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S050</span></div>
+      <div class="title-block">
+        
+        <h2>一周集中生产，<br>把焦虑压成批处理</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">回看语料</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">选主题</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">写三行</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">集中制作</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">发布与记录</div></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="一周语料进入集中生产批次"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:1"></figure></div>
+      <div class="page-no">50</div>
+    </div>
+  </section>
+<section class="slide type-body layout-templates" data-slide-id="S051" data-layout="templates" data-chapter="5" aria-label="第 51 页：模板化，让执行岗位做填空">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S051</span></div>
+      <div class="title-block">
+        
+        <h2>模板化，<br>让执行岗位做填空</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">视觉</div>
+      <div class="item-text">封面模板与字幕样式</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">结构</div>
+      <div class="item-text">固定开场与结尾组件</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">替换</div>
+      <div class="item-text">素材和标题的替换规则</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">发布</div>
+      <div class="item-text">文案与分发清单</div>
+    </article></div><div class="callout">标准内容不该每次从零制作。</div></div></div>
+      <div class="page-no">51</div>
+    </div>
+  </section>
+<section class="slide type-body layout-dayparts" data-slide-id="S052" data-layout="dayparts" data-chapter="5" aria-label="第 52 页：分时发布，把一天变成多次机会">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S052</span></div>
+      <div class="title-block">
+        
+        <h2>分时发布，<br>把一天变成多次机会</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">早间</div>
+      <div class="item-text">短观点</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">午间</div>
+      <div class="item-text">案例或故事</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">傍晚</div>
+      <div class="item-text">干货或方法</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">黄金时段</div>
+      <div class="item-text">主推内容</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">睡前</div>
+      <div class="item-text">情绪、价值观或复盘</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：本业务的历史活跃时段]</div></div></div>
+      <div class="page-no">52</div>
+    </div>
+  </section>
+<section class="slide type-body layout-principle" data-slide-id="S053" data-layout="principle" data-chapter="5" aria-label="第 53 页：发布时间，要用账号数据校准">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S053</span></div>
+      <div class="title-block">
+        
+        <h2>发布时间，<br>要用账号数据校准</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">不照搬</div>
+      <div class="item-text">不把通用时段当平台定律</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">看行为</div>
+      <div class="item-text">按目标客户的生活与工作节奏安排</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">做记录</div>
+      <div class="item-text">比较不同窗口的触达与后续行为</div>
+    </article></div><div class="callout">时段只是变量，目标是创造独立测试机会。</div></div></div>
+      <div class="page-no">53</div>
+    </div>
+  </section>
+<section class="slide type-body layout-three-layers" data-slide-id="S054" data-layout="three-layers" data-chapter="5" aria-label="第 54 页：发布后，再完成三层真实分发">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S054</span></div>
+      <div class="title-block">
+        
+        <h2>发布后，<br>再完成三层真实分发</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">本人私域</div>
+      <div class="item-text">本人和工作账号的动态</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">相关社群</div>
+      <div class="item-text">与主题真正相关的群体</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">相关客户</div>
+      <div class="item-text">正在沟通且内容确实有帮助的人</div>
+    </article></div><div class="callout">不刷量、不买赞、不无差别群发。</div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="内容从生产线进入三层真实关系网络"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:0;--atlas-y:1"></figure></div>
+      <div class="page-no">54</div>
+    </div>
+  </section>
+<section class="slide type-body layout-three-lines" data-slide-id="S055" data-layout="three-lines" data-chapter="5" aria-label="第 55 页：一对一转发，只需要三行">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S055</span></div>
+      <div class="title-block">
+        
+        <h2>一对一转发，<br>只需要三行</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">冲突</div>
+      <div class="item-text">一句结论或矛盾</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">内容</div>
+      <div class="item-text">这条具体讲什么</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">相关</div>
+      <div class="item-text">为什么与你有关，或下一步怎么做</div>
+    </article></div><div class="callout">不要裸发链接，让对方猜这和自己有什么关系。</div></div></div>
+      <div class="page-no">55</div>
+    </div>
+  </section>
+<section class="slide type-body layout-test-loop" data-slide-id="S056" data-layout="test-loop" data-chapter="5" aria-label="第 56 页：小预算测试，是买信息，不是买虚荣">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S056</span></div>
+      <div class="title-block">
+        
+        <h2>小预算测试，<br>是买信息，不是买虚荣</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">先问</div>
+      <div class="item-text">选题、开头和人群是否有苗头</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">再加</div>
+      <div class="item-text">有苗头才给第二次机会</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">先修</div>
+      <div class="item-text">没有苗头先修内容，不用预算遮住问题</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：小额测试、追投、止损标准]</div></div></div>
+      <div class="page-no">56</div>
+    </div>
+  </section>
+<section class="slide type-body layout-metrics-six" data-slide-id="S057" data-layout="metrics-six" data-chapter="5" aria-label="第 57 页：每天六个数，定位流水线漏点">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S057</span></div>
+      <div class="title-block">
+        
+        <h2>每天六个数，<br>定位流水线漏点</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-6">
+    <article class="item" data-index="01">
+      <div class="item-label">发布条数</div>
+      <div class="item-text">供给是否中断</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">有效互动</div>
+      <div class="item-text">内容是否启动</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">播放中位数</div>
+      <div class="item-text">流量趋势是否稳定</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">主页访问</div>
+      <div class="item-text">是否进一步感兴趣</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">新增联系</div>
+      <div class="item-text">是否产生真实线索</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">客户匹配</div>
+      <div class="item-text">来的是不是目标客户</div>
+    </article></div></div></div>
+      <div class="page-no">57</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S058" data-layout="exercise" data-chapter="5" aria-label="第 58 页：练习：排出下一周完整流水线">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>生产分发</span><span>S058</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>排出下一周完整流水线</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">语料回看</div>
+      <div class="item-text">固定哪一天</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">集中生产</div>
+      <div class="item-text">准备哪些模板</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">发布窗口</div>
+      <div class="item-text">每天几个稳定时段</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">真实分发</div>
+      <div class="item-text">哪些关系与哪些主题匹配</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">数据记录</div>
+      <div class="item-text">谁记录、何时复盘</div>
+    </article></div><div class="callout">本章结论：稳定供给靠流程，不靠状态。</div></div></div>
+      <div class="page-no">58</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S059" data-layout="section-visual" data-chapter="6" aria-label="第 59 页：播放让人看见，承接让客户走进来">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="从触达到交付再回到新案例的闭环"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:1"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">06</div>
+        <h2>播放让人看见，<br>承接让客户走进来</h2>
+        <p class="lead">修好每一个从触达到交付的漏水点。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-long-chain" data-slide-id="S060" data-layout="long-chain" data-chapter="6" aria-label="第 60 页：一条内容，要走完十一站">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S060</span></div>
+      <div class="title-block">
+        
+        <h2>一条内容，<br>要走完十一站</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">发布</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">启动</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">放大</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">主页</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">定位</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">联系</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">私域</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">沟通</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">成交</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">交付</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">新案例</div></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="完整经营漏斗从内容回到案例"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:1"></figure></div>
+      <div class="page-no">60</div>
+    </div>
+  </section>
+<section class="slide type-body layout-loss-questions" data-slide-id="S061" data-layout="loss-questions" data-chapter="6" aria-label="第 61 页：每个下一步，都有自己的流失问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S061</span></div>
+      <div class="title-block">
+        
+        <h2>每个下一步，<br>都有自己的流失问题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">进入主页</div>
+      <div class="item-text">内容是否激起进一步兴趣</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">看懂定位</div>
+      <div class="item-text">主页是否说清对象与问题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">找到联系</div>
+      <div class="item-text">入口是否明确、合规、便利</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">首次沟通</div>
+      <div class="item-text">是否有上下文与回应</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">成交交付</div>
+      <div class="item-text">产品、信任和能力证据是否匹配</div>
+    </article></div><div class="callout">优化时，不只问为什么播放少。</div></div></div>
+      <div class="page-no">61</div>
+    </div>
+  </section>
+<section class="slide type-body layout-principle" data-slide-id="S062" data-layout="principle" data-chapter="6" aria-label="第 62 页：首次沟通，是刚打开的关系">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S062</span></div>
+      <div class="title-block">
+        
+        <h2>首次沟通，<br>是刚打开的关系</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">及时</div>
+      <div class="item-text">新增联系人后尽快回应</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">有上下文</div>
+      <div class="item-text">说明知道对方从哪里来</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">先提问</div>
+      <div class="item-text">邀请对方说眼下更想解决什么</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="从名单转向有上下文的真实关系"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:1"></figure></div>
+      <div class="page-no">62</div>
+    </div>
+  </section>
+<section class="slide type-body layout-template" data-slide-id="S063" data-layout="template" data-chapter="6" aria-label="第 63 页：一个开场，要完成三个动作">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S063</span></div>
+      <div class="title-block">
+        
+        <h2>一个开场，<br>要完成三个动作</h2>
+        <p class="lead">刚看了您的主页，您目前是在做【领域/业务】对吗？您是从我讲【具体主题】的内容过来的，眼下更想解决哪一块？</p>
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">确认身份</div>
+      <div class="item-text">先理解对方的业务</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">建立上下文</div>
+      <div class="item-text">把沟通接回具体内容</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">邀请表达</div>
+      <div class="item-text">让对方说真实问题</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：私域顾问式成交脚本]</div></div></div>
+      <div class="page-no">63</div>
+    </div>
+  </section>
+<section class="slide type-body layout-evidence-six" data-slide-id="S064" data-layout="evidence-six" data-chapter="6" aria-label="第 64 页：干货之外，还要证明你能交付">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S064</span></div>
+      <div class="title-block">
+        
+        <h2>干货之外，<br>还要证明你能交付</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-6">
+    <article class="item" data-index="01">
+      <div class="item-label">设计</div>
+      <div class="item-text">产品或服务如何被设计</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">质量</div>
+      <div class="item-text">如何判断好坏</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">开始</div>
+      <div class="item-text">合作如何启动</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">处理</div>
+      <div class="item-text">交付中如何解决问题</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">跟进</div>
+      <div class="item-text">服务后如何继续</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">改进</div>
+      <div class="item-text">反馈如何进入下一轮</div>
+    </article></div></div></div>
+      <div class="page-no">64</div>
+    </div>
+  </section>
+<section class="slide type-body layout-sequence" data-slide-id="S065" data-layout="sequence" data-chapter="6" aria-label="第 65 页：免费先跑通，付费再放大">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S065</span></div>
+      <div class="title-block">
+        
+        <h2>免费先跑通，<br>付费再放大</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">内容与主页产生匹配线索</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">小额测试找到有效内容</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">扩大已验证主题与人群</div></div><div class="callout">流量大但承接不清，规模只会加速浪费。</div></div></div>
+      <div class="page-no">65</div>
+    </div>
+  </section>
+<section class="slide type-body layout-touchpoints-four" data-slide-id="S066" data-layout="touchpoints-four" data-chapter="6" aria-label="第 66 页：不同触点，各做自己最擅长的事">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S066</span></div>
+      <div class="title-block">
+        
+        <h2>不同触点，<br>各做自己最擅长的事</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">短内容</div>
+      <div class="item-text">持续触达精准人群</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">长内容/答疑</div>
+      <div class="item-text">展开问题与展示方法</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">私域沟通</div>
+      <div class="item-text">培育、识别需求、推进下一步</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">付费助推</div>
+      <div class="item-text">放大已验证内容与人群</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="四种触点在同一客户旅程中分工"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:1;--atlas-y:1"></figure></div>
+      <div class="page-no">66</div>
+    </div>
+  </section>
+<section class="slide type-body layout-boundary" data-slide-id="S067" data-layout="boundary" data-chapter="6" aria-label="第 67 页：先跑通最短路径，再增加直播">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S067</span></div>
+      <div class="title-block">
+        
+        <h2>先跑通最短路径，<br>再增加直播</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">短内容</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">主页</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">联系</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">沟通</div></div><div class="pending"><span>业务定制位</span>[待补充：直播承接与复盘流程]</div><div class="callout">不是每个人都要同时铺满所有渠道。</div></div></div>
+      <div class="page-no">67</div>
+    </div>
+  </section>
+<section class="slide type-body layout-three-tasks" data-slide-id="S068" data-layout="three-tasks" data-chapter="6" aria-label="第 68 页：私域承担三项长期任务">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S068</span></div>
+      <div class="title-block">
+        
+        <h2>私域承担<br>三项长期任务</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">持续理解</div>
+      <div class="item-text">让观望客户看到判断与案例</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">分层内容</div>
+      <div class="item-text">让不同需求阶段看到不同证据</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">重新激活</div>
+      <div class="item-text">让一次触达未来还有机会继续</div>
+    </article></div><div class="callout">持续提供帮助，才会变成信任资产。</div></div></div>
+      <div class="page-no">68</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S069" data-layout="exercise" data-chapter="6" aria-label="第 69 页：练习：画出自己的漏斗证据">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>转化承接</span><span>S069</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>画出自己的漏斗证据</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">内容</div>
+      <div class="item-text">什么主题能被看见</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">主页</div>
+      <div class="item-text">客户能否说清你是谁</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">联系</div>
+      <div class="item-text">入口是否明确</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">沟通</div>
+      <div class="item-text">是否有上下文</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">成交交付</div>
+      <div class="item-text">产品与证据是否匹配</div>
+    </article></div><div class="callout">本章结论：承接系统，决定对的人能否走进来。</div></div></div>
+      <div class="page-no">69</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S070" data-layout="section-visual" data-chapter="7" aria-label="第 70 页：主理人守判断，团队与 AI 接执行">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="人、团队与工具在同一工作台协作"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:1"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">07</div>
+        <h2>主理人守判断，<br>团队与 AI 接执行</h2>
+        <p class="lead">协同系统从业务阶段、机制和任务边界开始。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-three-stages" data-slide-id="S071" data-layout="three-stages" data-chapter="7" aria-label="第 71 页：业务三阶段，需要三种管理答案">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S071</span></div>
+      <div class="title-block">
+        
+        <h2>业务三阶段，<br>需要三种管理答案</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">模型验证</div>
+      <div class="item-text">证明客户愿意买、自己能交付</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">规模复制</div>
+      <div class="item-text">把重复动作交给团队</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">效率经营</div>
+      <div class="item-text">靠组织、流程与成本效率活得更久</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="业务从验证走向复制与效率"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:1"></figure></div>
+      <div class="page-no">71</div>
+    </div>
+  </section>
+<section class="slide type-body layout-principle" data-slide-id="S072" data-layout="principle" data-chapter="7" aria-label="第 72 页：模型没跑通，先别用人掩盖问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S072</span></div>
+      <div class="title-block">
+        
+        <h2>模型没跑通，<br>先别用人掩盖问题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">先成交</div>
+      <div class="item-text">亲自理解客户为什么买、在哪犹豫</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">再交付</div>
+      <div class="item-text">亲自看清哪里最难、什么可交接</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">后协同</div>
+      <div class="item-text">有真实动作后，团队才接得住</div>
+    </article></div><div class="callout">合伙人是放大器，不是救命药。</div></div></div>
+      <div class="page-no">72</div>
+    </div>
+  </section>
+<section class="slide type-body layout-trial-five" data-slide-id="S073" data-layout="trial-five" data-chapter="7" aria-label="第 73 页：合作先低成本试跑，再谈长期">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S073</span></div>
+      <div class="title-block">
+        
+        <h2>合作先低成本试跑，<br>再谈长期</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">履约</div>
+      <div class="item-text">是否按约定完成</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">沟通</div>
+      <div class="item-text">是否主动暴露问题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">拆解</div>
+      <div class="item-text">能否把模糊任务变成动作</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">改进</div>
+      <div class="item-text">反馈后是否变化</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">结果</div>
+      <div class="item-text">是否愿意承担结果</div>
+    </article></div></div></div>
+      <div class="page-no">73</div>
+    </div>
+  </section>
+<section class="slide type-body layout-two-columns" data-slide-id="S074" data-layout="two-columns" data-chapter="7" aria-label="第 74 页：钱解决当下，资源决定未来">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S074</span></div>
+      <div class="title-block">
+        
+        <h2>钱解决当下，<br>资源决定未来</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">现金与奖金</div>
+      <div class="item-text">表达当前贡献与结果</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">资源与机会</div>
+      <div class="item-text">表达成长空间和未来价值</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：岗位薪酬规则]</div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="当前回报与未来成长的双轨配置"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:1"></figure></div>
+      <div class="page-no">74</div>
+    </div>
+  </section>
+<section class="slide type-body layout-boundary" data-slide-id="S075" data-layout="boundary" data-chapter="7" aria-label="第 75 页：薪酬规则，必须绑定真实业务条件">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S075</span></div>
+      <div class="title-block">
+        
+        <h2>薪酬规则，<br>必须绑定真实业务条件</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">岗位</div>
+      <div class="item-text">承担什么责任</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">利润</div>
+      <div class="item-text">收入从哪里来</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">周期</div>
+      <div class="item-text">按什么时间评估</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">结果</div>
+      <div class="item-text">什么指标可衡量</div>
+    </article></div><div class="callout">高薪会形成心理锚点，比例不能从材料推成通用制度。</div></div></div>
+      <div class="page-no">75</div>
+    </div>
+  </section>
+<section class="slide type-body layout-three-mechanisms" data-slide-id="S076" data-layout="three-mechanisms" data-chapter="7" aria-label="第 76 页：留住关键人才，要同时做三件事">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S076</span></div>
+      <div class="title-block">
+        
+        <h2>留住关键人才，<br>要同时做三件事</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">上升通道</div>
+      <div class="item-text">让未来足够长</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">分配规则</div>
+      <div class="item-text">写进制度，减少口头承诺</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">方法 SOP</div>
+      <div class="item-text">避免能力只在一个人脑中</div>
+    </article></div></div></div>
+      <div class="page-no">76</div>
+    </div>
+  </section>
+<section class="slide type-body layout-boundary" data-slide-id="S077" data-layout="boundary" data-chapter="7" aria-label="第 77 页：分润承诺，也要写清下行情形">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S077</span></div>
+      <div class="title-block">
+        
+        <h2>分润承诺，<br>也要写清下行情形</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">适用条件</div>
+      <div class="item-text">什么情况下成立</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">利润口径</div>
+      <div class="item-text">按什么计算</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">调整触发</div>
+      <div class="item-text">什么时候启动变化</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">过渡机制</div>
+      <div class="item-text">如何保护合作预期</div>
+    </article></div><div class="pending"><span>业务定制位</span>[待补充：分润制度与下行情形]</div></div></div>
+      <div class="page-no">77</div>
+    </div>
+  </section>
+<section class="slide type-body layout-decision-list" data-slide-id="S078" data-layout="decision-list" data-chapter="7" aria-label="第 78 页：改组织，最好趁业务向上">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S078</span></div>
+      <div class="title-block">
+        
+        <h2>改组织，<br>最好趁业务向上</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">看阶段</div>
+      <div class="item-text">红利、管理竞争还是效率竞争</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">守主线</div>
+      <div class="item-text">重仓核心还是更换方向</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">拆责任</div>
+      <div class="item-text">什么必须本人做，什么可标准化</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">定周期</div>
+      <div class="item-text">追一年高峰，还是十年稳定</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="业务上行期调整协作结构"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:2;--atlas-y:1"></figure></div>
+      <div class="page-no">78</div>
+    </div>
+  </section>
+<section class="slide type-body layout-definition" data-slide-id="S079" data-layout="definition" data-chapter="7" aria-label="第 79 页：AI 经营力，是让工具进入真实闭环">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S079</span></div>
+      <div class="title-block">
+        
+        <h2>AI 经营力，<br>是让工具进入真实闭环</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">理解任务</div>
+      <div class="item-text">知道你要完成什么</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">调用资料</div>
+      <div class="item-text">能使用你的真实知识资产</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">稳定执行</div>
+      <div class="item-text">按固定标准完成重复工作</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">回到业务</div>
+      <div class="item-text">结果进入真实使用并获得反馈</div>
+    </article></div></div></div>
+      <div class="page-no">79</div>
+    </div>
+  </section>
+<section class="slide type-body layout-five-step" data-slide-id="S080" data-layout="five-step" data-chapter="7" aria-label="第 80 页：形成 AI 协作闭环，只做五步">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S080</span></div>
+      <div class="title-block">
+        
+        <h2>形成 AI 协作闭环，<br>只做五步</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="formula">
+    <div class="formula-node">主工具 + 辅助工具</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">任务地图</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">核心方法</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">知识资产</div><div class="formula-arrow" aria-hidden="true">→</div>
+    <div class="formula-node">反馈迭代</div></div><div class="pending"><span>业务定制位</span>[待补充：个人专业价值的机器可理解资料规范]</div></div></div>
+      <div class="page-no">80</div>
+    </div>
+  </section>
+<section class="slide type-body layout-exercise is-exercise" data-slide-id="S081" data-layout="exercise" data-chapter="7" aria-label="第 81 页：练习：为一个真实任务划清责任">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>协同系统</span><span>S081</span></div>
+      <div class="title-block">
+        
+        <h2>练习：<br>为一个真实任务划清责任</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-4">
+    <article class="item" data-index="01">
+      <div class="item-label">本人</div>
+      <div class="item-text">真实经历、方向、事实与公开责任</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">团队</div>
+      <div class="item-text">归档、编辑、执行与记录</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">AI</div>
+      <div class="item-text">转写、分类、候选、汇总与提醒</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">检查</div>
+      <div class="item-text">事实、口吻、口径、隐私与专业边界</div>
+    </article></div><div class="callout">先产出一个能展示、能使用、能验证的最小成果。</div></div></div>
+      <div class="page-no">81</div>
+    </div>
+  </section>
+<section class="slide type-section_divider layout-section-visual" data-slide-id="S082" data-layout="section-visual" data-chapter="8" aria-label="第 82 页：30 天先证明系统能跑">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual atlas-visual full-visual" role="img" aria-label="四段阶梯与持续记录的日历"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:1"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        <div class="chapter-no">08</div>
+        <h2>30 天<br>先证明系统能跑</h2>
+        <p class="lead">不承诺爆款，只要求关键动作被完整执行、记录和复盘。</p>
+      </div>
+      
+      
+    </div>
+  </section>
+<section class="slide type-body layout-three-questions" data-slide-id="S083" data-layout="three-questions" data-chapter="8" aria-label="第 83 页：30 天，只回答三个经营问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S083</span></div>
+      <div class="title-block">
+        
+        <h2>30 天，<br>只回答三个经营问题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">机会</div>
+      <div class="item-text">内容是否持续拥有被看见的机会</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">重复</div>
+      <div class="item-text">哪些选题和结构能反复跑动</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">后程</div>
+      <div class="item-text">内容能否把目标客户带到下一步</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="三道问题检验 30 天作战"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:1"></figure></div>
+      <div class="page-no">83</div>
+    </div>
+  </section>
+<section class="slide type-body layout-phase" data-slide-id="S084" data-layout="phase" data-chapter="8" aria-label="第 84 页：第一阶段：先把底座搭完整">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S084</span></div>
+      <div class="title-block">
+        
+        <h2>第一阶段：<br>先把底座搭完整</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-6">
+    <article class="item" data-index="01">
+      <div class="item-label">语料</div>
+      <div class="item-text">建立真实语料池</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">客户</div>
+      <div class="item-text">写出精准客户定义</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">分类</div>
+      <div class="item-text">确定四类内容</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">模板</div>
+      <div class="item-text">锁定基础制作模板</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">承接</div>
+      <div class="item-text">检查主页与联系入口</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">时间</div>
+      <div class="item-text">排出稳定执行时间</div>
+    </article></div><div class="callout">底座不完整，后面的数据没有解释价值。</div></div></div>
+      <div class="page-no">84</div>
+    </div>
+  </section>
+<section class="slide type-body layout-phase" data-slide-id="S085" data-layout="phase" data-chapter="8" aria-label="第 85 页：第二阶段：连续一周完整跑通">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S085</span></div>
+      <div class="title-block">
+        
+        <h2>第二阶段：<br>连续一周完整跑通</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">发布</div>
+      <div class="item-text">保持稳定供给</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">分发</div>
+      <div class="item-text">完成真实关系启动</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">记录</div>
+      <div class="item-text">主页、联系与匹配</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">漏点</div>
+      <div class="item-text">找到最容易中断的一环</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">修正</div>
+      <div class="item-text">每天只改一个动作</div>
+    </article></div><div class="callout">设定可连续完成的下限，不做三天冲刺。</div></div></div>
+      <div class="page-no">85</div>
+    </div>
+  </section>
+<section class="slide type-body layout-phase" data-slide-id="S086" data-layout="phase" data-chapter="8" aria-label="第 86 页：第三阶段：提高供给，开始小额测试">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S086</span></div>
+      <div class="title-block">
+        
+        <h2>第三阶段：<br>提高供给，开始小额测试</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-5">
+    <article class="item" data-index="01">
+      <div class="item-label">加供给</div>
+      <div class="item-text">在稳定基础上增加发布量</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">做重复</div>
+      <div class="item-text">继续讲数据较好的主题</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">小额测</div>
+      <div class="item-text">只给有苗头的内容第二次机会</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">看后程</div>
+      <div class="item-text">比较主页访问与客户匹配</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">守中位数</div>
+      <div class="item-text">不被单条高峰带偏</div>
+    </article></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="稳定供给上增加小步测试"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:1"></figure></div>
+      <div class="page-no">86</div>
+    </div>
+  </section>
+<section class="slide type-body layout-phase" data-slide-id="S087" data-layout="phase" data-chapter="8" aria-label="第 87 页：第四阶段：筛出可复用框架">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S087</span></div>
+      <div class="title-block">
+        
+        <h2>第四阶段：<br>筛出可复用框架</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">问题信号</div>
+      <div class="item-text">一类问题反复讲都有人看</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">结构信号</div>
+      <div class="item-text">一种结构反复用都有人停留</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">质量信号</div>
+      <div class="item-text">一种内容带来的客户更匹配</div>
+    </article></div><div class="callout">复制有效结构，不等于搬运旧内容。</div></div></div>
+      <div class="page-no">87</div>
+    </div>
+  </section>
+<section class="slide type-body layout-three-outcomes" data-slide-id="S088" data-layout="three-outcomes" data-chapter="8" aria-label="第 88 页：第 30 天，要拿到三项业务资产">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S088</span></div>
+      <div class="title-block">
+        
+        <h2>第 30 天，<br>要拿到三项业务资产</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-3">
+    <article class="item" data-index="01">
+      <div class="item-label">一套流程</div>
+      <div class="item-text">持续生产、发布、分发与复盘</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">三个框架</div>
+      <div class="item-text">可替换主题反复使用</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">一条路径</div>
+      <div class="item-text">从内容走到沟通、成交与交付</div>
+    </article></div></div></div>
+      <div class="page-no">88</div>
+    </div>
+  </section>
+<section class="slide type-body layout-daily-table" data-slide-id="S089" data-layout="daily-table" data-chapter="8" aria-label="第 89 页：每日记录，让感觉变成经营证据">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S089</span></div>
+      <div class="title-block">
+        
+        <h2>每日记录，<br>让感觉变成经营证据</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="table-wrap"><table><thead><tr><th>供给</th><th>触达</th><th>后程</th><th>诊断</th></tr></thead><tbody><tr><td>发布条数</td><td>有效互动</td><td>主页访问</td><td>最大漏点</td></tr><tr><td>主题/结构</td><td>播放中位数</td><td>新增联系</td><td>明日只改一件事</td></tr><tr><td>完成状态</td><td>关系链启动</td><td>匹配客户</td><td>负责人</td></tr></tbody></table></div></div><figure class="visual atlas-visual side-visual" role="img" aria-label="持续记录形成可复盘日历"><img src="assets/images/03-chapter-atlas.png" alt="" style="--atlas-x:3;--atlas-y:1"></figure></div>
+      <div class="page-no">89</div>
+    </div>
+  </section>
+<section class="slide type-body layout-review-six" data-slide-id="S090" data-layout="review-six" data-chapter="8" aria-label="第 90 页：每周复盘，只问六个重复性问题">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S090</span></div>
+      <div class="title-block">
+        
+        <h2>每周复盘，<br>只问六个重复性问题</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-6">
+    <article class="item" data-index="01">
+      <div class="item-label">问题</div>
+      <div class="item-text">什么客户问题最容易回应</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">判断</div>
+      <div class="item-text">什么判断让人愿意继续了解</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">案例</div>
+      <div class="item-text">什么案例带来主页访问</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">匹配</div>
+      <div class="item-text">什么内容带来的客户最准</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">中断</div>
+      <div class="item-text">哪个执行环节最容易断</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">取舍</div>
+      <div class="item-text">下周重复、停止、补充什么</div>
+    </article></div></div></div>
+      <div class="page-no">90</div>
+    </div>
+  </section>
+<section class="slide type-body layout-redlines" data-slide-id="S091" data-layout="redlines" data-chapter="8" aria-label="第 91 页：六条风险红线，必须先守住">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>30 天作战</span><span>S091</span></div>
+      <div class="title-block">
+        
+        <h2>六条风险红线，<br>必须先守住</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-6">
+    <article class="item" data-index="01">
+      <div class="item-label">不造假</div>
+      <div class="item-text">不刷量、不制造虚假数据</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">不承诺</div>
+      <div class="item-text">不保证播放、客户或收入结果</div>
+    </article>
+    <article class="item" data-index="03">
+      <div class="item-label">不骚扰</div>
+      <div class="item-text">不群发求赞、不透支关系</div>
+    </article>
+    <article class="item" data-index="04">
+      <div class="item-label">不幻觉</div>
+      <div class="item-text">不靠炫富、擦边和身份幻觉</div>
+    </article>
+    <article class="item" data-index="05">
+      <div class="item-label">守资质</div>
+      <div class="item-text">高监管领域按资质与证据表达</div>
+    </article>
+    <article class="item" data-index="06">
+      <div class="item-label">AI 复核</div>
+      <div class="item-text">隐私、合同与专业判断由人确认</div>
+    </article></div><div class="callout">本章结论：30 天的目标，是证明这套系统能跑。</div></div></div>
+      <div class="page-no">91</div>
+    </div>
+  </section>
+<section class="slide type-body layout-action-checklist" data-slide-id="S092" data-layout="action-checklist" data-chapter="9" aria-label="第 92 页：离场前与三天内，把底座启动">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>离场行动</span><span>S092</span></div>
+      <div class="title-block">
+        
+        <h2>离场前与三天内，<br>把底座启动</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">今天</div>
+      <div class="item-text">客户定义、第一漏点、五条语料、一条初稿、生产时间</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">三天</div>
+      <div class="item-text">主页体检、问题库、制作模板、成交路径、数据表、分发边界</div>
+    </article></div><div class="callout">不把第一步留到“有空再做”。</div></div></div>
+      <div class="page-no">92</div>
+    </div>
+  </section>
+<section class="slide type-body layout-action-checklist" data-slide-id="S093" data-layout="action-checklist" data-chapter="9" aria-label="第 93 页：第一周与 30 天，验证一套系统">
+    <div class="slide-bg" aria-hidden="true"></div>
+    
+    <div class="slide-inner">
+      <div class="running-head"><span>离场行动</span><span>S093</span></div>
+      <div class="title-block">
+        
+        <h2>第一周与 30 天，<br>验证一套系统</h2>
+        
+      </div>
+      <div class="body-layout"><div class="content"><div class="item-grid count-2">
+    <article class="item" data-index="01">
+      <div class="item-label">第一周</div>
+      <div class="item-text">稳定发布、真实分发、及时回应、记录指标、修一个漏点</div>
+    </article>
+    <article class="item" data-index="02">
+      <div class="item-label">30 天</div>
+      <div class="item-text">保留一套流程、三个框架、一条路径和清晰人机分工</div>
+    </article></div><div class="callout">停止至少一个无效动作，把反馈写回下一版 SOP。</div></div></div>
+      <div class="page-no">93</div>
+    </div>
+  </section>
+<section class="slide type-closing layout-closing-hero" data-slide-id="S094" data-layout="closing-hero" data-chapter="9" aria-label="第 94 页：最终目标，是一套持续升级的个人经营系统">
+    <div class="slide-bg" aria-hidden="true"></div>
+    <figure class="visual full-visual"><img src="assets/images/04-closing-action.png" alt="日出下的稳定经营工作台"></figure>
+    <div class="slide-inner">
+      
+      <div class="title-block">
+        
+        <h2>最终目标，<br>是一套持续升级的<br>个人经营系统</h2>
+        <p class="lead">持续表达 · 持续获客 · 持续交付 · 持续升级</p>
+      </div>
+      <div class="callout">先记录真实经历，再整理成内容；先跑进客户链路，再扩大流量；先把方法写清，再让团队和 AI 接住重复执行。</div>
+      <div class="page-no">94</div>
+    </div>
+  </section></div></main>
+  <nav class="nav" aria-label="课件导航">
+    <button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button>
+    <div class="nav-status"><div class="progress" aria-hidden="true"><span id="bar"></span></div><div class="counter" id="counter">01 / 94</div></div>
+    <span class="nav-help">← → 翻页 · Esc 目录 · B 静态</span><button id="indexBtn" aria-label="打开目录">目录</button>
+  </nav>
+</div>
+<aside class="index-panel" id="indexPanel" aria-label="章节目录" aria-hidden="true"><button class="index-close" id="indexClose" aria-label="关闭目录">×</button><h2>课程目录</h2><div class="index-grid"><button class="index-link" data-go="S006"><span>01</span><strong>看清增长系统</strong><small>S006–S013 · 25 分钟</small></button><button class="index-link" data-go="S014"><span>02</span><strong>精准客户与产品阶梯</strong><small>S014–S023 · 35 分钟</small></button><button class="index-link" data-go="S024"><span>03</span><strong>主页、证据与账号矩阵</strong><small>S024–S033 · 35 分钟</small></button><button class="index-link" data-go="S034"><span>04</span><strong>从业务现场稳定提取选题</strong><small>S034–S046 · 50 分钟</small></button><button class="index-link" data-go="S047"><span>05</span><strong>把内容变成流水线</strong><small>S047–S058 · 45 分钟</small></button><button class="index-link" data-go="S059"><span>06</span><strong>从播放走到成交与交付</strong><small>S059–S069 · 40 分钟</small></button><button class="index-link" data-go="S070"><span>07</span><strong>团队、机制与 AI 协同</strong><small>S070–S081 · 45 分钟</small></button><button class="index-link" data-go="S082"><span>08</span><strong>跑出流程、框架和稳定路径</strong><small>S082–S091 · 55 分钟</small></button></div></aside>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const ids = slides.map(s => s.dataset.slideId);
+  const counter = document.getElementById('counter');
+  const bar = document.getElementById('bar');
+  const panel = document.getElementById('indexPanel');
+  let current = Math.max(0, ids.indexOf(location.hash.slice(1)));
+  function render(pushHash=true){
+    slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===current));
+    counter.textContent = String(current+1).padStart(2,'0') + ' / ' + slides.length;
+    bar.style.width = ((current+1)/slides.length*100) + '%';
+    if(pushHash && innerWidth>900) history.replaceState(null,'','#'+ids[current]);
+    document.title = ids[current] + ' · ' + slides[current].querySelector('h1,h2').textContent.trim() + '｜从能力到增长系统';
+  }
+  function go(delta){ current = Math.max(0,Math.min(slides.length-1,current+delta)); render(); }
+  function goId(id){ const i=ids.indexOf(id); if(i>=0){current=i;panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');render();} }
+  document.getElementById('prev').addEventListener('click',()=>go(-1));
+  document.getElementById('next').addEventListener('click',()=>go(1));
+  document.getElementById('indexBtn').addEventListener('click',()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.getElementById('indexClose').focus();});
+  document.getElementById('indexClose').addEventListener('click',()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');});
+  document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>goId(btn.dataset.go)));
+  addEventListener('hashchange',()=>{const i=ids.indexOf(location.hash.slice(1));if(i>=0){current=i;render(false);}});
+  addEventListener('keydown',(e)=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+    if(e.key==='Home'){current=0;render()}
+    if(e.key==='End'){current=slides.length-1;render()}
+    if(e.key==='Escape'){panel.classList.toggle('is-open');panel.setAttribute('aria-hidden',String(!panel.classList.contains('is-open')))}
+    if(e.key.toLowerCase()==='b')document.body.classList.toggle('low-power');
+  });
+  render(false);
+})();
+</script>
+</body></html>

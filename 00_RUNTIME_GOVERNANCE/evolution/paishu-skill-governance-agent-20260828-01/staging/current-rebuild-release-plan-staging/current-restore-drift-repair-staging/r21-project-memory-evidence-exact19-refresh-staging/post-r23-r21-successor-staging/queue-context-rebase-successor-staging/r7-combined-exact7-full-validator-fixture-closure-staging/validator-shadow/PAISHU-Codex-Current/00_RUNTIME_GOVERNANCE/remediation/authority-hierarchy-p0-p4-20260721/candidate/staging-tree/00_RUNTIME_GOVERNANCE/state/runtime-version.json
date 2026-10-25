@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "runtime_version": "6.0",
+  "portable_runtime_authority": "portable-runtime",
+  "runtime_authority_domain": "canonical-portable",
+  "runtime_authority_companion_sources": [
+    "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+    "skill_system/codex-v5"
+  ],
+  "active_prompt_files": {
+    "runtime": "codex-prompt-v6.0-runtime.md",
+    "full": "codex-prompt-v6.0-full.md"
+  },
+  "runtime_dependency_versions": {
+    "role_mesh": {
+      "path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+      "required_markers": [
+        "V6.0 role mesh",
+        "(v6.0)",
+        "Domain Owner is the department director",
+        "CEO -> Owner -> Skill",
+        "active Skill dispatch has exactly one Domain Owner"
+      ]
+    },
+    "routing_core": {
+      "path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+      "required_markers": [
+        "CEO_SCOPE_V1",
+        "paishu-ceo-agent",
+        "foreground routing",
+        "sole user/host entrypoint",
+        "one ordered,",
+        "durable queue",
+        "CLEANER_SCOPE_V1",
+        "paishu-cleaner-agent",
+        "S1_FAST",
+        "S2_DEEP",
+        "deep_scan_queue",
+        "AUDIT_HIGH_RISK",
+        "REVIEW_HIGH_RISK_SELECTION",
+        "paishu-cleaner/high-risk-audit-report-v1",
+        "mutation_authority=false",
+        "GOVERNANCE_MASTER_SCOPE_V1",
+        "GOVERNANCE_MASTER",
+        "governance-master/route-plan-v1",
+        "direct_dispatch=false",
+        "Canonical Portable is the highest and only runtime source authority",
+        "CEO -> Owner -> Skill",
+        "reverse privilege",
+        "cross-owner interference",
+        "P0-P4",
+        "paishu-cleaner/scan-report-v2"
+      ]
+    },
+    "skill_router": {
+      "path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md",
+      "required_markers": [
+        "CEO -> Owner -> Skill",
+        "Domain Owner",
+        "subordinate execution capability",
+        "no reverse privilege",
+        "no unregistered cross-owner interference",
+        "PAISHU Source Route"
+      ]
+    },
+    "paishu_ceo_agent": {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md",
+      "required_markers": [
+        "CEO_SCOPE_V1",
+        "paishu-ceo-agent/run-v2",
+        "EVOLVE_AGENT",
+        "GOVERNANCE_MASTER",
+        "GOVERNANCE_MASTER_SCOPE_V1",
+        "governance-master/route-plan-v1",
+        "direct_dispatch=false",
+        "internal-capability-registry.json",
+        "paishu-ceo-agent/control-plane-queue-v1",
+        "paishu-ceo-agent/queue-command-receipt-v1",
+        "platform_permission_required=true",
+        "stable distinct class/code pairs",
+        "Every post-claim launch or finalization exception clears the lease",
+        "An approval packet is not execution authority by itself",
+        "VERIFY-BUILD-CURRENT-PACKAGE",
+        "Only the rebuilt Current may proceed",
+        "authority-hierarchy-contract.md",
+        "authority-hierarchy-registry.json",
+        "highest bounded execution integrator",
+        "CEO -> Owner -> Skill",
+        "cannot override Canonical Portable"
+      ]
+    },
+    "authority_hierarchy": {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/authority-hierarchy-registry.json",
+      "required_markers": [
+        "paishu-ceo-agent/authority-hierarchy-registry-v1",
+        "PAISHU Source Route",
+        "sole-runtime-source-authority",
+        "highest-bounded-execution-integrator",
+        "domain-director",
+        "subordinate-capability",
+        "third_active_route",
+        "global_router_expansion"
+      ]
+    },
+    "paishu_cleaner_agent": {
+      "path": "portable-runtime/.codex/agents/paishu-cleaner-agent/AGENT_RUNTIME.md",
+      "required_markers": [
+        "CLEANER_SCOPE_V1",
+        "paishu-cleaner/scan-report-v2",
+        "paishu-cleaner/p0-plan-v2",
+        "S1_FAST",
+        "S2_DEEP",
+        "deep_scan_queue",
+        "SCAN",
+        "APPLY_P0",
+        "one whole-batch approval",
+        "receipt with zero mutation",
+        "AUDIT_HIGH_RISK",
+        "REVIEW_HIGH_RISK_SELECTION",
+        "paishu-cleaner/high-risk-review-intake-v1",
+        "【PAISHU 高风险治理资产选择单 v1】",
+        "mutation_authority=false",
+        "P0-P4 are cleanup priority classes only",
+        "P1 is grouped consolidation or move preview only",
+        "P2 requires per-item owner review",
+        "P3 is report-only and requires a fresh bounded audit",
+        "P4 is protected/prohibited/preserve and never actionable",
+        "High-risk governed assets remain outside P0-P4"
+      ]
+    }
+  },
+  "portable_skill_authority": "portable-runtime/.codex/skills",
+  "portable_custom_agent_authority": "portable-runtime/.codex/agents",
+  "release_contracts": [
+    "minimal-role-activation",
+    "single-active-route",
+    "skill-execution-tiers",
+    "portable-live-parity",
+    "custom-agent-parity",
+    "ceo-scope-auto-delegation",
+    "ceo-same-class-single-entry",
+    "ceo-control-plane-task-queue",
+    "ceo-agent-self-evolution",
+    "owner-capsule-completeness",
+    "cleaner-scope-auto-delegation",
+    "cleaner-two-tier-scan-cost",
+    "cleaner-s1-passive-default",
+    "cleaner-s2-explicit-zone-batches",
+    "cleaner-budget-exhaustion-clears-p0",
+    "cleaner-scan-before-approval-verification",
+    "cleaner-p0-approval-verification-only",
+    "cleaner-p0-zero-mutation",
+    "cleaner-p1-preview-only",
+    "cleaner-p2-item-review",
+    "cleaner-p3-no-action",
+    "cleaner-high-risk-review-only",
+    "cleaner-high-risk-chinese-copyback",
+    "cleaner-high-risk-plan-bound-review-intake",
+    "cleaner-high-risk-zero-mutation",
+    "governance-master-post-gate-routing",
+    "governance-master-upstream-miss-order",
+    "governance-master-read-only-route-plan",
+    "queue-command-preflight-before-claim-write",
+    "stable-redacted-error-class-code",
+    "queue-post-claim-exception-clears-lease",
+    "candidate-queue-prewrite-validation-atomic-publish",
+    "approval-platform-permission-separation",
+    "current-build-before-parity-restore-freshness",
+    "current-package-freshness",
+    "active-dependency-version-parity",
+    "portable-unique-canonical-source",
+    "portable-a3-audited-first-promotion",
+    "live-current-a4-derived-surfaces",
+    "ceo-owner-skill-one-way-execution",
+    "no-reverse-privilege-or-cross-owner-interference",
+    "no-third-route-or-global-router-expansion",
+    "cleaner-p0-p4-priority-schema"
+  ]
+}

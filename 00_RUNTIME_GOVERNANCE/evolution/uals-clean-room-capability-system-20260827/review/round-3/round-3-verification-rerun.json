@@ -1,0 +1,75 @@
+{
+  "schema_version": "paishu-independent-cqo/round-3-verification-rerun-v1",
+  "status": "reject",
+  "mutation_authority": false,
+  "bindings": {
+    "implementation_payload_file_count": 28,
+    "implementation_payload_tree_sha256": "0b1a7aa0403339d24cb51325d76e833aa17f42196c0db4ab4a5a58dd0ee379a8",
+    "implementation_tree_independently_recomputed": true,
+    "implementation_manifest_sha256": "ee27c976f0bfea32d8afb91e663f10a777bbeee2240051dfaa25bd8e1710e78a",
+    "implementation_closeout_sha256": "b81dcb9f80c578ca1be9cf495756bd448f32dfad0e7479e7629b5832e6761879",
+    "candidate_manifest_sha256": "17aa8b00742e4ff94ad753fed1832849abc88c668d2ac7ee2e7cd696b203fec5",
+    "repair_round_2_sha256": "4d9f6e1bd30e1a9f26b462c678363dbc013074b3405f4640be10fd629de23d6f",
+    "focused_round_2_repair_receipt_sha256": "faae64bcfab96e9f2afa8b99be098b4fe8a9bd02e325b120faf20531fae8c378",
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e"
+  },
+  "fresh_temporary_runner": {
+    "exit_code": 0,
+    "status": "promotion_review_pass",
+    "full_tests": {
+      "count": 49,
+      "status": "pass",
+      "output_sha256": "b5ca4106e2ec6090e91d1dca5ea1619a495e764e2c31a08c51cb7f31a9a89a7b"
+    },
+    "round_1_focused": {
+      "count": 10,
+      "status": "pass"
+    },
+    "round_2_focused": {
+      "count": 5,
+      "status": "pass",
+      "output_sha256": "0e9a18e98ed4cbb73bc4a85a875ffe0bdc0407656b804959c5f1fe2d94afe323"
+    },
+    "capability_vectors": 76,
+    "capability_vector_status": "pass",
+    "scope_absence": "pass",
+    "automated_contamination": "pass",
+    "manual_checks": [
+      "BACKING_STORE_ADAPTER_UNSELECTED",
+      "TELEMETRY_SINK_ADAPTER_UNSELECTED",
+      "EXTERNAL_RELAY_CONTRACT_UNSELECTED",
+      "CAPABILITY_SPECIFIC_EXECUTION_OUTSIDE_SHARED_CORE"
+    ]
+  },
+  "prior_probe_reruns": {
+    "round_1": {
+      "script_sha256": "e234fe44df7130fd467f58262a2f08a98374295c220cea308973d9213b2ad283",
+      "output_sha256": "168d7995d6f09a96fd48ae0ac4486495cc044af6a0c465c422bcdccdeeef32d2",
+      "interpretation": "Old request payloads are rejected at the now-closed authorization contract."
+    },
+    "round_2": {
+      "script_sha256": "73c0f7f67e59f6804739752c23688ac9d692cfc19730193de44a36e18ce26d6f",
+      "output_sha256": "f8e123d846087d12f2e933271b391886300526d9b60b46c56342a4fa2dc73349",
+      "summary": {
+        "pass": 14,
+        "fail": 2,
+        "manual_check": 1
+      },
+      "interpretation": "The two failures are stale-probe contract mismatches because the old probe omits newly mandatory telemetry event_type and purpose classifications; Round 3 probes exercise the current contract."
+    }
+  },
+  "round_3_probe": {
+    "script_sha256": "92b655517d487154c942367591172a90f5005422476fb460e7cc2c633b81e9f8",
+    "output_sha256": "ed82bec8391b7a38b7300888975ccf6239a735696f310df51c066b6801fc1c1a",
+    "output_reproduced_twice": true,
+    "pass": 7,
+    "fail": 2,
+    "manual_check": 1
+  },
+  "exact_target": {
+    "path": "services/paishu-neutral-capability-runtime",
+    "absent": true
+  },
+  "promotion_disposition": "reject"
+}

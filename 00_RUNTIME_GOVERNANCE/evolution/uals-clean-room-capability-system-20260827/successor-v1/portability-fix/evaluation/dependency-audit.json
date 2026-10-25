@@ -1,0 +1,34 @@
+{
+  "schema_version": "uals-successor/formal-layout-dependency-audit-v1",
+  "status": "candidate_fixed_pending_independent_review",
+  "current_formal_verify_sha256": "5a95888520ad4dc704ef547f35ea3ad5f58d762d9f3a02a4158aed1d6402705d",
+  "candidate_verify_sha256": "1503492fbacf5a4e8440d8ec2e9748e0afa47bb138605874316439bacde6a45d",
+  "runtime_dependencies_found": [
+    {"line": 19, "symbol": "SYSTEM_ROOT", "defect": "ROOT.parents[3] resolves outside the project from services layout"},
+    {"line": 20, "symbol": "EVOLUTION_ROOT", "defect": "ROOT.parent resolves to services rather than the governed evolution root"},
+    {"line": 21, "symbol": "EVIDENCE_ROOT", "defect": "requires nonexistent services/evidence sibling"},
+    {"line": 22, "symbol": "CANDIDATE_ROOT", "defect": "requires nonexistent services/candidate sibling"},
+    {"line": 23, "symbol": "RECEIPTS", "defect": "verification writes receipts inside the immutable formal target"},
+    {"lines": "151-158", "symbol": "canonical skill hash lookup", "defect": "requires incorrectly resolved project Portable root"},
+    {"lines": "208-229", "symbol": "contamination scan", "defect": "requires external denylist and evolution-relative paths"},
+    {"lines": "274-365", "symbol": "candidate build receipts", "defect": "writes manifests, candidate bindings and repair records from a formal verifier"}
+  ],
+  "other_formal_files": {
+    "runtime_layout_dependencies": [],
+    "declarative_only_paths": [
+      "canonical-skill-prehashes.json authority_root",
+      "source-provenance-declaration.json allowed_frozen_inputs"
+    ],
+    "local_root_usage": ["tests/test_negative_controls.py"]
+  },
+  "candidate_resolution": {
+    "filesystem_scope": "service root only",
+    "external_evidence_read": false,
+    "writes_performed": false,
+    "canonical_skill_behavior": "validate hash metadata shape only; Live/Portable parity stays outside service scope",
+    "contamination_behavior": "local shape, credential-literal and education-scope checks; semantic/source-structure review remains manual_check",
+    "frozen_input_behavior": "validate provenance hash metadata without copying or reading protected evidence",
+    "recursive_test_control": "inner verifier suite skips only the outer portability-invocation test through a fixed environment marker"
+  },
+  "formal_target_modified": false
+}

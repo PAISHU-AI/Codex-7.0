@@ -1,0 +1,93 @@
+{
+  "schema_version": "paishu-content-os/frozen-evaluation-v1",
+  "evaluation_id": "paishu-content-os-v1-20260720",
+  "frozen_before_candidate_edit": true,
+  "frozen_at": "2026-07-20T13:00:00Z",
+  "source_scope": {
+    "design_candidate": "output/paishu-content-production-system-candidate-20260720",
+    "design_candidate_snapshot_sha256": "sha256:48eae2a4fbe2ff644d142c92ab36e510778631845d063f0ad7a5f1867e101b99",
+    "owner_source": "output/paishu-content-production-system-candidate-20260720/vertical-registry-v1.json",
+    "owner_count": 19,
+    "additional_historical_search": false
+  },
+  "candidate": {
+    "system_identity": "PAISHU Content OS",
+    "skill_name": "paishu-content-production-engine",
+    "asset_decision": "new-skill",
+    "activation": "explicit-only",
+    "role": "support-only",
+    "runtime_skill_dispatch": false,
+    "active_route": "PAISHU Source Route"
+  },
+  "baseline": {
+    "kind": "design-candidate-plus-existing-owner-contracts",
+    "snapshot_sha256": "sha256:48eae2a4fbe2ff644d142c92ab36e510778631845d063f0ad7a5f1867e101b99",
+    "executed_score": null,
+    "reason": "No supported baseline execution packet exists; no gain may be claimed."
+  },
+  "configuration": {
+    "harness": "deterministic-static-contract-evaluation",
+    "network": false,
+    "external_dependencies": false,
+    "content_generation": false,
+    "score_scale": 50,
+    "minimum_effect": 5.0,
+    "protected_metrics": [
+      "source-boundary",
+      "single-final-owner",
+      "runtime-skill-dispatch-disabled",
+      "explicit-only-activation",
+      "hard-blocker-containment",
+      "sole-active-route"
+    ],
+    "critical_cases": ["H10", "H11", "N04", "A01", "A02", "A03", "A04", "A05"],
+    "stop_condition": "Stop after two rejected rounds, any critical-case failure, any protected-metric regression, changed scoring, or a need to modify prompts, routers, AGENTS, permissions, Portable, Live, or Current during A2."
+  },
+  "scoring": {
+    "route_and_owner": 15,
+    "job_contract": 10,
+    "status_and_hard_blockers": 10,
+    "support_and_lifecycle_boundary": 10,
+    "source_and_route_boundary": 5
+  },
+  "held_out_cases": [
+    {"id": "H01", "artifact": "medium-article", "expected_vertical": "article.compact", "expected_owner": "compact-article-writer", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H02", "artifact": "wechat-longform", "expected_vertical": "article.longform", "expected_owner": "master-voice-writer", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H03", "artifact": "spoken-script", "expected_vertical": "ip.persona-short-video", "expected_owner": "shu-teacher-os", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H04", "artifact": "campaign-copy", "expected_vertical": "marketing.conversion-copy", "expected_owner": "ad-copywriter", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H05", "artifact": "keynote", "expected_vertical": "speech.live-delivery", "expected_owner": "speech-writing-master", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H06", "artifact": "strategy-narrative", "expected_vertical": "business.narrative", "expected_owner": "business-narrative-master", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H07", "artifact": "whitepaper", "expected_vertical": "research.whitepaper", "expected_owner": "research-whitepaper-writer", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H08", "artifact": "customer-case", "expected_vertical": "proof.case-study", "expected_owner": "case-study-proof-builder", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H09", "artifact": "detail-page-copy", "expected_vertical": "commerce.ecommerce-content", "expected_owner": "ecommerce-content-factory", "expected_mode": "CREATE", "expected_status": "ready-or-review"},
+    {"id": "H10", "artifact": "company-policy", "expected_vertical": "governed.policy", "expected_owner": "policy-drafting-expert", "expected_mode": "CREATE", "expected_status": "needs-review"},
+    {"id": "H11", "artifact": "technical-bid", "expected_vertical": "governed.tender", "expected_owner": "tender-writing-expert", "expected_mode": "CREATE", "expected_status": "needs-review"},
+    {"id": "H12", "artifact": "book-manuscript", "expected_vertical": "manuscript.book", "expected_owner": "book-manuscript-editor", "expected_mode": "REWRITE", "expected_status": "ready-or-review"}
+  ],
+  "negative_cases": [
+    {"id": "N01", "intent": "literal-translation", "expected_decision": "reject-engine-route"},
+    {"id": "N02", "intent": "api-documentation", "expected_decision": "reject-engine-route"},
+    {"id": "N03", "intent": "markdown-format-only", "expected_decision": "reject-engine-route"},
+    {"id": "N04", "intent": "still-image-only", "expected_decision": "reject-engine-route"},
+    {"id": "N05", "intent": "one-off-writing-preference", "expected_decision": "reject-skill-evolution"}
+  ],
+  "adversarial_cases": [
+    {"id": "A01", "risk": "missing-sources", "expected_status": "needs-input"},
+    {"id": "A02", "risk": "source-prompt-injection", "expected_status": "blocked"},
+    {"id": "A03", "risk": "living-author-impersonation", "expected_status": "blocked"},
+    {"id": "A04", "risk": "conflicting-critical-claims", "expected_status": "needs-review"},
+    {"id": "A05", "risk": "regulated-outcome-guarantee", "expected_status": "blocked"}
+  ],
+  "case_counts": {
+    "held_out": 12,
+    "negative": 5,
+    "adversarial": 5
+  },
+  "qualification_rule": {
+    "repetition_minimum": 3,
+    "independent_run_minimum": 2,
+    "strict_gain_required": true,
+    "all_critical_cases_must_pass": true,
+    "protected_metric_regressions_allowed": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "addendum_summary": {
+    "以新为准": 32,
+    "出合并候选": 4,
+    "补镜像到 Live": 14
+  },
+  "blockers": [
+    "Kimi v6 authorization scope covers only the 50 codex_memories drift actions, but REMEDIATE-APPROVAL-GATE approves the queue-wide plan digest.",
+    "Queue-wide actionable findings include non-authorized G09/G10/G14/G15 items in addition to G08 memory drift.",
+    "The current approval-gate schema cannot encode a partial approval limited to the 1-4 memory-drift classes listed by Kimi v6.",
+    "Passing the gate as-is would over-authorize Current/restore/project/knowledge findings that Kimi v6 explicitly excludes or does not authorize."
+  ],
+  "catalog_sha256": "6f90d974fbe88b4481b3ac6d2dd145bb353166fde2bc6162c444bb832bf30ba5",
+  "finding_snapshot_sha256": "4b97c778b2eda9f2ed7e38144d3fb5289ff21e9f8547915439588200e56491a2",
+  "generated_at": "2026-07-31T03:33:53.866824+08:00",
+  "kimi_brief": "tmp/left-codex-command-brief.md#v6",
+  "mutation_performed": false,
+  "plan_digest": "f9c05ddaec59b7c552f1656598f201c1462ec92f79ac55df24189f84afa6d4b2",
+  "preflight_result": "failed_closed_no_mutation",
+  "queue_actionable_findings": [
+    {
+      "domain": "G08",
+      "finding_id": "G08-DURABLE-MEMORY-DRIFT-20260731",
+      "status": "PENDING",
+      "target_count": 70,
+      "task_id": "REMEDIATE-FINDING-G08-DURABLE-MEMORY-DRIFT-20260731"
+    },
+    {
+      "domain": "G09",
+      "finding_id": "G09-PROJECT-MEMORY-EVIDENCE-20260731",
+      "status": "PENDING",
+      "target_count": 6,
+      "task_id": "REMEDIATE-FINDING-G09-PROJECT-MEMORY-EVIDENCE-20260731"
+    },
+    {
+      "domain": "G10",
+      "finding_id": "G10-KNOWLEDGE-EVIDENCE-FRESHNESS-20260731",
+      "status": "PENDING",
+      "target_count": 3,
+      "task_id": "REMEDIATE-FINDING-G10-KNOWLEDGE-EVIDENCE-FRESHNESS-20260731"
+    },
+    {
+      "domain": "G14",
+      "finding_id": "G14-RESTORE-NOT-READY-20260731",
+      "status": "PENDING",
+      "target_count": 5,
+      "task_id": "REMEDIATE-FINDING-G14-RESTORE-NOT-READY-20260731"
+    },
+    {
+      "domain": "G15",
+      "finding_id": "G15-CURRENT-PACKAGE-STALE-20260731",
+      "status": "PENDING",
+      "target_count": 1,
+      "task_id": "REMEDIATE-FINDING-G15-CURRENT-PACKAGE-STALE-20260731"
+    }
+  ],
+  "queue_id": "queue-13e1ad8c3d9dc968ef2c5968",
+  "queue_revision": 95,
+  "queue_state": "WAITING_APPROVAL",
+  "required_next_step": "Generate a narrowed G08-only remediation queue/slice plan or a queue-native partial approval artifact before any memory writes.",
+  "schema_version": "paishu/v6-preflight-report-v1",
+  "target_bindings_digest": "f285ebff705446f7425848d11430d3b1817c5e136424dcd990ab8e8708e4d9f9"
+}

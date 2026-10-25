@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI内容工程化公开课｜高级优化版</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("./assets/NotoSansSC-Variable.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("./assets/NotoSerifSC-Variable.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; margin: 0; overflow: hidden; }
+    body {
+      font-family: "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .poster {
+      --bg: #f4f1ea;
+      --panel: rgba(255,255,255,.72);
+      --text: #12110f;
+      --muted: #6e6961;
+      --accent: #e2261d;
+      --accent2: #941b17;
+      --hair: rgba(18,17,15,.22);
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      padding: 62px 76px 48px;
+      color: var(--text);
+      background: var(--bg);
+      isolation: isolate;
+    }
+    .poster::before,
+    .poster::after,
+    .grain {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    .poster::before { inset: 0; z-index: -3; }
+    .poster::after { z-index: -2; }
+    .grain {
+      inset: 0;
+      z-index: -1;
+      opacity: .035;
+      background-image:
+        radial-gradient(circle at 18% 26%, currentColor 0 .7px, transparent .8px),
+        radial-gradient(circle at 72% 66%, currentColor 0 .7px, transparent .8px);
+      background-size: 9px 9px, 13px 13px;
+    }
+
+    .brandbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      border-bottom: 1px solid var(--hair);
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--accent);
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: .09em;
+    }
+    .brand-mark {
+      width: 12px;
+      height: 34px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .series {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      height: 298px;
+      padding-top: 44px;
+    }
+    .hero h1 {
+      max-width: 925px;
+      margin: 0;
+      font-family: "Noto Serif SC", serif;
+      font-size: 76px;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 800;
+    }
+    .hero h1 .mark { color: var(--accent); }
+    .thesis {
+      margin: 20px 0 0;
+      font-size: 27px;
+      line-height: 1.45;
+      font-weight: 720;
+      letter-spacing: -.012em;
+    }
+    .route {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 520;
+      letter-spacing: .045em;
+    }
+
+    .module-grid { position: relative; display: grid; }
+    .module {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--text);
+      background: var(--panel);
+    }
+    .module-head {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .num {
+      color: var(--accent);
+      font-family: "Noto Serif SC", serif;
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+    .module h2 {
+      margin: -5px 0 0;
+      font-size: 27px;
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .module h2 span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 520;
+      letter-spacing: .04em;
+    }
+    .judgment {
+      margin: 16px 0 14px;
+      padding: 11px 14px;
+      color: var(--accent2);
+      border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,.62);
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li {
+      position: relative;
+      margin-bottom: 7px;
+      padding-left: 18px;
+      font-size: 16.8px;
+      line-height: 1.42;
+      font-weight: 430;
+    }
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .7em;
+      width: 7px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .full .module-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      height: 1170px;
+    }
+    .full .module { padding: 29px 27px 24px; }
+    .full .module h2 { font-size: 28px; }
+    .full .judgment { margin: 18px 0 15px; padding: 12px 15px; font-size: 17.8px; }
+    .full li { margin-bottom: 8px; font-size: 17.6px; line-height: 1.48; }
+
+    .brief .hero { height: 306px; }
+    .brief .hero h1 { font-size: 80px; }
+    .brief .module-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 15px;
+      height: 1110px;
+    }
+    .brief .module {
+      display: grid;
+      grid-template-columns: 315px minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+      padding: 24px 28px;
+    }
+    .brief .module-head {
+      grid-template-columns: 60px minmax(0, 1fr);
+      align-items: center;
+    }
+    .brief .num { font-size: 38px; }
+    .brief .module h2 { font-size: 30px; }
+    .brief .module h2 span { margin-top: 8px; font-size: 16px; }
+    .brief ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+    .brief li {
+      display: flex;
+      align-items: center;
+      min-height: 80px;
+      margin: 0;
+      padding: 15px 15px 15px 22px;
+      border-left: 2px solid var(--accent);
+      background: rgba(255,255,255,.52);
+      font-size: 18.5px;
+      line-height: 1.42;
+      font-weight: 570;
+    }
+    .brief li::before { display: none; }
+
+    .footer {
+      position: absolute;
+      left: 76px;
+      right: 76px;
+      bottom: 78px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding-top: 19px;
+      border-top: 1px solid var(--hair);
+    }
+    .footer .promise {
+      max-width: 610px;
+      color: var(--muted);
+      font-family: "Noto Serif SC", serif;
+      font-size: 21px;
+      line-height: 1.4;
+      font-weight: 560;
+      letter-spacing: .02em;
+    }
+    .footer .brand-bottom {
+      color: var(--accent);
+      font-size: 43px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    /* 01 黑白红杂志：删除草图标签，强化编辑秩序 */
+    .editorial {
+      --bg: #f4f1ea;
+      --panel: rgba(255,255,255,.28);
+      --text: #11100f;
+      --muted: #67615b;
+      --accent: #e5261d;
+      --accent2: #9f1914;
+      --hair: rgba(17,16,15,.35);
+    }
+    .editorial::before {
+      background: linear-gradient(90deg, transparent 0 72%, #f0dcd7 72% 100%);
+    }
+    .editorial::after {
+      top: 0;
+      right: 72px;
+      width: 7px;
+      height: 460px;
+      background: var(--accent);
+    }
+    .editorial .brandbar { border-bottom: 2px solid #111; }
+    .editorial .module-grid { gap: 0; border-top: 2px solid #111; border-left: 1px solid #111; }
+    .editorial .module { border-right: 1px solid #111; border-bottom: 1px solid #111; }
+    .editorial .brief.module-grid { gap: 14px; border: 0; }
+    .editorial.brief .module { border: 1px solid #111; border-left: 7px solid var(--accent); }
+    .editorial .num { font-style: italic; }
+    .editorial .judgment { background: rgba(229,38,29,.075); }
+
+    /* 02 瑞士网格橙黑：更紧凑，保留强视觉但降低草稿感 */
+    .swiss {
+      --bg: #ece8dc;
+      --panel: rgba(255,255,255,.34);
+      --text: #0e0e0d;
+      --muted: #625f57;
+      --accent: #ff4b10;
+      --accent2: #0e0e0d;
+      --hair: rgba(14,14,13,.5);
+    }
+    .swiss::before {
+      background:
+        linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    .swiss::after {
+      width: 290px;
+      height: 290px;
+      top: -150px;
+      right: -85px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .swiss .hero h1 { font-family: "Noto Sans SC", sans-serif; font-weight: 900; }
+    .swiss .brandbar { border-bottom: 3px solid #111; }
+    .swiss .module-grid { gap: 14px; }
+    .swiss .module {
+      border: 2px solid #111;
+      box-shadow: 7px 7px 0 rgba(17,17,17,.9);
+    }
+    .swiss .module:nth-child(2),
+    .swiss .module:nth-child(3) { color: #fff; background: var(--accent); }
+    .swiss .module:nth-child(2) .num,
+    .swiss .module:nth-child(3) .num,
+    .swiss .module:nth-child(2) h2 span,
+    .swiss .module:nth-child(3) h2 span { color: #fff; }
+    .swiss .module:nth-child(2) li,
+    .swiss .module:nth-child(3) li { color: #fff; }
+    .swiss .module:nth-child(2) li::before,
+    .swiss .module:nth-child(3) li::before { background: #111; }
+    .swiss .judgment { color: #111; border-left-color: #111; background: #fff; }
+    .swiss.brief .module:nth-child(2) li,
+    .swiss.brief .module:nth-child(3) li { color: #111; background: rgba(255,255,255,.92); border-left-color: #111; }
+    .swiss .footer { border-top: 3px solid #111; }
+
+    /* 03 东方玉韵：玉白、深翠、浅金，行业气质隐性表达 */
+    .jade {
+      --bg: #f3f1e9;
+      --panel: rgba(252,251,246,.78);
+      --text: #18362d;
+      --muted: #6f786f;
+      --accent: #1c6a53;
+      --accent2: #9a7c45;
+      --hair: rgba(28,106,83,.22);
+    }
+    .jade::before {
+      background:
+        radial-gradient(circle at 85% 14%, rgba(28,106,83,.13), transparent 28%),
+        linear-gradient(145deg, #f7f5ee 0%, #ebece3 100%);
+    }
+    .jade::after {
+      width: 460px;
+      height: 460px;
+      right: -245px;
+      top: 210px;
+      border: 42px solid rgba(28,106,83,.12);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(154,124,69,.42), 0 0 0 1px rgba(154,124,69,.25);
+    }
+    .jade .grain { color: #456b5e; opacity: .025; }
+    .jade .hero h1 { font-family: "Noto Serif SC", serif; font-weight: 750; }
+    .jade .brandbar { border-bottom: 1px solid rgba(154,124,69,.65); }
+    .jade .module {
+      border: 1px solid rgba(28,106,83,.18);
+      border-radius: 24px 8px 24px 8px;
+      box-shadow: 0 18px 48px rgba(42,75,62,.07), inset 0 1px 0 rgba(255,255,255,.85);
+    }
+    .jade .module::after {
+      content: "";
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(154,124,69,.36);
+      border-radius: 50%;
+    }
+    .jade .judgment { background: rgba(28,106,83,.055); }
+    .jade.brief li { background: rgba(236,241,233,.92); }
+    .jade .footer { border-top-color: rgba(154,124,69,.65); }
+
+    /* 04 墨翠鎏金：深色奢华，适合高价值行业但不锁定品类 */
+    .emerald {
+      --bg: #07110e;
+      --panel: rgba(15,43,34,.84);
+      --text: #f4efe2;
+      --muted: #aab8af;
+      --accent: #c8a662;
+      --accent2: #e4c988;
+      --hair: rgba(200,166,98,.34);
+    }
+    .emerald::before {
+      background:
+        radial-gradient(circle at 90% 9%, rgba(37,126,91,.45), transparent 29%),
+        radial-gradient(circle at 5% 92%, rgba(26,87,67,.25), transparent 32%),
+        linear-gradient(140deg, #06100d 0%, #0c1d17 55%, #07130f 100%);
+    }
+    .emerald::after {
+      width: 520px;
+      height: 520px;
+      right: -300px;
+      top: 135px;
+      border: 1px solid rgba(200,166,98,.34);
+      border-radius: 50%;
+      box-shadow: 0 0 0 54px rgba(200,166,98,.025), 0 0 0 108px rgba(42,130,96,.025);
+    }
+    .emerald .grain { color: #e8d7ad; opacity: .022; }
+    .emerald .module {
+      border: 1px solid rgba(200,166,98,.25);
+      border-radius: 24px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 22px 60px rgba(0,0,0,.18);
+    }
+    .emerald .module::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255,255,255,.045);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+    .emerald .judgment { color: #ead495; background: rgba(200,166,98,.08); }
+    .emerald.brief li { background: rgba(255,255,255,.055); }
+    .emerald .brand-top,
+    .emerald .brand-bottom { text-shadow: 0 0 22px rgba(200,166,98,.12); }
+
+    /* 05 玉白青黛：博物馆式信息设计，克制、清晰、可复用 */
+    .museum {
+      --bg: #e9e9e5;
+      --panel: rgba(249,249,246,.78);
+      --text: #172433;
+      --muted: #64707a;
+      --accent: #1f4a72;
+      --accent2: #2a6b5a;
+      --hair: rgba(31,74,114,.23);
+    }
+    .museum::before {
+      background:
+        linear-gradient(90deg, #172f49 0 27px, transparent 27px),
+        radial-gradient(circle at 82% 12%, rgba(42,107,90,.14), transparent 24%),
+        linear-gradient(155deg, #f3f3ef 0%, #e5e6e2 100%);
+    }
+    .museum::after {
+      top: 155px;
+      right: 76px;
+      width: 145px;
+      height: 145px;
+      border: 1px solid rgba(31,74,114,.24);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 31px rgba(42,107,90,.055);
+    }
+    .museum .hero h1 { font-family: "Noto Serif SC", serif; font-weight: 700; }
+    .museum .brandbar { border-bottom: 1px solid #1f4a72; }
+    .museum .module {
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 13px 34px rgba(38,55,68,.065);
+    }
+    .museum .module:nth-child(even) { border-top-color: var(--accent2); }
+    .museum .module:nth-child(even) .num { color: var(--accent2); }
+    .museum .judgment { color: #1f4a72; background: rgba(31,74,114,.055); }
+    .museum.brief .module { border: 1px solid rgba(31,74,114,.18); border-left: 8px solid var(--accent); }
+    .museum.brief .module:nth-child(even) { border-left-color: var(--accent2); }
+    .museum.brief li { background: rgba(31,74,114,.045); }
+  </style>
+</head>
+<body>
+  <article id="poster" class="poster editorial full">
+    <div class="grain"></div>
+    <header class="brandbar">
+      <div class="brand-top"><span class="brand-mark"></span><strong>旦天科技</strong></div>
+      <span class="series">AI CONTENT ENGINEERING · PUBLIC CLASS</span>
+    </header>
+    <section class="hero">
+      <h1><span class="mark">AI内容</span>工程化公开课</h1>
+      <p class="thesis">AI内容不是工具的竞争，是知识库的竞争</p>
+      <p class="route">从懂用户到建资产，从批量产到占住搜索</p>
+    </section>
+    <main id="modules" class="module-grid"></main>
+    <footer class="footer">
+      <span class="promise">方法不挑行业，挑的是真业务。</span>
+      <strong class="brand-bottom">旦天科技</strong>
+    </footer>
+  </article>
+
+  <script>
+    const fullModules = [
+      {
+        no: "01",
+        title: "用户洞察",
+        subtitle: "判断力从哪里来",
+        judgment: "用户骂什么，内容就写什么。",
+        bullets: [
+          "为什么90%的内容没人看",
+          "判断力的四类来源：用户洞察 / 竞品认知 / 自身竞争力 / 失败经验",
+          "差评聚类实操：500条差评建库法",
+          "目标客户画像与决策路径（认知→兴趣→比较→决策）",
+          "场景穷尽：120+场景方向，内容永不断货"
+        ]
+      },
+      {
+        no: "02",
+        title: "知识库搭建",
+        subtitle: "把判断力变成资产",
+        judgment: "没有判断力的知识库，只是信息库。",
+        bullets: [
+          "资料库 ≠ 知识库",
+          "三层递进：信息层 → 故事层 → 判断层",
+          "两类库：IP库（2-3万字）与项目库（3-5万字）",
+          "搭建流程四步：访谈 → 聚类 → 校验 → 持续填充",
+          "判断层怎么写（重头戏）：遇到【情境】→ 我的判断是【决策】",
+          "知识库的维护与迭代"
+        ]
+      },
+      {
+        no: "03",
+        title: "内容创作（Skill加持）",
+        subtitle: "从手艺到流水线",
+        judgment: "AI内容工程化不是AI生成内容，是AI驱动的生产体系。",
+        bullets: [
+          "什么是Skill加持：选词 / 口播脚本 / 公众号写作 / 小红书笔记 / 去AI味 / 图文裂变",
+          "脚本工程：1人1天100条",
+          "去AI味：发布前的硬门槛",
+          "人机分工：AI干80%，人只做判断、审核、放大决策"
+        ]
+      },
+      {
+        no: "04",
+        title: "账号运营与分发",
+        subtitle: "把内容变成资产",
+        judgment: "推荐流量没有壁垒，搜索流量有。",
+        bullets: [
+          "搜索与推荐：脉冲 vs 资产",
+          "矩阵四层：IP层 / UGC层 / KOC层 / SEO层",
+          "养号SOP三步",
+          "平台分工与选择",
+          "数据闭环：监测 → 爆款识别 → 沉淀 → 迭代",
+          "90天作战路径：建地基 → 跑模板 → 验证ROI"
+        ]
+      }
+    ];
+
+    const briefModules = [
+      { no: "01", title: "用户洞察", subtitle: "判断内容该写什么", bullets: ["500条差评建库", "客户决策路径", "120+场景方向"] },
+      { no: "02", title: "知识库搭建", subtitle: "把判断力变成资产", bullets: ["信息层 → 故事层 → 判断层", "IP库与项目库", "访谈 → 聚类 → 校验 → 填充"] },
+      { no: "03", title: "Skill内容流水线", subtitle: "从手艺到生产体系", bullets: ["选词、脚本、公众号、小红书", "去AI味、图文裂变", "1人1天100条 / AI干80%，人做判断"] },
+      { no: "04", title: "运营与分发", subtitle: "让内容沉淀为搜索资产", bullets: ["IP、UGC、KOC、SEO四层矩阵", "监测 → 爆款识别 → 沉淀 → 迭代", "90天作战路径：验证ROI"] }
+    ];
+
+    const variants = {
+      "01A": ["editorial", "full"],
+      "01B": ["editorial", "brief"],
+      "02A": ["swiss", "full"],
+      "02B": ["swiss", "brief"],
+      "03A": ["jade", "full"],
+      "03B": ["jade", "brief"],
+      "04A": ["emerald", "full"],
+      "04B": ["emerald", "brief"],
+      "05A": ["museum", "full"],
+      "05B": ["museum", "brief"]
+    };
+
+    const params = new URLSearchParams(location.search);
+    const id = variants[params.get("p")] ? params.get("p") : "01A";
+    const [style, mode] = variants[id];
+    const poster = document.getElementById("poster");
+    const modules = mode === "full" ? fullModules : briefModules;
+    poster.className = `poster ${style} ${mode}`;
+    document.getElementById("modules").innerHTML = modules.map((m) => `
+      <section class="module">
+        <div class="module-head">
+          <span class="num">${m.no}</span>
+          <h2>${m.title}<span>${m.subtitle}</span></h2>
+        </div>
+        ${m.judgment ? `<p class="judgment">${m.judgment}</p>` : ""}
+        <ul>${m.bullets.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </section>
+    `).join("");
+    document.title = `${id}_AI内容工程化公开课`;
+  </script>
+</body>
+</html>

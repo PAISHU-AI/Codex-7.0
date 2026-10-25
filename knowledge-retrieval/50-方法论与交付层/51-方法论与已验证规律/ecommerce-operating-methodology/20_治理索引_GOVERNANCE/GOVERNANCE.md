@@ -1,0 +1,27 @@
+# Candidate Governance
+
+- legacy_asset: `06_RESEARCH/ecommerce-operating-methodology`
+- legacy_asset_tree_sha256: `sha256:f97ee6e9fdc701985552fbcb24a28ca8310265e7f7c9275e1605492e11d73fc8`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Commerce Operations Owner"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `50-59`
+- jd_category_proposal: `51`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-002-195f1337c340`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/00-four-layer-twelve-loop.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/01-market-and-product-methods.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/02-growth-conversion-methods.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/03-delivery-profit-methods.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/04-experiment-review-system.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/05-operator-cadence.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/06-lifecycle-and-portfolio-method.md`; it is not an independent source.

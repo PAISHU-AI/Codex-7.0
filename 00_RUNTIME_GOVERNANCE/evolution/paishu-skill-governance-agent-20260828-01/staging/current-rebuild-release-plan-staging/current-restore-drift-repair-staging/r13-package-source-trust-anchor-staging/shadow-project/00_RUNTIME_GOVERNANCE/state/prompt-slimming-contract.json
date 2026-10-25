@@ -1,0 +1,45 @@
+{
+  "schema": "paishu-prompt-slimming-contract/v1",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "status": "active",
+  "purpose": "Keep startup prompts lean by moving machine-checkable runtime facts into contracts and validators.",
+  "active_runtime_contract": "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+  "max_lines": {
+    "runtime_prompt": 600,
+    "full_prompt": 180,
+    "project_agents": 650
+  },
+  "required_contracts": [
+    "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+    "docs/governance/paishu-score-review-system.md",
+    "docs/governance/paishu-runtime-health-dashboard.md",
+    "docs/governance/action-authority-levels.md",
+    "docs/governance/runtime-routing-controls.md",
+    "docs/governance/paishu-executive-agents.md",
+    "docs/governance/release-blocking-error-codes.md",
+    "docs/governance/prompt-slimming-contract.md"
+  ],
+  "required_validators": [
+    "scripts/audit_runtime_version_contract.py",
+    "scripts/score_review_system.py",
+    "scripts/paishu_runtime_health.py",
+    "scripts/validate_runtime_routing_controls.py",
+    "scripts/validate_paishu_executive_agents.py",
+    "scripts/validate_release_error_codes.py"
+  ],
+  "prompt_must_not_own": [
+    "current package checksum proof",
+    "Portable/Live parity proof",
+    "fresh-session discovery proof",
+    "release-blocking error-code enumeration",
+    "route positive and negative test inventory",
+    "score upgrade-band evidence"
+  ],
+  "acceptance": [
+    "Active prompt filenames are contract-driven by runtime-version.json.",
+    "Prompt sizes stay under the declared maximums.",
+    "Machine-checkable facts have a listed contract or validator.",
+    "The contract grants no mutation, dispatch, Live sync, Current rebuild, cleanup, or provider authority."
+  ]
+}

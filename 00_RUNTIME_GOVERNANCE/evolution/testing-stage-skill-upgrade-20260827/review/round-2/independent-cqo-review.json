@@ -1,0 +1,151 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/independent-cqo-review-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "review_round": 2,
+  "reviewed_at": "2026-08-27T11:37:20Z",
+  "owner": "paishu-cqo-agent",
+  "mode": "REVIEW",
+  "fresh_independent_review": true,
+  "verdict": "reject",
+  "status": "complete",
+  "circuit_breaker": true,
+  "blocks_portable_plan": true,
+  "mutation_authority": false,
+  "portable_plan_authorized": false,
+  "review_scope": [
+    "evaluation/freeze-manifest.json",
+    "evaluation/frozen-cases.json",
+    "review/round-1/independent-cqo-review.json",
+    "review/round-1/negative-control-receipt.json",
+    "receipts/repair-round-1-receipt.json",
+    "receipts/candidate-inventory.json",
+    "receipts/verification-receipt.json",
+    "candidate/portable-runtime/.codex/skills/09-testing",
+    "candidate/portable-runtime/.codex/skills/40-qa-pro",
+    "tests/test_candidate_contracts.py",
+    "tests/test_qa_planner.py"
+  ],
+  "input_hashes": {
+    "freeze_manifest_sha256": "4d894a29611c14efa58d5f8c532d450a73b12fe70fb05e6188b10a9a96b780b0",
+    "frozen_cases_sha256": "0e292c3e74c0767d62d7510ba73272239f8357050e826eb6815d961a45b87dee",
+    "candidate_inventory_sha256": "9bd28c052ff385bf609e544576867ef0c4c5e46aa6df0f97fcbb3dcd2a0c777e",
+    "verification_receipt_sha256": "0f5ed0d6d768a1ff429aff0af143840196086d8dd66289bfac64ebadd50846c2",
+    "repair_round_1_receipt_sha256": "23b9dd7dfafd9e3564d84d090517acb4491fdd2b4491117327a6ada6e4be25cb",
+    "test_candidate_contracts_sha256": "2315c7b2655aa06da02619a904f15da85eb74263ba63dd5494c27b0206a053b5",
+    "test_qa_planner_sha256": "e3e9089812a2b124c265e6488644e73a9995ab01bd67fee9fb34f042ea60f0a5"
+  },
+  "candidate_hash_validation": {
+    "algorithm": "sha256 over sorted relative_path NUL raw_file_sha256 NUL",
+    "09-testing": {
+      "file_count": 2,
+      "tree_sha256": "590ff74c4f6984d02f73487a0028cbc1ee8f78b37cca154b3f2cdc53e09d590b",
+      "inventory_match": true
+    },
+    "40-qa-pro": {
+      "file_count": 5,
+      "tree_sha256": "d1ac698da8a78c54670d29af144525427c77464c891d70e84c2b7c3aaae14cdf",
+      "inventory_match": true
+    }
+  },
+  "deterministic_test_rerun": {
+    "command": ["python3", "-B", "-m", "unittest", "discover", "-s", "00_RUNTIME_GOVERNANCE/evolution/testing-stage-skill-upgrade-20260827/tests", "-v"],
+    "tests_run": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0
+  },
+  "round_1_repair_reproduction": {
+    "CQO-R1-001": {
+      "status": "repaired",
+      "frozen_sha256": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+      "source_sha256": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+      "verification_receipt_sha256_value": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd"
+    },
+    "CQO-R1-002": {
+      "status": "incomplete_repair",
+      "original_extra_top_level_and_wrong_type_probes": "rejected",
+      "original_assertion_retry_allowed_true_probe": "rejected_semantic_mismatch",
+      "strict_closed_schema_probe": "failed"
+    },
+    "CQO-R1-003": {
+      "status": "incomplete_repair",
+      "original_unrelated_graph_without_direct_cover_probe": "absent_graph_fallback",
+      "universal_unusable_graph_probe": "failed"
+    }
+  },
+  "findings": [
+    {
+      "id": "CQO-R2-001",
+      "severity": "blocker",
+      "type": "receipt-schema-not-strictly-closed",
+      "summary": "The receipt schema and helper still accept unconstrained nested receipt content.",
+      "evidence": {
+        "scope_with_unexpected_nested_property": "accepted valid=true",
+        "optional_model_evaluation_scorer_versions_with_unexpected_nested_property": "accepted valid=true",
+        "optional_model_evaluation_thresholds_with_unexpected_nested_property": "accepted valid=true",
+        "optional_model_evaluation_supplied_results_with_arbitrary_object": "accepted valid=true",
+        "schema_open_objects": ["properties.scope", "$defs.model_evaluation.properties.scorer_versions", "$defs.model_evaluation.properties.thresholds"],
+        "schema_unconstrained_array": "$defs.model_evaluation.properties.supplied_results"
+      },
+      "effect": "The advertised strict closed machine receipt can carry unreviewed nested fields even though the round-1 repair receipt claims exact nested validation.",
+      "required_repair": "Close every receipt object and define bounded item schemas, then mirror the same constraints in validate_receipt and add mutation tests for every nested object and array."
+    },
+    {
+      "id": "CQO-R2-002",
+      "severity": "blocker",
+      "type": "unusable-graph-fallback-universal-gap",
+      "summary": "A nonempty graph unrelated to the changed target is still labeled dependency_graph when direct catalog coverage selects a test.",
+      "probe_input": {
+        "changed": ["changed_module"],
+        "catalog": [{"id": "direct", "covers": ["changed_module"], "kind": "local"}],
+        "dependency_graph": {"unrelated": []},
+        "fallback_limit": 1
+      },
+      "actual": {
+        "selection_mode": "dependency_graph",
+        "selected_test_ids": ["direct"],
+        "risk_gaps": []
+      },
+      "expected": {
+        "selection_mode": "absent_graph_fallback",
+        "selected_test_ids": ["direct"],
+        "risk_gaps": []
+      },
+      "effect": "The receipt falsely attributes selection to an unusable graph instead of the deterministic standalone fallback required by the frozen contract.",
+      "required_repair": "Determine graph usability from a reachable relation between changed nodes and graph/catalog nodes before combining direct catalog coverage; use fallback mode whenever that graph relation is absent."
+    }
+  ],
+  "passed_boundaries": [
+    "exact frozen capability-matrix hash binding",
+    "unsafe assertion retry marked allowed is rejected",
+    "all supplied tests pass",
+    "candidate inventory hashes reproduce",
+    "testing and qa-pro scope and handoffs remain non-overlapping",
+    "standalone helper uses Python standard library only",
+    "commands remain inert token arrays",
+    "no process shell network provider credential or project-runtime execution surface",
+    "optional model evaluation performs no model run and forbids fabricated scores",
+    "no Node files dependencies package.json npm imports or JavaScript modules",
+    "no education-domain term or contract",
+    "no copied project service or absolute project/service path",
+    "no hard dependency or name paishu-neutral-capability-runtime",
+    "no provider adapter schema or endpoint",
+    "frontmatter JSON AST source lifecycle tier and sole-route compatibility gates pass or are explicitly bounded"
+  ],
+  "gate_status": {
+    "official_quick_validate": {
+      "status": "unavailable",
+      "reason": "ModuleNotFoundError: No module named yaml in both system and bundled workspace Python",
+      "replacement": "strict local frontmatter subset, JSON parse, Python AST, hash, source, lifecycle, tier, route and focused contract checks"
+    },
+    "canonical_frontmatter_audit": "pass checked=336 invalid=0",
+    "canonical_lifecycle_audit": "pass blocking=0 warnings=0",
+    "canonical_tier_audit": "pass active=336 explicit_only=44 source_only=3",
+    "candidate_source_and_route_compatibility": "pass names and numeric folders preserve PAISHU Source Route manifest identities"
+  },
+  "residual_risk": [
+    "The candidate cannot enter a Portable plan because the second independent review rejects it.",
+    "The official quick_validate dependency remains unavailable; focused replacements do not cure the two semantic blockers."
+  ],
+  "next_safe_action": "Stop this transaction under the frozen two-reject circuit breaker. Do not create or authorize a Portable plan. Any successor must begin as a new frozen transaction."
+}

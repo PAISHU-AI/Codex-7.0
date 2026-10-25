@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-fde-agent/schemas/productization-candidate-v1.json",
+  "title": "paishu-fde-agent/productization-candidate-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "run_id",
+    "engagement_id",
+    "maturity_stage",
+    "customer_specific_elements",
+    "reusable_hypothesis",
+    "stable_interface",
+    "independent_context_count",
+    "portability_tests",
+    "configuration_isolated",
+    "regression_suite_passed",
+    "owner_accepted",
+    "prohibited_material",
+    "contains_customer_secrets",
+    "evidence",
+    "decision",
+    "product_owner",
+    "promotion_authority"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-fde-agent/productization-candidate-v1"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "engagement_id": {"type": "string", "minLength": 1},
+    "maturity_stage": {"type": "string", "enum": ["E0", "E1", "E2", "E3"]},
+    "customer_specific_elements": {"type": "array", "items": {"type": "string"}},
+    "reusable_hypothesis": {"type": "string", "minLength": 1},
+    "stable_interface": {"type": "string"},
+    "independent_context_count": {"type": "integer", "minimum": 1},
+    "portability_tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["context_id", "status", "evidence"],
+        "properties": {
+          "context_id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["passed", "failed", "not_run"]},
+          "evidence": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "configuration_isolated": {"type": "boolean"},
+    "regression_suite_passed": {"type": "boolean"},
+    "owner_accepted": {"type": "boolean"},
+    "prohibited_material": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "contains_customer_secrets": {"const": false},
+    "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "decision": {"type": "string", "enum": ["retain_customer_specific", "gather_more_evidence", "standardize_interface", "propose_product_capability", "reject"]},
+    "product_owner": {"const": "paishu-cto-agent"},
+    "promotion_authority": {"const": false}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"maturity_stage": {"enum": ["E2", "E3"]}}, "required": ["maturity_stage"]},
+      "then": {
+        "properties": {
+          "independent_context_count": {"minimum": 2},
+          "portability_tests": {"minItems": 2}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"maturity_stage": {"const": "E3"}}, "required": ["maturity_stage"]},
+      "then": {
+        "properties": {
+          "configuration_isolated": {"const": true},
+          "regression_suite_passed": {"const": true},
+          "owner_accepted": {"const": true},
+          "decision": {"const": "propose_product_capability"}
+        }
+      }
+    }
+  ]
+}

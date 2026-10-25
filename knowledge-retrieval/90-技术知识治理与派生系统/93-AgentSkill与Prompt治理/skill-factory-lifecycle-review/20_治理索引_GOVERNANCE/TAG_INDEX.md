@@ -1,0 +1,13 @@
+# Tag Index
+
+| tag | knowledge_ids | current_files | updated_at |
+| --- | --- | --- | --- |
+| JD-93 | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |
+| Portable-first | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |
+| SkillFactory | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |
+| Skill治理 | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |
+| confidential | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |
+| 已核验 | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-23 |
+| 待复核 | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3 | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md | 2026-09-30 |
+| 生命周期 | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |
+| 验证门禁 | KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-RAG-CARDS-3455E7AD40E3, KB-93-SKILL-FACTORY-LIFECYCLE-REVIEW-SKILL-FACTORY-LIFECYCLE-F66A73208A3D | 10_知识文档_KB/kb-93-skill-factory-lifecycle-review-rag-cards-3455e7ad40e3-local-review__20260930.md, 10_知识文档_KB/skill-factory-lifecycle-f66a73208a3d__20260917.md | 2026-09-30 |

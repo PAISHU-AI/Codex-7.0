@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-ceo-agent/exact14-catalog-overlay-candidate-v1",
+  "status": "design-only-requires-engine-evolution",
+  "mutation_authority": false,
+  "base": {
+    "catalog_sha256": "e929f115e06faef82971b399d70ce8504c8f47c178a0284637d7749b2d238441",
+    "capability_registry_sha256": "e9e78877628029f2284db5674465b598aeed2681a9d0064636db5408cabcf240",
+    "progressive_registry_sha256": "a05d1348755eeb6f83533c8f105fb447eb6466eb39d2953d450bb50fadc70ada",
+    "task_queue_sha256": "22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0",
+    "generator_sha256": "5e9e2ef05d065898eceecdcabee302c07d639b3b87b8c3706d57165c82851239"
+  },
+  "catalog_change": {
+    "catalog_version": "1.4.0",
+    "task_count": 104,
+    "task_id": "REMEDIATE-REFRESH-MANIFESTS",
+    "old_handler": "generate-runtime-governance-manifests",
+    "new_handler": "generate-runtime-governance-manifests-exact14",
+    "dependency_graph_changed": false
+  },
+  "task_queue_change_required": {
+    "register_handler_builder": "Agent-owned queue adapter for exact_manifest_transaction.py",
+    "register_preflight": "exact 14 prehashes, parent identities, installed-by-route absent, authorization/plan hashes",
+    "register_result_contract": "14 posthashes, rollback_used, legacy_deleted=false, no_extra_outputs",
+    "external_receipt_adoption": "not used",
+    "reason": "Catalog alone cannot provide plan/authorization argv or receipt settlement."
+  },
+  "capability_registry_change_required": {
+    "capability_id": "ceo-runtime-asset-governance",
+    "add_contract": "contracts/exact-manifest-transaction.md",
+    "add_script": "scripts/exact_manifest_transaction.py"
+  },
+  "direct_dependency_updates_required": [
+    "catalog capability_registry.sha256 after registry candidate",
+    "progressive-routing-registry catalog_sha256 after catalog candidate",
+    "progressive-routing-registry capability_registry_sha256 after registry candidate"
+  ],
+  "forbidden": [
+    "do not apply this overlay directly",
+    "do not change task count, stage order, dependencies or approval thresholds",
+    "do not weaken manifest target or deletion boundaries"
+  ]
+}

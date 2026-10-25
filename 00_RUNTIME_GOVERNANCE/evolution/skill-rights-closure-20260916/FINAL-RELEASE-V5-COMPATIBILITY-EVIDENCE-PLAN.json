@@ -1,0 +1,20 @@
+{
+  "authority_scope": "project",
+  "created_at": "2026-09-16T10:22:39+00:00",
+  "freshness_status": "current",
+  "mutation_authority": false,
+  "plan_id": "final-release-v5-compatibility-evidence-20260916",
+  "schema_version": "paishu/project-memory-refresh-plan-v1",
+  "sources": {
+    "scripts/final_release_check.sh": "sha256:13c16d32fb159fa5650551f799c97ce6c9caf430f382f6c33e618d9f6b01780b",
+    "tests/test_final_release_package_residue_policy.py": "sha256:8336cc5db102497db83badeef3f28b87b486a6d76a647f8f342e2b84f1d4b2f0"
+  },
+  "supersedes": {
+    "scripts/final_release_check.sh": "ev.2026-09-16.v7-project-memory-closure.037",
+    "tests/test_final_release_package_residue_policy.py": "ev.2026-09-14.g09-exact17-refresh.016"
+  },
+  "validation": [
+    "python3 -B scripts/audit_project_memory_evidence.py",
+    "python3 -B scripts/validate_paishu_ceo_agent.py"
+  ]
+}

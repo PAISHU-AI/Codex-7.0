@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-content-os/a4-live-current-plan-v1",
+  "plan_id": "PAISHU-CONTENT-OS-A4-20260720-01",
+  "action_class": "A4",
+  "state": "deferred-not-approvable",
+  "approval_bound": false,
+  "execution_allowed": false,
+  "dependency": "A3 Portable promotion, Portable audit and a new exact A4 pre-hash snapshot must pass first.",
+  "targets": [
+    {
+      "path": "/Users/hinchamtsang/.codex/skills/paishu-content-production-engine",
+      "observed_state": "absent",
+      "operation": "create byte-identical Live mirror"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current",
+      "observed_state": "not-refreshed-for-this-plan",
+      "operation": "replace only through governed Current build"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.zip",
+      "observed_state": "not-refreshed-for-this-plan",
+      "operation": "replace only through governed Current build"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.SHA256.txt",
+      "observed_state": "not-refreshed-for-this-plan",
+      "operation": "replace only through governed Current build"
+    }
+  ],
+  "required_order": [
+    "Portable validation",
+    "separate exact A4 approval and host permission",
+    "Portable/Live byte parity",
+    "fresh-session Skill discovery",
+    "governed Current build",
+    "Current parity, restore, freshness, checksum and final release checks"
+  ],
+  "portable_modified": false,
+  "live_modified": false,
+  "current_modified": false
+}

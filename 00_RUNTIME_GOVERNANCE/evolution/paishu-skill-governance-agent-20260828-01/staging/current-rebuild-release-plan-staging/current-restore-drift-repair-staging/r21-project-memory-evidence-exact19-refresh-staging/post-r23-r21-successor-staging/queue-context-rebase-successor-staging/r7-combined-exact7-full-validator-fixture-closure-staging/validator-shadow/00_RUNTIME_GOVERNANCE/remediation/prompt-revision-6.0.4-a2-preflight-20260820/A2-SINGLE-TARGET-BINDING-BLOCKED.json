@@ -1,0 +1,41 @@
+{
+  "schema_version": "paishu/a2-single-target-binding-blocked-v1",
+  "status": "blocked",
+  "mutation_authority": false,
+  "queue_id": "queue-16164d40524eaaf19939473d",
+  "run_id": "run-20260820-043000-prompt-604-g01-successor",
+  "queue_revision": 102,
+  "queue_state": "COMPLETE",
+  "queue_stage": "CLOSEOUT",
+  "audit_id": "audit-20260820-043000",
+  "artifact_set_sha256": "6afd0b58135cef3ef1743e8a4ab44e51dbdf04fe24050af6e61fbd7c4a190d43",
+  "finding_snapshot_sha256": "6d2e06ce04e31836b07b38b96a43a8625809174b206a16885823473f4125adcf",
+  "approved_plan_sha256": "f6765a76804530ed874e94f40477c2c59fd8bbf1e78f0886bb264a6bfcbc4e48",
+  "approved_exact_target": "/Users/hinchamtsang/.codex/AGENTS.md",
+  "canonical_actionable_findings": [
+    "G01-LIVE-RUNTIME-PARITY-DRIFT",
+    "G05-LIVE-USER-SKILL-PARITY",
+    "G08-DURABLE-MEMORY-PARITY",
+    "G15-CURRENT-PACKAGE-FRESHNESS"
+  ],
+  "error_class": "binding",
+  "error_code": "TARGET_BINDINGS_REQUIRE_ALL_ACTIONABLE_FINDINGS",
+  "engine_evidence": {
+    "target_binding_rule": "set(binding_rows) must equal set(all actionable Findings)",
+    "partial_scope_rule": "partial remediation scope requires existing phase-slice bindings for every scoped Finding and therefore cannot exclude unbound Findings before target binding",
+    "ingestion_rule": "canonical FINDINGS.jsonl marks all four current Findings approval_required"
+  },
+  "reason": "The user approved only the G01 Live global AGENTS target. Continuing would require inventing or expanding target bindings for G05 Skills, G08 memories and G15 Current before partial scope can be applied. That would exceed the approved plan and exact target set.",
+  "safety_result": {
+    "queue_continued": false,
+    "findings_ingested": false,
+    "target_bindings_created": false,
+    "approval_packet_created": false,
+    "platform_permission_requested": false,
+    "live_written": false,
+    "current_written": false,
+    "leases": 0,
+    "approvals": 0
+  },
+  "next_safe_action": "A separately governed engine/contract change would be required to support binding and approving one canonical Finding while leaving other actionable Findings report-only and unbound. The current task explicitly forbids changing the engine or contract, so execution stops."
+}

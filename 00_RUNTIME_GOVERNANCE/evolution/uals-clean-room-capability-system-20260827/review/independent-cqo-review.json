@@ -1,0 +1,121 @@
+{
+  "schema_version": "paishu-independent-cqo/review-v1",
+  "status": "reject",
+  "reviewer": "paishu-cqo-agent",
+  "mode": "REVIEW",
+  "mutation_authority": false,
+  "scope": "independent quality, security, contamination, verification, and promotion review for the bound UALS clean-room candidate",
+  "exact_bindings": {
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e",
+    "source_archive_sha256": "d52cb2b6579f2fd600a8b0d5d011d45415ead5f2f5fdc3d1de66cb4c56d1c898",
+    "implementation_payload_tree_sha256": "14e7294c0bf54e7417623be392a7146f3ebf7f4bdc974f11499456aa5816dccb",
+    "implementation_manifest_sha256": "4fd10fbaed3778a7743bf580a51cdde70d9e34f00da435bb33cbd6cc4ef1dd23",
+    "candidate_manifest_sha256": "2a2b24fe5c7776eca37148a1e6cc4af6d328d9833f6fce36fed604d3234131fa",
+    "official_verification_summary_sha256": "87a4416dc80d66b1b6a7f162d62719c3236b374d0a1e9c72ce482f576a169ab2"
+  },
+  "gate_decisions": [
+    {
+      "gate": "frozen_input_integrity",
+      "status": "promotion_review_pass",
+      "reason": "Both required SHA-256 bindings matched exactly."
+    },
+    {
+      "gate": "implementation_manifest_integrity",
+      "status": "promotion_review_pass",
+      "reason": "Independent recomputation matched 25 files and the declared payload tree hash."
+    },
+    {
+      "gate": "official_runner_rerun",
+      "status": "promotion_review_pass",
+      "reason": "Runner exit 0 and 34 of 34 tests passed in a fresh temporary copy."
+    },
+    {
+      "gate": "neutral_architecture",
+      "status": "promotion_review_pass",
+      "reason": "The candidate is provider-neutral, standard-library-only, adapter-injected, and off by default."
+    },
+    {
+      "gate": "forbidden_education_scope",
+      "status": "promotion_review_pass",
+      "reason": "No education roles, xAPI, LRS, learning records, minor workflows, or education schemas were found in implementation or candidate."
+    },
+    {
+      "gate": "agent_skill_route_clone_absence",
+      "status": "promotion_review_pass",
+      "reason": "No Skill, Agent, route, installer, package, or provider clone shape is present."
+    },
+    {
+      "gate": "contamination",
+      "status": "promotion_review_pass",
+      "reason": "Exact, token, identifier, structural, and human-semantic review found no protected-expression contamination."
+    },
+    {
+      "gate": "llm_evaluation_honesty",
+      "status": "promotion_review_pass",
+      "reason": "Model results are empty, the gate is not_run, and no fabricated judge outcome is claimed."
+    },
+    {
+      "gate": "timing_claim_honesty",
+      "status": "promotion_review_pass",
+      "reason": "Timing is explicitly bounded to local deterministic observations and is not represented as a production SLO."
+    },
+    {
+      "gate": "exact_38_capability_coverage",
+      "status": "reject",
+      "reason": "Registry coverage is exact, but operational contract coverage is not: 26 mapped lanes use a generic receipt path, two are specified only, and three remain manual_check."
+    },
+    {
+      "gate": "fail_closed_security",
+      "status": "reject",
+      "reason": "Independent probes demonstrated duplicate concurrent calls, continuing work after timeout, missing rate limit and circuit breaker, authorization and telemetry trust gaps, raw unclassified egress, escaped exceptions, and negative budget usage."
+    },
+    {
+      "gate": "candidate_manifest_promotion_binding",
+      "status": "reject",
+      "reason": "The candidate manifest does not bind an exact services target path, implementation payload tree, frozen spec, denylist, source archive, or review receipt."
+    }
+  ],
+  "promotion_decision": {
+    "project_service_promotion": "reject",
+    "may_promote_to_new_exact_absent_target_under_services": false,
+    "target_absence_observation": "No existing services directory matched the candidate neutral, capability, or UALS labels at review time.",
+    "target_binding_problem": "No exact target path is declared; absence alone is not promotion authority.",
+    "required_before_re_review": [
+      "repair all Blocker security findings and add regression tests",
+      "narrow or prove operational 38-capability claims with capability-specific acceptance tests",
+      "declare one exact absent services target and bind its precondition",
+      "bind candidate manifest to implementation payload tree, spec, denylist, source archive, verification rerun, and independent review hashes",
+      "rerun isolated verification, negative security probes, contamination review, and manifest parity"
+    ]
+  },
+  "skill_lifecycle_decision": {
+    "zero_skill_target_architecture_justified": true,
+    "reason": "The net-new artifact is a shared project-service core and is not independently routable as a professional Skill.",
+    "portable_skill_promotion": "not_applicable",
+    "installed_skill_index_update": "not_applicable",
+    "skill_source_review_ledger_update": "not_applicable",
+    "skill_tier_update": "not_applicable",
+    "active_route_change": "not_applicable",
+    "qualification": "Independent contamination review remains applicable and was completed even though Skill lifecycle records are not."
+  },
+  "residual_risk": [
+    "Backing store, telemetry sink, and external relay adapters remain unselected and unvalidated.",
+    "The clean-room process-separation declaration is artifact-level self-attestation; only the independent similarity result is directly verified here.",
+    "No production concurrency, crash recovery, or external adapter environment was tested.",
+    "The current candidate manifest is not a promotion transaction manifest."
+  ],
+  "changed_artifacts": [
+    "review/independent-cqo-review.json",
+    "review/security-review.json",
+    "review/contamination-review.json",
+    "review/verification-rerun.json",
+    "review/INDEPENDENT-CQO-REVIEW.md",
+    "review/independent_security_probes.py"
+  ],
+  "invoked_skills": [
+    "qa-pro",
+    "security-review-pro"
+  ],
+  "out_of_scope_mutations": []
+}

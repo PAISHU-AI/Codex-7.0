@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const TEST_DIR = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(TEST_DIR, '..');
+const temp = await mkdtemp(resolve(tmpdir(), 'paishu-html-editorial-'));
+const output = resolve(temp, 'fixture.html');
+
+const build = spawnSync(process.execPath, [resolve(ROOT, 'scripts/build_editable_html.mjs'), output], { encoding: 'utf8' });
+assert.equal(build.status, 0, build.stderr || build.stdout);
+const validate = spawnSync(process.execPath, [resolve(ROOT, 'scripts/validate_editable_html.mjs'), output], { encoding: 'utf8' });
+assert.equal(validate.status, 0, validate.stderr || validate.stdout);
+const html = await readFile(output, 'utf8');
+const pptxRuntime = await readFile(resolve(ROOT, 'assets/html-editorial/pptx-export-runtime.js'), 'utf8');
+assert.equal((html.match(/<button type="button" data-paishu-edit-switch/g) || []).length, 1);
+assert.equal((html.match(/<nav data-paishu-editor-actions[\s\S]*?<\/nav>/) || [''])[0].match(/<button\b/g)?.length, 8);
+assert.equal((html.match(/data-paishu-editor-actions/g) || []).length >= 2, true);
+assert.equal(html.includes('buildImagePdf'), false);
+assert.equal(html.includes('PAISHU_VENDOR_HTML2CANVAS'), false);
+assert.equal(html.includes('PAISHU_VENDOR_PPTXGENJS'), false);
+assert.equal(html.includes('PAISHU_PPTX_RUNTIME'), false);
+assert.equal(html.includes('PAISHU_UI_SYSTEM'), false);
+assert.equal(html.includes('PAISHU_SIZE_RUNTIME'), false);
+assert.equal(html.includes('PAISHU_SIZE_REQUEST'), false);
+assert.equal(html.includes('PAISHU_SIZE_PLAN'), false);
+assert.equal(html.includes('data-paishu-vendor="html2canvas"'), true);
+assert.equal(html.includes('data-paishu-vendor="jsPDF"'), true);
+assert.equal(html.includes('data-paishu-vendor="JSZip"'), true);
+assert.equal(html.includes('data-paishu-vendor="PptxGenJS"'), true);
+assert.equal(html.includes('id="paishu-ui-system"'), true);
+assert.equal(html.includes('id="paishu-size-profile-runtime"'), true);
+assert.equal(html.includes('data-paishu-size-registry'), true);
+assert.equal(html.includes('data-paishu-size-request'), true);
+assert.equal(html.includes('data-paishu-size-plan'), true);
+assert.equal(html.includes('paishu-size-plan-set-v1'), true);
+assert.equal(html.includes('PAISHU_SIZE_ROUTER_V1'), true);
+assert.equal(html.includes('data-paishu-runtime-revision="4"'), true);
+assert.equal(html.includes('data-paishu-export-pptx'), true);
+assert.equal(html.includes('PAISHU_PPTX_EXPORT_V1'), true);
+assert.equal(pptxRuntime.includes('require('), false);
+assert.equal(pptxRuntime.includes('PowerPoint.Application'), false);
+assert.equal(pptxRuntime.includes('soffice'), false);
+assert.equal(pptxRuntime.includes('fitz'), false);
+assert.equal(/<script[^>]+src=["']https?:\/\//i.test(html), false);
+process.stdout.write(JSON.stringify({ ok: true, fixture: output, bytes: Buffer.byteLength(html) }) + '\n');

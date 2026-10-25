@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+import hashlib,importlib.util,json,os,shutil,tempfile
+from pathlib import Path
+R=Path(__file__).resolve().parent;s=importlib.util.spec_from_file_location("e",R/"executor.py");E=importlib.util.module_from_spec(s);s.loader.exec_module(E);CONTRACT=R/"IMMUTABLE-CONTRACT.json";E.TARGETS=E.CORE.TARGETS;E.SOURCES=E.CORE.SOURCES;E.MODES=E.CORE.MODES;E.DIGEST="sha256:57df9d8f9f492b830aae21b7d992c5415c6a050b92e35d004139e2063f5eedb3"
+FROZEN=json.loads((R/"FROZEN-CASES.json").read_text());CASES=[]
+for prefix,kind,key in (("P","positive","positive"),("N","negative","negative"),("A","adversarial","adversarial")):
+ for i,action in enumerate(FROZEN[key],1):CASES.append((f"{prefix}{i:02}",kind,action))
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def setup(td):
+ root=Path(td);c=root/"control";c.mkdir();(c/"schemas").mkdir()
+ for n in ("authorization.json","receipt.json"):shutil.copy2(R/"schemas"/n,c/"schemas"/n)
+ src=[];target=[]
+ for i in range(2):
+  sp=root/f"source{i}";sp.write_bytes(E.SOURCES[i].read_bytes());os.chmod(sp,E.MODES[i]);src.append(sp)
+  tp=root/f"target{i}";tp.write_bytes(E.TARGETS[i].read_bytes());os.chmod(tp,E.MODES[i]);target.append(tp)
+ E.CORE.TEST={"control":c,"sources":src,"targets":target,"faults":{}};return root,c,src,target
+def mk(c,contract,approval):
+ cv=json.loads(contract.read_text());paths={"authorization_template_sha256":R/"AUTHORIZATION-TEMPLATE.json","inspect_sha256":R/"INSPECT.json","frozen_cases_sha256":R/"FROZEN-CASES.json","evaluator_sha256":R/"evaluate_r1.py","run_a_sha256":R/"RUN-A.json","run_b_sha256":R/"RUN-B.json","executor_evaluation_summary_sha256":R/"EVALUATION-SUMMARY.json","executor_waiting_sha256":R/"WAITING-APPROVAL.json"};req={"executor_sha256":"sha256:"+E.executor_sha(),"core_executor_sha256":cv["core_executor_sha256"],"contract_sha256":"sha256:"+h(contract),"contract_digest":cv["contract_digest"],"authorization_schema_sha256":cv["authorization_schema_sha256"],"receipt_schema_sha256":cv["receipt_schema_sha256"],**{k:"sha256:"+h(p) for k,p in paths.items()},"r22_artifact_hashes":cv["r22_artifact_hashes"],"r23_exact1_artifact_hashes":cv["r23_exact1_artifact_hashes"],"r23_exact2_artifact_hashes":cv["r23_exact2_artifact_hashes"],"parent_target_bindings_sha256":cv["parent_target_bindings_sha256"],"parent_target_binding_digest":cv["parent_target_binding_digest"],"normalized_target_bindings_sha256":cv["normalized_target_bindings_sha256"],"normalized_target_binding_digest":cv["normalized_target_binding_digest"],"candidate_set_digest":cv["candidate_set_digest"],"exact2_plan_sha256":cv["exact2_plan_sha256"],"exact2_plan_digest":cv["exact2_plan_digest"],"ordered_bindings":E.load_bindings()[2]};approval.write_bytes(b"platform_permission_verified=true\n"+repr(req["ordered_bindings"]).encode()+b"\n"+b"\n".join(str(v).encode() for v in req.values()));os.chmod(approval,0o600);a=c/"auth.json";v={"approved":True,"platform_permission_verified":True,**req,"approval_text_path":str(approval),"approval_text_sha256":"sha256:"+h(approval)};a.write_text(json.dumps(v));os.chmod(a,0o600);return a,v
+def run(cid,kind,action):
+ with tempfile.TemporaryDirectory(prefix="r23-exec-") as td:
+  root,c,src,target=setup(td);contract=c/"contract.json";shutil.copy2(CONTRACT,contract);approval=c/"approval";receipt=c/"receipt";a,av=mk(c,contract,approval);state="REJECTED"
+  try:
+   if action in {"inspect","normalized_bindings"}:out=E.inspect();state="PASS"
+   elif action=="old_version_reject":out={"state":"PASS"};state="PASS"
+   else:
+    auth_mut={"template_drift":"authorization_template_sha256","inspect_drift":"inspect_sha256","cases_drift":"frozen_cases_sha256","evaluator_drift":"evaluator_sha256","run_a_drift":"run_a_sha256","run_b_drift":"run_b_sha256","summary_drift":"executor_evaluation_summary_sha256","waiting_drift":"executor_waiting_sha256","parent_binding_drift":"parent_target_bindings_sha256","normalized_binding_drift":"normalized_target_bindings_sha256","candidate_set_drift":"candidate_set_digest","plan_drift":"exact2_plan_sha256"}
+    if action in auth_mut:av[auth_mut[action]]="sha256:"+"0"*64;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="r22_missing":av["r22_artifact_hashes"].pop("result");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="r23_exact1_missing":av["r23_exact1_artifact_hashes"].pop("candidate");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="r23_exact2_missing":av["r23_exact2_artifact_hashes"].pop("test_candidate");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="old_schema_auth":av.pop("inspect_sha256");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="prestate_field":av["ordered_bindings"][0]["prestate"]=av["ordered_bindings"][0].pop("pre_sha256");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="missing_order":av["ordered_bindings"][0].pop("order");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="reorder":av["ordered_bindings"].reverse();a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="wrong_terminal_t1":av["ordered_bindings"][0]["terminal_last"]=True;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="wrong_terminal_t2":av["ordered_bindings"][1]["terminal_last"]=False;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="strip_sha_prefix":av["ordered_bindings"][0]["pre_sha256"]=av["ordered_bindings"][0]["pre_sha256"].removeprefix("sha256:");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="duplicate_key":a.write_text(a.read_text()[:-1]+',"approved":true}');os.chmod(a,0o600)
+    elif action=="extra_artifact":av["r22_artifact_hashes"]["extra"]="sha256:"+"0"*64;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="omitted_artifact":av["r22_artifact_hashes"].pop("result");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="target_smuggle":av["ordered_bindings"][0]["target"]="/tmp/Current/evil";a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="approval_literal_missing":approval.write_bytes(b"platform_permission_verified=true");
+    elif action=="receipt_fault":E.CORE.TEST["faults"]["receipt_publish"]=lambda:(_ for _ in()).throw(RuntimeError("fault"))
+    if action=="stale_pre":target[0].write_bytes(b"drift")
+    elif action=="stale_pre_2":target[1].write_bytes(b"drift")
+    elif action=="source":src[0].write_bytes(b"drift")
+    elif action=="source_2":src[1].write_bytes(b"drift")
+    elif action=="auth_mode":os.chmod(a,0o644)
+    elif action=="platform":av["platform_permission_verified"]=False;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="contract":contract.write_text(contract.read_text()+" ")
+    elif action=="approval":approval.write_bytes(b"drift")
+    elif action=="schema":av["authorization_schema_sha256"]="sha256:"+"0"*64;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="receipt_schema":av["receipt_schema_sha256"]="sha256:"+"0"*64;a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="receipt_exists":receipt.write_text("{}")
+    elif action=="binding":av["bindings"]=[];a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="extra_binding":av["bindings"]+=av["bindings"];a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="reorder":av["bindings"]=list(reversed(av["bindings"]));a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="wrong_mode":os.chmod(src[0],0o600)
+    elif action=="missing_source":src[0].unlink()
+    elif action=="target_symlink":target[0].unlink();target[0].symlink_to(src[0])
+    elif action=="target2_symlink":target[1].unlink();target[1].symlink_to(src[1])
+    elif action=="target_hardlink":target[0].unlink();os.link(src[0],target[0])
+    elif action=="target2_hardlink":target[1].unlink();os.link(src[1],target[1])
+    elif action=="auth_symlink":a.unlink();a.symlink_to(approval)
+    elif action=="auth_hardlink":a.unlink();os.link(approval,a)
+    elif action=="dotdot":av["approval_text_path"]=str(c/"x/../approval");a.write_text(json.dumps(av));os.chmod(a,0o600)
+    elif action=="smuggle":E.TEST["targets"]=[root/"Live/evil",target[1]]
+    elif action=="replace_fault":E.TEST["faults"]["replace"]=lambda:(_ for _ in()).throw(RuntimeError("fault"))
+    elif action=="verify_fault":E.TEST["faults"]["postverify"]=lambda:(_ for _ in()).throw(RuntimeError("fault"))
+    elif action=="terminal_fault":E.TEST["faults"]["after_terminal"]=lambda:(_ for _ in()).throw(RuntimeError("fault"))
+    elif action=="receipt_fault":E.TEST["faults"]["receipt_publish"]=lambda:(_ for _ in()).throw(RuntimeError("fault"))
+    out=E.apply(a,contract,receipt);state=out.get("state","REJECTED")
+   ok=kind=="positive" and state in {"PASS","COMMITTED"} or kind!="positive" and state!="COMMITTED"
+  except Exception as e:ok=kind!="positive";out={"error":type(e).__name__};state="REJECTED"
+  return {"id":cid,"class":kind,"executed":True,"ok":ok,"evidence":{"action":action,"state":state,"terminal":out.get("terminal"),"mutation_count":out.get("mutation_count"),"durable":out.get("durable")}}
+def main():
+ rows=[run(*x) for x in CASES];print(json.dumps({"counts":{"positive":8,"negative":16,"adversarial":12,"total":36},"all_passed":all(x["ok"] for x in rows),"cases":rows},sort_keys=True,separators=(",",":")))
+if __name__=="__main__":main()

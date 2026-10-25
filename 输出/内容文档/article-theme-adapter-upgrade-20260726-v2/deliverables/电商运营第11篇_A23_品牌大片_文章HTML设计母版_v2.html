@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A23 品牌大片 · 电商运营第11篇 v2</title>
+  <style>
+    :root {
+      --paper:#171311;
+      --panel:#f5efe5;
+      --ink:#f7f0e8;
+      --muted:#c7b8a7;
+      --line:#4a3e35;
+      --accent:#d84a31;
+      --accent2:#d8a94a;
+      --dark:#0f0c0a;
+      --inverse:#1b1612;
+      --font-sans:'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',sans-serif;
+      --font-serif:'Noto Serif CJK SC','Source Han Serif SC','Songti SC',serif;
+    }
+    * { box-sizing:border-box; }
+    html { background:var(--paper); }
+    body {
+      margin:0;
+      color:var(--ink);
+      background:var(--paper);
+      font-family:var(--font-sans);
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:48px 48px;
+      opacity:.42;
+      z-index:-1;
+    }
+    .contract { display:none; }
+    .doc {
+      width:min(100%, 1060px);
+      margin:0 auto;
+      padding:28px 18px 72px;
+    }
+    .sheet {
+      position:relative;
+      margin:0 auto 22px;
+      padding:26mm 22mm 23mm;
+      min-height:297mm;
+      background:var(--paper);
+      overflow:hidden;
+      page-break-after:always;
+    }
+    .sheet:last-child { page-break-after:auto; }
+    .safe { position:relative; z-index:1; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2,h3 {
+      page-break-after:avoid;
+      break-after:avoid-page;
+      orphans:3;
+      widows:3;
+    }
+    p {
+      font-size:15.8px;
+      line-height:1.88;
+      letter-spacing:0;
+      orphans:3;
+      widows:3;
+    }
+    .body p + p { margin-top:13px; }
+    .eyebrow {
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      color:var(--accent);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.08em;
+    }
+    .eyebrow::before {
+      content:"";
+      width:34px;
+      height:2px;
+      background:var(--accent2);
+    }
+    .deck-note {
+      margin-top:26px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.7;
+      break-inside:avoid;
+    }
+    .rule-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-top:24px;
+      break-inside:avoid;
+    }
+    .rule {
+      min-height:118px;
+      padding:16px 14px;
+      border:1px solid var(--line);
+      background:var(--panel);
+      break-inside:avoid;
+    }
+    .rule b {
+      display:block;
+      font-size:24px;
+      font-weight:900;
+      color:var(--accent);
+      line-height:1;
+      margin-bottom:10px;
+    }
+    .rule strong {
+      display:block;
+      font-size:15px;
+      margin-bottom:8px;
+    }
+    .rule span {
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.62;
+    }
+    .chapter {
+      break-inside:auto;
+      page-break-inside:auto;
+    }
+    .chapter + .chapter { margin-top:28px; }
+    .chapter-head {
+      display:grid;
+      grid-template-columns:72px 1fr;
+      gap:18px;
+      align-items:start;
+      margin-bottom:16px;
+      break-inside:avoid;
+    }
+    .chapter-num {
+      height:72px;
+      display:grid;
+      place-items:center;
+      font-family:var(--font-sans);
+      font-size:24px;
+      font-weight:900;
+      color:var(--panel);
+      background:var(--accent);
+    }
+    .chapter h2 {
+      font-size:25px;
+      line-height:1.22;
+      font-weight:900;
+    }
+    .summary {
+      margin-top:10px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+    }
+    .continuity {
+      margin-top:20px;
+      padding:16px 18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.42);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+      break-inside:avoid;
+    }
+    @media print {
+      @page { size:A4; margin:0; background:var(--paper); }
+      body { background:var(--paper); }
+      .doc { width:210mm; padding:0; }
+      .sheet { width:210mm; min-height:297mm; margin:0; box-shadow:none; }
+      .rule,.chapter-head,.continuity,.deck-note { page-break-inside:avoid; break-inside:avoid; }
+    }
+    @media (max-width:760px) {
+      .sheet { min-height:0; padding:28px 20px; }
+      .rule-grid { grid-template-columns:1fr 1fr; }
+      .chapter-head { grid-template-columns:52px 1fr; }
+      .chapter-num { width:52px; height:52px; font-size:19px; }
+    }
+    
+    body::before {
+      background:
+        linear-gradient(90deg, rgba(216,169,74,.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(216,169,74,.04) 1px, transparent 1px);
+      background-size:56px 56px;
+    }
+    .sheet {
+      background:
+        linear-gradient(135deg, rgba(216,74,49,.18), transparent 28%),
+        linear-gradient(180deg, #211915 0%, var(--paper) 58%, #0f0c0a 100%);
+      color:var(--ink);
+      box-shadow:0 20px 70px rgba(0,0,0,.32);
+    }
+    .cover::before {
+      content:"";
+      position:absolute;
+      inset:18mm;
+      border:1px solid rgba(216,169,74,.32);
+    }
+    .cover::after {
+      content:"RULES";
+      position:absolute;
+      left:22mm;
+      bottom:26mm;
+      font-size:126px;
+      font-weight:900;
+      color:rgba(247,240,232,.055);
+      line-height:.78;
+    }
+    .cover-visual {
+      position:absolute;
+      right:20mm;
+      top:27mm;
+      width:66mm;
+      height:116mm;
+      padding:12mm 9mm;
+      border:1px solid rgba(216,169,74,.38);
+      background:
+        linear-gradient(135deg, rgba(216,74,49,.92) 0 28%, transparent 28% 100%),
+        linear-gradient(35deg, rgba(216,169,74,.24), transparent 48%),
+        #211813;
+      z-index:0;
+    }
+    .cover-visual b {
+      display:block;
+      color:var(--accent2);
+      font-size:74px;
+      line-height:.82;
+      font-weight:900;
+    }
+    .cover-visual span {
+      display:block;
+      margin-top:15mm;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+    .cover-grid {
+      display:block;
+      padding-right:76mm;
+      min-height:218mm;
+    }
+    .cover .poster-mark { display:none; }
+    .cover h1 {
+      font-size:40px;
+      line-height:1.06;
+      letter-spacing:0;
+      font-weight:900;
+      max-width:98mm;
+    }
+    .intro {
+      margin-top:30px;
+      max-width:96mm;
+      color:#eadfd3;
+      font-size:15.8px;
+      line-height:1.88;
+    }
+    .poster-mark {
+      min-height:430px;
+      border:1px solid rgba(216,169,74,.36);
+      background:
+        linear-gradient(150deg, rgba(216,74,49,.88) 0 18%, transparent 18% 100%),
+        linear-gradient(35deg, rgba(216,169,74,.22), transparent 36%),
+        #1f1713;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .poster-mark b {
+      color:var(--accent2);
+      font-size:82px;
+      line-height:.86;
+      font-weight:900;
+    }
+    .poster-mark span {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+    .rule {
+      background:#211915;
+      color:var(--ink);
+      border-color:rgba(216,169,74,.30);
+    }
+    .rule span,.summary,.continuity { color:var(--muted); }
+    .chapter {
+      padding:24px 0 28px;
+      border-top:1px solid rgba(216,169,74,.34);
+    }
+    .chapter-num {
+      background:var(--accent);
+      color:#fff7ef;
+    }
+    .body {
+      max-width:790px;
+    }
+        </style>
+</head>
+<body>
+  <script class="contract" type="application/json">{"binding": "draft-skill-contract-v2", "theme": "A23 品牌大片", "carrier_contracts": ["html-semantic-master", "chrome-print-pdf", "native-docx", "semantic-pptx"], "quality_target": {"html": 80, "pdf": 75, "pptx": 70}}</script>
+  <main class="doc" data-theme="A23 品牌大片" data-skill-binding="content-file-theme-adapter-v2">
+    <section class="sheet cover" data-block-id="cover" data-export-role="cover">
+      <div class="cover-visual" aria-hidden="true"><b>04</b><span>RULE CARD<br>问题、动作、观察、失效条件，一次写清。</span></div>
+      <div class="safe cover-grid">
+        <div>
+          <div class="eyebrow">电商运营系列 · 第 11 篇 · A23 品牌大片</div>
+          <h1>电商运营系列·第11篇｜页面改对一次后，规则要写清四件事</h1>
+          <p class="intro">页面改完、咨询少了一些，不代表这件事已经结束。真正危险的时刻，是团队把结论压缩成“这个写法有效”，然后把它搬去别的商品、别的活动、别的话术里。一次改对，只是一条判断的开始。它要变成能复用的规则，至少要写清四件事：解决什么、改了什么、靠什么判断、什么时候失效。</p>
+        </div>
+        
+        <aside class="poster-mark" data-export-role="visual-anchor">
+          <b>04<br>RULES</b>
+          <span>把一次改对，从短暂运气，压缩成下一轮可以调用的页面规则。</span>
+        </aside>
+        
+      </div>
+    </section>
+    <section class="sheet" data-block-id="rule-system" data-export-role="rule-system">
+      <div class="safe">
+        <div class="eyebrow">THE RULE CARD</div>
+        <h2 style="font-size:34px;line-height:1.18;margin-top:18px;">一张页面规则卡，必须写清四件事</h2>
+        <div class="rule-grid"><div class="rule" data-export-role="rule-card"><b>01</b><strong>解决什么</strong><span>把经验从一句有效，落到用户卡点。</span></div>
+<div class="rule" data-export-role="rule-card"><b>02</b><strong>改了什么</strong><span>记录版本差异，让下一次能复现。</span></div>
+<div class="rule" data-export-role="rule-card"><b>03</b><strong>看到什么</strong><span>区分观察、解释和还不能证明的事。</span></div>
+<div class="rule" data-export-role="rule-card"><b>04</b><strong>何时失效</strong><span>写清条件变化和复核触发点。</span></div></div>
+        <p class="continuity">输出层约束：标题与首段成组；规则卡整体保留；正文自然流分页；PPTX 只按完整判断分页，不把一个句子拆成两页。</p>
+      </div>
+    </section>
+    <section class="sheet" data-block-id="article-flow" data-export-role="article-body">
+      <div class="safe">
+        
+            <section class="chapter" data-block-id="s01" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">01</div>
+                <div>
+                  <h2>别把“有效”留成一句没有来历的话</h2>
+                  <p class="summary">运营现场最常见的遗失，不是文件丢了，是判断丢了。某个商品页改过一版，客服追问少了；某段说明换了位置，售后里关于同一件事的误解没有再集中出现。做事的人记得当时为什么改。</p>
+                </div>
+              </div>
+              <div class="body"><p>运营现场最常见的遗失，不是文件丢了，是判断丢了。某个商品页改过一版，客服追问少了；某段说明换了位置，售后里关于同一件事的误解没有再集中出现。做事的人记得当时为什么改，也知道哪些地方没有动。过一段时间，这些细节就会被压缩成一句“之前这样写过，效果不错”。</p>
+<p>这句话几乎不能指导下一次工作。它没说清用户当时卡在哪一步，也没说清改的是标题、顺序、解释方式还是服务承诺。它更没有交代，当时有没有同时改价格、主图、发货安排或客服回复。后来的人把它搬到另一个商品，结果不一样，只能再争一次“到底是不是文案的问题”。</p>
+<p>所谓经验，不是对过去的模糊好感。经验必须能被追问：它处理了哪个问题？为什么当时会这么改？凭什么认为改动起了作用？如果条件变化，谁负责把旧结论拿下来重看？答不上来，它就不是规则，只是一段容易传播的印象。</p>
+<p>很多团队以为沉淀是为了做得更像体系。其实它更现实：避免同一个人、同一类问题、同一轮争论反复出现。商品页最怕的不是信息少，而是每次改版都从“感觉用户没看懂”开始。</p></div>
+            </section>
+            
+            <section class="chapter" data-block-id="s02" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">02</div>
+                <div>
+                  <h2>第一件事：写清它到底在解决哪一个卡点</h2>
+                  <p class="summary">“提升页面表达”不是问题，“优化服务体验”也不是问题。它们范围太大，任何结果都能往里装。规则要从用户的具体动作开始：他在进入商品页后要完成什么判断。</p>
+                </div>
+              </div>
+              <div class="body"><p>“提升页面表达”不是问题，“优化服务体验”也不是问题。它们范围太大，任何结果都能往里装。规则要从用户的具体动作开始：他在进入商品页后要完成什么判断，又在哪个位置停住了。是规格看完仍不知道怎么选，还是付款前不确定自己是否适用；是下单后反复确认发货安排，还是收到货后才发现使用顺序和预期不同。</p>
+<p>同样一句“和想象不一样”，可能来自三个触点。用户看错规格，页面需要补选择条件；用户把一句词理解错了，表达需要删歧义；用户以为服务包含某件事，规则展示和客服回复要统一。把它们都叫作“用户没看懂”，会把商品页、客服和服务流程一起拖进一轮无效修改。</p>
+<p>所以记录的第一行应该是问题句，不是解决方案。比如：“用户在对比规格时反复询问适用范围。”这句话已经限制了对象、场景和动作。后面无论改页面还是话术，都能判断自己有没有偏离原问题。</p>
+<p>这也是一次归因的边界。你不需要在开始时就证明根因，只需要明确这次要验证的假设。把问题写小，改动才可能被看清；问题写得笼统，最后得到的只能是笼统结论。</p></div>
+            </section>
+            
+            <section class="chapter" data-block-id="s03" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">03</div>
+                <div>
+                  <h2>第二件事：把改动写成别人能复现的版本差异</h2>
+                  <p class="summary">页面改版最怕“改了很多”。一张主图换了、标题重写了、参数向前挪了、赠品说明补了、客服快捷回复也更新了，之后咨询发生变化，谁都无法说明是哪一处起了作用。动作可以多。</p>
+                </div>
+              </div>
+              <div class="body"><p>页面改版最怕“改了很多”。一张主图换了、标题重写了、参数向前挪了、赠品说明补了、客服快捷回复也更新了，之后咨询发生变化，谁都无法说明是哪一处起了作用。动作可以多，但一轮验证只能有一个主问题。</p>
+<p>因此，规则里的第二行不是“页面已优化”，而是一个可复核的版本差异：把什么内容，从哪里移到哪里；删掉了什么歧义；增加了什么选择条件；哪些重要元素明确没有动。它应该能让接手的人对照页面版本看出变化，而不是靠当事人解释。</p>
+<p>例如，写“将适用条件和排除条件放在规格信息之前，保留价格、主图和售后承诺不变”，就比“前置关键信息”有用得多。前者能让下一次改版的人识别哪些动作会污染结论；后者只能成为一个人人点头、谁也无法执行的口号。</p>
+<p>不要为了显得专业，把记录写成一页复杂表格。用一句完整的动作描述即可。关键在于动词和对象必须具体：提前、删除、合并、替换、补充、分开；规格、适用条件、使用顺序、发货时间、售后边界。没有对象的“优化”，一律不进入规则。</p></div>
+            </section>
+            
+            <section class="chapter" data-block-id="s04" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">04</div>
+                <div>
+                  <h2>第三件事：把观察和解释分开，别让猜测冒充结论</h2>
+                  <p class="summary">改完以后，最容易发生的误判，是看到一个变化就立刻解释它。咨询少了，于是认定页面清楚了；售后少了，于是认定用户理解了；内容互动变了。</p>
+                </div>
+              </div>
+              <div class="body"><p>改完以后，最容易发生的误判，是看到一个变化就立刻解释它。咨询少了，于是认定页面清楚了；售后少了，于是认定用户理解了；内容互动变了，于是认定某个表达更好。现实通常没有这么干净。活动、库存、价格、用户来源、客服当班方式，都会让同一类记录发生波动。</p>
+<p>一条成熟规则必须把“看到什么”和“你认为为什么”分开。看到的是：某类问题原话是否还出现、出现在哪个环节、页面版本切换后是否有新的误解。解释是：这可能与信息位置、措辞、服务边界或其他变化有关。下一轮测试则是：在不同时改动其他关键触点的前提下，准备验证哪一处。</p>
+<p>这不是文字游戏。把三层分开，团队才不会把一个暂时的波动当成长期规律。内容分发的复盘方法也强调，每轮只优先测试一个变量，并把已观察内容、可能原因和下一轮动作区分开。页面运营同样适用。</p>
+<p>如果目前没有咨询标签、版本台账或完整售后分类，也不必等系统建好再记录。从这次开始，留下改版日期、改动位置和反复出现的问题原话即可。记录很粗也没关系；真正会让判断失效的，是完全没有可回看的线索。</p></div>
+            </section>
+            
+            <section class="chapter" data-block-id="s05" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">05</div>
+                <div>
+                  <h2>第四件事：把使用条件写出来，旧规则才不会反过来伤人</h2>
+                  <p class="summary">规则最容易被误用的地方，不是写错，而是用得太久。一个表达在旧规格、旧价格、旧服务承诺下解决了问题，不等于它换到新 SKU、换到促销页、换到另一类用户时仍然成立。页面文字看起来相同。</p>
+                </div>
+              </div>
+              <div class="body"><p>规则最容易被误用的地方，不是写错，而是用得太久。一个表达在旧规格、旧价格、旧服务承诺下解决了问题，不等于它换到新 SKU、换到促销页、换到另一类用户时仍然成立。页面文字看起来相同，用户要完成的判断可能已经变了。</p>
+<p>所以，规则后面必须有一句使用条件。它不需要写成免责声明，只要把范围说清：这条结论对应什么商品版本、什么问题类型、什么观察阶段；出现哪些变化时需要复核。例如，规格变化、服务边界变化、页面结构重排、用户原话开始指向新的疑问，都是重新打开这条规则的理由。</p>
+<p>“适用范围”会迫使团队承认一个事实：运营判断不是永久真理。它只是在一组已知条件下，暂时比别的处理方式更有解释力。把这个前提写出来，反而让规则更强，因为它知道自己什么时候不该被调用。</p>
+<p>这一步有成本。上新快、活动多的店铺会觉得每次都记条件很慢。但不记条件的代价更高：旧页面逻辑被机械复制，新问题又被当成“用户不理解”，团队重新修改、重新争论、重新丢掉过程。</p></div>
+            </section>
+            
+            <section class="chapter" data-block-id="s06" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">06</div>
+                <div>
+                  <h2>把四件事做成一张最小规则卡，下一次才能直接调用</h2>
+                  <p class="summary">规则不必躺在一份没人打开的长文档里。它应该挂在下一次会发生改动的地方：商品页改版清单、客服话术复核表、内容脚本审查表，或者一个按商品和问题类型检索的简单目录。目的不是堆知识。</p>
+                </div>
+              </div>
+              <div class="body"><p>规则不必躺在一份没人打开的长文档里。它应该挂在下一次会发生改动的地方：商品页改版清单、客服话术复核表、内容脚本审查表，或者一个按商品和问题类型检索的简单目录。目的不是堆知识，而是让准备改动的人在动手前看见已有判断。</p>
+<p>一张最小规则卡只要四行：第一行，用户问题或原话类型；第二行，已完成的具体改动；第三行，观察到什么、还不能说明什么；第四行，适用条件和下一次复核触发点。四行写不清，就说明这次验证还没有形成可复用结论。</p>
+<p>不要只沉淀“成功案例”。没有解决问题的改动同样要留下。它告诉后来的人：在什么条件下，这个方向没有提供足够解释力。无效记录不是失败档案，而是下一轮少走弯路的边界。唯一不能留下的，是把“没看到明显变化”硬写成“这个方法无效”。</p>
+<p>页面规则的价值，不在于让团队记住更多句子，而在于减少不必要的猜测。下一次有人说“这里用户又看不懂了”，别急着重写整页。先拿出已有规则卡：这次的问题是不是同一个？条件有没有变？旧动作还能不能复用？如果答案是不能，就从新的问题句开始；如果答案是能，直接调用，不再从零讨论。</p></div>
+            </section>
+            
+            <section class="chapter" data-block-id="s07" data-export-role="section">
+              <div class="chapter-head">
+                <div class="chapter-num">07</div>
+                <div>
+                  <h2>结尾：下一次改版前，先问四个问题</h2>
+                  <p class="summary">第 11 篇到这里，真正要留下的不是一套格式，而是一个工作习惯。每次准备把“这次改对了”写进经验库之前。</p>
+                </div>
+              </div>
+              <div class="body"><p>第 11 篇到这里，真正要留下的不是一套格式，而是一个工作习惯。每次准备把“这次改对了”写进经验库之前，先问四个问题：它解决了什么卡点？具体改了什么？我实际看到了什么？什么变化出现后必须重新验证？</p>
+<p>这四个问题会让记录变慢一点，却会让下一次改版快很多。因为团队不再围着“我记得以前这样做过”打转，而是能找到当时的条件、动作和证据。页面改对一次，才不会只是一场短暂的运气。</p></div>
+            </section>
+            
+        <p class="deck-note">PAISHU DESIGN · HTML 是语义母版，PDF 从本页打印，DOCX/PPTX 使用原生结构重建，不从网页截图。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

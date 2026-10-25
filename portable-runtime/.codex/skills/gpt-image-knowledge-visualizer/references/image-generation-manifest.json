@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-knowledge-visualizer",
+  "owner": "gpt-image-knowledge-visualizer",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["annotated-reference-visual", "concept-explainer-visual", "fpv-camera-path-overlay", "knowledge-illustration", "knowledge-visualization", "low-text-infographic", "process-visualization", "reference-image-annotation-edit"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-surface",
+    "softwareAgent": {"name": "ChatGPT", "version": "gpt-image"},
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["research", "fact approval", "dense exact-layout chart", "editable publishing layout", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "knowledge-visual-v1",
+    "required_checks": ["fact ledger", "semantic mapping", "label accuracy", "visual hierarchy", "annotation placement", "accessibility", "reference preservation", "camera path completeness"],
+    "exact_glyph_qa": true
+  }
+}

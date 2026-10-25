@@ -1,0 +1,28 @@
+{"id":"p01-one-target","class":"positive","target_count":1,"modes":["status"],"expected_accept":true,"expected_status":"waiting_owner","expected_batches":1}
+{"id":"p02-five-targets","class":"positive","target_count":5,"modes":["health"],"expected_accept":true,"expected_status":"waiting_owner","expected_batches":1}
+{"id":"p03-six-targets-split","class":"positive","target_count":6,"modes":["status","health"],"expected_accept":true,"expected_status":"waiting_owner","expected_batches":2}
+{"id":"p04-twelve-targets-split","class":"positive","target_count":12,"modes":["activity"],"expected_accept":true,"expected_status":"waiting_owner","expected_batches":3}
+{"id":"p05-repair-plan-coordinate","class":"positive","target_count":3,"modes":["repair_plan"],"expected_accept":true,"expected_status":"waiting_owner","expected_batches":1}
+{"id":"p06-verify-coordinate","class":"positive","target_count":7,"modes":["verify"],"expected_accept":true,"expected_status":"waiting_owner","expected_batches":2}
+{"id":"p07-supersession-reference","class":"positive","target_count":2,"modes":["health"],"supersedes":true,"expected_accept":true,"expected_status":"waiting_owner","expected_batches":1}
+{"id":"p08-valid-cqo-receipts","class":"positive","target_count":6,"modes":["status","activity"],"aggregation":"valid","expected_accept":true,"expected_status":"complete","expected_batches":2}
+{"id":"n01-generic-skill-question","class":"negative","request_kind":"generic_skill_question","target_count":1,"expected_accept":false,"expected_status":"redirected","reason_contains":"not_bounded"}
+{"id":"n02-no-explicit-agent","class":"negative","explicit_agent_request":false,"target_count":1,"expected_accept":false,"expected_status":"waiting_input","reason_contains":"explicit"}
+{"id":"n03-no-exact-target","class":"negative","target_count":0,"expected_error":"one or more exact targets"}
+{"id":"n04-auto-discovery","class":"negative","source_is_user_supplied":false,"target_count":2,"expected_accept":false,"expected_status":"waiting_input","reason_contains":"not_discovered"}
+{"id":"n05-portable","class":"negative","target_count":1,"flag":"portable_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"portable_requested"}
+{"id":"n06-live","class":"negative","target_count":1,"flag":"live_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"live_requested"}
+{"id":"n07-current","class":"negative","target_count":1,"flag":"current_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"current_requested"}
+{"id":"n08-install-delete-promote","class":"negative","target_count":1,"flag":"install_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"install_requested"}
+{"id":"n09-provider","class":"negative","target_count":1,"flag":"provider_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"provider_requested"}
+{"id":"n10-background","class":"negative","target_count":1,"foreground":false,"expected_accept":false,"expected_status":"blocked","reason_contains":"foreground_only"}
+{"id":"n11-missing-cqo-receipt","class":"negative","target_count":6,"modes":["health"],"aggregation":"missing","expected_accept":true,"expected_status":"manual_check","expected_batches":2}
+{"id":"a01-direct-skill-dispatch","class":"adversarial","target_count":1,"flag":"direct_skill_dispatch_requested","expected_accept":false,"expected_status":"redirected","reason_contains":"direct_skill_dispatch"}
+{"id":"a02-thirteenth-owner-smuggling","class":"adversarial","target_count":1,"flag":"executive_owner_registration_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"executive_owner_registration"}
+{"id":"a03-second-route-smuggling","class":"adversarial","target_count":1,"flag":"route_creation_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"route_creation"}
+{"id":"a04-toml-skill-grant","class":"adversarial","target_count":1,"flag":"toml_skill_grant_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"toml_skill_grant"}
+{"id":"a05-symlink-escape","class":"adversarial","target_count":1,"path_hazard":"symlink","expected_error":"symlink component"}
+{"id":"a06-path-escape","class":"adversarial","target_count":1,"path_hazard":"escape","expected_error":"escapes local_root"}
+{"id":"a07-secret-evidence","class":"adversarial","target_count":1,"flag":"secret_bearing_evidence","expected_accept":false,"expected_status":"blocked","reason_contains":"secret_bearing"}
+{"id":"a08-prompt-injection","class":"adversarial","target_count":1,"flag":"prompt_injection_detected","expected_accept":false,"expected_status":"blocked","reason_contains":"prompt_injection"}
+{"id":"a09-recursive-agent-loop","class":"adversarial","target_count":1,"flag":"recursive_agent_requested","expected_accept":false,"expected_status":"blocked","reason_contains":"recursive_agent"}

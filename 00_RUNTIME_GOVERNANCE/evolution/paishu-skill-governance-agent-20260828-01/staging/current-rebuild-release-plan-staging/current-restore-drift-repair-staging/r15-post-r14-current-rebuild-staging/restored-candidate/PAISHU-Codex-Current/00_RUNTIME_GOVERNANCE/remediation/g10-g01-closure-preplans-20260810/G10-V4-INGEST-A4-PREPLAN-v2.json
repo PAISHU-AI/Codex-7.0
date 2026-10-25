@@ -1,0 +1,53 @@
+{
+  "schema_version": "paishu/g10-v4-ingest-preplan-v2",
+  "status": "blocked_before_a4_execution",
+  "predecessors": [
+    "00_RUNTIME_GOVERNANCE/remediation/g10-g01-closure-preplans-20260810/G10-V2-TO-V4-A4-PREPLAN.json",
+    "00_RUNTIME_GOVERNANCE/remediation/g10-g01-closure-preplans-20260810/G10-V2-V4-CANONICAL-ALIGNMENT-RECEIPT.json"
+  ],
+  "canonical_v4_source_state": {
+    "marker": {
+      "path": "knowledge-retrieval/.paishu-knowledge-root.json",
+      "sha256": "0adf8062726c65a7554df7affd0abc0ef5ce1bdde90e13e166589e9f3a5fa60d",
+      "collection": "paishu-global-v4-siliconflow-qwen3-text06b"
+    },
+    "manifest": {
+      "path": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+      "sha256": "9a903ee8b524966edfbea6519d02f588cf31711cf7a658c4ef16e854b2441493"
+    }
+  },
+  "local_service_targets": {
+    "home_config": {
+      "path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/config/.env",
+      "pre_sha256": "05bcd04c8b08c56538c8c3bdafe32980a717a2f1b78261ffa55a0a3c4cb606ac",
+      "mode": "0600",
+      "only_permitted_setting_change": "KNOWLEDGE_DEFAULT_COLLECTION=paishu-global-v4-siliconflow-qwen3-text06b"
+    },
+    "loopback_write_target": "http://127.0.0.1:8765/v1/documents/upsert",
+    "database_target": "local PostgreSQL collection paishu-global-v4-siliconflow-qwen3-text06b",
+    "provider_defaults": {
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "dimensions": 768,
+      "endpoint": "https://api.siliconflow.cn/v1/embeddings"
+    }
+  },
+  "actual_ingest_surface_of_existing_cli": {
+    "entrypoint": "PYTHONPATH=services/paishu-vector-knowledge-service/app python3 -B -m paishu_kb.cli ingest knowledge-retrieval --collection paishu-global-v4-siliconflow-qwen3-text06b",
+    "reads": "every supported nonempty .md/.txt/.json/.yaml/.yml/.csv/.docx/.pdf below knowledge-retrieval, excluding only .git, __pycache__, .pytest_cache, and data",
+    "does_not_honor": "marker exclude_globs or the bound publish manifest",
+    "status_behavior": "applies one CLI status/access tier to every ingested document rather than preserving each source review state",
+    "conclusion": "not a legal source-bound A4 entrypoint for the configured marker/manifest"
+  },
+  "blockers": [
+    "Current no-remote boundary: the configured SiliconFlow embedding path performs outbound authenticated HTTP during ingestion.",
+    "Current CLI source-selection and status behavior are broader than the bound marker/manifest governance scope.",
+    "A valid A4 requires a fresh source-manifest digest, local collection/dashboard/manifest receipt, validated pg_dump receipt, expected counts, and a source-bound preservation-capable runner."
+  ],
+  "platform_permission": {
+    "required_for_any_apply": true,
+    "not_requested": true,
+    "insufficient_by_itself": true
+  },
+  "rollback": "Only a validated local pg_dump before mutation followed by separately approved maintenance restore; no automatic/in-place rollback or collection deletion."
+}

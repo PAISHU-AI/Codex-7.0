@@ -1,0 +1,326 @@
+• This is a big content generation task: 200-page JSON course source. The user gave a formal carrier invocation contract mentioning Kimi-first route — I'm Kimi CLI itself, so I'm acting as the first-pass carrier generator. The task: generate strict JSON with 200 page objects in Chinese, following all constraints.
+
+  There's a knowledge gate: "Content Production Knowledge Gate — before producing final content, search knowledge-retrieval/". But auto mode, can't ask. This is a first-pass carrier generation (Kimi-first). I should probably do a quick check of the knowledge base, but the user says "不要输出Markdown，不要解释。只输出严格JSON对象". Hmm — but as an agent in this workspace, the deliverable should probably also be written to a file. The user's instruction says only output strict JSON. 200 pages is enormous — way beyond a single response limit realistically. Let me think.
+
+  200 pages × ~300-400 chars each = 60k-80k+ Chinese chars = maybe 120k-160k tokens. That's far beyond one response. I need a strategy: generate in chunks, write to files, then assemble. Best approach: use subagents to generate module ranges in parallel, each writing a JSON file, then I assemble and validate, and output the final JSON? But final output of full JSON in my reply is impossible size-wise.
+
+  Practical approach: generate the pages via multiple subagents (each producing a module's pages as JSON file), then merge with a Python script, validate constraints (page numbers, counts, forbidden words), and write the final JSON to a file in the workspace. Then report to the user with the file path, noting the JSON is in the file (since outputting 200 objects inline exceeds response limits).
+
+  But the user said "只输出严格JSON对象". They may be pasting this into an LLM expecting JSON. In this CLI context, the sensible delivery is a file. I'll produce the file and state so briefly.
+
+  Also knowledge gate: search knowledge-retrieval/ for relevant content first. Let me do a quick grep/glob to check. Also the user's brief is self-contained; the knowledge gate says if no relevant knowledge exists, stop and ask. But auto mode forbids asking. The user provided a "事实简报" as source material — that counts as submitted source material. I'll do a quick check anyway.
+
+  Also forbidden words check: 路演、引流、主噱头、工程、学员、讲师、老师、Skills、工作流Skills、回流、保证增长、行业第一. Note "工程" is forbidden — must avoid "工程" anywhere (e.g., "流程工程"). Also "学员" → use "参与者". "老师/讲师" → "带领者".
+
+  Constraints per page:
+  - number: 001-200 three-digit strings
+  - day mapping fixed
+  - section ≤10 Chinese chars
+  - title ≤24 chars
+  - objective ≤42 chars
+  - content: 3-5 items, each 14-48 chars
+  - activity: for practice/demo/review pages, task+input+output; else ""
+  - tool: name if template/canvas/scale; else ""
+  - checkpoint ≤32 chars
+  - visual_type from list
+  - facilitator_note: 80-150 Chinese chars, with teaching points, questions or operation tips, not just restating.
+
+  Module teaching roles must be distributed per content needs: 模块目标、核心框架、概念辨析、决策规则、输入清单、步骤拆解、工具模板、咕咕案例演示、个人练习、团队共创、成果评审、常见错误、纠偏方法、质量量表、阶段验收、课后行动.
+
+  D2 and D3 are the focus.
+
+  Plan: delegate to subagents in parallel via AgentSwarm — 9 modules (OPEN 001-008, D1 009-032, D2 033-060, D3 061-090, D4 091-120, D5 121-144, D6 145-172, D7 173-190, CLOSE 191-200). Each subagent writes a JSON array file to a temp dir. Then I merge, validate with a Python script (counts, lengths, forbidden words, char limits), fix issues, output final JSON file.
+
+  Char-length validation: Chinese chars count — I'll validate with Python counting characters.
+
+  Where to put output? There's a pattern of automation-output-YYYYMMDD dirs and output/. Today's date 2026-08-05. automation-output-20260805 exists already. This is a course content source, more like a deliverable. I could put working files in output/course-ai-assetization-20260805/ and final JSON there. Or follow the knowledge gate... The task is content production; final deliverable path: I'll create `output/course-ai-content-assetization-20260805/` with the final JSON.
+
+  Wait — the AGENTS.md mentions knowledge gate: read related local knowledge first. Quick check: grep knowledge-retrieval for 咕咕/短剧/AI语音键盘. Probably nothing. I'll do a quick search myself before delegating.
+
+  Subagent prompts must be fully self-contained with all constraints. Each subagent generates its page range as a JSON array and writes to a file. Then validation.
+
+  Concern: subagent output quality/length compliance. I'll write a validator script and re-run fixes myself or via resume.
+
+  Let me set up:
+
+  1. Quick knowledge check (Grep in knowledge-retrieval for 咕咕 / 语音键盘 / 短剧).
+  2. Create working dir.
+  3. AgentSwarm with 9 items (module specs).
+  4. Validate with python script; fix.
+  5. Merge into final JSON object with course wrapper.
+  6. Report path.
+
+  For char counting: "不超过24个汉字" — count all characters (including punctuation?) Ambiguous; I'll count length of string in characters, lenient: enforce limits as len(s) <= limit + small tolerance? Better to instruct subagents strictly and validate with len() in Python, treating each char as one. Chinese punctuation counts as chars too. I'll validate title ≤24, objective ≤42, checkpoint ≤32, section ≤10, content items 14-48, facilitator_note 80-150. If violations, fix programmatically? Can't auto-truncate meaningfully — truncate is fine-ish but ugly. Better: report violations and have subagents fix, or I fix via edits. Could be many. Alternative: instruct carefully, validate, then run a fix pass subagent with the violation list.
+
+  Let me start. First knowledge check + mkdir.
+
+  Agent swarm prompt template with {{item}} being module spec. The prompts will be long; template shared. Items like:
+  "OPEN|001-008|开篇..." Each subagent prompt: role, constraints, page range, module-specific requirements, output file path.
+
+  Module-specific content requirements to embed per module — I can put the specific guidance in the item string.
+
+  Item format: `<range>|<day>|<count>|<module name>|<specific requirements>|<output file>`. The template parses it.
+
+  Actually simpler: pass full per-module instruction in item.
+
+  Let me draft the template prompt:
+
+  ---
+  你正在为企业内训课程《企业AI内容资产化转型｜7天方法论与实战》生成JSON页面源。背景：7天面对面共创+83天线上协作，30万元企业服务；核心主线企业IP/品牌/产品短剧化；贯穿案例"咕咕AI语音键盘"（没有实体键盘的语音输入产品），案例数据只能标"示例"，不得虚构业绩。禁止企业诊断教学（诊断只是开篇已完成的输入）。
+
+  你的任务：生成第 {{item}} ...
+
+  Hmm, {{item}} contains module spec. I'll write the template with full constraints and let item carry: range, day, module title, page allocation of teaching roles, module-specific coverage requirements, output file.
+
+  Shared constraints in template:
+  - Output: a JSON array of N page objects, written to file <path>. Also must be valid JSON (UTF-8, no trailing commas, no markdown fences in the file).
+  - Each object fields: number(三位数字符串), day, section(≤10汉字), title(≤24字), objective(≤42字), content(3-5条，每条14-48字，含可操作信息), activity(练习/演示/评审页写清任务输入输出，否则""), tool(模板/画布/量表名，否则""), checkpoint(≤32字), visual_type(枚举), facilitator_note(80-150字，含讲解重点与提问/操作提示，不复述页面).
+  - visual_type enum: section framework steps canvas template example practice review checklist matrix timeline asset workflow scorecard recap.
+  - Forbidden words anywhere: 路演、引流、主噱头、工程、学员、讲师、老师、Skills、回流、保证增长、行业第一. Use 参与者/企业团队/带领者/企业AI流程助手/知识更新闭环.
+  - No markdown, JSON only in file.
+  - Each page one teaching action, progressive sequence.
+  - Teaching roles to distribute (each module): 模块目标、核心框架、概念辨析、决策规则、输入清单、步骤拆解、工具模板、咕咕案例演示、个人练习、团队共创、成果评审、常见错误、纠偏方法、质量量表、阶段验收、课后行动 — distribute per content need, not mechanically repeated template sentences.
+
+  Careful: "工程" forbidden — also avoid "内容工程化"? Yes avoid. Also careful about "Skills" — avoid. Note: forbidden even in facilitator_note.
+
+  Also activity for pages that are practice/demo/review: write task, input, output clearly.
+
+  Then after files written, I run validator. Then fix pass. Then merge.
+
+  Output location: final `output/course-ai-assetization-7day-20260805/course_source.json`? There's also generated-deliverables/. I'll use `output/course-ai-assetization-20260805/`. Working chunk files in same dir `chunks/`.
+
+  Also post-delivery closeout script per AGENTS.md — "after each completed project delivery, run closeout unless user asks not to". That's a bash script staging memory proposal. Hmm, that adds overhead; AGENTS says run it. It's a project rule. I could run it at the end. It's `scripts/post_delivery_closeout.sh`. I'll do it at the end if all succeeds. Actually the rule says "After each completed project delivery, run the closeout workflow unless the user explicitly asks not to". OK, I'll run it.
+
+  Also Obsidian auto-write hook: "before finalizing content-generation tasks... write cleaned Markdown notes into PAISHU Knowledge Base/.../Codex自动写入/" when the task requires the personal Obsidian memory hook. "when the task requires" — ambiguous; docs/operations/obsidian-auto-write.md says read before finalizing content-generation tasks. To keep scope reasonable, I could write one note. Let me focus on the main deliverable first; closeout + obsidian note at end if time permits. These are governance gates per AGENTS ("Keep the startup user-skill read and post-delivery closeout as intentional active hooks"). I'll do closeout at least.
+
+  Now the 200 pages distribution per module with teaching roles. Let me sketch allocations to put in items:
+
+  OPEN (001-008, day=OPEN): 001 课程总览/开篇（诊断结论作为已完成输入）, 002 课程地图， 003 7天节奏总览， 004 交付物清单， 005 协作规则， 006 诊断结论转课程输入方法（只讲如何读取结论，不教诊断）, 007 咕咕案例引入， 008 目标确认与验收预览.
+
+  D1 (009-032, 24页）: 模块目标， 核心框架（内容资产化总框架）, 概念辨析（内容vs内容资产）, 决策规则（什么内容值得资产化）, 输入清单， 步骤拆解（多页）, 工具模板（资产盘点表/资产卡）, 咕咕案例演示， 个人练习， 团队共创， 成果评审， 常见错误， 纠偏方法， 质量量表， 阶段验收， 课后行动 + 递进填充.
+
+  I'll let each subagent design the exact per-page sequence within the count, requiring all 16 roles present and progressive. Give page-count guidance.
+
+  Module-specific coverage:
+  - D2: 经营命题提取、受众矛盾、品牌角色、产品证据、人物弧光 (persona arc may be D3?) The short-drama list spans D2+D3: 经营命题提取、受众矛盾、品牌角色、产品证据 → D2 （定位）; 人物弧光、冲突强度、场景选择、三段式与连续剧结构、钩子、反转、产品植入、行动设计、分集规划、脚本表、分镜决策、拍摄清单、复盘改写 → D3. D2 also: IP/品牌/产品定位方法.
+  - D4: 企业Agent与十二类知识库 — must cover 12 knowledge base types. The knowledge-retrieval folder has 01_FAQ 02_SOP 03_PEOPLE 04_PRODUCTS 05_CASES 06_RESEARCH 07_POLICIES 08_TECH_INTERFACES... but I shouldn't assume. The twelve types: I need to define: 常见问答（FAQ)、标准流程（SOP)、人物与组织、产品、案例、研究、政策合规、技术接口、品牌表达、客户反馈、渠道分发、数据复盘 — invent reasonable 12. Subagent can define them but must be consistent with D7 knowledge update. I'll specify the 12 in the item to keep consistency across modules.
+  - D5: SOP拆解、验收规则、流程助手.
+  - D6: 视觉资产 （真人IP一男一女写实资产组、产品资产、显性道具、神秘道具）, 内容分发， 差评转化、好评增长、售后转化.
+  - D7: 数据复盘连接知识更新闭环， 综合项目实战与验收.
+  - CLOSE 191-200: 综合结业项目、83天线上协作计划、最终验收.
+
+  Define 12 knowledge bases: 1 产品与参数 2 常见问答 3 标准作业流程 4 品牌与表达 5 人物与组织 6 客户案例 7 市场研究 8 政策与合规 9 技术接口 10 客户反馈与评价 11 渠道与分发 12 数据与复盘. Good.
+
+  Case: 咕咕 AI语音键盘 — no physical keyboard; voice input. Visual assets: 一男一女真人IP写实资产组、产品资产、显性道具、神秘道具.
+
+  Now, per-module page counts: OPEN 8, D1 24, D2 28, D3 30, D4 30, D5 24, D6 28, D7 18, CLOSE 10.
+
+  facilitator_note 80-150 chars each — that's the heavy field.
+
+  Estimated per page ~350-450 chars → 200 pages ≈ 80KB JSON. Fine as file.
+
+  Validation script: check count=200, numbers sequential, day mapping, field lengths, content item count/lengths, forbidden words, visual_type in enum, facilitator_note length. Report violations per page; then I dispatch fixes (maybe resume the same subagent or fix manually with Edit for few).
+
+  Let me now do: knowledge check greps + mkdir in parallel.
+
+  Then AgentSwarm with 9 items. Each item string must be self-contained-ish; template carries shared rules.
+
+  Template draft (long). Item: e.g.
+  "001-008|OPEN|开篇模块|8页|输出到 output/course-ai-assetization-20260805/chunks/open.json|模块要求：001课程总览（90天结构、30万闭环服务边界，诊断已完成仅作输入）；002课程地图；003七天节奏；004交付物清单；005协作规则（参与者/企业团队/带领者角色）；006诊断结论转化为课程输入的读取方法（禁止教诊断方法本身）；007咕咕案例引入（AI语音键盘无实体键盘）；008学习目标确认与全程验收预览"
+
+  Note: forbidden word check — "工程" appears in... "内容工程化" avoid. Template must warn about tricky ones: 避免"工程"（含"工程化")、"学员"、"讲师"、"老师"、"引流"、"路演"、"回流"、"Skills"、"主噱头"、"保证增长"、"行业第一".
+
+  Also caution: JSON strings with Chinese quotes fine; ensure escaping.
+
+  Also tell subagents: write file with Write tool, JSON array only, then validate own lengths roughly before finishing (e.g., run a quick python check — I can give them the validator script path; better: I write validator script first, and tell each subagent to run it on their file and fix until clean). That offloads fixing. Good: I'll write `chunks/validate_chunk.py` taking file + expected range/day, printing violations. Each subagent runs it until zero violations. Then my final merge + full validation.
+
+  Validator checks per file: array length, numbers match expected range, day value, section ≤10, title ≤24, objective ≤42, content 3-5 items each 14-48, activity non-empty iff visual_type in {practice, example, review} (approximately — 演示=example/demo, 评审=review), checkpoint ≤32, visual_type in enum, facilitator_note 80-150, forbidden substrings anywhere (case-insensitive for Skills).
+
+  Character counting: len() of Python string = code points; Chinese punctuation counts. Limits given in 汉字 but I'll count all chars — stricter, fine. Actually title ≤24 chars including punctuation could cause violations; instruct subagents accordingly ("字符数含标点").
+
+  Hmm, but "14到48个汉字" for content items — again count chars. OK.
+
+  Let me write the validator now, create dirs, do knowledge check.
+
+  Knowledge check: Grep "咕咕" in knowledge-retrieval and workspace? Quick grep in knowledge-retrieval for 咕咕|语音键盘|短剧. Do it.
+
+  Then swarm. Subagent type: coder (needs Write + Bash).
+
+  One more consideration: AgentSwarm items must produce distinct prompts — yes.
+
+  Also each subagent must not include forbidden words — validator enforces.
+
+  Time: 9 subagents × generating 8-30 pages each — the 30-page ones are big (~15KB JSON each). Feasible.
+
+  Final assembly: python script merges chunks in order into {"course":{...}} and validates all 200, writes final JSON. Also maybe pretty-printed (ensure_ascii=False, indent=2).
+
+  Let me write the plan to user briefly, then act.
+
+  First message sentence + parallel calls: Grep knowledge check ×2, Bash mkdir + write validator (Write tool). Validator via Write tool.
+
+  Validator script:
+
+  ```python
+  import json, sys, re
+
+  path = sys.argv[1]
+  start = int(sys.argv[2]); end = int(sys.argv[3]); day = sys.argv[4]
+
+  FORBIDDEN = ["路演","引流","主噱头","工程","学员","讲师","老师","回流","保证增长","行业第一"]
+  VT = {"section","framework","steps","canvas","template","example","practice","review","checklist","matrix","timeline","asset","workflow","scorecard","recap"}
+  ACT_VT = {"practice","example","review"}
+
+  data = json.load(open(path, encoding="utf-8"))
+  errs = []
+  if len(data) != end-start+1: errs.append(f"page count {len(data)} != {end-start+1}")
+  for i, p in enumerate(data):
+      n = start + i
+      num = f"{n:03d}"
+      tag = f"page {num}"
+      if p.get("number") != num: errs.append(f"{tag}: number={p.get('number')}")
+      if p.get("day") != day: errs.append(f"{tag}: day={p.get('day')}")
+      s = p.get("section",""); 
+      if not (1 <= len(s) <= 10): errs.append(f"{tag}: section len {len(s)}")
+      t = p.get("title","")
+      if not (1 <= len(t) <= 24): errs.append(f"{tag}: title len {len(t)}")
+      o = p.get("objective","")
+      if not (1 <= len(o) <= 42): errs.append(f"{tag}: objective len {len(o)}")
+      c = p.get("content",[])
+      if not (3 <= len(c) <= 5): errs.append(f"{tag}: content count {len(c)}")
+      for j, item in enumerate(c):
+          if not (14 <= len(item) <= 48): errs.append(f"{tag}: content[{j}] len {len(item)}")
+      vt = p.get("visual_type","")
+      if vt not in VT: errs.append(f"{tag}: visual_type {vt}")
+      act = p.get("activity","")
+      if vt in ACT_VT and not act: errs.append(f"{tag}: activity empty for {vt}")
+      if vt not in ACT_VT and act: errs.append(f"{tag}: activity should be empty for {vt}")
+      cp = p.get("checkpoint","")
+      if not (1 <= len(cp) <= 32): errs.append(f"{tag}: checkpoint len {len(cp)}")
+      fn = p.get("facilitator_note","")
+      if not (80 <= len(fn) <= 150): errs.append(f"{tag}: facilitator_note len {len(fn)}")
+      # tool: may be empty or name; check it's a string
+      if not isinstance(p.get("tool",""), str): errs.append(f"{tag}: tool not str")
+      blob = json.dumps(p, ensure_ascii=False)
+      for w in FORBIDDEN:
+          if w in blob: errs.append(f"{tag}: forbidden word {w}")
+      if re.search("skills", blob, re.I): errs.append(f"{tag}: forbidden 'Skills'")
+
+  print("\n".join(errs) if errs else "OK")
+  sys.exit(1 if errs else 0)
+  ```
+
+  Note: visual_type "example" used for 演示 pages — activity required. But 案例演示 pages: yes require activity. What about pages that are 演示 but visual_type=workflow? Tell subagents: for any 练习/演示/评审 page use visual_type practice/example/review respectively so activity rule holds. Simplify: rule as above.
+
+  Also "不得虚构业绩，案例数据标'示例'": instruct that any numbers in 咕咕 case must be marked 示例.
+
+  Merge script later.
+
+  Now per-item specs. Compose carefully. Item string format: I'll use "§" separated? Just prose. Template: "生成第{{item}}". Item contains everything specific.
+
+  Let me define items:
+
+  1. OPEN: range 001-008, day OPEN, file open.json, 8 pages, spec as above. Teaching roles required? The 16 roles apply to D1-D7 modules ("每个D1-D7模块"), so OPEN/CLOSE exempt but still progressive.
+
+  2. D1 009-032 (24页）: 企业AI内容资产化操作方法. Must include all 16 roles distributed: 模块目标（009)、核心框架、概念辨析（内容vs资产vs资产化）、决策规则（资产化筛选标准）、输入清单、步骤拆解（盘点→分级→结构化→入库→调用）、工具模板（内容资产盘点表、资产卡）、咕咕案例演示、个人练习、团队共创、成果评审、常见错误、纠偏方法、质量量表、阶段验收、课后行动. D2/D3重心 but D1 still完整.
+
+  3. D2 033-060 (28页）: 短剧化定位： 经营命题提取、受众矛盾、品牌角色（角色定位）、产品证据、定位画布、咕咕定位演示、练习共创评审等. Cover: 经营命题提取、受众矛盾分析、品牌角色设定、产品证据梳理、IP定位（一男一女真人IP方向）、品牌定位、产品定位、定位决策规则.
+
+  4. D3 061-090 (30页）: 脚本实战： 人物弧光、冲突强度、场景选择、三段式与连续剧结构、钩子、反转、产品植入、行动设计、分集规划、脚本表、分镜决策、拍摄清单、复盘改写 + 16 roles.
+
+  5. D4 091-120 (30页）: 企业Agent + 十二类知识库 (list the 12). Each type gets coverage （讲解+建库要点）, Agent角色边界， 知识库入库标准， 咕咕演示， 练习共创评审， 验收.
+
+  6. D5 121-144 (24页）: SOP→企业AI流程助手： SOP拆解方法（步骤、判断点、输入输出、异常分支）、助手搭建、验收规则（试运行通过率等）, 咕咕案例（如售后响应SOP), roles.
+
+  7. D6 145-172 (28页）: 视觉资产（真人IP一男一女写实资产组、产品资产、显性道具、神秘道具）、内容分发（渠道矩阵、发布节奏）、差评转化、好评增长、售后转化 + roles. Avoid 引流/回流.
+
+  8. D7 173-190 (18页）: 数据复盘连接知识更新闭环、复盘指标、复盘会把结论写回知识库、综合项目实战、验收.
+
+  9. CLOSE 191-200 (10页）: 综合结业项目说明与路演—no! 路演 forbidden. 结业项目展示→"成果陈述". Pages: 结业项目任务书、项目共创、成果陈述与评审、83天线上协作计划（节奏、辅导、纠偏、验收节点）、最终验收标准、结业.
+
+  Now write the template. Must include: role, course background, case, output contract (fields+limits), forbidden words, validator usage, teaching-role requirement (for D modules), progressive design, no markdown, JSON array only in file.
+
+  Template length big but fine (prompt cap? AgentSwarm prompt no stated cap).
+
+  Working dir path contains spaces: "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/..." — tell subagents to quote paths. Use relative paths from cwd; subagents run in same cwd presumably. I'll give relative path `output/course-ai-assetization-20260805/chunks/xx.json` and note cwd has spaces so quote when using shell.
+
+  Let me proceed: first step — quick knowledge gate check + setup.
+
+• Knowledge base has some related material but no 咕咕 case specifics — the user's 事实简报 is the source material. Proceed. Write validator script now.Now launch the swarm. One AgentSwarm call with 9 items. Template must be complete. Let me write it.
+
+  Template (shared contract) + {{item}} with module specifics.
+
+  Note about working dir spaces — tell subagents paths are relative to cwd, quote in shell.
+
+  Each item: `<range>|<DAY>|<filename>|<module spec prose>`. Template instructs to parse.
+
+  Draft template:
+
+  ---
+  你在为中文企业内训课程《企业AI内容资产化转型｜7天方法论与实战》生成课件JSON页面源的一个模块。
+
+  课程背景（事实简报，全部内容只能与此一致，不得虚构）：企业服务包含前置诊断、企业Agent、十二类企业知识库、企业AI流程助手、企业AI视觉资产、IP/品牌/产品短剧化、AI 3D资产、内容分发增长、数据复盘与知识更新闭环。90天=7天面对面深度共创+83天线上辅导、协作、纠偏和验收，总价值30万元，一次性交付完整闭环。课程是真正可教、可练、可产出、可验收的企业内训正课，不是对外推介或宣讲。企业诊断与解决方案设计不属于正课：只能在开篇作为已完成的输入，禁止教授诊断方法。核心主线是企业IP、品牌、产品短剧化，D2与D3是课程重心。贯穿案例为"咕咕"品牌的"AI语音键盘"——一款没有实体键盘、以语音完成输入的产品；案例另有一男一女真人IP、产品、显性道具、神秘道具四类视觉资产。案例中一切数据必须标注"示例"，不得虚构业绩。
+
+  你的任务：生成 {{item}}
+
+  输出契约（每一页一个对象，写入指定文件的JSON数组）：
+  - number：三位数字符串，连续不跳号。
+  - day：按指定值。
+  - section：≤10个字符，本页所属小节名。
+  - title：≤24个字符。
+  - objective：≤42个字符，说明本页教学目的。
+  - content：3到5条字符串，每条14到48个字符，必须是可操作信息（动作、判断、标准、产出），禁止空话。
+  - activity：visual_type为practice/example/review的页面必须写清"任务、输入、输出"三要素；其余页面一律空字符串""。
+  - tool：本页涉及模板/画布/量表/清单时给工具名（如"内容资产盘点表"），否则""。
+  - checkpoint：≤32个字符的一句判断或验收标准。
+  - visual_type：从 section、framework、steps、canvas、template、example、practice、review、checklist、matrix、timeline、asset、workflow、scorecard、recap 中选一个。
+  - facilitator_note：80到150个字符，写给带领者：讲解重点+至少一个提问或操作提示，不得复述页面文字。
+
+  硬性禁令（任何字段中出现即失败）：路演、引流、主噱头、工程（含"工程化"等一切含"工程"的词）、学员、讲师、老师、Skills、回流、保证增长、行业第一。统一称谓：参与者、企业团队、带领者、企业AI流程助手、知识更新闭环。
+
+  质量要求：
+  - 每页只承担一个明确教学动作，页与页之间递进（先概念后规则、先示范后练习、先练习后评审、先评审后验收）。
+  - 教学语言口语化但专业，像内训现场的话，不像宣传稿。
+  - 不要机械重复同一句式；同类角色页（如各模块"常见错误"）内容必须各不相同、贴合本模块。
+
+  工作流程：
+  1. 用Write把JSON数组写入指定文件（相对当前工作目录；目录已存在）。文件内容必须是合法JSON：UTF-8、无注释、无多余逗号、无markdown围栏。
+  2. 运行校验：python3 "output/course-ai-assetization-20260805/chunks/validate_chunk.py" <文件> <起始页> <结束页> <DAY>
+  3. 逐条修复校验报出的问题，重跑直到输出OK。字符数按Python len()计（含标点）。
+  4. 最终回复只需：文件路径+校验结果OK+页数。
+
+  ---
+
+  Item specs:
+
+  1. `第001-008页（day=OPEN，8页，写入 output/course-ai-assetization-20260805/chunks/open.json）。开篇模块，建议页序：001封面与课程总览（90天结构、7+83、30万闭环边界、诊断已完成仅作输入）；002课程地图（D1-D7主线与短剧化重心）；003七天节奏与每日产出；004全程交付物清单；005协作规则（参与者/企业团队/带领者分工、共创纪律）；006诊断结论如何转化为课程输入（只讲如何读取与使用诊断结论卡片，明确不教诊断方法）；007贯穿案例咕咕AI语音键盘引入（无实体键盘、四类视觉资产预告，数据均为示例）；008学习目标确认与全程验收方式预览。`
+
+  Wait — item 8 pages: that's 8 topics for 8 pages. Good.
+
+  2. D1 009-032 (24页）: spec: 企业AI内容资产化操作方法。必须分布以下16种教学角色（每页一个主角色，可按内容需要重复步骤拆解等）：模块目标、核心框架、概念辨析（内容≠内容资产≠资产化）、决策规则（什么内容值得资产化的筛选标准）、输入清单、步骤拆解（盘点→分级→结构化→入库→调用的多页拆解）、工具模板（内容资产盘点表、内容资产卡）、咕咕案例演示、个人练习、团队共创、成果评审、常见错误、纠偏方法、质量量表、阶段验收、课后行动。
+
+  3. D2 033-060 (28页）: 短剧化定位方法，课程重心之一。必须覆盖：经营命题提取、受众矛盾分析、品牌角色设定、产品证据梳理、IP定位（咕咕一男一女真人IP方向）、品牌定位、产品定位、定位决策规则与取舍。16角色同样分布，咕咕案例演示要具体到"没有实体键盘"这一命题如何转化为定位。
+
+  4. D3 061-090 (30页）: 角色、冲突、转化与连续短剧脚本实战，课程重心。必须覆盖：人物弧光、冲突强度分级、场景选择、三段式与连续剧结构、钩子设计、反转设计、产品植入、行动设计（引导下一步动作）、分集规划、脚本表、分镜决策、拍摄清单、复盘改写。16角色分布，练习要真写脚本。
+
+  5. D4 091-120 (30页）: 企业Agent与十二类企业知识库资产底座。十二类知识库固定为：1产品与参数 2常见问答 3标准作业流程 4品牌与表达 5人物与组织 6客户案例 7市场研究 8政策与合规 9技术接口 10客户反馈与评价 11渠道与分发 12数据与复盘（后续模块沿用此十二类，不得改名）。覆盖Agent角色与边界、知识入库标准、每类的建库要点与示例、咕咕演示、练习共创评审验收。
+
+  30 pages for 12 KB types + agent + roles: feasible (12 types ~12 pages, rest 18).
+
+  6. D5 121-144 (24页）: 从SOP到企业AI流程助手。必须覆盖：SOP拆解方法（步骤、判断点、输入输出、异常分支）、从SOP到流程助手的搭建步骤、试运行与验收规则（如试运行通过标准）、咕咕案例（如售后响应SOP改造）、16角色分布。
+
+  7. D6 145-172 (28页）: 企业AI视觉资产、内容分发、差评/好评/售后转化。必须覆盖：真人IP一男一女写实资产组、产品资产、显性道具、神秘道具四类视觉资产的规格与验收；内容分发（渠道矩阵、发布节奏、素材复用）；差评转化、好评增长、售后转化三条转化路径的方法与话术原则。16角色分布。禁用"引流""回流""保证增长"。
+
+  8. D7 173-190 (18页）: 数据复盘、知识更新、综合项目实战与验收。必须把数据复盘与知识更新闭环连接：复盘指标→复盘会→结论写回十二类知识库的更新动作→再发布验证。含综合项目实战（7天成果整合）与阶段验收。18页内需仍覆盖16角色中的关键项（尽量全覆盖，至少：模块目标、核心框架、步骤拆解、工具模板、案例演示、个人练习、团队共创、成果评审、常见错误、纠偏方法、质量量表、阶段验收、课后行动）。
+
+  Actually requirement says each D1-D7 must have all 16 roles distributed "按内容需要" — "都必须有且仅按内容需要分布这些教学角色" means roles come only from this list, distributed as needed. For 18 pages fitting 16 roles + coverage, fine to require all 16.
+
+  9. CLOSE 191-200 (10页）: 综合结业项目、83天线上协作计划、最终验收。建议：191结业项目任务书；192-193项目共创（两轮）；194成果陈述与互评（不得用"路演"，用"成果陈述"）；195结业项目评审与打分；196 83天线上协作总计划（节奏、辅导、纠偏、验收节点）；197 83天分阶段里程碑（时间轴）；198线上协作规则与纠偏机制；199最终验收标准与交接清单；200结业与知识更新闭环的长期运转。
+
+  Check forbidden: "工程" — ensure item texts I write don't induce it. Fine.
+
+  Note in item 4: 行动设计 not 引流. OK.
+
+  Now compose AgentSwarm call. Template with {{item}}. subagent_type coder.
+
+
+Kimi command timed out after 600 seconds.

@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KG-as-Skill Typed Edge",
+  "description": "One line in edges.jsonl. A directed, typed relation between two nodes.",
+  "type": "object",
+  "required": ["src", "dst", "type"],
+  "properties": {
+    "src":    { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "source node id (must exist in nodes.jsonl, else AP-03)" },
+    "dst":    { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "destination node id (must exist, else AP-03)" },
+    "type":   {
+      "type": "string",
+      "enum": ["is-a", "part-of", "depends-on", "causes", "contradicts", "refines", "example-of", "temporal-next", "cross-ref"],
+      "description": "9 semantic edge types; cross-ref is the weak fallback — overuse (>30%) triggers AP-01 pseudo-graph"
+    },
+    "weight": { "type": "number", "minimum": 0, "maximum": 1, "default": 1.0, "description": "for S7 convergence ranking" },
+    "note":   { "type": "string", "description": "optional human note / relation provenance" }
+  },
+  "additionalProperties": false
+}

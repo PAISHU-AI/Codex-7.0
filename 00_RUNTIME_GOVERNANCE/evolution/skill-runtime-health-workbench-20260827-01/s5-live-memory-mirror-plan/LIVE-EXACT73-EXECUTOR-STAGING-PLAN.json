@@ -1,0 +1,62 @@
+{
+  "schema_version": "paishu-skill-health/live-memory-exact73-executor-staging-plan-v1",
+  "plan_id": "skill-runtime-health-memory-live-exact73-executor-staging-20260828-01",
+  "plan_digest": "sha256:5e7d6344238c7efd36b527b65bf32a69b3988f5bbbce30dd0f4d08057b344916",
+  "state": "WAITING_APPROVAL",
+  "action_class": "A1",
+  "mutation_authority": false,
+  "bound_sources": {
+    "portable_apply_receipt_sha256": "sha256:777072c1357db5d7c4e98b9fcf5ae7b7bbe0b9b9722c46f73afbaf749b252baf",
+    "portable_apply_verification_path": "../s4-memory-union-candidate-staging/portable-promotion-executor-staging/r3/R3-PORTABLE-APPLY-VERIFICATION.json",
+    "allowlist_sha256": "sha256:e74e753d9e912a21d21e40d81f2150b92e9cfd468c2c8ecc45de44b5d305d46c",
+    "planner_sha256": "sha256:1d13a22c1c3ac5c3acb7894892df3052a0caa98654649f579ea55e55138cf652",
+    "live_mirror_plan_file_sha256": "sha256:da77e67f0b5bebcc47235a90d88d77bc13b63827bb71f7bc89a2a4ce1225b117",
+    "live_mirror_plan_sha256": "sha256:fca3e6d664eccf8d1ab1f140650674f091b6850d2dfcc776e4b14af5577db79a",
+    "portable_inventory_sha256": "sha256:c9971ff8efebd346c459cbc319c4180e70f077cd9bdeb95854ac847295024b9a",
+    "live_inventory_sha256": "sha256:e401bc1687311497d52620ce6fcfe5ccc745cceacedcfb939625242bb89f7238"
+  },
+  "exact_scope": {
+    "target_count": 73,
+    "existing_targets": 8,
+    "absent_targets": 65,
+    "live_only_targets": 0,
+    "git_entries_excluded": true,
+    "source_side": "Canonical Portable",
+    "target_side": "Live memory mirror"
+  },
+  "executor_requirements": {
+    "all_sources_and_targets_preflight_before_first_write": true,
+    "approval_text_path_and_sha256_required": true,
+    "authorization_and_approval_text_mode": "0600",
+    "platform_permission_verified_required": true,
+    "no_follow_and_nlink1_required": true,
+    "durable_sealed_receipt_required": true,
+    "same_directory_temp_and_fsync_required": true,
+    "existing_targets_first": 8,
+    "absent_targets_after_existing": 65,
+    "final_absent_target_is_terminal_commit": true,
+    "precommit_compensation_restores_existing": true,
+    "precommit_compensation_removes_only_exact_created_absent_targets": true,
+    "post_terminal_commit_rollback_allowed": false,
+    "post_terminal_failure_action": "exact73 parity settlement only"
+  },
+  "allowed_actions": [
+    "Build the exact73 executor and evaluator only under isolated executor-staging.",
+    "Use synthetic temporary roots for all mutation, failure-injection and compensation tests.",
+    "Test exact removal of synthetic absent-target creations only as precommit compensation.",
+    "Freeze at least 6 positive, 12 negative and 8 adversarial cases twice deterministically.",
+    "Freeze executor hash, immutable contract and a later exact Live apply approval packet, then stop."
+  ],
+  "output_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01/s5-live-memory-mirror-plan/executor-staging/",
+  "strict_exclusions": [
+    "real Live writes",
+    "Current",
+    "real authorization",
+    "real receipt",
+    "cleanup",
+    "provider",
+    "network",
+    "background",
+    "unlisted targets"
+  ]
+}

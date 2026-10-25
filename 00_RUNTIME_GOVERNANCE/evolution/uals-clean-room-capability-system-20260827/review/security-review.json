@@ -1,0 +1,184 @@
+{
+  "schema_version": "paishu-independent-cqo/security-review-v1",
+  "status": "reject",
+  "review_mode": "REVIEW",
+  "implementation_payload_tree_sha256": "14e7294c0bf54e7417623be392a7146f3ebf7f4bdc974f11499456aa5816dccb",
+  "candidate_manifest_sha256": "2a2b24fe5c7776eca37148a1e6cc4af6d328d9833f6fce36fed604d3234131fa",
+  "summary": {
+    "blocker_count": 7,
+    "high_count": 5,
+    "medium_count": 0,
+    "provider_neutral": true,
+    "adapters_off_by_default": true,
+    "silent_paid_call_risk_present": true,
+    "fail_closed_contract_satisfied": false
+  },
+  "trust_boundaries": [
+    "host_to_request_envelope",
+    "request_to_identity_adapter",
+    "verified_principal_to_authorization",
+    "core_to_model_adapter",
+    "core_to_telemetry_adapter",
+    "core_to_object_store_adapter",
+    "core_to_message_relay_adapter"
+  ],
+  "findings": [
+    {
+      "finding_id": "SEC-BLOCKER-001",
+      "severity": "Blocker",
+      "title": "Concurrent idempotency is not atomic and duplicates adapter calls",
+      "evidence": [
+        "neutral_runtime/engine.py:55",
+        "neutral_runtime/engine.py:95",
+        "PROBE-CONCURRENT-IDEMPOTENCY adapter_attempts=8 for one request_id"
+      ],
+      "impact": "The same logical request can generate duplicate paid calls or duplicate side effects under concurrency.",
+      "required_repair": "Use a concurrency-safe idempotency store with in-flight ownership, compare-and-set completion, exact input binding, and durable result replay."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-002",
+      "severity": "Blocker",
+      "title": "Timeout returns before the underlying adapter call stops",
+      "evidence": [
+        "neutral_runtime/engine.py:152",
+        "neutral_runtime/engine.py:160",
+        "PROBE-TIMEOUT-CANCELLATION underlying_adapter_completed_after_return=true"
+      ],
+      "impact": "A user receives a failed timeout while the adapter can continue spending money, emitting data, or causing a side effect.",
+      "required_repair": "Require adapter-native cancellation/deadlines and a post-timeout settlement receipt. Thread cancellation alone must not be treated as call cancellation."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-003",
+      "severity": "Blocker",
+      "title": "Platform permission and authorization are trusted from the request object",
+      "evidence": [
+        "neutral_runtime/security.py:60",
+        "neutral_runtime/engine.py:70",
+        "PROBE-PLATFORM-PERMISSION-TRUST client_asserted_permission_accepted=true"
+      ],
+      "impact": "A caller with an entitlement can self-assert granted platform permission without an independently verified authority binding.",
+      "required_repair": "Move approval and platform permission to a trusted host adapter or signed authority receipt bound to request_id, operation, exact target, precondition, expiry, and tenant."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-004",
+      "severity": "Blocker",
+      "title": "Missing data classification defaults to internal and permits raw egress",
+      "evidence": [
+        "neutral_runtime/security.py:85",
+        "neutral_runtime/engine.py:109",
+        "PROBE-MISSING-CLASSIFICATION raw_value_seen_by_adapter=true"
+      ],
+      "impact": "Unclassified personal, sensitive, or secret values can be sent to an enabled provider.",
+      "required_repair": "Unknown and missing classification must fail closed; enforce recursively typed classification and size limits before any adapter submission."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-005",
+      "severity": "Blocker",
+      "title": "Telemetry emission bypasses verified identity, tenant authorization, and purpose entitlement",
+      "evidence": [
+        "neutral_runtime/engine.py:188",
+        "neutral_runtime/engine.py:209",
+        "PROBE-TELEMETRY-AUTHORIZATION unverified_identity_accepted=true"
+      ],
+      "impact": "Any caller holding the runtime object can submit telemetry for arbitrary tenant and subject identifiers.",
+      "required_repair": "Route telemetry through the closed request contract and verified principal, enforce tenant and purpose scopes, and require a consent receipt rather than a caller boolean."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-006",
+      "severity": "Blocker",
+      "title": "No fail-closed rate limiter or circuit breaker exists",
+      "evidence": [
+        "PROBE-RATE-LIMIT complete=30 of 30",
+        "PROBE-CIRCUIT-BREAKER adapter_attempts=8 of 8 failures",
+        "No rate limiter or circuit breaker implementation is present in the bound payload tree"
+      ],
+      "impact": "A failing or expensive provider can be called continuously, amplifying cost and outage load.",
+      "required_repair": "Add tenant, subject, capability, and global rate limits plus a stateful circuit breaker with bounded recovery probes and audited transitions."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-007",
+      "severity": "Blocker",
+      "title": "The 38-capability green check proves registration, not functional contract coverage",
+      "evidence": [
+        "neutral_runtime/engine.py:211",
+        "neutral_runtime/capabilities.py:51",
+        "capability-coverage-map declares 26 mapped_existing, 2 specified, and 3 manual_check lanes"
+      ],
+      "impact": "Promotion would label generic receipt generation as tested capability execution even when capability-specific gates and success conditions were not exercised.",
+      "required_repair": "Provide capability-specific contract tests for required gates, outputs, failures, recovery, and acceptance conditions, or narrow the service claim to the shared core mechanisms actually implemented."
+    },
+    {
+      "finding_id": "SEC-HIGH-001",
+      "severity": "High",
+      "title": "Generic provider exceptions escape the closed response contract",
+      "evidence": [
+        "neutral_runtime/engine.py:161",
+        "PROBE-GENERIC-PROVIDER-FAILURE exception_class=RuntimeError"
+      ],
+      "impact": "Unexpected adapter errors crash the request path and can leak unstable exception behavior.",
+      "required_repair": "Catch the adapter boundary broadly, sanitize errors, always cancel or settle reservations, and return a validated stable error envelope."
+    },
+    {
+      "finding_id": "SEC-HIGH-002",
+      "severity": "High",
+      "title": "Principal substructure is not closed or type validated",
+      "evidence": [
+        "neutral_runtime/security.py:29",
+        "neutral_runtime/security.py:51",
+        "PROBE-MALFORMED-PRINCIPAL exception_class=TypeError"
+      ],
+      "impact": "Malformed untrusted principal values can escape as runtime exceptions instead of a default-deny decision.",
+      "required_repair": "Validate subject, tenant, issuer, auth strength, entitlement array, entitlement item shape, operations, and scopes before authorization."
+    },
+    {
+      "finding_id": "SEC-HIGH-003",
+      "severity": "High",
+      "title": "Adapter usage accepts negative and malformed accounting values",
+      "evidence": [
+        "neutral_runtime/services.py:72",
+        "neutral_runtime/services.py:83",
+        "PROBE-NEGATIVE-USAGE global_estimated_cost=-99.0"
+      ],
+      "impact": "A malicious or faulty adapter can reduce counters and bypass future budgets.",
+      "required_repair": "Validate finite non-negative usage values, enforce upper bounds, reconcile against reserved dimensions atomically, and reject malformed provider receipts."
+    },
+    {
+      "finding_id": "SEC-HIGH-004",
+      "severity": "High",
+      "title": "Budget, cache, audit, and idempotency state are not concurrency safe",
+      "evidence": [
+        "neutral_runtime/services.py:38",
+        "neutral_runtime/services.py:106",
+        "neutral_runtime/audit.py:6",
+        "neutral_runtime/engine.py:44"
+      ],
+      "impact": "Concurrent reservations, cache fills, journal sequence numbers, and idempotency records can race or become inconsistent.",
+      "required_repair": "Use atomic backing operations or explicit locks with tested concurrent invariants and crash recovery."
+    },
+    {
+      "finding_id": "SEC-HIGH-005",
+      "severity": "High",
+      "title": "Large payload, retry, and adapter output contracts are incomplete",
+      "evidence": [
+        "neutral_runtime/contracts.py:61",
+        "neutral_runtime/engine.py:106",
+        "neutral_runtime/engine.py:167"
+      ],
+      "impact": "Unbounded inputs can consume memory, invalid result field types can escape, and retry policy is neither bounded nor idempotency-aware.",
+      "required_repair": "Enforce byte and field bounds before processing, validate every adapter result field, and implement explicit retry classification with bounded backoff and idempotency keys."
+    }
+  ],
+  "controls_that_passed": [
+    "all external adapters are disabled by default",
+    "no vendor endpoint or credential literal in the implementation payload",
+    "tenant equality and exact entitlement scope are checked on the primary handle path",
+    "secret and explicitly sensitive top-level fields are blocked by the egress gate",
+    "cache keys are tenant partitioned",
+    "LLM evaluation results remain empty and not_run",
+    "audit receipts hash target and result values rather than retaining raw payloads"
+  ],
+  "promotion_decision": {
+    "project_service_promotion_allowed": false,
+    "reason": "Blocker findings violate the frozen fail-closed, no-silent-paid-call, authorization, privacy, rate-limit, idempotency, circuit-breaker, and provider-failure requirements."
+  }
+}

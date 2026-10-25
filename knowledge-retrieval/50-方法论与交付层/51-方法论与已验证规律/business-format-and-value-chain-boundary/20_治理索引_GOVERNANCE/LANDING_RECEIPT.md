@@ -1,0 +1,12 @@
+# Landing Receipt
+
+- batch_id: `AB-20260917-005-1ea59e35f270`
+- authorization_id: `global-continue-20260917-AB-20260917-005-1ea59e35f270`
+- business_date: `2026-09-17`
+- legacy_prehash: `sha256:f4ae22a6e83d9af914fc93a25a66ebb8f594c7a2f2155e59d12ba08c9208a2ce`
+- staged_target_tree_sha256_before_receipt: `sha256:4a390491cb3314f2a164f67375db7d65e0f20080a5e9a7c2467cf26c2c788d27`
+- final_ids: `KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-01-DEFINITION-AND-BOUNDARIES-0B03103FC7F1, KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-02-ELEMENTS-AND-INDUSTRY-EXAMPLES-8A40283E3448, KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-03-EVOLUTION-AND-NEW-FORMATS-B020F289412C, KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-RAG-CARDS-A3AE97A6D779`
+- source_byte_parity: `true`
+- content_applicability_verified: `false`
+- current_selection_changed: `false`
+- vector_changed: `false`

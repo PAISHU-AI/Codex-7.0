@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-prompt-v7/v3-apply-precommit-blocked-v1",
+  "status": "blocked",
+  "decision": "zero_target_write_fail_closed",
+  "queue_id": "queue-22f09843e55cef72a37e565c",
+  "run_id": "run-20260914-v7-prompt-migration-v3-successor",
+  "approved_slice": "REMEDIATE-SLICE-8e619f76dc035fa69fd5f1830529a25b",
+  "authorized_target_count": 16,
+  "target_write_count": 0,
+  "compensation_performed": false,
+  "runtime_mutation_performed": false,
+  "preflight": {
+    "queue_gate_approval": "PASS",
+    "target_prehash": "16/16 PASS",
+    "payload_posthash": "16/16 PASS",
+    "phase_slice_approval": "PASS after current-revision corrected bundle",
+    "applicable_runtime_version_projection": "FAIL"
+  },
+  "failures": [
+    {
+      "error_class": "validation",
+      "error_code": "PROMPT_DIRECTORY_NOT_CURRENT_ONLY",
+      "evidence": "The current prompt directory contains the v6.0 Runtime/Full pair and the authorized V3 manifest creates a v7.0 Runtime/Full pair. The existing runtime-version validator requires the directory file set to equal only the active pair. Deleting the old pair is outside the 16 targets and explicitly forbidden."
+    },
+    {
+      "error_class": "validation",
+      "error_code": "PORTABLE_MANIFEST_RUNTIME_CLAIM_INVALID",
+      "evidence": "The authorized V3 runtime-version payload declares 7.0.0/7.0, while portable-runtime/MANIFEST.md still declares 6.0.4/6.0 and is not an authorized target."
+    }
+  ],
+  "forbidden_workarounds": [
+    "delete or overwrite the v6.0 prompt pair outside the exact target manifest",
+    "edit portable-runtime/MANIFEST.md outside the exact target manifest",
+    "weaken or skip audit_runtime_version_contract.py",
+    "treat source-contract failure as a Live or Current-only manual check",
+    "apply 16 poststates and claim success despite known release-contract failure"
+  ],
+  "required_next_action": "Create a fresh audit and exact plan that either preserves the v6.0 compatibility filenames while changing their contents, or explicitly and safely governs supersession of the old prompt pair, and that includes the portable runtime manifest claim among the exact source targets. Then regenerate pre/post hashes and request a new authorization.",
+  "excluded_surfaces_untouched": ["Live","Current","Host memory","installed Skills","permissions","providers","cleanup","deletion"],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

@@ -1,0 +1,22 @@
+# Version Index
+
+| knowledge_id | version | file | generated_at | updated_at | supersedes | superseded_by | is_current |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-00-METHODOLOGY-MAP-5BCBEA376373 | 1.0 | 10_知识文档_KB/00-methodology-map-5bcbea376373__20260917.md | 2026-09-17 | 2026-09-23 | null | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-01-CORE-CONCEPTS-1BCCFF0BF261 | 1.0 | 10_知识文档_KB/01-core-concepts-1bccff0bf261__20260917.md | 2026-09-17 | 2026-09-21 | null | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-02-CODE-WORKFLOW-SOP-52758F7CE847 | 1.0 | 10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md | 2026-09-17 | 2026-09-23 | null | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-03-PARA-PAISHU-ADAPTATION-605A3AF39BAC | 1.0 | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260928.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-03-PARA-PAISHU-ADAPTATION-605A3AF39BAC | 1.1 | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260917.md | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260930.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-03-PARA-PAISHU-ADAPTATION-605A3AF39BAC | 1.2 | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/03-para-paishu-adaptation-605a3af39bac__20260928.md | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-04-PROGRESSIVE-SUMMARIZATION-AND-RAG-605FD4383776 | 1.0 | 10_知识文档_KB/04-progressive-summarization-and-rag-605fd4383776__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/04-progressive-summarization-and-rag-605fd4383776__20260924.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-04-PROGRESSIVE-SUMMARIZATION-AND-RAG-605FD4383776 | 1.1 | 10_知识文档_KB/04-progressive-summarization-and-rag-605fd4383776__20260924.md | 2026-09-24 | 2026-09-24 | 10_知识文档_KB/04-progressive-summarization-and-rag-605fd4383776__20260917.md | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-05-SKILL-WORKFLOW-INTEGRATION-02A8DDCFB3BD | 1.0 | 10_知识文档_KB/05-skill-workflow-integration-02a8ddcfb3bd__20260917.md | 2026-09-17 | 2026-09-23 | null | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-QUALITY-REPORT-EEBA7F0FE7FF | 1.0 | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260928.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-QUALITY-REPORT-EEBA7F0FE7FF | 1.1 | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260917.md | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260930.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-QUALITY-REPORT-EEBA7F0FE7FF | 1.2 | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/quality-report-eeba7f0fe7ff__20260928.md | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-RAG-CARDS-097B87BD49AD | 1.0 | 10_知识文档_KB/rag-cards-097b87bd49ad__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/rag-cards-097b87bd49ad__20260928.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-RAG-CARDS-097B87BD49AD | 1.1 | 10_知识文档_KB/rag-cards-097b87bd49ad__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/rag-cards-097b87bd49ad__20260917.md | 10_知识文档_KB/rag-cards-097b87bd49ad__20260930.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-RAG-CARDS-097B87BD49AD | 1.2 | 10_知识文档_KB/rag-cards-097b87bd49ad__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/rag-cards-097b87bd49ad__20260928.md | null | true |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-TERMINOLOGY-0BD3C39BDE57 | 1.0 | 10_知识文档_KB/terminology-0bd3c39bde57__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/terminology-0bd3c39bde57__20260928.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-TERMINOLOGY-0BD3C39BDE57 | 1.1 | 10_知识文档_KB/terminology-0bd3c39bde57__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/terminology-0bd3c39bde57__20260917.md | 10_知识文档_KB/terminology-0bd3c39bde57__20260930.md | false |
+| KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-TERMINOLOGY-0BD3C39BDE57 | 1.2 | 10_知识文档_KB/terminology-0bd3c39bde57__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/terminology-0bd3c39bde57__20260928.md | null | true |

@@ -1,0 +1,38 @@
+{
+  "schema_version": "paishu/a2-approval-preparation-blocked-v1",
+  "recorded_at": "2026-08-20T04:16:00+08:00",
+  "status": "blocked",
+  "mutation_authority": false,
+  "queue_id": "queue-d755ed901f67ca83c5a68afd",
+  "run_id": "run-20260820-033000-prompt-604-status-audit-successor",
+  "queue_revision": 103,
+  "queue_stage": "REMEDIATE",
+  "queue_state": "RUNNING",
+  "continuation_authorization": "queue-continuation-authorization.json",
+  "continuation_remediation_authority": false,
+  "ready_task": "REMEDIATE-INGEST-FINDINGS",
+  "ready_task_claimed": false,
+  "approval_packet_created": false,
+  "platform_handoff_created": false,
+  "canonical_audit_id": "audit-20260820-033000",
+  "canonical_artifact_set_sha256": "2f7ed68866d85c5e2440b4372d68fc8f90cadad32bd33b840c6b5c47f3263e02",
+  "canonical_finding_snapshot_sha256": "9837cc7823daead0507f59c1afd4a232b87dc09c0973e1d26c146d6ce4f2495c",
+  "canonical_finding_ids": [
+    "G05-LIVE-USER-SKILL-PARITY",
+    "G08-DURABLE-MEMORY-PARITY",
+    "G15-CURRENT-PACKAGE-FRESHNESS"
+  ],
+  "required_exact_finding_id": "F604-LIVE-GLOBAL-AGENTS-DRIFT",
+  "focused_finding_snapshot_sha256": "025d12f268b1ce15aabdb3657f4c867cc8a220af04d7e3a1dca454cc2000b339",
+  "error_class": "binding",
+  "error_code": "EXACT_FINDING_NOT_IN_CANONICAL_AUDIT",
+  "reason": "The Queue engine may ingest only the canonical FINDINGS.jsonl from the bound audit directory. The approved one-file Live global AGENTS finding exists only in the focused snapshot, while the canonical audit contains unrelated G05, G08 and G15 findings. Binding the target to any of those findings would change semantics and scope.",
+  "stop_conditions_applied": [
+    "do not claim REMEDIATE-INGEST-FINDINGS",
+    "do not create or consume an approval packet",
+    "do not request platform write permission",
+    "do not write Live or Current",
+    "do not map Live global AGENTS to G05 user-skill parity"
+  ],
+  "next_safe_action": "A new current A1 audit lineage or independently validated canonical supplement mechanism must emit the exact Live global AGENTS finding before target binding and approval. The current Queue cannot ingest a sidecar focused Finding through its canonical enqueue-findings operation."
+}

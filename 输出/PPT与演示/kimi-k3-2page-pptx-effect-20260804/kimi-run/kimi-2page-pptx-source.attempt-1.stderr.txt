@@ -1,0 +1,20 @@
+• The task: generate the PPTX carrier source package — strict JSON per schema. The prompt envelope asks for JSON output. But also there's a skill: paishu-kimi-carrier-draft. The system says when a skill matches, I MUST call the Skill tool. The skill "paishu-kimi-carrier-draft" is for PAISHU Kimi-native first-pass carrier generation for HTML, PPTX, PDF. This matches. I should invoke the Skill tool.
+
+  Desired final local artifact: native editable PPTX, 16:9, two slides. So beyond returning JSON, I likely need to materialize a PPTX locally. The envelope says "Codex/PAISHU then validates, reconciles, materializes" — but I'm Kimi generating the first-pass carrier source package. The Output Format says return strict JSON only. But the "Desired final local artifact: native editable PPTX". Hmm — the adapter task is from Codex invoking Kimi; Kimi returns JSON, Codex materializes. However the envelope states the chain includes "Codex/PAISHU local materialization and QA" — that's Codex's job.
+
+  Let me load the skill first to see its instructions.Read the reference file for the output contract.The envelope explicitly requests a strict JSON schema (deck_title, style_summary, slides, qa_checklist), no Markdown fences. The envelope's schema takes precedence over the reference default since the prompt specifies a different shape. I should return the requested JSON. But the desired final artifact is native PPTX — "Codex/PAISHU then validates, reconciles, materializes". As Kimi adapter, my output is the JSON carrier package. The Output Format says "Return strict JSON only, no Markdown fences."
+
+  So my response should be strict JSON only, matching the envelope schema. I could also embed needs_source flags within speaker notes? The schema has no needs_source field. The envelope schema is fixed; flag gaps via speaker_note or qa_checklist entries.
+
+  Content must come only from the approved source summary. Compose two slides.
+
+  Slide 1 cover: title like 「把资料变成可用的 AI 知识库」, subtitle, kicker "知识库创建分享", footer "PAI老师 · 知识库创建分享". Speaker note about intro.
+
+  Slide 2 method: three steps:
+  1. 建立本地知识资产 — knowledge-base-architect: raw input -> local knowledge asset in knowledge-retrieval/ with category/owner/source/status metadata.
+  2. 语义检索投影 — paishu-global-v2 derived vector projection, rebuildable, never overwrites source.
+  3. 按需编译技能 — knowledge-graph-skill-builder compiles .skill only when portable/installable/reusable; don't over-compile.
+
+  Keep concise. Return JSON only.
+
+To resume this session: kimi -r session_9057a6a6-2f68-46cc-ad6d-4a0a9bc71f1f

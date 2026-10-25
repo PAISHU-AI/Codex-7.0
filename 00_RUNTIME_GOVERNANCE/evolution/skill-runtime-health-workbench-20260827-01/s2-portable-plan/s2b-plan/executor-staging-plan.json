@@ -1,0 +1,40 @@
+{
+  "schema_version": "paishu-skill-health/s2b-executor-staging-plan-v1",
+  "plan_id": "plan-skill-runtime-health-s2b-executor-staging-20260827-01",
+  "plan_digest": "sha256:40cccee9cae8a9be34faf76defe0899e715350b543ebe0868e1769c82b838899",
+  "status": "waiting_approval",
+  "mutation_authority": false,
+  "scope": "isolated-staging-tests-only",
+  "staging_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01/s2-portable-plan/s2b-executor-candidate",
+  "objective": "build and evaluate a one-off exact single-file transaction executor restricted to the four frozen S2B target bindings",
+  "required_controls": [
+    "fixed-four-target-allowlist",
+    "one-slice-per-authorization",
+    "mode-0600-hash-bound-authorization",
+    "canonical-non-symlink-source-and-target",
+    "exact-pre-and-post-sha256",
+    "same-directory-exclusive-temp",
+    "mode-0600-bound-preimage",
+    "fsync-file-and-parent-directory",
+    "target-identity-recheck-before-os-replace",
+    "durable-receipt",
+    "recover-or-compensate-only-without-third-party-drift",
+    "no-arbitrary-argv",
+    "no-network-provider-or-background-work"
+  ],
+  "frozen_eval_minimums": {
+    "positive": 6,
+    "negative": 6,
+    "adversarial": 4,
+    "protected_metric_regressions": 0
+  },
+  "forbidden": [
+    "real-S2B-target-write",
+    "Portable-Skill-tree-change",
+    "Live-or-Current-write",
+    "generic-filesystem-copy-interface",
+    "delete-cleanup-provider-or-scheduler"
+  ],
+  "stop_state": "WAITING_APPROVAL_FOR_S2B_1",
+  "next_action": "approve isolated executor staging and frozen evaluation only"
+}

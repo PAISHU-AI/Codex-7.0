@@ -1,0 +1,36 @@
+# 健康 559 r23 家族 54：A 组 18 项本地底层来源谱系裁决
+
+业务日 2026-09-27（Asia/Shanghai）；知识库唯一负责人 PAISHU；CIO A 组；`mutation_authority=false`。唯一冻结选择 `HEALTH_R23_FAMILY54_SELECTION__20260927.json` 本机 SHA-256 `b22397c2b15f2484ee2d0d636558b4d5d847f5c276a19e956b40e792f474fd43`；前态 `HEALTH_559_EVIDENCE_COVERAGE__r23__20260927.json` 本机 SHA-256 `91c64f73e5443bcb6409714083ee655bf834abc1faadf91a0ddb0df686f3c8ed`。仅选 `rows[].group=A` 的 **18 个完整 knowledge_id**，不增减；本报告路径落盘前为空。本轮仅本机读取，没有向网页、Agent 或 Provider 外送正文。
+
+**字节与状态门**：按冻结 JSON 每一行的 `md_path/md_sha256`、`source_links[0].path/sha256` 和 `nearest_partner.path/sha256/source_path/source_sha256`，对目标及最近伙伴各算一遍实际文件 SHA-256，**18×4＝72/72 精确相等、0 漂移**。下表每个完整 ID 的当前 MD／SOURCE 真 SHA，均精确绑定于该选择行；伙伴亦精确绑定于该行 `nearest_partner`，不从题名猜路径或指纹。18 份目标 frontmatter 与 r23 当前记录均为 `review/internal`、处置前态 `review_health_pdf_missing`；各 SOURCE 转写卡都写原 PDF 已按旧授权删除，本文的页数仅为现存转写 `## 第 n 页` 分段，**不是**今日对原 PDF 的页数或指纹实测。今可得新原件/新版：本轮未联网寻找，记为“未核”；历史原 PDF 缺失不代表今日不存在，也不代表同题新件与旧件相同。
+
+**双判据方法**：逐项读目标和最近伙伴 SOURCE 的封面/标题/责任机构/可见发表期，再比较至少一处独特正文或连续页序。页序辅助检查只移除转写页文本中的空白与 `---`，对长度超过 150 字的页面在相对页码偏移 −2 至 +2 内求完全一致页数；共同的扫码广告页、通用免责声明、自动 `publisher` 字段、题名相似或单一相似度均不独立证明同底层。`same_source_confirmed` 仅裁定**现存转写所代表的同一底层报告/载体**，不证明两份已删 PDF 字节相同，更不继承伙伴的代表主张、版本、权利、状态或现时适用性；`different_period_confirmed` 不因共用广告页而合并；封面责任/日期不可辨且不足以确立来源身份的两项保守记 `uncertain`。
+
+## 机器裁决表（仅本组 18 行）
+
+| knowledge_id | 类别前态 | partner_id | adjudication | 封面／日期定位 | 正文／页序定位 | 未决点 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `KB-71-HEALTH-REPORT-011666CBDA17` | 同系列不同期候选 | `KB-71-HEALTH-REPORT-8E95141F9BFD` | `different_period_confirmed` | 双方 SOURCE p1 均为中信食品饮料周报，但目标 **2017 第21周／5月21日**，伙伴 **2018 第31周／7月30日**；伙伴转写 `publisher=京东` 与封面中信冲突。 | p3 目录主题分别为跨境政策/中国消费；p5、p10主体不同；只有 p2 同一资料社群广告，正文长页相等仅 1/16。 | 需另核两期各自来源及失效的跨境政策，不能复用伙伴主张。 |
+| `KB-71-HEALTH-REPORT-26FCA24492AC` | 未审多副本候选 | `KB-71-HEALTH-REPORT-AD7528712E62` | `same_source_confirmed` | 双方 p1 齐鲁证券/QILU、保健品“爆发增长…谁主沉浮”封面相同；目标文件名尾部 `20191030125818` 是文件标记，不可当报告发表日，封面约 2015 年。 | p2 NBTY 多品牌段、p3 目录与 p10 表格同序；同页偏移 0 时 **25/27** 长页文本完全一致。 | 封面日期 OCR 模糊，精确发表日及原 PDF 字节未证；与本组 AD752、已审 259190 属同底层，不叠加一方版次。 |
+| `KB-71-HEALTH-REPORT-3C2A588834BC` | 未审多副本候选 | `KB-71-HEALTH-REPORT-BE1DA37DCB0D` | `same_source_confirmed` | 两份 p1 均“60+ 健康个护报告”/AgeClub；目标 p2、伙伴 p3 可见京东消费及产业发展研究院，伙伴多一页资料社群广告。 | 去广告后目标 p2 对伙伴 p3、其余主体同序，偏移 +1 有 **51/54** 长页一致。 | 目标 54、伙伴 55 是转写页序差；AgeClub/京东具体署名与许可应看原封面，不能只写“京东独发”。 |
+| `KB-71-HEALTH-REPORT-3D7E4F270405` | 未审多副本候选 | `KB-71-HEALTH-REPORT-C262B74ED4EB` | `same_source_confirmed` | 目标 p1 可读中信“保健食品，黄金十年”及 **2011-08-18**，伙伴 p1 题名/机构相同但数字 OCR 扭曲。 | 双方 p5 同有膳食营养补充剂定义、p10 同有 2008 年企业数段；偏移 0 有 **15/26** 长页完全一致，其余主要 OCR 字形差。 | 原件、数字和券商再用权未验，不凭局部 OCR 为医疗/投资事实背书。 |
+| `KB-71-HEALTH-REPORT-3F8462331A06` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-38D92E371CE2` | `same_source_confirmed` | 双方 p1 清楚写 **Tastewise, Functional Foods Report 2019**；本地文件名的 `2020-12` 不自动变为出版日期。 | 目标 p2 为附加广告，目标 p3 与伙伴 p2 的 Tastewise 数据页相同；偏移 −1 有 **20/23** 长页一致。 | 目标转换 23 页、伙伴 22 页；旧英文报告的采样口径与权利不从伙伴已审记录继承。 |
+| `KB-71-HEALTH-REPORT-72C3BBF52F42` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-F2632EC42B7D` | `same_source_confirmed` | 双方 p1 同为中金公司 **2017-09-14** 华润三九收购山东圣海 65% 点评，标题中是否加股票代码不改变来源。 | p2 同财务表、p3 同估值表、p5 同券商地址；**5/5** 长页完全一致。 | 股票分析与盈利预测、报告限制性声明各自保留；已删 PDF 字节未证。 |
+| `KB-71-HEALTH-REPORT-A109028A4D1A` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-20D23AE90249` | `uncertain` | 两份 p1 仅可辨“大健康时代新机遇”与疑似天眼查／百度字样，机构及发表日均 OCR 乱码；目标比伙伴多资料社群广告。 | 偏移 −1 的页序有 **75/98** 长页完全一致，强烈提示同一转写家族；但正文多页亦为编码乱码，无法独立读实质主题/版次。 | 待复得原封面与目录才可把“很可能同载体”提升为同源确证；不继承已审伙伴结论。 |
+| `KB-71-HEALTH-REPORT-AD7528712E62` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-2591909B5278` | `same_source_confirmed` | 双方 p1 齐鲁证券/QILU、同一保健品深度报告；伙伴封面可读 **2015-06-01**，目标日期 OCR 不清。 | p2 NBTY、p3 目录、p10 中美品类表相同；偏移 0 有 **22/27** 长页一致；与本组 26FCA 亦同家族。 | 精确旧 PDF 指纹不能重算；已审 259190 的状态/权利与具体数值不自动转给本 ID。 |
+| `KB-71-HEALTH-REPORT-B17B68FB5744` | 未审多副本候选 | `KB-71-HEALTH-REPORT-F1E243970EC5` | `same_source_confirmed` | 两者封面元数据同为东方证券/股票 002626，p3 皆显“业绩符合预期，看好…保健品业务”报告题名；p1 日期栏混有乱码。 | p3 主体与 p5 东方证券客户限定免责声明同序；**5/5** 长页完全一致。 | 具体发表日、全年/季度数字、商业再发许可仍待原件，不能凭同源直接使用。 |
+| `KB-71-HEALTH-REPORT-BA4D588E88A8` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-B764F14ECE41` | `same_source_confirmed` | 双方 p1 长江证券/CHANGJIANG、IVD“崛起中的朝阳行业”封面及分析师栏一致，日期需原件核。 | p2 目录、p5 IVD 定义、p10 原料进口依赖段同页；**40/40** 长页完全一致。 | 旧行业和医学数值时效、发行者转载权不因伙伴已审而通过。 |
+| `KB-71-HEALTH-REPORT-BE1DA37DCB0D` | 未审多副本候选 | `KB-71-HEALTH-REPORT-E84FF33F9F80` | `same_source_confirmed` | 双方 p1 AgeClub“60+ 健康个护报告”，p3 均显京东消费及产业发展研究院；相同资料社群广告位于 p2。 | p3 研究院页、p5 研究方法、p10 老龄群体段同序，偏移 0 **51/55** 长页一致。 | 本组 3C2A／DAD／E84 属同底层；AgeClub/京东责任分工及样本原表须单独核。 |
+| `KB-71-HEALTH-REPORT-C262B74ED4EB` | 未审多副本候选 | `KB-71-HEALTH-REPORT-3D7E4F270405` | `same_source_confirmed` | p1 中信证券、保健品深度报告之一“保健食品，黄金十年”同封面；目标日期数字 OCR 错，伙伴可读 2011-08-18。 | p5 英文膳食营养补充剂定义、p10 企业数量段相同，偏移 0 **15/26** 长页一致。 | OCR 差异及旧 PDF 缺失仍阻止逐表事实、版权、现时适用的继承。 |
+| `KB-71-HEALTH-REPORT-CB9F6586E287` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-57EE1DE73B8D` | `same_source_confirmed` | 两份 p1 均东方证券/金达威 002626 同封面，p3 同“投资 PSupps Holdings”题名，封面日期栏 OCR 不清。 | p3 公司动态与 p5 仅供客户使用的免责声明同页；**5/5** 长页完全一致。 | 并购交割/投资结果及外用权限必须本 ID 独立审，不能套用 57EE 的版本判定。 |
+| `KB-71-HEALTH-REPORT-DAD86059790A` | 未审多副本候选 | `KB-71-HEALTH-REPORT-E84FF33F9F80` | `same_source_confirmed` | 双方 p1 AgeClub“60+ 健康个护报告”、p3 京东消费及产业发展研究院；目标元数据写 AgeClub、伙伴写京东，实际封面存在联合品牌。 | p3 京东介绍、p5 研究方法、p10 相同，偏移 0 **51/55** 长页一致。 | 禁止把两个署名当两份独立研究或择一覆盖，需原版责任页与数据许可。 |
+| `KB-71-HEALTH-REPORT-DE81DA0D036A` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-073BC7E2B200` | `uncertain` | 双方 p1 可见“大健康时代新机遇”但署名/发表日不可辨，目标 p2 多资料社群广告，伙伴 p1 以后文本编码严重乱码。 | 偏移 −1 有 **75/97** 长页完全一致，提示与 A109 同一底层家族；但大量乱码未提供可可靠读的非广告主张/目录。 | 原 PDF 及发行身份缺失前不授同源确证；不能继承 073 的核验、权利或适用性。 |
+| `KB-71-HEALTH-REPORT-E84FF33F9F80` | 未审多副本候选 | `KB-71-HEALTH-REPORT-BE1DA37DCB0D` | `same_source_confirmed` | 双方 p1 AgeClub、p3 京东消费及产业发展研究院，均 2021 养老/健康个护系列。 | p3 京东介绍、p5 研究方法、p10 老龄段同序，偏移 0 **51/55** 长页一致。 | 标称“54页”文件名与转写 55 页不能判新版本；本 ID 样本/使用权单独留空。 |
+| `KB-71-HEALTH-REPORT-F1E243970EC5` | 未审多副本候选 | `KB-71-HEALTH-REPORT-B17B68FB5744` | `same_source_confirmed` | p1 东方证券/股票 002626，p3 同“业绩符合预期”标题；两者只有文件名是否含代码的差别。 | p3 主体、p5 东方证券免责声明相同；**5/5** 长页完全一致。 | 券商旧预测非当今实绩，原件和再发权未证。 |
+| `KB-71-HEALTH-REPORT-F31094760700` | 已审同源副本候选 | `KB-71-HEALTH-REPORT-3DE1CA153433` | `same_source_confirmed` | 双方 p1“金达威 Q10 量价齐升”**2017-07-12**，但自动 `publisher=罗兰贝格` 与正文 p10 多次“中国中投证券财富研究部”冲突。 | p3 财务预测表、p5 公司产品、p10 中国中投证券出处同页；**13/13** 长页完全一致。 | 首先修正发行者候选身份；不能把罗兰贝格数据引用误作出版者，也不继承已审 3DE1 的投资结论。 |
+
+**计数与碰撞结论**：`same_source_confirmed=15`、`different_period_confirmed=1`、`uncertain=2`，合计 **18/18 唯一完整 ID**。AgeClub/京东四卡（3C2A、BE1D、DAD8、E84F）因单页转载广告形成 54/55 页差，主体大段一致，不能重复算四份发行研究；Tastewise 3F846/38D 同样是插页差；中信两期周报 011666/8E951 虽有相同广告页，封面日期和主体不同，不能合并。A109/DE81 同“大健康时代新机遇”家族高度相似但封面/正文乱码，保守未确证。F310 的自动出版者与实际页内研究部冲突、011 伙伴的自动出版者“京东”与中信封面冲突，均为来源身份修订候选，**不在本报告改写**。
+
+全组维持 `review/internal` 与原始 PDF 缺失事实。此处只做谱系裁决，不核当下金融/医学/法律事实，不授 `usable`、同版原 PDF 字节、商业再用权、发布日期精度、`last_verified_at`、向量准入或外发许可。任何后续状态/索引/来源修订须以每 ID 精确前态、原版与权利/适用证据另立计划。
+
+<!-- PAISHU_META created_at=2026-09-27T03:38:38+08:00 updated_at=2026-09-27T03:38:38+08:00 last_verified_at=null authority_scope=project source_hash=sha256:91c64f73e5443bcb6409714083ee655bf834abc1faadf91a0ddb0df686f3c8ed freshness_status=blocked-review supersedes=none superseded_by=none -->

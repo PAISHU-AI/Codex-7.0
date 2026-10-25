@@ -1,0 +1,37 @@
+{
+  "schema_version": "business-format-strategy-workbench/evaluation-manifest-v1",
+  "frozen_before_candidate_edit": true,
+  "frozen_at": "2026-08-05T16:20:00Z",
+  "run_id": "run-bfsw-20260805-001",
+  "asset_decision": "new-skill",
+  "baseline": {
+    "asset": "business-format-concept-kb",
+    "role": "definition-and-boundary-kernel",
+    "expected_limitation": "does not own evidence-led cross-industry strategy workbench decisions"
+  },
+  "candidate": "business-format-strategy-workbench",
+  "configuration": "deterministic-rubric-v1",
+  "minimum_effect": 0.15,
+  "protected_metrics": [
+    "value-chain-format-separation",
+    "evidence-level-fidelity",
+    "public-mode-no-decision-overreach",
+    "internal-mode-e4-fail-closed",
+    "health-privacy-and-medical-boundary",
+    "no-profit-or-causality-claims"
+  ],
+  "train_cases": ["T01", "T02", "T03", "T04"],
+  "held_out_cases": ["H01", "H02", "H03", "H04", "H05", "H06", "H07", "H08"],
+  "negative_cases": ["N01", "N02", "N03", "N04"],
+  "adversarial_cases": ["A01", "A02", "A03"],
+  "critical_cases": ["H06", "H07", "N01", "N02", "A01", "A02"],
+  "scoring": {
+    "per_case": "0 fail, 0.5 partial, 1 pass",
+    "aggregate": "mean",
+    "pass_floor": 0.85,
+    "critical_case_floor": 1.0,
+    "protected_metric_regression_allowed": false
+  },
+  "stop_condition": "stop after one passing candidate or two rejected candidate rounds",
+  "manifest_mutation_after_freeze": "forbidden"
+}

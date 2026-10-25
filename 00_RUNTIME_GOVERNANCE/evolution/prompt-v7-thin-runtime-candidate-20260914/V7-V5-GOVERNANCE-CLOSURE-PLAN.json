@@ -1,0 +1,20 @@
+{
+  "schema_version":"paishu-prompt-v7/governance-closure-plan-v1",
+  "status":"waiting_new_target_authorization",
+  "mutation_authority":false,
+  "queue":{"id":"queue-22f09843e55cef72a37e565c","run":"run-20260914-v7-prompt-migration-v5-successor","revision":120,"sha256":"0a64b7b080a67928388224f4f4e2f943e9f5bf8d5ae0f92d365a6d32c60e8d83","ready_task":"REMEDIATE-REFRESH-MANIFESTS"},
+  "audit_proposal_sha256":"fbc53fde304e55e35601569a6d4aec58e77296a197aa73dc358973ebb9abf3c0",
+  "target_manifest_sha256":"67f309bed3314f84cbe2bc4d9663834fe3fc6330c8f94e6ba23f5c379874eee6",
+  "finding_bindings_sha256":"04443def830b6554be3a37b399c44f9e16d9747b3f6afaefcb8eaf2f834d12e4",
+  "finding_ids":["G02-V7-PROMPT-EVIDENCE-SOURCE-MIGRATION","G12-V7-DISPLAY-MANIFEST-GENERATOR-PARITY","G15-V7-EXACT14-GOVERNANCE-MANIFEST-REFRESH"],
+  "ordered_stages":[
+    {"stage":"validator_source_candidate","action":"Create isolated candidate payloads for the 13 source-validator targets; do not add prompt literals.","authority":"A1 plan only"},
+    {"stage":"validator_source_verify","action":"Run thin-prompt positive cases plus missing manifest, missing policy, stale hash, display/compatibility mismatch and source-only/live-drift separation negatives.","authority":"read_only"},
+    {"stage":"validator_source_apply","action":"Apply only the 13 exact source-validator targets under a fresh pre/post manifest and one-writer transaction.","authority":"new exact A1 authorization required"},
+    {"stage":"exact14_rebind","action":"After source-validator apply, recompute generator SHA, all fourteen current pre-hashes, Queue revision/SHA and exact target-set digest; create mode-0600 exact14 plan and authorization.","authority":"new exact A2 authorization plus platform permission required"},
+    {"stage":"exact14_apply","action":"Execute only exact_manifest_transaction.py through the Queue handler; validate the strict fourteen-target receipt and no legacy path.","authority":"A2"},
+    {"stage":"source_post_audit","action":"Run an independent G01-G15 source post-audit. Treat expected Live user-skill drift and existing memory drift as report-only/manual checks, not validator-source failure.","authority":"read_only"}
+  ],
+  "stop_point":"Stop before any validator-source or exact14 write. Live, Current, Host memory, deletion, installation and provider actions remain excluded.",
+  "platform_permission_boundary":{"validator_source":"only the 13 listed project/Portable source paths","exact14":"only the 14 listed existing governance manifest paths after a fresh rebind","forbidden":["Live","Current","Host memory","delete","install","provider","permission expansion"]}
+}

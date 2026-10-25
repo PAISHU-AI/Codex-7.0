@@ -1,0 +1,266 @@
+{
+  "schema_version": "paishu-ceo-agent/authority-hierarchy-registry-v1",
+  "registry_version": "1.2.0",
+  "active_routes": [
+    "PAISHU Source Route"
+  ],
+    "canonical_source": {
+        "authority_domain": "canonical-portable",
+        "authority_identity_and_precedence_invariant": true,
+        "id": "canonical-portable",
+        "role": "sole-runtime-source-authority",
+        "primary_root": "portable-runtime",
+    "governed_companion_sources": [
+      "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+            "skill_system/codex-v5"
+        ],
+        "governed_companion_sources_share_authority_domain": true,
+        "migration_source_includes_governed_companions": true,
+        "governed_contents_evolvable_only_via": "A3",
+        "change_action_class": "A3",
+    "portable_first": true,
+    "required_gates": [
+      "current-audit",
+      "exact-target-prehashes",
+      "frozen-plan-digest",
+      "plan-bound-user-approval",
+      "host-platform-permission",
+      "portable-first-apply",
+      "focused-verification",
+      "post-audit"
+    ]
+  },
+  "derived_surfaces": {
+    "live": {
+      "role": "execution-mirror",
+      "derives_from": "canonical-portable",
+      "action_class": "A4",
+      "can_override_source": false
+    },
+    "current": {
+      "role": "delivery-derivative",
+      "derives_from": "canonical-portable",
+      "action_class": "A4",
+      "can_override_source": false,
+      "stale_predecessor_blocks_authorized_replacement": false
+    }
+  },
+  "execution_hierarchy": {
+    "scope": "ceo-owned-cross-layer-management",
+    "direction": [
+      "paishu-ceo-agent",
+      "domain-owner",
+      "skill"
+    ],
+    "nodes": {
+      "paishu-ceo-agent": {
+        "role": "highest-bounded-execution-integrator",
+        "source_authority": false,
+        "approval_authority": false,
+        "platform_authority": false,
+        "global_router": false,
+        "dispatch_targets": [
+          "domain-owner"
+        ]
+      },
+      "domain-owner": {
+        "role": "domain-director",
+        "registered_domain_required": true,
+        "cross_owner_authority": false,
+        "dispatch_targets": [
+          "skill"
+        ]
+      },
+      "skill": {
+        "role": "subordinate-capability",
+        "active_dispatch_owner_cardinality": 1,
+        "source_authority": false,
+        "approval_authority": false,
+        "platform_authority": false,
+        "may_escalate_privilege": false,
+        "dispatch_targets": []
+      }
+    },
+    "allowed_edges": [
+      [
+        "paishu-ceo-agent",
+        "domain-owner"
+      ],
+      [
+        "domain-owner",
+        "skill"
+      ]
+    ],
+    "forbidden_edges": [
+      [
+        "domain-owner",
+        "paishu-ceo-agent"
+      ],
+      [
+        "skill",
+        "domain-owner"
+      ],
+      [
+        "skill",
+        "paishu-ceo-agent"
+      ],
+      [
+        "paishu-ceo-agent",
+        "skill"
+      ],
+      [
+        "host",
+        "skill"
+      ],
+      [
+        "domain-owner",
+        "host"
+      ],
+      [
+        "skill",
+        "host"
+      ]
+    ]
+  },
+  "coordination_routing_edges": [
+    [
+      "host",
+      "domain-owner"
+    ]
+  ],
+  "entry_conditions": {
+    "host-to-domain-owner": {
+      "ceo_scope_outcome": "NARROW_OWNER",
+      "remaining_host_gates": "resolved",
+      "registered_domain_owner_required": true
+    },
+    "paishu-ceo-agent-to-domain-owner": {
+      "ceo_scope_outcome": "DELEGATE",
+      "bounded_ceo_owned_scope_required": true
+    }
+  },
+  "host_boundary": {
+    "role": "coordination-routing-entry",
+    "domain_owner": false,
+    "source_authority": false,
+    "approval_authority": false,
+    "platform_authority": false,
+    "direct_skill_dispatch": false
+  },
+  "cleanup_governance_owner": "paishu-cleaner-agent",
+  "cleanup_governance_boundary": {
+    "scope": "ordinary-cleanup-triage-and-continuation",
+    "priority_labels": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "mutation_authority": false,
+    "priority_labels_grant_mutation_authority": false,
+    "mutation_requires": [
+      "applicable-a3-a4",
+      "exact-plan",
+      "platform-permission",
+      "engine-capability"
+    ],
+    "prohibited_cleanup_executors": [
+      "paishu-ceo-agent",
+      "domain-owner",
+      "skill"
+    ]
+  },
+  "domain_directors": [
+    {
+      "id": "architect",
+      "role_mesh_role": "Architect",
+      "display": "范冰冰（架构师）"
+    },
+    {
+      "id": "coder",
+      "role_mesh_role": "Coder",
+      "display": "唐嫣（编码师）"
+    },
+    {
+      "id": "debugger",
+      "role_mesh_role": "Debugger",
+      "display": "杨幂（调试师）"
+    },
+    {
+      "id": "project-assistant",
+      "role_mesh_role": "Project Assistant",
+      "display": "赵丽颖（项目助手）"
+    },
+    {
+      "id": "rule-governor",
+      "role_mesh_role": "Rule Governor",
+      "display": "章子怡（规则师）"
+    },
+    {
+      "id": "information-expert",
+      "role_mesh_role": "Information Expert",
+      "display": "周迅（信息专家）"
+    },
+    {
+      "id": "content-expert",
+      "role_mesh_role": "Content Expert",
+      "display": "高圆圆（文案专家）"
+    },
+    {
+      "id": "office-expert",
+      "role_mesh_role": "Office Expert",
+      "display": "林志玲（办公专家）"
+    },
+    {
+      "id": "product-expert",
+      "role_mesh_role": "Product Expert",
+      "display": "舒淇（产品专家）"
+    },
+    {
+      "id": "design-expert",
+      "role_mesh_role": "Design Expert",
+      "display": "倪妮（设计专家）"
+    },
+    {
+      "id": "security-expert",
+      "role_mesh_role": "Security Expert",
+      "display": "俞飞鸿（安全专家）"
+    },
+    {
+      "id": "automation-expert",
+      "role_mesh_role": "Automation Expert",
+      "display": "佟丽娅（自动化专家）"
+    },
+    {
+      "id": "runtime-agent-expert",
+      "role_mesh_role": "Runtime Agent Expert",
+      "display": "刘诗诗（智体专家）"
+    },
+    {
+      "id": "multimedia-expert",
+      "role_mesh_role": "Multimedia Expert",
+      "display": "张雨绮（多媒体专家）"
+    }
+  ],
+  "coordination_roles_not_domain_directors": [
+    "Visible Assistant",
+    "Host"
+  ],
+  "enforcement": {
+    "reverse_privilege": "deny",
+    "direct_skill_escalation": "deny",
+    "unregistered_cross_owner_interference": "deny",
+    "canonical_source_override": "deny",
+    "approval_manufacture": "deny",
+    "platform_permission_manufacture": "deny",
+    "third_active_route": "deny",
+    "global_router_expansion": "deny"
+  },
+  "external_constraints": {
+    "system_developer_user_project_precedence": "preserved",
+    "host_platform_permission_required": true,
+    "approval_does_not_create_platform_permission": true,
+    "platform_permission_does_not_create_approval": true
+  }
+}

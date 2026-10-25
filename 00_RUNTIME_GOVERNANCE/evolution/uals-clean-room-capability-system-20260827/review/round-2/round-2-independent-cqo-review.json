@@ -1,0 +1,78 @@
+{
+  "schema_version": "paishu-independent-cqo/round-2-review-v1",
+  "status": "reject",
+  "reviewer": "paishu-cqo-agent",
+  "mode": "REVIEW",
+  "mutation_authority": false,
+  "exact_bindings": {
+    "implementation_payload_tree_sha256": "5e8c6b2eef8c1221df6f282b37b79b17774abc728ac687e745736d422609a412",
+    "candidate_manifest_sha256": "abc5881528c115581c3c6ef6650035b14aecc7605e9347e49a2012728db13a5a",
+    "repair_round_record_sha256": "4c0ad8e941702c555a439237e88548654c47b07583ab4add6e5922d24a39b110",
+    "focused_repair_receipt_sha256": "76db984e4858bbc24cc5c4e3836e41bd02635c3a4df7390f434ec5c50eaa7339",
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e",
+    "source_archive_sha256": "d52cb2b6579f2fd600a8b0d5d011d45415ead5f2f5fdc3d1de66cb4c56d1c898"
+  },
+  "gate_decisions": [
+    {
+      "gate": "payload_and_candidate_binding",
+      "status": "promotion_review_pass",
+      "reason": "The 27-file payload tree and candidate manifest hashes match independently."
+    },
+    {
+      "gate": "full_and_focused_tests",
+      "status": "promotion_review_pass",
+      "reason": "Fresh temporary runner passed 44 of 44 full tests and 10 of 10 focused security tests."
+    },
+    {
+      "gate": "round_1_findings",
+      "status": "reject",
+      "reason": "Ten findings are resolved; SEC-BLOCKER-004 and SEC-HIGH-005 remain incomplete."
+    },
+    {
+      "gate": "provider_neutral_off_by_default",
+      "status": "promotion_review_pass",
+      "reason": "No endpoint, credential, vendor schema, network default, or paid provider call is embedded."
+    },
+    {
+      "gate": "contamination_and_scope_absence",
+      "status": "promotion_review_pass",
+      "reason": "No exact source match, protected 8-token phrase, clone shape, vendor literal, or education scope was found."
+    },
+    {
+      "gate": "38_coverage_claim",
+      "status": "promotion_review_pass",
+      "reason": "The candidate now explicitly claims registry, owner mapping, and shared-core envelope coverage only, not 38 domain workflow executions."
+    },
+    {
+      "gate": "fail_closed_security",
+      "status": "reject",
+      "reason": "Unclassified model and telemetry metadata can egress; telemetry has no timeout isolation; the response contract accepts invalid state and next action."
+    },
+    {
+      "gate": "bounded_retry_contract",
+      "status": "manual_check",
+      "reason": "No automatic retry is performed, but the frozen bounded exponential retry contract is not implemented."
+    }
+  ],
+  "promotion_decision": {
+    "exact_target": "services/paishu-neutral-capability-runtime",
+    "target_absent_at_review": true,
+    "target_precondition_declared": true,
+    "promotion_status": "reject",
+    "promotion_plan_created": false,
+    "promotion_applied": false,
+    "reason": "Target absence and correct candidate binding do not override unresolved security Blockers."
+  },
+  "zero_skill_decision": {
+    "zero_skill_target_justified": true,
+    "portable_skill_promotion": "not_applicable",
+    "installed_skill_index_update": "not_applicable",
+    "skill_source_review_update": "not_applicable",
+    "skill_tier_update": "not_applicable",
+    "active_route_change": "not_applicable",
+    "reason": "The candidate remains a project-level shared runtime core and is not an independently routable Skill."
+  },
+  "next_safe_action": "Return the five open findings to the implementation owner for one bounded repair round, then re-run independent CQO review against a new exact payload tree and candidate hash.",
+  "out_of_scope_mutations": []
+}

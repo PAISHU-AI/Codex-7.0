@@ -1,0 +1,13 @@
+# A1 计划｜Batch37 全库处置台账 r07 精确续接
+
+- 冻结时间：2026-09-25 22:36（Asia/Shanghai）；负责人 PAISHU；仅续接 [Batch36 三 ID 同版修订收据](AI_SELF_MEDIA_THREE_ID_REVIEW_REVISION_RECEIPT__20260925.md)。r06 JSON/MD 只读，SHA 分别 `15bd9fee2c28a32235b242efb4a07a71c0d5024c0c00499c6a6c00fe198c3629`、`ebb7c08646ee3d737b73b58af37b7e0ceb4c5935ef9386ff56531c3fd1fcb5cf`，r06 规范 digest `sha256:8b3163bbbd29d44aac693f34fd4156e421a2bec959ae3ecc74f21c059284a450`。r07 JSON/MD 两路径当前 ABSENT，不覆盖旧快照。
+- 唯一允许变化 ID 集合：`KB-65-CONTENT-DISTRIBUTION-DOC-9F64CD1F077D`、`KB-65-CREATIVE-MARKETING-TEXT-ASSETS-DOC-C9CF0BEC811E`、`KB-65-CREATIVE-SCIENCE-CONTENT-DOC-613D9E05083B`。目录当前 SHA `58fc962314e83caed733582cad9ceabedb4facad5363c7ce2a7deac9b0fdb50a`；三个新正式 MD SHA 依次 `51b4c6ea8cb59854f3e1dad92bfcb96097dbfba5671ff10cc102c93b43b8b791`、`8bd9d5c8f1e57a269f67700cf6bf6bd63d47c5cab900035e51f65721e2b54c5a`、`1239fe860b3684f83242ac7aacec7582eb0cd44511cbd35eb96c64c9517ac5d5`；旧 MD SHA 依次 `c47f30178dac96ec7b13b8987dc36df1f71fbd5adeac2a08d9f7543895eabd6c`、`8eb8c05539e445f3bf84d7ffdd136efa93710baad0310b7bbc00d6bc04888a3d`、`fc6f3953addd546d2997838dcc4a7e8ed4668b1addb38139502aa12b9a732409`。
+- 刷新器 `scripts/refresh_full_corpus_disposition_ledger.py` 前态 SHA `b76d7c18e0e04b8d58aaa8c7c7839f892bd797c05a560ce597afd2bbd2e2b3bb`；测试 `tests/test_refresh_full_corpus_disposition_ledger.py` 前态 SHA `5d4d6ee13336c46613e8d264568916bda1b82f62ed6f5f3645fe601d9c94a142`。只改这两文件和新 r07 JSON/MD；脚本/测试先在仓库外精确备份、验 SHA，执行前再查两新路径空位、当天 Asia/Shanghai 日期及 r06/目录/source 指纹。
+
+## 机器差异门
+
+旧台账声明的 7 个输入只允许全局 `KNOWLEDGE_INDEX.md`、`VERSION_INDEX.md`、`catalog.json` 三项改变；SOURCE_INDEX、TAG_INDEX、Phase7 清单、向量发布清单必须原 SHA。用现时官方构建器独立重编译并逐字比对活动目录；763 ID 仅上述三条的 current path/SHA/source_ids 可变，其余 **760** 条全字段不变；853 来源集合、分类风险计数和 80 发布 external_id 不变。三个 ID 仍 `review/pending_review/internal`、`source_date=null`、`last_verified_at=null`，`source_ref` 不变。ZIP source_ids 只允许旧列表末尾分别增 `0040`、`0042/0044`、`0041`，并逐一核已登记 ZIP 真 SHA 与本地 SOURCE_INDEX 的反向关系；不得新增未登记来源或改变任一非目标的 source_ids。
+
+刷新器仅在固定 r06 digest + 精确三 ID 集下开放这项 source_ids 增量；单 ID、旧两 ID 及历史 r02–r06 字节兼容路径不得放宽。先聚焦测试、dry-run，再以执行时真实生成时间只 apply 一次，随后 `--verify-existing`；要求 changed_ids 恰三条、rejected=0、fallback=0。后验 Markdown-first 777/0 错、在线 G10 0 Finding/80 清单一致。任何 digest、源指纹、状态/密级、非目标、平台权限或测试门失败即停，脚本/测试按仓库外备份恢复，新 pair 不覆盖旧版；本计划不写正式 KB、原始 SOURCE、资产/全局索引、数据库、向量、集合、Provider、Portable、Live、Current。
+
+<!-- PAISHU_META created_at=2026-09-25T22:36:00+08:00 updated_at=2026-09-25T22:36:00+08:00 last_verified_at=2026-09-25T22:36:00+08:00 authority_scope=project-governance-plan source_hash=sha256:58fc962314e83caed733582cad9ceabedb4facad5363c7ce2a7deac9b0fdb50a freshness_status=current supersedes=none superseded_by=none -->

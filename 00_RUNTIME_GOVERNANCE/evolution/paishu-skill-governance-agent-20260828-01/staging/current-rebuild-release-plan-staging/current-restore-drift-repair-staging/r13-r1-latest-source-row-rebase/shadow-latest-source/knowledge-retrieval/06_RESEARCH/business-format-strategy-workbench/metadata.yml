@@ -1,0 +1,70 @@
+id: business-format-strategy-workbench
+title: "公开证据驱动的业态战略工作台"
+category: 06_RESEARCH
+type: evidence-led-strategy-workbench
+owner: PAISHU Knowledge Steward
+dispatch_owner: paishu-coo-agent
+status: active
+language: zh-CN
+access_tier: internal
+last_reviewed: "2026-08-06"
+source_ref:
+  - source/source-registry.json
+  - cases/public-cases.json
+  - cases/synthetic-boundary-cases.json
+created_at: "2026-08-05T23:55:00+08:00"
+updated_at: "2026-08-06T00:44:00+08:00"
+last_verified_at: "2026-08-06T00:44:00+08:00"
+authority_scope: project
+freshness_status: current
+supersedes: none
+source_registry_sha256: "7fb8f22c6cb67ddda563a05ccee153cec59d9533cc46f3142d68e4b4bff2898f"
+public_case_corpus_sha256: "bd35c7b7899320c2112eb441136826bd45b504b13d0de6b2bd2907dd7fc0a0a6"
+synthetic_case_corpus_sha256: "f455e1e2eb5113e91fcb27d125d08f49d26a510125d7b5dfe04c5ad9a718c4b6"
+semantic_kernel: ../business-format-and-value-chain-boundary/
+core_industries:
+  - retail
+  - food-service
+  - ecommerce
+  - travel-and-experiences
+  - services
+  - health
+evidence_levels: [E0, E1, E2, E3, E4]
+modes: [PUBLIC_RESEARCH, INTERNAL_DECISION]
+compiled_skill:
+  name: business-format-strategy-workbench
+  version: "1.0.0"
+  source_dir: skill-source/business-format-strategy-workbench
+  package: ../../99_COMPILED_SKILLS/business-format-strategy-workbench.skill
+  build_status: compiled-promoted
+  install_status: portable-and-live-verified
+  activation: explicit-only
+  package_sha256: "8c944b99e8cab4a50af6cb372696da6148413f2b47765a3c567ec635e7171332"
+  future_portable_target: portable-runtime/.codex/skills/business-format-strategy-workbench
+  promotion_authorized: true
+  portable_tree_sha256: "7095fba2d16cdeda3ebfc285869d71c4ff7b6ce3484b4427ba6dbbda7241907a"
+  live_tree_sha256: "7095fba2d16cdeda3ebfc285869d71c4ff7b6ce3484b4427ba6dbbda7241907a"
+  fresh_session_discovery: current-host-session-pass
+vector_projection:
+  collection: paishu-global-v2
+  status: active
+  publish_root_built: true
+  publish_external_id: "87_公开证据驱动的业态战略工作台_待审核.md"
+  publish_sha256: "0c867b44bdffc612e287acca11c6f16c903b479ad6bcfe0a9dd4fb1e2a3afb34"
+  database_content_hash: "988b0ce757790589ee35ca265f9ff7b5f0feec2ed8173ef7723071f0a87c2360"
+  ingested: true
+  document_id: "74edc4b7-6efb-4316-9af2-081e816d12ca"
+  revision: 2
+  chunks: 3
+  default_retrieval: active-default-retrieval
+content_review:
+  status: passed
+  reviewed_at: "2026-08-06T00:44:00+08:00"
+  reviewer: "PAISHU Knowledge Steward"
+  evidence:
+    - "python3 -B knowledge-retrieval/06_RESEARCH/business-format-strategy-workbench/scripts/validate_asset.py --package knowledge-retrieval/99_COMPILED_SKILLS/business-format-strategy-workbench.skill"
+    - "python3 -B portable-runtime/.codex/skills/business-format-strategy-workbench/scripts/validate_workbench.py"
+    - "python3 -B /Users/hinchamtsang/.codex/skills/business-format-strategy-workbench/scripts/validate_workbench.py"
+    - "paishu-kb health"
+    - "paishu-kb search \"业态战略工作台 公开证据 INTERNAL_DECISION 缺 E4 WAITING_E4\" --top-k 3"
+    - "python3 -B scripts/audit_knowledge_governance.py"

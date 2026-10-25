@@ -1,0 +1,199 @@
+{
+  "schema_version": "paishu-independent-cqo/verification-rerun-v1",
+  "status": "reject",
+  "review_mode": "REVIEW",
+  "mutation_authority": false,
+  "executed_at": "2026-08-27T15:47:10+08:00",
+  "execution_boundary": {
+    "network_used": false,
+    "provider_called": false,
+    "package_code_executed": false,
+    "package_manager_executed": false,
+    "workspace_runner_executed_in_place": false,
+    "runner_execution_location": "fresh temporary copy",
+    "writes_outside_review": false
+  },
+  "frozen_input_binding": {
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "clean_room_spec_hash_match": true,
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e",
+    "contamination_denylist_hash_match": true
+  },
+  "artifact_binding": {
+    "implementation_payload_file_count": 25,
+    "implementation_payload_tree_sha256": "14e7294c0bf54e7417623be392a7146f3ebf7f4bdc974f11499456aa5816dccb",
+    "independent_tree_recomputation_match": true,
+    "implementation_manifest_sha256": "4fd10fbaed3778a7743bf580a51cdde70d9e34f00da435bb33cbd6cc4ef1dd23",
+    "implementation_closeout_sha256": "5572e9d41346a3b7e9b3d0d0f5ae49ca3d4e7ba7540902cd348285389a7eea79",
+    "candidate_manifest_sha256": "2a2b24fe5c7776eca37148a1e6cc4af6d328d9833f6fce36fed604d3234131fa",
+    "candidate_tree_sha256": "d89ef1cbf7a1bb98962d1cfcc0a3601f73ddef01d904387673bd7b19a0bd01fd",
+    "candidate_file_count": 1,
+    "capability_coverage_map_sha256": "005426c212c4bdc9b958c69fecdb0c0a52a635bfda1b88b408441959fa7816e3",
+    "security_threat_control_matrix_sha256": "ba95ff84b2ff7c9f5bdcaee6e8a23dc63f14979a835c6feaa1bc24a2ebee3e15",
+    "source_provenance_declaration_sha256": "b298018c0e1d550caddd93e7311bdb92d037f9e2edf5bf2707aad4d776231f44",
+    "canonical_skill_prehashes_sha256": "af234aa3811ff5ae5f6e1c48b398d4995ffb946dbf064063c0f9a2d29fec18f7"
+  },
+  "official_runner_rerun": {
+    "exit_code": 0,
+    "runner_status": "pass",
+    "python_version": "3.14.6",
+    "test_count": 34,
+    "test_status": "pass",
+    "test_output_sha256": "ea158ea29347d27cff76ae6fa47bc0917846dcfbca70fb6de59d4b1a22bd8811",
+    "checks": {
+      "frozen_inputs": "pass",
+      "python_compile": "pass",
+      "canonical_skill_prehashes": "pass",
+      "capability_registry_38_of_38": "pass",
+      "black_box_vector_count_76": "pass",
+      "scope_absence": "pass",
+      "automated_contamination": "pass",
+      "local_timing_observation": "pass"
+    },
+    "manual_checks_reported_by_runner": [
+      "BACKING_STORE_ADAPTER_UNSELECTED",
+      "TELEMETRY_SINK_ADAPTER_UNSELECTED",
+      "EXTERNAL_RELAY_CONTRACT_UNSELECTED",
+      "INDEPENDENT_SEMANTIC_CONTAMINATION_REVIEW_PENDING"
+    ],
+    "timing_claim_review": {
+      "status": "promotion_review_pass",
+      "cold_samples": 200,
+      "warm_samples": 2000,
+      "observed_cold_p95_ms": 0.053791,
+      "observed_warm_p95_ms": 0.047875,
+      "claim_boundary_present": true,
+      "production_slo_claimed": false,
+      "external_adapter_benchmark_claimed": false
+    }
+  },
+  "independent_negative_probe": {
+    "status": "reject",
+    "reproducible_probe_path": "review/independent_security_probes.py",
+    "reproducible_probe_sha256": "e234fe44df7130fd467f58262a2f08a98374295c220cea308973d9213b2ad283",
+    "reproduced_output_sha256": "8507cb20d6d56e28ee63884db3292676ddbd1209a66f820cc677f49f8b8725ed",
+    "reproduced_exit_code": 0,
+    "probe_count": 10,
+    "failed_fail_closed_expectations": 10,
+    "results": [
+      {
+        "probe_id": "PROBE-CONCURRENT-IDEMPOTENCY",
+        "result": "fail",
+        "observation": {
+          "same_request_concurrent_calls": 8,
+          "adapter_attempts": 8,
+          "all_responses_complete": true
+        }
+      },
+      {
+        "probe_id": "PROBE-TIMEOUT-CANCELLATION",
+        "result": "fail",
+        "observation": {
+          "runtime_returned_timeout": true,
+          "underlying_adapter_completed_after_return": true,
+          "adapter_attempts": 1
+        }
+      },
+      {
+        "probe_id": "PROBE-CIRCUIT-BREAKER",
+        "result": "fail",
+        "observation": {
+          "failed_requests": 8,
+          "adapter_attempts": 8,
+          "circuit_opened": false
+        }
+      },
+      {
+        "probe_id": "PROBE-RATE-LIMIT",
+        "result": "fail",
+        "observation": {
+          "requests": 30,
+          "complete": 30,
+          "adapter_attempts": 30,
+          "rate_limited": 0
+        }
+      },
+      {
+        "probe_id": "PROBE-MISSING-CLASSIFICATION",
+        "result": "fail",
+        "observation": {
+          "raw_value_seen_by_adapter": true,
+          "response_status": "complete"
+        }
+      },
+      {
+        "probe_id": "PROBE-TELEMETRY-AUTHORIZATION",
+        "result": "fail",
+        "observation": {
+          "unverified_identity_accepted": true,
+          "stored_event_count": 1
+        }
+      },
+      {
+        "probe_id": "PROBE-PLATFORM-PERMISSION-TRUST",
+        "result": "fail",
+        "observation": {
+          "client_asserted_permission_accepted": true,
+          "response_status": "complete"
+        }
+      },
+      {
+        "probe_id": "PROBE-GENERIC-PROVIDER-FAILURE",
+        "result": "fail",
+        "observation": {
+          "exception_escaped": true,
+          "exception_class": "RuntimeError"
+        }
+      },
+      {
+        "probe_id": "PROBE-MALFORMED-PRINCIPAL",
+        "result": "fail",
+        "observation": {
+          "exception_escaped": true,
+          "exception_class": "TypeError"
+        }
+      },
+      {
+        "probe_id": "PROBE-NEGATIVE-USAGE",
+        "result": "fail",
+        "observation": {
+          "negative_usage_accepted": true,
+          "global_input_units": -100,
+          "global_output_units": -100,
+          "global_estimated_cost": -99.0
+        }
+      }
+    ]
+  },
+  "coverage_review": {
+    "registry_count": 38,
+    "ordered_ids_exact": true,
+    "duplicate_ids": [],
+    "missing_ids": [],
+    "realization_counts": {
+      "implemented_adapter_interface": 3,
+      "implemented_core": 6,
+      "implemented_core_module": 1,
+      "mapped_existing": 26,
+      "mapped_existing_plus_core": 1,
+      "mapped_existing_plus_module": 1
+    },
+    "declared_status_counts": {
+      "tested": 33,
+      "specified": 2,
+      "manual_check": 3
+    },
+    "functional_coverage_decision": "reject",
+    "reason": "The registry and two-vector-per-ID matrix are exact, but 26 mapped workflows execute the same generic receipt path, two lanes are design-only, and three adapters remain manual_check. This is structural coverage, not operational proof of all 38 capability contracts."
+  },
+  "wrapper_anomaly": {
+    "runner_affected": false,
+    "description": "The first shell wrapper used the zsh read-only variable name status after the runner had executed. The isolation was discarded and the full run was repeated with a non-reserved variable."
+  },
+  "final_disposition": {
+    "official_runner_green": true,
+    "official_runner_sufficient_for_promotion": false,
+    "independent_security_gate": "reject",
+    "promotion_gate": "reject"
+  }
+}

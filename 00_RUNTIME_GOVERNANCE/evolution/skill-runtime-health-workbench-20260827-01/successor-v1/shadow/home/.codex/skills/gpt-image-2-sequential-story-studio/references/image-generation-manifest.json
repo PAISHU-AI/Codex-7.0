@@ -1,0 +1,25 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-2-sequential-story-studio",
+  "owner": "gpt-image-2-sequential-story-studio",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["comic-sequence", "editorial-image-sequence", "multi-frame-story", "sequential-storyboard", "sequential-visual-story", "visual-scene-progression"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-2",
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-2-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["story strategy", "script writing", "motion-video production", "independent single image", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "sequential-story-v1",
+    "required_checks": ["identity continuity", "spatial continuity", "prop state", "screen direction", "chronology", "emotional progression", "frame order"],
+    "exact_glyph_qa": true
+  }
+}

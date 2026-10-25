@@ -1,0 +1,85 @@
+{
+  "schema_version": "paishu/current-release-closure-evidence-v1",
+  "captured_at": "2026-08-06T01:24:00+08:00",
+  "source_line": "User requested continuing from active retrieval to the next closure layer.",
+  "scope": "Business Format Workbench active-retrieval follow-up Current package release closure",
+  "authority": {
+    "action_class": "A2 Current derivative rebuild and release validation",
+    "authorized_by_user": "那就继续，做到另外一层闭环",
+    "bounded_targets": [
+      "输出/资产包/Current/PAISHU-Codex-Current.zip",
+      "输出/资产包/Current/PAISHU-Codex-Current.SHA256.txt",
+      "输出/资产包/Current/PAISHU-Codex-Current.install.sh",
+      "输出/资产包/Current/PAISHU-Codex-Current.install.sh.SHA256.txt",
+      "输出/资产包/Current/PAISHU-Codex-Current.system-prompt-runtime.txt",
+      "输出/资产包/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt"
+    ],
+    "forbidden_operations": [
+      "portable_runtime_mutation",
+      "live_sync",
+      "provider_login",
+      "provider_upload",
+      "source_deletion",
+      "cleanup_apply",
+      "restore_apply"
+    ]
+  },
+  "preflight": {
+    "runtime_version_contract": "passed",
+    "role_activation_contract": "passed",
+    "paishu_ceo_agent_validation": "passed",
+    "paishu_cleaner_agent_validation": "passed",
+    "paishu_executive_agents_validation": "passed with advisory shared-core warnings only",
+    "portable_runtime_audit": {
+      "status": "passed",
+      "portable_codex_skills": 310,
+      "live_codex_skills": 310,
+      "portable_memory_files": 240,
+      "live_memory_files": 240,
+      "portable_custom_agents": 15,
+      "live_custom_agents": 15,
+      "portable_agent_skills": 11,
+      "live_agent_skills": 11,
+      "diffs": "empty"
+    },
+    "project_memory_evidence": "passed",
+    "knowledge_governance": {
+      "status": "passed",
+      "publish_records": 89,
+      "source_documents": 89,
+      "database_documents": 166,
+      "missing_documents": 0,
+      "changed_documents": 0,
+      "enabled_extras": 0,
+      "disabled_extras": 77
+    },
+    "skill_execution_tiers": "passed with active_skill_count=310",
+    "source_review": "passed with record_count=310",
+    "delivery_surface_validation": "passed",
+    "skill_routes": "passed"
+  },
+  "first_release_pass_before_documentation_update": {
+    "build_current_package": "passed",
+    "verify_restored_runtime": "passed",
+    "audit_asset_pack_freshness": "passed",
+    "verify_checksum_hygiene": "passed",
+    "final_release_check": "passed",
+    "final_release_summary": "PASS: PAISHU Codex V6.0.3 release checks are clean."
+  },
+  "post_documentation_rule": {
+    "reason": "The status and evidence files are part of the Current source contract. After writing them, the Current package must be rebuilt and the release gates must pass again.",
+    "required_after_this_record": [
+      "python3 -B scripts/build_current_package.py",
+      "bash scripts/verify_restored_runtime.sh",
+      "python3 -B scripts/audit_asset_pack_freshness.py --package '输出/资产包/Current'",
+      "bash scripts/verify_colleague_pack_checksum.sh '输出/资产包/Current/PAISHU-Codex-Current.SHA256.txt'",
+      "python3 -B scripts/validate_asset_package_delivery_surfaces.py",
+      "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+    ]
+  },
+  "notes": [
+    "The final package hash is intentionally not frozen in this source-included evidence record, because the package is rebuilt after this record enters the source contract.",
+    "Final command 输出/PPT与演示/outputs after the post-documentation rebuild are reported by the host final response and the final release gate itself.",
+    "No provider action, Live sync, source deletion, cleanup apply, or restore apply is part of this closure."
+  ]
+}

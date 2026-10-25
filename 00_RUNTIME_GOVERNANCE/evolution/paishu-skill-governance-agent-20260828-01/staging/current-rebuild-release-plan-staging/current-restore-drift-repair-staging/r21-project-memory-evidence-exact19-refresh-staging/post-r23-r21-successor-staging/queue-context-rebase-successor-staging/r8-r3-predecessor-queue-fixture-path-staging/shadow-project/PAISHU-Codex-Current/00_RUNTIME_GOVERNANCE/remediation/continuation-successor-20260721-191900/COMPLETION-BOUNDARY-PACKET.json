@@ -1,0 +1,38 @@
+{
+  "approval_authority": false,
+  "blocking_reason": "Current queue is WAITING_APPROVAL but REMEDIATE-TARGET-BINDINGS is MANUAL_CHECK; A3 approval is invalid until every actionable finding has frozen targets and approval-required findings have v2 phase-slice children.",
+  "blocking_task": "REMEDIATE-APPROVAL-GATE",
+  "can_complete_current_queue": false,
+  "created_at": "2026-07-21T19:50:36+08:00",
+  "evidence_packets": {
+    "next_continuation_packet": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/remediation/continuation-successor-20260721-191900/NEXT-CONTINUATION-PACKET.json",
+      "sha256": "sha256:3fc1438ec1b5e02a8e9b988bca3549becfb367044e55b38dc4e879b355b03482"
+    },
+    "target_binding_review": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/remediation/continuation-successor-20260721-191900/TARGET-BINDING-REVIEW.json",
+      "sha256": "sha256:5e154629cb6e703186d1e8e458269b4477ae8a9092c2cfe79c5b20ecc9ffcc13"
+    }
+  },
+  "mutation_authority": false,
+  "queue_id": "queue-bb9e1da4c797ae4654d5ae9f",
+  "queue_revision": 95,
+  "queue_state": "WAITING_APPROVAL",
+  "required_to_complete": [
+    "Do not approve the current REMEDIATE-APPROVAL-GATE.",
+    "Create or supersede into a narrower successor queue that removes the stale G09 mutation target and splits G08/G10/G13/G14/G15 by exact target group.",
+    "Bind G08 project-doc metadata/index work as A3 only if exact project files are approved.",
+    "Bind G13/G14 live runtime prompt sync as A4 with platform permission only after exact target hashes are current.",
+    "Route G15 through VERIFY-BUILD-CURRENT-PACKAGE exact targets instead of ordinary finding remediation.",
+    "Require vector service/source-parity evidence before binding G10."
+  ],
+  "safe_next_operator_action": "Use NEXT-CONTINUATION-PACKET.json to initialize a narrow successor or supersede authorization request. Do not mutate Live, Current, Portable, memory, or vector service from this packet alone.",
+  "schema_version": "paishu-remediation-completion-boundary/v1",
+  "verified_state": {
+    "failed_tasks": 0,
+    "manual_check_tasks": 1,
+    "queue_valid": true,
+    "running_tasks": 0,
+    "waiting_approval_tasks": 1
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "paishu-kimi-cli-manifest/v1",
+  "created_at_utc": "2026-08-04T05:11:57+00:00",
+  "command": [
+    "kimi",
+    "--model",
+    "kimi-code/k3-256k",
+    "--skills-dir",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/generated-skills/kimi-native-skills",
+    "--prompt",
+    "<prompt redacted; see prompt_sha256 and prompt_file>",
+    "--output-format",
+    "text"
+  ],
+  "kimi_path": "/Users/hinchamtsang/.kimi-code/bin/kimi",
+  "kimi_version": "0.31.1",
+  "skills_dirs": [
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/generated-skills/kimi-native-skills"
+  ],
+  "formal_carriers": [
+    "pptx"
+  ],
+  "agent_contexts": [
+    "cluster-agent"
+  ],
+  "agent_inheritance_policy": {
+    "applies_to": [
+      "sub-agent",
+      "agentswarm",
+      "cluster-agent",
+      "background-agent"
+    ],
+    "inherits_kimi_first_for_formal_carriers": true,
+    "default_model": "K3-256k",
+    "default_thinking": "high",
+    "must_not_downgrade_defaults_without_explicit_override": true
+  },
+  "carrier_defaults": {
+    "applies_to": [
+      "html",
+      "pptx",
+      "pdf"
+    ],
+    "default_model": "K3-256k",
+    "default_thinking": "high",
+    "model_default_applied": false,
+    "thinking_default_applied": true
+  },
+  "visual_plan_access": {
+    "full_visual_plan_allowed": true,
+    "approved_prompt_envelope_only": true,
+    "allowed_scope": [
+      "layout",
+      "typography",
+      "font-family",
+      "font-size",
+      "color-palette",
+      "spacing-grid",
+      "pptx-layout-specification",
+      "document-visual-design-contract",
+      "motion-and-static-fallback-contract",
+      "paishu-ppt-skill-visual-rules"
+    ],
+    "direct_local_file_read_by_kimi": false,
+    "prohibited_data_still_excluded": true
+  },
+  "visual_generation_chain": {
+    "actual_chain": [
+      "paishu-content-file-design",
+      "paishu-ppt-skill",
+      "paishu-visual-plan",
+      "kimi-k3-first-pass-carrier-generation",
+      "codex-paishu-local-materialization-and-qa"
+    ],
+    "semantic_equivalence": "guizang-ppt-equivalent visual capability",
+    "guizang_ppt_skill_called": false,
+    "claim_guizang_as_owner_or_execution_step": false
+  },
+  "selected_model": "kimi-code/k3-256k",
+  "selected_thinking": "high",
+  "thinking_cli_supported": false,
+  "thinking_passed_to_cli": false,
+  "thinking_delivery": "prompt-envelope",
+  "prompt_file": "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/kimi-k3-provider-probe-configured-alias/adapter-cluster-agent/adapter-cluster-agent.prompt.md",
+  "prompt_sha256": "sha256:aa845676a99b9b7d412e11d3f07ee04b3b7ac8f8fe7793059dc0937adc2b3881",
+  "response_file": "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/kimi-k3-provider-probe-configured-alias/adapter-cluster-agent/adapter-cluster-agent.response.txt",
+  "stderr_file": "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/kimi-k3-provider-probe-configured-alias/adapter-cluster-agent/adapter-cluster-agent.stderr.txt",
+  "exit_code": 0,
+  "timeout_seconds": 120,
+  "max_attempts": 1,
+  "retry_transient_failures": false,
+  "attempt_count": 1,
+  "fallback_after_attempts": 1,
+  "stop_reason": "success",
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "timed_out": false,
+      "failure_class": null,
+      "response_file": "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/kimi-k3-provider-probe-configured-alias/adapter-cluster-agent/adapter-cluster-agent.attempt-1.response.txt",
+      "stderr_file": "/Users/hinchamtsang/GPT Codex PAISHU HONE /output/kimi-k3-provider-probe-configured-alias/adapter-cluster-agent/adapter-cluster-agent.attempt-1.stderr.txt"
+    }
+  ],
+  "timed_out": false,
+  "failure_class": null,
+  "fallback_recommended": false,
+  "data_leaves_device": true,
+  "confirmation": "confirm-external-send",
+  "mutation_authority": false,
+  "provider_mutation": false,
+  "notes": [
+    "Kimi output is provider output and must be source-checked before final use.",
+    "HTML/PPTX/PDF carrier generation auto-triggers the Kimi provider route when external send is allowed.",
+    "Formal or near-final HTML/PPTX/PDF Kimi-first carrier generation defaults to K3-256k with thinking high unless explicitly overridden.",
+    "Sub-agent, AgentSwarm, cluster-agent, and background-agent contexts inherit the same formal carrier defaults.",
+    "Kimi may receive the complete approved visual plan in the prompt envelope, including layout, typography, font sizes, colors, PPTX layout specification, motion/static fallback, and PAISHU-ppt visual rules.",
+    "The visual capability is guizang-ppt-equivalent in semantics, but the actual execution chain uses PAISHU-ppt, PAISHU visual plans, Kimi K3 first-pass carrier generation, and Codex/PAISHU local materialization; guizang-ppt is not called.",
+    "If the installed Kimi CLI has no --thinking flag, thinking is carried in the prompt envelope and manifest instead of an unsupported CLI argument.",
+    "Direct provider failures stop immediately and recommend Codex-native fallback; max_attempts is a cap, not a required attempt count.",
+    "Wrapper does not call login, provider mutation, yolo, auto, web, upgrade, or update."
+  ]
+}

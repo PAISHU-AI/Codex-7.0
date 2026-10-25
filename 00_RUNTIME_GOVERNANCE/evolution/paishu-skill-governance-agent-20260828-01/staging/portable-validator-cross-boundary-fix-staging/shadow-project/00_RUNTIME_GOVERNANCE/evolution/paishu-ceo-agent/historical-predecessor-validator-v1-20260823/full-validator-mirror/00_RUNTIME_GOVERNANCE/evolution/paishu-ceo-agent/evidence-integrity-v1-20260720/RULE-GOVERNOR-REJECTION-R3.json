@@ -1,0 +1,30 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-rule-governor-decision-v1",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "review_round": "R3",
+  "decision": "packet_generation_rejected_for_forward_repair",
+  "reviewer": "rule-governor",
+  "reviewed_at": "2026-07-20T16:35:18Z",
+  "r3_evaluation_manifest_sha256": "sha256:400b89d4a9c555f495cfae359c3d8da6e083215cf62602a65664aa39d2c01721",
+  "r3_candidate_manifest_sha256": "sha256:29d7a13269bfdf7f1d051503f26878003c6533e6c94998f3458a670ae45e664c",
+  "r3_candidate_ledger_sha256": "sha256:69a57b88582e228bf5ac7bc1be19cf0bad74c0d15fa78adac9190003518c8a2e",
+  "r3_promotion_plan_sha256": "sha256:857e5eff88fd3328266ea530602b44026aec465c79f2b75de9a05272735edbcf",
+  "r3_waiting_packet_sha256": "sha256:e9b17647f9fa85843d10b44f7e2d69511af9a7a198ad85650f993cc266cb7daa",
+  "blocking_findings": [
+    {
+      "id": "R3-PREHASH-PROVENANCE-INVALID",
+      "disposition": "regenerate_packet_from_canonical_portable",
+      "summary": "The R3 packet inherited sha256:a7a3c505... for tests/test_queue_e2e.py from stale Current or old evolution metadata instead of reading the canonical Portable realpath. The canonical Portable, Live, baseline-r2, staging, and staging-r3 copies all match sha256:142d71b0..., so this is packet-generation provenance failure and not Portable drift."
+    }
+  ],
+  "candidate_product_repair_rejected": false,
+  "r3_evaluation_result_rejected": false,
+  "r3_promotion_packet_active": false,
+  "forward_repair_allowed_in_isolated_staging": true,
+  "portable_mutation_authorized": false,
+  "live_mutation_authorized": false,
+  "memory_mutation_authorized": false,
+  "current_mutation_authorized": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

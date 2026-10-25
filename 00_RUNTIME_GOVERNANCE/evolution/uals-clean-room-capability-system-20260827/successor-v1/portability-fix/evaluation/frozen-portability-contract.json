@@ -1,0 +1,42 @@
+{
+  "schema_version": "uals-successor/frozen-portability-contract-v1",
+  "transaction_id": "uals-clean-room-successor-v1-portability-fix-20260827",
+  "defect_id": "FORMAL-VERIFY-CANDIDATE-LAYOUT-DEPENDENCY",
+  "current_formal_target": "services/paishu-neutral-capability-runtime",
+  "current_formal_tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+  "current_verify_sha256": "5a95888520ad4dc704ef547f35ea3ad5f58d762d9f3a02a4158aed1d6402705d",
+  "exact_reproduction": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH='services/paishu-neutral-capability-runtime' python3 -B services/paishu-neutral-capability-runtime/verify.py",
+  "observed_failure": "FileNotFoundError for services/evidence/clean-room-spec.json",
+  "root_causes": [
+    "SYSTEM_ROOT uses ROOT.parents[3] and does not resolve the project root from the formal service layout",
+    "EVOLUTION_ROOT is incorrectly assigned to ROOT.parent",
+    "EVIDENCE_ROOT and CANDIDATE_ROOT assume sibling candidate-build directories",
+    "RECEIPTS points inside the formal service and verify.py writes receipts and manifests into the verified tree",
+    "candidate-manifest update assumes an evolution candidate directory exists",
+    "contamination relative paths assume every scanned file is under the evolution root"
+  ],
+  "allowed_fix_scope": [
+    "portability-fix/candidate/verify.py",
+    "portability-fix/candidate/tests/test_verify_portability.py"
+  ],
+  "required_behavior": [
+    "the exact verify.py command exits zero from a copied formal-service directory with no sibling evidence, candidate, evolution or portable-runtime directories",
+    "verification is read-only and leaves the copied service tree byte-identical",
+    "no protected source text, source ZIP, denylist corpus or external provider evidence is copied into the service",
+    "frozen source-input hashes remain provenance metadata only",
+    "all runtime, contract, security, load, recovery, 76-vector, 38-coverage and education-scope gates remain current",
+    "manual adapter and semantic contamination boundaries remain honest"
+  ],
+  "regression_test": {
+    "path": "tests/test_verify_portability.py",
+    "temp_layout": "<temp>/formal-service",
+    "forbidden_siblings": ["evidence", "candidate", "evolution", "portable-runtime"],
+    "exact_entrypoint": "python -B verify.py",
+    "must_preserve_tree": true
+  },
+  "formal_target_mutation_authority": false,
+  "portable_write_authority": false,
+  "live_write_authority": false,
+  "current_write_authority": false,
+  "provider_authority": false
+}

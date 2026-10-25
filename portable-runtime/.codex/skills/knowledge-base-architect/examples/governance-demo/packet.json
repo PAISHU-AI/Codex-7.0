@@ -1,0 +1,124 @@
+{
+  "schema": "paishu/kb-governance-input-v3",
+  "scope": "synthetic refund policy",
+  "as_of": "2026-09-28",
+  "files": [
+    {
+      "id": "S",
+      "kind": "source",
+      "path": "S.md",
+      "sha256": "e75136b8d840fa041e2ad28179d75f348b023d6f7eb478a55ea3a5e92453a5e1"
+    },
+    {
+      "id": "O",
+      "kind": "knowledge",
+      "path": "O.md",
+      "sha256": "e824b1d11fc80dc477c7b25a9480f906221fa6f95930d32eaae229cd61870275"
+    },
+    {
+      "id": "N",
+      "kind": "knowledge",
+      "path": "N.md",
+      "sha256": "37921ec4397d3baa5f5ef1a8303ec005b2cd8eb01628e6fd6b040d4fb9da74e7"
+    },
+    {
+      "id": "I",
+      "kind": "index",
+      "path": "I.md",
+      "sha256": "a436a97b5c6648e894eb650e8dc7afa691e814e9f122189e52c31cd874ed27fd"
+    },
+    {
+      "id": "R",
+      "kind": "review",
+      "path": "R.md",
+      "sha256": "d1b1d8c8bd5eed59d9aa8488787f75ae1626ae1f8d7e8413ccad29fd6f544b52"
+    },
+    {
+      "id": "D",
+      "kind": "knowledge",
+      "path": "D.md",
+      "sha256": "6ccd595f71bf345852fcc64acb7e75443f18a2f5ee0a1435321b32b8af0b5ced"
+    },
+    {
+      "id": "V",
+      "kind": "projection",
+      "path": "V.md",
+      "sha256": "9a5fb5c4667c29577c5ec45ae5745feba9648d72d3fb39836be3f76e4b7eadc1"
+    }
+  ],
+  "existing": [
+    {
+      "id": "old",
+      "file_id": "O",
+      "source_ids": [
+        "S"
+      ],
+      "applicability": "product A"
+    }
+  ],
+  "incoming": [
+    {
+      "id": "new",
+      "file_id": "N",
+      "source_ids": [
+        "S"
+      ],
+      "applicability": "product A",
+      "supersedes": [
+        "old"
+      ]
+    }
+  ],
+  "search": {
+    "index_ids": [
+      "I"
+    ],
+    "examined_ids": [
+      "old"
+    ],
+    "queries": [
+      "refund duration"
+    ],
+    "coverage": "bounded"
+  },
+  "decisions": [
+    {
+      "id": "new",
+      "action": "replace",
+      "targets": [
+        "old"
+      ],
+      "evidence_ids": [
+        "S",
+        "R"
+      ],
+      "review_file_id": "R",
+      "reviewer": "synthetic owner",
+      "rationale": "source explicitly replaces old policy",
+      "checks": {
+        "source_authority": true,
+        "applicability": true,
+        "claim_comparison": true,
+        "explicit_supersession": true
+      }
+    }
+  ],
+  "dependencies": [
+    [
+      "S",
+      "O"
+    ],
+    [
+      "O",
+      "D"
+    ],
+    [
+      "D",
+      "V"
+    ],
+    [
+      "V",
+      "O"
+    ]
+  ]
+}

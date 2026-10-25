@@ -1,0 +1,27 @@
+# 健康 559 r18→r19：15 项来源／主张审计修订选择 r02
+
+- 业务日：2026-09-27（Asia/Shanghai）；知识库负责人 PAISHU；CIO Primary；`mutation_authority=false`。唯一前态 r18 JSON 真 SHA-256 `fe37a90cec996247f80e2e4be360623f16952aa9b904d8278cc12ea09a42118c`；全库 r08 JSON `3844dafd3fac01d24e196d228d7f9ed57c02e5fdd5a32a339fcfdb95a360f609`；27 日总控冻结前 SHA `a393619527b90d7297ed69505579dc10f21549dbb1484b160fdc2d16c7c457fe`。Root 独占总控，本任务不改。
+- [原选择](HEALTH_R18_NEXT15_SELECTION__20260927.md)保留原字节、**标为失效而不接收其后任何报告**：旧 B08 `KB-71-HEALTH-REPORT-30185F13A8C9` 与 r18 已审 `KB-71-HEALTH-REPORT-6754655AB52C` 同是 CBNData/淘宝《营养保健行业研究报告》20 页全 OCR 转写，第二页定义/类目与页序对应；不能重复算一方同版或一项未审。旧相似预筛仅用正文前段 **13 字窗口每 5 字取样**，OCR/页头噪声和位移使 Jaccard 假低约 0.055，不足以判别同底层。修订时对全部 15 项重跑去页标/空白的 **9 字窗口每 2 字取样**，并看封面、目录、页序和题名：B08 替为 `A46575E911B7`；新项与另一未审 `EA7B6E37CD32` 是同底层，只选一项。其余选中项对已审 251 的最大 9 字窗口相似度 0.235，仍只是排重预筛，不证明独立权利/版次。
+- 修订后完整 15 ID 与 r18 已审 251 集交集 0；全知识根旧逐项专项命中已剔除。A/B/C 各 5、组间零交集，全为 `review/internal`，15/15 当前正式 MD、15/15 登记 SOURCE 转写真 SHA 与 r18 精确路径/记录相符。历史 PDF 缺失与今日新来源分开；不从文件名推定出版者/日期/页数。未选但同底层的 CF3F047890E8、769544E7ABC9、CC0C7A2F3F45、EA7B6E37CD32、F055F1976B4B、D055824F279F、D359ED56F71E 不作本批第二份一方独立版本。
+
+| 组/序 | 完整 knowledge_id | 正式 MD 真 SHA-256 | SOURCE ID / 转写真 SHA-256 | 核验重点 |
+| --- | --- | --- | --- | --- |
+| A01 | `KB-71-HEALTH-REPORT-5AEA96EA691E` | `6066e0b0b7c8a7707b9aee88d08724667fea7c78690dd172aa389a59893b95de` | `SRC-20260917-001-0402` / `a7e6758e3ff23554e496c1d9a3038f70b39419371ea4d9cf0b254cf3d4e35070` | 汤臣倍健期权激励与条件。 |
+| A02 | `KB-71-HEALTH-REPORT-C5C53E403CF5` | `192c61a541f22a04fda141aa3659aa6f592eafc2595eea40720160dbd92ab330` | `SRC-20260917-001-0352` / `72c904869d0277461e2d75e9f19e2b0e4414f48389e7e9ad835a9457a801dfda` | 安琪酵母年度及分部实绩。 |
+| A03 | `KB-71-HEALTH-REPORT-CCC4053394D6` | `d89ae7b162ac7f37ef9e96947841232a7828da97cfaf8db3582108b4b2ba9778` | `SRC-20260917-001-0400` / `0c98124c22fc518a453296a7b346d4581ef7a90d6cc62bcdd6686fd794792cc0` | 汤臣倍健渠道/品牌与共享数据。 |
+| A04 | `KB-71-HEALTH-REPORT-BE150E9332A3` | `65b7febce82a8e2bc8128917bc8dd0e598bacb181a285f39a9dbd135d679de58` | `SRC-20260917-001-0455` / `dd4ae693fac7c9408d0276ce8cd8218af070af000df2fdeca5da9e4fd11281c6` | 西王成本/毛利与增长预测。 |
+| A05 | `KB-71-HEALTH-REPORT-B6FBAA6CF3D0` | `8f69f3ecbcb8d4883217f1cb2cc3d773ae0d5ad79816e8c82944c8dd60b94ad9` | `SRC-20260917-001-0487` / `69a72e7da504f98f52b0ba97b49fce966fb6c33c46c322857ad0c970af6c34f7` | 金达威半年维生素/保健品分部。 |
+| B06 | `KB-71-HEALTH-REPORT-02E036C96BFF` | `a3656667370cd4659ac231b741acd8f3d71a4cf9f3d8d95d929f4cdae0ccac25` | `SRC-20260917-001-0250` / `a2db0b5607f41c6bd170eafd78b03f5c1ed7c83ffd191c13a97f4071691753ed` | 医疗保健行业旧券商数据。 |
+| B07 | `KB-71-HEALTH-REPORT-2591909B5278` | `91ff8b6f991691b5fe852ab3792fbd3740ab5179e3db57c9003896483fd67205` | `SRC-20260917-001-0155` / `8d54aae47f3b5c7c3d3694bea213544692ea78ed27c1322982d56682decd823e` | 保健品爆发/分化及样本。 |
+| B08 | `KB-71-HEALTH-REPORT-A46575E911B7` | `0b853da4f7bf28921cdb4ea44d9b9acabaa5b051048823f639a5cbece841ebd6` | `SRC-20260917-001-0023` / `1ee5514900a4dbe448ed29f37425127cf82d75404b797bc53430457db6bb71d5` | 2018 老人保健品行业旧统计、产品功效与同转写排重。 |
+| B09 | `KB-71-HEALTH-REPORT-9846A7B33EDB` | `2622f473ea327f40221ac103e5da3c5e4533db4292fdc7913670104e99bc4b41` | `SRC-20260917-001-0154` / `fc3245eadbe3c733006eb0e047f7ddd250f48e33dedd170dad525de2d93073dd` | 行业朝阳预测与原表。 |
+| B10 | `KB-71-HEALTH-REPORT-E8C58976165B` | `72407e655f79fdf11a37814cffd5b7fd4bf6e8ad8f188034d586cae54c356c92` | `SRC-20260917-001-0532` / `213830e67210933565bea56f1461507aa47634f638670e55ff8c8a43ab83407d` | 2019Q4 线上平台数据口径。 |
+| C11 | `KB-71-HEALTH-REPORT-15BFCCDEB38F` | `e8cd89977879e98c900135fa7d394775662fafaa1241825fdee32c1361d0fd7f` | `SRC-20260917-001-0298` / `a6683660f961f0d26e9d228fd46b983ef5f064b532150b49541845250b20a28c` | 药交所历史招采制度/现行性。 |
+| C12 | `KB-71-HEALTH-REPORT-7768570A3B66` | `a69e2c86257343eb951267a69247aeb67c42fc61aa6fabd0eb10e9433b9c800c` | `SRC-20260917-001-0048` / `1ef92a83396dbc198ee34bc3dd487ab5581892ba00c93b0c4d113b6c0ae23577` | 慧享福/策颐 2021 年报同底层。 |
+| C13 | `KB-71-HEALTH-REPORT-862F99365E98` | `b1097b93143ad3a138614cfb1a3327b76b1404319fa5350283358b4ca05b2541` | `SRC-20260917-001-0076` / `c2cd465687191e80e07a3e54a052eb84195e7da4a3efbc4e6ece032c6e730f3c` | 60 页养老地产 PPT 发行/项目/图权。 |
+| C14 | `KB-71-HEALTH-REPORT-7CBFF3191F2A` | `d7d9e3055ca9974769d10cd3800a00f6d10e67b4248114b3f47f311469a6aefe` | `SRC-20260917-001-0026` / `ef4ef5e2ac3521006613429e1cc06d730ae599aaaab001d9332b228a951ebe70` | 2018 保健品行业旧预测。 |
+| C15 | `KB-71-HEALTH-REPORT-CEDB49BE78C1` | `71a93d039b5617b824e81c66994c23de0b1af5271f8207946ec26abe91d48130` | `SRC-20260917-001-0293` / `fc8e5301164a668f560a50e93b8ba99529f7a61de746a637997583b3935be868` | 2009 上市药企半年财报口径。 |
+
+此 r02 是唯一有效选择。A/B/C 子 Agent 须各只新建 `HEALTH_R18_NEXT15_R02_[A-C]_SOURCE_CLAIM_AUDIT__20260927.md`，绝不复用旧选择摘要；CIO 独占集成与 r19 JSON/MD，Root 独占总控。每项重新核正式 MD/SOURCE 真实 SHA、一方实读正文/版次/页数、旧 PDF 缺失与当前可得分列、日期/分母/适用/权利。高影响医学、金融、法律不授 `usable`；无原表 hold，错误原句 exclude。r19 只改此 15 record，其余 544 深度相等；559 MD、567 SOURCE、全部输入报告 SHA、Markdown-first、知识 Skill、只读 G10 必复验。正式 KB/SOURCE/四索引/status/access/DB/向量/集合/Provider/Portable/Live/Current/删除/外部发布禁写。
+
+<!-- PAISHU_META created_at=2026-09-27T00:19:00+08:00 updated_at=2026-09-27T00:19:00+08:00 last_verified_at=2026-09-27T00:19:00+08:00 authority_scope=project source_hash=sha256:fe37a90cec996247f80e2e4be360623f16952aa9b904d8278cc12ea09a42118c freshness_status=blocked-review supersedes=HEALTH_R18_NEXT15_SELECTION__20260927.md superseded_by=none -->

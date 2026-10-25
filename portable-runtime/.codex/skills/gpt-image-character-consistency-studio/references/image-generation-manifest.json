@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-character-consistency-studio",
+  "owner": "gpt-image-character-consistency-studio",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["character-consistency", "character-consistency-edit", "character-expression-set", "character-pose-set", "character-reference-sheet", "character-scene-variant", "character-wardrobe-variant"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-surface",
+    "softwareAgent": {"name": "ChatGPT", "version": "gpt-image"},
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["character IP strategy", "sensitive-attribute inference", "unconsented impersonation", "identity swapping", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "character-consistency-v1",
+    "required_checks": ["identity anchors", "facial continuity", "body continuity", "wardrobe logic", "object continuity", "age stability", "pose anatomy"],
+    "exact_glyph_qa": true
+  }
+}

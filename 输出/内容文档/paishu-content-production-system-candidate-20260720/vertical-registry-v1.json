@@ -1,0 +1,135 @@
+{
+  "schema_version": "paishu-content-vertical-registry/v1",
+  "system": "PAISHU Content OS",
+  "active_route": "PAISHU Source Route",
+  "engine_candidate": "paishu-content-production-engine",
+  "selection_contract": {
+    "exactly_one_primary_vertical": true,
+    "vertical_owns_final_delivery": true,
+    "engine_is_support_only": true,
+    "method_kernels_are_not_skills": true,
+    "implicit_global_router": false,
+    "runtime_skill_dispatch": false
+  },
+  "verticals": [
+    {
+      "vertical_id": "article.compact",
+      "owner_skill": "compact-article-writer",
+      "status": "existing-owner",
+      "artifacts": ["micro-article", "short-article", "medium-article", "knowledge-post", "social-note"],
+      "positive_triggers": ["one core idea", "100-2500 Chinese characters", "fast reader landing"],
+      "exclusions": ["deep multi-section long-form", "ad strategy", "formal research paper"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K04", "K06", "K09"]
+    },
+    {
+      "vertical_id": "article.longform",
+      "owner_skill": "master-voice-writer",
+      "status": "existing-owner",
+      "artifacts": ["wechat-longform", "deep-essay", "opinion-article", "longform-explainer"],
+      "positive_triggers": ["above about 2500 Chinese characters", "multi-section argument", "narrative or voice architecture"],
+      "exclusions": ["formal whitepaper", "book manuscript", "short conversion copy"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K04", "K05", "K06", "K09"]
+    },
+    {
+      "vertical_id": "ip.persona-short-video",
+      "owner_skill": "shu-teacher-os",
+      "status": "existing-owner",
+      "artifacts": ["short-video-copy", "spoken-script", "hook", "quote", "personal-ip-content"],
+      "positive_triggers": ["personal IP", "emotion and persona", "short-video attention", "ShuTeacherOS explicit request"],
+      "exclusions": ["generic article", "evidence-heavy research", "brand voice governance"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K05", "K06", "K09"]
+    },
+    {
+      "vertical_id": "marketing.conversion-copy",
+      "owner_skill": "ad-copywriter",
+      "status": "existing-owner",
+      "prerequisite_owner": "content-strategy-master when offer, audience, buying scene, or positioning is unresolved",
+      "artifacts": ["advertisement", "landing-page-copy", "campaign-copy", "headline-set", "cta-copy"],
+      "positive_triggers": ["conversion", "offer", "objection", "campaign", "sales action"],
+      "exclusions": ["organic editorial article", "unsupported product claims", "visual generation"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K05", "K06", "K08", "K09"]
+    },
+    {
+      "vertical_id": "business.narrative",
+      "owner_skill": "business-narrative-master",
+      "status": "existing-owner",
+      "artifacts": ["founder-story", "strategy-narrative", "business-story", "stakeholder-narrative"],
+      "positive_triggers": ["business meaning", "strategic story", "stakeholder alignment"],
+      "exclusions": ["formal research methodology", "advertising variants", "policy clauses"],
+      "method_profile": ["K00", "K01", "K03", "K04", "K06", "K07", "K09"]
+    },
+    {
+      "vertical_id": "speech.live-delivery",
+      "owner_skill": "speech-writing-master",
+      "status": "existing-owner",
+      "artifacts": ["speech", "keynote", "pitch", "ceremonial-address", "stage-notes"],
+      "positive_triggers": ["spoken delivery", "audience in the room", "timed speech", "stage performance"],
+      "exclusions": ["article-only output", "private social post", "research whitepaper"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K05", "K06", "K09"]
+    },
+    {
+      "vertical_id": "research.whitepaper",
+      "owner_skill": "research-whitepaper-writer",
+      "status": "existing-owner",
+      "artifacts": ["whitepaper", "research-report", "position-paper", "formal-insight-publication"],
+      "positive_triggers": ["bounded research question", "methods", "claim matrix", "limitations", "citations"],
+      "exclusions": ["unsupported thought leadership", "generic long-form", "layout-only task"],
+      "method_profile": ["K00", "K01", "K03", "K04", "K07", "K08", "K09"]
+    },
+    {
+      "vertical_id": "proof.case-study",
+      "owner_skill": "case-study-proof-builder",
+      "status": "existing-owner",
+      "artifacts": ["customer-case", "implementation-case", "proof-story", "case-study-variants"],
+      "positive_triggers": ["verified baseline", "intervention", "outcome", "attribution", "consent"],
+      "exclusions": ["invented success story", "anonymous proof without authority", "generic brand article"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K06", "K07", "K08", "K09"]
+    },
+    {
+      "vertical_id": "commerce.ecommerce-content",
+      "owner_skill": "ecommerce-content-factory",
+      "status": "existing-owner",
+      "artifacts": ["listing-copy", "detail-page-copy", "live-script", "performance-ad-script", "multi-platform-commerce-copy"],
+      "positive_triggers": ["product", "shopping scene", "marketplace", "ecommerce conversion"],
+      "exclusions": ["still-image execution", "unsupported reviews or performance", "non-commerce article"],
+      "method_profile": ["K00", "K01", "K02", "K03", "K05", "K06", "K08", "K09"]
+    },
+    {
+      "vertical_id": "governed.policy",
+      "owner_skill": "policy-drafting-expert",
+      "status": "existing-owner",
+      "artifacts": ["company-policy", "employee-handbook", "governance-clause", "policy-audit"],
+      "positive_triggers": ["rules", "rights and duties", "enforcement", "appeal", "compliance"],
+      "exclusions": ["legal conclusion without qualified review", "marketing copy", "generic article"],
+      "method_profile": ["K00", "K01", "K04", "K07", "K08", "K09"]
+    },
+    {
+      "vertical_id": "governed.tender",
+      "owner_skill": "tender-writing-expert",
+      "status": "existing-owner",
+      "artifacts": ["tender-response", "technical-bid", "commercial-bid", "requirement-response-matrix"],
+      "positive_triggers": ["RFP", "scoring criteria", "bid compliance", "win theme"],
+      "exclusions": ["fabricated credentials", "unreviewed pricing", "generic proposal"],
+      "method_profile": ["K00", "K01", "K03", "K04", "K07", "K08", "K09"]
+    },
+    {
+      "vertical_id": "manuscript.book",
+      "owner_skill": "book-manuscript-editor",
+      "status": "existing-owner",
+      "artifacts": ["book-manuscript", "developmental-edit", "line-edit", "continuity-ledger", "production-handoff"],
+      "positive_triggers": ["book-length continuity", "chapter architecture", "author decision", "manuscript version"],
+      "exclusions": ["generic article", "silent ghostwriting", "layout-only production"],
+      "method_profile": ["K00", "K01", "K03", "K04", "K06", "K07", "K08", "K09"]
+    }
+  ],
+  "support_layers": [
+    {"owner_skill": "content-evidence-auditor", "role": "claim and source gate", "final_owner": false},
+    {"owner_skill": "human-voice-polisher", "role": "meaning-locked human voice pass", "final_owner": false},
+    {"owner_skill": "brand-voice-governor", "role": "voice contract and drift calibration", "final_owner": false},
+    {"owner_skill": "search-content-optimizer", "role": "search and answer-discovery brief", "final_owner": false},
+    {"owner_skill": "multilingual-transcreation-governor", "role": "cross-language semantic and cultural calibration", "final_owner": false},
+    {"owner_skill": "editorial-publishing-workbench", "role": "version, review, approval and publish packet", "final_owner": false},
+    {"owner_skill": "paishu-content-asset-guidelines", "role": "artifact packaging and content asset presentation gate", "final_owner": false}
+  ]
+}
+

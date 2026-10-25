@@ -1,0 +1,72 @@
+{
+  "schema_version": "paishu-independent-cqo/round-3-review-v1",
+  "status": "reject",
+  "reviewer": "paishu-cqo-agent",
+  "mode": "REVIEW",
+  "mutation_authority": false,
+  "exact_bindings": {
+    "implementation_payload_file_count": 28,
+    "implementation_payload_tree_sha256": "0b1a7aa0403339d24cb51325d76e833aa17f42196c0db4ab4a5a58dd0ee379a8",
+    "candidate_manifest_sha256": "17aa8b00742e4ff94ad753fed1832849abc88c668d2ac7ee2e7cd696b203fec5",
+    "repair_round_2_sha256": "4d9f6e1bd30e1a9f26b462c678363dbc013074b3405f4640be10fd629de23d6f",
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e",
+    "source_archive_sha256": "d52cb2b6579f2fd600a8b0d5d011d45415ead5f2f5fdc3d1de66cb4c56d1c898"
+  },
+  "gate_decisions": [
+    {
+      "gate": "binding_and_full_verification",
+      "status": "promotion_review_pass",
+      "reason": "Payload tree, candidate and repair bindings match; 49 full tests, 15 focused tests and 76 vectors pass."
+    },
+    {
+      "gate": "system_input_telemetry_response_repairs",
+      "status": "promotion_review_pass",
+      "reason": "System input, telemetry metadata, telemetry timeout/quarantine/circuit, and closed response checks pass."
+    },
+    {
+      "gate": "retry_type_max_attempts_forbidden_classes_idempotency_accounting",
+      "status": "promotion_review_pass",
+      "reason": "Typed-only retry, max three attempts, no forbidden-class retry, one request id, one logical budget charge and one audit receipt pass."
+    },
+    {
+      "gate": "complete_model_egress_classification",
+      "status": "reject",
+      "reason": "Raw subject_id, model_class and locale reach the model adapter without egress classification or pseudonymization."
+    },
+    {
+      "gate": "retry_total_deadline",
+      "status": "reject",
+      "reason": "A second adapter attempt starts after the total deadline when backoff exhausts the remaining time."
+    },
+    {
+      "gate": "cooperative_provider_cancellation",
+      "status": "manual_check",
+      "reason": "The limitation and production adapter obligations are explicit and late settlement is blocked, but no production adapter cancellation evidence exists."
+    },
+    {
+      "gate": "contamination_scope_and_zero_skill",
+      "status": "promotion_review_pass",
+      "reason": "No contamination, education scope, Skill, Agent, installer, provider URL, or route clone is present."
+    }
+  ],
+  "promotion_decision": {
+    "exact_target": "services/paishu-neutral-capability-runtime",
+    "target_absent_at_review": true,
+    "status": "reject",
+    "project_a1_promotion_prerequisites_issued": false,
+    "promotion_plan_created": false,
+    "promotion_applied": false,
+    "reason": "The request permits A1 prerequisites only if the review passes; two Blockers remain."
+  },
+  "zero_skill_decision": {
+    "zero_skill_target_justified": true,
+    "portable_skill_promotion": "not_applicable",
+    "installed_skill_index_update": "not_applicable",
+    "skill_source_review_update": "not_applicable",
+    "skill_tier_update": "not_applicable",
+    "active_route_change": "not_applicable"
+  },
+  "next_safe_action": "Return the two Blockers and default-backoff finding to the implementation owner for a bounded repair before any new promotion review.",
+  "out_of_scope_mutations": []
+}

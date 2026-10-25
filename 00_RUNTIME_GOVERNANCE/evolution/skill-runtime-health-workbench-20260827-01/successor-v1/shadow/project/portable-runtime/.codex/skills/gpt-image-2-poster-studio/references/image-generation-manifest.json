@@ -1,0 +1,25 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-2-poster-studio",
+  "owner": "gpt-image-2-poster-studio",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["campaign-poster", "event-poster", "image-ad", "poster-key-visual", "product-poster"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-2",
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-2-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["selling strategy", "long-form copy", "exact-layout code card", "brand identity system", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "poster-v1",
+    "required_checks": ["message hierarchy", "thumbnail readability", "copy-safe composition", "channel crop", "series consistency"],
+    "exact_glyph_qa": true
+  }
+}

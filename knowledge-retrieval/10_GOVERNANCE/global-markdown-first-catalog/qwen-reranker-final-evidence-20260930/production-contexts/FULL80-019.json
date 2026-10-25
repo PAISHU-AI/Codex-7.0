@@ -1,0 +1,261 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "25f59c44-fe56-4f1e-88c2-4ae31a7ade6a",
+  "compiled_at": "2026-09-30T11:55:13+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "产业链、供应链和价值链的关注点有什么不同？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "edge_type: method | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、产业生命周期\n\n产业由需求、技术、供给、标准、资本、政策和参与者共同构成。常见演化为：\n\n```text\n技术/需求孕育\n→ 早期商业化\n→ 供给扩张\n→ 标准化与规模化\n→ 集中与成熟\n→ 利润池迁移和结构重组\n→ 衰退、融合或再生\n```\n\n判断产业阶段至少看六组信号：\n\n1. 需求：渗透、采用、替代行为和支付能力。\n2. 技术：性能、成本、可靠性、标准和迭代速度。\n3. 供给：参与者、产能、库存、交期和集中度。\n4. 价值：价格带、毛利、利润池和资本占用。\n5. 制度：法规、资质、基础设施和行业标准。\n6. 竞争：进入退出、并购整合、差异化和主导设计。\n\n## 二、产业链与价值链\n\n- 产业链关注从输入到输出的连续分工、依赖和传导。\n- 供应链关注真实采购、生产、库存、物流和交付网络。\n- 价值链关注价值在哪些活动被创造、控制、分配和损失。\n\n一个完整节点记录：\n\n```yaml\nvalue_chain_node:\n node_id: \"\"\n role: material | technology | manufacturing | brand | distribution | service | recovery\n inputs: []\n outputs: []\n upstream_refs: []\n downstream_refs: []\n bottlenecks: []\n capacity_signals: []\n cost_drivers: []\n value_capture: \"\"\n substitution_risk: \"\"\n lifecycle_stage: \"\"\n evidence_refs: []\n```\n\n## 三、链条阶段不同步\n\n- 上游扩产可能先于终端需求，形成库存和价格压力。\n- 核心零部件短缺可能在终端销售尚未变化时限制增长。\n- 制造环节成熟，不代表品牌、服务或回收环节成熟。\n- 终端品类衰退时，某项技术、材料或服务能力可能迁移到其他产业。\n- 渠道掌握流量不等于掌握最终利润池，必须看费用、履约、退货和现金周期。\n\n## 四、领先与滞后信号\n\n领先候选：研发与专利方向、关键原料订单、设备投资、产能规划、标准草案、招聘结构、渠道测试、用户场景变化。\n\n同步候选：询盘、订单、售价、交期、库存、转化、采用和竞争强度。\n\n滞后候选：财务报表、行业集中度、退出数量、售后质量、回收体系和法规复盘。\n\n任何单一信号只能形成假设。必须说明传导路径、时间滞后和可能的反向解释。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/03-industry-and-value-chain-lifecycle.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "元数据：{id: ECO-LIFE-MAP-001 | knowledge_type: system-map | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、完整系统\n\n```text\n外部变化\n需求、人口、技术、政策、资本、资源与文化\n ↓\n八类经营对象\n需求/场景 → 品类 → 产业 → 产业链/价值链\n ↘ 产品代际/产品线/SKU ↔ 渠道/平台\n ↘ 品牌/客户关系 ↔ 组织能力/知识\n ↓\n七阶段判断\n潜伏/萌芽 → 验证 → 成长 → 规模化 → 成熟\n→ 衰退/重构 → 退出/接替\n ↓\n四种演化机制\n迭代更新 / 替代淘汰 / 产业融合 / 重组再生\n ↓\n组合决策\n探索 / 验证 / 建设 / 放大 / 防守 / 收割 / 退出 / 再生\n ↓\n经营反馈\n指标、实验、现金、能力沉淀与知识回流\n```\n\n## 二、八类对象\n\n| object_type | 中文对象 | 主要问题 | 典型子对象 |\n|---|---|---|---|\n| `demand_scene` | 需求与场景 | 谁在何时要完成什么任务 | 客户任务、触发场景、替代方案 |\n| `category` | 品类与子品类 | 用户用什么解法理解和比较供给 | 大类、细分类、用途类、价格带 |\n| `industry` | 产业与生态 | 哪些参与者、技术、标准和规则共同供给价值 | 产业、生态、技术体系 |\n| `value_chain` | 产业链与价值链 | 谁提供什么输入，谁掌握瓶颈和利润池 | 原料、研发、制造、品牌、渠道、服务、回收 |\n| `product_system` | 产品系统 | 用什么产品代际、产品线和 SKU 兑现价值 | 产品代际、产品线、型号、SKU |\n| `channel_platform` | 渠道与平台 | 用户如何发现、交易、履约与服务 | 淘宝/天猫、京东、抖音、微信小店等角色 |\n| `brand_customer` | 品牌与客户关系 | 信任、采用、留存和迁移如何变化 | 品牌、客群、关系阶段 |\n| `capability_knowledge` | 组织能力与知识 | 组织是否能稳定做成、放大和重构 | 商品、供应链、内容、数据、客服、创新能力 |\n\n## 三、规范层级\n\n```text\n产业\n└─ 品类\n └─ 子品类\n └─ 产品代际\n └─ 产品线\n └─ 型号\n └─ SKU\n```\n\n这是一种常用知识层级，不代表所有业务都必须完全按此嵌套。服务、数字商品、平台型产品和解决方案可以按真实交付结构调整，但必须保留稳定对象 ID 与关系。\n\n## 四、关键区分",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02141791,
+      "content": "licability reviewed and accepted by knowledge-base owner PAISHU on `2026-09-23`; source date remains `null` where the original states no date.\n\n## Core knowledge\n\n# BF-001：业态的定义与边界\n\n元数据：{id: BF-001 | title: 业态的定义与产业链边界 | category: 商业研究 / 受控术语 | owner: PAISHU Knowledge Steward | status: review | source_ref: USER-BF-20260805-001 | version: v1.0 | last_reviewed: 2026-08-05 | access_tier: internal | tags: 业态,经营形态,产业链,上下游,定义 | confidence: high}\n\n## 标准定义\n\n**业态（business format）是企业或组织围绕特定市场需求和目标客户，把商品或供给结构、经营方式、服务内容、销售手段，以及空间或渠道形态等要素组合起来，形成的相对稳定的经营形态。**\n\n通俗地说，业态回答三个相互关联的问题：\n\n1. 卖给谁：服务哪类市场和目标客户；\n2. 卖什么：提供怎样的商品、服务或组合；\n3. 怎么卖：如何获客、交易、服务、交付，以及通过何种渠道或空间承载。\n\n这里的“状态”是经营组合在某一时期呈现出的相对稳定形态，不是企业一时的业绩好坏，也不是生命周期中的临时状态。\n\n## 与产业链上下游的根本区别\n\n产业链上下游回答：**价值在哪些环节创造、加工、传递和交付，以及不同主体之间如何分工与依赖。** 例如原材料供应、加工制造和终端销售，可以分别构成上游、中游和下游。\n\n业态回答：**某个主体在其所在环节中，以怎样的经营组合面向客户和完成交易。** 因此，同一个产业链环节可以同时存在多种业态；同一种业态也可能被不同产业或不同链条位置采用。\n\n## 二轴模型\n\n判断一个商业对象时，应把两个维度分开：\n\n| 维度 | 核心问题 | 常见答案 |\n|---|---|---|\n| 产业链位置 | 它处在价值创造与传递的哪里？ | 上游原料、中游加工、下游销售 |\n| 业态形式 | 它以什么经营组合面向客户？ | 百货、超市、便利店、电商、直播、堂食、外卖等 |\n\n可以写成一个简化判断式：\n\n> 商业对象描述 = 产业链位置 × 业态形式\n\n这个表达不是数学乘法，而是提醒分析者必须同时回答“在哪里经营”和“以什么形式经营”。\n\n## 正误示例\n\n- 错误：“线下实体店是电商直播的上游。”\n- 正确：“线下实体店和电商直播都可以位于服装产业链的下游销售环节，但属于不同业态。”\n- 错误：“上游、中游、下游是三种业态。”\n- 正确：“上游、中游、下游是产业链位置；每个位置内部仍可能存在不同经营业态。”\n\n## 使用边界",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01841463,
+      "content": "顾客价值,产业链 | confidence: 中}\n\n横向竞争盯同行，容易陷入价格战和同质化；纵向竞争盯顾客和产业链价值，追问自己能否在上下游关系中提供更强的价值理由。\n\n应用示例：与其问“同行怎么卖”，不如问“顾客真正要完成什么任务、当前链条哪里低效、我们能不能把某一层价值做得更深”。\n\n## PBM-106 NO.1 与 ONLY-1 是两种不同战略心法\n\n元数据：{id: PBM-106 | title: NO.1 与 ONLY-1 是两种不同战略心法 | category: 商学方法论 / 经营哲学 | owner: PAISHU Knowledge Steward | status: active | source_ref: SRC-PHIL-07 | version: v1.0 | last_reviewed: 2026-07-22 | access_tier: internal | tags: NO1,ONLY1,定位 | confidence: 中}\n\nNO.1 追求规模、份额和效率，适合有条件建立成本、渠道或网络优势的竞争场。ONLY-1 追求唯一性、利润率和不可替代性，适合通过技术、审美、服务、信任或系统能力建立差异。\n\n风险：两条路线都想走，最后通常两边都不到位。小企业尤其不能只喊做大，必须先找到能被顾客感知的唯一性。\n\n## PBM-107 久、强、大的顺序不能反\n\n元数据：{id: PBM-107 | title: 久、强、大的顺序不能反 | category: 商学方法论 / 经营哲学 | owner: PAISHU Knowledge Steward | status: active | source_ref: SRC-PHIL-08 | version: v1.0 | last_reviewed: 2026-07-22 | access_tier: internal | tags: 长期主义,做强,做大 | confidence: 中}\n\n很多企业按“大 -> 强 -> 久”的顺序行动，先抢规模再补内功。但更稳的路径是“久 -> 强 -> 大”：先确立长期存在的理由，再形成能力壁垒，最后让规模成为结果。\n\n应用示例：判断扩张机会时，先问它是否增强长期继续性；如果只增加规模、不增强能力，扩张就是放大脆弱。\n\n## PBM-108 人是成长发展与相互信赖的统一体\n\n元数据：{id: PBM-108 | title: 人是成长发展与相互信赖的统一体 | category: 商学方法论 / 经营哲学 | owner: PAISHU Knowledge Steward | status: active | source_ref: SRC-PHIL-09 | version: v1.0 | last_reviewed: 2026-07-22 | access_tier: internal | tags: 人性,组织,信赖 | confidence: 中}\n\n组织制度不能只把人当资源或成本。人的底层需求包含成长发展和相互信赖：前者要求机会、训练和责任，后者要求公平、承诺和可预期关系。\n\n应用示例：一个只靠高压考核的组织可能短期有效，但如果破坏信赖，人才会把制度视为交易而非共同事业。",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02117647,
+      "content": "E-CONVERGENCE-001 | knowledge_type: decision-method | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、产业融合的六种类型\n\n1. 技术融合：不同技术栈组合形成新能力。\n2. 功能/场景融合：原来分开的任务在一个解决方案中完成。\n3. 供应与价值链融合：研发、制造、渠道、服务或回收重新组合。\n4. 渠道与服务融合：交易、履约、内容和服务形成新闭环。\n5. 数据与平台融合：数据接口和网络效应改变决策与价值分配。\n6. 产业边界融合：标准、政策或基础设施使参与者跨入彼此市场。\n\n## 二、不是融合的情况\n\n- 两个品牌联名但没有新任务或新能力；\n- 简单捆绑销售；\n- 在旧产品上增加一个弱关联功能；\n- 用同一渠道销售两个产业的商品；\n- 只改营销话术，没有接口、成本、体验或价值网络变化。\n\n## 三、融合成立的四道门\n\n至少满足一项新增价值，并通过其余风险检查：\n\n1. 新客户任务：解决了过去无法完整解决的任务。\n2. 新接口/标准：对象之间形成稳定可复制的连接。\n3. 新经济单元：收入、成本、交付或利润池发生结构变化。\n4. 新价值网络：参与者、控制点和依赖关系重新配置。\n\n同时检查：合规、隐私、责任归属、交付复杂度、渠道冲突、组织能力与单位经济。\n\n## 四、重组与再生\n\n重组是产业仍存在，但价值链节点、主导者、利润池或组织边界重新分配。再生是衰退对象借助新需求、新技术、新场景、新渠道或能力组合形成第二条可验证增长路径。\n\n再生不等于短期促销反弹。需要重新经过需求、产品、交付、利润和规模化门。\n\n## 五、融合假设卡\n\n```yaml\nconvergence_hypothesis:\n hypothesis_id: \"\"\n domain_a: \"\"\n domain_b: \"\"\n customer_task: \"\"\n new_interface_or_standard: \"\"\n new_economic_unit: \"\"\n new_value_network: []\n required_capabilities: []\n regulatory_and_responsibility_risks: []\n minimum_test: \"\"\n success_signals: []\n stop_conditions: []\n evidence_level: E1\n status: hypothesis\n```\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/07-industrial-convergence.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "产业、产业链与价值链生命周期",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-03-INDUSTRY-AND-VALUE-CHAIN-LIFECYCLE-54481D91FB5D",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/03-industry-and-value-chain-lifecycle-54481d91fb5d__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/03-industry-and-value-chain-lifecycle-54481d91fb5d__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "生命周期与产业演化总图",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-00-SYSTEM-MAP-AND-CANONICAL-VOCABULARY-776A22063036",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/00-system-map-and-canonical-vocabulary-776a22063036__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/00-system-map-and-canonical-vocabulary-776a22063036__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "BF-001：业态的定义与边界",
+      "knowledge_id": "KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-01-DEFINITION-AND-BOUNDARIES-0B03103FC7F1",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/business-format-and-value-chain-boundary/10_知识文档_KB/01-definition-and-boundaries-0b03103fc7f1__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/user-definition-2026-08-05.md",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/business-format-and-value-chain-boundary/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/01-definition-and-boundaries-0b03103fc7f1__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "经营哲学层",
+      "knowledge_id": "KB-51-PAISHU-BUSINESS-METHODOLOGY-01-PHILOSOPHY-OPERATION-9E005BDB5DC9",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/paishu-business-methodology/10_知识文档_KB/01-philosophy-operation-9e005bdb5dc9__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02",
+        "SRC-20260917-001-03",
+        "SRC-20260917-001-04",
+        "SRC-20260917-001-05",
+        "SRC-20260917-001-06",
+        "SRC-20260917-001-07",
+        "SRC-20260917-001-08",
+        "SRC-20260917-001-09"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/paishu-business-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/01-philosophy-operation-9e005bdb5dc9__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "产业融合、重组与再生",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-07-INDUSTRIAL-CONVERGENCE-39C8DF8D9BE7",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/07-industrial-convergence-39c8df8d9be7__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/07-industrial-convergence-39c8df8d9be7__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 87,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "cd0cd84c-e532-4f5e-ad86-4607bb282f72",
+    "response_id": "01a0f06087a8703d9ca8b79291c1e747",
+    "usage": {
+      "tokens": {
+        "input_tokens": 148140,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 148140,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 10.724,
+    "returned_document_text_retained": false,
+    "request_sha256": "e437034e8196f30bb9008534bf8130d5d7cb3d9cdd6abec1e499bd310cff7aba",
+    "evidence_units_sent": 655
+  }
+}

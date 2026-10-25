@@ -1,0 +1,68 @@
+{
+  "schema": "paishu-ceo/current-rebuild-memory-agents-final-rebuild-plan-v1",
+  "generated_at": "2026-07-28T22:28:27.099128+08:00",
+  "mutation_authority": false,
+  "apply_authorized": "user_authorized_current_rebuild; build occurs after this file is frozen",
+  "status": "ready_for_final_current_rebuild",
+  "preconditions_satisfied": [
+    "memory drift zero",
+    "AGENTS drift resolved",
+    "Portable index registered",
+    "Live mirror complete",
+    "audit_portable_runtime.py ok=true",
+    "CEO validator ok=true",
+    "Cleaner validator ok=true"
+  ],
+  "current_artifact_pre_hashes": [
+    {
+      "path": "Asset package ZIP/Current/PAISHU-Codex-Current.zip",
+      "exists": true,
+      "sha256": "sha256:da5cb8b4e86526c64540a38657d8bd35777351e5ca2d8aaa736c19536474e9f0",
+      "bytes": 128683539
+    },
+    {
+      "path": "Asset package ZIP/Current/PAISHU-Codex-Current.SHA256.txt",
+      "exists": true,
+      "sha256": "sha256:e971055ee8a10738288421968120a504b2c83b1e3fe40b3921c8a817a8d920ef",
+      "bytes": 91
+    },
+    {
+      "path": "Asset package ZIP/Current/PAISHU-Codex-Current.install.sh",
+      "exists": true,
+      "sha256": "sha256:7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+      "bytes": 1071
+    },
+    {
+      "path": "Asset package ZIP/Current/PAISHU-Codex-Current.install.sh.SHA256.txt",
+      "exists": true,
+      "sha256": "sha256:413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+      "bytes": 98
+    },
+    {
+      "path": "Asset package ZIP/Current/PAISHU-Codex-Current.system-prompt-runtime.txt",
+      "exists": true,
+      "sha256": "sha256:c95d783d62d65e5b393d2047ee845cb421d8c7f0bc8fea90a82b7df72b86b507",
+      "bytes": 34499
+    },
+    {
+      "path": "Asset package ZIP/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt",
+      "exists": true,
+      "sha256": "sha256:0fb89431fff2097fd56cb8ff6cd85edf204e6c30b4861708ad765e5d36ab9f40",
+      "bytes": 113
+    }
+  ],
+  "commands_to_run_after_freezing_evidence": [
+    "python3 -B scripts/build_current_package.py",
+    "python3 -B scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+    "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+  ],
+  "post_build_evidence_policy": "Do not edit source evidence files after final rebuild; report post-build hash and gate results in final response to avoid self-staling Current.",
+  "forbidden_actions": [
+    "delete old assets",
+    "cleanup",
+    "write raw secrets",
+    "treat Current as source authority",
+    "overwrite memory aggregates"
+  ],
+  "plan_sha256": "sha256:f8d8f02efee5390d337996ae8217a4d2829bcc5f1c32f8883c5b71041f9bb80b"
+}

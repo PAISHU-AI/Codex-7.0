@@ -1,0 +1,47 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-TARGET-BINDINGS",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Froze two actionable Findings to seven exact non-symlink targets: the G07 Portable and Live lifecycle snapshots, and the five project-only G09 ledger, validator, regression, and reusable debug-record files.",
+  "evidence_refs": [
+    "finding:G07-LIFECYCLE-SNAPSHOT-STALE:targets=2",
+    "finding:G09-MANIFEST-EVIDENCE-STALE:targets=5",
+    "prehash-policy:sha256-path-v1",
+    "target-authority:exact-realpaths"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false,
+  "finding_bindings": [
+    {
+      "finding_id": "G07-LIFECYCLE-SNAPSHOT-STALE",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json": "794e7f7031e714521376fb94e3940b66005ecbcd18776068f2000726624f826a",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json": "794e7f7031e714521376fb94e3940b66005ecbcd18776068f2000726624f826a"
+      },
+      "compensation_scope": "If either snapshot pre-hash drifts, expire both G07 slices and regenerate a fresh bounded audit; never broaden the Live target."
+    },
+    {
+      "finding_id": "G09-MANIFEST-EVIDENCE-STALE",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/evidence/index.jsonl",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/invalidations.jsonl",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_project_memory_evidence.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_project_memory_governance.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/maintenance/debug-reports/runtime-failure-governance-20260720.md"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/evidence/index.jsonl": "5087fb05ae5407e084dbe6527259e58edae7569b8ede50c7fa56868ff8a1bfcf",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/invalidations.jsonl": "8e6d3b4a6e7083b695965f097bf1ffdf3c15fea0559006683c526b62988b5932",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_project_memory_evidence.py": "767cc0eff634343ec814f56602fe6cb4aa571b06460be3ddd34c59075ba8b839",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_project_memory_governance.py": "79939fbff5f1e08719a89280fc3b55de878899bddc26c7ae147509cb9492e4ee",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/maintenance/debug-reports/runtime-failure-governance-20260720.md": "df8f4ba1cefa91e04457712581a0694864e39483c45a28cf34e374ef2e91e811"
+      },
+      "compensation_scope": "Append-only rollback: retain all historical rows, reject partial ledger writes, and expire the slice on any target drift; no manifest, Live, or Current target is included."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "paishu-global-remediation/frozen-plan-v1",
+  "queue_id": "queue-40baf7a6fb7167cc59b9b7e8",
+  "run_id": "run-20260821-132532-global-remediate",
+  "audit_id": "audit-20260821-132532",
+  "finding_ids": [
+    "G01-LIVE-RUNTIME-PARITY-DRIFT",
+    "G15-CURRENT-PACKAGE-FRESHNESS",
+    "G01-MANIFEST-RUNTIME-VERSION-DRIFT",
+    "G08-DURABLE-MEMORY-PARITY",
+    "G09-PROJECT-EVIDENCE-HASH-MISMATCH",
+    "G10-EVIDENCE-SOURCE-HASH-DRIFT",
+    "G12-ISOLATED-IMPORT-ORDER-DEPENDENCY"
+  ],
+  "ordered_actions": [
+    "promote two reviewed Live-only redacted rollout summaries into Canonical Portable without overwrite",
+    "freeze and execute a 49-target no-delete Portable-to-Live memory overlay",
+    "repair the one stale Manifest Runtime sentence and focused validator coverage",
+    "repair isolated restore-contract test import path",
+    "append replacement evidence and invalidations for five stale source hashes after source edits settle",
+    "run a distinct strict G01-G15 post-audit",
+    "rebuild Current only after memory settlement and then run freshness, checksum, restore, restored-runtime and full release gates"
+  ],
+  "memory": {
+    "portable_root": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories",
+    "portable_root_pre_sha256": "02d52e9c22401e97207dd014b50d1f4863ce66be64b9dfa71e945a5b41ed85d0",
+    "live_root": "/Users/hinchamtsang/.codex/memories",
+    "live_root_pre_sha256": "74860b9e5ee36246dfb7e12cddf538919822805f146042caa5c369db8079c624",
+    "difference_count": 51,
+    "live_only_targets": [
+      "rollout_summaries/2026-08-11T05-58-30-BpsM-rebuild_colleague_packages_after_runtime_update.md",
+      "rollout_summaries/2026-08-19T18-40-58-4U6Y-app_delivery_contracts_prompt_604_current_release_accepted.md"
+    ],
+    "mirror_allowlist_path": "00_RUNTIME_GOVERNANCE/remediation/global-repair-20260821-132532/MEMORY-MIRROR-ALLOWLIST.json",
+    "mirror_allowlist_sha256": "b0833bd17811947e6ac66c585dd14744235d9dae7ee423d9b4a7317c9e6a6b2b",
+    "mirror_target_count": 49,
+    "delete_authority": false
+  },
+  "project_targets": {
+    "portable-runtime/MANIFEST.md": "95ddf5d5e1efa67bb9e3d92fa60b91d603442b34d3dbc0d175062c9829f68e21",
+    "scripts/audit_runtime_version_contract.py": "1ccd2b305de08e1295beac703ab3654910bd7c349ec3240d91faa9465f752e2f",
+    "tests/test_runtime_version_contract.py": "8c71b3ea2707a6b4624a01f62d4ad977d6792a70231d8070151e112cdf7953c8",
+    "tests/test_asset_pack_restore_contract.py": "8b764823cdd4ed8f614f2fcae7a732d797f2bcfa8c8da7e1043a91173c98eaef",
+    "docs/memory/evidence/index.jsonl": "9eeda7d1f61db0b58e7a8e2353199cdc48db420b57d6ab9901190942bc0d4418",
+    "docs/memory/invalidations.jsonl": "4efe659fa2d88e8f121621951d21203c178d88a610563a9d1d537a27418ec4a0"
+  },
+  "current_targets": {
+    "PAISHU-Codex-Current.zip": "35808b16ba7f857f7fe6b3d97690a2012437853c7328a63bf69c99821a42a224",
+    "PAISHU-Codex-Current.SHA256.txt": "adc7db8137a0f8552878062f04389d2aff48a39e7333065b3d47913a3510d810",
+    "PAISHU-Codex-Current.install.sh": "7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+    "PAISHU-Codex-Current.install.sh.SHA256.txt": "413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+    "PAISHU-Codex-Current.system-prompt-runtime.txt": "7feda192de2ca4e2e81792e08c8036983c33d97be7cc5ae1ddeb0f5fca86524e",
+    "PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt": "5143153e438b57b3cba30fd22da72c66ef01cd350c8f94f8f461a90d1b5a5870"
+  },
+  "excluded_actions": [
+    "delete or cleanup",
+    "provider call or account change",
+    "secret value read",
+    "background process",
+    "Live-to-Portable overwrite except the two separately reviewed missing rollout summaries",
+    "any Current build before memory settlement"
+  ],
+  "mutation_authority": false,
+  "data_leaves_device": false
+}

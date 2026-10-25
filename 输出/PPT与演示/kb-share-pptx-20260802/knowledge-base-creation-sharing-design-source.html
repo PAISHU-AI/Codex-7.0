@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>知识库创建分享PPTX设计源 - PAI老师</title>
+  <style>
+    :root{--ink:#1E2930;--navy:#263845;--paper:#F6F0E3;--gold:#B58A47;--tea:#687D70;--line:#D7C7A7;}
+    body{margin:0;background:#211f1b;color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;}
+    main{display:grid;gap:28px;padding:32px;}
+    .slide{position:relative;width:min(1280px,100%);aspect-ratio:16/9;margin:auto;overflow:hidden;background:var(--paper);box-shadow:0 18px 48px rgba(0,0,0,.32);}
+    .slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .slide.body>img{opacity:.62;}
+    .content{position:absolute;inset:64px 72px;background:rgba(246,240,227,.88);padding:34px 42px;box-sizing:border-box;max-width:760px;border-left:6px solid var(--gold);}
+    .body .content{max-width:960px;background:rgba(255,249,238,.88);}
+    .section_divider .content{background:rgba(38,56,69,.94);color:#fff;}
+    .closing .content,.cover .content{background:rgba(246,240,227,.95);}
+    .kicker{font-weight:700;color:var(--gold);font-size:18px;margin-bottom:28px;}
+    h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:44px;line-height:1.08;margin:0 0 28px;}
+    ul{margin:0;padding-left:1.2em;font-size:24px;line-height:1.55;}
+    li{margin:.35em 0;}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="slide cover">
+      <img src="assets/cover-hero.png" alt="" />
+      <div class="content">
+        <div class="kicker">开场 · 01</div>
+        <h1>知识库创建：把经验变成可复用的 AI 判断底座</h1>
+        <ul><li>主讲：PAI老师</li><li>2 小时实战工作坊</li><li>面向素材、洞察、项目资料的知识库创建者</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">开场 · 02</div>
+        <h1>你的素材都去哪了？</h1>
+        <ul><li>用户访谈记在脑子里，下次写脚本重新想</li><li>项目复盘写在文档里，但 AI 永远读不到</li><li>每次创作都从零开始，经验没有复利</li><li>不是素材太少，是素材没有被做成知识</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">开场 · 03</div>
+        <h1>知识库不是资料夹，是业务判断系统</h1>
+        <ul><li>资料夹：存文件，靠人翻</li><li>知识库：存判断，AI 能调用</li><li>洞察不进库，选词靠感觉，脚本靠模板</li><li>内容生产的竞争，是系统的竞争，不是工具的竞争</li></ul>
+      </div>
+    </section>
+<section class="slide table_of_contents">
+      <img src="assets/toc-bookshelf.png" alt="" />
+      <div class="content">
+        <div class="kicker">开场 · 04</div>
+        <h1>今天 2 小时怎么走</h1>
+        <ul><li>上半场：为什么建 + 三层知识 + 六层框架</li><li>中场示范：建库 SOP、CODE 蒸馏、RAG 化</li><li>下半场：3 个练习，搭出你的第一个库</li><li>收尾：异常处理、复盘回流、行动清单</li></ul>
+      </div>
+    </section>
+<section class="slide section_divider">
+      <img src="assets/section-index-card.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 05</div>
+        <h1>第一模块： 知识库的底层认知</h1>
+        <ul><li>知识入库的三层结构</li><li>六层框架：从资料库到判断系统</li><li>判断标准：你的库现在站在哪一层</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 06</div>
+        <h1>信息层、故事层、判断层—— 三层必须分开</h1>
+        <ul><li>信息层：可核对、可更新的事实</li><li>故事层：让内容具体的场景材料</li><li>判断层：遇到某类情况如何取舍</li><li>三层混写，AI 就分不清事实和观点</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 07</div>
+        <h1>缺一层，塌一片</h1>
+        <ul><li>只有信息层：内容正确但像说明书</li><li>只有故事层：内容生动但经不起核对</li><li>只有判断层：原则正确但没有落点</li><li>三层齐备，AI 才能说得对、说得具体、说得有分寸</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 08</div>
+        <h1>六层框架（1-3 层）：来源、对象、事实</h1>
+        <ul><li>来源层：知识从哪来，能不能追溯</li><li>对象层：属于谁、属于什么业务对象</li><li>事实层：哪些内容可以被核对</li><li>只有这三层 = 还只是一个资料库</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 09</div>
+        <h1>六层框架（4-6 层）：场景、判断、调用</h1>
+        <ul><li>场景层：事实在什么真实情境中发生</li><li>判断层：遇到什么条件时如何决策</li><li>调用层：AI、团队、后续模块如何使用它</li><li>没有判断层和调用层，就无法稳定驱动内容工程化</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 10</div>
+        <h1>两种最小库：IP 库与项目库</h1>
+        <ul><li>IP 库：身份、受众、专业边界、核心观点、故事、证据、禁用表述、语气边界</li><li>项目库：目标、用户、痛点、产品事实、能力边界、内容角度、证据、待解问题</li><li>IP 不是人设词堆叠，是稳定观点 + 经历 + 证据 + 表达边界</li><li>没有证据的履历和业绩，一律标待补充或待审核</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第一模块 · 11</div>
+        <h1>知识库在内容工程化链路中的位置</h1>
+        <ul><li>用户洞察 → 知识库 → 选词 → 脚本 → 素材 → 分发 → 数据复盘 → 回流知识库</li><li>知识库沉淀判断力，选词提供导航，脚本素材形成产能</li><li>复盘结论回流时要标注：改了什么、为什么改、何时再验</li><li>后续模块必须能回溯到知识 ID</li></ul>
+      </div>
+    </section>
+<section class="slide section_divider">
+      <img src="assets/section-index-card.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 12</div>
+        <h1>第二模块： 建库示范——从原材料到可调用知识</h1>
+        <ul><li>建库八步 SOP</li><li>CODE 知识蒸馏流程</li><li>渐进式总结与 RAG 卡</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 13</div>
+        <h1>建库八步 SOP</h1>
+        <ul><li>冻结对象 → 收集来源 → 清洗分层 → 对象建模</li><li>生命周期判断 → 生成调用接口 → 建问答种子 → 复盘回流</li><li>每条材料必须有来源、日期、权限</li><li>事实、故事、判断不混写</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 14</div>
+        <h1>CODE 知识蒸馏流程</h1>
+        <ul><li>Capture 捕捉：只存对未来输出有用的信息</li><li>Organize 组织：按行动位置决定落点</li><li>Distill 蒸馏：长材料压缩成概念卡、流程卡、术语表、问答卡</li><li>Express 表达 + Review 复审：用起来，并记录反馈、失败和新证据</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 15</div>
+        <h1>从原始材料到知识卡片：L1-L4</h1>
+        <ul><li>L1 捕捉层：原始来源、链接、截图说明、用户笔记</li><li>L2 重点层：标出关键概念、判断、数据、案例、问题</li><li>L3 知识层：改写成定义、SOP、决策矩阵、术语卡</li><li>L4 输出层：文章、方案、课程、脚本、prompt 候选</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 16</div>
+        <h1>RAG 问答卡：一张卡只回答一个问题</h1>
+        <ul><li>一张卡一个问题，答案自包含，能指回来源</li><li>每张卡配 3-5 个真实口语问法</li><li>审核状态要分清：review 与 active 不能同等权威</li><li>不确定的内容显式标出，不让 AI 猜</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 17</div>
+        <h1>示范：一段用户访谈如何入库</h1>
+        <ul><li>原始材料：一段用户访谈记录（课堂示例素材）</li><li>拆解：事实进信息层，原话进故事层，应对策略进判断层</li><li>生成：1 条知识 + 1 张 RAG 卡，挂来源与审核状态</li><li>验证：下游脚本能否回溯到这条知识 ID</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 18</div>
+        <h1>示范：知识库的技术边界（源库与检索库）</h1>
+        <ul><li>源库保存权威源文件、清洗正文、元数据与审核状态</li><li>检索库是源库的派生投影，只负责语义/关键词检索</li><li>检索库可重建，不能反向覆盖源资产</li><li>入库后要验证：源资产、发布投影、检索状态三者一致</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第二模块 · 19</div>
+        <h1>示范：什么不要入库 / 不要编译</h1>
+        <ul><li>一次性笔记、临时草稿：保留为本地条目，标待补充或待审核</li><li>复用价值低的内容：不编译成可复用 skill</li><li>含敏感数据未处理的：先脱敏再谈入库</li><li>外部交付内容默认不入库，须批准、脱敏、权限审核后才可沉淀为案例</li></ul>
+      </div>
+    </section>
+<section class="slide section_divider">
+      <img src="assets/section-index-card.png" alt="" />
+      <div class="content">
+        <div class="kicker">第三模块 · 20</div>
+        <h1>第三模块： 动手练习——搭出你的第一个最小库</h1>
+        <ul><li>练习 1：三层分类（10 分钟）</li><li>练习 2：最小库建模（12 分钟）</li><li>练习 3：RAG 卡写作（8 分钟）</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第三模块 · 21</div>
+        <h1>练习 1：把 9 条材料分进三层</h1>
+        <ul><li>输入：9 条混合材料（事实、原话、判断混杂）</li><li>动作：逐条标出信息层 / 故事层 / 判断层</li><li>产出：一张三层分类表，标注每条的理由</li><li>验收：每条有明确归属；分不清的标待审核并写明原因</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第三模块 · 22</div>
+        <h1>练习 2：建一个最小项目库</h1>
+        <ul><li>输入：你手头的真实项目（或课堂示例项目）</li><li>动作：按最小字段填空：目标、用户、痛点、事实、能力边界、内容角度、证据</li><li>产出：一页项目知识库骨架，事实/假设/推断/建议分色标注</li><li>验收：至少 3 条事实挂来源；至少 1 条标待补充；能力边界写明</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">第三模块 · 23</div>
+        <h1>练习 3：写一张合格的 RAG 卡</h1>
+        <ul><li>输入：练习 2 中的一条知识</li><li>动作：写成一问一答卡，配 3-5 个口语问法，挂来源</li><li>产出：1 张 RAG 问答卡 + 审核状态标注</li><li>验收：答案自包含；问法像真人说话；有 source_ref；不确定处显式标出</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">复盘 · 24</div>
+        <h1>四种异常情况怎么处理</h1>
+        <ul><li>来源不足：标待补充，只输出采集计划，不输出确定结论</li><li>来源冲突：并列保留，标待审核：来源冲突，由负责人裁定</li><li>平台规则不确定：标需当次核验，不写成官方现行规则</li><li>涉及隐私或未授权案例：先脱敏、先确认权限，再进故事层</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">复盘 · 25</div>
+        <h1>知识库是活的：复盘回流机制</h1>
+        <ul><li>每轮实验后更新：有效结构、失败原因、失效规则</li><li>复盘指标必须带时间范围和统计口径</li><li>小样本只生成假设，不生成因果结论</li><li>回流时标注：改了什么、为什么改、何时再验</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">复盘 · 26</div>
+        <h1>一页带走：知识库创建全景</h1>
+        <ul><li>认知：知识库是判断系统，不是资料夹</li><li>结构：三层知识分开，六层框架齐备</li><li>流程：八步 SOP + CODE 蒸馏 + L1-L4 渐进总结</li><li>调用：RAG 卡一问一答，挂来源，标状态</li><li>底线：无证据标待补充，不确定标需当次核验</li></ul>
+      </div>
+    </section>
+<section class="slide body">
+      <img src="assets/body-paper-texture.png" alt="" />
+      <div class="content">
+        <div class="kicker">Q&amp;A · 27</div>
+        <h1>Q&amp;A：你的知识库卡在哪一步？</h1>
+        <ul><li>材料太少怎么起步？</li><li>团队多人共建时审核状态怎么管？</li><li>知识库和笔记工具的边界在哪？</li><li>什么时候才需要编译成可复用 skill？</li></ul>
+      </div>
+    </section>
+<section class="slide closing">
+      <img src="assets/closing-study.png" alt="" />
+      <div class="content">
+        <div class="kicker">收尾 · 28</div>
+        <h1>带走这张行动清单</h1>
+        <ul><li>本周：冻结一个对象，建出最小库骨架</li><li>本周：把 10 条存量材料按三层分类入库，挂来源</li><li>两周内：写出前 5 张 RAG 问答卡并试用</li><li>一个月内：完成第一轮复盘回流，留痕修改原因</li><li>持续：无证据不写入，不确定必标注</li></ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

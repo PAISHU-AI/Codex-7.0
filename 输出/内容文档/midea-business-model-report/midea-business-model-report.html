@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>美的集团商业模型诊断报告</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper2: #ebe5d8;
+      --ink: #1c1a17;
+      --ink2: #4a453d;
+      --muted: #746c60;
+      --wine: #6b1f2a;
+      --cover-wine: #541622;
+      --gold: #a8842c;
+      --line: #d8d0c0;
+      --card: #fbf9f4;
+      --green: #4a7c59;
+      --amber: #b8862f;
+      --red: #a83246;
+      --blue: #4a6b7c;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ddd;
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      line-height: 1.72;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      page-break-after: always;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      padding: 22mm;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .cover {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(196,160,74,.26), transparent 34%),
+        linear-gradient(135deg, #541622 0%, #681f2b 48%, #321016 100%);
+      color: #fff;
+      padding: 24mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover .eyebrow {
+      color: #d9c492;
+      font-size: 10pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: 41pt;
+      font-weight: 900;
+      max-width: 145mm;
+      margin-top: 26mm;
+    }
+
+    .subtitle {
+      max-width: 130mm;
+      margin-top: 10mm;
+      font-size: 14pt;
+      color: #f0e7d6;
+      line-height: 1.65;
+    }
+
+    .cover-line {
+      width: 72mm;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-top: 18mm;
+    }
+
+    .cover-meta {
+      border-top: 1px solid rgba(216, 208, 192, .34);
+      padding-top: 8mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+      color: #efe6d7;
+      font-size: 9pt;
+    }
+
+    .header, .footer {
+      position: absolute;
+      left: 22mm;
+      right: 22mm;
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink2);
+      font-size: 7.5pt;
+    }
+
+    .header {
+      top: 12mm;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3mm;
+    }
+
+    .header .section {
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    .footer {
+      bottom: 12mm;
+      border-top: 1px solid var(--line);
+      padding-top: 3mm;
+    }
+
+    .content {
+      padding-top: 12mm;
+      padding-bottom: 12mm;
+    }
+
+    .chapter {
+      color: var(--gold);
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 5mm;
+    }
+
+    h2 {
+      font-size: 25pt;
+      font-weight: 900;
+      color: var(--wine);
+      margin-bottom: 9mm;
+    }
+
+    h3 {
+      font-size: 14pt;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 7mm 0 3mm;
+    }
+
+    p {
+      margin: 0 0 4.5mm;
+      font-size: 10.2pt;
+    }
+
+    .lead {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--ink);
+      border-left: 4px solid var(--wine);
+      padding: 5mm 0 5mm 6mm;
+      background: rgba(251, 249, 244, .62);
+      margin-bottom: 9mm;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4mm;
+      margin: 6mm 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      padding: 5mm;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .metric {
+      color: var(--wine);
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-size: 22pt;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 2.5mm;
+    }
+
+    .metric-label {
+      color: var(--ink2);
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(168, 132, 44, .42);
+      color: var(--wine);
+      background: #f8f2e6;
+      padding: 1.2mm 2.4mm;
+      border-radius: 20mm;
+      font-size: 8pt;
+      font-weight: 700;
+      margin: 0 1.5mm 1.8mm 0;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 35mm 1fr 18mm;
+      gap: 3mm;
+      align-items: center;
+      margin: 3.2mm 0;
+      font-size: 9pt;
+    }
+
+    .bar-track {
+      height: 4.2mm;
+      background: var(--paper2);
+      border-radius: 10mm;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--wine), var(--gold));
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.7pt;
+      margin: 4mm 0 2mm;
+    }
+
+    th {
+      background: #efe8d8;
+      color: var(--wine);
+      font-weight: 800;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 2.4mm;
+    }
+
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 2.4mm;
+      vertical-align: top;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .callout {
+      border-left: 3px solid var(--gold);
+      background: #fbf7ef;
+      padding: 4mm 5mm;
+      margin: 5mm 0;
+      color: var(--ink2);
+      font-size: 9.4pt;
+    }
+
+    .risk {
+      border-left-color: var(--red);
+    }
+
+    .good {
+      border-left-color: var(--green);
+    }
+
+    .small {
+      font-size: 8.3pt;
+      color: var(--ink2);
+      line-height: 1.55;
+    }
+
+    .source-list li {
+      margin-bottom: 2.8mm;
+      font-size: 8.5pt;
+      color: var(--ink2);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--wine);
+      text-decoration: none;
+    }
+
+    @media print {
+      html, body {
+        background: var(--paper);
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <div class="eyebrow">PAISHU STRATEGY REPORT</div>
+      <h1>美的集团商业模型诊断报告</h1>
+      <div class="subtitle">从家电现金牛，到全球制造平台，再到 ToB 工业解决方案第二曲线</div>
+      <div class="cover-line"></div>
+    </div>
+    <div class="cover-meta">
+      <div>
+        <strong>报告口径</strong><br>
+        公开披露资料 + PAISHU 商学方法论框架<br>
+        生成日期：2026-07-24
+      </div>
+      <div>
+        <strong>交付属性</strong><br>
+        商业模型诊断 / 内部研判稿<br>
+        PAISHU
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>美的集团商业模型诊断报告</span><span class="section">PAISHU · 01</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>02</span></div>
+    <div class="content">
+      <div class="chapter">// 01 EXECUTIVE JUDGMENT</div>
+      <h2>美的不是单纯家电公司，而是效率型复利机器</h2>
+      <div class="lead">美的集团当前的商业模型，可以概括为：家电现金牛托住基本盘，全球制造与渠道体系放大规模优势，ToB 工业解决方案承担第二增长曲线。</div>
+      <p>判断美的，不能只用“家电企业”的老框架。它的收入主盘仍在智能家居，但经营重心已经明显从单一 C 端家电，转向“C 端消费品 + B 端工业解决方案 + 全球本地化经营”的复合平台。</p>
+      <p>这个模型最强的地方，不是某一个爆品，而是可复制的系统能力：规模采购、制造效率、渠道密度、多品牌管理、数字化运营和全球供应链。它把家电行业的低毛利、强竞争，转化成稳定现金流和组织能力，再把这些能力迁移到楼宇科技、机器人、新能源、医疗、物流等新业务。</p>
+      <div class="grid">
+        <div class="card span-4">
+          <div class="metric">4585亿</div>
+          <div class="metric-label">2025年总收入，创历史新高，同比增长12.1%</div>
+        </div>
+        <div class="card span-4">
+          <div class="metric">439.5亿</div>
+          <div class="metric-label">2025年归母净利润，同比增长14.0%</div>
+        </div>
+        <div class="card span-4">
+          <div class="metric">1228亿</div>
+          <div class="metric-label">2025年 ToB 业务收入，同比增长17.5%</div>
+        </div>
+      </div>
+      <div class="callout good">核心结论：美的是“规模效率型平台”。它能赢，是因为把制造、渠道、供应链和组织效率做成了可迁移能力；它的风险，也来自业务边界越扩越宽之后，系统复杂度可能反噬效率。</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>事实底座</span><span class="section">PAISHU · 02</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>03</span></div>
+    <div class="content">
+      <div class="chapter">// 02 FACT BASE</div>
+      <h2>收入仍由智能家居主导，但增速来自 B 端和海外</h2>
+      <p>2025年，美的集团收入约4585亿元，同比增长12.1%；归母净利润约439.5亿元，同比增长14.0%。从分部结构看，智能家居仍然占收入大头，但商业及工业解决方案增速更高，是结构变化的关键。</p>
+      <div class="grid">
+        <div class="card span-8">
+          <h3>业务收入结构</h3>
+          <div class="bar-row"><span>智能家居</span><div class="bar-track"><div class="bar" style="width:65.4%"></div></div><span class="num">65.4%</span></div>
+          <div class="bar-row"><span>商业及工业解决方案</span><div class="bar-track"><div class="bar" style="width:26.8%"></div></div><span class="num">26.8%</span></div>
+          <div class="bar-row"><span>其他</span><div class="bar-track"><div class="bar" style="width:7.8%"></div></div><span class="num">7.8%</span></div>
+          <p class="small">注：百分比按美的集团2025年报披露的 IFRS 口径收入结构整理。</p>
+        </div>
+        <div class="card span-4">
+          <h3>地区结构</h3>
+          <p><strong>海外收入约1959亿元</strong>，同比增长约15.9%，高于公司整体收入增速。</p>
+          <p><strong>国内收入约2605亿元</strong>，同比增长约9.4%，仍是最大收入来源。</p>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>业务板块</th>
+            <th class="num">2025收入</th>
+            <th class="num">同比</th>
+            <th class="num">毛利率</th>
+            <th>诊断含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>智能家居</td><td class="num">2999亿元</td><td class="num">+11.3%</td><td class="num">29.9%</td><td>现金牛与品牌主盘，决定底层稳定性。</td></tr>
+          <tr><td>楼宇科技</td><td class="num">358亿元</td><td class="num">+25.7%</td><td class="num">30.6%</td><td>ToB 中质量最高，具备方案化和服务化潜力。</td></tr>
+          <tr><td>机器人与自动化</td><td class="num">310亿元</td><td class="num">+8.0%</td><td class="num">21.3%</td><td>战略占位明确，但仍在长周期整合期。</td></tr>
+          <tr><td>工业技术</td><td class="num">272亿元</td><td class="num">+10.2%</td><td class="num">17.5%</td><td>核心部件平台，利润率仍需提升。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>商业模型画布</span><span class="section">PAISHU · 03</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>04</span></div>
+    <div class="content">
+      <div class="chapter">// 03 BUSINESS MODEL CANVAS</div>
+      <h2>美的卖的不是家电，而是“确定性交付能力”</h2>
+      <p>美的的商业模型可以拆成四层：前台是产品与品牌，中台是渠道和服务，后台是制造与供应链，底层是数字化运营和组织效率。真正产生复利的是后两层；只要新业务仍能复用研发、制造、供应链、渠道或服务 Know-how，就属于关联扩张。</p>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>客户与需求</h3>
+          <p><span class="tag">家庭用户</span><span class="tag">商业建筑</span><span class="tag">工业客户</span><span class="tag">医疗与物流客户</span></p>
+          <p>C端需求是高频、刚需、可替换；B端需求是项目制、长周期、重交付。美的的挑战，是用同一个效率底座服务两种完全不同的客户关系。</p>
+        </div>
+        <div class="card span-6">
+          <h3>价值主张</h3>
+          <p>对家庭用户，提供性价比、品质、智能化和多品牌选择；对企业客户，提供设备、系统、数字平台、自动化和低碳解决方案。</p>
+        </div>
+        <div class="card span-6">
+          <h3>核心资源</h3>
+          <p>全球研发网络、制造基地、供应链规模、渠道网络、品牌矩阵、KUKA/东芝/小天鹅等并购资产，以及内部数字化制造能力。</p>
+        </div>
+        <div class="card span-6">
+          <h3>收入与利润</h3>
+          <p>收入来自家电产品销售、商用设备、工业部件、楼宇系统、机器人自动化、物流服务及新业务。利润来自规模摊薄、产品结构、渠道效率和运营效率。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>增长飞轮</span><span class="section">PAISHU · 04</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>05</span></div>
+    <div class="content">
+      <div class="chapter">// 04 GROWTH FLYWHEEL</div>
+      <h2>美的的增长飞轮，是“规模越大，效率越强”</h2>
+      <p>家电行业天然卷：价格透明、渠道竞争强、产品迭代快。美的能够穿越周期，关键在于它把行业压力反向训练成了系统能力。</p>
+      <div class="grid">
+        <div class="card span-4">
+          <h3>第一步：规模</h3>
+          <p>大规模 SKU、渠道和产能带来采购优势、产线利用率和费用摊薄。</p>
+        </div>
+        <div class="card span-4">
+          <h3>第二步：效率</h3>
+          <p>数字化制造、供应链协同和库存管理提升周转，降低单位成本。</p>
+        </div>
+        <div class="card span-4">
+          <h3>第三步：品牌</h3>
+          <p>多品牌矩阵覆盖大众、高端、年轻化和海外本地市场，提升定价分层。</p>
+        </div>
+        <div class="card span-4">
+          <h3>第四步：现金流</h3>
+          <p>成熟家电业务产生稳定现金流，支持研发、并购、海外产能和 ToB 投入。</p>
+        </div>
+        <div class="card span-4">
+          <h3>第五步：能力外溢</h3>
+          <p>把制造、供应链、自动化和数字平台能力迁移到楼宇、机器人、能源、医疗。</p>
+        </div>
+        <div class="card span-4">
+          <h3>第六步：全球复制</h3>
+          <p>从产品出口转为本地化经营，降低关税和供应链冲击，增强品牌影响力。</p>
+        </div>
+      </div>
+      <div class="callout good">飞轮成立的前提：美的必须持续保持成本领先和组织效率。只要效率底座还在，它就能在低毛利行业里赚到稳定利润；一旦组织复杂度超过效率提升，飞轮会变慢。</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>分部诊断</span><span class="section">PAISHU · 05</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>06</span></div>
+    <div class="content">
+      <div class="chapter">// 05 SEGMENT DIAGNOSIS</div>
+      <h2>智能家居守规模，楼宇科技提质量，机器人赌未来</h2>
+      <h3>智能家居：现金牛还在，但不能只靠价格战</h3>
+      <p>智能家居是美的最大的收入来源，也是渠道、供应链和品牌资产的载体。它的问题不是规模不够，而是行业成熟后增长弹性下降。未来要看高端品牌、海外 OBM 和智能化服务能否提高结构质量。</p>
+      <h3>楼宇科技：目前最像“高质量第二曲线”</h3>
+      <p>楼宇科技收入增速高、毛利率高，且天然适配 ToB 方案化能力。它不是卖中央空调这么简单，而是向 HVAC、电梯、楼宇自动化、能源管理和数字建筑平台延伸。这里有机会从产品收入转向项目、服务和系统收入。</p>
+      <h3>机器人与自动化：战略价值高，但整合周期长</h3>
+      <p>KUKA、Swisslog 等资产让美的站上智能制造和物流自动化赛道。但机器人业务客户更分散、技术周期更长、项目交付更复杂，短期利润率未必能快速释放。它更像战略期权，不是立刻兑现的现金牛。</p>
+      <h3>工业技术：要从“零部件供应”走向“核心能力平台”</h3>
+      <p>压缩机、电机、芯片、阀泵、新能源车部件等业务与美的制造能力强相关，但毛利率相对较低。若只做部件，容易被成本和客户议价压住；若能形成技术标准、方案绑定和外部客户结构，质量会明显提升。</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>全球化与 ToB</span><span class="section">PAISHU · 06</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>07</span></div>
+    <div class="content">
+      <div class="chapter">// 06 STRATEGIC SHIFT</div>
+      <h2>下一阶段的胜负，在全球化和 ToB 的组织能力</h2>
+      <p>美的2025年海外收入占比已经接近43%。公司披露海外自营业务覆盖全球主要50个国家，并在海外布局29个研发中心和43个主要制造基地。这个动作的含义是：美的正在从“中国产品卖到全球”，转向“用全球组织服务全球市场”。</p>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>全球化的核心命题</h3>
+          <p>不是卖得更远，而是当地研发、当地制造、当地品牌、当地渠道、当地服务。只有本地经营做深，海外收入才不会只是汇率和关税周期里的波动项。</p>
+        </div>
+        <div class="card span-6">
+          <h3>ToB 的核心命题</h3>
+          <p>不是把 C 端产品卖给企业，而是从设备供应商转向解决方案供应商。ToB 的利润来自长期项目能力、服务能力和客户信任，而不是单次出货。</p>
+        </div>
+      </div>
+      <div class="callout">这也是美的商业模型的升级难点：C 端追求周转、爆款和渠道效率；B 端追求方案、交付和长期关系。两套组织能力如果不能打通，就会相互拖累。</div>
+      <p>2026年一季度，美的收入同比增长2.55%，归母净利润增长2.03%，扣非净利润下降14.02%。这提示短期压力已经出现：增长不是线性外推，家电补贴、价格竞争、汇率财务项、海外投入和 ToB 整合都会影响利润质量。</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>风险诊断</span><span class="section">PAISHU · 07</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>08</span></div>
+    <div class="content">
+      <div class="chapter">// 07 RISK MAP</div>
+      <h2>美的最大风险不是没有增长点，而是增长点太多</h2>
+      <div class="grid">
+        <div class="card span-6">
+          <h3>价格战风险</h3>
+          <p>家电行业成熟度高，产品同质化和渠道透明会持续压低价格。美的必须用结构升级和效率提升抵消价格压力。</p>
+        </div>
+        <div class="card span-6">
+          <h3>复杂度风险</h3>
+          <p>智能家居、楼宇、机器人、新能源、医疗、物流同时推进，会带来管理链条、并购整合和协同成本上升。</p>
+        </div>
+        <div class="card span-6">
+          <h3>全球化风险</h3>
+          <p>海外收入占比越高，关税、汇率、合规、地缘政治和本地劳工管理越会直接进入利润表。</p>
+        </div>
+        <div class="card span-6">
+          <h3>ToB 能力风险</h3>
+          <p>ToB 生意需要行业 Know-how、项目交付、服务网络和客户生命周期管理。只靠制造效率不够。</p>
+        </div>
+      </div>
+      <div class="callout risk">关键警戒：如果新业务不能复用美的既有能力，就不是第二曲线，而是非关联多元化。非关联多元化会把现金牛产生的资源，消耗在组织不熟悉的战场上。</div>
+      <p>因此，对美的的判断不能只看收入增速，还要看三个指标：海外 OBM 质量、ToB 毛利率和现金流稳定性。收入增长如果没有利润率、现金流和组织效率支撑，就是表面繁荣。</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>最终判断</span><span class="section">PAISHU · 08</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>09</span></div>
+    <div class="content">
+      <div class="chapter">// 08 FINAL JUDGMENT</div>
+      <h2>美的要守住“久强大”，不要被“做大”绑架</h2>
+      <p>美的已经完成了大多数中国制造企业还没完成的四件事：规模、现金流、全球化和第二曲线。它的健康度高，但下一阶段不是继续堆业务版图，而是证明这些业务都能回到同一个能力原点。</p>
+      <div class="grid">
+        <div class="card span-4">
+          <h3>看家电</h3>
+          <p>看高端化、智能化、海外 OBM，而不是只看销量。</p>
+        </div>
+        <div class="card span-4">
+          <h3>看 ToB</h3>
+          <p>看楼宇科技能否形成服务复购和系统方案，而不是只看设备收入。</p>
+        </div>
+        <div class="card span-4">
+          <h3>看全球化</h3>
+          <p>看本地经营能力，而不是只看海外收入占比。</p>
+        </div>
+      </div>
+      <div class="lead">最终判断：美的是一家高质量制造平台公司，但它的估值天花板取决于是否能从“效率型规模公司”升级为“全球化解决方案公司”。</div>
+      <p>如果海外 OBM、楼宇科技和机器人自动化能够持续提高利润质量，美的会从家电龙头变成全球工业消费综合平台。反过来，如果新业务只是收入并表、业务堆叠和战略叙事，那复杂度会侵蚀它最宝贵的效率优势。</p>
+      <p>PAISHU 方法论锚定：先建立 Know-how，再扩大；先让关联能力成立，再谈多元化。美的真正该追求的不是更宽，而是更深。</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>资料来源与边界</span><span class="section">PAISHU · 09</span></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>10</span></div>
+    <div class="content">
+      <div class="chapter">// 09 SOURCES</div>
+      <h2>资料来源与使用边界</h2>
+      <p>本报告为商业模型诊断稿，不构成投资建议。涉及公司数据，以已公开披露文件为准；涉及战略判断，为 PAISHU 基于公开数据和本地商学方法论作出的分析性推断。</p>
+      <h3>公开来源</h3>
+      <ol class="source-list">
+        <li>美的集团 2025 年年度报告：<a href="https://financialfilings.com/filings/midea-group-co-ltd-1/annual-report/2026/36122821/">https://financialfilings.com/filings/midea-group-co-ltd-1/annual-report/2026/36122821/</a></li>
+        <li>美的集团投资者关系页：<a href="https://www.midea.com.cn/en/Investors?wcmmode=disabled">https://www.midea.com.cn/en/Investors?wcmmode=disabled</a></li>
+        <li>美的集团业务概览：<a href="https://www.midea.com.cn/en/our-businesses">https://www.midea.com.cn/en/our-businesses</a></li>
+        <li>美的集团智能家居业务页：<a href="https://www.midea.com.cn/en/our-businesses/Smart-Home-Business-Unit">https://www.midea.com.cn/en/our-businesses/Smart-Home-Business-Unit</a></li>
+        <li>美的集团楼宇科技业务页：<a href="https://www.midea.com.cn/en/our-businesses/HVAC-Building-Technologies-Division">https://www.midea.com.cn/en/our-businesses/HVAC-Building-Technologies-Division</a></li>
+        <li>美的集团机器人与自动化业务页：<a href="https://www.midea.com.cn/en/our-businesses/Robotics-and-Automation">https://www.midea.com.cn/en/our-businesses/Robotics-and-Automation</a></li>
+        <li>美的集团 2026 年第一季度报告，港交所披露：<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904598.pdf">https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904598.pdf</a></li>
+      </ol>
+      <h3>本地方法论来源</h3>
+      <p class="small">`knowledge-retrieval/06_RESEARCH/paishu-business-methodology/`：用于“经营是科学也是艺术”“纵向竞争”“NO.1 / ONLY-1”“多元化必须建立在关联 Know-how 上”等诊断框架。该部分用于分析框架，不作为美的集团事实数据来源。</p>
+      <div class="callout">报告版本：v1.0。后续若需要董事会版、路演版、PPT版或竞品对比版，可在本 HTML 源文件基础上继续派生。</div>
+    </div>
+  </section>
+</body>
+</html>

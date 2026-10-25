@@ -1,0 +1,63 @@
+{
+  "schema_version": "paishu-prompt-v7/atomic-frozen-plan-v2",
+  "queue_id": "queue-22f09843e55cef72a37e565c",
+  "run_id": "run-20260914-v7-prompt-migration-successor",
+  "audit_id": "audit-20260914-055000",
+  "diagnostic_finding_ids": [
+    "G02-V7-HOT-PATH-OVERLOAD",
+    "G03-V7-RULE-OWNERSHIP-DUPLICATION",
+    "G05-V7-MISSING-COLD-PATH-ASSETS",
+    "G06-V7-ROUTE-BYPASS-RISK",
+    "G12-V7-MEASUREMENT-GATE-GAP",
+    "G13-V7-SAFETY-SKILL-ONLY-RISK"
+  ],
+  "implementation_finding_id": "G02-V7-ATOMIC-IMPLEMENTATION",
+  "writer_owner": "rule-governor",
+  "target_count": 16,
+  "unique_writer_per_target": true,
+  "cross_finding_target_overlap": 0,
+  "prepost_manifest_path": "V7-ATOMIC-EXACT-PREPOST-MANIFEST-v2.json",
+  "prepost_manifest_sha256": "852064e6bbe6cc0578f945e855735639af3f00d6191d9151877ba7cccc2aa2c4",
+  "payload_root": "payload-v2",
+  "payload_complete": true,
+  "posthash_complete": true,
+  "action_class": "A1",
+  "approved": false,
+  "mutation_authority": false,
+  "transaction_sequence": [
+    "Revalidate Queue, plan, target-binding, payload-manifest and all 16 current pre-hashes.",
+    "Load all 16 payload bytes and verify every candidate post-hash before the first target write.",
+    "Hold existing target pre-images only in transaction-local memory; create no backup or rollback package.",
+    "Write the 16 targets through one rule-governor-owned atomic implementation Finding.",
+    "Verify all 16 post-hashes and run the complete candidate validation set.",
+    "On pre-commit failure, restore only changed existing targets from transaction-local pre-images and remove only newly created files from this same transaction.",
+    "Commit only when all poststates and focused validators pass."
+  ],
+  "validation_results": {
+    "payload_count": 16,
+    "posthash_count": 16,
+    "writer_count": 1,
+    "dead_reference_count": 0,
+    "duplicate_owner_count": 0,
+    "cross_finding_overlap": 0,
+    "runtime_prompt_bytes": 3515,
+    "fixed_bootstrap_bytes": 6002,
+    "dependency_closure_bytes": 138028,
+    "context_proxy_units": 2380,
+    "behavior_case_accounted": 26,
+    "runtime_manifest_tests": "1/1 pass",
+    "existing_prompt_and_routing_tests": "11/11 pass"
+  },
+  "excluded_actions": [
+    "apply_in_this_turn",
+    "Live",
+    "Current",
+    "Host memory",
+    "Skill install or delete",
+    "permission change",
+    "provider",
+    "cleanup",
+    "deletion outside transaction-local compensation"
+  ],
+  "stop_condition": "Stop at the new Queue A1 apply authorization gate after exact non-overlapping target binding."
+}

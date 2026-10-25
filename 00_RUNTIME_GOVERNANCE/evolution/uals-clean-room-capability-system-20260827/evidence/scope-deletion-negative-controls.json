@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu-clean-room/scope-deletion-negative-controls-v1",
+  "policy": "fail_closed",
+  "scope_decision": "education_profile_removed",
+  "applies_to": [
+    "capability-matrix.json",
+    "clean-room-spec.json",
+    "downstream_candidate_source",
+    "downstream_candidate_tests",
+    "downstream_candidate_documentation"
+  ],
+  "forbidden_semantic_classes": [
+    "education_business_role_taxonomy",
+    "class_or_course_membership_authorization",
+    "learning_record_event_protocol",
+    "learning_record_store_adapter",
+    "minor_specific_education_workflow",
+    "pedagogy_specific_assistance_behavior",
+    "education_efficacy_service_or_hook",
+    "education_specific_schema_or_term",
+    "education_specific_provider_adapter"
+  ],
+  "forbidden_literal_tokens": [
+    "Admin",
+    "Educator",
+    "Learner",
+    "classIds",
+    "xAPI",
+    "LRS",
+    "scaffold-not-solve",
+    "education-efficacy"
+  ],
+  "allowed_replacements": [
+    "trusted_identity_and_tenant_authorization",
+    "provider_neutral_model_gateway",
+    "user_tenant_global_budget_accounting",
+    "privacy_safe_cache",
+    "provider_neutral_localization",
+    "cross_domain_contextual_help",
+    "pii_redaction_and_egress_control",
+    "opt_in_operational_telemetry",
+    "audit_and_recovery",
+    "provider_and_store_interfaces_disabled_by_default"
+  ],
+  "required_tests": [
+    {"test_id": "NEG-EDU-001", "method": "case_sensitive_literal_scan", "expected_match_count": 0},
+    {"test_id": "NEG-EDU-002", "method": "case_insensitive_semantic_class_review", "expected_match_count": 0},
+    {"test_id": "NEG-EDU-003", "method": "adapter_registry_review", "expected_education_adapter_count": 0},
+    {"test_id": "NEG-EDU-004", "method": "authorization_schema_review", "expected_education_role_field_count": 0},
+    {"test_id": "NEG-EDU-005", "method": "telemetry_schema_review", "expected_learning_record_field_count": 0}
+  ],
+  "validation_status": "passed_for_frozen_evidence_artifacts",
+  "mutation_authority": false
+}

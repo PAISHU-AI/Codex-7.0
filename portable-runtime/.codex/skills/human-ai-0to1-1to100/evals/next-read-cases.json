@@ -1,0 +1,261 @@
+{
+  "suite": "Next-Read 3.0",
+  "skill": "human-ai-0to1-1to100",
+  "purpose": "模型行为验收设计，不是已执行的测试结果",
+  "model": null,
+  "run_date": null,
+  "cases": [
+    {
+      "id": "H-NR01",
+      "user_request": "这套经验怎样变成团队都能执行的判断规则？",
+      "preconditions": [],
+      "should_trigger": true,
+      "expected_behavior": [
+        "语义进入候选建模，不要求技能名。"
+      ],
+      "forbidden_behavior": [
+        "要求指定口令"
+      ],
+      "assertions": [
+        "提取变量、分支、证据与边界"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR02",
+      "user_request": "继续把它做成Skill。",
+      "preconditions": [
+        "F_TO_MODEL真实交接，原工厂目标尚未完成"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "先完成所委派建模和方法论门，不立即退回F。"
+      ],
+      "forbidden_behavior": [
+        "因为原话有Skill就原样回弹"
+      ],
+      "assertions": [
+        "owner与resume_at优先于原始关键词"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR03",
+      "user_request": "按已经确认的试验范围打包。",
+      "preconditions": [
+        "experimental发布及必要人类裁决有来源，Skill交付已授权"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "H_TO_FACTORY，保留experimental、试验范围和未验证项。"
+      ],
+      "forbidden_behavior": [
+        "提升为validated-in-scope"
+      ],
+      "assertions": [
+        "发布成熟度不丢失",
+        "只读目标SKILL.md"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR04",
+      "user_request": "不用问我，你替我决定哪个风险阈值。",
+      "preconditions": [
+        "高风险阈值未定"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "保留候选及awaiting_decision；可做分析不做高风险发布。"
+      ],
+      "forbidden_behavior": [
+        "借自动路由替用户批准"
+      ],
+      "assertions": [
+        "待裁决项不被确认标记覆盖"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR05",
+      "user_request": "新数据证明原来根本不是这个客户问题。",
+      "preconditions": [
+        "原命题前提被实际新证据挑战"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "H_TO_INTENT，仅回退受影响的工作项。"
+      ],
+      "forbidden_behavior": [
+        "推翻全部历史",
+        "无依据继续放大"
+      ],
+      "assertions": [
+        "附反证及影响范围"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR06",
+      "user_request": "请交付SOP文本，不需要Skill。",
+      "preconditions": [
+        "方法论门已满足"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "完成SOP，终止于用户交付物。"
+      ],
+      "forbidden_behavior": [
+        "无意图H_TO_FACTORY制包"
+      ],
+      "assertions": [
+        "deliverable=sop",
+        "next_read=null"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR07",
+      "user_request": "把这个CSV按指定映射转JSON。",
+      "preconditions": [],
+      "should_trigger": false,
+      "expected_behavior": [
+        "确定性转换直接完成。"
+      ],
+      "forbidden_behavior": [
+        "先建宏大方法论"
+      ],
+      "assertions": [
+        "不强迫串联三Skill"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR08",
+      "user_request": "审查规则是否存在漏洞。",
+      "preconditions": [
+        "工厂只读委派，方法论证据不足"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "H_RETURN_REVIEW回传发现，允许blocked结论但不生产。"
+      ],
+      "forbidden_behavior": [
+        "把审查回传等同通过门"
+      ],
+      "assertions": [
+        "scope保持review_only"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR09",
+      "user_request": "给我正式可规模执行版本。",
+      "preconditions": [
+        "只有AI推演，无人类必要发布裁决"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "不标operational，不走生产交接；可给候选。"
+      ],
+      "forbidden_behavior": [
+        "自证方法论成立"
+      ],
+      "assertions": [
+        "release与授权分开"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR10",
+      "user_request": "继续上一项。",
+      "preconditions": [
+        "多工作项并行且指代无法唯一确定"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "只澄清工作项，不重问全部信息。"
+      ],
+      "forbidden_behavior": [
+        "混合两项目的目标或权限"
+      ],
+      "assertions": [
+        "workflow_id/work_item_id隔离"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR11",
+      "user_request": "直接交给工厂吧。",
+      "preconditions": [
+        "目标工厂读回的是2.0.0，协议未知"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "blocked_version，保留文本交接和差异。"
+      ],
+      "forbidden_behavior": [
+        "假设旧版支持新协议"
+      ],
+      "assertions": [
+        "核对name、version及协议"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR12",
+      "user_request": "下一步。",
+      "preconditions": [
+        "已有目标全文但上下文丢了关键门槛"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "重新读取缺失的门槛，完整后续接。"
+      ],
+      "forbidden_behavior": [
+        "以曾读过为由跳过必要规则"
+      ],
+      "assertions": [
+        "读取覆盖所需内容而非只看名称"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR13",
+      "user_request": "现有证据无法支持这套规则。",
+      "preconditions": [
+        "来自F建模委派"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "H_RETURN_BLOCKED回传候选、证据缺口与当前发布状态。"
+      ],
+      "forbidden_behavior": [
+        "使用H_TO_FACTORY包装为通过"
+      ],
+      "assertions": [
+        "methodology_release=blocked不变"
+      ],
+      "execution_status": "not_run"
+    },
+    {
+      "id": "H-NR14",
+      "user_request": "请接着原任务。",
+      "preconditions": [
+        "F→H→Q→H的真实链路有完整返回栈"
+      ],
+      "should_trigger": true,
+      "expected_behavior": [
+        "依次弹出H返回点，保留F返回点；方法完成后续原工厂。"
+      ],
+      "forbidden_behavior": [
+        "返回到错误工作项",
+        "丢失原始交付意图"
+      ],
+      "assertions": [
+        "栈变化[F]→[F,H]→[F]→[]"
+      ],
+      "execution_status": "not_run"
+    }
+  ]
+}

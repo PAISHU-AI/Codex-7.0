@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-skill-runtime-health-successor-authorization/v1",
+  "type": "object",
+  "required": [
+    "schema", "approved", "apply", "plan_id", "plan_file_sha256",
+    "plan_sha256", "handler_sha256", "target_set_sha256", "targets",
+    "exclusions", "project_root_realpath", "authorization_flag",
+    "mutation_authority"
+  ],
+  "properties": {
+    "schema": {"const": "paishu-skill-runtime-health-successor-authorization/v1"},
+    "approved": {"const": true},
+    "apply": {"const": true},
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "handler_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "targets": {"type": "array", "minItems": 19, "maxItems": 19, "items": {"type": "string"}, "uniqueItems": true},
+    "exclusions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "project_root_realpath": {"type": "string", "minLength": 1},
+    "authorization_flag": {"type": "string", "minLength": 1},
+    "mutation_authority": {"const": false}
+  },
+  "additionalProperties": false
+}

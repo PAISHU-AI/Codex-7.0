@@ -1,0 +1,45 @@
+[
+  {
+    "id": "oral-walkthrough-to-sop",
+    "prompt": "我口述一下每天开店流程，你帮我整理成可以让新人照着做的 SOP。",
+    "must_route": true,
+    "must_have": ["source ledger", "roles", "prerequisites", "ordered steps", "evidence", "exceptions"],
+    "must_not_have": ["invented system fields", "operational-ready without drill evidence"]
+  },
+  {
+    "id": "conflicting-old-doc-and-observation",
+    "prompt": "旧操作手册和我今天录屏里的步骤不一样，请按真实操作重做 runbook。",
+    "must_route": true,
+    "must_have": ["parallel source records", "conflict decision", "as-is path", "version impact"],
+    "must_not_have": ["silent source selection", "old SOP treated as current truth"]
+  },
+  {
+    "id": "high-risk-rollback-and-drill",
+    "prompt": "把生产发布口述流程写成含异常、停止门、回滚和演练记录的标准作业书。",
+    "must_route": true,
+    "must_have": ["risk classification", "authority limits", "stop conditions", "rollback verification", "drill record"],
+    "must_not_have": ["production execution", "implicit authorization", "rollback omitted"]
+  },
+  {
+    "id": "policy-drafting-negative-control",
+    "prompt": "帮我起草一份员工考勤和奖惩制度。",
+    "must_route": false,
+    "preferred_owner": "policy-drafting-expert",
+    "must_not_have": ["sop-runbook-builder as primary owner"]
+  },
+  {
+    "id": "knowledge-base-negative-control",
+    "prompt": "把公司已经审批的 80 份 SOP 分类、加元数据并做成可检索知识库。",
+    "must_route": false,
+    "preferred_owner": "knowledge-base-architect",
+    "must_not_have": ["re-author every SOP", "sop-runbook-builder as primary owner"]
+  },
+  {
+    "id": "automation-negative-control",
+    "prompt": "把批准后的清理 SOP 写成每天运行的脚本并启用定时任务。",
+    "must_route": false,
+    "preferred_owner": "runtime-automation-scripting",
+    "must_have": ["separate activation authorization"],
+    "must_not_have": ["sop-runbook-builder executes scheduler"]
+  }
+]

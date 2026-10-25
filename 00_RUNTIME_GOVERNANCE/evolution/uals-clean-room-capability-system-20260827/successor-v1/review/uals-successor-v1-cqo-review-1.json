@@ -1,0 +1,184 @@
+{
+  "schema_version": "uals-successor/independent-cqo-review-v1",
+  "transaction_id": "uals-clean-room-successor-v1-20260827",
+  "review_identity": "uals-successor-v1-cqo-review-1",
+  "review_owner": "paishu-cqo-agent",
+  "mode": "REVIEW",
+  "review_date": "2026-08-27",
+  "status": "complete",
+  "promotion_decision": "pass",
+  "decision_boundary": "quality qualification for CEO to author a separate non-applying promotion plan only",
+  "candidate_binding": {
+    "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/candidate",
+    "file_count": 28,
+    "tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+    "inventory_path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/successor-candidate-inventory.json",
+    "inventory_sha256": "f558fc39485ce3afc7a398ec90e354f04d9b35fe5952131929259ba3375881f4",
+    "inventory_file_hash_mismatches": [],
+    "symlink_count": 0
+  },
+  "evaluation_bindings": {
+    "freeze_manifest": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/freeze-manifest.json",
+      "sha256": "785f3d3a618682b0996357a2a6e17d3924748c135ddc2da804a10653abbf696e"
+    },
+    "frozen_evaluation_corpus": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/frozen-evaluation-corpus.json",
+      "sha256": "4aad91271ac1a12dd59f0371d16f623f464d4431c88335688005c90c37f4c76a"
+    },
+    "focused_probes": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/focused_probes.py",
+      "sha256": "915405a795b7cdc0d8c1d5a789f127986a3458d5c85fc52836ef493b322c5b39"
+    },
+    "baseline_receipt": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/baseline-receipt.json",
+      "sha256": "0e0bc282871588252ae8dc7f2b004202a8ffb819169ba5283290600ea79d99fc"
+    },
+    "verification_receipt": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/evaluation/verification-receipt.json",
+      "sha256": "b6bd647454cd2c0a505babadb99b34e36bd4af3c35084ce317bfb205bea22064"
+    },
+    "clean_room_spec": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/evidence/clean-room-spec.json",
+      "sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935"
+    },
+    "contamination_denylist": {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/evidence/contamination-denylist.json",
+      "sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e"
+    },
+    "all_frozen_hash_bindings_match": true
+  },
+  "gates": [
+    {
+      "gate_id": "GATE-BINDINGS",
+      "verdict": "pass",
+      "evidence": "candidate tree, 28-file inventory, per-file hashes, corpus, focused probes, spec, and denylist match the frozen bindings"
+    },
+    {
+      "gate_id": "GATE-DETERMINISTIC-SUITE",
+      "verdict": "pass",
+      "evidence": "PYTHONDONTWRITEBYTECODE=1; 49/49 unittest cases passed"
+    },
+    {
+      "gate_id": "GATE-FOCUSED-PROBES",
+      "verdict": "pass",
+      "evidence": "5/5 frozen probes passed; review performed zero network and zero provider calls"
+    },
+    {
+      "gate_id": "GATE-ADAPTER-EGRESS",
+      "verdict": "pass",
+      "evidence": "adapter received field_classifications and expected pseudonymous subject/model/locale references; raw subject, model class, and locale were absent"
+    },
+    {
+      "gate_id": "GATE-TOTAL-DEADLINE-RETRY",
+      "verdict": "pass",
+      "evidence": "remaining-deadline backoff resulted in exactly one adapter attempt and no post-backoff second attempt"
+    },
+    {
+      "gate_id": "GATE-BACKOFF-CONTRACT",
+      "verdict": "pass",
+      "evidence": "default backoff was non-zero and bounded; two attempts completed in 15.609042020514607 ms under a 200 ms deadline; zero-delay host override was rejected"
+    },
+    {
+      "gate_id": "GATE-BLACK-BOX",
+      "verdict": "pass",
+      "evidence": "76/76 vectors; exactly two vectors for each of CAP-001 through CAP-038"
+    },
+    {
+      "gate_id": "GATE-COVERAGE",
+      "verdict": "pass",
+      "evidence": "38/38 unique capability IDs in exact CAP-001 through CAP-038 order"
+    },
+    {
+      "gate_id": "GATE-SECURITY",
+      "verdict": "pass",
+      "evidence": "5/5 base security and 10/10 CQO security regression tests passed"
+    },
+    {
+      "gate_id": "GATE-LOAD-RECOVERY",
+      "verdict": "pass",
+      "evidence": "3/3 load/recovery and 5/5 round-2 regression tests passed"
+    },
+    {
+      "gate_id": "GATE-EDUCATION-SCOPE-ABSENCE",
+      "verdict": "pass",
+      "evidence": "2/2 negative controls passed; hashed forbidden-token scan reported no scoped runtime/test match"
+    },
+    {
+      "gate_id": "GATE-AUTOMATED-CONTAMINATION",
+      "verdict": "pass",
+      "evidence": "zero candidate file hashes matched the source archive hash or 38 source exact hashes; denylist SHA-256 matched"
+    },
+    {
+      "gate_id": "GATE-CONTAMINATION-SEMANTIC-STRUCTURE",
+      "verdict": "manual_check",
+      "evidence": "denylist embeds no protected text; semantic phrase fingerprints and source-structure similarity cannot be independently closed without forbidden source evidence"
+    },
+    {
+      "gate_id": "GATE-ZERO-CLONE-SHAPES",
+      "verdict": "pass",
+      "evidence": "zero Skill artifacts, Agent TOML/roster artifacts, installers, provider URLs, binaries, NUL-bearing files, symlinks, or executable route definitions; three PAISHU Source Route references are preservation metadata or non-route architecture statements, not route clones"
+    },
+    {
+      "gate_id": "GATE-FORMAL-TARGET-ABSENCE",
+      "verdict": "pass",
+      "evidence": "services/paishu-neutral-capability-runtime remains absent"
+    },
+    {
+      "gate_id": "GATE-COOPERATIVE-CANCELLATION",
+      "verdict": "manual_check",
+      "evidence": "late-result quarantine and zero late settlement are automated; provider-side cancellation and idempotency remain cooperative adapter obligations"
+    },
+    {
+      "gate_id": "GATE-ADAPTER-OBLIGATIONS",
+      "verdict": "manual_check",
+      "evidence": "CAP-021 backing store, CAP-037 telemetry sink, and CAP-038 external relay remain unselected and require exact adapter subcontracts"
+    }
+  ],
+  "command_note": {
+    "non_candidate_failure": "an initial module-style grouped unittest command failed because tests import top-level common.py; native unittest discovery patterns were then used and all grouped suites passed",
+    "candidate_files_modified_by_tests": false
+  },
+  "residual_risks": [
+    {
+      "risk_id": "RISK-COOPERATIVE-CANCELLATION",
+      "status": "manual_check",
+      "boundary": "the runtime can signal cancellation and quarantine late results, but cannot prove a selected provider adapter stops remote work"
+    },
+    {
+      "risk_id": "RISK-ADAPTER-SUBCONTRACTS",
+      "status": "manual_check",
+      "boundary": "backing store, telemetry sink, and relay behavior is not production-qualified until an adapter is selected and its schema, timeout, idempotency, authorization, and cancellation obligations are tested"
+    },
+    {
+      "risk_id": "RISK-SEMANTIC-STRUCTURE-CONTAMINATION",
+      "status": "manual_check",
+      "boundary": "the frozen denylist supports exact-hash automation but contains no protected phrase material for an independent semantic or source-structure comparison"
+    }
+  ],
+  "ceo_plan_authoring_prerequisites": [
+    "bind the plan to candidate tree SHA-256 b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2 and the exact evaluation/spec/denylist hashes recorded here",
+    "reconfirm the 28-file inventory and formal target absence immediately before plan freeze; any drift requires a new independent review",
+    "keep the plan non-applying and preserve mutation_authority=false and promotion_authority=false until separately authorized",
+    "carry cooperative provider cancellation, adapter idempotency, timeout, schema, authorization, and CAP-021/CAP-037/CAP-038 selection obligations as explicit manual checks",
+    "carry semantic phrase and source-structure contamination review as manual_check; do not convert the automated exact-hash pass into a broader clean-room claim",
+    "exclude Portable, Live, Current, Provider, accounts, permissions, cleanup, network calls, and provider calls from plan authorship",
+    "require a fresh CQO acceptance if candidate bytes, frozen evaluation bytes, target precondition, scope, or authority boundary changes"
+  ],
+  "network_calls": 0,
+  "provider_calls": 0,
+  "formal_target": "services/paishu-neutral-capability-runtime",
+  "formal_target_state": "absent",
+  "changed_artifacts": [
+    "successor-v1/review/uals-successor-v1-cqo-review-1.json",
+    "successor-v1/review/uals-successor-v1-cqo-review-1.md"
+  ],
+  "candidate_mutated": false,
+  "evaluation_mutated": false,
+  "formal_target_mutated": false,
+  "mutation_authority": false,
+  "promotion_authority": false,
+  "promotion_plan_written": false,
+  "apply_performed": false,
+  "next_safe_action": "paishu-ceo-agent may author a separate non-applying promotion plan only after preserving every listed binding and manual-check prerequisite"
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/freeze-manifest-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "created_at": "2026-08-27T11:12:59Z",
+  "phase": "PLAN",
+  "qualification_path": "host-routed-repeated-work-skill-lifecycle",
+  "asset_decision": "extend-existing",
+  "active_route": "PAISHU Source Route",
+  "owners": {
+    "primary_implementation_owner": "paishu-cto-agent",
+    "implementation_owner_cardinality": 1,
+    "independent_review_owner": "paishu-cqo-agent",
+    "review_must_be_fresh": true
+  },
+  "baseline": {
+    "testing_tree_sha256": "ef657136121003a68297139dfc8d021dac9ccdbf0856ff59c34d9a66af5a2dad",
+    "qa_pro_tree_sha256": "36b875adac68e569b2a87f562e2700bffe0ef03aca213ad71845ba7c96120680",
+    "formal_runtime_core_asserted_tree_sha256": "3260ad14fa6104dea720eb68179ed37f1c414527bc41b4031ec8b482cee19194",
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "capability_matrix_sha256": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e",
+    "llm_evaluation_design_sha256": "a722c11f7436a02b2384230e187b2326c9f92aeb4c1bcf8e58c86d8a0efad318"
+  },
+  "candidate_targets": [
+    "candidate/portable-runtime/.codex/skills/09-testing",
+    "candidate/portable-runtime/.codex/skills/40-qa-pro"
+  ],
+  "frozen_cases": {
+    "positive": [
+      "test authoring covers normal error boundary and regression behavior",
+      "qa impact planning selects changed tests from a dependency graph",
+      "qa fallback plans deterministic local tests when no graph exists",
+      "qa batches an acyclic DAG under concurrency and resource budgets",
+      "qa clusters typed failures and retries only eligible classes",
+      "qa validates a complete machine-readable test execution receipt",
+      "qa models optional frozen LLM evaluation without executing a provider"
+    ],
+    "negative_and_overlap": [
+      "testing must not orchestrate release readiness",
+      "qa-pro must hand browser execution to e2e-testing or webapp-testing-pro",
+      "qa-pro must hand performance measurement to performance",
+      "qa-pro must hand production readiness to production-audit",
+      "qa-pro must hand project memory consistency to project-assistant",
+      "tdd-pro retains red-green-refactor ownership",
+      "deterministic assertion security and data-integrity failures are never retried",
+      "malformed or untrusted command input remains inert data"
+    ],
+    "critical_contamination_controls": [
+      "zero package.json npm or Node runtime dependency",
+      "zero JavaScript runtime module",
+      "zero education-domain term or contract including learner educator student class membership xAPI LRS minors education efficacy",
+      "zero copy of the project service",
+      "zero absolute project or service path",
+      "zero hard dependency on paishu-neutral-capability-runtime",
+      "zero provider adapter schema or endpoint",
+      "generic optional Host optimization is opt-in and unnamed",
+      "deterministic local fallback works without any project runtime"
+    ]
+  },
+  "protected_metrics": {
+    "skill_count_delta": 0,
+    "edited_existing_skill_count": 2,
+    "support_skill_edit_count": 0,
+    "active_route_count": 1,
+    "critical_contamination_hits": 0,
+    "provider_invocation_count": 0,
+    "portable_live_current_mutation_count": 0
+  },
+  "minimum_effect": "all required high-efficiency orchestration cases pass and all critical negative controls remain zero-hit",
+  "critical_failure_policy": "any contamination hit, release-orchestrator overlap in testing, unsafe retry, arbitrary command execution, provider invocation, or project-runtime hard dependency rejects the candidate",
+  "round_limit": 2,
+  "stop_condition": "stop waiting_approval after one fresh CQO pass; two independent CQO reject rounds trip the circuit breaker",
+  "mutation_authority": false,
+  "portable_apply_authority": false,
+  "live_current_authority": false
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "paishu/phase6-vector-authorization-plan-v1",
+  "owner": "PAISHU",
+  "collection": "paishu-global-v4-siliconflow-qwen3-text06b",
+  "embedding_provider": "siliconflow",
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "embedding_dimensions": 768,
+  "access_tier": "internal",
+  "target_count": 2,
+  "targets": [
+    {
+      "knowledge_id": "KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-02-ELEMENTS-AND-INDUSTRY-EXAMPLES-8A40283E3448",
+      "external_id": "KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-02-ELEMENTS-AND-INDUSTRY-EXAMPLES-8A40283E3448.md",
+      "canonical_document": "50-方法论与交付层/51-方法论与已验证规律/business-format-and-value-chain-boundary/10_知识文档_KB/02-elements-and-industry-examples-8a40283e3448__20260917.md",
+      "sha256": "sha256:45396c707b9f63bff40f7c0dea29821b96ad9beef2e6fddfec2ff64b0fad86f3",
+      "owner": "PAISHU",
+      "access_tier": "internal",
+      "status": "active",
+      "freshness_status": "current",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ]
+    },
+    {
+      "knowledge_id": "KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-04-VERIFICATION-CHECKLIST-4E504FEF7276",
+      "external_id": "KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-04-VERIFICATION-CHECKLIST-4E504FEF7276.md",
+      "canonical_document": "70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends/10_知识文档_KB/04-verification-checklist-4e504fef7276__20260917.md",
+      "sha256": "sha256:38b1272ef36c35625d38473d5f3ec430fb6da4bfb197b3b43fe1f5e8d7a9054c",
+      "owner": "PAISHU",
+      "access_tier": "internal",
+      "status": "active",
+      "freshness_status": "current",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02"
+      ]
+    }
+  ],
+  "excluded_confidential": [
+    "KB-93-AUDIO-MUSIC-PERFORMANCE-PROMPT-REVIEW-AUDIO-MUSIC-PERFORMANCE-PROMPT-REVIEW-3CD5E8B2884F"
+  ],
+  "service_prestate": {
+    "status": "ok",
+    "service": "paishu-vector-knowledge-service",
+    "default_collection": "paishu-global-v4-siliconflow-qwen3-text06b",
+    "embedding_provider": "siliconflow",
+    "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+    "embedding_dimensions": 768,
+    "storage": {
+      "collection_count": 1,
+      "document_count": 78,
+      "disabled_document_count": 1323,
+      "chunk_count": 25182
+    }
+  },
+  "audit_manifest": {
+    "path": "knowledge-retrieval/10_GOVERNANCE/vector-publish-current-manifest.json",
+    "pre_sha256": "f3c62dad302f8773654bdcfea246100c75957678ad9dcc1b875a2ceaa4b9dc4c",
+    "post_sha256": "178ec10227e211b16d566eef11669d03af81b4b4271a7a264a728d9419f09c90",
+    "pre_document_count": 78,
+    "post_document_count": 80
+  },
+  "contract": {
+    "operation": "backup_then_upsert_and_enable_exact_new_documents_then_update_audit_manifest",
+    "expected_pre_enabled": 78,
+    "expected_added": 2,
+    "expected_post_enabled": 80,
+    "preconditions": [
+      "fresh validated PostgreSQL CUSTOM backup",
+      "pg_restore --list passes",
+      "service health ok and enabled count exactly 78",
+      "G10 78-document audit has zero findings",
+      "both canonical SHA-256 values match",
+      "both external IDs are absent from the database"
+    ],
+    "forbidden": [
+      "confidential document projection",
+      "disable or delete any existing document",
+      "collection rebuild or rename",
+      "provider/model/dimension/schema change",
+      "source knowledge or governance index mutation",
+      "Portable/Live/Current change"
+    ],
+    "acceptance": [
+      "enabled count exactly 80",
+      "both targets present with owner PAISHU, access internal, status active and enabled true",
+      "existing 78 remain enabled and unchanged",
+      "audit manifest contains 80 unique external IDs, knowledge IDs and canonical paths",
+      "G10 missing=0 changed=0 enabled_extras=0 unknown=0 and findings=0",
+      "exact, hybrid and semantic retrieval pass without fallback and return source_uri"
+    ]
+  },
+  "mutation_authority": false,
+  "plan_digest": "27eead5d0fd305f1a050dea29244ed90cce8835d2fe99cdf7c36c7f9f560fffa",
+  "provider_called": false,
+  "vector_changed": false,
+  "database_changed": false
+}

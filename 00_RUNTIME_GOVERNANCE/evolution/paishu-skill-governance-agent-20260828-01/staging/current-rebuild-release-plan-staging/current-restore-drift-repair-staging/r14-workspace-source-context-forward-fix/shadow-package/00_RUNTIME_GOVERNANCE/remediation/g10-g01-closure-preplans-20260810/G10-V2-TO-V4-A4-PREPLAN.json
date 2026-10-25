@@ -1,0 +1,83 @@
+{
+  "schema_version": "paishu/g10-v2-to-v4-preplan-v1",
+  "created_at": "2026-08-10T00:00:00+08:00",
+  "status": "planning_only_contract_conflict",
+  "authority": {
+    "requested_user_action_class": "A2",
+    "legacy_internal_action_class": "A4",
+    "execution_authority": false
+  },
+  "authoritative_conflict": {
+    "current_operating_default": "paishu-global-v4-siliconflow-qwen3-text06b",
+    "current_operating_source": "docs/knowledge/local-knowledge-base-workflow.md",
+    "legacy_contract_required_collection": "paishu-global-v2",
+    "legacy_contract_source": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/knowledge-governance-contract.md",
+    "resolution_required_before_apply": "A1 canonical contract and marker semantics review; do not silently treat v4 as v2."
+  },
+  "canonical_alignment_targets_before_a4": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/knowledge-governance-contract.md",
+      "pre_sha256": "0b1140027d8d61e7ffc397432a9f3c2ea5dcc058e0413d53e7b988ec5bca80e4",
+      "required_decision": "replace legacy sole-active v2 assertion only after a separately reviewed A1 contract change"
+    },
+    {
+      "path": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+      "pre_sha256": "450ab9324c2048da045e982ed60e65d05457976f16e3fdd98c0a4266c6afb034",
+      "required_decision": "reconcile manifest projection declaration with the approved marker target; retain source authority and historic evidence"
+    }
+  ],
+  "exact_project_marker_target": {
+    "path": "knowledge-retrieval/.paishu-knowledge-root.json",
+    "pre_sha256": "c400b8a27e28a5ef3811480d353a6f595ab4c08ab248a1d04efd955ac2909c06",
+    "projection_id_from": "paishu-global-v2",
+    "projection_id_to": "paishu-global-v4-siliconflow-qwen3-text06b",
+    "collection_from": "paishu-global-v2",
+    "collection_to": "paishu-global-v4-siliconflow-qwen3-text06b",
+    "action_class": "canonical metadata semantics (A1 user / legacy A3), not executable under this A4 preplan"
+  },
+  "exact_local_service_targets": [
+    {
+      "path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/config/.env",
+      "pre_sha256": "05bcd04c8b08c56538c8c3bdafe32980a717a2f1b78261ffa55a0a3c4cb606ac",
+      "mode": "0600",
+      "allowed_key_only": "KNOWLEDGE_DEFAULT_COLLECTION",
+      "desired_value": "paishu-global-v4-siliconflow-qwen3-text06b",
+      "content_handling": "never output token or other environment values"
+    },
+    {
+      "target": "local PostgreSQL collection paishu-global-v4-siliconflow-qwen3-text06b",
+      "operation": "source-bound derived ingest plus source/projection/retrieval parity",
+      "required_preconditions": [
+        "fresh validated pg_dump and pg_restore --list receipt",
+        "current collection/manifest read receipt from 127.0.0.1:8765 only",
+        "exact source-manifest digest and expected missing/changed counts",
+        "no delete, enable/disable, or collection lifecycle operation"
+      ]
+    }
+  ],
+  "platform_permission": {
+    "required": true,
+    "reason": "Home configuration and local PostgreSQL-derived projection are outside the workspace and A4 by contract",
+    "not_requested_by_this_preplan": true
+  },
+  "execution_entrypoint": {
+    "candidate": "services/paishu-vector-knowledge-service/app/paishu_kb/cli.py ingest knowledge-retrieval --collection paishu-global-v4-siliconflow-qwen3-text06b",
+    "mutation_path": "loopback /v1/documents/upsert plus local PostgreSQL",
+    "remote_dependency": "current SiliconFlow embedding provider performs an outbound authenticated embeddings request during ingest",
+    "legal_now": false,
+    "why": "Current no-remote boundary and the stale v2 contract both block A4 execution; a Home platform grant alone is insufficient."
+  },
+  "rollback": {
+    "allowed_mechanism": "validated local pg_dump before any A4 write and explicit later maintenance restore",
+    "forbidden": "in-place overwrite, delete, collection lifecycle operation, or implicit rollback"
+  },
+  "prohibited": [
+    "remote network",
+    "provider login",
+    "service write",
+    "database write",
+    "marker write",
+    "deletion",
+    "Current rebuild"
+  ]
+}

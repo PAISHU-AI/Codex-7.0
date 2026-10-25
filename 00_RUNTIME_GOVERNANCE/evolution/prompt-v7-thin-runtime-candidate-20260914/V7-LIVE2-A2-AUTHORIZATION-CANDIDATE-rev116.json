@@ -1,0 +1,73 @@
+{
+  "schema_version": "paishu-prompt-v7/live2-a2-authorization-candidate-v1",
+  "status": "waiting_user_authorization",
+  "executable_authorization": false,
+  "queue_binding": {
+    "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-runtime-manifest-repair-successor.json",
+    "queue_id": "queue-22f09843e55cef72a37e565c",
+    "run_id": "run-20260914-v7-runtime-manifest-repair-successor",
+    "revision": 116,
+    "queue_sha256": "69703b571b5a3d4ee7e4d0bb4bcd474e6960d25b85fb42ca6dceb3c0165147ea",
+    "task_id": "REMEDIATE-SLICE-26535116702a6722762d9cdd0676c266",
+    "task_status": "WAITING_APPROVAL",
+    "catalog_sha256": "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+    "audit_id": "audit-20260914-233000",
+    "audit_artifact_set_sha256": "58aeff5c55b80ecb9c8150801d6357ee39bd6527fb96e24c7d6ed3acd684526f",
+    "finding_snapshot_sha256": "399ad799b141298f48ccfa44e8011e8c00eeee22851e32f88483f5c03f76c39f",
+    "plan_digest": "72aca2a748e779ccd684a8813f4f1252eaee45334b5c53b80468f9d69ba8b7fc",
+    "target_bindings_digest": "fa28c5ba849af071275de9a1f8cd942c5745a3d1a8bab9ae6c1295a45c614bc5",
+    "phase_slice_bindings_digest": "1ce8a2b19b47bcbe8550000e622c9eccd34a283220e249a7b672542550e83cfa"
+  },
+  "phase_slice_binding": {
+    "parent_finding_id": "G06-LIVE-REGISTRY-MANIFEST-PARITY-DRIFT",
+    "parent_binding_digest": "5dabf944605655cd275249305259ce40c2e66b723611a7e9f01130b29e927d97",
+    "slice_id": "slice-1aa4c3c4497c2c175b1f36d5105f390a",
+    "slice_plan_digest": "53390d035d0f4dab5ec39dd01819632bf14704f3db655b7a1497f6b88863f950",
+    "slice_prehash_digest": "2fe501d53bf4fca839902d2d43a83fe5cb9af406bd0fbfcb1228846992fa1c67",
+    "idempotency_key": "ec2fc08a5674f961a4163658110a9028d740acdcc9b077fd2d751f056a19b7c9",
+    "phase": "A4",
+    "user_action_class": "A2"
+  },
+  "targets": [
+    {
+      "realpath": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+      "pre_sha256": "bffbe4e42c022c79d2cec0769bfa9375c9a0a278c3c8fbc5a5b606cd225b4897",
+      "portable_source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+      "expected_post_sha256": "a066a50f1282b7dceb3f3d80843e9c1e5bee89db1778cb46fd7939c22dc33559",
+      "mode": 420
+    },
+    {
+      "realpath": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+      "pre_sha256": "0940fb3b8717c14cd640eb6a373c0ffd85f2b8d1ad863ee385342d83d0ca66e0",
+      "portable_source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+      "expected_post_sha256": "50fcdc1d149a65e7cb315cb900cb12bb9899050cbf93972b88d132058a168f60",
+      "mode": 420
+    }
+  ],
+  "source_verification": {
+    "runtime_manifest_validator": "pass",
+    "progressive_routing_validator": "pass",
+    "focused_progressive_tests": "14/14 pass",
+    "source_only_manifest_and_role_contracts": "pass",
+    "source_only_overall_non_green_reason": "expected exact-two Live drift only"
+  },
+  "compensation": "Retain both Live preimages and modes in process memory; write same-directory temporary files, fsync and atomically replace; if either write or post-hash fails, restore both targets in reverse order; retain no backup artifact.",
+  "required_before_execution": [
+    "explicit user authorization for this exact two-target A2",
+    "unchanged Queue revision and SHA-256",
+    "unchanged two Live pre-hashes",
+    "independent host/platform permission",
+    "atomic two-target executor and post-hash receipt"
+  ],
+  "excluded": [
+    "Current",
+    "Host memory",
+    "provider",
+    "install",
+    "cleanup",
+    "deletion",
+    "publish"
+  ],
+  "mutation_authority": false,
+  "execution_performed": false
+}

@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深澜智能 AI内容工程化实战营 长图海报</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-2: #ebe5d8;
+      --ink: #171512;
+      --muted: #5b554c;
+      --faint: #9a9182;
+      --wine: #541622;
+      --wine-2: #702030;
+      --gold: #a8842c;
+      --gold-2: #c8a64d;
+      --line: #d8d0c0;
+      --card: #fbf8f1;
+      --green: #426b4a;
+      --red: #8f2635;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #25231f; }
+    body {
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+    .poster {
+      width: 1080px;
+      min-height: 4000px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 85% 4%, rgba(168,132,44,.20), transparent 300px),
+        radial-gradient(circle at 8% 16%, rgba(84,22,34,.10), transparent 420px),
+        linear-gradient(180deg, #f8f4eb 0%, var(--paper) 28%, #efe7d7 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(23,21,18,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,21,18,.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .safe {
+      position: relative;
+      z-index: 1;
+      padding: 58px 66px 54px;
+    }
+    .topbar, .footerbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 23px;
+      letter-spacing: .08em;
+      color: var(--wine);
+      font-weight: 700;
+      border-bottom: 2px solid var(--wine);
+      padding-bottom: 22px;
+    }
+    .topbar span:last-child { color: var(--muted); font-weight: 500; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr .78fr;
+      gap: 44px;
+      padding: 56px 0 38px;
+      align-items: end;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 22px;
+      letter-spacing: .20em;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      font-size: 124px;
+      line-height: .98;
+      font-weight: 900;
+      letter-spacing: .02em;
+      color: var(--wine);
+    }
+    .slogan {
+      margin-top: 36px;
+      padding-left: 18px;
+      border-left: 6px solid var(--gold);
+    }
+    .slogan strong {
+      display: block;
+      font-family: "Noto Serif CJK SC", "Songti SC", serif;
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .slogan span {
+      display: block;
+      margin-top: 14px;
+      font-size: 28px;
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .portrait-wrap {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+    .portrait {
+      height: 545px;
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 34%;
+      display: block;
+    }
+    .portrait-caption {
+      border-top: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+      padding: 16px 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.45;
+    }
+    .stamp {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--wine);
+      color: var(--wine);
+      font-weight: 900;
+      letter-spacing: .08em;
+      font-size: 19px;
+      line-height: 1.1;
+    }
+    .section {
+      margin-top: 44px;
+      border-top: 3px solid var(--ink);
+      padding-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 28px;
+    }
+    .section-title {
+      font-size: 27px;
+      letter-spacing: .10em;
+      color: var(--wine);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .section-note {
+      color: var(--faint);
+      font-size: 19px;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 2px solid var(--wine);
+      background: var(--wine);
+      gap: 2px;
+    }
+    .kpi {
+      background: var(--card);
+      min-height: 164px;
+      padding: 25px 24px;
+    }
+    .kpi .num {
+      display: block;
+      font-family: "Noto Serif CJK SC", "Songti SC", serif;
+      font-size: 43px;
+      line-height: 1.05;
+      color: var(--wine);
+      font-weight: 900;
+    }
+    .kpi .label {
+      display: block;
+      margin-top: 17px;
+      font-size: 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .proof-row {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .proof {
+      min-height: 96px;
+      border: 1.5px solid var(--line);
+      background: rgba(251,248,241,.70);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .proof small {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+      color: var(--faint);
+      letter-spacing: .10em;
+      font-weight: 600;
+    }
+    .offer {
+      background: var(--wine);
+      color: var(--paper);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .price-card {
+      border: 2px solid rgba(244,240,232,.45);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 386px;
+    }
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      color: var(--wine);
+      background: var(--gold-2);
+      padding: 8px 15px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .price {
+      margin-top: 30px;
+      font-family: "Noto Serif CJK SC", "Songti SC", serif;
+      font-size: 68px;
+      line-height: 1;
+      font-weight: 900;
+    }
+    .price small { font-size: 26px; font-family: inherit; }
+    .rise {
+      margin-top: 18px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #e9d8a7;
+      font-weight: 700;
+    }
+    .scarcity {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(244,240,232,.35);
+      font-size: 24px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+    .timeline {
+      background: rgba(244,240,232,.08);
+      border: 1px solid rgba(244,240,232,.25);
+      padding: 24px 28px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 112px 1fr 28px;
+      align-items: center;
+      gap: 18px;
+      min-height: 72px;
+      border-bottom: 1px solid rgba(244,240,232,.20);
+      font-size: 25px;
+      font-weight: 700;
+    }
+    .step:last-child { border-bottom: 0; }
+    .step b { color: var(--gold-2); font-size: 24px; }
+    .includes {
+      margin-top: 22px;
+      color: #f5ead2;
+      font-size: 21px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .get-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--line);
+      border: 2px solid var(--line);
+    }
+    .get {
+      background: var(--card);
+      min-height: 130px;
+      padding: 24px 24px 20px;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .idx {
+      font-family: "Noto Serif CJK SC", "Songti SC", serif;
+      font-size: 34px;
+      color: var(--gold);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .get p {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 750;
+    }
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+    .fit-box {
+      border-top: 10px solid var(--green);
+      background: var(--card);
+      padding: 26px 28px;
+      min-height: 360px;
+    }
+    .fit-box.no { border-top-color: var(--red); }
+    .fit-box h3 {
+      margin: 0 0 20px;
+      font-size: 28px;
+      color: var(--green);
+      font-weight: 900;
+      letter-spacing: .06em;
+    }
+    .fit-box.no h3 { color: var(--red); }
+    .fit-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .fit-box li {
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 650;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 6px;
+    }
+    .closing-offer {
+      margin-top: 46px;
+      padding: 28px 34px;
+      border-top: 4px solid var(--wine);
+      border-bottom: 4px solid var(--wine);
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 18px;
+      align-items: center;
+      background: rgba(251,248,241,.72);
+    }
+    .dot {
+      width: 24px;
+      height: 24px;
+      background: var(--wine);
+      border-radius: 50%;
+      margin-left: 8px;
+      box-shadow: 0 0 0 12px rgba(84,22,34,.08);
+    }
+    .closing-offer strong {
+      display: block;
+      font-size: 31px;
+      line-height: 1.35;
+      color: var(--wine);
+      font-weight: 900;
+    }
+    .closing-offer span {
+      display: block;
+      margin-top: 8px;
+      font-size: 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .contact {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 34px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 40px;
+    }
+    .contact h2 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.25;
+      letter-spacing: .07em;
+      color: var(--gold-2);
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .wechat-label {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #cfc4b0;
+      letter-spacing: .12em;
+    }
+    .wechat-id {
+      margin-top: 8px;
+      font-family: "Noto Serif CJK SC", "Songti SC", serif;
+      font-size: 52px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--paper);
+      word-break: break-all;
+    }
+    .contact-copy {
+      margin-top: 26px;
+      font-size: 23px;
+      line-height: 1.65;
+      color: #efe4d1;
+      font-weight: 650;
+    }
+    .qr {
+      width: 265px;
+      height: 265px;
+      background:
+        linear-gradient(90deg, #f4f0e8 10px, transparent 10px) 0 0 / 28px 28px,
+        linear-gradient(#f4f0e8 10px, transparent 10px) 0 0 / 28px 28px,
+        #2c2822;
+      border: 14px solid var(--paper);
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .10em;
+      justify-self: end;
+    }
+    .bio {
+      margin-top: 26px;
+      border-top: 1px solid rgba(244,240,232,.22);
+      padding-top: 24px;
+      font-size: 21px;
+      line-height: 1.55;
+      color: #d9cfbf;
+      font-weight: 600;
+    }
+    .bio strong {
+      color: var(--paper);
+      font-size: 25px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .footerbar {
+      margin-top: 48px;
+      border-top: 2px solid var(--wine);
+      border-bottom: 0;
+      padding-top: 24px;
+      padding-bottom: 0;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" id="poster">
+    <div class="safe">
+      <div class="topbar">
+        <span>深澜智能 · DEEP AI</span>
+        <span>AI内容工程化实战营</span>
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">AI CONTENT ENGINEERING BOOTCAMP · 2026</div>
+          <h1>AI内容<br>工程化<br>实战营</h1>
+          <div class="slogan">
+            <strong>深度AI，一起进化</strong>
+            <span>用五块积木，在AI时代重构内容生产体系</span>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <!-- subject map: portrait face is in the upper-center/right around 58% x and 22% y; no title text is placed across the face. -->
+          <figure class="portrait">
+            <img src="assets/chuchuan-portrait.jpg" alt="楚川 portrait">
+          </figure>
+          <div class="portrait-caption">
+            <div class="stamp">DEEP<br>AI</div>
+            <div>面向创始人的 AI 内容工程化训练营，以真实案例、系统搭建和压力测试完成闭环。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title">数据区 · VERIFIED RESULTS · 已验证数据</div>
+          <div class="section-note">CASE PROOF</div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="num">月GMV<br>700万</span><span class="label">邓靖案例</span></div>
+          <div class="kpi"><span class="num">100万条<br>/ 年</span><span class="label">天鹅到家</span></div>
+          <div class="kpi"><span class="num">ROI<br>0.5→4.1</span><span class="label">女性营养品</span></div>
+        </div>
+        <div class="proof-row">
+          <div class="proof">6000+<small>服务商家</small></div>
+          <div class="proof">5个<small>验证案例</small></div>
+          <div class="proof">15年<small>操盘经验</small></div>
+          <div class="proof">4天<small>跑通</small></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title">BOOTCAMP · 产品内容</div>
+          <div class="section-note">LIMITED OFFER</div>
+        </div>
+        <div class="offer">
+          <div class="price-card">
+            <div>
+              <span class="badge">★ 首期限定</span>
+              <div class="price">19800<small>元 / 家</small></div>
+              <div class="rise">后续涨价至39800元</div>
+            </div>
+            <div class="scarcity">仅限10个名额<br>每期不超过5家<br>审核入营</div>
+          </div>
+          <div>
+            <div class="timeline">
+              <div class="step"><b>DAY 1-2</b><span>理论 + 实战</span><span>→</span></div>
+              <div class="step"><b>DAY 3</b><span>梳理 + 定制方案</span><span>→</span></div>
+              <div class="step"><b>DAY 4</b><span>路演 + 压力测试</span><span>→</span></div>
+              <div class="step"><b>30天</b><span>线上陪跑</span><span>→</span></div>
+            </div>
+            <div class="includes">含：2000元算力包 / 混剪系统授权 / 定制落地方案</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title">WHAT YOU GET · 带走什么</div>
+          <div class="section-note">6 DELIVERABLES</div>
+        </div>
+        <div class="get-grid">
+          <div class="get"><div class="idx">01</div><p>AI知识库1.0<br>六层框架，当天验收</p></div>
+          <div class="get"><div class="idx">02</div><p>选题库×100条<br>覆盖五层关键词</p></div>
+          <div class="get"><div class="idx">03</div><p>脚本模板×3套<br>含去AI味清单</p></div>
+          <div class="get"><div class="idx">04</div><p>定制3个月<br>落地路线图</p></div>
+          <div class="get"><div class="idx">05</div><p>方法论手册<br>完整提示词库</p></div>
+          <div class="get"><div class="idx">06</div><p>30天楚川本人<br>陪跑复盘</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title">WHO IS THIS FOR · 适合你吗</div>
+          <div class="section-note">FIT / NOT FIT</div>
+        </div>
+        <div class="fit-grid">
+          <div class="fit-box">
+            <h3>✅ 适合</h3>
+            <ul>
+              <li><span>✅</span><span>年营收200万–1亿消费品 / 本地服务品牌</span></li>
+              <li><span>✅</span><span>创始人亲自参加，不接员工代参</span></li>
+              <li><span>✅</span><span>产品有复购，用户有主动推荐</span></li>
+              <li><span>✅</span><span>对建系统有认知，不找爆款公式</span></li>
+            </ul>
+          </div>
+          <div class="fit-box no">
+            <h3>❌ 不适合</h3>
+            <ul>
+              <li><span>❌</span><span>产品未验证PMF，想靠内容救销量</span></li>
+              <li><span>❌</span><span>预算是试试看心态，没有执行弹药</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="closing-offer">
+        <div class="dot"></div>
+        <div>
+          <strong>前10个企业19800元 · 后续涨至39800元</strong>
+          <span>名额满即永久关闭 · 不再开放同价</span>
+        </div>
+      </div>
+
+      <section class="contact">
+        <div>
+          <h2>CONTACT · 加楚川本人</h2>
+          <div class="wechat-label">微信号</div>
+          <div class="wechat-id">chulaoban724</div>
+          <div class="contact-copy">添加微信，发送“实战营”<br>通过审核即锁定名额<br>前10家先到先得，楚川本人确认</div>
+        </div>
+        <div>
+          <div class="qr">二维码<br>位置</div>
+          <div class="bio">
+            <strong>楚川 / 深澜智能创始人</strong>
+            8年连续创业 · 6000+商家服务<br>
+            年产100万条短视频 · 操盘天鹅到家GMV 3亿+<br>
+            26个类目操盘至行业TOP1
+          </div>
+        </div>
+      </section>
+
+      <div class="footerbar">
+        <span>深澜智能 · DEEP AI · 2026</span>
+        <span>深度AI，一起进化</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

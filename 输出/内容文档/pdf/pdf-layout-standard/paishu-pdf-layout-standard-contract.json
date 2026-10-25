@@ -1,0 +1,52 @@
+{
+  "schema_version": "paishu-content-file-design/document-visual-design-contract-v1",
+  "owner": "paishu-content-file-design",
+  "visual_direction": {
+    "frozen": true,
+    "theme": "A16 作战手册",
+    "scenario_engine": "office_pdf_standard",
+    "visual_skin": "PAISHU 米白酒红墨金文档规范",
+    "colors_background": "米白满版 A4 背景，酒红页眉与固定版权页脚",
+    "main_visual_strategy": "无图片，使用表格、标签和组件卡说明固定样式与可变量样式",
+    "chart_skin": "不适用",
+    "carriers": ["html", "pdf"]
+  },
+  "pages": [
+    {
+      "page_id": "cover",
+      "archetype": "cover",
+      "layout_system": "A4 full-page cover with centered title block and bottom meta",
+      "title_text": "PAISHU PDF 排版标准",
+      "density_budget": {"min": 0.25, "max": 0.55, "actual": 0.38},
+      "whitespace_budget": {"intent": "title focus and document-standard authority", "max_unassigned_ratio": 0.45, "actual_unassigned_ratio": 0.38},
+      "title_line_break_lock": ["PAISHU PDF 排版标准"],
+      "text_safe_zone": {"left_mm": 21, "top_mm": 22, "right_mm": 21, "bottom_mm": 22},
+      "visual_metaphor": "locked layout rules",
+      "assets": [],
+      "editable_layers": ["title", "body", "tables", "labels", "page_number"],
+      "carrier_mappings": {"html": "semantic A4 sheets", "pdf": "Chrome headless print from HTML"}
+    },
+    {
+      "page_id": "content",
+      "archetype": "standard body pages",
+      "layout_system": "A4 pages with fixed running header, footer, tables, two-column rule cards, and 20-22mm safe area",
+      "title_text": "页面模型、页眉页脚、字体段落、组件、出货检查",
+      "density_budget": {"min": 0.45, "max": 0.82, "actual": 0.68},
+      "whitespace_budget": {"intent": "readability and print-safe inspection", "max_unassigned_ratio": 0.25, "actual_unassigned_ratio": 0.16},
+      "title_line_break_lock": ["一、页面模型与背景层", "二、页眉与页脚", "三、字体、段落与缩进", "四、章节卡、引用块与问题框", "五、可变量边界与出货门禁"],
+      "text_safe_zone": {"left_mm": 21, "top_mm": 20, "right_mm": 21, "bottom_mm": 22},
+      "visual_metaphor": "fixed versus variable rule matrix",
+      "assets": [],
+      "editable_layers": ["headings", "paragraphs", "tables", "cards", "labels", "page_numbers"],
+      "carrier_mappings": {"html": "semantic A4 sheets", "pdf": "raster QA after Chrome export"}
+    }
+  ],
+  "continuity": {
+    "sentence_fragmentation": false,
+    "paragraph_fragmentation": false,
+    "page_continuity_failure": false,
+    "accidental_blank_space": false
+  },
+  "quality_target": 85,
+  "hard_failures": []
+}

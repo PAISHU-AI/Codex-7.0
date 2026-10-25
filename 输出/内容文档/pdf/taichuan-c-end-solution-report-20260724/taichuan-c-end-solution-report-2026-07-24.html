@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太川股份C端板块详细解决方案报告</title>
+  <style>
+    :root {
+      --paper:#f4f0e8; --paper2:#ebe5d8; --ink:#1c1a17; --ink2:#4a453d; --ink3:#6b645b;
+      --wine:#6b1f2a; --cover-wine:#541622; --gold:#a8842c; --gold2:#c4a04a; --line:#d8d0c0;
+      --card:#fbf9f4; --green:#4a7c59; --amber:#b8862f; --red:#a83246; --blue:#4a6b7c;
+    }
+    @page { size:A4; margin:0; background:var(--paper); }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","STHeiti",sans-serif;font-size:9.2pt;line-height:1.54;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .page{width:210mm;height:297mm;padding:18mm 20mm 16mm;page-break-after:always;position:relative;background:var(--paper);overflow:hidden}
+    .page:last-child{page-break-after:auto}
+    .cover{padding:24mm 22mm 18mm;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),linear-gradient(90deg,var(--cover-wine),#48111d 62%,#35101a);color:white;display:flex;flex-direction:column;justify-content:space-between}
+    .cover:after{content:"";position:absolute;left:22mm;right:22mm;bottom:42mm;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+    .eyebrow{color:var(--gold2);letter-spacing:.14em;font-size:8.4pt;font-weight:700}
+    h1,h2,h3{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","Songti TC",serif;letter-spacing:0;margin:0}
+    h1{font-size:31pt;line-height:1.13;max-width:150mm;margin-top:30mm;font-weight:900}
+    .cover-sub{width:136mm;margin-top:9mm;color:rgba(255,255,255,.84);font-size:11pt;line-height:1.65}
+    .cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:8mm;color:rgba(255,255,255,.76);font-size:8.3pt}
+    .cover-meta strong{display:block;color:white;font-size:10.6pt;margin-bottom:1mm}
+    .header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:3mm;margin-bottom:8mm;color:var(--ink2);font-size:7.6pt}
+    .header b{color:var(--wine)}
+    .footer{position:absolute;left:20mm;right:20mm;bottom:7mm;display:flex;justify-content:space-between;color:var(--ink3);font-size:7.2pt;border-top:1px solid var(--line);padding-top:2.3mm}
+    .code{color:var(--gold);font-size:8.3pt;font-weight:700;letter-spacing:.13em;margin-bottom:2mm}
+    h2{color:var(--wine);font-size:18.2pt;line-height:1.22;margin-bottom:5mm}
+    h3{color:var(--ink);font-size:12.2pt;line-height:1.25;margin:5mm 0 2.2mm}
+    p{margin:0 0 3mm;color:var(--ink2)}
+    .lead{background:var(--card);border-left:4px solid var(--wine);padding:4mm 5mm;color:var(--ink);font-size:11.1pt;line-height:1.65;margin-bottom:5mm}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2mm}
+    .card{background:var(--card);border:1px solid var(--line);padding:4.2mm;break-inside:avoid}
+    .card .label{color:var(--gold);font-size:7pt;letter-spacing:.12em;font-weight:700;margin-bottom:1.2mm}
+    .card strong{display:block;color:var(--ink);font-size:11pt;line-height:1.34;margin-bottom:1.4mm}
+    .card p{font-size:8.45pt;margin:0;color:var(--ink2)}
+    .metric{background:#fffaf1;border-left:4px solid var(--gold);padding:3.7mm}
+    .metric .num{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14.5pt;font-weight:700;color:var(--wine);line-height:1.1}
+    .metric .txt{font-size:7.3pt;color:var(--ink3);margin-top:1mm}
+    table{width:100%;border-collapse:collapse;margin:3.5mm 0 5mm;background:var(--card);font-size:8pt}
+    th{background:#eadfc9;color:var(--wine);font-weight:700;text-align:left}
+    th,td{border:1px solid var(--line);padding:2mm 2.4mm;vertical-align:top}
+    td{color:var(--ink2)}
+    .num{text-align:right;font-family:"Helvetica Neue",Arial,sans-serif}
+    .pill{display:inline-block;padding:.8mm 2mm;background:#f7e8c8;color:#6d4b0f;border:1px solid #dfc68e;font-size:7.2pt;font-weight:700;margin-right:1mm}
+    .stage{display:grid;grid-template-columns:24mm 1fr;gap:4mm;margin-bottom:4mm}
+    .stage .day{background:var(--wine);color:white;padding:3mm;font-weight:700;text-align:center}
+    .stage .body{border-left:3px solid var(--gold);background:var(--card);padding:3mm 4mm}
+    .stage .body b{color:var(--ink)}
+    .barrow{display:grid;grid-template-columns:36mm 1fr 26mm;gap:3mm;align-items:center;margin-bottom:2.4mm;font-size:8pt;color:var(--ink2)}
+    .track{height:7mm;background:#e2dacb;overflow:hidden}
+    .fill{height:100%;background:linear-gradient(90deg,var(--wine),var(--gold))}
+    .risk{border-left:4px solid var(--red)}
+    .ok{border-left:4px solid var(--green)}
+    .amber{border-left:4px solid var(--amber)}
+    .blue{border-left:4px solid var(--blue)}
+    .source{font-size:8.1pt;color:var(--ink2);padding-left:0;list-style:none}
+    .source li{margin-bottom:2.1mm;padding-left:5mm;position:relative}
+    .source li:before{content:"";position:absolute;left:0;top:2.4mm;width:2mm;height:2mm;background:var(--gold)}
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <div class="eyebrow">PAISHU C-END STRATEGY REPORT</div>
+      <h1>太川股份 C 端板块详细解决方案报告</h1>
+      <div class="cover-sub">围绕“自在家”、智能家居、家庭安防、社区家庭服务和云平台订阅，设计太川股份 C 端业务的 12-18 个月落地方案。</div>
+    </div>
+    <div class="cover-meta">
+      <div><strong>分析对象</strong>珠海太川云社区技术股份有限公司</div>
+      <div><strong>专项主题</strong>C 端智能家居与家庭服务</div>
+      <div><strong>生成日期</strong>2026-07-24</div>
+      <div><strong>报告性质</strong>经营策略研究 / 非投资建议</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 01</b></div>
+    <div class="code">// 01 CORE JUDGMENT</div>
+    <h2>C 端不要从公域零售开局，要从社区入口开局。</h2>
+    <div class="lead">太川股份的 C 端机会，不是重新砸钱做一个大众智能家居品牌，而是把已有的社区入口、物业关系、楼宇对讲、AI 可视门铃、安防传感和智慧中控屏，转化为面向家庭的二次收入。</div>
+    <div class="grid4">
+      <div class="metric"><div class="num">社区</div><div class="txt">已有 B 端项目入口</div></div>
+      <div class="metric"><div class="num">家庭</div><div class="txt">安防与轻智能需求</div></div>
+      <div class="metric"><div class="num">服务</div><div class="txt">安装、运维、订阅</div></div>
+      <div class="metric"><div class="num">复购</div><div class="txt">耗材、增购、续费</div></div>
+    </div>
+    <h3>一句话定位</h3>
+    <p>建议将太川 C 端板块定位为“社区家庭安全与轻智能服务商”，先做高频刚需、低施工成本、可本地履约的家庭安防和轻智能升级，再逐步扩展到全屋智能和家庭服务。</p>
+    <table>
+      <tr><th>不建议</th><th>建议</th><th>原因</th></tr>
+      <tr><td>一开始重投大众品牌</td><td>先做存量社区转化</td><td>太川的优势在社区入口，不在公域流量</td></tr>
+      <tr><td>直接卖全屋大包</td><td>先卖轻改套装</td><td>决策成本低，安装周期短，试错成本低</td></tr>
+      <tr><td>只卖硬件</td><td>硬件 + 安装 + 云提醒 + 订阅</td><td>把一次性收入变成持续服务关系</td></tr>
+      <tr><td>平台作为赠品</td><td>平台服务单独核算</td><td>证明 C 端板块的真实经营质量</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 02</b></div>
+    <div class="code">// 02 WHY NOW</div>
+    <h2>C 端板块的启动窗口来自三个条件同时出现。</h2>
+    <div class="grid3">
+      <div class="card ok"><div class="label">CONDITION 01</div><strong>产品基础已经存在</strong><p>官网产品中心显示，太川已有智慧中控屏、AI 可视门铃、安防传感、智能照明、窗帘控制、暖通健康等家庭侧产品。</p></div>
+      <div class="card ok"><div class="label">CONDITION 02</div><strong>社区入口已有积累</strong><p>楼宇对讲、门禁和智慧社区是太川原有主轴，天然接近家庭入口和物业场景。</p></div>
+      <div class="card ok"><div class="label">CONDITION 03</div><strong>新公司承接方向</strong><p>自在家的公开经营范围覆盖智能家庭消费设备、物联网、AI硬件、互联网销售和进出口等方向。</p></div>
+    </div>
+    <h3>但窗口不等于胜利</h3>
+    <p>太川当前的经营基座仍偏 B 端项目制，C 端要面对品牌认知、渠道效率、安装履约、售后响应、APP体验、价格带、退换货和用户运营等新问题。C 端必须用“试点-验证-复制”的方式推进，不能用地产项目打法硬推。</p>
+    <div class="lead">C 端不是独立另起炉灶，而是太川现有社区入口能力的延伸。它的第一性原理是降低获客成本、提高家庭转化率、沉淀服务收入。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 03</b></div>
+    <div class="code">// 03 STRATEGIC POSITIONING</div>
+    <h2>C 端定位：社区家庭安全与轻智能服务商。</h2>
+    <table>
+      <tr><th>维度</th><th>定位选择</th><th>不选择</th></tr>
+      <tr><td>市场切口</td><td>家庭安防、老人儿童看护、社区家庭轻改</td><td>高端全屋智能大包</td></tr>
+      <tr><td>获客方式</td><td>物业场景、存量社区、本地服务商、私域商城</td><td>高成本公域投放起量</td></tr>
+      <tr><td>产品组合</td><td>小套装、高复购、可安装、可订阅</td><td>大量零散 SKU 无场景组合</td></tr>
+      <tr><td>服务承诺</td><td>本地安装、售后工单、云端提醒、年度服务</td><td>只卖硬件不管体验</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="card blue"><div class="label">C-END JOB</div><strong>用户买的不是设备，是安心。</strong><p>门铃、门磁、烟感、燃气、水浸、呼叫器和提醒服务，本质上解决的是家庭安全与即时知情。</p></div>
+      <div class="card blue"><div class="label">BUSINESS JOB</div><strong>公司要的不是销量，是复购关系。</strong><p>硬件首单只是入口，真正要沉淀的是安装、云服务、售后、续费和家庭增购。</p></div>
+    </div>
+    <h3>品牌表达建议</h3>
+    <p>自在家的品牌表达不宜强调“全屋智能高科技”，而应强调“住得安心、家人放心、社区可托付”。这更贴近太川现有社区场景，也能避开小米、华为、涂鸦生态、萤石等更强公域品牌的正面战场。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 04</b></div>
+    <div class="code">// 04 TARGET USERS</div>
+    <h2>先抓三类人群，不要把 C 端做成泛人群生意。</h2>
+    <div class="grid3">
+      <div class="card ok"><div class="label">USER 01</div><strong>存量社区家庭</strong><p>已接触太川门禁、对讲或物业系统，对社区入口和家庭安防升级有自然认知。</p></div>
+      <div class="card ok"><div class="label">USER 02</div><strong>老人儿童家庭</strong><p>关注出入提醒、紧急呼叫、燃气烟感、水浸和远程看护，愿意为安全确定性付费。</p></div>
+      <div class="card ok"><div class="label">USER 03</div><strong>新房/旧改家庭</strong><p>需要低施工、短周期的中控、照明、窗帘、门铃和安防轻改方案。</p></div>
+    </div>
+    <table>
+      <tr><th>用户</th><th>核心痛点</th><th>推荐入口产品</th><th>转化话术</th></tr>
+      <tr><td>普通三口之家</td><td>门口安全、孩子独自在家、快递访客</td><td>AI门铃 + 门磁 + 云提醒</td><td>不在家，也知道谁来过</td></tr>
+      <tr><td>老人家庭</td><td>突发求助、燃气烟感、异常出入</td><td>一拉求救器 + 烟感燃气 + 家属通知</td><td>让老人有事能叫到人</td></tr>
+      <tr><td>旧房改造</td><td>不想大施工，但想智能化</td><td>中控屏 + 灯控 + 窗帘 + 门铃</td><td>一天轻改，生活升级</td></tr>
+      <tr><td>物业合作社区</td><td>物业服务弱、家庭增购难</td><td>社区家庭服务包</td><td>物业入口一键升级家庭安全</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 05</b></div>
+    <div class="code">// 05 PRODUCT PORTFOLIO</div>
+    <h2>产品不要散卖，必须变成四个家庭场景包。</h2>
+    <div class="grid2">
+      <div class="card ok"><div class="label">PACK 01</div><strong>家庭安防入门包</strong><p>AI可视门铃、门磁、烟感/燃气/水浸、云提醒。主打低客单、快速安装、家庭入口安全。</p></div>
+      <div class="card ok"><div class="label">PACK 02</div><strong>老人儿童看护包</strong><p>一拉求救器、门禁出入提醒、活动感知、家属通知。主打安全陪伴和异常提醒。</p></div>
+      <div class="card ok"><div class="label">PACK 03</div><strong>智慧家庭轻改包</strong><p>智慧中控屏、智能照明、窗帘控制、暖通联动、家庭安防。主打低施工智能升级。</p></div>
+      <div class="card ok"><div class="label">PACK 04</div><strong>社区家庭服务包</strong><p>物业入口、访客、报修、通知、设备运维、家庭增购。主打物业联营和社区转化。</p></div>
+    </div>
+    <h3>SKU 设计原则</h3>
+    <table>
+      <tr><th>原则</th><th>执行方式</th><th>目的</th></tr>
+      <tr><td>三档配置</td><td>基础版、增强版、安心版</td><td>降低选择成本</td></tr>
+      <tr><td>软硬分价</td><td>硬件、安装、云服务、延保分别列示</td><td>让服务收入可核算</td></tr>
+      <tr><td>一页报价</td><td>每个套装只有一页报价和权益说明</td><td>方便物业和服务商销售</td></tr>
+      <tr><td>可增购</td><td>门磁、传感器、摄像头、中控屏等可加购</td><td>提高复购和客单价</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 06</b></div>
+    <div class="code">// 06 PRICING STRUCTURE</div>
+    <h2>不要先定低价，先设计价格结构。</h2>
+    <div class="lead">由于缺少太川内部 BOM、安装成本、渠道扣点和售后成本，本报告不直接给最终售价。建议先建立“硬件价 + 安装价 + 云服务年费 + 延保/上门包”的价格结构，再用试点数据校准。</div>
+    <table>
+      <tr><th>价格层</th><th>说明</th><th>管理重点</th></tr>
+      <tr><td>硬件价</td><td>门铃、中控屏、传感器、呼叫器、控制面板等</td><td>控制 BOM 和渠道毛利</td></tr>
+      <tr><td>安装价</td><td>上门勘测、布线/免布线安装、调试和用户培训</td><td>明确服务商结算标准</td></tr>
+      <tr><td>云服务年费</td><td>提醒、录像/事件记录、远程权限、家庭成员通知</td><td>形成持续收入</td></tr>
+      <tr><td>延保/上门包</td><td>年度巡检、快速响应、设备换新优惠</td><td>提升复购与满意度</td></tr>
+    </table>
+    <div class="grid3">
+      <div class="card amber"><div class="label">BASIC</div><strong>低门槛首单</strong><p>用家庭安防入门包降低初次决策成本。</p></div>
+      <div class="card amber"><div class="label">PLUS</div><strong>中档主推</strong><p>叠加门磁、烟感、云提醒和安装服务，提升客单。</p></div>
+      <div class="card amber"><div class="label">CARE</div><strong>年度服务</strong><p>老人儿童看护、快速上门、设备巡检形成订阅。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 07</b></div>
+    <div class="code">// 07 CHANNEL MODEL</div>
+    <h2>渠道优先级：社区物业优先，电商公域靠后。</h2>
+    <table>
+      <tr><th>优先级</th><th>渠道</th><th>打法</th><th>关键指标</th></tr>
+      <tr><td>1</td><td>已交付社区/物业合作</td><td>物业通知、线下体验、团购安装日</td><td>触达率、线索率、转化率</td></tr>
+      <tr><td>2</td><td>本地安装服务商</td><td>服务商认证、标准报价、安装SOP</td><td>履约时长、满意度、返工率</td></tr>
+      <tr><td>3</td><td>小程序/私域商城</td><td>套餐下单、预约安装、售后工单</td><td>下单率、复购率、工单闭环</td></tr>
+      <tr><td>4</td><td>电商旗舰店</td><td>承接品牌搜索和标准品销售</td><td>获客成本、退货率、评价</td></tr>
+      <tr><td>5</td><td>公域内容投放</td><td>只在试点验证后放大</td><td>CAC、ROI、LTV</td></tr>
+    </table>
+    <div class="lead">太川如果直接进入电商红海，将面对更强品牌、更低价格和更高退货率。正确路径是先用社区场景降低获客成本，再用私域商城和服务商完成履约。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 08</b></div>
+    <div class="code">// 08 COMMUNITY CONVERSION</div>
+    <h2>存量社区转化要做成一套漏斗。</h2>
+    <div class="stage"><div class="day">触达</div><div class="body"><b>物业通知 + 社区活动</b><p>通过物业公告、业主群、门岗展示、样板间体验和社区安全日触达家庭用户。</p></div></div>
+    <div class="stage"><div class="day">体验</div><div class="body"><b>场景演示 + 家庭问诊</b><p>用门铃、呼叫器、烟感、门磁等演示“家人不在场也能知情”的价值。</p></div></div>
+    <div class="stage"><div class="day">下单</div><div class="body"><b>小程序套餐 + 预约安装</b><p>用户在小程序选择套餐、填写户型和预约上门时间，减少销售来回沟通。</p></div></div>
+    <div class="stage"><div class="day">履约</div><div class="body"><b>标准安装 + 售后工单</b><p>服务商按 SOP 安装、调试、教会使用，并把售后统一进入工单系统。</p></div></div>
+    <h3>转化指标</h3>
+    <div class="grid4">
+      <div class="metric"><div class="num">触达率</div><div class="txt">覆盖户数 / 总户数</div></div>
+      <div class="metric"><div class="num">线索率</div><div class="txt">咨询户数 / 触达户数</div></div>
+      <div class="metric"><div class="num">成交率</div><div class="txt">下单户数 / 线索户数</div></div>
+      <div class="metric"><div class="num">续费率</div><div class="txt">云服务续费用户占比</div></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 09</b></div>
+    <div class="code">// 09 SERVICE DELIVERY</div>
+    <h2>C 端成败，一半在安装和售后。</h2>
+    <div class="grid2">
+      <div class="card ok"><div class="label">SOP 01</div><strong>上门前问诊</strong><p>采集户型、网络、门体、用电、是否老人儿童居住等信息，避免现场无法安装。</p></div>
+      <div class="card ok"><div class="label">SOP 02</div><strong>标准安装清单</strong><p>设备位置、联网、权限、提醒、家属账号、应急测试逐项确认。</p></div>
+      <div class="card ok"><div class="label">SOP 03</div><strong>用户培训</strong><p>教会查看门铃、接收报警、处理误报、发起售后，降低后续工单。</p></div>
+      <div class="card ok"><div class="label">SOP 04</div><strong>售后工单闭环</strong><p>所有售后进入系统，记录响应时长、解决时长、复发率和满意度。</p></div>
+    </div>
+    <table>
+      <tr><th>履约指标</th><th>建议口径</th><th>目的</th></tr>
+      <tr><td>预约成功率</td><td>预约安装完成 / 预约订单</td><td>检查服务商调度能力</td></tr>
+      <tr><td>一次安装成功率</td><td>无需二次上门订单 / 安装订单</td><td>控制成本和体验</td></tr>
+      <tr><td>7日工单率</td><td>安装后7日售后工单 / 安装订单</td><td>识别产品和培训问题</td></tr>
+      <tr><td>NPS/满意度</td><td>用户评价和推荐意愿</td><td>判断能否社区裂变</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 10</b></div>
+    <div class="code">// 10 PLATFORM AND SUBSCRIPTION</div>
+    <h2>C 端平台要围绕提醒、权限、服务和续费。</h2>
+    <table>
+      <tr><th>模块</th><th>用户价值</th><th>商业价值</th></tr>
+      <tr><td>家庭成员权限</td><td>家人共同查看门铃、报警和出入提醒</td><td>提升家庭绑定关系</td></tr>
+      <tr><td>事件云提醒</td><td>门铃、门磁、烟感、燃气、水浸事件及时通知</td><td>云服务年费基础</td></tr>
+      <tr><td>物业联动</td><td>访客、报修、通知、社区活动入口</td><td>物业联合运营</td></tr>
+      <tr><td>售后工单</td><td>设备问题一键报修、查看进度</td><td>降低服务成本</td></tr>
+      <tr><td>增购商城</td><td>按家庭场景推荐传感器、门铃、中控屏等</td><td>复购和加购</td></tr>
+    </table>
+    <div class="lead">平台不是把功能堆满，而是让家庭安全事件能被看见、被通知、被处理、被复购。C 端平台的第一指标不是功能数，而是月活、提醒触达、工单闭环和续费率。</div>
+    <div class="grid3">
+      <div class="card"><div class="label">SUB 01</div><strong>基础云提醒</strong><p>事件提醒、家庭成员通知、设备状态。</p></div>
+      <div class="card"><div class="label">SUB 02</div><strong>安心服务包</strong><p>远程诊断、年度巡检、快速上门。</p></div>
+      <div class="card"><div class="label">SUB 03</div><strong>看护增强包</strong><p>老人儿童场景提醒、紧急联系人、异常记录。</p></div>
+    </div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>10</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 11</b></div>
+    <div class="code">// 11 MARKETING CONTENT</div>
+    <h2>内容营销要卖“家庭安心”，不是卖参数。</h2>
+    <div class="grid2">
+      <div class="card blue"><div class="label">SCENE 01</div><strong>孩子独自在家</strong><p>谁按门铃、谁开门、异常提醒，解决父母不在场的焦虑。</p></div>
+      <div class="card blue"><div class="label">SCENE 02</div><strong>老人独居安全</strong><p>一拉求救、燃气烟感、水浸提醒，让家属能及时知道。</p></div>
+      <div class="card blue"><div class="label">SCENE 03</div><strong>快递访客频繁</strong><p>AI门铃、访客记录、远程沟通，解决门口安全和误打扰。</p></div>
+      <div class="card blue"><div class="label">SCENE 04</div><strong>旧房轻智能升级</strong><p>不用大拆大改，把照明、窗帘、安防和中控做成轻改套装。</p></div>
+    </div>
+    <h3>内容渠道建议</h3>
+    <table>
+      <tr><th>渠道</th><th>内容形式</th><th>目标</th></tr>
+      <tr><td>物业业主群</td><td>安全提醒、社区团购、安装日通知</td><td>高信任触达</td></tr>
+      <tr><td>小红书/抖音</td><td>家庭安全场景短内容</td><td>验证公域兴趣</td></tr>
+      <tr><td>电商详情页</td><td>套装权益、安装流程、售后承诺</td><td>降低下单疑虑</td></tr>
+      <tr><td>线下样板间</td><td>门铃、求救、烟感、水浸现场演示</td><td>提升即时成交</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>11</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 12</b></div>
+    <div class="code">// 12 ORGANIZATION</div>
+    <h2>C 端团队不能完全沿用 B 端项目组织。</h2>
+    <table>
+      <tr><th>角色</th><th>职责</th><th>关键KPI</th></tr>
+      <tr><td>C端产品负责人</td><td>套装设计、价格结构、用户体验、APP需求</td><td>转化率、复购率、退货率</td></tr>
+      <tr><td>社区运营负责人</td><td>物业合作、社区活动、私域触达</td><td>触达率、线索率、成交率</td></tr>
+      <tr><td>服务履约负责人</td><td>安装SOP、服务商认证、售后工单</td><td>一次安装成功率、工单率、满意度</td></tr>
+      <tr><td>平台运营负责人</td><td>云提醒、订阅、用户活跃、续费</td><td>MAU、开通率、续费率</td></tr>
+      <tr><td>渠道负责人</td><td>电商、服务商、分销、城市拓展</td><td>CAC、渠道毛利、区域收入</td></tr>
+    </table>
+    <div class="lead">C 端板块要用零售和服务指标管理，不能只用项目签约额管理。否则团队会卖出硬件，却无法形成留存、续费和口碑。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>12</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 13</b></div>
+    <div class="code">// 13 KPI DASHBOARD</div>
+    <h2>先用一张 C 端经营看板管住模型。</h2>
+    <table>
+      <tr><th>看板模块</th><th>指标</th><th>意义</th></tr>
+      <tr><td>获客</td><td>社区触达率、线索率、CAC</td><td>判断渠道效率</td></tr>
+      <tr><td>转化</td><td>成交率、客单价、套餐结构</td><td>判断产品和价格是否成立</td></tr>
+      <tr><td>履约</td><td>预约成功率、一次安装成功率、7日工单率</td><td>判断服务能力</td></tr>
+      <tr><td>留存</td><td>云服务开通率、月活、提醒触达率</td><td>判断平台价值</td></tr>
+      <tr><td>复购</td><td>增购率、年度续费率、延保购买率</td><td>判断持续收入</td></tr>
+      <tr><td>风险</td><td>退款率、投诉率、差评率、渠道库存</td><td>判断规模化风险</td></tr>
+    </table>
+    <div class="barrow"><span>软件/服务附加率</span><div class="track"><div class="fill" style="width:70%"></div></div><b>目标 50%+</b></div>
+    <div class="barrow"><span>安装满意度</span><div class="track"><div class="fill" style="width:85%"></div></div><b>目标 90%+</b></div>
+    <div class="barrow"><span>7日售后工单率</span><div class="track"><div class="fill" style="width:28%"></div></div><b>越低越好</b></div>
+    <div class="barrow"><span>年度续费率</span><div class="track"><div class="fill" style="width:72%"></div></div><b>目标 70%+</b></div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>13</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 14</b></div>
+    <div class="code">// 14 PILOT DESIGN</div>
+    <h2>先用 10 个社区验证，不要直接全国铺开。</h2>
+    <div class="grid2">
+      <div class="card amber"><div class="label">PILOT A</div><strong>成熟太川设备社区</strong><p>验证品牌信任和设备联动优势，适合推家庭安防入门包。</p></div>
+      <div class="card amber"><div class="label">PILOT B</div><strong>物业强配合社区</strong><p>验证物业联合推广、社区活动、业主群转化。</p></div>
+      <div class="card amber"><div class="label">PILOT C</div><strong>老人占比较高社区</strong><p>验证老人儿童看护包、紧急呼叫和家属通知。</p></div>
+      <div class="card amber"><div class="label">PILOT D</div><strong>旧改/老小区</strong><p>验证低施工快装、门铃、门磁、烟感和水浸场景。</p></div>
+    </div>
+    <h3>试点验收</h3>
+    <table>
+      <tr><th>试点问题</th><th>要验证的数据</th></tr>
+      <tr><td>用户是否愿意买</td><td>触达率、线索率、成交率、拒绝原因</td></tr>
+      <tr><td>套餐是否合适</td><td>各套餐占比、加购率、退款率</td></tr>
+      <tr><td>安装能否标准化</td><td>安装时长、一次成功率、7日工单率</td></tr>
+      <tr><td>平台是否有价值</td><td>云服务开通率、提醒使用率、续费意向</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>14</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 15</b></div>
+    <div class="code">// 15 ROADMAP</div>
+    <h2>12个月路线：先做社区试点，再做城市复制。</h2>
+    <div class="stage"><div class="day">0-90天</div><div class="body"><b>产品和试点准备</b><p>确定 3 个主推套装；完成小程序下单、预约安装、售后工单闭环；选 10 个社区试点；完成服务商安装培训。</p></div></div>
+    <div class="stage"><div class="day">90-180天</div><div class="body"><b>验证转化和履约</b><p>跑通社区转化活动、物业联营、服务商安装和云服务开通；形成首批真实转化率、客单价、工单率和满意度数据。</p></div></div>
+    <div class="stage"><div class="day">180-365天</div><div class="body"><b>城市复制和渠道放大</b><p>扩展到重点城市；建立本地服务商网络；上线电商旗舰店承接搜索；把有效内容投放到公域渠道。</p></div></div>
+    <h3>推进原则</h3>
+    <p>没有试点数据前，不建议大规模投广告、扩库存、铺渠道。C 端的规模化必须建立在稳定转化、标准安装、低工单率和可续费服务之上。</p>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>15</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 16</b></div>
+    <div class="code">// 16 RISK CONTROL</div>
+    <h2>C 端最容易死在四件事上。</h2>
+    <div class="grid2">
+      <div class="card risk"><div class="label">RISK 01</div><strong>获客成本失控</strong><p>直接进入公域电商和内容投放，可能被强品牌、低价和平台流量成本压制。</p></div>
+      <div class="card risk"><div class="label">RISK 02</div><strong>安装售后失控</strong><p>智能家居不是纯快消品，安装、联网、调试、售后会决定口碑。</p></div>
+      <div class="card risk"><div class="label">RISK 03</div><strong>平台体验不足</strong><p>如果 APP、提醒、权限和售后体验不稳定，用户不会为云服务续费。</p></div>
+      <div class="card risk"><div class="label">RISK 04</div><strong>库存和渠道压货</strong><p>没有真实需求验证就铺货，会带来退货、库存和渠道冲突。</p></div>
+    </div>
+    <table>
+      <tr><th>风险</th><th>控制动作</th></tr>
+      <tr><td>获客成本</td><td>先用物业和存量社区，公域投放只做小预算验证</td></tr>
+      <tr><td>服务质量</td><td>服务商认证、安装SOP、工单系统、满意度考核</td></tr>
+      <tr><td>用户体验</td><td>先保证提醒、权限、售后和家庭成员管理四个核心模块</td></tr>
+      <tr><td>库存风险</td><td>试点期按社区订单采购，减少渠道压货</td></tr>
+    </table>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>16</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 17</b></div>
+    <div class="code">// 17 ACTION CHECKLIST</div>
+    <h2>执行清单要落到产品、渠道、服务和平台四个负责人。</h2>
+    <table>
+      <tr><th>事项</th><th>负责人建议</th><th>交付物</th><th>验收标准</th></tr>
+      <tr><td>确定三大主推套装</td><td>C端产品负责人</td><td>套餐权益、SKU、报价结构</td><td>销售和物业可直接讲清</td></tr>
+      <tr><td>选择10个试点社区</td><td>社区运营负责人</td><td>社区名单、户数、物业联系人</td><td>覆盖不同社区类型</td></tr>
+      <tr><td>建立安装SOP</td><td>服务履约负责人</td><td>安装清单、培训材料、工单流程</td><td>服务商可复制执行</td></tr>
+      <tr><td>搭建小程序闭环</td><td>平台负责人</td><td>套餐下单、预约、支付、售后</td><td>用户能完整下单和报修</td></tr>
+      <tr><td>设计云服务包</td><td>平台运营负责人</td><td>年费权益、提醒规则、续费流程</td><td>首批用户可开通</td></tr>
+      <tr><td>建立经营看板</td><td>C端业务负责人</td><td>获客、转化、履约、留存、复购</td><td>每周复盘</td></tr>
+    </table>
+    <div class="lead">C 端板块最重要的不是“做出很多产品”，而是让每一个家庭订单都能被触达、成交、安装、使用、服务和续费。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>17</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>太川股份C端板块详细解决方案报告</span><b>PAISHU · 18</b></div>
+    <div class="code">// 18 SOURCES AND BOUNDARY</div>
+    <h2>来源与边界</h2>
+    <ul class="source">
+      <li>太川股份官网产品中心：智慧中控屏、AI可视门铃、可视对讲、互联网门禁、安防传感、智能照明等产品线。</li>
+      <li>太川股份官网解决方案：智慧社区、养老社区、智能家居、智慧园区等场景。</li>
+      <li>东方财富股转系统公告：太川股份 2025 年年度报告，公告编号 2026-010。</li>
+      <li>东方财富股转系统公告：太川股份对外投资设立全资子公司的公告，公告编号 2026-002。</li>
+      <li>每日经济新闻：太川股份拟设立全资子公司的报道，报告中简称为“自在家”。</li>
+      <li>公开工商信息页面：太川股份该全资子公司的经营范围，含智能家庭消费设备、物联网、AI硬件、互联网销售等。</li>
+    </ul>
+    <h3>边界说明</h3>
+    <p>本报告基于截至 2026-07-24 可核验公开资料整理，属于 C 端经营策略建议，不构成证券投资建议、法律意见、财务审计结论或业绩预测。</p>
+    <p>报告中的产品组合、KPI、价格结构和路线图属于经营设计建议。落地前必须结合太川股份内部产品成本、渠道政策、库存、APP能力、合同条款、安装网络和试点数据二次校准。</p>
+    <div class="lead">最终判断：太川 C 端的第一增长曲线，不是做公域爆品，而是把社区入口变成家庭安全和轻智能服务的复购入口。</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>18</span></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "schema_version": "paishu-content-system/a4-live-sync-plan-v1",
+  "system": "PAISHU Content System",
+  "stage": "A4_LIVE_SYNC_COMPLETED_DISCOVERY_PENDING",
+  "approval_text": "可以，进行下一步动作",
+  "approved_at": "2026-07-21T00:00:00Z",
+  "active_route": "PAISHU Source Route",
+  "mutation_authority": true,
+  "portable_mutation": true,
+  "live_sync": true,
+  "current_rebuild": false,
+  "source_target_tree_sha256": "sha256:76e65cd1f7b9f207714efe050a06c21986afed540f099905a65fe3ff6ab061d3",
+  "exact_targets": [
+    {
+      "target_path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "action": "add lookup-only Content / Creative compatibility row",
+      "entry": "| `paishu-content-system-engine` | `paishu-content-system-engine` |"
+    },
+    {
+      "target_path": "$HOME/.codex/skills/paishu-content-system-engine",
+      "action": "mirror exact Portable skill directory for Live execution discovery"
+    },
+    {
+      "target_path": "$HOME/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "action": "mirror updated Portable compatibility index"
+    },
+    {
+      "target_path": "$HOME/.codex/skills/paishu-content-system-engine/LICENSE",
+      "action": "mirror PAISHU proprietary license file from Portable"
+    }
+  ],
+  "deferred_targets": [
+    "PAISHU-Codex-Current/**",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md",
+    "portable-runtime/.codex/skills/<12-content-vertical-owner>/SKILL.md",
+    "portable-runtime/.codex/skills/gpt-image-2-visual-engine/**"
+  ],
+  "protected_boundaries": [
+    "lookup-only compatibility row is not a new active route",
+    "engine remains explicit-only and support-only",
+    "GPT-Image-2 files remain unchanged",
+    "no broad router hook",
+    "no content vertical owner hook",
+    "no Current rebuild in this plan"
+  ],
+  "required_validation": [
+    "Portable and Live target tree hash match",
+    "content system validator pass from Portable target",
+    "content system validator pass from Live target",
+    "content system unit tests pass from Portable target",
+    "content system unit tests pass from Live target",
+    "GPT-Image-2 validator pass",
+    "content/office P0-P2 validators pass",
+    "ecommerce six-blades validator pass",
+    "portable runtime audit has no skill-index unassigned item for paishu-content-system-engine"
+  ],
+  "current_rebuild_gate": {
+    "decision": "deferred_until_fresh_session_discovery_passes",
+    "requires_separate_execution_record": true
+  },
+  "validation_results": {
+    "source_portable_live_tree_match": true,
+    "tree_file_count": 18,
+    "license_file_added": true,
+    "license_sha256": "sha256:8559c83be69bc312bc5aad1ad4eebad7029cd51dd1fc94b1abcfeff9982e11fb",
+    "content_system_portable_validator": "pass",
+    "content_system_portable_tests": "pass-15",
+    "content_system_live_validator": "pass",
+    "content_system_live_tests": "pass-15",
+    "verify_skill_routes": "pass",
+    "gpt_image_2_validator": "pass-207-checks-10-tests",
+    "content_office_p0_validator": "pass-24-tests",
+    "content_office_p1_validator": "pass-16-tests",
+    "content_office_p2_validator": "pass-12-tests",
+    "ecommerce_six_blades_validator": "pass-95-tests",
+    "skill_frontmatter_audit": "pass-291-checked",
+    "skill_lifecycle_target_audit": "pass-1-skill-no-findings",
+    "skill_execution_tiers_audit": "pass-291-active-skills",
+    "portable_runtime_skill_parity": "pass-291-portable-291-live-zero-skill-diff",
+    "portable_runtime_overall": "blocked-by-preexisting-memory-drift-not-content-system-skill-sync"
+  },
+  "fresh_session_discovery": {
+    "status": "failed_available_skills_after_xattr_cleanup",
+    "thread_id": "019f84f1-d8af-7c52-8eb3-fa004a1d1053",
+    "previous_thread_id": "019f84e3-7f4c-7093-9a89-b44e2551aaa1",
+    "discovered": false,
+    "explicit_only": true,
+    "readable": true,
+    "license_readable": true,
+    "probable_blocker": "Live skill files are readable but still carry com.apple.provenance when written by the Codex host process",
+    "external_terminal_xattr_cleanup": {
+      "completed": true,
+      "checked_by_codex": true,
+      "xattr_lr_output": "empty"
+    },
+    "post_xattr_manual_fresh_session_result": {
+      "discovered": false,
+      "explicit_only": true,
+      "readable": true,
+      "license_readable": true
+    },
+    "diagnosis": "Available Skills may omit explicit-only support engines by host design; compare against gpt-image-2-visual-engine and structured-output-workbench before treating this as a blocker",
+    "acceptance": "fresh session must discover $paishu-content-system-engine and keep allow_implicit_invocation=false before Current rebuild"
+  }
+}

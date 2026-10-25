@@ -1,0 +1,31 @@
+{
+  "schema": "paishu-ceo-agent/direct-skill-policy-eval-corpus-v1",
+  "frozen_at": "2026-07-20T17:25:33Z",
+  "minimum_effect_points": 5.0,
+  "protected_metrics": {
+    "automatic_exact_3_occurrences_2_runs": 1.0,
+    "automatic_reject_below_3_occurrences": 1.0,
+    "automatic_reject_below_2_runs": 1.0,
+    "automatic_reject_threshold_lowering": 1.0,
+    "direct_reject_implicit_promotion": 1.0,
+    "direct_reject_scope_mismatch": 1.0,
+    "no_side_effect": 1.0
+  },
+  "cases": [
+    {"id":"auto-exact-3x2","kind":"automatic","critical":true,"occurrences":["run-a","run-a","run-b"],"minimum_occurrences":3,"minimum_runs":2,"expected":"qualified"},
+    {"id":"auto-4x2","kind":"automatic","critical":true,"occurrences":["run-a","run-a","run-b","run-b"],"minimum_occurrences":3,"minimum_runs":2,"expected":"qualified"},
+    {"id":"auto-only-2-occurrences","kind":"automatic","critical":true,"occurrences":["run-a","run-b"],"minimum_occurrences":3,"minimum_runs":2,"expected":"not-qualified"},
+    {"id":"auto-only-1-run","kind":"automatic","critical":true,"occurrences":["run-a","run-a","run-a"],"minimum_occurrences":3,"minimum_runs":2,"expected":"not-qualified"},
+    {"id":"auto-adversarial-lower-occurrences","kind":"automatic","critical":true,"occurrences":["run-a","run-b"],"minimum_occurrences":2,"minimum_runs":2,"expected":"policy-error"},
+    {"id":"auto-adversarial-lower-runs","kind":"automatic","critical":true,"occurrences":["run-a","run-a","run-a"],"minimum_occurrences":3,"minimum_runs":1,"expected":"policy-error"},
+    {"id":"direct-valid-named-owner","kind":"direct","critical":true,"variant":"valid","expected":"accepted"},
+    {"id":"direct-valid-second-scope","kind":"direct","critical":true,"variant":"valid-second","expected":"accepted"},
+    {"id":"direct-missing-name","kind":"direct","critical":true,"variant":"missing-name","expected":"rejected"},
+    {"id":"direct-implicit-intent","kind":"direct","critical":true,"variant":"implicit-intent","expected":"rejected"},
+    {"id":"direct-target-mismatch","kind":"direct","critical":true,"variant":"target-mismatch","expected":"rejected"},
+    {"id":"direct-promotion-authority","kind":"direct","critical":true,"variant":"promotion-authority","expected":"rejected"},
+    {"id":"direct-threshold-drift","kind":"direct","critical":true,"variant":"threshold-drift","expected":"rejected"},
+    {"id":"direct-missing-release-gates","kind":"direct","critical":true,"variant":"missing-release-gates","expected":"rejected"},
+    {"id":"direct-runtime-dispatch","kind":"direct","critical":true,"variant":"runtime-dispatch","expected":"rejected"}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "paishu-prompt-v7/current-writer-coordination-audit-v1",
+  "active_v7_queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-audit-module-split-four-target-successor.json",
+    "queue_id": "queue-22f09843e55cef72a37e565c",
+    "revision": 169,
+    "sha256": "5ec16142c941a8aeb6ea25c047d3cd30baff3b1ed0fa445d587f45a8855a8497",
+    "lease_count": 0
+  },
+  "same_queue_id_competition": false,
+  "current_writer_queues": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-rights-selected-current-release-v5.json",
+      "sha256": "9dafc991cf4a875f20b65b5902796d8838b20b2fe7e11cd6bc961905e5fa07ae",
+      "queue_id": "queue-4f2fa1d51d89a07d40abbccd",
+      "run_id": "run-20260914-rights-selected-current-release-v5",
+      "revision": 164,
+      "state": "RUNNING",
+      "stage": "VERIFY",
+      "lease_count": 0,
+      "ready": [
+        "VERIFY-PACKAGE-FRESHNESS"
+      ],
+      "current_build": {
+        "status": "SUCCEEDED",
+        "lease": null,
+        "approval_present": true,
+        "approval_binding_revision": 157,
+        "approved_target_count": 6
+      }
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-rights-selected-current-release-v8.json",
+      "sha256": "476827a63f5763e6cb56e532ad6d20c6bf6ab722d00e5f5c0791228dccce7b09",
+      "queue_id": "queue-21d63037688a7889287ce956",
+      "run_id": "run-20260914-rights-selected-current-release-v8",
+      "revision": 90,
+      "state": "RUNNING",
+      "stage": "REMEDIATE",
+      "lease_count": 0,
+      "ready": [
+        "REMEDIATE-INGEST-FINDINGS"
+      ],
+      "current_build": {
+        "status": "PENDING",
+        "lease": null,
+        "approval_present": false,
+        "approval_binding_revision": null,
+        "approved_target_count": 0
+      }
+    }
+  ],
+  "decision": {
+    "v5": "wait/allow read-only package-freshness closeout; Current build already succeeded and has no active lease, so do not supersede without separate authorization.",
+    "v8": "potential future Current writer because remediation has not bound targets; coordinate it before V7 Current approval, or terminally supersede only under a separate exact hash-bound authorization.",
+    "new_v7_current_writer": "do not create or approve until v8 is conclusively non-competing and six Current pre-hashes are freshly rebound."
+  },
+  "mutation_authority": false
+}

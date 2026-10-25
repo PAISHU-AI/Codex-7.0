@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import hashlib,importlib.util,json,os
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+PROJECT=Path(__file__).resolve().parents[5];QUEUE=PROJECT/"00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-registry-repair-successor.json";ENGINE=PROJECT/"portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py";TASK="REMEDIATE-SLICE-22fbf4652f5443b4886ae973c0859cb1";TARGET=PROJECT/"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json";BUNDLE=PROJECT/"00_RUNTIME_GOVERNANCE/queues/authorizations/queue-22f09843e55cef72a37e565c-v7-registry-repair-a1-slice-bundle-rev112.json";APPROVAL=PROJECT/"00_RUNTIME_GOVERNANCE/queues/authorizations/queue-22f09843e55cef72a37e565c-v7-registry-repair-a1-slice-approval-rev112.json"
+def canon(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write(p,v):
+ fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ try:os.write(fd,(json.dumps(v,ensure_ascii=False,indent=2)+"\n").encode());os.fsync(fd)
+ finally:os.close(fd)
+def main():
+ if BUNDLE.exists() or APPROVAL.exists():raise SystemExit("output collision")
+ s=importlib.util.spec_from_file_location("q",ENGINE);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);q=m.load_queue(QUEUE)
+ if q["revision"]!=112 or m.sha256_file(QUEUE)!="3c3421e04087a312d556e2e3ed647f38cb9d3685d3079ef86a3ead180899f328":raise SystemExit("queue drift")
+ b=q["tasks"][TASK]["definition"]["phase_slice_binding"]
+ plan={"schema_version":"paishu-ceo-agent/a3-plan-authorization-bundle-v1","operation":"approve-v7-registry-repair-a1-slice","action_class":"A3","plan_digest":q["plan_digest"],"queue_binding":{"queue_id":q["queue_id"],"queue_path":str(QUEUE),"queue_revision":q["revision"],"queue_sha256":m.sha256_file(QUEUE),"catalog_sha256":q["catalog_sha256"],"queue_plan_digest":q["plan_digest"],"queue_target_bindings_digest":q["target_bindings_digest"],"phase_slice_bindings_digest":q["phase_slice_bindings_digest"]},"scope":{"portable_only":True,"live":False,"memory":False,"current":False,"delete":False,"install":False,"sync":False,"queue_mutation":False,"remediation_apply":False,"post_audit_generator":False},"targets":[{"realpath":str(TARGET),"pre_sha256":b["current_pre_hashes"][str(TARGET)],"pre_mode":420,"target_parent_directory":None}],"implementation":["Atomically replace only the one Portable registry file with validated candidate a066a50f; four source_sha256 fields change."],"verification":["Post-hash a066a50f, registry 12/11 validation, focused progressive-routing tests, full CEO validation, and source post-audit."]}
+ reason="The user authorized this exact one-file Portable A1 slice; no Live, Current, Host memory, provider, install, cleanup, deletion, or G09 target is included."
+ core={"status":"approved","decision":"approved","reason":reason,"plan_digest":q["plan_digest"]};bundle={"schema_version":"paishu-ceo-agent/a3-plan-authorization-bundle-v1","plan":plan,"authorization":{**core,"authorization_digest":hashlib.sha256(canon(core)).hexdigest()}};write(BUNDLE,bundle);m.validate_persisted_plan_bundle(BUNDLE,sha(BUNDLE),q,QUEUE)
+ approval={"schema_version":"paishu-ceo-agent/task-approval-v1","task_id":TASK,"decision":"approved","approver":"paishu-owner","rationale":"Approve only the exact one-file Portable registry A1 slice.","queue_id":q["queue_id"],"catalog_sha256":q["catalog_sha256"],"target_mode":"REMEDIATE","binding_revision":q["revision"],"plan_digest":q["plan_digest"],"target_bindings_digest":q["target_bindings_digest"],"issued_at":datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds"),"sensitive_data_included":False,"raw_session_content_included":False,"engine_sha256":m.engine_sha256(),"phase_slice_bindings_digest":q["phase_slice_bindings_digest"],"plan_authorization_bundle_path":str(BUNDLE),"plan_authorization_bundle_sha256":sha(BUNDLE),"parent_finding_id":b["parent_finding_id"],"slice_id":b["slice_id"],"phase":b["phase"],"user_action_class":b["user_action_class"],"parent_binding_digest":b["parent_binding_digest"],"slice_plan_digest":b["slice_plan_digest"],"slice_prehash_digest":b["slice_prehash_digest"],"target_realpaths":b["target_realpaths"],"current_pre_hashes":b["current_pre_hashes"],"audit_id":b["audit_id"],"artifact_set_sha256":b["artifact_set_sha256"],"finding_snapshot_sha256":b["finding_snapshot_sha256"],"idempotency_key":b["idempotency_key"]};write(APPROVAL,approval);return 0
+if __name__=="__main__":raise SystemExit(main())

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI MateLab | AI 技术人的同频交友站</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="AI MateLab 首页">
+          <span class="brand-mark">AM</span>
+          <span>
+            <strong>AI MateLab</strong>
+            <small>同频技术关系</small>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a class="nav-item active" href="#matches"><span>⌁</span>同频推荐</a>
+          <a class="nav-item" href="#sessions"><span>＋</span>技术局</a>
+          <a class="nav-item" href="#profile"><span>◧</span>我的画像</a>
+          <a class="nav-item" href="#trust"><span>◇</span>可信关系</a>
+        </nav>
+
+        <section class="sidebar-panel" aria-labelledby="signal-title">
+          <p id="signal-title" class="eyebrow">今日信号</p>
+          <strong>37 位候选人</strong>
+          <span>8 位和你的 Agent / RAG 方向高度重合</span>
+        </section>
+      </aside>
+
+      <main id="top" class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI 技术人的高信号交友社区</p>
+            <h1>找同频的人，一起把 AI 做深。</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" aria-label="搜索">⌕</button>
+            <button class="primary-button" type="button">完善技术画像</button>
+          </div>
+        </header>
+
+        <section class="hero-board" aria-label="同频匹配概览">
+          <div class="hero-copy">
+            <p class="eyebrow">Match briefing</p>
+            <h2>不是泛社交，是基于技术方向、项目目标和可信作品的关系匹配。</h2>
+            <div class="brief-grid">
+              <div>
+                <strong>92%</strong>
+                <span>最高同频度</span>
+              </div>
+              <div>
+                <strong>14</strong>
+                <span>可加入技术局</span>
+              </div>
+              <div>
+                <strong>5</strong>
+                <span>可约项目共创</span>
+              </div>
+            </div>
+          </div>
+          <img src="./assets/network-map.png" alt="AI 技术关系网络图" />
+        </section>
+
+        <section id="matches" class="section-block">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Recommendations</p>
+              <h2>同频推荐</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="推荐筛选">
+              <button class="segment active" type="button" data-filter="all">全部</button>
+              <button class="segment" type="button" data-filter="senior">资深</button>
+              <button class="segment" type="button" data-filter="growth">进阶</button>
+              <button class="segment" type="button" data-filter="learn">入门</button>
+            </div>
+          </div>
+          <div class="match-grid" id="matchGrid"></div>
+        </section>
+
+        <section id="sessions" class="section-block">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Rooms</p>
+              <h2>正在发生的技术局</h2>
+            </div>
+            <button class="ghost-button" type="button">发起技术局</button>
+          </div>
+          <div class="session-list" id="sessionList"></div>
+        </section>
+
+        <section id="profile" class="profile-lab">
+          <div class="profile-editor">
+            <p class="eyebrow">Profile builder</p>
+            <h2>技术画像校准</h2>
+            <label>
+              当前阶段
+              <select id="levelSelect">
+                <option value="资深工程师">资深工程师</option>
+                <option value="进阶技术人" selected>进阶技术人</option>
+                <option value="AI 新人">AI 新人</option>
+              </select>
+            </label>
+            <label>
+              可投入时间：<span id="timeLabel">6 小时/周</span>
+              <input id="timeRange" type="range" min="2" max="20" value="6" />
+            </label>
+            <label class="toggle-row">
+              <input id="mentorToggle" type="checkbox" checked />
+              <span>愿意接受导师型匹配</span>
+            </label>
+          </div>
+          <div class="profile-preview">
+            <p class="eyebrow">Preview</p>
+            <h3 id="profileTitle">进阶技术人 · RAG / Agent</h3>
+            <p id="profileSummary">每周 6 小时投入，优先匹配能一起复盘架构、共建 Demo 的技术伙伴。</p>
+            <div class="stack-row">
+              <span>OpenAI API</span>
+              <span>LangGraph</span>
+              <span>Postgres</span>
+              <span>Eval</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="right-rail" aria-label="消息与可信系统">
+        <section class="rail-block">
+          <div class="rail-head">
+            <p class="eyebrow">Inbox</p>
+            <span>3</span>
+          </div>
+          <div class="message-list">
+            <article>
+              <strong>破冰建议</strong>
+              <p>你和林澈都在做 Agent memory，可以从“长期记忆如何评估”开聊。</p>
+            </article>
+            <article>
+              <strong>项目邀请</strong>
+              <p>周六晚有一个 RAG 压测小组，还缺一个负责评估的人。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="trust" class="rail-block">
+          <p class="eyebrow">Trust layer</p>
+          <h2>可信关系</h2>
+          <ul class="trust-list">
+            <li><span></span>GitHub / 博客可验证</li>
+            <li><span></span>首条消息必须引用技术点</li>
+            <li><span></span>资深工程师可设置请教额度</li>
+            <li><span></span>营销号与批量私信限流</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

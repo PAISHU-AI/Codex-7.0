@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu-skill-health/memory-portable-exact8-r3-repair-plan-v1",
+  "plan_id": "skill-runtime-health-memory-portable-exact8-r3-approval-binding-repair-20260828-01",
+  "plan_digest": "sha256:b4a7eeb9db3f08184c93cb0db93565577cb0b651c090ce554e552d2cd989c16a",
+  "state": "WAITING_APPROVAL",
+  "action_class": "A1",
+  "mutation_authority": false,
+  "bound_unchanged_scope": {
+    "portable_promotion_plan_sha256": "sha256:3e0bcbe774f83ed8715a1fa43bb74b3b1f4d997222f6ee13e849b6b99d90e387",
+    "portable_promotion_plan_digest": "sha256:fb138ed80717f737f1351cb8f17ff7214e7524eacfe6d5751faba7beabf0da41",
+    "candidate_tree_digest": "sha256:703b67d58a01600784c4f2282f809f1a655fe837f346e6114c37f83a08c0b562",
+    "target_binding_digest": "sha256:ecd52181b3e4a3dd8004823c3aec71d0abd69c653e7b7f312f1ce85e1f737db5",
+    "target_count": 8
+  },
+  "r2_evidence": {
+    "executor_sha256": "sha256:c2e40db46c2350264a707fefcf9100c2f72f30a82f0de99ea5b211f7c730b6cd",
+    "contract_sha256": "sha256:d2fc087cbaa13c8916ce08088973f65065f58b93ca5b83b871d9c760762cdd72",
+    "contract_digest": "sha256:7d4ad3611026ea05cb21fa371301cc16f4d72fe46fca3860cbf2d9720d58f22e",
+    "blocker_sha256": "sha256:a49c4307a6de1654d6754194f2bb1d3fa88f6f454c7cd969eb5c4991b997eceb",
+    "approval_text_sha256": "sha256:504e1f6a7b46c138aeaaf53c80b5473bc1fc1df47ed4e098949ddf64fa0a1c22"
+  },
+  "allowed_actions": [
+    "Copy R2 source into a new isolated r3 candidate without modifying R2 bytes.",
+    "Add approval_text_path and approval_text_sha256 to the strict authorization field set.",
+    "Require an absolute approval text path under the control root, mode 0600, regular file, nlink 1 and exact SHA-256 match.",
+    "Require the approval text to contain the bound executor, contract, plan, candidate tree and target-binding digests before authorization acceptance.",
+    "Extend synthetic tests for missing, mismatched, relative, symlinked and wrong-mode approval text evidence.",
+    "Run at least 6 positive, 10 negative and 6 adversarial cases twice deterministically.",
+    "Freeze R3 executor hash, R3 immutable contract and a new apply approval packet, then stop."
+  ],
+  "output_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01/s4-memory-union-candidate-staging/portable-promotion-executor-staging/r3/",
+  "required_gates": {
+    "r2_bytes_unchanged": true,
+    "real_authorization_created": false,
+    "real_receipt_created": false,
+    "real_target_writes": 0,
+    "deterministic_repeat_equal": true,
+    "approval_text_binding_negative_controls": 5,
+    "precommit_compensation_regression_green": true,
+    "terminal_commit_regression_green": true
+  },
+  "strict_exclusions": [
+    "Canonical Portable writes",
+    "Live writes",
+    "Current",
+    "real authorization",
+    "real receipt",
+    "delete",
+    "cleanup",
+    "provider",
+    "network",
+    "background"
+  ]
+}

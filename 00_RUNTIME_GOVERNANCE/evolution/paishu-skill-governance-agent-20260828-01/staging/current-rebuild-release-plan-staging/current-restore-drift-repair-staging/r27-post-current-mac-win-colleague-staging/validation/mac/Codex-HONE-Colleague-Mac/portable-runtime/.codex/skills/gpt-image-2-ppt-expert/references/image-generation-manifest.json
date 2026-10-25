@@ -1,0 +1,25 @@
+{
+  "schema_version": "paihang-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-2-ppt-expert",
+  "owner": "gpt-image-2-ppt-expert",
+  "role": "vertical-job-compiler",
+  "active_route": "<UserName> Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["deck-cover-visual", "deck-illustration-family", "deck-section-visual", "presentation-background-visual", "presentation-ratio-variant", "presentation-visual-asset", "presentation-realistic-visual-asset"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-2",
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-2-visual-engine", "required": true},
+  "contracts": {"job": "paihang-image-job/v1", "result": "paihang-image-result/v1"},
+  "exclusions": ["deck strategy", "editable slide layout", "chart rendering", "presentation export", "direct image execution", "fake real case evidence", "image-baked slide body text"],
+  "qa_profile": {
+    "profile_id": "presentation-visual-v1",
+    "required_checks": ["visual-family consistency", "slide readability", "crop safety", "ratio accuracy", "brand fit", "factual integrity", "no-text image boundary", "editable layer boundary"],
+    "exact_glyph_qa": true
+  }
+}

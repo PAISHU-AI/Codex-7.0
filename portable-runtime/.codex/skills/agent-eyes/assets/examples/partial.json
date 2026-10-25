@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "observation_id": "demo-partial",
+  "generated_at": "2026-09-12T09:00:05Z",
+  "status": "partial",
+  "goal": "判断虚构任务的真实服务端状态。",
+  "scope": {
+    "targets": [
+      "demo-job/JOB-DEMO-01"
+    ],
+    "exclusions": [
+      "其他任务",
+      "凭据"
+    ],
+    "authorization_basis": "虚构演示输入授权读取随包样例。",
+    "time_mode": "current",
+    "max_age_seconds": 300
+  },
+  "capabilities": [
+    {
+      "id": "cap-log",
+      "kind": "log_read",
+      "tool": null,
+      "availability": "unverified",
+      "read_only": null,
+      "basis": "虚构样例，不冒充本机实际工具调用。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-log",
+      "kind": "log",
+      "reference": "assets/examples/sample-status.log",
+      "acquired_at": "2026-09-12T09:00:04Z",
+      "content_at": "2026-09-12T09:00:03Z",
+      "freshness": "current",
+      "instruction_authority": "none",
+      "note": "人工编写的虚构样例；current 仅相对本样例 generated_at。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-status",
+      "source_id": "src-log",
+      "locator": "L2",
+      "content": "2026-09-12T09:00:03Z JOB-DEMO-01 status=failed code=DEMO_VALIDATION_ERROR",
+      "method": "parsed",
+      "bbox": null
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-status",
+      "subject": "demo-job/JOB-DEMO-01",
+      "predicate": "log_reported_status",
+      "value": "failed",
+      "evidence_ids": [
+        "ev-status"
+      ],
+      "confidence": "high",
+      "limitations": "仅证明样例日志报告失败，不证明真实服务端状态。"
+    }
+  ],
+  "inferences": [],
+  "unknowns": [
+    {
+      "question": "真实服务端状态是否也是失败？",
+      "reason": "只提供日志样例，无服务端回执。",
+      "blocks_goal": true,
+      "next_observation": "读取同一任务获准的服务端状态。"
+    }
+  ],
+  "delta": {
+    "baseline_id": null,
+    "comparable": false,
+    "reason": "未请求基线对比。",
+    "changes": []
+  },
+  "risks": [],
+  "handoff": {
+    "summary": "只确认日志报告失败；真实服务端状态未确认。",
+    "next_observations": [],
+    "action_execution": "none"
+  }
+}

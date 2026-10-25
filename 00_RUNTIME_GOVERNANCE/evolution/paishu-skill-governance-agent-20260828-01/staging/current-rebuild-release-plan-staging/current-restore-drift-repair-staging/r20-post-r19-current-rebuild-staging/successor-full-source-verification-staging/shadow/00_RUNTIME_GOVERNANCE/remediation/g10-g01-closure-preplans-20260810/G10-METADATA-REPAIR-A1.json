@@ -1,0 +1,51 @@
+{
+  "schema_version": "paishu/g10-metadata-repair-plan-v1",
+  "created_at": "2026-08-10T00:00:00+08:00",
+  "authority": {
+    "source": "current explicit user closure authorization",
+    "user_action_class": "A1",
+    "legacy_internal_action_class": "A3",
+    "scope": "one project-local metadata file only"
+  },
+  "finding": {
+    "domain": "G10",
+    "id": "KG-METADATA-MISSING",
+    "status": "approved-for-bounded-repair"
+  },
+  "target": {
+    "path": "knowledge-retrieval/06_RESEARCH/dahhealth-business-format-ai-capability-map-20260809/metadata.yml",
+    "pre_sha256": "bb55f42d62b6a2cc82fc19f27fb60424e498717a5f1f3f02bf936c55ab56676b",
+    "required_absent_fields": [
+      "id",
+      "status",
+      "access_tier",
+      "last_reviewed",
+      "source_ref"
+    ]
+  },
+  "provenance": {
+    "source_ref_path": "knowledge-retrieval/06_RESEARCH/dahhealth-business-format-ai-capability-map-20260809/source/claim-ledger.jsonl",
+    "source_ref_sha256": "f28fb9658fb2295bdb3ecb142815b8e210921fc2b238bca3b10a0760ddf8bbc7",
+    "external_source_assertion": false,
+    "existing_source_hash_preserved": true
+  },
+  "exact_metadata_additions": {
+    "id": "dahhealth-business-format-ai-capability-map-20260809",
+    "status": "review",
+    "access_tier": "internal",
+    "last_reviewed": "2026-08-10",
+    "source_ref": "source/claim-ledger.jsonl"
+  },
+  "prohibited": [
+    "metadata deletion",
+    "source material mutation",
+    "vector-service access or mutation",
+    "Live or Current mutation",
+    "external network or provider access"
+  ],
+  "validation": {
+    "metadata_schema_required_fields_present": true,
+    "claim_ledger_hash_must_remain": "f28fb9658fb2295bdb3ecb142815b8e210921fc2b238bca3b10a0760ddf8bbc7",
+    "read_only_g10_audit_service_mode": "off"
+  }
+}

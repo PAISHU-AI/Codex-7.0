@@ -1,0 +1,50 @@
+{
+  "schema_version": "paishu/live-mirror-verification-v1",
+  "status": "partial_manual_check",
+  "scope_completed": true,
+  "queue_closeout_completed": false,
+  "queue_id": "queue-845cef75a445de8bdc59cc47",
+  "queue_revision": 111,
+  "queue_state": "WAITING_APPROVAL",
+  "queue_sha256": "aa53089738f0dab1aefd5155ead5f91e39a55b3fad43c2f83376b4ce99b0c64a",
+  "receipt_sha256": "0224b86c5772e33dd03e5d413e198f0bf38f2c25d06812f4cae0c9d9d573ea24",
+  "authorization_sha256": "61136aa9c38440478a02e7c5f3fc17b7636d41b64ce27fda4b0b2b041f204358",
+  "targets": [
+    {"relative_path":"contracts/status-audit-remediate-queue.md","sha256":"35ec5ed9b3d8d35076f409fa0993e612b98d2a930f0dbaf4d42eb3c3e0596c04","mode":"0644","size":37486,"portable_live_byte_equal":true},
+    {"relative_path":"scripts/task_queue.py","sha256":"0cd0a1573f56b41d7924fa3841183ca323de4609183ae7af2cc70b9b2c216996","mode":"0600","size":516234,"portable_live_byte_equal":true},
+    {"relative_path":"tests/test_task_queue.py","sha256":"39e2c233c0bacbebf7153e613e28d159d27e453eeccab4cf039d87baba2341f5","mode":"0600","size":147269,"portable_live_byte_equal":true}
+  ],
+  "validations": {
+    "receipt_schema_and_binding": "pass",
+    "live_queue_suite": "152/152",
+    "live_behavior_evaluator": "22/22",
+    "durable_engine_match": true,
+    "fresh_process_live_engine": "pass",
+    "bind_prebinding_scope_discovery": "pass",
+    "portable_live_ceo_validator": "manual_check_unrelated_agent_resource_drift",
+    "full_runtime_audit": "non_green_unrelated_existing_drift"
+  },
+  "queue_closeout_blocker": {
+    "error_class": "validation",
+    "error_code": "PREBINDING_OMITTED_FINDINGS_STILL_COUNTED_AS_ACTIONABLE_AT_APPROVAL_GATE",
+    "detail": "REMEDIATE-APPROVAL-GATE rejects the plan because its validator still counts G05/G08/G15 as actionable after bind-prebinding-scope marked them report_only_unbound. The failed approve attempt left Queue bytes and revision unchanged.",
+    "next_safe_action": "Open a separate EVOLVE_AGENT forward-fix for approval-gate integration; do not bind targets or approvals to omitted Findings."
+  },
+  "omitted_findings_unchanged": [
+    "G05-LIVE-USER-SKILL-PARITY",
+    "G08-DURABLE-MEMORY-PARITY",
+    "G15-CURRENT-PACKAGE-FRESHNESS"
+  ],
+  "unchanged_boundaries": {
+    "live_global_agents_sha256": "2775f3c86a3394424c804c7295bbe35b72c4244076b858205058d4c7d9b8c989",
+    "current_zip_sha256": "f261d35d42c3de2f014f5e91fbce7c73e5fc1d959665480f4a45eebde05d1eed",
+    "portable_memory_inventory_sha256": "75510b932292ad1f7865ef351b41c81935a16f7ba5d9a7dcf6f85d99fe8a0307",
+    "live_memory_inventory_sha256": "553e679c1ba1155e5c381073ace1279d49df7b701b8cb016fa8d3a66b860ef08",
+    "other_live_agents_inventory_sha256": "dc0deda1a8d7eaadf32be2773f2a0a16968a66b02fb96d84b8a9301368b3671a"
+  },
+  "current_rebuilt": false,
+  "memory_mutated": false,
+  "global_agents_mutated": false,
+  "cleanup_mutated": false,
+  "provider_called": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-ecommerce-visual-studio",
+  "owner": "gpt-image-ecommerce-visual-studio",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["ecommerce-main-image", "ecommerce-ratio-variant", "ecommerce-sku-variant", "food-product-photography", "packaging-visual", "product-detail-visual", "product-lifestyle-scene"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-surface",
+    "softwareAgent": {"name": "ChatGPT", "version": "gpt-image"},
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["offer strategy", "listing copy", "claim approval", "invented product facts", "exact-layout ecommerce page", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "ecommerce-visual-v1",
+    "required_checks": ["product fidelity", "sku separation", "packaging fidelity", "food plausibility", "claim truthfulness", "crop safety", "channel compliance"],
+    "exact_glyph_qa": true
+  }
+}

@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Copy V4 payload byte-for-byte except for the compact routing-core repair."""
+from __future__ import annotations
+import shutil
+from pathlib import Path
+S=Path(__file__).resolve().parent;SRC=S/"payload-v4";OUT=S/"payload-v5";REL=Path("portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md")
+SECTION='''\n## CONTENT_DESIGN_SCOPE_V1 Automatic Custom-Agent Gate\n\nCONTENT_DESIGN_SCOPE_V1 is evaluated after CEO, Cleaner and Governance Master misses.\n\n## Scoped Project Control Mode Host Discipline\n\nThis is not another control-plane. Host checks reuse before materializing any new retained Agent handoff or new Owner/Agent task. Simple single-owner work remains on the normal direct path through Host -> Owner -> Skill; independent review is reported as not_performed when absent.\n\n## Five-Slot Multi-Agent Budget Pre-Spawn Hook\n\nBefore every new subagent spawn, actual capacity is the minimum of Host free slots, Agent-local limits, and the active task contract. AgentLimitReached means wait, not bypass. The detailed slot roles, single-Primary/no-competition invariant remain in role-host-style.md.\n\nThe hierarchy is current Primary Agent + subordinate child Agents. Root remains final authority and is not a second operational Primary. Every multi-Agent phase has Root / Host plus exactly one current operational Primary Agent, and routine child-task derivation and assignment flow through the current Primary.\n\nChild Agents may not self-assign, claim unowned work, steal or race sibling work. Free slots may remain idle; utilization is not a routing goal. Primary replacement is sequential; old and new Primaries cannot overlap as decision owners.\n\n## EXECUTIVE_OWNER_DISPATCH_V1 Post-Gate Owner Dispatch\n\nEXECUTIVE_OWNER_DISPATCH_V1 selects exactly one primary Owner after the preceding gates and Project Control check.\n'''
+def main()->int:
+ if OUT.exists():raise SystemExit("payload-v5 exists")
+ shutil.copytree(SRC,OUT);p=OUT/REL;text=p.read_text(encoding="utf-8");anchor="\n## Context, memory and failure behavior\n";text=text.replace(anchor,SECTION+anchor,1);p.write_text(text,encoding="utf-8");return 0
+if __name__=="__main__":raise SystemExit(main())

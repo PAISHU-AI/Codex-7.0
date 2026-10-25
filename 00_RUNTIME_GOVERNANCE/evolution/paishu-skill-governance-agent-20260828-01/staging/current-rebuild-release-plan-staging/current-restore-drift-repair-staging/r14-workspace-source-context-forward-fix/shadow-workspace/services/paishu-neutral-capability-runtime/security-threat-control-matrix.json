@@ -1,0 +1,31 @@
+{
+  "schema_version":"paishu-neutral-runtime/threat-control-matrix-v1",
+  "assets":["tenant-protected state","trusted principal envelope","authorization bindings","budget counters","redacted receipts","adapter results"],
+  "trust_boundaries":["host-to-core","tenant-scope decision","core-to-adapter","core-to-store","core-to-telemetry"],
+  "rows":[
+    {"threat_id":"T-00","threat":"concurrent duplicate paid or side-effecting calls","control":"atomic in-flight ownership, bounded wait, exact input binding and replay","tests":["test_concurrent_same_request_executes_adapter_once_and_replays_exact_response"]},
+    {"threat_id":"T-01","threat":"client tenant impersonation","control":"host principal verification plus request/principal tenant equality","tests":["test_client_tenant_claim_is_not_trusted"]},
+    {"threat_id":"T-02","threat":"cross-tenant read or inference","control":"exact entitlement scopes and grounding tenant check","tests":["test_authorization_is_scope_bound_and_default_deny","test_cross_tenant_grounding_access_is_denied"]},
+    {"threat_id":"T-03","threat":"mutation without independent permission","control":"apply/recover require target, precondition and platform permission","tests":["test_mutation_requires_platform_permission_and_precondition"]},
+    {"threat_id":"T-04","threat":"secret or personal data egress","control":"classification gate blocks secret and hashes removed values","tests":["test_egress_gate_redacts_personal_and_blocks_secret","test_gateway_redacts_before_model_and_reconciles_budget"]},
+    {"threat_id":"T-05","threat":"cross-tenant cache disclosure","control":"tenant-partitioned complete cache key and sensitive bypass","tests":["test_cache_is_tenant_partitioned_and_sensitive_requests_bypass"]},
+    {"threat_id":"T-06","threat":"budget race or dimension bypass","control":"reserve then reconcile across user tenant global dimensions","tests":["test_budget_reserve_then_reconcile_all_dimensions","test_budget_rejects_before_any_usage_is_committed"]},
+    {"threat_id":"T-07","threat":"disabled adapter still performs an external action","control":"disabled adapters fail before invocation and attempts stay zero","tests":["test_all_adapters_disabled_produces_zero_external_attempts"]},
+    {"threat_id":"T-08","threat":"adapter hangs, completes late, or returns malformed output","control":"deadline isolation, cooperative cancellation token, late-result quarantine, closed output validation","tests":["test_model_adapter_timeout_is_bounded","test_timeout_quarantines_late_result_without_commit","test_invalid_model_adapter_output_is_rejected"]},
+    {"threat_id":"T-09","threat":"duplicate side effect on retry","control":"request idempotency and compare-exchange semantics","tests":["test_assess_plan_apply_verify_journey_is_idempotent","test_object_store_compare_exchange_and_relay_retry_are_idempotent"]},
+    {"threat_id":"T-10","threat":"telemetry without consent or with raw identity","control":"explicit opt in pseudonymous subject and egress-filtered attributes","tests":["test_telemetry_requires_opt_in_and_redacts_attributes"]},
+    {"threat_id":"T-11","threat":"audit log leaks payload","control":"hash-only target and result receipt","tests":["test_audit_receipt_omits_raw_secret"]},
+    {"threat_id":"T-12","threat":"recovery scope expansion","control":"original scope and current precondition equality","tests":["test_recovery_rejects_scope_or_precondition_drift"]},
+    {"threat_id":"T-13","threat":"client self-asserted platform permission","control":"client field rejected; trusted authority adapter binds request scope target precondition tenant operation and expiry","tests":["test_client_platform_permission_claim_is_rejected_and_host_context_required"]},
+    {"threat_id":"T-14","threat":"unclassified egress","control":"missing or unknown classification blocks before adapter","tests":["test_missing_or_unknown_classification_blocks_before_adapter"]},
+    {"threat_id":"T-15","threat":"provider amplification during burst or outage","control":"four-dimension rate limiter and per-adapter per-tenant circuit breaker","tests":["test_default_rate_limit_blocks_before_adapter","test_circuit_breaker_opens_half_opens_and_recovers_per_tenant"]},
+    {"threat_id":"T-16","threat":"negative or non-finite usage reduces accounting","control":"finite non-negative bounded validation before atomic reconcile","tests":["test_negative_nan_and_infinite_usage_are_rejected_without_counter_decrease"]}
+    ,{"threat_id":"T-17","threat":"metadata bypasses egress policy","control":"exact classification set for model and telemetry outbound objects","tests":["test_system_input_requires_classification_before_model","test_telemetry_metadata_requires_classification_and_timeout_quarantines"]}
+    ,{"threat_id":"T-18","threat":"retry amplification or non-idempotent duplication","control":"retryable typed error only, max attempts, total deadline, preserved request id, one accounting charge","tests":["test_retryable_error_retries_bounded_with_same_id_and_single_accounting","test_nonretryable_runtime_error_and_timeout_are_not_retried"]}
+  ],
+  "residual_risk":[
+    {"code":"EXTERNAL_ADAPTERS_UNSELECTED","status":"manual_check"},
+    {"code":"CONCURRENCY_TEST_IS_SINGLE_PROCESS","status":"manual_check"},
+    {"code":"INDEPENDENT_SEMANTIC_CONTAMINATION_REVIEW_PENDING","status":"manual_check"}
+  ]
+}

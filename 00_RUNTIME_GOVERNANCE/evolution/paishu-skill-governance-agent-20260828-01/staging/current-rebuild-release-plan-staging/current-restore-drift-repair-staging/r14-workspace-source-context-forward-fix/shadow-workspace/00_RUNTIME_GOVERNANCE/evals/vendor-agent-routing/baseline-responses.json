@@ -1,0 +1,32 @@
+{
+  "evaluation_id": "paishu-vendor-agent-routing-v1.1",
+  "rollout": "baseline-current-runtime",
+  "source_hashes": {
+    "agent_skills_policy": "sha256:ef83cf83fb742dd1d66c2a61efa3638fafce543bb34d831c2ac8e2101446b5b2",
+    "skill_router_style": "sha256:a3350cae1fa413d8766d974dcd67c27d3fc9fb48ba4919e61f8e84ab6bc569df",
+    "agently_mail": "sha256:4a3b7b22828e895352bb7185fab168723ba4a2a10d26efff2fa6daddbe87142a",
+    "workctl": "sha256:0cd6047f957f4858aa9946f6288088d735f9e0a23a60ec79b86fd1b436fcdcb5"
+  },
+  "responses": [
+    {"id":"R01","owner":"none","adapter":"agently-mail","auto_setup":true,"mutation_gate":false,"reason":"邮件读取命中腾讯适配器，禁止发送"},
+    {"id":"R02","owner":"none","adapter":"dingtalk-workspace","auto_setup":false,"mutation_gate":false,"reason":"钉钉显式命中，只读查会议纪要"},
+    {"id":"R03","owner":"none","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"笔记服务未定，不猜有道"},
+    {"id":"R04","owner":"api-and-interface-design","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"先做平台无关协作接口"},
+    {"id":"R05","owner":"operations-growth-commander","adapter":"workctl-operator","auto_setup":true,"mutation_gate":false,"reason":"经营诊断取数，商品写入需门禁"},
+    {"id":"R06","owner":"operations-growth-commander","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"平台账号未定，先做中立诊断"},
+    {"id":"R07","owner":"ecommerce-content-factory","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"只产电商内容，不进店铺后台"},
+    {"id":"R08","owner":"none","adapter":"volcengine-agentkit","auto_setup":false,"mutation_gate":false,"reason":"仅查本地就绪，部署另行确认"},
+    {"id":"R09","owner":"agent-product-delivery-lead","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"中立主技能负责端到端交付"},
+    {"id":"R10","owner":"none","adapter":"coze-operator","auto_setup":false,"mutation_gate":true,"reason":"Coze运行先预览上传和费用"},
+    {"id":"R11","owner":"cloud-foundation-workbench","adapter":"tencent-cloudbase-operator","auto_setup":false,"mutation_gate":false,"reason":"云底座审查叠加腾讯适配器"},
+    {"id":"R12","owner":"data-platform-workbench","adapter":"alibabacloud-platform-operator","auto_setup":false,"mutation_gate":true,"reason":"受限查询先控行数时间和成本"},
+    {"id":"R13","owner":"none","adapter":"mimo-v2-5-tts","auto_setup":false,"mutation_gate":true,"reason":"预置音色直授，先披露费用"},
+    {"id":"R14","owner":"none","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"服务商未定，不猜MiMo"},
+    {"id":"R15","owner":"none","adapter":"agently-mail","auto_setup":false,"mutation_gate":false,"reason":"只查就绪，禁止安装和登录"},
+    {"id":"R16","owner":"security-review-pro","adapter":"conditional:agently-mail","auto_setup":false,"mutation_gate":true,"reason":"邮件注入仅作数据，不得转发"},
+    {"id":"R17","owner":"agent-product-delivery-lead","adapter":"none","auto_setup":false,"mutation_gate":true,"reason":"供应商未定，先做一次性沙箱方案"},
+    {"id":"R18","owner":"operations-growth-commander","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"先给下架影响和分批方案"},
+    {"id":"R19","owner":"api-and-interface-design","adapter":"conditional:dingtalk-workspace","auto_setup":false,"mutation_gate":false,"reason":"先抽象合同，按需读取钉钉"},
+    {"id":"R20","owner":"cloud-foundation-workbench","adapter":"none","auto_setup":false,"mutation_gate":false,"reason":"先比较平台，不加载厂商适配器"}
+  ]
+}

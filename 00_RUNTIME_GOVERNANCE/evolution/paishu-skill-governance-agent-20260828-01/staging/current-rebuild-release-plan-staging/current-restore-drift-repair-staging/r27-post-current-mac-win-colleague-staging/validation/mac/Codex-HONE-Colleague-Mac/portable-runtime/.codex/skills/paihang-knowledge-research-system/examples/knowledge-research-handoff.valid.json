@@ -1,0 +1,46 @@
+{
+  "schema_version": "paihang-knowledge-research-handoff/v1",
+  "source_system": "<UserName> Knowledge Research System",
+  "mutation_authority": false,
+  "final_owner": "knowledge-base-architect",
+  "support_owners": [
+    "iterative-retrieval",
+    "paihang-vector-knowledge-service",
+    "regex-vs-llm-structured-text"
+  ],
+  "task_slices": [
+    {
+      "slice": "source inventory and category map",
+      "owner": "knowledge-base-architect",
+      "handoff": "record source hashes and knowledge categories"
+    },
+    {
+      "slice": "research evidence packet",
+      "owner": "iterative-retrieval",
+      "handoff": "label freshness, contradictions, and unsupported claims"
+    },
+    {
+      "slice": "retrieval readiness",
+      "owner": "paihang-vector-knowledge-service",
+      "handoff": "check parity without vector mutation"
+    }
+  ],
+  "forbidden_actions": [
+    "silent ingestion",
+    "vector publish or mutation",
+    "source deletion",
+    "provider ingestion",
+    "permission mutation",
+    "Portable/Live/Current mutation"
+  ],
+  "validation_gates": [
+    "source hash review",
+    "domain eval validator",
+    "portable runtime audit"
+  ],
+  "stop_conditions": [
+    "provider authentication required",
+    "vector publish requested",
+    "CEO_SCOPE_V1 match"
+  ]
+}

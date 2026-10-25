@@ -1,0 +1,28 @@
+{
+  "schema_version": "paishu-cleaner/exact3-empty-directory-deletion-plan-candidate-v1",
+  "run_id": "cleaner-exact3-s1-20260829-01",
+  "status": "BLOCKED_CANONICAL_PORTABLE_COUNTERPARTS",
+  "plan_digest": "e1429923f3e4276cd8e8ff16a80f289a942b5590511155d3063d5b526dd5b1a3",
+  "mutation_authority": false,
+  "platform_permission": false,
+  "approval_ready": false,
+  "confirmation_token": null,
+  "no_backup": true,
+  "no_archive": true,
+  "no_trash": true,
+  "no_quarantine": true,
+  "targets": [
+    {"id": "exact3-01", "path": "/Users/hinchamtsang/.codex/skills/ai-training-courseware-expert/{engines,shared,references,scripts,examples}", "dev": 16777232, "inode": 197619676, "mode": 493, "nlink": 2, "mtime_ns": 1783007839000000000, "empty": true, "portable_exists": true},
+    {"id": "exact3-02", "path": "/Users/hinchamtsang/.codex/skills/structured-text-pipeline/references", "dev": 16777232, "inode": 222796310, "mode": 493, "nlink": 2, "mtime_ns": 1786537279000000000, "empty": true, "portable_exists": true},
+    {"id": "exact3-03", "path": "/Users/hinchamtsang/.codex/skills/tender-writing-expert/{engines,shared,references}", "dev": 16777232, "inode": 197622029, "mode": 493, "nlink": 2, "mtime_ns": 1783007839000000000, "empty": true, "portable_exists": true}
+  ],
+  "transaction_note": "Directory deletion is not atomic. A future authority-consistent exact plan could verify and rmdir one empty directory at a time, stopping on any drift. This candidate does not authorize that path.",
+  "drift_rule": "Any change to exact path, realpath, parent boundary, device, inode, mtime, mode, nlink, type, symlink, empty state, Portable counterpart, or reference evidence requires a fresh SCAN.",
+  "blockers": [
+    "All three Canonical Portable counterparts exist",
+    "Live runtime assets are governed assets outside ordinary P0-P4",
+    "Live-only deletion would create authority/parity drift",
+    "S1_FAST does not provide a complete semantic reference index"
+  ],
+  "next_safe_action": "Preserve both surfaces, or build a separately reviewed Portable-first exact3 authority plan followed by Live parity."
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version":"paishu-skill-health/memory-settlement-successor-plan-v1",
+  "plan_id":"skill-runtime-health-memory-settlement-review-20260828-01",
+  "plan_digest":"sha256:7a9c57243beddce6eb513a8c4d477ff47779782cc885beada24dfd6c87ab676f",
+  "state":"WAITING_REVIEW_APPROVAL",
+  "mutation_authority":false,
+  "action_class":"A1",
+  "bound_fresh_evidence":{
+    "fresh_plan_sha256":"sha256:1b6da4da48a8ea6a9075ff9efc05818b4a3460c1d17d452c3db3cdb87883dfca",
+    "pre_fresh_snapshot_sha256":"sha256:6b2a2521cfd395fa463b68776b32360859fef1f9cf17f7e9aefe5548717d9291",
+    "fresh_probe_sha256":"sha256:8c19e58b2e335f227f7f520a3205705a4b3d4b79d0f668cb7841fcf824707c80",
+    "post_snapshot_run1_sha256":"sha256:18b961299e5661d075a71c25d937917025d258fbe9f40ad867fcc60401b1bb22",
+    "post_snapshot_run2_sha256":"sha256:18b961299e5661d075a71c25d937917025d258fbe9f40ad867fcc60401b1bb22",
+    "original_settlement_sha256":"sha256:ef5eee631d3d3764bd586e940501710895dcf26314d07488f0c73409c520cc53",
+    "canonical_settlement_candidate_sha256":"sha256:bd3a96d20a2c1467436e4e49927fcf5f2b57b39a3509c3bd9cf1f301767e4b57",
+    "host_plan_verification_sha256":"sha256:e9f790150e8a540b0bfd43b27d5d43052ea5498a791e52654fe5748113be4fb9",
+    "live_receipt_sha256":"sha256:88008f2df11e8bf4c21f551fd79bdaf37e584046e3fe9f5e73f84ee742e702d4",
+    "exact10_parity":true
+  },
+  "settlement":{"portable_memory_digest":"sha256:9b2aa2fe4849578147b4092c73328974c9a99687851663c03013a7b16879f6c7","live_memory_digest":"sha256:18431cd581282a9b3d8fdaf4f1eb82481e9d446a5390282b0b309462b2871519","difference_count":73,"host_side_effect_observed":false,"agent_runtime_mutation":false,"settlement_status":"drift","successor_required":true,"current_ready":false},
+  "evidence_finding":{"original_packet_canonical_valid":false,"reason":"original POST-FRESH-SETTLEMENT has extra reporting fields and lacks canonical before/after/audit_evidence_refs","canonical_candidate_validated":true,"original_history_rewritten":false},
+  "difference_inventory":{"path":"MEMORY-DIFFERENCE-INVENTORY.json","sha256":"sha256:1d6d27f310efae7e080b07e260f74ac57fdc3f0eb82fe8f68dd9fb9bdc47e0e3","review_set_digest":"sha256:44c1b9c8a0987d8c3deb55da025cbe60ae3e022ead5d8be2f89e5024d9a57c99","difference_count":73,"classification_counts":{"portable-only":65,"live-only":1,"content-different":7,"mode-different":0,"type-symlink-unsafe":0},"path_risk_count":4,"eligible_extension_count":73,"over_2m_count":0,"portable_only_missing_parent_count":0,"scanned_portable":324,"scanned_live":260,"contents_exposed":false},
+  "review_template":{"path":"REVIEW-SELECTION-TEMPLATE.json","sha256":"sha256:db17aff930d760c1846d3547fb6d57cd96b76bfa0ae2d09409df8dac431094e6","rows":73},
+  "review_slices":[
+    {"id":"R1-PATH-PRIVACY","count":4,"scope":"path-risk rows","action":"manual or bounded secret/privacy review; no raw content in evidence","result_required":"content_class,durable,non_secret and evidence refs"},
+    {"id":"R2-LIVE-ONLY","count":1,"scope":"unique Live memory","action":"preserve Live; decide whether to compile a Portable-owned candidate","portable_write":"separate future A1/A3 candidate transaction only"},
+    {"id":"R3-CONTENT-CONFLICTS","count":7,"scope":"same-path different hashes","action":"manual freshness/supersession/authority review; do not overwrite either variant during review","result_required":"selected Portable-owned canonical candidate or explicit preserve/noop"},
+    {"id":"R4-PORTABLE-ONLY","count":65,"scope":"Portable canonical entries absent on Live","action":"review durability/non-secret class and secret scan before any mirror plan","future_write":"separate exact A2 Portable-to-Live plan"}
+  ],
+  "tooling_assessment":{"tool":"durable_memory_union.py","sha256":"sha256:1d13a22c1c3ac5c3acb7894892df3052a0caa98654649f579ea55e55138cf652","canonical_owner":"ceo-runtime-asset-governance","review_live_only":"A1 no-write intake review, but same-path conflicts require prior adjudication","mirror_portable_to_live":"safe no-delete A2 overlay after complete reviewed allowlist and exact plan","live_to_portable":"forbidden; Live-only requires compiled Portable candidate","target_parents":"all 65 current Portable-only Live target parents exist","ready_for_apply":false,"blocker":"complete reviewed allowlist/content classes/privacy/freshness/supersession decisions do not yet exist","future_platform_permission":"required independently for any A2 Live write"},
+  "binding":{"review_set_digest":"sha256:44c1b9c8a0987d8c3deb55da025cbe60ae3e022ead5d8be2f89e5024d9a57c99","mutation_target_binding_digest":null,"reason":"content and preservation decisions are not sufficiently evidenced"},
+  "current_gate":"blocked until a later canonical settlement validates parity with successor_required=false",
+  "strict_exclusions":["memory writes","durable-memory union apply","Current","Cleaner","delete","cleanup","provider","background","Live-to-Portable copy"]
+}

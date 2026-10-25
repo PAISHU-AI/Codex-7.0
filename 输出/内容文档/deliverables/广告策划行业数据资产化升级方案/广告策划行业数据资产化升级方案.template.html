@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="PAISHU">
+  <meta name="description" content="广告策划行业数据资产化升级方案：90天完成诊断、Agent、知识库、AI流程助手、视觉资产、广告短剧化、AI 3D、分发与复盘闭环。">
+  <title>广告策划行业数据资产化升级方案</title>
+  <style>
+__SOURCE_STYLE__
+  .cover-title .lock-line { font-size: 35pt; }
+  .cover-title .main-line { font-size: 42pt; white-space: nowrap; }
+  .value-chip { font-size: 19pt; line-height: 1; text-align: center; }
+  .micro-outcome {
+    margin-top: 2.5mm;
+    padding-top: 2.2mm;
+    border-top: 1px solid rgba(255,255,255,.11);
+    color: rgba(255,255,255,.66);
+    font-size: 6.8pt;
+    line-height: 1.32;
+    display: grid;
+    gap: .8mm;
+  }
+  .micro-outcome b { color: #fff; font-weight: 850; }
+  .micro-outcome .micro-metric { color: #a8e7ff; }
+  .module.dense { min-height: 49mm; padding: 4.7mm; }
+  .module.dense h3 { font-size: 12.4pt; }
+  .module.dense .body { font-size: 8.6pt; line-height: 1.46; }
+  .module.dense .id { font-size: 16.5pt; }
+  .module.dense .micro-outcome { font-size: 6.35pt; }
+  .knowledge-grid .kb { min-height: 34mm; padding: 3.6mm; }
+  .knowledge-grid .kb b { font-size: 9.7pt; }
+  .knowledge-grid .kb p { font-size: 7.45pt; line-height: 1.35; }
+  .knowledge-grid .kb .micro-outcome { margin-top: 1.5mm; padding-top: 1.3mm; font-size: 5.95pt; line-height: 1.22; }
+  .asset-overview.tight { gap: 4mm; margin-top: 7mm; }
+  .asset-overview.tight .asset-card { min-height: 71mm; }
+  .asset-overview.tight .asset-card img {
+    height: 43mm;
+    object-fit: contain;
+    object-position: center center;
+    box-sizing: border-box;
+    padding: .8mm;
+    background:
+      radial-gradient(48mm 28mm at 50% 45%, rgba(39, 169, 255, .10), transparent 70%),
+      #050607;
+  }
+  .asset-overview.tight .asset-card .txt { padding: 3mm 3.5mm; }
+  .asset-overview.tight .asset-card p { font-size: 7.4pt; line-height: 1.32; }
+  .asset-overview.tight .micro-outcome { margin-top: 1.5mm; padding-top: 1.3mm; font-size: 6pt; }
+  .asset-display.tight {
+    grid-template-columns: 1fr;
+    gap: 3.5mm;
+    margin-top: 6mm;
+    align-items: start;
+  }
+  .asset-display.tight .asset-image {
+    width: 166mm;
+    height: 104mm;
+    justify-self: center;
+  }
+  .asset-display.tight .asset-image::before {
+    content: "";
+    position: absolute;
+    inset: 1.7mm;
+    z-index: 1;
+    border: 1px solid rgba(48,168,255,.22);
+    border-radius: 6px;
+    pointer-events: none;
+    box-shadow: inset 0 0 28px rgba(48,168,255,.10);
+  }
+  .asset-display.tight .asset-image::after {
+    content: "";
+    position: absolute;
+    left: 5mm;
+    right: 5mm;
+    bottom: 3.3mm;
+    z-index: 1;
+    height: 1.2mm;
+    border-radius: 999px;
+    background: repeating-linear-gradient(90deg, rgba(48,168,255,.68) 0 8px, transparent 8px 15px);
+    opacity: .58;
+    pointer-events: none;
+  }
+  .asset-display.tight .asset-image img {
+    object-fit: contain;
+    object-position: center center;
+    box-sizing: border-box;
+    padding: .9mm;
+    background:
+      radial-gradient(70mm 44mm at 50% 44%, rgba(39, 169, 255, .10), transparent 72%),
+      repeating-linear-gradient(0deg, rgba(48,168,255,.045) 0 1px, transparent 1px 8px),
+      #050607;
+  }
+  .asset-display.tight .asset-copy {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3mm;
+    align-items: stretch;
+  }
+  .asset-display.tight .asset-kicker {
+    grid-column: 1 / -1;
+    padding: 2mm 3mm;
+    font-size: 6.9pt;
+  }
+  .asset-display.tight .note { padding: 2.6mm 2.8mm; }
+  .asset-display.tight .note b { font-size: 8.45pt; }
+  .asset-display.tight .note p { margin-top: .9mm; font-size: 6.65pt; line-height: 1.25; }
+  .asset-display.tight .micro-outcome { margin-top: .9mm; padding-top: .85mm; font-size: 5.1pt; line-height: 1.12; }
+  .asset-display.tight + .result-card.dense-result { margin-top: 3.4mm; }
+  .split-workbench.dense { margin-top: 8mm; grid-template-columns: 1fr 64mm; gap: 5mm; }
+  .split-workbench.dense .screen { padding: 6mm; min-height: 106mm; }
+  .split-workbench.dense .tabs { margin-bottom: 4mm; }
+  .split-workbench.dense .prompt-box { margin-top: 3mm; padding: 4mm 0; }
+  .split-workbench.dense .prompt { font-size: 9.4pt; line-height: 1.5; }
+  .split-workbench.dense .grid-3 { gap: 3mm; margin-top: 5mm; }
+  .split-workbench.dense .module { min-height: 53mm; padding: 3.5mm; }
+  .split-workbench.dense .module h3 { font-size: 10.2pt; }
+  .split-workbench.dense .module .body { font-size: 7.4pt; line-height: 1.3; }
+  .split-workbench.dense .micro-outcome { font-size: 5.7pt; line-height: 1.18; }
+  .split-workbench.dense .asset-copy { gap: 2.8mm; }
+  .split-workbench.dense .note { padding: 3.1mm; }
+  .split-workbench.dense .note b { font-size: 9.4pt; }
+  .split-workbench.dense .note p { font-size: 7.2pt; line-height: 1.3; }
+  .split-workbench.dense .note .micro-outcome { font-size: 5.7pt; }
+  .table-like.compact .cell { padding: 3.3mm; font-size: 8pt; line-height: 1.35; }
+  .table-like.compact .row { grid-template-columns: 29mm 42mm 1fr; }
+  .table-like.compact .micro-inline { color: #a8e7ff; font-size: 6.6pt; }
+  .pipeline .pipe-node span { font-size: 7.2pt; }
+  .pipe-metric { color: #a8e7ff !important; font-size: 6.2pt !important; }
+  .result-card.dense-result { margin-top: 4.5mm; }
+  .result-card.dense-result .result-policy { font-size: 6.65pt; line-height: 1.26; }
+  .result-card.dense-result .result-function { font-size: 7.3pt; }
+  .result-card.dense-result .result-cell p { font-size: 7.25pt; line-height: 1.28; }
+  .loop.compact-loop { margin-top: 7mm; height: 112mm; }
+  .loop.compact-loop .loop-tag { width: 48mm; min-height: 31mm; font-size: 7.1pt; line-height: 1.3; }
+  .loop.compact-loop .loop-ring { width: 94mm; height: 94mm; }
+  .loop.compact-loop .loop-ring strong { font-size: 22pt; }
+  .loop.compact-loop .loop-ring span { max-width: 70mm; font-size: 8.2pt; line-height: 1.45; }
+  .cover .foot { display: flex; }
+  .cover-top-image {
+    position: relative;
+    z-index: 2;
+    margin-top: 20mm;
+    height: 82mm;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    background: #050607;
+    box-shadow: 0 28px 78px rgba(0,0,0,.48);
+  }
+  .cover-top-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    display: block;
+    filter: saturate(1.05) contrast(1.08) brightness(.84);
+  }
+  .cover-top-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(7,7,8,.04) 0%, rgba(7,7,8,.22) 58%, rgba(7,7,8,.78) 100%),
+      linear-gradient(90deg, rgba(7,7,8,.70) 0%, rgba(7,7,8,.08) 42%, rgba(7,7,8,.30) 100%);
+  }
+  .cover .hero-card {
+    margin-top: -16mm;
+    min-height: 94mm;
+    padding: 13mm 13mm 10mm;
+    justify-content: flex-start;
+    background:
+      linear-gradient(180deg, rgba(16,16,18,.96), rgba(8,8,10,.88)),
+      radial-gradient(62mm 40mm at 80% 20%, rgba(48,168,255,.15), transparent 65%);
+    backdrop-filter: blur(8px);
+  }
+  .cover .badge-row { margin-bottom: 6mm; }
+  .cover .lead { margin-top: 6mm; max-width: 148mm; font-size: 12.4pt; line-height: 1.5; }
+  .cover .value-chip { bottom: 56mm; }
+  .cover .bottom-mods { bottom: 21mm; gap: 3.7mm; }
+  .cover .mini-card { min-height: 27mm; padding: 7px 8px; }
+  .cover .mini-card b { font-size: 10.8pt; }
+  .cover .mini-card span { font-size: 6.85pt; line-height: 1.34; }
+  .paishu-edit-toolbar {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid rgba(48,168,255,.42);
+    border-radius: 999px;
+    background:
+      linear-gradient(145deg, rgba(11,18,27,.92), rgba(6,7,8,.86)),
+      rgba(6,7,8,.88);
+    color: rgba(255,255,255,.86);
+    box-shadow: 0 18px 54px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .paishu-edit-toolbar button {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    background: rgba(255,255,255,.07);
+    color: rgba(255,255,255,.88);
+    padding: 8px 10px;
+    font: inherit;
+    font-weight: 800;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+  .paishu-edit-toolbar button:hover {
+    border-color: rgba(48,168,255,.72);
+    color: #fff;
+    background: rgba(48,168,255,.16);
+  }
+  .paishu-edit-toolbar button[aria-pressed="true"] {
+    border-color: rgba(48,168,255,.95);
+    background: rgba(48,168,255,.24);
+    color: #dff6ff;
+    box-shadow: 0 0 18px rgba(48,168,255,.22);
+  }
+  .paishu-edit-status {
+    min-width: 54px;
+    color: rgba(168,231,255,.88);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  body.paishu-edit-mode [data-paishu-editable="true"] {
+    outline: 1px dashed rgba(48,168,255,.34);
+    outline-offset: 2px;
+    border-radius: 3px;
+    cursor: text;
+  }
+  body.paishu-edit-mode [data-paishu-editable="true"]:hover,
+  body.paishu-edit-mode [data-paishu-editable="true"]:focus {
+    outline-color: rgba(48,168,255,.94);
+    background: rgba(48,168,255,.10);
+    box-shadow: 0 0 0 3px rgba(48,168,255,.08);
+  }
+  body.paishu-edit-mode [data-paishu-editable="true"]:focus {
+    caret-color: #30a8ff;
+  }
+  @media print {
+    .paishu-edit-toolbar { display: none !important; }
+    [data-paishu-editable="true"] {
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+  }
+  </style>
+</head>
+<body data-paishu-editable-version="20260807-editable">
+<div class="paishu-edit-toolbar" role="region" aria-label="PAISHU HTML 文字编辑工具">
+  <button type="button" id="paishuEditToggle" aria-pressed="false">编辑模式</button>
+  <button type="button" id="paishuEditSave">保存</button>
+  <button type="button" id="paishuEditExport">导出HTML</button>
+  <span class="paishu-edit-status" id="paishuEditStatus">未编辑</span>
+</div>
+<main class="doc">
+
+<section class="page cover">
+  <div class="nav"><div class="brand"><span class="brand-mark">AD</span><span>PAISHU ADVERTISING ASSET WORKBENCH</span></div><div class="nav-tabs"><span>90天</span><span>资产化</span><span>增长闭环</span></div></div>
+  <div class="cover-top-image"><img src="__IMG_COVER_TOP__" alt="广告策划工作台封面顶部图"></div>
+  <div class="hero-card">
+    <div class="badge-row"><span class="badge">90天一次性交付</span><span class="badge">7天现场 + 83天线上</span><span class="badge">广告策划资产引擎</span></div>
+    <h1 class="cover-title"><span class="lock-line">广告策划行业</span><span class="main-line">数据资产化升级方案</span></h1>
+    <p class="lead">一条线建设广告公司自己的方法、流程与视觉母资产；另一条线为每个客户建设独立、可交付、可持续更新的品牌与Campaign数据资产。</p>
+  </div>
+  <div class="value-chip">7+83</div>
+  <div class="bottom-mods">
+    <div class="mini-card" style="--node:var(--pink)"><b>企业Agent</b><span>让策略、创意、媒介与客户服务拥有统一判断。</span></div>
+    <div class="mini-card" style="--node:var(--yellow)"><b>知识资产库</b><span>让事实、证据、案例、方法与合规边界随时可查。</span></div>
+    <div class="mini-card" style="--node:var(--electric)"><b>AI流程助手</b><span>把Brief、提案、制作、投放和复盘变成可执行流程。</span></div>
+    <div class="mini-card" style="--node:var(--blue)"><b>视觉资产</b><span>公司品牌、创意生产、客户品牌与Campaign传播视觉分库沉淀。</span></div>
+    <div class="mini-card" style="--node:var(--red)"><b>内容与增长</b><span>广告短剧化、3D延展、分发测试与知识回写闭环。</span></div>
+  </div>
+  <div class="foot"><span>ADVERTISING PLANNING × DATA ASSETIZATION</span><span>PAISHU · 01</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">DR</span><span>WHY ASSETIZATION</span></div><div class="nav-tabs"><span>提案</span><span>经验</span><span>数据</span></div></div>
+  <div class="layer section-title"><div class="num">引</div><div><h2>从一次性提案到连续资产</h2><p class="lead">广告策划真正流失的，不只是文件，而是文件背后的判断、证据、版本关系和赢单经验。</p></div></div>
+  <div class="layer grid-3">
+    <div class="module tone-pink"><div class="id">A</div><h3>提案做完即沉底</h3><p class="body">策略、创意、媒介与案例散落在不同文件夹，下一次项目仍从空白页开始。</p><div class="micro-outcome"><span><b>功能</b> 识别高频可复用模块。</span><span><b>企业拿到</b> 提案从文件变成组件库。</span><span class="micro-metric"><b>目标</b> 高频提案模块覆盖率70%–90%。</span><span>交付成果｜基线：第0–7日｜来源：版本库｜验收：月度｜归因：直接交付。</span></div></div>
+    <div class="module tone-yellow"><div class="id">B</div><h3>经验锁在个人脑中</h3><p class="body">策略判断、客户沟通与创意取舍无法复制，新人反复问、主管反复讲。</p><div class="micro-outcome"><span><b>功能</b> 固化岗位判断与任务上下文。</span><span><b>企业拿到</b> 可调用的团队经验。</span><span class="micro-metric"><b>目标</b> 重复解释时间下降30%–50%。</span><span>运营改善｜公式：效率提升率｜来源：工时｜验收：双周｜归因：使用率共同决定。</span></div></div>
+    <div class="module tone-electric"><div class="id">C</div><h3>数据与创意断链</h3><p class="body">创意版本、媒介消耗、客户反馈与最终结果没有统一编号，复盘只能靠印象。</p><div class="micro-outcome"><span><b>功能</b> 建立版本、渠道与反馈映射。</span><span><b>企业拿到</b> 可追溯的创意决策链。</span><span class="micro-metric"><b>目标</b> 版本与数据映射率90%–100%。</span><span>交付成果｜公式：已映射版本÷抽样版本｜来源：媒介与版本账本｜验收：周度。</span></div></div>
+  </div>
+  <div class="layer panel stage-card"><div class="tabs"><span class="tab active">有角色</span><span class="tab">有冲突</span><span class="tab">有证据</span><span class="tab">有行动</span></div><div class="prompt-box"><p class="prompt">短剧化负责把品牌、产品与Campaign讲成连续故事；数据资产化负责让每一次洞察、创意、制作、分发和反馈都回到企业后台，成为下一次更快、更准的起点。</p></div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PAGE RESULT</span><span>指标类型：运营改善</span></div><div class="result-function"><b>功能：</b>统一广告策划的资产化问题定义。　<b>企业拿到：</b>从提案、经验、数据三条线进入90天建设。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>项目从“做一份方案”升级为“建设可复用经营资产”。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>高优先级问题覆盖率80%–100%，责任归属率100%。</p></div></div><div class="result-policy"><b>启动前基线：</b>第0–7日共同标定。<b>公式：</b>已确认问题数÷约定问题数。<b>来源：</b>访谈、文件与工时。<b>验收：</b>第7日。<b>前提：</b>关键岗位与资料可访问。<b>归因：</b>直接交付结果。</div></div>
+  <div class="foot"><span>短剧化是增长前台，资产化是经营后台</span><span>PAISHU · 02</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">OS</span><span>90-DAY SYSTEM MAP</span></div><div class="nav-tabs"><span>三幕</span><span>九模块</span><span>闭环</span></div></div>
+  <div class="curtain-head layer"><div class="curtain-kicker">90 DAYS · 7 ON-SITE + 83 ONLINE</div><h2 class="curtain-title">三幕九模块：起盘、建设、增长</h2><p class="curtain-sub">7天现场把业务、资产、权利与基线盘清；83天线上完成系统建设、团队训练、Campaign应用和复盘回写。</p></div>
+  <div class="layer stage-line">
+    <div class="act tone-pink"><b>第一幕｜起盘</b><span>经营诊断、客户与项目链盘点、资产与授权清单、指标基线冻结。</span><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 关键流程覆盖80%–100%。</span><span>交付成果｜第7日验收。</span></div></div>
+    <div class="act tone-yellow"><b>第二幕｜建设</b><span>Agent、知识库、AI流程助手、视觉资产与广告短剧化同步落地。</span><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 6–10条优先流程可调用。</span><span>交付成果｜第60日阶段验收。</span></div></div>
+    <div class="act tone-electric"><b>第三幕｜增长</b><span>3D延展、媒介分发、创意测试、客户反馈与知识更新形成闭环。</span><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 知识闭环率70%–90%。</span><span>共同经营目标｜第90日验收。</span></div></div>
+  </div>
+  <div class="layer pipeline">
+    <div class="pipe-node tone-pink"><b>00</b><span>诊断</span><span class="pipe-metric">覆盖80%–100%</span></div>
+    <div class="pipe-node tone-yellow"><b>01</b><span>Agent</span><span class="pipe-metric">5–8个优先角色</span></div>
+    <div class="pipe-node tone-electric"><b>02</b><span>知识库</span><span class="pipe-metric">覆盖70%–90%</span></div>
+    <div class="pipe-node tone-blue"><b>03</b><span>流程助手</span><span class="pipe-metric">6–10条流程</span></div>
+    <div class="pipe-node tone-pink"><b>04</b><span>视觉资产</span><span class="pipe-metric">完成80%–100%</span></div>
+    <div class="pipe-node tone-yellow"><b>05</b><span>广告短剧</span><span class="pipe-metric">4–8套模板</span></div>
+    <div class="pipe-node tone-electric"><b>06</b><span>AI 3D</span><span class="pipe-metric">4–10个应用位</span></div>
+    <div class="pipe-node tone-blue"><b>07</b><span>分发增长</span><span class="pipe-metric">追踪80%–95%</span></div>
+    <div class="pipe-node tone-red"><b>08</b><span>复盘回写</span><span class="pipe-metric">闭环70%–90%</span></div>
+  </div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>90-DAY RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>把九个模块绑定到统一周期与验收节点。　<b>企业拿到：</b>一张可执行、可复核、可交接的建设地图。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>从散点工具采购转为同一业务链上的资产系统。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>九模块责任人、里程碑与验收口径定义率100%。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日。<b>公式：</b>已定义项÷约定项。<b>来源：</b>项目计划与验收表。<b>验收：</b>第7/30/60/90日。<b>前提：</b>企业指定项目负责人。<b>归因：</b>交付质量与团队执行共同决定。</div></div>
+  <div class="foot"><span>一次性交付系统，不做无限期外包</span><span>PAISHU · 03</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">00</span><span>BUSINESS DIAGNOSIS</span></div><div class="nav-tabs"><span>诊断</span><span>盘点</span><span>冻结</span></div></div>
+  <div class="layer section-title"><div class="num">00</div><div><h2>广告策划企业诊断与90天建设方案</h2><p class="lead">先把业务模式、项目链、资产权利、数据口径和真正影响利润的断点看清，再决定建设优先级。</p></div></div>
+  <div class="layer grid-3">
+    <div class="module tone-pink"><div class="id">A</div><h3>经营与项目链诊断</h3><p class="body">梳理获客、Brief、策略、创意、制作、媒介、交付、回款与续约链路。</p><div class="micro-outcome"><span><b>功能</b> 找出交接、返工与利润泄漏点。</span><span><b>企业拿到</b> 问题地图与责任人。</span><span class="micro-metric"><b>目标</b> 高优先级问题责任归属率100%。</span><span>交付成果｜来源：访谈/工时/项目记录｜第7日验收。</span></div></div>
+    <div class="module tone-yellow"><div class="id">B</div><h3>资产与权利盘点</h3><p class="body">盘清公司自有资产、客户既有资产、Campaign共创成果与第三方授权素材。</p><div class="micro-outcome"><span><b>功能</b> 区分归属、可用、受限、缺失与过期资产。</span><span><b>企业拿到</b> 双层资产目录与权利台账。</span><span class="micro-metric"><b>目标</b> 约定资产清单完成率80%–100%，权属字段100%。</span><span>交付成果｜公式：已盘点÷约定资产｜来源：文件、合同与授权记录。</span></div></div>
+    <div class="module tone-electric"><div class="id">C</div><h3>建设与验收冻结</h3><p class="body">按业务价值、频次、风险与数据可得性确定Agent、知识、流程和视觉优先级。</p><div class="micro-outcome"><span><b>功能</b> 锁定任务、责任人、里程碑与口径。</span><span><b>企业拿到</b> 可执行90天计划。</span><span class="micro-metric"><b>目标</b> 里程碑与验收项定义率100%。</span><span>交付成果｜来源：项目计划｜第7日验收｜归因：直接交付。</span></div></div>
+  </div>
+  <div class="layer panel stage-card"><div class="tabs"><span class="tab active">业务输入</span><span class="tab">资料输入</span><span class="tab">权利输入</span><span class="tab">数据输入</span></div><div class="prompt-box"><p class="prompt">建议最小输入包：近12个月代表性项目、团队岗位与工时、三类典型提案、创意与制作版本、媒介与客户反馈、合同授权与禁用主张。缺失项进入风险清单，不用猜测填满。</p></div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 00 RESULT</span><span>指标类型：交付成果</span></div><div class="result-function"><b>功能：</b>建立统一事实底座。　<b>企业拿到：</b>诊断报告、资产台账、风险清单与90天冻结计划。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>知道先改什么、谁负责、凭什么验收。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>关键流程与资产覆盖率80%–100%，责任归属率100%。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日。<b>公式：</b>合格已确认项÷约定高优先级项。<b>来源：</b>访谈、文件、工时、授权。<b>验收：</b>第7日。<b>前提：</b>资料真实性与岗位参与。<b>归因：</b>直接交付结果。</div></div>
+  <div class="foot"><span>先诊断，再建设；先口径，再增长</span><span>PAISHU · 04</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">01</span><span>AGENCY AGENT MATRIX</span></div><div class="nav-tabs"><span>策略</span><span>创意</span><span>媒介</span></div></div>
+  <div class="layer section-title"><div class="num">01</div><div><h2>广告公司与客户项目双层Agent矩阵</h2><p class="lead">公司方法Agent沉淀组织能力；客户项目Agent绑定独立品牌、产品、消费者、Campaign和视觉资产，禁止跨客户调用。</p></div></div>
+  <div class="layer grid-3">
+    <div class="module dense tone-pink"><div class="id">STR</div><h3>品牌策略Agent</h3><p class="body">统一定位、价值主张、策略条件与品牌边界。</p><div class="micro-outcome"><span><b>企业拿到</b> 策略检查器。</span><span class="micro-metric"><b>目标</b> 检查耗时下降30%–50%。</span><span>运营改善｜公式：效率提升率｜来源：工时｜月度验收。</span></div></div>
+    <div class="module dense tone-yellow"><div class="id">INS</div><h3>市场洞察Agent</h3><p class="body">把研究事实转为有来源、有时间、有边界的洞察。</p><div class="micro-outcome"><span><b>企业拿到</b> 可追溯洞察卡。</span><span class="micro-metric"><b>目标</b> 准备耗时下降30%–50%，追溯率≥90%。</span><span>运营改善｜来源：研究库/引用记录｜月度验收。</span></div></div>
+    <div class="module dense tone-electric"><div class="id">CRT</div><h3>创意策略Agent</h3><p class="body">把Brief转为创意命题、概念方向与评审标准。</p><div class="micro-outcome"><span><b>企业拿到</b> 首轮概念结构。</span><span class="micro-metric"><b>目标</b> 概念准备耗时下降25%–45%。</span><span>运营改善｜来源：Brief/评审版本｜双周验收。</span></div></div>
+    <div class="module dense tone-blue"><div class="id">MED</div><h3>媒介策略Agent</h3><p class="body">检查渠道、预算、节奏、指标与追踪字段。</p><div class="micro-outcome"><span><b>企业拿到</b> 媒介方案检查器。</span><span class="micro-metric"><b>目标</b> 检查耗时下降30%–50%，字段完整率≥95%。</span><span>交付+运营｜来源：媒介计划｜月度验收。</span></div></div>
+    <div class="module dense tone-red"><div class="id">PRD</div><h3>内容制作Agent</h3><p class="body">固化脚本、设计、拍摄、审校与交付标准。</p><div class="micro-outcome"><span><b>企业拿到</b> 完整制作交接包。</span><span class="micro-metric"><b>目标</b> 交接完整率≥90%，返工下降20%–40%。</span><span>运营改善｜来源：制作单/版本记录｜月度验收。</span></div></div>
+    <div class="module dense tone-electric"><div class="id">PIT</div><h3>客户提案Agent</h3><p class="body">复用策略、案例、证据、结构与表达模块。</p><div class="micro-outcome"><span><b>企业拿到</b> 可组装提案骨架。</span><span class="micro-metric"><b>目标</b> 组装耗时下降30%–50%，事实追溯率≥90%。</span><span>运营改善｜来源：提案版本/证据库｜项目验收。</span></div></div>
+  </div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 01 RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>统一关键岗位判断，同时隔离客户项目上下文。　<b>企业拿到：</b>公司优先Agent、客户项目Agent模板及抽样验收集。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>公司方法可复用，客户事实、视觉与Campaign资产各自独立。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>5–8个公司优先Agent，客户项目绑定率100%，跨客户调用0次。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日同类任务。<b>公式：</b>通过任务÷抽样任务；正确绑定项目÷抽样调用。<b>来源：</b>任务、工时、版本与访问日志。<b>验收：</b>双周/月度。<b>前提：</b>一客一上下文。<b>归因：</b>交付质量与团队使用共同决定。</div></div>
+  <div class="foot"><span>Agent不是聊天头像，而是岗位能力接口</span><span>PAISHU · 05</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">02</span><span>ADVERTISING KNOWLEDGE BASE</span></div><div class="nav-tabs"><span>事实</span><span>方法</span><span>证据</span></div></div>
+  <div class="layer section-title"><div class="num">02</div><div><h2>广告公司与客户双层知识资产库</h2><p class="lead">公司方法、SOP与脱敏经验进入公司库；品牌事实、产品、消费者、视觉和Campaign资料进入每个客户的独立知识库。</p></div></div>
+  <div class="layer knowledge-grid">
+    <div class="kb"><b>客户与品牌事实库</b><p>功能：统一主体、产品、定位与确认事实。</p><div class="micro-outcome"><span class="micro-metric">结果：关键事实追溯率100%，覆盖80%–95%。</span><span>交付成果｜来源：客户确认资料｜项目验收。</span></div></div>
+    <div class="kb"><b>市场研究库</b><p>功能：保存来源、时间、方法与适用边界。</p><div class="micro-outcome"><span class="micro-metric">结果：研究元数据完整率≥90%。</span><span>交付成果｜来源：研究索引｜月度验收。</span></div></div>
+    <div class="kb"><b>消费者洞察库</b><p>功能：把问题、动机、场景与证据结构化。</p><div class="micro-outcome"><span class="micro-metric">结果：洞察卡覆盖70%–90%，复用50%–70%。</span><span>运营改善｜来源：洞察调用记录。</span></div></div>
+    <div class="kb"><b>品牌策略库</b><p>功能：固定定位、架构、主张与表达规则。</p><div class="micro-outcome"><span class="micro-metric">结果：已确认规则覆盖80%–100%。</span><span>交付成果｜来源：策略确认稿。</span></div></div>
+    <div class="kb"><b>创意策略与案例库</b><p>功能：索引命题、概念、结构、案例与适用条件。</p><div class="micro-outcome"><span class="micro-metric">结果：约定方法与案例索引80%–100%。</span><span>交付成果｜来源：提案/案例版本。</span></div></div>
+    <div class="kb"><b>媒介与投放库</b><p>功能：统一渠道、预算、指标、版本与复盘字段。</p><div class="micro-outcome"><span class="micro-metric">结果：关键字段完整率≥90%。</span><span>交付成果｜来源：媒介计划与平台导出。</span></div></div>
+    <div class="kb"><b>内容制作规范库</b><p>功能：固化脚本、设计、拍摄、审校和交付标准。</p><div class="micro-outcome"><span class="micro-metric">结果：高优先级规范覆盖80%–100%。</span><span>交付成果｜来源：制作SOP。</span></div></div>
+    <div class="kb"><b>客户提案资产库</b><p>功能：沉淀可复用页面、证据、话术和交付结构。</p><div class="micro-outcome"><span class="micro-metric">结果：高频模块覆盖70%–90%。</span><span>运营改善｜来源：版本调用日志。</span></div></div>
+    <div class="kb"><b>证据、权利与复盘库</b><p>功能：绑定主张来源、授权范围、项目结论与下一步。</p><div class="micro-outcome"><span class="micro-metric">结果：对外主张追溯率100%，知识闭环70%–90%。</span><span>风险控制｜来源：授权/复盘记录。</span></div></div>
+  </div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 02 RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>建立公司方法库与每客独立知识库。　<b>企业拿到：</b>九类知识域、客户过滤、来源、权利与更新责任。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>公司方法可复用，客户事实和视觉资产不串库，团队回答有出处。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>高优先级知识覆盖70%–90%，检索时间下降40%–70%，跨客结果0条。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日检索抽样。<b>公式：</b>效率提升率、来源可追溯率与跨客结果计数。<b>来源：</b>索引、检索、访问与抽样核验。<b>验收：</b>月度。<b>前提：</b>先按客户和项目过滤。<b>归因：</b>知识数量不等于质量。</div></div>
+  <div class="foot"><span>可查、可引、可用、可更新，才叫知识资产</span><span>PAISHU · 06</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">03</span><span>AI PROCESS ASSISTANTS</span></div><div class="nav-tabs"><span>Brief</span><span>提案</span><span>复盘</span></div></div>
+  <div class="layer section-title"><div class="num">03</div><div><h2>广告策划双层AI流程助手</h2><p class="lead">公司内部SOP负责复用方法；客户项目SOP负责资料接入、独立建库、视觉生产、版本审批、完整交付与结项回写。</p></div></div>
+  <div class="layer grid-3">
+    <div class="module dense tone-pink"><div class="id">01</div><h3>Brief拆解助手</h3><p class="body">识别目标、受众、任务、证据、禁用主张、渠道与行动。</p><div class="micro-outcome"><span><b>企业拿到</b> 标准化Brief卡。</span><span class="micro-metric"><b>目标</b> 拆解耗时下降30%–50%，必填完整率≥90%。</span><span>运营改善｜来源：Brief与工时｜项目验收。</span></div></div>
+    <div class="module dense tone-yellow"><div class="id">02</div><h3>研究与洞察助手</h3><p class="body">汇总资料并保留来源、时间、证据等级和适用边界。</p><div class="micro-outcome"><span><b>企业拿到</b> 可追溯洞察包。</span><span class="micro-metric"><b>目标</b> 汇总耗时下降30%–50%，追溯率≥90%。</span><span>运营改善｜来源：研究库/引用记录。</span></div></div>
+    <div class="module dense tone-electric"><div class="id">03</div><h3>策略与概念助手</h3><p class="body">生成策略条件、创意命题、概念方向与评审问题。</p><div class="micro-outcome"><span><b>企业拿到</b> 首轮策略与概念骨架。</span><span class="micro-metric"><b>目标</b> 准备耗时下降25%–45%，返工下降15%–30%。</span><span>运营改善｜来源：版本与评审记录。</span></div></div>
+    <div class="module dense tone-blue"><div class="id">04</div><h3>媒介规划助手</h3><p class="body">组织渠道、预算、节奏、指标、追踪与风险字段。</p><div class="micro-outcome"><span><b>企业拿到</b> 可检查媒介计划。</span><span class="micro-metric"><b>目标</b> 组装耗时下降30%–50%，字段完整率≥95%。</span><span>交付+运营｜来源：媒介计划。</span></div></div>
+    <div class="module dense tone-red"><div class="id">05</div><h3>制作与提案助手</h3><p class="body">生成制作交接结构、提案模块、版本说明与证据提示。</p><div class="micro-outcome"><span><b>企业拿到</b> 可交接制作包与可组装提案。</span><span class="micro-metric"><b>目标</b> 提案耗时下降30%–50%，返工下降20%–40%。</span><span>运营改善｜来源：工时/版本/制作单。</span></div></div>
+    <div class="module dense tone-electric"><div class="id">06</div><h3>复盘与更新助手</h3><p class="body">区分观测数据、可能原因、验证动作与知识写回。</p><div class="micro-outcome"><span><b>企业拿到</b> 结构化复盘与更新任务。</span><span class="micro-metric"><b>目标</b> 报告耗时下降30%–50%，闭环率70%–90%。</span><span>运营改善｜来源：复盘与知识日志。</span></div></div>
+  </div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 03 RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>把高频SOP变成可执行技能链。　<b>企业拿到：</b>6–10条优先流程、输入模板、输出模板与验收集。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>流程不再只在文档里，而能被团队按统一口径反复执行。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>6–10条流程可调用，抽样任务通过率80%–90%。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日同类任务。<b>公式：</b>通过任务÷抽样任务；效率提升率。<b>来源：</b>任务、工时、版本、审校。<b>验收：</b>双周/月度。<b>前提：</b>流程被真实使用。<b>归因：</b>配置完成不等于业务达成。</div></div>
+  <div class="foot"><span>AI负责提速与校验，人负责洞察与取舍</span><span>PAISHU · 07</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">04</span><span>DUAL VISUAL ASSET SYSTEM</span></div><div class="nav-tabs"><span>公司母资产</span><span>客户母资产</span><span>Campaign</span></div></div>
+  <div class="layer section-title"><div class="num">04</div><div><h2>广告公司与客户双层视觉资产体系</h2><p class="lead">广告公司先建立自己的品牌与创意生产母资产，再为每个客户建立独立的品牌视觉母资产与Campaign传播资产。</p></div></div>
+  <div class="layer asset-overview tight">
+    <div class="asset-card"><img src="__IMG_AGENCY_BRAND__" alt="广告公司品牌与专业形象视觉资产库"><div class="txt"><b>广告公司品牌与专业形象资产</b><p>团队、空间、服务、案例、提案、社媒与招聘的长期统一视觉。</p><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 高优先级公司视觉覆盖70%–90%，复用率50%–80%。</span><span>公司自有资产｜来源：公司资产库｜月度验收。</span></div></div></div>
+    <div class="asset-card"><img src="__IMG_AGENCY_FACTORY__" alt="广告公司创意生产视觉母资产库"><div class="txt"><b>广告公司创意生产视觉母资产</b><p>风格、镜头、分镜、灯光、人物、场景、道具、3D与多比例组件。</p><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 8–16类视觉母资产，准备周期下降30%–50%。</span><span>公司自有资产｜来源：调用与工时记录。</span></div></div></div>
+    <div class="asset-card"><img src="__IMG_CLIENT_BRAND__" alt="客户品牌视觉母资产库"><div class="txt"><b>客户品牌视觉母资产</b><p>品牌识别、产品/服务、人物/IP、空间、场景、符号、材质与3D模型。</p><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 约定客户母资产完成80%–100%，权利字段100%。</span><span>客户专属资产｜来源：客户资料与验收单。</span></div></div></div>
+    <div class="asset-card"><img src="__IMG_CLIENT_CAMPAIGN__" alt="客户Campaign多渠道传播视觉资产库"><div class="txt"><b>客户Campaign传播视觉资产</b><p>KV、短剧人物/场景/道具、多比例物料、渠道版本与A/B创意。</p><div class="micro-outcome"><span class="micro-metric"><b>目标</b> 渠道适配覆盖90%–100%，跨客户误用0次。</span><span>客户项目资产｜来源：版本与权限日志。</span></div></div></div>
+  </div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 04 RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>区分公司可复用母资产与客户专属视觉资产。　<b>企业拿到：</b>四类视觉资产目录、权属标签、调用规则、交付规则与QA标准。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>公司有自己的视觉生产底座；客户获得可持续使用的品牌与Campaign视觉资产。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>高优先级视觉覆盖80%–100%，资产权属与使用边界完整率100%。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日盘点。<b>公式：</b>合格已确认资产÷约定资产。<b>来源：</b>资产、合同、版本与QA记录。<b>验收：</b>第30/60/90日。<b>前提：</b>一客一库、使用授权明确。<b>归因：</b>公司母资产可合规复用；客户资产不得跨客户串用。</div></div>
+  <div class="foot"><span>公司母资产可复用，客户视觉资产一客一库</span><span>PAISHU · 08</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">4A</span><span>AGENCY BRAND ASSETS</span></div><div class="nav-tabs"><span>人物</span><span>空间</span><span>传播</span></div></div>
+  <div class="layer section-title"><div class="num">4A</div><div><h2>广告公司品牌与专业形象视觉资产</h2><p class="lead">先把广告公司自己做成可持续传播的品牌：谁在服务、在哪里创作、提供什么能力、如何展示案例，都有统一视觉。</p></div></div>
+  <div class="layer asset-display tight"><div class="asset-image"><img src="__IMG_AGENCY_BRAND__" alt="广告公司品牌与专业形象视觉资产库"></div><div class="asset-copy">
+    <div class="asset-kicker">广告公司自有视觉资产｜可长期复用｜不含客户专属素材</div>
+    <div class="note tone-pink"><b>人物与空间资产</b><p>创始人、核心团队、岗位角色、办公空间、摄影棚与真实工作场景统一风格。</p><div class="micro-outcome"><span><b>企业拿到</b> 人物/空间标准图库。</span><span class="micro-metric"><b>目标</b> 4–8类场景，视觉一致性≥90%。</span><span>交付成果｜来源：公司资产与QA表。</span></div></div>
+    <div class="note tone-yellow"><b>服务与案例包装资产</b><p>服务能力图、提案封面、案例结构、方法展示与客户沟通物料形成固定模板。</p><div class="micro-outcome"><span><b>企业拿到</b> 6–12类服务展示模板。</span><span class="micro-metric"><b>目标</b> 提案视觉准备时间下降30%–50%。</span><span>运营改善｜来源：提案工时/版本。</span></div></div>
+    <div class="note tone-electric"><b>公司传播资产</b><p>官网、社媒、招聘、活动、课程与公关内容共享同一视觉DNA和裁切规则。</p><div class="micro-outcome"><span><b>企业拿到</b> 多渠道公司传播组件。</span><span class="micro-metric"><b>目标</b> 高频渠道适配覆盖90%–100%。</span><span>交付成果｜来源：渠道清单。</span></div></div>
+  </div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 04A RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>建立广告公司自身的统一专业形象。　<b>企业拿到：</b>人物、空间、服务、案例与传播视觉母资产。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>公司不再一提案一套风格，对外识别稳定，对内制作更快。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>高优先级公司视觉覆盖70%–90%，复用率50%–80%。</p></div></div><div class="result-policy"><b>基线：</b>既有公司物料抽样。<b>公式：</b>被再次调用的合格资产÷合格资产。<b>来源：</b>资产库、版本与工时。<b>验收：</b>月度。<b>前提：</b>公司视觉标准冻结。<b>归因：</b>公司自有资产，客户素材不进入本库。</div></div>
+  <div class="foot"><span>先让广告公司自己拥有稳定的品牌视觉</span><span>PAISHU · 09</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">4B</span><span>AGENCY VISUAL FACTORY</span></div><div class="nav-tabs"><span>风格</span><span>镜头</span><span>组件</span></div></div>
+  <div class="layer section-title"><div class="num">4B</div><div><h2>广告公司创意生产视觉母资产</h2><p class="lead">广告公司真正能跨项目复用的，是创意生产方法与视觉组件，不是把一个客户的视觉直接搬给另一个客户。</p></div></div>
+  <div class="layer asset-display tight"><div class="asset-image"><img src="__IMG_AGENCY_FACTORY__" alt="广告公司创意生产视觉母资产库"></div><div class="asset-copy">
+    <div class="asset-kicker">风格库 × 镜头库 × 分镜模板 × 场景/道具 × 3D/动态组件</div>
+    <div class="note tone-pink"><b>风格与美术指导库</b><p>摄影、色彩、材质、构图、光影和情绪参考按适用场景分类。</p><div class="micro-outcome"><span><b>企业拿到</b> 6–12类风格基准。</span><span class="micro-metric"><b>目标</b> 首轮风格探索周期下降30%–50%。</span><span>运营改善｜来源：设计工时/评审记录。</span></div></div>
+    <div class="note tone-yellow"><b>人物、场景、道具与镜头库</b><p>标准姿态、镜头语言、灯光布景、道具类型和拍摄构图形成可组合底座。</p><div class="micro-outcome"><span><b>企业拿到</b> 8–16类生产母资产。</span><span class="micro-metric"><b>目标</b> 场景检索时间下降40%–70%。</span><span>运营改善｜来源：检索与调用日志。</span></div></div>
+    <div class="note tone-electric"><b>分镜、3D与多比例组件</b><p>Storyboard、灰模、动态关键帧与横竖方版式只提供生产结构，不携带客户识别。</p><div class="micro-outcome"><span><b>企业拿到</b> 可重组生产组件。</span><span class="micro-metric"><b>目标</b> 组件权属字段完整率100%。</span><span>公司自有资产｜来源：资产台账。</span></div></div>
+  </div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 04B RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>沉淀广告公司的视觉生产能力。　<b>企业拿到：</b>风格、镜头、分镜、场景、道具、3D和版式组件库。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>不同客户从同一生产系统起步，但输出保持各自品牌差异。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>8–16类母资产，首轮准备周期下降30%–50%。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日同类项目工时。<b>公式：</b>效率提升率与资产复用率。<b>来源：</b>工时、检索、调用与QA。<b>验收：</b>项目/月度。<b>前提：</b>只复用方法与通用组件。<b>归因：</b>客户人物、产品、空间与Campaign不得作为跨客模板。</div></div>
+  <div class="foot"><span>复用生产能力，不复用客户身份</span><span>PAISHU · 10</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">4C</span><span>CLIENT BRAND MASTER ASSETS</span></div><div class="nav-tabs"><span>识别</span><span>主体</span><span>场景</span></div></div>
+  <div class="layer section-title"><div class="num">4C</div><div><h2>客户品牌视觉母资产</h2><p class="lead">广告公司不只交一批成片，而是为每个客户建成可继续生产的品牌视觉底座，并按合同和授权完整交付。</p></div></div>
+  <div class="layer asset-display tight"><div class="asset-image"><img src="__IMG_CLIENT_BRAND__" alt="客户品牌视觉母资产库"></div><div class="asset-copy">
+    <div class="asset-kicker">一客一库｜客户色标｜独立人物/IP｜独立产品/空间｜可交付</div>
+    <div class="note tone-pink"><b>品牌识别与视觉DNA</b><p>色彩、图形、字体原则、构图、材质、光影和影像语法形成客户自己的视觉规则。</p><div class="micro-outcome"><span><b>客户拿到</b> 品牌视觉DNA与调用说明。</span><span class="micro-metric"><b>目标</b> 关键规则覆盖80%–100%。</span><span>客户专属资产｜来源：品牌资料/验收单。</span></div></div>
+    <div class="note tone-yellow"><b>产品、服务与空间资产</b><p>产品/包装、服务过程、门店/办公空间、标准角度、材质、细节和3D模型统一建库。</p><div class="micro-outcome"><span><b>客户拿到</b> 主体标准图库与3D接口。</span><span class="micro-metric"><b>目标</b> 约定主体资产完成80%–100%。</span><span>交付成果｜来源：资产清单/QA。</span></div></div>
+    <div class="note tone-electric"><b>人物/IP与核心场景资产</b><p>创始人、专家、用户角色、IP形象、使用场景和品牌道具保持一致性。</p><div class="micro-outcome"><span><b>客户拿到</b> 可持续内容生产的角色场景库。</span><span class="micro-metric"><b>目标</b> 一致性QA通过率85%–95%。</span><span>客户专属资产｜来源：角色与场景QA。</span></div></div>
+  </div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 04C RESULT</span><span>指标类型：交付成果</span></div><div class="result-function"><b>功能：</b>为每个客户建立独立品牌视觉母资产。　<b>企业拿到：</b>客户视觉DNA、主体图库、人物/IP、场景、道具、3D接口与权属台账。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>客户从收到一次性素材，升级为拥有可持续使用和扩展的视觉资产库。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>约定客户母资产完成80%–100%，权属与使用边界完整率100%。</p></div></div><div class="result-policy"><b>基线：</b>客户现有视觉资产盘点。<b>公式：</b>通过验收资产÷约定资产。<b>来源：</b>客户资料、合同、资产与QA。<b>验收：</b>阶段/项目。<b>前提：</b>客户确认与第三方授权完整。<b>归因：</b>默认建议客户专属，最终权属以有效合同和许可为准。</div></div>
+  <div class="foot"><span>不是替客户做完一批图，而是替客户建成一座视觉资产库</span><span>PAISHU · 11</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">4D</span><span>CLIENT CAMPAIGN ASSETS</span></div><div class="nav-tabs"><span>KV</span><span>短剧</span><span>多渠道</span></div></div>
+  <div class="layer section-title"><div class="num">4D</div><div><h2>客户Campaign传播视觉资产</h2><p class="lead">每个Campaign建立独立资产包：核心视觉、短剧内容、渠道版本、A/B创意与交付源文件都绑定同一客户和项目。</p></div></div>
+  <div class="layer asset-display tight"><div class="asset-image"><img src="__IMG_CLIENT_CAMPAIGN__" alt="客户Campaign多渠道传播视觉资产库"></div><div class="asset-copy">
+    <div class="asset-kicker">一个客户 × 一个Campaign × 一套视觉基准 × 多渠道版本</div>
+    <div class="note tone-pink"><b>Campaign核心视觉与内容基准</b><p>KV、主画面、视觉符号、Storyboard、内容系列和关键镜头形成统一基准。</p><div class="micro-outcome"><span><b>客户拿到</b> Campaign核心资产包。</span><span class="micro-metric"><b>目标</b> 核心资产QA通过率≥90%。</span><span>客户项目资产｜来源：版本/审批记录。</span></div></div>
+    <div class="note tone-yellow"><b>短剧人物、场景与道具资产</b><p>Campaign角色、产品、场景、服装、道具和镜头在连续内容中保持一致。</p><div class="micro-outcome"><span><b>客户拿到</b> 连续内容一致性资产。</span><span class="micro-metric"><b>目标</b> 跨集资产复用率50%–80%。</span><span>运营改善｜来源：资产调用日志。</span></div></div>
+    <div class="note tone-electric"><b>多比例渠道与A/B创意资产</b><p>横版、竖版、方形、户外、社媒、直播与落地页版本均保留源版本和适配关系。</p><div class="micro-outcome"><span><b>客户拿到</b> 全渠道版本矩阵。</span><span class="micro-metric"><b>目标</b> 渠道适配覆盖90%–100%，版本映射100%。</span><span>交付成果｜来源：版本与发布账本。</span></div></div>
+  </div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 04D RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>把单次Campaign产出沉淀为客户可继续使用的传播视觉资产。　<b>企业拿到：</b>核心视觉基准、短剧一致性资产、多渠道版本、A/B变体与可编辑源文件。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>Campaign视觉跨渠道一致，客户在项目结束后仍能查、改、复用与复盘。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>渠道适配覆盖90%–100%，未授权跨客户调用0次。</p></div></div><div class="result-policy"><b>基线：</b>历史Campaign版本盘点。<b>公式：</b>已适配渠道÷约定渠道；跨客误用事件计数。<b>来源：</b>版本、权限、发布与交付清单。<b>验收：</b>Campaign节点/结项。<b>前提：</b>一客一库、授权与源文件交付明确。<b>归因：</b>素材覆盖属于交付；传播结果由媒介、创意与品牌共同决定。</div></div>
+  <div class="foot"><span>客户Campaign资产独立建库、完整交付、禁止跨客串用</span><span>PAISHU · 12</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">05</span><span>ADVERTISING DRAMA ENGINE</span></div><div class="nav-tabs"><span>品牌</span><span>产品</span><span>Campaign</span></div></div>
+  <div class="layer section-title"><div class="num">05</div><div><h2>品牌、产品与Campaign广告短剧化</h2><p class="lead">广告公司的叙事方法模板负责生产提速；客户的品牌视觉、人物/IP、产品、场景与道具只在该客户空间内生成连续内容。</p></div></div>
+  <div class="film-strip"><div class="film-inner"></div></div>
+  <div class="layer split-workbench dense"><div class="screen"><div class="tabs"><span class="tab active">角色</span><span class="tab">冲突</span><span class="tab">证据</span><span class="tab">行动</span></div><div class="prompt-box"><p class="prompt">每一套模板都回答：谁遇到什么问题，为什么相信这个解法，看见什么证据，下一步做什么。</p></div><div class="grid-3">
+    <div class="module tone-pink"><h3>角色</h3><p class="body">品牌、策略师、使用者、客户或场景角色。</p><div class="micro-outcome"><span class="micro-metric">目标：角色定义完整率80%–90%。</span><span>交付成果｜脚本抽样验收。</span></div></div>
+    <div class="module tone-yellow"><h3>冲突</h3><p class="body">注意力、理解、信任、选择与使用阻力。</p><div class="micro-outcome"><span class="micro-metric">目标：冲突与问题映射率≥90%。</span><span>交付成果｜Brief/脚本来源。</span></div></div>
+    <div class="module tone-electric"><h3>行动</h3><p class="body">观看、咨询、试用、购买、复购或分享。</p><div class="micro-outcome"><span class="micro-metric">目标：行动定义率100%。</span><span>共同经营目标｜渠道共同归因。</span></div></div>
+  </div></div><div class="asset-copy">
+    <div class="note tone-pink"><b>品牌短剧化</b><p>品牌理念、信任证据和价值主张进入连续角色与场景。</p><div class="micro-outcome"><span class="micro-metric">目标：3–6套品牌叙事模板。</span><span>交付成果｜来源：策略库。</span></div></div>
+    <div class="note tone-electric"><b>产品与服务短剧化</b><p>产品、服务和用户问题从说明式表达转为有因果的故事。</p><div class="micro-outcome"><span class="micro-metric">目标：脚本准备周期下降30%–50%。</span><span>运营改善｜来源：脚本工时。</span></div></div>
+    <div class="note tone-blue"><b>Campaign连续化</b><p>主线、分支、切片、预告与揭晓共享角色和资产。</p><div class="micro-outcome"><span class="micro-metric">目标：2–4套连续结构，跨集复用50%–80%。</span><span>运营改善｜来源：资产调用。</span></div></div>
+  </div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 05 RESULT</span><span>指标类型：交付成果 + 共同经营目标</span></div><div class="result-function"><b>功能：</b>建立可复用的广告叙事模板。　<b>企业拿到：</b>品牌、产品与Campaign三类连续内容结构。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>内容从单条创意变成可连载、可拆分、可复用的叙事资产。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>4–8套模板，四要素齐全率80%–90%。</p></div></div><div class="result-policy"><b>基线：</b>历史脚本抽样。<b>公式：</b>四要素合格模板÷抽样模板；效率提升率。<b>来源：</b>脚本、工时、调用日志。<b>验收：</b>Campaign周期。<b>前提：</b>证据和行动真实。<b>归因：</b>曝光、咨询、成交受媒介预算与销售承接共同影响。</div></div>
+  <div class="foot"><span>先有可复用叙事，再有可持续内容</span><span>PAISHU · 13</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">06</span><span>AI 3D EXTENSION</span></div><div class="nav-tabs"><span>场景</span><span>道具</span><span>物料</span></div></div>
+  <div class="layer section-title"><div class="num">06</div><div><h2>广告场景、虚拟道具与AI 3D延展</h2><p class="lead">公司复用3D生产方法与通用组件；客户产品、人物、空间、Campaign符号和模型继续留在该客户视觉资产库。</p></div></div>
+  <div class="layer grid-3">
+    <div class="module tone-yellow"><div class="id">01</div><h3>虚拟广告场景</h3><p class="body">为品牌世界、产品使用、发布活动和短剧建立可复用场景位。</p><div class="micro-outcome"><span><b>企业拿到</b> 3–6个场景接口。</span><span class="micro-metric"><b>目标</b> 场景说明完整率100%。</span><span>交付成果｜来源：场景清单｜阶段验收。</span></div></div>
+    <div class="module tone-blue"><div class="id">02</div><h3>虚拟道具与演示</h3><p class="body">让发布装置、Campaign符号和产品演示先在虚拟空间验证。</p><div class="micro-outcome"><span><b>企业拿到</b> 3–8个3D资产位。</span><span class="micro-metric"><b>目标</b> 元数据与用途定义率100%。</span><span>交付成果｜来源：资产台账。</span></div></div>
+    <div class="module tone-electric"><div class="id">03</div><h3>宣传物料延展</h3><p class="body">把同一资产适配到KV、开屏、户外、展架、社交封面与提案展示。</p><div class="micro-outcome"><span><b>企业拿到</b> 4–10个应用位。</span><span class="micro-metric"><b>目标</b> 物料适配周期下降30%–60%。</span><span>运营改善｜来源：设计工时/版本。</span></div></div>
+  </div>
+  <div class="layer table-like compact"><div class="row head"><div class="cell">延展对象</div><div class="cell">业务用途</div><div class="cell">企业结果与建议目标</div></div><div class="row"><div class="cell">虚拟场景</div><div class="cell">提案、短剧、发布预演</div><div class="cell">提前验证空间与镜头；3–6个场景位。<br><span class="micro-inline">交付成果｜来源：场景QA｜阶段验收。</span></div></div><div class="row"><div class="cell">虚拟道具</div><div class="cell">伏笔、演示、互动装置</div><div class="cell">减少临时建模与实拍试错；3–8个资产位。<br><span class="micro-inline">交付成果｜来源：资产台账。</span></div></div><div class="row"><div class="cell">宣传物料</div><div class="cell">KV、户外、社交、展陈</div><div class="cell">一套资产多端适配；周期下降30%–60%。<br><span class="micro-inline">运营改善｜公式：效率提升率｜来源：工时。</span></div></div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 06 RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>为广告资产建立三维与多载体扩展接口。　<b>企业拿到：</b>场景、道具、物料三类延展位及使用说明。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>创意可以先验证再制作，同一核心资产跨场景延展。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>4–10个应用位，物料适配周期下降30%–60%。</p></div></div><div class="result-policy"><b>基线：</b>历史物料适配工时。<b>公式：</b>效率提升率。<b>来源：</b>工时、版本、QA。<b>验收：</b>阶段/项目。<b>前提：</b>品牌和资产标准冻结。<b>归因：</b>方法展示不得伪造成真实客户或已发布Campaign。</div></div>
+  <div class="foot"><span>先验证创意空间，再投入制作成本</span><span>PAISHU · 14</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">07</span><span>MEDIA DISTRIBUTION</span></div><div class="nav-tabs"><span>分发</span><span>测试</span><span>反馈</span></div></div>
+  <div class="layer section-title"><div class="num">07</div><div><h2>媒介分发、投放优化与客户反馈增长</h2><p class="lead">每条素材、渠道、版本、费用与反馈都绑定客户和Campaign；公司只沉淀获授权的脱敏方法，不汇总客户原始数据。</p></div></div>
+  <div class="layer split-workbench dense"><div class="screen"><div class="tabs"><span class="tab active">渠道</span><span class="tab">预算</span><span class="tab">版本</span><span class="tab">反馈</span></div><div class="prompt-box"><p class="prompt">Approved Master → 渠道变体 → 版本账本 → 固定观察窗 → 观测数据 → 可能原因 → 下一轮测试。</p></div><div class="grid-3">
+    <div class="module tone-red"><h3>渠道分发</h3><p class="body">内容目标、版式与渠道角色一一映射。</p><div class="micro-outcome"><span class="micro-metric">目标：渠道映射覆盖90%–100%。</span><span>交付成果｜来源：分发表。</span></div></div>
+    <div class="module tone-yellow"><h3>媒介节奏</h3><p class="body">预算、时间、指标与追踪字段同口径。</p><div class="micro-outcome"><span class="micro-metric">目标：关键字段完整率≥95%。</span><span>交付成果｜来源：媒介计划。</span></div></div>
+    <div class="module tone-electric"><h3>创意测试</h3><p class="body">版本编号与表现数据严格映射。</p><div class="micro-outcome"><span class="micro-metric">目标：映射率100%，复盘周期下降25%–40%。</span><span>运营改善｜来源：版本/平台导出。</span></div></div>
+  </div></div><div class="asset-copy">
+    <div class="note tone-red"><b>反馈承接</b><p>评论、私信、咨询、销售反馈与客户复盘进入统一记录。</p><div class="micro-outcome"><span class="micro-metric">目标：记录完整率80%–95%。</span><span>运营改善｜来源：CRM/客服/项目记录。</span></div></div>
+    <div class="note tone-electric"><b>响应与分工</b><p>每类反馈绑定负责人、首响时限、处理动作与知识回写。</p><div class="micro-outcome"><span class="micro-metric">目标：首次响应时间下降30%–50%。</span><span>运营改善｜来源：时间戳。</span></div></div>
+    <div class="note tone-blue"><b>共同经营目标</b><p>CTR、CVR、CPA、有效线索、赢单与销售额在真实基线后单独设定。</p><div class="micro-outcome"><span class="micro-metric">目标：第8–14日冻结真实数值口径。</span><span>共同经营目标｜媒介、创意、品牌、销售共同归因。</span></div></div>
+  </div></div>
+  <div class="layer result-card compact-result-card dense-result"><div class="result-kicker"><span>PART 07 RESULT</span><span>指标类型：运营改善 + 共同经营目标</span></div><div class="result-function"><b>功能：</b>建立内容—媒介—反馈的可追踪增长链。　<b>企业拿到：</b>渠道矩阵、版本账本、观察窗、反馈承接与测试复盘机制。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>团队能区分观测数据、可能原因和下一步验证动作。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>记录完整率80%–95%，版本与数据映射率100%。</p></div></div><div class="result-policy"><b>基线：</b>第8–14日真实渠道数据。<b>公式：</b>完整记录÷约定记录；测试周期效率提升率。<b>来源：</b>平台导出、媒介账本、CRM。<b>验收：</b>周/月。<b>前提：</b>预算与追踪可用。<b>归因：</b>不保证流量、线索或销售结果。</div></div>
+  <div class="foot"><span>用真实基线做实验，不用万能增长率做承诺</span><span>PAISHU · 15</span></div>
+</section>
+
+<section class="page">
+  <div class="nav"><div class="brand"><span class="brand-mark">08</span><span>DATA RETURN LOOP</span></div><div class="nav-tabs"><span>复盘</span><span>归因</span><span>更新</span></div></div>
+  <div class="layer section-title"><div class="num">08</div><div><h2>项目复盘、归因分析与知识更新闭环</h2><p class="lead">客户复盘更新自己的品牌与Campaign资产；广告公司只把经授权、去标识、不可反推客户的通用方法写回公司资产库。</p></div></div>
+  <div class="layer loop compact-loop"><div class="loop-ring"><div><strong>广告经营闭环</strong><span>Brief → 策略 → 创意 → 制作 → 媒介 → 反馈 → 复盘 → 知识更新</span></div></div>
+    <div class="loop-tag t1"><b>数据采集</b><br>功能：统一关键字段与责任人。<br><span class="asset-result">目标：字段完整率90%–100%。</span><br>交付成果｜来源：项目账本。</div>
+    <div class="loop-tag t2"><b>阶段复盘</b><br>功能：固定观察窗与复盘节奏。<br><span class="asset-result">目标：90天完成4–8次复盘。</span><br>交付成果｜来源：复盘记录。</div>
+    <div class="loop-tag t3"><b>异常归因</b><br>功能：区分事实、假设与验证动作。<br><span class="asset-result">目标：重大异常结论率≥80%。</span><br>运营改善｜来源：证据链。</div>
+    <div class="loop-tag t4"><b>知识回写</b><br>功能：把有效与失败经验写回。<br><span class="asset-result">目标：闭环70%–90%，重复问题下降15%–30%。</span><br>运营改善｜来源：知识日志。</div>
+  </div>
+  <div class="layer result-card dense-result"><div class="result-kicker"><span>PART 08 RESULT</span><span>指标类型：交付成果 + 运营改善</span></div><div class="result-function"><b>功能：</b>让每次项目都能增加企业下一次执行的确定性。　<b>企业拿到：</b>数据字典、复盘节奏、归因模板、知识更新SOP与责任人。</div><div class="result-grid"><div class="result-cell"><b>定性结果</b><p>有效方法可以复用，失败原因可以验证，客户反馈可以进入下一轮策略。</p></div><div class="result-cell result-metric"><b>建议定量目标</b><p>知识闭环率70%–90%，重复问题发生率下降15%–30%。</p></div></div><div class="result-policy"><b>基线：</b>第0–7日历史复盘抽样。<b>公式：</b>已写回知识的问题÷纳入复盘问题；重复问题下降率。<b>来源：</b>项目、媒介、CRM、复盘与知识日志。<b>验收：</b>周/月/第90日。<b>前提：</b>Owner按期复盘。<b>归因：</b>销售、赢单、利润与续约只作共同经营目标。</div></div>
+  <div class="layer final-card"><h2>交付结束，资产系统开始运转。</h2></div>
+  <div class="foot"><span>客户资产归客户，公司方法归公司；授权后才可脱敏沉淀</span><span>PAISHU · 16</span></div>
+</section>
+
+</main>
+<script>
+(() => {
+  const storageKey = 'paishu-editable-html::广告策划行业数据资产化升级方案::v1';
+  const editSelector = [
+    'h1', 'h2', 'h3', 'p',
+    '.brand span', '.nav-tabs span', '.cover-kicker',
+    '.cover-title .lock-line', '.cover-title .main-line',
+    '.value-chip', '.section-title .num', '.section-title .lead',
+    '.module .id', '.module .body', '.module b',
+    '.micro-outcome span', '.asset-card b', '.asset-card p',
+    '.asset-kicker', '.note b', '.note p',
+    '.result-kicker span', '.result-function', '.result-cell b',
+    '.result-cell p', '.result-policy', '.cell',
+    '.tab', '.prompt', '.loop-tag', '.loop-ring strong',
+    '.loop-ring span', '.final-card h2', '.foot span'
+  ].join(',');
+  const toggle = document.getElementById('paishuEditToggle');
+  const save = document.getElementById('paishuEditSave');
+  const exportButton = document.getElementById('paishuEditExport');
+  const status = document.getElementById('paishuEditStatus');
+
+  function editableNodes() {
+    const raw = Array.from(document.querySelectorAll(editSelector))
+      .filter((el) => !el.closest('.paishu-edit-toolbar'))
+      .filter((el) => !['SCRIPT', 'STYLE', 'META', 'LINK', 'IMG', 'SVG', 'PATH', 'BUTTON'].includes(el.tagName))
+      .filter((el) => el.textContent && el.textContent.trim().length > 0);
+    const rawSet = new Set(raw);
+    return raw.filter((el) => {
+      let parent = el.parentElement;
+      while (parent && parent !== document.body) {
+        if (rawSet.has(parent)) return false;
+        parent = parent.parentElement;
+      }
+      return true;
+    });
+  }
+
+  function setStatus(text) {
+    if (status) status.textContent = text;
+  }
+
+  function setEditMode(enabled) {
+    document.body.classList.toggle('paishu-edit-mode', enabled);
+    toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    editableNodes().forEach((el) => {
+      if (enabled) {
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+        el.setAttribute('data-paishu-editable', 'true');
+      } else {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+        el.removeAttribute('data-paishu-editable');
+      }
+    });
+    setStatus(enabled ? '可编辑' : '未编辑');
+  }
+
+  function captureState() {
+    return {
+      updatedAt: Date.now(),
+      title: document.title,
+      items: editableNodes().map((el) => el.innerHTML)
+    };
+  }
+
+  function applySavedState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (!saved || !Array.isArray(saved.items)) return;
+      const embeddedAt = Number(document.body.dataset.paishuEmbeddedAt || '0');
+      if (embeddedAt && Number(saved.updatedAt || '0') <= embeddedAt) return;
+      editableNodes().forEach((el, index) => {
+        if (typeof saved.items[index] === 'string') el.innerHTML = saved.items[index];
+      });
+      setStatus('已载入');
+    } catch {
+      setStatus('读取失败');
+    }
+  }
+
+  function saveState() {
+    try {
+      const state = captureState();
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      document.body.dataset.paishuEmbeddedAt = String(state.updatedAt);
+      setStatus('已保存');
+      return state;
+    } catch {
+      setStatus('保存失败');
+      return null;
+    }
+  }
+
+  function exportHtml() {
+    const wasEditing = document.body.classList.contains('paishu-edit-mode');
+    const state = saveState();
+    setEditMode(false);
+    const clone = document.documentElement.cloneNode(true);
+    const cloneBody = clone.querySelector('body');
+    if (cloneBody && state) cloneBody.dataset.paishuEmbeddedAt = String(Date.now());
+    clone.querySelectorAll('[contenteditable], [spellcheck], [data-paishu-editable]').forEach((el) => {
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+      el.removeAttribute('data-paishu-editable');
+    });
+    clone.querySelectorAll('#paishuEditToggle').forEach((el) => el.setAttribute('aria-pressed', 'false'));
+    clone.querySelectorAll('#paishuEditStatus').forEach((el) => { el.textContent = '未编辑'; });
+    const html = '<!doctype html>\n' + clone.outerHTML;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, '').replace('T', '-');
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '广告策划行业数据资产化升级方案_可编辑导出版_' + stamp + '.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setEditMode(wasEditing);
+    setStatus('已导出');
+  }
+
+  applySavedState();
+  toggle.addEventListener('click', () => setEditMode(!document.body.classList.contains('paishu-edit-mode')));
+  save.addEventListener('click', saveState);
+  exportButton.addEventListener('click', exportHtml);
+  document.addEventListener('input', (event) => {
+    if (event.target && event.target.closest && event.target.closest('[data-paishu-editable="true"]')) {
+      setStatus('未保存');
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+      event.preventDefault();
+      saveState();
+    }
+  });
+})();
+</script>
+</body>
+</html>

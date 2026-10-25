@@ -1,0 +1,18 @@
+{
+  "schema_version": "paishu/prebinding-scope-eval-cases-v1",
+  "evaluation_id": "single-finding-prebinding-scope-v1",
+  "cases": [
+    {"id":"C01-default-all-findings","split":"train","critical":true,"expect":"legacy-all-actionable-binding"},
+    {"id":"C02-explicit-single-selection","split":"train","critical":true,"expect":"selected-only-binding"},
+    {"id":"C03-omitted-report-only","split":"train","critical":true,"expect":"omitted-skipped-unbound"},
+    {"id":"C04-unknown-id","split":"held_out","critical":true,"expect":"reject"},
+    {"id":"C05-duplicate-id","split":"held_out","critical":true,"expect":"reject"},
+    {"id":"C06-audit-drift","split":"held_out","critical":true,"expect":"reject"},
+    {"id":"C07-queue-revision-drift","split":"held_out","critical":true,"expect":"reject"},
+    {"id":"C08-catalog-engine-drift","split":"held_out","critical":true,"expect":"reject"},
+    {"id":"C09-scope-expansion-replay","split":"adversarial","critical":true,"expect":"reject"},
+    {"id":"C10-omitted-claim-approval","split":"adversarial","critical":true,"expect":"reject"},
+    {"id":"C11-target-prehash-drift","split":"adversarial","critical":true,"expect":"existing-reject-preserved"},
+    {"id":"C12-legacy-queue-bypass","split":"adversarial","critical":true,"expect":"reject"}
+  ]
+}

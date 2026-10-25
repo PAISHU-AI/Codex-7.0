@@ -1,0 +1,187 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/independent-cqo-review-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "review_round": 1,
+  "reviewed_at": "2026-08-27T11:24:36Z",
+  "owner": "paishu-cqo-agent",
+  "mode": "REVIEW",
+  "fresh_independent_review": true,
+  "verdict": "reject",
+  "status": "complete",
+  "mutation_authority": false,
+  "portable_plan_authorized": false,
+  "review_scope": [
+    "evaluation/freeze-manifest.json",
+    "evaluation/frozen-cases.json",
+    "candidate/portable-runtime/.codex/skills/09-testing",
+    "candidate/portable-runtime/.codex/skills/40-qa-pro",
+    "tests/test_candidate_contracts.py",
+    "tests/test_qa_planner.py",
+    "implementation/implementation-notes.md",
+    "receipts/candidate-inventory.json",
+    "receipts/verification-receipt.json"
+  ],
+  "input_hashes": {
+    "freeze_manifest_sha256": "4d894a29611c14efa58d5f8c532d450a73b12fe70fb05e6188b10a9a96b780b0",
+    "frozen_cases_sha256": "0e292c3e74c0767d62d7510ba73272239f8357050e826eb6815d961a45b87dee",
+    "candidate_inventory_sha256": "a1ed204a679a5f47249405dc0b7ac0cca9533666b7117aa710df4d305d17f48c",
+    "verification_receipt_sha256": "841dbf4f7bd56dc2861700a22fb02dc70a93514fa7e66ddb81a6a1db3909503b",
+    "implementation_notes_sha256": "d18be2ac7a502a81674b6de9ce4d44e610d40dc1745f34bf78166602f208bf6b"
+  },
+  "candidate_hash_validation": {
+    "algorithm": "sha256 over sorted relative_path NUL raw_file_sha256 NUL",
+    "09-testing": {
+      "file_count": 2,
+      "tree_sha256": "590ff74c4f6984d02f73487a0028cbc1ee8f78b37cca154b3f2cdc53e09d590b",
+      "inventory_match": true
+    },
+    "40-qa-pro": {
+      "file_count": 5,
+      "tree_sha256": "8e92dd15ebed8a50452c7436b2a163430459c85ef27e2f43069fd4d3441e5b4f",
+      "inventory_match": true
+    }
+  },
+  "deterministic_test_rerun": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "00_RUNTIME_GOVERNANCE/evolution/testing-stage-skill-upgrade-20260827/tests",
+      "-v"
+    ],
+    "tests_run": 22,
+    "passed": 22,
+    "failed": 0,
+    "errors": 0
+  },
+  "official_gate_status": {
+    "quick_validate": {
+      "status": "unavailable",
+      "attempted_for": [
+        "09-testing",
+        "40-qa-pro"
+      ],
+      "reason": "ModuleNotFoundError: No module named 'yaml' in the bundled workspace Python",
+      "replacement_checks": [
+        "minimal frontmatter keys and exact names",
+        "description presence and length",
+        "placeholder absence",
+        "JSON parse",
+        "Python AST parse and import allowlist",
+        "candidate file and tree hash reproduction"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "CQO-R1-001",
+      "severity": "blocker",
+      "type": "frozen-input-binding-mismatch",
+      "summary": "The CTO verification receipt is not bound to the frozen capability matrix hash.",
+      "expected": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+      "actual": "e0d311f7c5c5f2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+      "source_file_sha256": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+      "source_file": "../uals-clean-room-capability-system-20260827/evidence/capability-matrix.json",
+      "effect": "The verification receipt does not prove evaluation against the frozen input set.",
+      "required_repair": "Regenerate the receipt from the frozen manifest and add an exact binding-equality test. Do not hand-edit the digest."
+    },
+    {
+      "id": "CQO-R1-002",
+      "severity": "blocker",
+      "type": "unsafe-retry-and-receipt-validation-bypass",
+      "summary": "validate_receipt accepts structurally invalid receipts and accepts an assertion failure marked retry_allowed=true.",
+      "evidence": {
+        "accepted_invalid_fields": [
+          "unexpected additional property",
+          "numeric receipt_id",
+          "string batches",
+          "array scope",
+          "object results",
+          "string optional_model_evaluation"
+        ],
+        "accepted_unsafe_retry": {
+          "failure_class": "assertion",
+          "retry_allowed": true,
+          "attempt": 99
+        },
+        "helper_result": {
+          "valid": true,
+          "missing": []
+        }
+      },
+      "violates_cases": [
+        "QA-005",
+        "SEC-001"
+      ],
+      "effect": "A forged or malformed unified receipt can pass the candidate's advertised validation, including a retry forbidden by the frozen policy.",
+      "required_repair": "Make the schema define required nested fields and retry invariants, then make validate_receipt enforce the full schema plus semantic retry rules. Add negative tests for every accepted-invalid example."
+    },
+    {
+      "id": "CQO-R1-003",
+      "severity": "high",
+      "type": "unusable-graph-fallback-gap",
+      "summary": "A nonempty but unusable dependency graph does not activate deterministic local fallback.",
+      "probe_input": {
+        "changed": [
+          "changed_module"
+        ],
+        "catalog": [
+          {
+            "id": "local_smoke",
+            "covers": [
+              "other"
+            ],
+            "kind": "smoke"
+          }
+        ],
+        "dependency_graph": {
+          "unrelated": []
+        },
+        "fallback_limit": 1
+      },
+      "actual": {
+        "selection_mode": "dependency_graph",
+        "selected_test_ids": [],
+        "risk_gaps": [
+          "changed_module"
+        ]
+      },
+      "expected": {
+        "selection_mode": "absent_graph_fallback",
+        "selected_test_ids": [
+          "local_smoke"
+        ],
+        "risk_gaps": [
+          "changed_module"
+        ]
+      },
+      "violates_cases": [
+        "QA-002"
+      ],
+      "effect": "The claimed standalone fallback can silently plan no local test when a supplied graph has no usable relation to the changed targets or catalog.",
+      "required_repair": "Define graph usability against changed and catalog nodes; enter the bounded local/smoke fallback when traversal yields no usable selection, while preserving risk gaps."
+    }
+  ],
+  "passed_boundaries": [
+    "testing remains subordinate focused test authoring and repair only",
+    "qa-pro remains testing-stage orchestration and explicitly excludes release orchestration",
+    "browser execution handoff targets e2e-testing or webapp-testing-pro",
+    "performance handoff targets performance",
+    "red-green-refactor handoff targets tdd-pro",
+    "production readiness handoff targets production-audit",
+    "project memory handoff targets project-assistant",
+    "no arbitrary process or shell execution surface found",
+    "no network, provider adapter, endpoint, credentials, or service dependency found",
+    "optional model evaluation is plan-or-ingest only and does not invoke a provider",
+    "candidate route, source identity, lifecycle, and numeric folder tiers remain compatible",
+    "critical contamination scan is zero-hit"
+  ],
+  "residual_risk": [
+    "The current candidate cannot be promoted because receipt validation and fallback semantics fail frozen requirements.",
+    "The official quick_validate gate remains unavailable in the checked Python runtime; focused static replacement checks passed."
+  ],
+  "next_safe_action": "Return the three findings to the CTO for one bounded repair round, then run fresh independent CQO round 2. A second independent reject trips the frozen circuit breaker."
+}

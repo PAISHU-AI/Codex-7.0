@@ -1,0 +1,43 @@
+{
+  "schema_version": "paishu-skill-health/memory-portable-exact8-apply-blocker-v1",
+  "status": "BLOCKED_ZERO_TARGET_WRITES",
+  "finding_id": "EXACT8-AUTH-TEXT-BINDING-MISSING",
+  "approved_executor_sha256": "sha256:c2e40db46c2350264a707fefcf9100c2f72f30a82f0de99ea5b211f7c730b6cd",
+  "approved_contract_sha256": "sha256:d2fc087cbaa13c8916ce08088973f65065f58b93ca5b83b871d9c760762cdd72",
+  "approved_contract_digest": "sha256:7d4ad3611026ea05cb21fa371301cc16f4d72fe46fca3860cbf2d9720d58f22e",
+  "approval_text_path": "CURRENT-APPROVAL-BYTES.txt",
+  "approval_text_sha256": "sha256:504e1f6a7b46c138aeaaf53c80b5473bc1fc1df47ed4e098949ddf64fa0a1c22",
+  "approval_text_mode": "0600",
+  "authorization_schema_fields": [
+    "schema_version",
+    "approved",
+    "platform_permission_verified",
+    "approval_is_identity_authentication",
+    "executor_sha256",
+    "apply_contract_sha256",
+    "apply_contract_digest",
+    "plan_sha256",
+    "plan_digest",
+    "candidate_tree_digest",
+    "target_binding_digest",
+    "targets"
+  ],
+  "missing_required_fields": [
+    "approval_text_path",
+    "approval_text_sha256"
+  ],
+  "why_receipt_hash_is_insufficient": "The receipt binds authorization bytes, but the strict authorization object has no verifiable link to the current approval text bytes.",
+  "unsafe_workarounds_rejected": [
+    "whitespace encoding",
+    "filename-only binding",
+    "unvalidated sidecar",
+    "overloading an unrelated authorization field"
+  ],
+  "authorization_created": false,
+  "receipt_created": false,
+  "canonical_portable_writes": 0,
+  "live_writes": 0,
+  "current_writes": 0,
+  "mutation_authority": false,
+  "next_safe_action": "Build and evaluate an R3 executor candidate whose strict authorization schema reads and hashes a mode-0600 approval text file."
+}

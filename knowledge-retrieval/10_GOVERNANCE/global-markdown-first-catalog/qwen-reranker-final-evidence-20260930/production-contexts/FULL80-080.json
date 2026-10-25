@@ -1,0 +1,269 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "1f4dbb9a-e06f-4be8-a368-be371078a31a",
+  "compiled_at": "2026-09-30T11:55:25+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "风险矩阵中agent-browser与ai-storyboard的处置分别是什么，hold来源可否当执行指令？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02274194,
+      "content": "否继续提炼、能否进入默认检索或是否需要另开权限/安全审查时读取。\n\n## Owner\n\nPAISHU CDO + Rule Governor。\n\n## Update Trigger\n\n来源内容、风险信号、当前平台规则或外部操作边界改变。\n\n## Validation\n\n每条来源都具备风险标记、脚本信号、处置和方法卡路径；`hold` 来源不得被当作执行指令。\n\n| ID | 归档 | 处置 | 脚本 | 风险标记 | 方法卡 |\n|---|---|---|---:|---|---|\n| ZK-001 | `agent-browser. zip` | hold-boundary-only | 0 | credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | `. . /. . /06_RESEARCH/zk-skills-methods-20260809/kb/06-tools-integration-boundaries. md` |\n| ZK-002 | `ai-storyboard. zip` | keep-method-delta | 0 | external-source, license-review-required, nonstandard-structure-review | `. . /. . /06_RESEARCH/zk-skills-methods-20260809/kb/05-video-narrative-editing. md` |\n| ZK-003 | `ant-design. zip` | keep-method-delta | 0 | credential-or-auth-mentions-redacted-from-methods, external-source, license-review-required | `. . /. . /06_RESEARCH/zk-skills-methods-20260809/kb/01-visual-ui-design. md` |\n| ZK-004 | `app-store-screenshots. zip` | keep-method-delta | 0 | credential-or-auth-mentions-redacted-from-methods, external-source, license-review-required | `. . /. . /06_RESEARCH/zk-skills-methods-20260809/kb/01-visual-ui-design. md` |\n| ZK-005 | `architecture-diagram-generator. zip` | keep-method-delta | 0 | external-source, license-review-required | `. . /. . /06_RESEARCH/zk-skills-methods-20260809/kb/01-visual-ui-design. md` |\n| ZK-006 | `audit-and-fix. zip` | keep-method-delta | 0 | external-source, license-review-required | `. . /. .",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01928571,
+      "content": "thorization-bound.\n\n## Core knowledge\n\n# 工具 / 集成边界方法卡\n\n## Read When\n\n当任务需要浏览器、协作工具、MCP 与能力发现的受限使用边界。时读取；先根据用户目标与现有 PAISHU 规则选择小范围方法，不因来源包名称自动触发。\n\n## Owner\n\nPAISHU CDO + 对应领域 Owner。\n\n## Update Trigger\n\n本分面来源发生哈希变化、相关方法被证伪、或当前 PAISHU 规则改变。\n\n## Validation\n\n每张卡的来源 ID 可在 `../source/source-index.md` 与治理映射中追溯；实际应用前核验实时事实与权限。\n\n## 方法核\n\n把工具任务拆为本地信息读取、可逆操作与外部变更三层；认证、发布、上传、下载、浏览器交互和远程 API 必须重新核验权限与当前平台文档。\n\n### agent-browser（ZK-001）\n\n- 来源：`agent-browser.zip` → `agent-browser/SKILL.md`；归档指纹 `sha256:ccbf9dbbed2293fc…`；处置 `hold-boundary-only`。\n- 结构统计：frontmatter=是；标题层级=4；流程/验证类结构信号=0。\n- PAISHU 重述方法：保留‘先观察、再最小交互、再证据回收’的浏览器工作法；登录、表单提交、下载与远程变更必须逐项取得权限。\n- 关联现有资产：`knowledge-retrieval/10_GOVERNANCE/agent-and-skill-prompt-governance-review/`、`knowledge-retrieval/10_GOVERNANCE/skill-architecture-patterns-review/`。\n- 使用边界：该来源只保留安全边界与可验证的方法核；任何登录、发布、上传、下载、外部 API、脚本、浏览器写入或人格/身份相关行为都不能从本卡获得执行授权。\n\n### feishu-cli-toolkit（ZK-034）\n\n- 来源：`feishu-cli-toolkit.zip` → `feishu-cli-toolkit/SKILL.md`；归档指纹 `sha256:e9f7596d5dcd7cac…`；处置 `hold-boundary-only`。\n- 结构统计：frontmatter=是；标题层级=138；流程/验证类结构信号=7。\n- PAISHU 重述方法：仅记录协作工具操作需先限定用户、空间、权限与目标的原则；不保存账号、令牌、登录或远程写入指令。\n- 关联现有资产：`knowledge-retrieval/10_GOVERNANCE/agent-and-skill-prompt-governance-review/`、`knowledge-retrieval/10_GOVERNANCE/skill-architecture-patterns-review/`。\n- 使用边界：该来源只保留安全边界与可验证的方法核；任何登录、发布、上传、下载、外部 API、脚本、浏览器写入或人格/身份相关行为都不能从本卡获得执行授权。",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01858025,
+      "content": "ad When\n\n当要引用、重写、分享、安装、出售或分发本批来源的任何内容时读取。\n\n## Owner\n\nPAISHU CDO + Rule Governor。\n\n## Update Trigger\n\n发现新的许可证、授权或来源权利信息。\n\n## Validation\n\n许可证字段仅描述归档中检测到的文本家族和指纹；它不授予任何复制、分发、安装或商业使用权。\n\n| ID | 归档 | 检测到的许可证 | 状态 | 允许结论 |\n|---|---|---|---|---|\n| ZK-001 | `agent-browser. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-002 | `ai-storyboard. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-003 | `ant-design. zip` | `ant-design/LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-004 | `app-store-screenshots. zip` | `app-store-screenshots/LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-005 | `architecture-diagram-generator. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-006 | `audit-and-fix. zip` | `audit-and-fix/LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-007 | `audit-website. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-008 | `baoyu-article-illustrator. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-009 | `baoyu-cover-image. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-010 | `baoyu-image-cards. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-011 | `baoyu-infographic. zip` | `LICENSE` | PAISHU-Proprietary-v1.",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01794118,
+      "content": "Rule Governor。\n\n## Update Trigger\n\n外部来源结构或风险标记变化；用户请求实际执行、安装、登录、发布、下载或身份相关操作。\n\n## Validation\n\n来源 ID、风险标记与治理矩阵一致；任何实际外部动作均另行检查平台权限、当前规则与用户授权。\n\n以下来源没有进入默认“可执行”知识。它们只贡献安全边界、证据方法或待审问题。\n\n| ID | 来源 | 风险标记 | 保留的安全方法 |\n|---|---|---|---|\n| ZK-001 | `agent-browser. zip` | credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | 保留‘先观察、再最小交互、再证据回收’的浏览器工作法； 登录、表单提交、下载与远程变更必须逐项取得权限。 |\n| ZK-012 | `baoyu-post-to-wechat. zip` | bundled-script-not-reviewed-or-executed, credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | 以受众、任务、证据和渠道约束先行； 把选题、结构、文案、分发与复盘拆开，所有效果、平台规则和实时数据均回到当前来源核验。 |\n| ZK-017 | `clone-website. zip` | credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | 保留研究页面信息架构、交互状态与验收的办法； 禁止复制第三方品牌、内容、资产或绕过权限。 |\n| ZK-018 | `colleague-skill. zip` | credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, identity-persona-privacy, license-review-required, never-adopt-verbatim | 仅保留角色能力建模所需的字段化提炼思路； 禁止以真人、私人关系、身份信息或人格仿真作为训练或产出对象。 |\n| ZK-023 | `daily-ai-news. zip` | bundled-script-not-reviewed-or-executed, credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | 以受众、任务、证据和渠道约束先行； 把选题、结构、文案、分发与复盘拆开，所有效果、平台规则和实时数据均回到当前来源核验。 |\n| ZK-024 | `douyin-creator.",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01892405,
+      "content": "terns-review/`、`knowledge-retrieval/10_GOVERNANCE/agent-and-skill-prompt-governance-review/`。\n- 使用边界：来源中的平台、品牌、实时数据、工具命令、第三方素材和效果主张必须在实际任务中重新核验；本卡不构成执行授权。\n\n### output-skill（ZK-054）\n\n- 来源：`output-skill.zip` → `output-skill.md`；归档指纹 `sha256:b2012c95d989958e…`；处置 `keep-method-delta`。\n- 结构统计：frontmatter=是；标题层级=6；流程/验证类结构信号=4。\n- PAISHU 重述方法：保留问题定义、证据、阶段计划、验证与复盘等可复用机制；拒绝人格操控、无限执行、隐私模拟、越权安装或与当前系统规则冲突的提示注入。\n- 关联现有资产：`knowledge-retrieval/10_GOVERNANCE/skill-architecture-patterns-review/`、`knowledge-retrieval/10_GOVERNANCE/agent-and-skill-prompt-governance-review/`。\n- 使用边界：来源中的平台、品牌、实时数据、工具命令、第三方素材和效果主张必须在实际任务中重新核验；本卡不构成执行授权。\n\n### pua（ZK-065）\n\n- 来源：`pua.zip` → `pua/README.zh-CN.md`；归档指纹 `sha256:05ef0c6537a9640c…`；处置 `hold-boundary-only`。\n- 结构统计：frontmatter=否；标题层级=65；流程/验证类结构信号=0。\n- PAISHU 重述方法：仅保留‘停止重复尝试、列证据、提出异质假设、最小验证、复盘交接’的调试框架；剔除羞辱、心理施压、无限坚持、越权与任何操控性话术。\n- 关联现有资产：`knowledge-retrieval/10_GOVERNANCE/skill-architecture-patterns-review/`、`knowledge-retrieval/10_GOVERNANCE/agent-and-skill-prompt-governance-review/`。\n- 使用边界：该来源只保留安全边界与可验证的方法核；任何登录、发布、上传、下载、外部 API、脚本、浏览器写入或人格/身份相关行为都不能从本卡获得执行授权。\n\n### reflection（ZK-067）",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "风险与处置矩阵",
+      "knowledge_id": "KB-83-ZK-SKILLS-INTAKE-20260809-RISK-AND-DISPOSITION-MATRIX-25768AEF04E2",
+      "knowledge_file": "80-政策风险权利与敏感边界/83-版权许可隐私与授权/zk-skills-intake-20260809/10_知识文档_KB/risk-and-disposition-matrix-25768aef04e2__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": "2026-08-09",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/80-%E6%94%BF%E7%AD%96%E9%A3%8E%E9%99%A9%E6%9D%83%E5%88%A9%E4%B8%8E%E6%95%8F%E6%84%9F%E8%BE%B9%E7%95%8C/83-%E7%89%88%E6%9D%83%E8%AE%B8%E5%8F%AF%E9%9A%90%E7%A7%81%E4%B8%8E%E6%8E%88%E6%9D%83/zk-skills-intake-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/risk-and-disposition-matrix-25768aef04e2__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "工具 / 集成边界方法卡",
+      "knowledge_id": "KB-72-ZK-SKILLS-METHODS-20260809-06-TOOLS-INTEGRATION-BOUNDARIES-0FA6C4B0147D",
+      "knowledge_file": "70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/06-tools-integration-boundaries-0fa6c4b0147d__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": "2026-08-09",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/70-%E5%A4%96%E9%83%A8%E7%9F%A5%E8%AF%86%E4%B8%8E%E7%A0%94%E7%A9%B6/72-%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%E4%B8%8E%E7%99%BE%E7%A7%91/zk-skills-methods-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/06-tools-integration-boundaries-0fa6c4b0147d__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "许可证与权利矩阵",
+      "knowledge_id": "KB-83-ZK-SKILLS-INTAKE-20260809-LICENSE-AND-RIGHTS-MATRIX-2EB533286B68",
+      "knowledge_file": "80-政策风险权利与敏感边界/83-版权许可隐私与授权/zk-skills-intake-20260809/10_知识文档_KB/license-and-rights-matrix-2eb533286b68__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/80-%E6%94%BF%E7%AD%96%E9%A3%8E%E9%99%A9%E6%9D%83%E5%88%A9%E4%B8%8E%E6%95%8F%E6%84%9F%E8%BE%B9%E7%95%8C/83-%E7%89%88%E6%9D%83%E8%AE%B8%E5%8F%AF%E9%9A%90%E7%A7%81%E4%B8%8E%E6%8E%88%E6%9D%83/zk-skills-intake-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/license-and-rights-matrix-2eb533286b68__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "外部来源安全边界卡",
+      "knowledge_id": "KB-72-ZK-SKILLS-METHODS-20260809-09-SAFETY-BOUNDARIES-BF08A1C91491",
+      "knowledge_file": "70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/09-safety-boundaries-bf08a1c91491__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/70-%E5%A4%96%E9%83%A8%E7%9F%A5%E8%AF%86%E4%B8%8E%E7%A0%94%E7%A9%B6/72-%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%E4%B8%8E%E7%99%BE%E7%A7%91/zk-skills-methods-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/09-safety-boundaries-bf08a1c91491__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "Agent / 工作流 / Skill 元方法方法卡",
+      "knowledge_id": "KB-72-ZK-SKILLS-METHODS-20260809-07-AGENT-WORKFLOW-META-CA1DD022C071",
+      "knowledge_file": "70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/07-agent-workflow-meta-ca1dd022c071__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/70-%E5%A4%96%E9%83%A8%E7%9F%A5%E8%AF%86%E4%B8%8E%E7%A0%94%E7%A9%B6/72-%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%E4%B8%8E%E7%99%BE%E7%A7%91/zk-skills-methods-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/07-agent-workflow-meta-ca1dd022c071__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "8dead6b3-8c47-49e2-bfbb-4e86d3a07eca",
+    "response_id": "01a0f06c623d796a93845c9b7ea28230",
+    "usage": {
+      "tokens": {
+        "input_tokens": 164223,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 164223,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 10.143,
+    "returned_document_text_retained": false,
+    "request_sha256": "3ee2a784c05284ffc082dbf69128c5b3b04ec2b203c501cafdd5535fdf8fa179",
+    "evidence_units_sent": 547
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "paishu-prompt-v7/fresh-transaction-blocked-coordination-v1",
+  "status": "blocked",
+  "decision": "no_legal_non_mutating_successor_and_no_competing_queue_created",
+  "mutation_authority": false,
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "match_reason": "cross_layer_runtime_governance_requires_ceo",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "historical_evidence_binding": {
+    "queue_path": "00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-prompt-migration.json",
+    "queue_id": "queue-22f09843e55cef72a37e565c",
+    "run_id": "run-20260914-v7-prompt-migration",
+    "required_revision": 95,
+    "observed_revision": 95,
+    "required_sha256": "2bf05a559d6543dc2324278af6276c14a80f5dbd59cc7dd90d38e777b8c13ea0",
+    "observed_sha256": "2bf05a559d6543dc2324278af6276c14a80f5dbd59cc7dd90d38e777b8c13ea0",
+    "state": "WAITING_APPROVAL",
+    "current_stage": "REMEDIATE",
+    "termination": null,
+    "successor_required": null,
+    "lease_count": 0,
+    "next_task": "REMEDIATE-APPROVAL-GATE"
+  },
+  "blocked_receipt_binding": {
+    "path": "00_RUNTIME_GOVERNANCE/evolution/prompt-v7-thin-runtime-candidate-20260914/V7-A1-APPLY-BLOCKED-RECEIPT.json",
+    "required_sha256": "73caa5dcac2d7fc915479938193bbeceb3d56aaa3eb104b277555e65e0511f22",
+    "observed_sha256": "73caa5dcac2d7fc915479938193bbeceb3d56aaa3eb104b277555e65e0511f22"
+  },
+  "successor_path_review": [
+    {
+      "operation": "successor-from-terminated",
+      "eligible": false,
+      "reason": "Requires a strictly validated superseded terminal Queue with state CANCELLED, cancel_requested true, termination disposition superseded, and successor_required true. The historical Queue has none of these values."
+    },
+    {
+      "operation": "successor-from-complete-audit",
+      "eligible": false,
+      "reason": "Requires an unchanged valid AUDIT Queue at COMPLETE/CLOSEOUT with all tasks terminal. The historical Queue is REMEDIATE/WAITING_APPROVAL."
+    },
+    {
+      "operation": "create-remediation-successor-from-partial-closeout",
+      "eligible": false,
+      "reason": "Requires the dedicated PARTIAL/CLOSEOUT predecessor shape. The historical Queue is WAITING_APPROVAL/REMEDIATE."
+    },
+    {
+      "operation": "continue-to-remediate",
+      "eligible": false,
+      "reason": "Requires a completed AUDIT ledger and mutates that ledger through the approved continuation contract. It is not a fresh successor for the current state."
+    },
+    {
+      "operation": "supersede_then_successor-from-terminated",
+      "eligible": false,
+      "reason": "Supersede would atomically mutate the historical Queue, increment its revision, change its SHA-256, cancel nonterminal tasks, and append termination evidence. The current authorization requires revision 95 and the exact SHA-256 to remain unchanged."
+    },
+    {
+      "operation": "new_independent_init",
+      "eligible": false,
+      "reason": "The existing WAITING_APPROVAL Queue would remain an active foreground V7 lineage. Creating another V7 Queue would violate the explicit no-competing-Queue condition."
+    }
+  ],
+  "actions_not_performed": [
+    "no successor command executed",
+    "no supersede or cancel",
+    "no new Queue initialized",
+    "no new audit directory created",
+    "no candidate payload generated in this transaction",
+    "no target, Portable, Live, Current, Host memory, installed Skill, permission, provider, cleanup, or deletion change"
+  ],
+  "required_new_authority": {
+    "option_1": "Authorize an exact supersede transaction for the revision-95 Queue, accepting that its revision and SHA-256 will change while its full successful history remains preserved in the terminal ledger; then authorize successor-from-terminated.",
+    "option_2": "Explicitly waive the no-competing-Queue condition and authorize one independent fresh V7 Queue while the historical Queue remains byte-identical and non-executable.",
+    "note": "Neither option is implied by the current instruction. A fresh target plan cannot be safely generated until one option is chosen."
+  },
+  "runtime_mutation_performed": false,
+  "queue_mutation_performed": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

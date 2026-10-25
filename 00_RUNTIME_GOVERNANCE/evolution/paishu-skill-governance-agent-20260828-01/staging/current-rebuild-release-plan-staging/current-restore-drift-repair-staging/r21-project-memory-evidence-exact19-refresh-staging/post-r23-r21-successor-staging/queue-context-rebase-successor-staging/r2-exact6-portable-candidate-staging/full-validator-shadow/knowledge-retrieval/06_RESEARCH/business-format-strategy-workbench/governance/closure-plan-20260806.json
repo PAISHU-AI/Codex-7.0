@@ -1,0 +1,121 @@
+{
+  "schema": "paishu-ceo-agent/skill-factory-closure-plan-v1",
+  "lineage": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "SKILL_FACTORY",
+    "match_reason": "repeated_work_skill_lifecycle_requires_ceo",
+    "scope": "SKILL_EVOLUTION",
+    "request_id": "request-bfsw-20260805-001",
+    "run_id": "run-bfsw-20260805-001"
+  },
+  "authorization": {
+    "user_statement": "安装、提升、同步、发布向量。",
+    "user_facing_action_class": "A2",
+    "portable_promotion": true,
+    "live_install_and_mirror": true,
+    "vector_incremental_publish": true,
+    "current_rebuild": false,
+    "deletion": false,
+    "unrelated_drift_repair": false,
+    "external_upload_or_provider_action": false,
+    "host_platform_permission_required": true
+  },
+  "candidate": {
+    "source": "knowledge-retrieval/06_RESEARCH/business-format-strategy-workbench/skill-source/business-format-strategy-workbench",
+    "source_tree_sha256": "sha256:7095fba2d16cdeda3ebfc285869d71c4ff7b6ce3484b4427ba6dbbda7241907a",
+    "compiled_package": "knowledge-retrieval/99_COMPILED_SKILLS/business-format-strategy-workbench.skill",
+    "compiled_package_sha256": "sha256:8c944b99e8cab4a50af6cb372696da6148413f2b47765a3c567ec635e7171332"
+  },
+  "exact_mutation_targets": [
+    {
+      "target": "portable-runtime/.codex/skills/business-format-strategy-workbench",
+      "pre_hash": "absent",
+      "mutation": "atomic create from candidate bytes",
+      "authority_surface": "canonical-portable"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/skills/business-format-strategy-workbench",
+      "pre_hash": "absent",
+      "mutation": "atomic create from verified Portable bytes",
+      "authority_surface": "live-execution-mirror"
+    },
+    {
+      "target": "scripts/build_vector_publish_root.py",
+      "pre_hash": "sha256:721864b76a127cb77155083511fbd5ca839bb0d6a44965a2dfabd93465ae2a9b",
+      "mutation": "add one stable filename override for the current asset",
+      "authority_surface": "project-source"
+    },
+    {
+      "target": "knowledge-retrieval/10_GOVERNANCE/vector-publish/87_公开证据驱动的业态战略工作台_待审核.md",
+      "pre_hash": "absent",
+      "mutation": "create one derived publish document from the current asset only",
+      "authority_surface": "derived-vector-source"
+    },
+    {
+      "target": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+      "pre_hash": "sha256:ccd9fd08529669d6d75d22104bdfb8e86c0fd04ff117513d37f7c418aec39b05",
+      "mutation": "append one current-asset entry and update generated_at; preserve all existing entries byte-for-byte otherwise",
+      "authority_surface": "derived-vector-source"
+    },
+    {
+      "target": "paishu-global-v2:87_公开证据驱动的业态战略工作台_待审核.md",
+      "pre_hash": "absent",
+      "mutation": "local idempotent vector database upsert",
+      "authority_surface": "local-derived-vector-database"
+    },
+    {
+      "target": "knowledge-retrieval/06_RESEARCH/business-format-strategy-workbench/metadata.yml",
+      "pre_hash": "sha256:ff5b0a497b0663de8400ee87cecb29ae91830577ad7acc606dc9bb09a1c357e2",
+      "mutation": "record verified promotion, mirror, and projection state only after each gate passes",
+      "authority_surface": "project-source"
+    },
+    {
+      "target": "knowledge-retrieval/06_RESEARCH/business-format-strategy-workbench/validation.md",
+      "pre_hash": "sha256:6c2fdb9c64dbc04128acf5fe3ddafe62cb89688395d3ffe2e03a5874576d6d63",
+      "mutation": "append closure evidence",
+      "authority_surface": "project-evidence"
+    }
+  ],
+  "excluded_existing_findings": [
+    {
+      "source_asset": "06_RESEARCH/ecommerce-operating-methodology",
+      "finding": "KG-SOURCE-HASH-MISMATCH",
+      "disposition": "preserve-unmodified-out-of-scope"
+    },
+    {
+      "source_asset": "06_RESEARCH/paishu-business-methodology",
+      "finding": "KG-SOURCE-HASH-MISMATCH",
+      "disposition": "preserve-unmodified-out-of-scope"
+    }
+  ],
+  "ordered_apply": [
+    "validate unchanged pre-hashes and candidate",
+    "promote candidate to Canonical Portable",
+    "verify Portable folder and source parity",
+    "mirror exact Portable bytes to Live",
+    "verify Portable/Live byte parity",
+    "perform fresh-session discovery check",
+    "add stable vector filename override",
+    "generate only the current asset publish document",
+    "append only the current asset manifest entry",
+    "run read-only governance audit and require exactly one new missing vector document plus the two preserved unrelated source-hash findings",
+    "ingest the publish root idempotently and require exactly one ingested current document with existing documents skipped",
+    "verify vector source/database normalized content hash parity and retrieval smoke tests",
+    "record closure evidence and rerun validators"
+  ],
+  "verification": [
+    "candidate and Portable and Live tree hashes are identical",
+    "SKILL.md folder validator passes on Portable and Live",
+    "fresh Codex session discovers business-format-strategy-workbench",
+    "compiled package hash remains unchanged",
+    "knowledge governance reports the two pre-existing source-hash findings only",
+    "current vector document content hash equals normalized publish content hash",
+    "two bounded retrieval smoke tests return the new document",
+    "Current ZIP remains unchanged and does not contain the candidate"
+  ],
+  "recovery_boundary": {
+    "automatic_delete_rollback": false,
+    "reason": "Deletion is explicitly excluded. Writes use absence/pre-hash checks and atomic creation; vector ingestion retains revisions. Any reversal requires a new exact plan and authorization.",
+    "current_rebuild": false
+  }
+}

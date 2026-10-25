@@ -1,0 +1,120 @@
+{
+  "schema_version": "paishu-memory-generation-loop-root-fix/plan-v1",
+  "created_at": "2026-08-22T04:40:00+08:00",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "mutation_authority": false,
+  "root_cause": {
+    "writer": "Codex built-in memories write pipeline",
+    "phase1_job_kind": "memory_stage1",
+    "global_writer_job_kind": "memory_consolidate_global",
+    "trigger": "a memories-enabled Codex process starts or resumes the background memory pipeline and global consolidation commits its database-selected workspace into $CODEX_HOME/memories",
+    "evidence": {
+      "config_feature_memories": true,
+      "database": "/Users/hinchamtsang/.codex/memories_1.sqlite",
+      "global_job_status": "pending",
+      "global_job_started_local": "2026-08-22 04:13:22",
+      "global_job_finished_local": "2026-08-22 04:18:17",
+      "stage1_count": 157,
+      "selected_for_phase2_count": 156,
+      "live_aggregate_mtime_window_local": "2026-08-22 04:13:22..04:17:29"
+    }
+  },
+  "root_fix": {
+    "action_class": "A2",
+    "platform_permission_required": true,
+    "exact_targets": [
+      {
+        "path": "/Users/hinchamtsang/.codex/config.toml",
+        "device": 16777232,
+        "inode": 232215863,
+        "mode": "0600",
+        "size": 8110,
+        "pre_sha256": "1d142d868824f2a03d58adde2780b5e036cd74479c323fd5e701092cc2b1bc91",
+        "candidate_size": 8168,
+        "candidate_sha256": "4bad9455c029c77e830a6eb0dd1fae42a96ef8bdeb444d10bd99a081cd5d10da"
+      }
+    ],
+    "exact_patch": {
+      "anchor": "[plugins.\"canva@openai-curated\"]",
+      "anchor_occurrences_required": 1,
+      "insert_before_anchor": "[memories]\ngenerate_memories = false\nuse_memories = true\n\n"
+    },
+    "behavioral_intent": {
+      "preserve_memory_feature": true,
+      "preserve_memory_reads": true,
+      "disable_automatic_memory_generation": true,
+      "disable_automatic_global_memory_consolidation_writes": true
+    },
+    "apply_method": "same-directory private temporary file, flush, fsync, chmod 0600, atomic replace; no other config field may change",
+    "restart_boundary": "after apply, fully quit and reopen Codex/ChatGPT before memory reconciliation; the current process may retain its startup configuration",
+    "failure_policy": "any prehash, inode, mode, size, anchor, candidate hash, parser, or platform-permission mismatch causes zero write"
+  },
+  "root_fix_validation": [
+    "parse candidate with Python tomllib",
+    "prove features.memories=true",
+    "prove memories.generate_memories=false",
+    "prove memories.use_memories=true",
+    "run the installed Codex binary with strict config and the two nested memory overrides through doctor",
+    "after full application restart, record memories_1.sqlite job rows and memory-tree hashes across a real turn boundary",
+    "require no new memory_stage1 claim, no new memory_consolidate_global claim, and no Live memory byte or path change caused by the host"
+  ],
+  "current_memory_drift": {
+    "portable_root": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories",
+    "live_root": "/Users/hinchamtsang/.codex/memories",
+    "portable_count": 317,
+    "live_count": 270,
+    "portable_only_count": 47,
+    "live_only_count": 0,
+    "same_path_conflict_count": 3,
+    "portable_tree_digest": "fa33d8f01c1abc78eef961242ce82b8d3fce597a1b7385e00b9c39848c91c748",
+    "live_tree_digest": "cad1123d25b50e506a0757e240915ae3513e3c333f8bbcf30c8eccc4a5b43c4c",
+    "conflict_paths": [
+      "MEMORY.md",
+      "memory_summary.md",
+      "raw_memories.md"
+    ],
+    "portable_only_set_sha256": "58c43799a268eb06d3792eb57ff5c16b492c22ce89c9981ca65bbbca899e3b9a"
+  },
+  "post_root_fix_sequence": [
+    {
+      "step": 1,
+      "operation": "fresh read-only drift resample after restart",
+      "authority": "A1",
+      "note": "current 50-difference snapshot is evidence only because the pending host job can drift before restart"
+    },
+    {
+      "step": 2,
+      "operation": "one Canonical Portable to Live durable-memory mirror using durable_memory_union.py",
+      "authority": "separate exact A2 authorization plus platform permission",
+      "note": "freeze a fresh complete allowlist, plan digest, target realpaths and per-target prehashes only after step 1"
+    },
+    {
+      "step": 3,
+      "operation": "cross-turn parity and no-writer recurrence check",
+      "authority": "A1",
+      "note": "must pass before Current"
+    },
+    {
+      "step": 4,
+      "operation": "single six-target Current rebuild",
+      "authority": "existing six-target A2 scope only if its exact current prehash binding is refreshed and platform permission passes"
+    },
+    {
+      "step": 5,
+      "operation": "single final release attempt",
+      "authority": "A1 read-only gates plus previously approved localhost-only G10 token boundary when required"
+    }
+  ],
+  "exclusions": [
+    "no Portable mutation",
+    "no Live memory write in the root-fix transaction",
+    "no Current replacement in the root-fix transaction",
+    "no deletion",
+    "no Cleaner",
+    "no Queue mutation",
+    "no provider call",
+    "no repetition database write"
+  ]
+}

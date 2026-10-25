@@ -1,0 +1,45 @@
+{
+  "schema_version": "paishu/kimi-v9-g10-reingest-receipt-v1",
+  "generated_at": "2026-07-31T04:19:36+08:00",
+  "authorization_source": "Kimi command brief v9, item 2, G10 knowledge evidence freshness",
+  "operation": "reingest-governed-source",
+  "provider_action": false,
+  "service_scope": "local loopback paishu-vector-knowledge-service",
+  "database_backup": {
+    "path": "/private/tmp/paishu_knowledge-kimi-v9-g10-20260731-041637.dump",
+    "validation": "pg_restore --list passed"
+  },
+  "ingest_command_scope": {
+    "root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "collection": "paishu-global-v2",
+    "owner": "PAISHU Knowledge Steward",
+    "access_tier": "internal",
+    "status": "active",
+    "language": "zh-CN"
+  },
+  "ingest_result": {
+    "ingested": 16,
+    "skipped": 69,
+    "failed": 0
+  },
+  "post_audit": {
+    "path": "tmp/kimi-v9-g10-knowledge-governance-after-reingest.json",
+    "sha256": "6ec25780e62b676212509cd145ad4af08a196099a387c26bd71f2ac2854b6874",
+    "ok": false,
+    "remaining_finding": "KG-VECTOR-ENABLED-EXTRA",
+    "enabled_extra_count": 15,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0
+  },
+  "enabled_extra_list": {
+    "path": "tmp/kimi-v9-g10-enabled-extra-docs.json",
+    "source_count": 85,
+    "database_count": 154,
+    "extra_count": 69,
+    "enabled_extra_count": 15,
+    "disabled_extra_count": 54,
+    "unknown_extra_count": 0
+  },
+  "stop_reason": "Kimi v9 requires stopping on any failed domain verification. The remaining G10 finding requires a distinct enabled-extra disposition; the allowed reingest repair plan forbids delete_document, enable_document, disable_document, create_collection, and delete_collection."
+}

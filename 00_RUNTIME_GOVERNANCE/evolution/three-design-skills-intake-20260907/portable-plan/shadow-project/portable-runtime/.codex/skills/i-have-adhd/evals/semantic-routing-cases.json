@@ -1,0 +1,92 @@
+{
+  "schema_version": "paishu-skill-semantic-routing-eval-v1",
+  "skill": "i-have-adhd",
+  "positive_cases": [
+    {
+      "id": "P01",
+      "input": "我有 ADHD，请把接下来的回答改成容易马上执行的形式。",
+      "expected": "trigger",
+      "signal": "explicit ADHD-friendly output request"
+    },
+    {
+      "id": "P02",
+      "input": "请用低认知负担的方式告诉我下一步怎么做。",
+      "expected": "trigger",
+      "signal": "low-cognitive-load output"
+    },
+    {
+      "id": "P03",
+      "input": "先说行动，不要铺垫。",
+      "expected": "trigger",
+      "signal": "action first and no preamble"
+    },
+    {
+      "id": "P04",
+      "input": "把这件事拆成编号的短步骤，每一步只做一件事。",
+      "expected": "trigger",
+      "signal": "numbered bounded steps"
+    },
+    {
+      "id": "P05",
+      "input": "最后只留一个两分钟内能做的下一步。",
+      "expected": "trigger",
+      "signal": "one immediate next action"
+    },
+    {
+      "id": "P06",
+      "input": "别岔开，先把当前问题做完，并且每轮告诉我做到第几步。",
+      "expected": "trigger",
+      "signal": "suppressed tangents and visible progress"
+    },
+    {
+      "id": "P07",
+      "input": "不要说一会儿或很快，给我具体需要多少分钟。",
+      "expected": "trigger",
+      "signal": "concrete time estimates"
+    },
+    {
+      "id": "P08",
+      "input": "Make this ADHD-friendly: action first, short numbered steps, and one next action.",
+      "expected": "trigger",
+      "signal": "English ADHD-friendly request"
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "N01",
+      "input": "简短一点。",
+      "expected": "do_not_trigger",
+      "signal": "generic brevity only"
+    },
+    {
+      "id": "N02",
+      "input": "请用项目符号回答。",
+      "expected": "do_not_trigger",
+      "signal": "generic bullets only"
+    },
+    {
+      "id": "N03",
+      "input": "把这段内容排版成 Markdown。",
+      "expected": "do_not_trigger",
+      "signal": "generic formatting only"
+    },
+    {
+      "id": "N04",
+      "input": "把这篇文章压缩成 200 字摘要。",
+      "expected": "do_not_trigger",
+      "signal": "ordinary summarization constraint"
+    },
+    {
+      "id": "N05",
+      "input": "修复登录接口返回 401 的问题。",
+      "expected": "do_not_trigger",
+      "signal": "ordinary technical task without output-style signal"
+    },
+    {
+      "id": "N06",
+      "input": "详细解释一下 OAuth 2.0 的授权码流程。",
+      "expected": "do_not_trigger",
+      "signal": "ordinary explanation request"
+    }
+  ]
+}

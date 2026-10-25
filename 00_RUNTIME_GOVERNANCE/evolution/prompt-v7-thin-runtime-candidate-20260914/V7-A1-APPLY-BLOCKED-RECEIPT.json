@@ -1,0 +1,68 @@
+{
+  "schema_version": "paishu-prompt-v7/apply-blocked-receipt-v1",
+  "status": "blocked",
+  "decision": "approval_packet_not_issued",
+  "mutation_authority": false,
+  "runtime_mutation_performed": false,
+  "queue_mutation_performed": false,
+  "target_mutation_performed": false,
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "match_reason": "cross_layer_runtime_governance_requires_ceo",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "authorization_reviewed": {
+    "user_action_class": "A1",
+    "queue_id": "queue-22f09843e55cef72a37e565c",
+    "queue_revision": 95,
+    "queue_sha256": "2bf05a559d6543dc2324278af6276c14a80f5dbd59cc7dd90d38e777b8c13ea0",
+    "queue_plan_digest": "c154fe45fe5b6411503d401e4c01d6f81fdb516905e3609cc647463652721585",
+    "target_bindings_digest": "00a04536c52c381850726de72c810e795365284eb50583a2eac49acca7095b0e",
+    "target_manifest_digest": "fa064459ffd3ba631de5fa0f41db9d3d9f9c72ce56ed213bccc1bc512acaf5fe",
+    "finding_count": 6,
+    "unique_target_count": 16,
+    "prehash_status": "unchanged_at_review"
+  },
+  "blocking_conditions": [
+    {
+      "error_class": "plan_binding",
+      "error_code": "CROSS_FINDING_TARGET_OVERLAP",
+      "detail": "The six approval-required Finding bindings contain 62 target rows for 16 unique paths. All 16 paths are bound by more than one Finding.",
+      "safety_effect": "Each Queue phase slice must reproduce its parent Finding targets and claim against the frozen pre-hashes. After one Finding writes a shared target, later Findings would fail the same original pre-hash; the apply barrier cannot close safely."
+    },
+    {
+      "error_class": "candidate_payload",
+      "error_code": "POSTSTATE_PAYLOAD_INCOMPLETE",
+      "detail": "Only the thin runtime prompt candidate and runtime manifest candidate have staged content and post-hashes. Fourteen of the 16 exact targets have no frozen candidate payload/post-hash.",
+      "safety_effect": "A plan-bound approval cannot prove exact intended post-state, tests, or transaction compensation for the complete target set."
+    }
+  ],
+  "overlap_metrics": {
+    "finding_target_rows": 62,
+    "unique_targets": 16,
+    "duplicate_rows": 46,
+    "targets_with_multiple_finding_owners": 16
+  },
+  "available_candidate_posthashes": {
+    "candidate/codex-prompt-v7.0-runtime.candidate.md": "83da664367581535182e9d2a5851fa0a8521076deb6f69aca1fc56c65ec577bd",
+    "candidate/runtime-manifest-v7.candidate.json": "72b3eaa8abb9287b656763e044e9cacf3debc8e7ddda061a1da70cd441039d1b"
+  },
+  "queue_state_after_review": {
+    "revision": 95,
+    "state": "WAITING_APPROVAL",
+    "current_stage": "REMEDIATE",
+    "next_task": "REMEDIATE-APPROVAL-GATE",
+    "lease_count": 0,
+    "queue_bytes_unchanged": true
+  },
+  "forbidden_workarounds": [
+    "hand-edit Queue task results or digests",
+    "approve overlapping Finding slices and ignore stale pre-hashes",
+    "mark unexecuted Findings complete",
+    "apply the two available payloads as if all 16 targets were ready",
+    "change the authorized target or digest set in place",
+    "touch Live, Current, Host memory, providers, permissions, cleanup, or deletion"
+  ],
+  "required_next_action": "Return to a fresh current audit and plan transaction. Assign each mutable target to exactly one executable Finding or one atomic consolidated Finding, stage all 16 candidate payloads, freeze every intended post-hash, regenerate non-overlapping target bindings and plan digest, and request a new exact A1 authorization.",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "paishu-skill-health/promotion-closure-plan-v1",
+  "plan_id": "plan-skill-runtime-health-closure-20260827-01",
+  "plan_digest": "sha256:b2b01a71e0f6c2f3ec47656cfa3e328607f3b8e887bde1a6178fd0a9a46f8107",
+  "status": "waiting_approval",
+  "mutation_authority": false,
+  "candidate_name": "skill-runtime-health-workbench",
+  "target_binding_digest": "sha256:90540dd2f268985425d29a7202cddad54cf4d683b28bf3183d74433146ba924f",
+  "findings": [
+    "SHG-F001-NO-COMPATIBLE-QUEUE",
+    "SHG-F002-DIRECT-CANDIDATE-VALIDATOR-DRIFT",
+    "SHG-F003-PROMOTER-TREE-SHAPE-DRIFT",
+    "SHG-F004-CANDIDATE-NOT-PROMOTED",
+    "SHG-F005-NO-FRESH-SESSION-EVIDENCE",
+    "SHG-F006-NO-STATIC-AGENT-SKILL-BINDING",
+    "SHG-F007-SPECIALIST-DISPATCH-CONFLICT",
+    "SHG-F008-AGENT-NOT-NECESSARY"
+  ],
+  "queue_policy": {
+    "reuse_compatible_queue": false,
+    "reason": "no compatible executable Queue exists",
+    "on_approval": "create exactly one new foreground lineage; never claim, clone, or advance an incompatible old Queue"
+  },
+  "ordered_phases": [
+    {
+      "phase": "P0-EVOLVE-CEO-TOOLS",
+      "mode": "EVOLVE_AGENT",
+      "action_class": "A1",
+      "purpose": "add the contract-defined user-sponsored-direct candidate branch and generalize atomic no-overwrite Skill-tree promotion to a manifest-defined safe tree including scripts",
+      "targets_slice": "A1-EVOLVE-CEO-PORTABLE",
+      "apply_owner": "independent Rule Governor in a later transaction",
+      "validation": [
+        "python3 -B -m unittest portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_skill_factory.py",
+        "python3 -B -m unittest portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_promote_portable_skill_tree.py",
+        "python3 -B portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_internal_capabilities.py",
+        "python3 -B scripts/validate_paishu_ceo_agent.py --portable-only"
+      ],
+      "stop": "stop at waiting_approval if shadow or protected metrics fail; CEO must not self-approve or self-apply"
+    },
+    {
+      "phase": "P1-VALIDATE-AND-PROMOTE-PORTABLE-SKILL",
+      "mode": "SKILL_FACTORY",
+      "action_class": "A1",
+      "dependencies": ["P0 complete and independently validated"],
+      "targets_slice": "A1-SKILL-PORTABLE",
+      "source": "isolated candidate tree digest sha256:cf6f3adac452b25c53a3f52587360894edbf65d8f1e05f4b868c29252c8c302c",
+      "validation": [
+        "python3 -B portable-runtime/.codex/agents/paishu-ceo-agent/scripts/skill_factory.py validate-candidate <direct-candidate-receipt> --skill-folder <candidate-root>",
+        "python3 -B portable-runtime/.codex/agents/paishu-ceo-agent/scripts/promote_portable_skill_tree.py plan --candidate-root <candidate-root> --target-root <portable-target> --manifest <promotion-manifest> --output <mode-0600-plan>",
+        "python3 -B portable-runtime/.codex/agents/paishu-ceo-agent/scripts/promote_portable_skill_tree.py preview --plan <mode-0600-plan>",
+        "python3 -B -m unittest -v 00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01/tests/test_diagnose.py",
+        "python3 -B scripts/audit_portable_runtime.py",
+        "node portable-runtime/.codex/skills/yonghu-preferences/scripts/verify-skill-routes.mjs"
+      ],
+      "stop": "any candidate, target-absence, source hash, validator, route, or plan drift cancels approval"
+    },
+    {
+      "phase": "P2-LIVE-MIRROR",
+      "action_class": "A2",
+      "dependencies": ["Portable tool and Skill validation pass"],
+      "targets_slice": "A2-LIVE",
+      "approval": "separate exact-target A2 plus host/platform permission",
+      "validation": ["byte parity for every approved CEO-tool and Skill/index target", "no extra Live files", "no reverse Live-to-Portable copy"],
+      "stop": "any Live pre-hash or Portable source drift requires a new A2 approval"
+    },
+    {
+      "phase": "P3-MANIFEST-AND-FRESH-SESSION",
+      "action_class": "A1",
+      "dependencies": ["P2 parity pass"],
+      "targets_slice": "A1-MANIFEST-REFRESH",
+      "validation": [
+        "python3 -B scripts/generate_runtime_governance_manifests.py",
+        "python3 -B scripts/audit_portable_runtime.py",
+        "fresh-session registry discovery of skill-runtime-health-workbench",
+        "VERIFY-POST-FRESH-MEMORY-SETTLEMENT"
+      ],
+      "stop": "fresh-session or settlement not proven means Current remains locked"
+    },
+    {
+      "phase": "P4-CURRENT-REBUILD-AND-RELEASE",
+      "action_class": "A2",
+      "dependencies": ["P3 settlement SUCCEEDED"],
+      "targets_slice": "A2-CURRENT",
+      "approval": "independent exact-target A2 plus host/platform permission; never inherited from Live",
+      "validation": [
+        "python3 -B scripts/build_current_package.py",
+        "affected Portable/Live/Current parity",
+        "bash scripts/restore_on_new_mac.sh --dry-run",
+        "python3 -B scripts/audit_asset_pack_freshness.py",
+        "bash scripts/verify_colleague_pack_checksum.sh",
+        "bash scripts/final_release_check.sh --package"
+      ],
+      "stop": "Current target drift, settlement drift, restore not-ready, checksum failure, or release failure"
+    },
+    {
+      "phase": "P5-POST-CLOSURE-OWNERSHIP",
+      "action_class": "A1",
+      "dependencies": ["P4 complete"],
+      "decision": "do not create paishu-skill-governance-agent",
+      "owner_path": "paishu-cto-agent -> skill-runtime-health-workbench",
+      "reason": "a specialist cannot legally dispatch the Skill and adds no distinct authority or state machine"
+    }
+  ],
+  "approval_model": {
+    "this_packet_is_not_approval": true,
+    "first_approval_scope": "P0 isolated EVOLVE_AGENT front-half and later independently governed Portable apply only",
+    "live_requires_separate_A2": true,
+    "current_requires_separate_A2": true,
+    "phase_drift_requires_rehash_and_reapproval": true
+  },
+  "exclusions": [
+    "no mutation before approval",
+    "no old Queue claim",
+    "no fabricated repetition evidence",
+    "no direct CEO self-approval",
+    "no Live-to-Portable reverse copy",
+    "no automatic implicit invocation",
+    "no Agent creation",
+    "no cleanup, deletion, provider, login, permission change, or background work"
+  ],
+  "next_action": "approve only P0 using the exact plan digest and target-binding digest; later A2 slices remain unapproved"
+}

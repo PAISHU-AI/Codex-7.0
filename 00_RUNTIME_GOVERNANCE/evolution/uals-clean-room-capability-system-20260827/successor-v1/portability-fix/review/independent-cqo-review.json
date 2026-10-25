@@ -1,0 +1,173 @@
+{
+  "schema_version": "uals-successor/portability-fix-independent-cqo-review-v1",
+  "reviewed_at": "2026-08-27T09:30:12Z",
+  "review_mode": "REVIEW",
+  "reviewer": "paishu-cqo-agent",
+  "status": "complete",
+  "verdict": "pass",
+  "scope": "successor-v1 formal verifier portability fix only",
+  "inputs": {
+    "current_formal_target": "services/paishu-neutral-capability-runtime",
+    "candidate": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/portability-fix/candidate",
+    "evaluation": "00_RUNTIME_GOVERNANCE/evolution/uals-clean-room-capability-system-20260827/successor-v1/portability-fix/evaluation",
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e"
+  },
+  "hashes": {
+    "current_formal_pre": {
+      "file_count": 28,
+      "tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+      "verify_sha256": "5a95888520ad4dc704ef547f35ea3ad5f58d762d9f3a02a4158aed1d6402705d"
+    },
+    "candidate_post": {
+      "file_count": 29,
+      "tree_sha256": "3260ad14fa6104dea720eb68179ed37f1c414527bc41b4031ec8b482cee19194",
+      "verify_sha256": "1503492fbacf5a4e8440d8ec2e9748e0afa47bb138605874316439bacde6a45d",
+      "portability_test_sha256": "7647ec9a943d4c6c1759e169e70c878f95a7fac0db39d555c2033377391f42b7",
+      "inventory_sha256": "9bdf8e0e409c00f4629a508e32c6222d27575d72164dc0d3a51caf45a58bc977",
+      "inventory_exact_match": true
+    },
+    "evaluation_packet": {
+      "file_count": 5,
+      "tree_sha256": "429faefe2efd68cba3e66816d9a856f64357ef4a7bc041b63cb41670820e31f5",
+      "files": {
+        "candidate-inventory.json": "9bdf8e0e409c00f4629a508e32c6222d27575d72164dc0d3a51caf45a58bc977",
+        "dependency-audit.json": "e7c14e9b17fff126c61c376fbf913543c791491538191b74c878b0675cdf8888",
+        "frozen-portability-contract.json": "e9c1aadd14466b207ebf2cb76ee5532f51a566124f06c0453668e01d05fbfc78",
+        "portability_probe.py": "278b9b8ae8cc08388e48c6040e4858d801e746de8cbd70a0908622917d283bc5",
+        "verification-receipt.json": "b5603351859522be35e2cedbb1e59566d2f4e8063d97b14909c43bd5824c5a72"
+      }
+    }
+  },
+  "change_scope": {
+    "unchanged_existing_file_count": 27,
+    "changed_files": [
+      "verify.py",
+      "tests/test_verify_portability.py"
+    ],
+    "runtime_mechanism_hashes_unchanged": true,
+    "focused_mechanism_hashes": {
+      "neutral_runtime/engine.py": "00ad4eff717ebc1f2392908ff24e1e12f16ff4758ae0ef80d0f2877ee68fd626",
+      "neutral_runtime/services.py": "d4b8ff9b673aa3d85c1f58cb0363fe3c905b7f76750c7327020ea9963de18dd7",
+      "neutral_runtime/controls.py": "fde26408c47ff4f49b71866e778fe50a78d8591b0af3fe487d5d2e21285d598b",
+      "neutral_runtime/security.py": "4726311cc0616e2a7c1fbaecb64511e8f35a257add927e2a510b8e0a75f2ff60",
+      "tests/test_cqo_round2_regressions.py": "0038e19faeeb9494dab3f37332a497dff900424a2ec62929117ce74a92f0c855"
+    }
+  },
+  "gates": [
+    {
+      "gate": "old-formal-layout-dependency-audit",
+      "verdict": "pass",
+      "evidence": "Old verify.py depends on incorrectly resolved external evidence, candidate and Portable paths and writes receipts/manifests; no other runtime formal file has an executable sibling-layout dependency."
+    },
+    {
+      "gate": "candidate-self-contained-read-only-verifier",
+      "verdict": "pass",
+      "evidence": "Candidate verify.py reads only service-root files, invokes local unittest through the current interpreter, prints JSON to stdout, reports external_evidence_read=false and writes_performed=false, and preserves the exact 29-file tree."
+    },
+    {
+      "gate": "original-regression-suite",
+      "verdict": "pass",
+      "evidence": "49/49 tests passed against the unchanged current formal runtime files."
+    },
+    {
+      "gate": "new-portability-regression",
+      "verdict": "pass",
+      "evidence": "1/1 test passed in an isolated <temp>/formal-service copy; verifier exit 0, JSON status pass, tree unchanged, and the temp root contained only formal-service."
+    },
+    {
+      "gate": "combined-regression-suite",
+      "verdict": "pass",
+      "evidence": "50/50 tests passed on the candidate."
+    },
+    {
+      "gate": "candidate-verify-direct-entrypoint",
+      "verdict": "pass",
+      "evidence": "Direct python3 -B candidate/verify.py exited 0 with 12 passing checks, 50 discovered tests, 76 vectors, 38 capabilities, 200 cold samples, 2000 warm samples, zero failed checks, and unchanged tree hash."
+    },
+    {
+      "gate": "isolated-portability-probe",
+      "verdict": "pass",
+      "evidence": "portability_probe.py exited pass; before/after tree 3260ad14fa6104dea720eb68179ed37f1c414527bc41b4031ec8b482cee19194, candidate_unchanged=true, sibling_names=[], stderr empty, network_calls=0, provider_calls=0."
+    },
+    {
+      "gate": "focused-successor-probes",
+      "verdict": "pass",
+      "evidence": "5/5 round-2 probes passed while engine, services, controls, security and focused-test hashes remained byte-identical to the current formal target."
+    },
+    {
+      "gate": "security-load-recovery",
+      "verdict": "pass",
+      "evidence": "CQO security regressions 10/10, load/recovery 3/3, and base security 5/5 passed."
+    },
+    {
+      "gate": "black-box-vectors",
+      "verdict": "pass",
+      "evidence": "76/76 vectors present with exactly two vectors for each CAP-001 through CAP-038."
+    },
+    {
+      "gate": "capability-coverage",
+      "verdict": "pass",
+      "evidence": "38/38 ordered capability IDs exactly match the runtime registry and coverage map."
+    },
+    {
+      "gate": "education-scope-absence",
+      "verdict": "pass",
+      "evidence": "Hash-based forbidden-token scan returned zero matches."
+    },
+    {
+      "gate": "denylist-exact-hash-and-local-contamination",
+      "verdict": "pass",
+      "evidence": "Candidate files produced zero source/archive exact-hash matches and zero credential/endpoint-literal findings outside the verifier's control expressions. Semantic phrase and source-structure similarity remains manual_check."
+    },
+    {
+      "gate": "artifact-shape",
+      "verdict": "pass",
+      "evidence": "No Skill, Agent, installer, provider-specific, binary, symlink or temp artifact shape was present; candidate_skill_count=0."
+    },
+    {
+      "gate": "protected-evidence-boundary",
+      "verdict": "pass",
+      "evidence": "The candidate carries only frozen input hash metadata; it does not copy or read protected evidence, source archives, source ZIP content or denylist corpus at runtime."
+    },
+    {
+      "gate": "honest-manual-check-boundary",
+      "verdict": "pass",
+      "evidence": "The verifier retains provider cooperative cancellation, remote idempotency, CAP-021/037/038 adapter subcontract, semantic/source-structure contamination and Canonical Skill Live parity as manual_checks rather than automated pass."
+    }
+  ],
+  "manual_checks": [
+    "PROVIDER_SIDE_COOPERATIVE_CANCELLATION",
+    "SELECTED_ADAPTER_REMOTE_IDEMPOTENCY",
+    "CAP_021_CAP_037_CAP_038_ADAPTER_SUBCONTRACTS",
+    "SEMANTIC_AND_SOURCE_STRUCTURE_CONTAMINATION",
+    "CANONICAL_SKILL_LIVE_PARITY_OUTSIDE_SERVICE_SCOPE"
+  ],
+  "residual_risks": [
+    {
+      "severity": "non_blocking",
+      "risk": "The isolated verifier intentionally treats frozen source-input hashes as provenance metadata and cannot independently re-read external protected evidence from the formal service layout."
+    },
+    {
+      "severity": "non_blocking",
+      "risk": "The verifier's inner unittest discovery skips the recursively self-invoking portability test by fixed environment marker; the same 1/1 test was independently run externally and the combined outer suite passed 50/50."
+    },
+    {
+      "severity": "manual_check",
+      "risk": "Provider behavior, selected adapter contracts, semantic/source-structure contamination and Canonical Skill Live parity remain outside this static formal-service review."
+    }
+  ],
+  "network_calls": 0,
+  "provider_calls": 0,
+  "source_zip_read": false,
+  "protected_expression_read": false,
+  "formal_target_modified": false,
+  "portable_modified": false,
+  "live_modified": false,
+  "current_modified": false,
+  "provider_state_modified": false,
+  "cleanup_performed": false,
+  "mutation_authority": false,
+  "replacement_authority": false,
+  "next_safe_action": "CEO may author a new non-applying exact replacement plan bound to the current formal pre-tree and candidate post-tree; this review does not create that plan or authorize replacement."
+}

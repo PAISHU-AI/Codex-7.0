@@ -1,0 +1,33 @@
+{
+  "schema_version":"paishu-skill-health/s3-live-l2-last-plan-v1",
+  "plan_id":"skill-runtime-health-s3-live-exact10-l2-last-20260828-01",
+  "plan_digest":"sha256:b78de981456f3773d23914c3227e95b7a0f34eb76a594202571946beac781906",
+  "state":"WAITING_EXECUTOR_STAGING",
+  "mutation_authority":false,
+  "action_class":"A2",
+  "predecessor":{"plan_id":"skill-runtime-health-s3-live-exact10-20260828-01","plan_digest":"sha256:3aed040794bdd3df2dac8f9267c3c503f5c435306ac5ed57adec3473b1f62c2c","disposition":"superseded-not-executable","finding":"S3-EXEC-F001-CONDITIONAL-DIRECTORY-COMPENSATION-UNAVAILABLE"},
+  "target_count":10,
+  "target_bindings_file_sha256":"sha256:4d1dcf5d3e56f0689dbc587a06ccd88ae9b5823a121846e89c173cea95258b46",
+  "target_binding_digest":"sha256:a21e9945adbe62e2a537e159fed6c4a39c5c33f51a3fb37b3cf0c1a70c80f757",
+  "exact_set_unchanged":true,
+  "execution_order":["L1-CEO5","L3-INDEX","L2-SKILL4"],
+  "state_machine":["PREPARED","L1_PARTIAL","L1_DONE","L3_APPLIED","PRE_L2_COMMIT","L2_PUBLISHED","APPLIED","SETTLEMENT_REQUIRED","POST_PUBLISH_DRIFT"],
+  "state_contracts":{
+    "PREPARED":"mode0600 preimages, exclusive temps, source/prestate snapshot, lock and sealed receipt durable before mutation",
+    "L1_PARTIAL":"zero to four CEO targets replaced; next target and all untouched/executed states revalidated",
+    "L1_DONE":"five CEO targets exact post; L1 preimages remain durable",
+    "L3_APPLIED":"Live index exact post; index preimage durable; no Skill root exists",
+    "PRE_L2_COMMIT":"all exact10 sources rehashed; L1/L3 exact post; Skill target root absent; complete staged four-file tree verified; authorization/plan/receipt/lock revalidated",
+    "L2_PUBLISHED":"kernel no-clobber terminal publish completed; no later governed target mutation permitted",
+    "APPLIED":"receipt durable and exact10 parity verified",
+    "SETTLEMENT_REQUIRED":"L2 publish is proven but receipt/finalization was interrupted; recover only by exact tree and exact10 parity verification, then settle APPLIED",
+    "POST_PUBLISH_DRIFT":"after L2 publish any target/tree/receipt binding drift requires manual intervention; executor performs zero further mutation"
+  },
+  "pre_commit_compensation":{"trigger":"any failure before L2_PUBLISHED","order":["L3-INDEX","L1-CEO5 reverse target order"],"guard":"restore only when current target is exact post and mode0600 preimage is exact pre; third-party drift becomes COMPENSATION_BLOCKED","skill_root_action":"none because L2 has not published"},
+  "terminal_commit_semantics":{"fully_rollback_capable_after_l2_publish":false,"user_approval_accepts_terminal_no_clobber_commit":true,"forbidden_after_publish":["delete Live Skill root","rename Live Skill root","move Live Skill root","rmdir","rmtree","unlink any member of Live Skill root","compensate L1/L3"],"recovery":"verify exact transaction-created tree, exact four file hashes/modes, no extra/missing entries, and exact10 parity; settle APPLIED if exact","drift":"POST_PUBLISH_DRIFT with zero mutation and manual intervention"},
+  "executor_requirements":["fixed exact10 allowlist and frozen order","mode0600 authorization bound to executor/plan/bindings/all targets/platform permission","single mode0600 flock and sealed CAS receipt","PREPARED durable before first mutation","O_NOFOLLOW nlink=1 full identity reads","short-write loops and file/parent fsync","same-directory exclusive temps","source and all target state revalidation before every write","kernel no-clobber directory publish","crash recovery for every declared state","terminal no-delete static and dynamic guards","no free paths/source/argv","no network/subprocess/eval/exec"],
+  "required_tests":["receipt failure immediately after L2 publish enters SETTLEMENT_REQUIRED","exact-tree recovery settles APPLIED","post-publish tree/target drift enters POST_PUBLISH_DRIFT","POST_PUBLISH_DRIFT performs zero mutation","AST and syscall spies prove no rmdir/rmtree/unlink against Live Skill root","failures before L2 compensate L3 then L1","concurrent Skill root creation blocks publish and compensates pre-commit slices","all prior exact10 drift/symlink/hardlink/lock/CAS/short-write/fault cases"],
+  "excluded_project_manifests":["00_RUNTIME_GOVERNANCE/manifests/installed-skills-portable.json","00_RUNTIME_GOVERNANCE/manifests/skill-sources.json","00_RUNTIME_GOVERNANCE/manifests/skill-sources-manifest.md","00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"],
+  "apply_authorization_ready":false,
+  "not_authorized":["Live apply","Current","fresh-session claim","cleanup","provider","background","other Agent resources"]
+}

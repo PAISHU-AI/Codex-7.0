@@ -1,0 +1,280 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "e918d262-01b3-40bc-ac95-e8b86c60725c",
+  "compiled_at": "2026-09-30T11:55:18+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "信息库、故事库和判断库各保存什么，来源、授权与更新要求有何区别？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02117647,
+      "content": "材会靠临时查找，分发和复盘也无法形成复利。\n\n模块 C 的任务，是把“用户洞察”变成后续 D/E/F/G/H/J 都能调用的知识底座：\n\n```text\n用户原话、差评、竞品、案例、产品事实\n ↓\n信息层、故事层、判断层\n ↓\nIP知识库、项目知识库、产品/品类/产业链生命周期库、平台矩阵库\n ↓\n选词、脚本、素材、分发、复盘、回流\n```\n\n## 教学位置\n\n| 项目 | 内容 |\n|---|---|\n| 前置模块 | B 用户洞察方法论 |\n| 后续模块 | D 选词工程化、E/F 脚本工程化、G 素材工程化、H 分发矩阵、J 数据回流 |\n| 学员输入 | Top10 痛点、Top3 机会方向、用户原话、竞品记录、自身案例、产品/服务事实 |\n| 课堂输出 | IP知识库 v1.0、项目知识库 v1.0、判断规则 v1.0、缺口清单、下轮采集清单 |\n| 核心验收 | 任意一条选词或脚本，都能回溯到知识条目和人工判断理由 |\n\n## 三层知识\n\n| 层 | 定义 | 放什么 | 不放什么 | 用途 |\n|---|---|---|---|---|\n| 信息层 | 可核对、可更新的事实 | 产品参数、流程、价格口径、服务范围、平台条件、FAQ、资质、限制 | 无来源的夸张卖点、未经确认的数据 | 保证 AI 不编事实 |\n| 故事层 | 能让内容变具体的场景材料 | 创始人经历、客户原话、使用场景、失败教训、案例片段、对比前后 | 没授权的客户隐私、无法脱敏的原始聊天 | 让内容有真实语境 |\n| 判断层 | 遇到某类情况时如何取舍 | 选题规则、禁用表达、卖点优先级、用户顾虑处理、平台适配、停止条件 | 单纯口号、没有条件的绝对判断 | 让 AI 调用人的判断力 |\n\n三层必须分开。信息层错了，内容会失真；故事层薄了，内容会空；判断层缺了，内容会像通用模板。\n\n## IP知识库与项目知识库\n\n### IP知识库\n\nIP知识库服务于长期表达一致性，解决“我是谁、我为什么可信、我坚持什么”的问题。\n\n必备字段：\n\n```yaml\nip_knowledge_card:\n id: \"\"\n identity: \"\"\n audience: \"\"\n expertise_boundary: \"\"\n core_positions: []\n stories: []\n proof_assets: []\n forbidden_claims: []\n tone_boundary: \"\"\n source_refs: []\n review_state: draft | review | active\n owner: \"\"\n```\n\n使用原则：\n\n- IP 不是人设词堆叠，而是稳定观点、经历、证据和表达边界。\n- 没有证据的履历、服务结果、客户数量和行业地位一律标【待补充】或【待审核】。\n- 观点可以锋利，但必须知道哪些话题不能越界。\n\n### 项目知识库\n\n项目知识库服务于某个产品、服务、客户或经营项目，解决“这件事怎么做成”的问题。\n\n必备字段：",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02274194,
+      "content": "I内容工程化术语卡片\n\n## Applicable scope\n\n- Current governed local knowledge accepted by PAISHU; vector publication remains separately authorization-bound.\n\n## Core knowledge\n\n# AI内容工程化术语卡片\n\n| 术语 | 定义 | 边界/使用提示 |\n|---|---|---|\n| AI内容工坊课程 | 面向线下培训的 AI 内容系统课程，以讲授、练习、个体辅导和提案压力测试推动业务落地。 | 当前主体课件集中在前两天，第 3—4 天细则待补。 |\n| AI内容工程化 | 把知识库、选词、脚本、素材、分发和复盘回流连接成可复制系统。 | 不是单点工具使用。 |\n| 五层积木 | 知识库、选词、脚本、素材、流水线合成与分发。 | 每层可独立迭代，但要保留上下游接口。 |\n| 判断力 | 对用户需求、内容方向、质量边界和业务承诺作出决策的能力。 | AI 可以辅助，最终边界由人确认。 |\n| 信息库 | 产品、参数、流程、FAQ 等可核对事实的集合。 | 需保留来源和日期。 |\n| 故事库 | 创始人经历、客户案例、用户原话和真实场景的集合。 | 需确认授权和可公开范围。 |\n| 判断库 | 沉淀“遇到什么情况如何决策及原因”的规则集合。 | 复盘后持续回流。 |\n| 差评聚类 | 按痛点、场景、顾虑和机会点整理负向反馈。 | 目标是形成方向，不是做漂亮分类。 |\n| 三维交叉判断 | 用户痛点、竞品空白和自身竞争力的交叉分析。 | 必须同时检查兑现能力。 |\n| 选词工程化 | 把关键词选择、层级布局、SEO 植入和账号策略系统化。 | 平台数据需要日期和来源。 |\n| 长尾词 | 更细分、更接近具体需求和转化的搜索词。 | 不等同于所有低热度词。 |\n| 脚本工程化 | 用钩子、结构、批量生成和人工打磨稳定生产脚本。 | 批量生成不能跳过事实核验。 |\n| 去 AI 味 | 用真实场景、数字、个人判断和口语节奏降低通用感。 | 不是简单改口语。 |\n| 素材工程化 | 将素材采集、授权、分类、版本和流水线合成连接成复用系统。 | 第三方素材必须先确认授权。 |\n| 账号矩阵 | 按 IP、引流、转化和搜索等角色分工的账号体系。 | 平台权限和规则需单独复核。 |\n| 爆款识别 | 内容表现显著高于自身基线时，触发结构拆解和复用。 | 阈值需记录样本范围和日期。 |\n| 知识库回流 | 把复盘中的有效结构、关键词、评论和失败原因写回知识库。 | 必须保留复盘证据。 |\n| 知识判断层 | 由事实、故事、判断规则、证据状态和适用边界组成的业务知识层。 | 不等于把所有文件放进一个文件夹。 |\n| 内容工厂 | 把选题、脚本、素材、发布、数据和复盘组织为可重复生产流程。 | 追求稳定产能，不等于无差别批量生成。 |\n| 课程经验阈值 | 课程中用于启动行动或复盘的经验数字，如样本量、完播率或播放量。 | 不是统计保证或平台官方规则，必须记录场景和日期。 |\n| 教学验收 | 通过学员实际产出检查是否掌握，而不是只检查是否听懂。 | 验收物应包括输入、输出、证据和下一动作。 |\n| 源权威顺序 | 决定冲突时优先采用哪一份课程材料的规则。 | 当前 2026-07-29 课件优先于既有 229 条结构化源； 治理解释不能篡改原课。 |\n| 待补充 | 课表或索引声明存在，但当前源未提供足够正文、案例或操作细节。 | 可以登记缺口，不能用推测补写。 |\n| 平台适配层 | 在统一业务知识之上，按淘宝、京东、抖音、小红书等平台调整词库、内容形态、交易路径和指标。",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "ledge base and published to the approved internal vector collection on `2026-09-23`.\n\n## Core knowledge\n\n# AI内容工程化执行 SOP\n\n## 目标\n\n把一次性内容生产变成可复用闭环：洞察、知识沉淀、选词、脚本、素材、分发、复盘和回流。\n\n## 执行合同\n\n| 阶段 | 必要输入 | 关键动作 | 必须产出 | 验收标准 | 异常处理 |\n|---|---|---|---|---|---|\n| 1. 用户洞察 | 评论、差评、客户原话、流失原因、竞品反馈、成交记录 | 保留原话与来源，再做痛点、场景、顾虑和机会聚类 | 洞察样本表、主题簇、证据链接 | 原始记录可回溯，AI 总结没有替代原文 | 样本不足时标注“探索性”，不输出确定性市场结论 |\n| 2. 机会判断 | 洞察主题、竞品内容、自身案例与交付能力 | 用“用户痛点 × 竞品空白 × 自身竞争力”筛选 | 机会优先级表、不能承诺清单 | 每个方向同时有需求证据和兑现路径 | 只有痛点、没有交付能力时进入观察池 |\n| 3. 知识入库 | 已核验事实、案例、判断规则、待核验主张 | 分开信息库、故事库、判断库并记录来源、权限、日期；按模块 C 扩展版补充生命周期和平台矩阵对象 | 可检索知识条目、证据状态、缺口记录 | 事实与判断分离，敏感信息已脱敏，后续选词/脚本能回溯到知识 ID | 模块 C 扩展版可用于教学，但不声称是原课 PPT/PDF 完整正文 |\n| 4. 选词工程化 | 知识条目、搜索词、用户问题、平台数据 | 划分核心词、场景词、痛点词、长尾词和转化词 | 词库、意图标签、内容选题 | 关键词含来源、平台、日期和用户意图 | 无当前平台数据时标记 `needs-refresh` |\n| 5. 脚本工程化 | 单一目标、目标用户、关键词、证据与 CTA | 组织钩子、问题、判断、卖点、证据、边界和行动召唤 | 可拍摄脚本、事实清单、人工审校记录 | 一个脚本一个主目标；事实、语气、合规均已人工确认 | 示例数字不得自动替换成客户事实 |\n| 6. 素材工程化 | 脚本、镜头需求、人物与品牌资产 | 采集或生成素材，记录版本、授权、提示词和变量 | 素材清单、授权记录、版本关系 | 所有第三方资产可追溯；变量实验可复现 | 授权不明的素材禁止进入公开成片 |\n| 7. 分发与矩阵 | 成片、账号角色、平台要求、权限 | 按平台与账号角色分发，记录发布时间和素材版本 | 发布台账、账号—内容映射 | 发布记录可追溯；平台口径已复核 | 不把养号、流量阈值等经验当作平台保证 |\n| 8. 数据复盘 | 曝光、完播、互动、线索、成交、成本和时间范围 | 对照目标与基线，定位有效结构、失败原因和异常 | 复盘表、结论置信度、下一轮实验 | 指标定义一致，结论有时间窗和样本边界 | 小样本只生成假设，不生成因果结论 |\n| 9. 知识库回流 | 已核验复盘结论、用户新原话、失败原因 | 更新原知识条目或新增判断规则，标记版本与来源 | 新版本知识、失效记录、下一轮触发条件 | 能说明“改了什么、为何改、何时再验” | 冲突结论并存并标注适用条件，不直接覆盖 |\n\n## 对外事实门",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01947368,
+      "content": "课件主要覆盖 Day 1 与 Day 2；Day 3、Day 4 只有项目结构说明，没有完整辅导表或路演评分表。\n\n## 系统主链\n\n```text\n用户洞察\n→ 知识库\n→ 选词\n→ 脚本\n→ 素材\n→ 分发\n→ 数据复盘\n→ 知识库回流\n```\n\n这条链路同时是教学顺序和业务运行顺序。每个模块必须形成可带走的中间资产，不能只停留在听懂。\n\n## 模块契约\n\n| 模块 | 主题 | 输入 | 输出 | 当前材料状态 |\n|---|---|---|---|---|\n| A | AI时代认知与方法论 | 业务经历、团队现状、能力边界 | 三个认知、五层积木、人机分工原则 | 完整 |\n| B | 用户洞察方法论 | 用户原话、差评、竞品、流失原因、自身案例 | Top10痛点、聚焦切口、竞品空白、Top3方向 | 完整 |\n| C | AI知识库搭建 | 洞察结论、IP材料、项目材料、判断规则 | IP库、项目库、信息/故事/判断三层资产 | 原课件待补；扩展版 v1.0 已入库 |\n| D | 选词工程化 | 洞察词、竞品词、业务词 | 五层词库、账号阶段策略、植入规则 | 完整 |\n| E | 脚本工程化（从零） | 知识库、词库、内容目标 | 四类钩子、三段脚本、批量初稿、人工定稿 | 与 D 合并呈现 |\n| F | 脚本工程化（爆款） | 竞品爆款、知识库、结构拆解 | 爆款解剖报告、5条改造脚本、回流规则 | 完整 |\n| G | 素材工程化 | 脚本、参考画面、产品素材 | 图片/视频素材、分类库、质检记录 | 完整 |\n| H | 分发与矩阵 | 内容、素材、账号、团队/外部产能 | 账号矩阵、发布计划、KOC/KOL/招聘路径 | 完整但平台经验需复审 |\n| J | 数据复盘与回流 | 发布数据、成交数据、内容版本 | 复盘结论、爆款拆解、判断层更新、行动计划 | 完整 |\n\n## 教学闭环\n\n每个模块按同一节奏交付：\n\n1. 认知：说明为什么做、常见错误和能力边界。\n2. 方法：给出框架、步骤、判断点和输出物。\n3. 演示：用真实或已脱敏案例展示输入到输出。\n4. 实战：学员用自己的业务完成一个最小样本。\n5. 验收：对照检查项，不通过就不进入下一模块。\n6. 回流：把有效判断、失败原因和数据写回知识库。\n\n## 结营验收\n\n- 能说清 AI内容工程化与单点工具使用的差别。\n- 有第一版用户洞察、词库、脚本或素材成果，而非只有听课笔记。\n- 能指出自己业务最先跑通的一个场景。\n- 能说明人工在哪些节点负责判断和质量。\n- 有 30/60/90 天行动节奏或与之等价的阶段计划。\n- 对课程中的平台规则、案例数字和工具能力知道何时需要复核。\n\n## 不应被误读的地方\n\n- “四天课程”与“两天课程地图”不冲突：两天是核心教学，后两天是辅导和验证。\n- 当前课件没有模块 C 原始正文；`modules/module-c-ai-knowledge-base.md` 是课程扩展版，可用于教学补断点，但不能冒充 PPT/PDF 原文。\n- 课程中的工具名是当时的实现选择，方法链不依赖某一个模型或平台。",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01333333,
+      "content": "ad When\n\n当要引用、重写、分享、安装、出售或分发本批来源的任何内容时读取。\n\n## Owner\n\nPAISHU CDO + Rule Governor。\n\n## Update Trigger\n\n发现新的许可证、授权或来源权利信息。\n\n## Validation\n\n许可证字段仅描述归档中检测到的文本家族和指纹；它不授予任何复制、分发、安装或商业使用权。\n\n| ID | 归档 | 检测到的许可证 | 状态 | 允许结论 |\n|---|---|---|---|---|\n| ZK-001 | `agent-browser. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-002 | `ai-storyboard. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-003 | `ant-design. zip` | `ant-design/LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-004 | `app-store-screenshots. zip` | `app-store-screenshots/LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-005 | `architecture-diagram-generator. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-006 | `audit-and-fix. zip` | `audit-and-fix/LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-007 | `audit-website. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-008 | `baoyu-article-illustrator. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-009 | `baoyu-cover-image. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-010 | `baoyu-image-cards. zip` | `LICENSE` | PAISHU-Proprietary-v1. 0 | 仅限内部学习与安全重述； 不得复制、分发、安装、公开或商业使用，除非另有经核验授权 |\n| ZK-011 | `baoyu-infographic. zip` | `LICENSE` | PAISHU-Proprietary-v1.",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "模块 C · AI知识库搭建（课程扩展版）",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-MODULE-C-AI-KNOWLEDGE-BASE-A20D204027D0",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "AI内容工程化术语卡片",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-GLOSSARY-D8389F43D982",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/glossary-d8389f43d982__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/glossary-d8389f43d982__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "AI内容工程化执行 SOP",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-EXECUTION-PLAYBOOK-D60FAEE4BC54",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "AI内容工坊课程架构",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-COURSE-ARCHITECTURE-470A359B9597",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/course-architecture-470a359b9597__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/course-architecture-470a359b9597__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "许可证与权利矩阵",
+      "knowledge_id": "KB-83-ZK-SKILLS-INTAKE-20260809-LICENSE-AND-RIGHTS-MATRIX-2EB533286B68",
+      "knowledge_file": "80-政策风险权利与敏感边界/83-版权许可隐私与授权/zk-skills-intake-20260809/10_知识文档_KB/license-and-rights-matrix-2eb533286b68__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/80-%E6%94%BF%E7%AD%96%E9%A3%8E%E9%99%A9%E6%9D%83%E5%88%A9%E4%B8%8E%E6%95%8F%E6%84%9F%E8%BE%B9%E7%95%8C/83-%E7%89%88%E6%9D%83%E8%AE%B8%E5%8F%AF%E9%9A%90%E7%A7%81%E4%B8%8E%E6%8E%88%E6%9D%83/zk-skills-intake-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/license-and-rights-matrix-2eb533286b68__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "e8748638-e78f-4b77-8cc7-c90709d2fec0",
+    "response_id": "01a0f0662a06757fba098f62600d3e44",
+    "usage": {
+      "tokens": {
+        "input_tokens": 197376,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 197376,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 12.916,
+    "returned_document_text_retained": false,
+    "request_sha256": "298c42ade48ac2a027496ef200e0b045353556464d9a41134aa116fd67003b93",
+    "evidence_units_sent": 769
+  }
+}

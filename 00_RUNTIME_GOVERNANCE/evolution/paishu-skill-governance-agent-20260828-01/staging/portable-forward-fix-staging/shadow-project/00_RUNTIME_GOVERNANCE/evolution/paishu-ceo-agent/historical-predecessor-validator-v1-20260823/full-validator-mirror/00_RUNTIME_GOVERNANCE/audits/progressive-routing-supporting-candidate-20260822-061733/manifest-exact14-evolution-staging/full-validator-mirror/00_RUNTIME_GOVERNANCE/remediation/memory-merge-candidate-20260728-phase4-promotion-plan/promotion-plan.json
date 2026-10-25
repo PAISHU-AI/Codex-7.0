@@ -1,0 +1,153 @@
+{
+  "schema": "paishu-ceo/phase4-exact-target-portable-promotion-plan-v1",
+  "generated_at": "2026-07-28T22:08:38.179374+08:00",
+  "source_phase3_dir": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates",
+  "status": "blocked_plan_only_no_apply_ready",
+  "mutation_authority": false,
+  "apply_authorized": false,
+  "runtime_mutation_allowed": false,
+  "portable_write_allowed": false,
+  "live_mirror_allowed": false,
+  "current_rebuild_allowed": false,
+  "action_class": "A2_exact_target_portable_promotion_required_later",
+  "plan_scope": "Two skill candidate exact targets only; generate frozen plan metadata without applying.",
+  "items": [
+    {
+      "plan_item_id": "phase4-promote-skill-01",
+      "skill": "knowledge-gated-ecommerce-article-delivery",
+      "action_type": "replace_exact_file",
+      "exact_target": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "target_exists": false,
+      "target_pre_sha256": null,
+      "candidate_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates/candidate/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "candidate_exists": true,
+      "candidate_sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "candidate_hash_matches_phase3": true,
+      "phase3_source_portable_sha256": "sha256:6d4e0e4f900b6d286cb26e8c8ba7060e7ce4b3fce63cb878b29e9b9726972d38",
+      "target_pre_hash_matches_phase3_source": false,
+      "target_line_count": null,
+      "candidate_line_count": 65,
+      "apply_ready": false,
+      "status": "blocked_target_missing_for_replace_exact_file",
+      "blocked_reason": "The requested Portable exact target does not exist, so replace_exact_file cannot be safely planned as an apply-ready operation. Owner must either locate the correct existing target or authorize a separate create_exact_file plan.",
+      "preconditions_for_any_future_apply": [
+        "apply_authorized must be true in a new approval-bound plan",
+        "mutation_authority must be granted only for exact listed targets",
+        "target current sha256 must equal target_pre_sha256 immediately before replace",
+        "candidate current sha256 must equal candidate_sha256 immediately before replace",
+        "platform filesystem permission must be available for the exact target",
+        "no HOME, Live mirror, or Current rebuild action is included in this plan"
+      ],
+      "post_apply_validation_commands": [
+        "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md')\nprint('sha256:'+hashlib.sha256(p.read_bytes()).hexdigest())\nPY",
+        "python3 -B scripts/audit_portable_runtime.py",
+        "python3 -B scripts/validate_paishu_ceo_agent.py",
+        "python3 -B scripts/validate_paishu_cleaner_agent.py"
+      ]
+    },
+    {
+      "plan_item_id": "phase4-promote-skill-02",
+      "skill": "paishu-content-file-design",
+      "action_type": "replace_exact_file",
+      "exact_target": "portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md",
+      "target_exists": true,
+      "target_pre_sha256": "sha256:c109a2bf0840033222922b2fa953b1a180e14a7a6bf3e9feac624620e6a0cbfa",
+      "candidate_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates/candidate/skills/paishu-content-file-design/SKILL.md",
+      "candidate_exists": true,
+      "candidate_sha256": "sha256:0503613218fa2e34b3a3ed1dc0101eff6987b70a837f15636c21e93a920aab71",
+      "candidate_hash_matches_phase3": true,
+      "phase3_source_portable_sha256": "sha256:aa890ecffbd7ca1ec1b42e9639d69b6bfe10e0d321f64343e5cee6c951ebf047",
+      "target_pre_hash_matches_phase3_source": false,
+      "target_line_count": 120,
+      "candidate_line_count": 112,
+      "apply_ready": false,
+      "status": "blocked_target_pre_hash_drift_from_phase3_source",
+      "blocked_reason": "The current Portable target pre-hash differs from the Phase 3 source Portable hash. Replacing it with the Phase 3 candidate could discard current Portable-owned content; regenerate a candidate against the current target before apply.",
+      "preconditions_for_any_future_apply": [
+        "apply_authorized must be true in a new approval-bound plan",
+        "mutation_authority must be granted only for exact listed targets",
+        "target current sha256 must equal target_pre_sha256 immediately before replace",
+        "candidate current sha256 must equal candidate_sha256 immediately before replace",
+        "platform filesystem permission must be available for the exact target",
+        "no HOME, Live mirror, or Current rebuild action is included in this plan"
+      ],
+      "post_apply_validation_commands": [
+        "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md')\nprint('sha256:'+hashlib.sha256(p.read_bytes()).hexdigest())\nPY",
+        "python3 -B scripts/audit_portable_runtime.py",
+        "python3 -B scripts/validate_paishu_ceo_agent.py",
+        "python3 -B scripts/validate_paishu_cleaner_agent.py"
+      ]
+    }
+  ],
+  "blocked_items": [
+    {
+      "plan_item_id": "phase4-promote-skill-01",
+      "skill": "knowledge-gated-ecommerce-article-delivery",
+      "action_type": "replace_exact_file",
+      "exact_target": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "target_exists": false,
+      "target_pre_sha256": null,
+      "candidate_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates/candidate/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "candidate_exists": true,
+      "candidate_sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "candidate_hash_matches_phase3": true,
+      "phase3_source_portable_sha256": "sha256:6d4e0e4f900b6d286cb26e8c8ba7060e7ce4b3fce63cb878b29e9b9726972d38",
+      "target_pre_hash_matches_phase3_source": false,
+      "target_line_count": null,
+      "candidate_line_count": 65,
+      "apply_ready": false,
+      "status": "blocked_target_missing_for_replace_exact_file",
+      "blocked_reason": "The requested Portable exact target does not exist, so replace_exact_file cannot be safely planned as an apply-ready operation. Owner must either locate the correct existing target or authorize a separate create_exact_file plan.",
+      "preconditions_for_any_future_apply": [
+        "apply_authorized must be true in a new approval-bound plan",
+        "mutation_authority must be granted only for exact listed targets",
+        "target current sha256 must equal target_pre_sha256 immediately before replace",
+        "candidate current sha256 must equal candidate_sha256 immediately before replace",
+        "platform filesystem permission must be available for the exact target",
+        "no HOME, Live mirror, or Current rebuild action is included in this plan"
+      ],
+      "post_apply_validation_commands": [
+        "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md')\nprint('sha256:'+hashlib.sha256(p.read_bytes()).hexdigest())\nPY",
+        "python3 -B scripts/audit_portable_runtime.py",
+        "python3 -B scripts/validate_paishu_ceo_agent.py",
+        "python3 -B scripts/validate_paishu_cleaner_agent.py"
+      ]
+    },
+    {
+      "plan_item_id": "phase4-promote-skill-02",
+      "skill": "paishu-content-file-design",
+      "action_type": "replace_exact_file",
+      "exact_target": "portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md",
+      "target_exists": true,
+      "target_pre_sha256": "sha256:c109a2bf0840033222922b2fa953b1a180e14a7a6bf3e9feac624620e6a0cbfa",
+      "candidate_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates/candidate/skills/paishu-content-file-design/SKILL.md",
+      "candidate_exists": true,
+      "candidate_sha256": "sha256:0503613218fa2e34b3a3ed1dc0101eff6987b70a837f15636c21e93a920aab71",
+      "candidate_hash_matches_phase3": true,
+      "phase3_source_portable_sha256": "sha256:aa890ecffbd7ca1ec1b42e9639d69b6bfe10e0d321f64343e5cee6c951ebf047",
+      "target_pre_hash_matches_phase3_source": false,
+      "target_line_count": 120,
+      "candidate_line_count": 112,
+      "apply_ready": false,
+      "status": "blocked_target_pre_hash_drift_from_phase3_source",
+      "blocked_reason": "The current Portable target pre-hash differs from the Phase 3 source Portable hash. Replacing it with the Phase 3 candidate could discard current Portable-owned content; regenerate a candidate against the current target before apply.",
+      "preconditions_for_any_future_apply": [
+        "apply_authorized must be true in a new approval-bound plan",
+        "mutation_authority must be granted only for exact listed targets",
+        "target current sha256 must equal target_pre_sha256 immediately before replace",
+        "candidate current sha256 must equal candidate_sha256 immediately before replace",
+        "platform filesystem permission must be available for the exact target",
+        "no HOME, Live mirror, or Current rebuild action is included in this plan"
+      ],
+      "post_apply_validation_commands": [
+        "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md')\nprint('sha256:'+hashlib.sha256(p.read_bytes()).hexdigest())\nPY",
+        "python3 -B scripts/audit_portable_runtime.py",
+        "python3 -B scripts/validate_paishu_ceo_agent.py",
+        "python3 -B scripts/validate_paishu_cleaner_agent.py"
+      ]
+    }
+  ],
+  "apply_ready_count": 0,
+  "blocked_count": 2,
+  "plan_sha256": "sha256:6a7b5486c8710dff19aecd13a2d637fd289483e7583bbcced319b2f9b83078d6"
+}

@@ -1,0 +1,104 @@
+{
+  "agent_front_half_approval_granted": false,
+  "candidate_hash": "sha256:ffe7f8046431d8cd336f171914decc60f92d72a104514c264743833698ac55e7",
+  "candidate_id": "promotion-bundle-integrity-v1-20260720",
+  "candidate_manifest_sha256": "sha256:8edec298c07ba385f26300e8ff187c8c151106ba0a59df9bec9b0c2dc449e239",
+  "evaluation": {
+    "baseline": {
+      "passed": 2,
+      "report_sha256": "sha256:87021258b527f301b8e5702d75c584da5d433554749ca8cfc6da1783fa4d7d5b",
+      "total": 24
+    },
+    "candidate_canonical": {
+      "passed": 24,
+      "report_sha256": "sha256:28d8009c9e81127aa24605eb240b1ef7e3e976030bc027b85dd02b212ec15ef1",
+      "total": 24
+    },
+    "focused_tests": {
+      "passed": 41,
+      "report_sha256": "sha256:c6a60c3f24fb1f70c34bfb704e0f1fa9e084ede24e86e503ec1b05ab63314b02",
+      "total": 41
+    },
+    "full_agent_tests": {
+      "passed": 353,
+      "report_sha256": "sha256:c73ac7540e81ccc7a21d9c25cc0b7c8194930b61aa5415a978f14cc1a1242957",
+      "total": 353
+    },
+    "integration_canonical_final": {
+      "passed": 24,
+      "report_sha256": "sha256:8e64b193eee5cef5b2fbe4b3072da8b81cc237407955d68c1b01cd424173cff1",
+      "total": 24
+    },
+    "integration_canonical_initial_failure": {
+      "passed": 1,
+      "report_sha256": "sha256:e3f37f1a925e5cb7f04fcf99a9314776633ad57e3c364aadd9dc6e2d1be02df3",
+      "total": 24
+    }
+  },
+  "evaluation_manifest_sha256": "sha256:5888e3484e85f508b320eb9a9623f897a17430e827b0989c11680f2847babdc1",
+  "external_rule_governor": {
+        "apply_invoked": true,
+        "authorization_present": true,
+        "authorization_sha256": "sha256:ed3152c85fbf6e72af503a770bb35de3a5f358e6a458d58aa3bf879b37a725f9",
+    "focused_tests_passed": 65,
+    "focused_tests_total": 65,
+    "inspect_mutation_performed": false,
+    "inspect_ok": true,
+    "outer_bundle_raw_sha256": "sha256:5cf843b22d9f50f43bfe88d3f87979ae525d0f10e4e87e9b28bf328a266f4448",
+    "outer_bundle_self_sha256": "sha256:bf0cb75e7962bfb6d3e8f3613d9de152deb16f6195b387f698a6c65ec20e4338",
+    "promoter_sha256": "sha256:f2a1a65200da984bb85fd55c3a7a6987a5bf0091ac0e5866c9af42f3881dd0cc",
+        "receipt_present": true,
+        "receipt_sha256": "sha256:440bd2ebeae9d9ac417604367e445b09f88852059a6d9b7423033eaccdc073c2",
+        "security_review": "pass",
+        "state": "PORTABLE_VERIFIED_AWAITING_A4",
+        "test_sha256": "sha256:3c9b2edcd99fc373408b6836fd75100a6a9f178ee16930d7091b56376c8588e5",
+        "verify_ok": true
+  },
+  "failure_governance": [
+    {
+      "disposition": "fixed_and_retested",
+      "failure_code": "FORMAL_INTEGRATION_ROOT_STALE",
+      "result": "The first canonical integration evaluation passed only 1 of 24 cases; the formal staging roots were then aligned byte-for-byte with the frozen R4 candidate and passed 24 of 24."
+    },
+    {
+      "disposition": "zero_ledger_write_then_rebound",
+      "failure_code": "EXTERNAL_PROMOTER_DIGEST_DRIFT",
+      "result": "The Agent validator rejected a stale promoter binding before a waiting ledger was written."
+    },
+    {
+      "disposition": "stale_evidence_retained_and_fresh_lineage_created",
+      "failure_code": "POST_WAITING_BUNDLE_BUILDER_MISSING",
+      "result": "The first waiting lineage could not safely produce the post-WAITING bundle. The project Rule Governor added an independent prepare control plane, and a fresh promoter-bound waiting lineage was generated."
+    },
+    {
+      "disposition": "hardened_and_security_re_reviewed",
+      "failure_code": "OUTER_BUNDLE_PUBLICATION_IDENTITY_GAPS",
+      "result": "Atomic name publication, fd/temp/final inode identity, hardlink, mode, byte-identical replacement, postcheck, and exact cleanup cases were hardened before final freeze."
+    }
+  ],
+  "agent_front_half_final_state": "WAITING_APPROVAL",
+  "current_observed_state": "PORTABLE_VERIFIED_AWAITING_A4",
+  "fresh_waiting_bundle_sha256": "sha256:87f19b86dcbb465d2ccd2fb457b294622a583737778e9dca44ea96f18b3264e1",
+  "fresh_waiting_ledger_sha256": "sha256:5171784be0f0186d2931ec74c6bc1ef67ca22a57815ac1df852581f49c6eb264",
+  "frozen_cases_sha256": "sha256:ea23125e82a4e41eff5bdee5e0c519faaa529efcdf57a66fd075ccda420c95cb",
+  "frozen_evaluator_sha256": "sha256:1552282e83488a1ce3a16f6e1b56c13450b90d445392f213a260dcf71a993e1f",
+  "agent_front_half_mutation_authority": false,
+  "next_safe_action": "Continue through a separate approval- and platform-permission-bound A4 Live synchronization and downstream fresh-session, Current, restore, freshness, checksum, and release gates. The candidate Agent must not perform or validate those actions.",
+  "outer_bundle_prepared": true,
+  "observed_mutation_state": {
+    "cleanup_mutated": false,
+    "current_mutated": false,
+    "live_mutated": false,
+    "memory_mutated": false,
+    "portable_mutated_by_external_rule_governor": true
+  },
+  "promotion_plan_sha256": "sha256:a287f8965dba47f2b2a7c34ab23c65e8b4bd6484110ff5ae010c0afa3ae6a73d",
+  "raw_session_content_included": false,
+  "residual_non_runtime_cache_count": 2,
+  "schema_version": "paishu-ceo-agent/evolution-transaction-summary-v1",
+  "sensitive_data_included": false,
+  "stale_waiting_bundle_sha256": "sha256:498c505a21cacf6a94fcb42bc276775a9c48f13b6026ec346c009d2d9f04594c",
+  "stale_waiting_ledger_sha256": "sha256:93af3bea543481d07f9e093770dba68bd667d867e4ec753743e8235a16b0c18c",
+  "target_bindings_digest": "sha256:9b85876c397ac9ba8d59cb2fd7ac5896a54e77fea0e92c3c14edd93d996d1ed9",
+  "waiting_packet_sha256": "sha256:6b09d8a7d3f875a54d0c2e665836c95ca4290ba2cada0eb6c3c4523348cf437f"
+}

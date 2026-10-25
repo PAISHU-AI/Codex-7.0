@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-skill-health/local-diagnostic-v1",
+  "type": "object",
+  "required": ["schema_version", "run_id", "mode", "scope", "authority", "summary", "skills", "findings", "repair_plan", "residual_risk", "next_action"],
+  "properties": {
+    "schema_version": {"const": "paishu-skill-health/local-diagnostic-v1"},
+    "run_id": {"type": "string"},
+    "mode": {"enum": ["status", "health", "activity", "repair_plan", "verify"]},
+    "scope": {
+      "type": "object",
+      "required": ["targets", "target_limit", "exclusions"],
+      "properties": {
+        "targets": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string"}},
+        "target_limit": {"const": 5},
+        "exclusions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "authority": {"type": "object", "required": ["mutation_authority", "action_class", "network_allowed"], "properties": {"mutation_authority": {"const": false}, "action_class": {"const": "A1"}, "network_allowed": {"const": false}}, "additionalProperties": false},
+    "summary": {"type": "object"},
+    "skills": {"type": "array", "minItems": 1, "maxItems": 5},
+    "findings": {"type": "array"},
+    "repair_plan": {"type": ["object", "null"]},
+    "residual_risk": {"type": "array"},
+    "next_action": {
+      "type": "object",
+      "required": ["type", "status", "finding_ids", "mutation_authority", "approval_required"],
+      "properties": {
+        "type": {"enum": ["close_check", "provide_redacted_evidence", "request_exact_approval", "manual_review", "route_to_governance_owner"]},
+        "status": {"enum": ["complete", "manual_check", "ready", "blocked"]},
+        "finding_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "mutation_authority": {"const": false},
+        "approval_required": {"enum": ["none", "A2"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

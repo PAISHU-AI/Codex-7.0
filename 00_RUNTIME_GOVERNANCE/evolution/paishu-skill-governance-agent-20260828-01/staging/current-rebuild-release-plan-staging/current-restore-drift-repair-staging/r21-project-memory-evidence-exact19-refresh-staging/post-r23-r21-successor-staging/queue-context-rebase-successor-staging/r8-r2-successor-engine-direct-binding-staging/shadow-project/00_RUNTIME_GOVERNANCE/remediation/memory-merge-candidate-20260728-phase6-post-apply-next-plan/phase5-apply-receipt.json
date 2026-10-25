@@ -1,0 +1,84 @@
+{
+  "schema": "paishu-ceo/phase5-post-apply-receipt-v1",
+  "generated_at": "2026-07-28T22:20:52.354915+08:00",
+  "mutation_authority": false,
+  "apply_authorized": false,
+  "receipt_scope": "Post-apply review only. Host already applied Phase 5 A2 exact-target Portable promotion; this file records evidence and does not authorize further mutation.",
+  "source_phase5_plan": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase5-rebased-candidates/rebased-promotion-plan.json",
+  "applied_targets": [
+    {
+      "target": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "host_action": "create_exact_file",
+      "expected_post_sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "observed": {
+        "path": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+        "exists": true,
+        "sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+        "bytes": 5062
+      },
+      "post_hash_ok": true
+    },
+    {
+      "target": "portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md",
+      "host_action": "replace_exact_file",
+      "expected_post_sha256": "sha256:fb158884c5eecbc5f9044c65be017e5ca891e606bd80977b6fbb8ef00bd79e73",
+      "observed": {
+        "path": "portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md",
+        "exists": true,
+        "sha256": "sha256:fb158884c5eecbc5f9044c65be017e5ca891e606bd80977b6fbb8ef00bd79e73",
+        "bytes": 13835
+      },
+      "post_hash_ok": true
+    }
+  ],
+  "post_apply_review_commands": [
+    {
+      "command": "python3 -B scripts/audit_portable_runtime.py",
+      "exit_code": 1,
+      "ok": false,
+      "observed_blockers": [
+        "Live/Portable codex skill drift: live missing knowledge-gated-ecommerce-article-delivery",
+        "Live/Portable codex skill drift: paishu-content-file-design/SKILL.md differs",
+        "routing.unassigned_skills includes knowledge-gated-ecommerce-article-delivery",
+        "routing.compatibility_index_complete is false"
+      ],
+      "non_blocking_green_subresults": [
+        "skill_validation validator_failures empty",
+        "custom_agent_validation ok true",
+        "agent_skill_validation ok true",
+        "vendor_agent_routing ok true",
+        "prompt_constants live_global_agents_matches_runtime true",
+        "codex_memories diff empty"
+      ]
+    },
+    {
+      "command": "python3 -B scripts/validate_paishu_ceo_agent.py",
+      "exit_code": 0,
+      "ok": true,
+      "observed": {
+        "unit_test_count": 441,
+        "eval_case_count": 35,
+        "governance_master_eval_case_count": 8
+      }
+    },
+    {
+      "command": "python3 -B scripts/validate_paishu_cleaner_agent.py",
+      "exit_code": 0,
+      "ok": true,
+      "observed": {
+        "unit_test_count": 72,
+        "eval_case_count": 26,
+        "live_parity": true
+      }
+    }
+  ],
+  "memory_aggregate_policy": {
+    "deferred_paths": [
+      "MEMORY.md",
+      "memory_summary.md",
+      "raw_memories.md"
+    ],
+    "decision": "deferred_no_aggregate_overwrite",
+    "reason": "Phase 2/3 found no safe full-file merge; future durable additions must be itemized as ad_hoc notes or rollout summaries and reviewed separately."
+  }
+}

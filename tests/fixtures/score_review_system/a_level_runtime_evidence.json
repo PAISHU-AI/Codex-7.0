@@ -1,0 +1,159 @@
+{
+  "schema": "paishu-score-review-evidence/v1",
+  "mutation_authority": false,
+  "records": [
+    {
+      "id": "architecture_validator",
+      "dimension": "ARCH",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_runtime_version_contract.py",
+      "summary": "Runtime version and authority contract validated in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "routing_validator",
+      "dimension": "ROUTE",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/validate_paishu_ceo_agent.py --routing-only",
+      "summary": "CEO, Cleaner, and Governance Master routing negative controls passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "control_plane_validator",
+      "dimension": "CTRL",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/validate_paishu_ceo_agent.py",
+      "summary": "Control-plane catalog and queue invariants validated in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "governance_validator",
+      "dimension": "GOV",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_runtime_version_contract.py",
+      "summary": "Governance and authority boundaries validated in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "security_validator",
+      "dimension": "SEC",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Security and package-boundary release checks passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "maintainability_validator",
+      "dimension": "MAINT",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B -m unittest tests/test_score_review_system.py",
+      "summary": "Score review executor tests passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "content_system_validator",
+      "dimension": "CONTENT",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B portable-runtime/.codex/skills/paishu-content-system-engine/scripts/validate_content_system.py",
+      "summary": "Content ecosystem registry, owner boundary, visual brief, and content-to-image handoff checks passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "brand_identity_validator",
+      "dimension": "BRAND",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/validate_gpt_image_skill_system.py --run-tests",
+      "summary": "Brand-capable visual vertical routing and image-governance boundaries passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "ip_worldview_validator",
+      "dimension": "IP",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/validate_gpt_image_skill_system.py --run-tests",
+      "summary": "Character consistency, sequential story, and IP-shaped visual owner boundaries passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "commerce_conversion_validator",
+      "dimension": "COMMERCE",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/validate_ecommerce_six_blades.py",
+      "summary": "Ecommerce pipeline, proof, objection, CTA, and conversion handoff checks passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "values_risk_validator",
+      "dimension": "VALUE",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Unsupported-claim, provider, image-model, and compliance-boundary checks passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "checksum",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/verify_colleague_pack_checksum.sh PAISHU-Codex-Current.SHA256.txt",
+      "summary": "Current checksum verified in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "restore_dry_run",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/restore_on_new_mac.sh --dry-run",
+      "summary": "Restore dry-run readiness passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "package_freshness",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_asset_pack_freshness.py",
+      "summary": "Current package freshness passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "fresh_session_discovery",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "fresh Codex task discovery probe",
+      "summary": "Fresh-session discovery passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "final_release",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Full release check passed in the current run.",
+      "currentness": "current"
+    },
+    {
+      "id": "fresh_queue_closeout",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "paishu-ceo-agent GLOBAL_CONTROL_PLANE closeout receipt",
+      "summary": "Fresh queue lineage reached VERIFY and CLOSEOUT in the current run.",
+      "currentness": "current"
+    }
+  ]
+}

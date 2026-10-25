@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu/current-memory-reconciliation-validation-summary-v1",
+  "created_at": "2026-08-04T03:40:09.273571+00:00",
+  "action_class": "A1",
+  "mutation_authority": false,
+  "passed": [
+    "python3 -B scripts/audit_runtime_version_contract.py",
+    "python3 -B scripts/audit_role_activation_contract.py --source-only",
+    "python3 -B scripts/validate_paishu_ceo_agent.py",
+    "python3 -B scripts/validate_paishu_cleaner_agent.py",
+    "python3 -B scripts/validate_paishu_executive_agents.py",
+    "python3 -B scripts/audit_skill_lifecycle.py",
+    "node portable-runtime/.codex/skills/yonghu-preferences/scripts/verify-skill-routes.mjs",
+    "python3 -B -m unittest tests.test_current_package_contract tests.test_audit_asset_pack_freshness tests.test_restore_readiness tests.test_current_only_asset_policy tests.test_active_consumer_docs_contract tests.test_asset_pack_restore_contract tests.test_post_delivery_closeout_contract",
+    "portable promotion target existence check for 5 files",
+    "python3 -B scripts/audit_project_memory_evidence.py",
+    "python3 -B scripts/audit_knowledge_governance.py",
+    "python3 -B scripts/validate_knowledge_skill_closed_loop.py"
+  ],
+  "expected_blockers": [
+    {
+      "command": "python3 -B scripts/audit_portable_runtime.py",
+      "exit_code": 1,
+      "reason": "diffs.codex_memories remains non-empty; latest counts Portable 231, Live 211, live_only 0, portable_only 20, conflicts 7"
+    },
+    {
+      "command": "bash scripts/restore_on_new_mac.sh --dry-run",
+      "exit_code": 1,
+      "reason": "memory union preflight fails closed with target_only=0, conflicting=7, restore_dry_run_ready=0"
+    },
+    {
+      "command": "python3 -B scripts/audit_asset_pack_freshness.py --package 'Asset package ZIP/Current'",
+      "exit_code": 1,
+      "reason": "Current ZIP is stale and was intentionally not rebuilt under A1"
+    },
+    {
+      "command": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "exit_code": 1,
+      "reason": "script exits at audit_portable_runtime.py because memory drift is still unresolved"
+    }
+  ],
+  "not_performed": [
+    "Live sync",
+    "Current rebuild",
+    "delete/cleanup",
+    "provider/network action",
+    "unreviewed aggregate overwrite"
+  ],
+  "evidence_repair": {
+    "appended_evidence_records": 28,
+    "appended_invalidation_records": 28,
+    "post_audit": "ok=true, evidence_records=1192, invalidation_records=915, error_count=0, warning_count=0"
+  }
+}

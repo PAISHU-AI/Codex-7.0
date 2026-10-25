@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"paishu-progressive-routing-node-receipt-l1-v1.schema.json",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","receipt_id","run_id","registry_version","registry_sha256","node_id","node_source_sha256","current_owner","matched_signals","excluded_signals","reads","unread_branches","decision_status","decision_code","next_read","visited_nodes","current_depth","cycle_detected","mutation_authority","runtime_mutation_performed","residual_risk","timestamp"],
+  "properties":{
+    "schema_version":{"const":"paishu-progressive-routing/node-receipt-l1/v1"},
+    "receipt_id":{"type":"string"},"run_id":{"type":"string"},"registry_version":{"type":"string"},
+    "registry_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"node_id":{"type":"string"},
+    "node_source_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"current_owner":{"type":"string"},
+    "matched_signals":{"type":"array","items":{"type":"string"}},"excluded_signals":{"type":"array","items":{"type":"string"}},
+    "reads":{"type":"array","items":{"type":"object","required":["file_id","canonical_path","observed_sha256","reason","status"],"properties":{"file_id":{"type":"string"},"canonical_path":{"type":"string"},"observed_sha256":{"type":"string"},"reason":{"type":"string"},"status":{"enum":["read","unavailable","manual_check"]}},"additionalProperties":false}},
+    "unread_branches":{"type":"array","items":{"type":"string"}},
+    "decision_status":{"enum":["continue","complete","waiting_input","manual_check","blocked"]},"decision_code":{"type":"string"},
+    "next_read":{"type":"array","items":{"type":"string"}},"visited_nodes":{"type":"array","items":{"type":"string"}},
+    "current_depth":{"type":"integer","minimum":0},"cycle_detected":{"type":"boolean"},
+    "mutation_authority":{"const":false},"runtime_mutation_performed":{"const":false},"residual_risk":{"type":"array","items":{"type":"string"}},
+    "timestamp":{"type":"string","format":"date-time"}
+  }
+}

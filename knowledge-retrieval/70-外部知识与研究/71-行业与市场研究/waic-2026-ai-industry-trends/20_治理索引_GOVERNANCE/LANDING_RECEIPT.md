@@ -1,0 +1,12 @@
+# Landing Receipt
+
+- batch_id: `AB-20260917-007-e84d9cc09ef4`
+- authorization_id: `global-continue-20260917-AB-20260917-007-e84d9cc09ef4`
+- business_date: `2026-09-17`
+- legacy_prehash: `sha256:07b992e0a069b2bab3f8df611e4f263e4a35f9d2e122bd38445475e60cf71e44`
+- staged_target_tree_sha256_before_receipt: `sha256:0eae0d9c6148ff7fe71ed956c2e9c46489785c49613af365cce07c24bead480c`
+- final_ids: `KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-00-INDEX-90DD1B44B31E, KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-01-TREND-MAP-B1BF3C531F67, KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-02-INDUSTRY-CARDS-3268091D5A83, KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-03-RAG-QA-525A6DA5970D, KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-04-VERIFICATION-CHECKLIST-4E504FEF7276, KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-05-UPDATE-INTAKE-PROTOCOL-99BCA2C01719`
+- source_byte_parity: `true`
+- content_applicability_verified: `false`
+- current_selection_changed: `false`
+- vector_changed: `false`

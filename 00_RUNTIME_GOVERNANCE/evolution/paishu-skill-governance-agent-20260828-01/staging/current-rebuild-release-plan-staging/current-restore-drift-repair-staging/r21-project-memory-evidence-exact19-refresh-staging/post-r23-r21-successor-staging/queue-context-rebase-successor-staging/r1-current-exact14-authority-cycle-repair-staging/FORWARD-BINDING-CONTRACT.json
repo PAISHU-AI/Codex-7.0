@@ -1,0 +1,50 @@
+{
+  "edges": [
+    [
+      "queue_identity",
+      "plan"
+    ],
+    [
+      "current_authority",
+      "plan"
+    ],
+    [
+      "plan",
+      "authorization"
+    ],
+    [
+      "authorization",
+      "queue_final_record"
+    ]
+  ],
+  "forbidden_edges": [
+    [
+      "plan",
+      "queue_full_file_sha256"
+    ],
+    [
+      "authorization",
+      "queue_full_file_sha256"
+    ],
+    [
+      "queue_final_record",
+      "plan_input"
+    ]
+  ],
+  "integrity": {
+    "approval_required": true,
+    "ordered_exact14": true,
+    "platform_permission_required": true,
+    "tamper_detection": true,
+    "target_prehash_required": true
+  },
+  "mutation_authority": false,
+  "nodes": [
+    "queue_identity",
+    "current_authority",
+    "plan",
+    "authorization",
+    "queue_final_record"
+  ],
+  "schema_version": "paishu/r21-forward-noncyclic-binding-v1"
+}

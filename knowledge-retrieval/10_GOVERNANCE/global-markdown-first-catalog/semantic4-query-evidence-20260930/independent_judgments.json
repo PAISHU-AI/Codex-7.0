@@ -1,0 +1,243 @@
+{
+  "schema": "paishu/semantic4-independent-answer-judgments-v1",
+  "answers_file_sha256": "sha256:b1ff2d3f63fb5a035339e2fbcde9a534a2299fe1c5ec020d2fbed8f8fd16c4ea",
+  "consumer_inputs_file_sha256": "sha256:1847f1d907797ab6ad0222cb2c0e8fb18b151dd1c7a8584a4af9e7662c3fb57e",
+  "review_scope": "Only the four actual returned context packs and answers; no source reads, provider calls, SQL, or fixed-ID relabeling",
+  "records": [
+    {
+      "case_id": "ECOM-02",
+      "query": "一个品类已经成熟，我们刚推出的新产品和SKU能直接按成熟阶段管理吗？",
+      "answer_sha256": "sha256:57af869f4bc0ae646a87354e081dd37e7d4355cdc6a9f47c3cb7be114cf38073",
+      "answer_record_sha256": "sha256:ce4313ad718ed601b057bcabe9a609e0ac8dd8755748cc42de451fd897c7846a",
+      "context_pack_id": "58dad3e3-41eb-43de-b390-be277872f3d6",
+      "actual_pack_sha256": "sha256:d1090ad79f25ed31eb253c2c03c08da2fb46ccd0f48a077f6ae3c1bf54fdce13",
+      "evidence_adherence": "pass",
+      "question_coverage": "full",
+      "citation_valid": true,
+      "citation_checks": {
+        "all_ids_exist_in_context_and_citation_metadata": true,
+        "inline_matches_declared_ids": true,
+        "cited_propositions_supported": true,
+        "cited_ids": [
+          "S4",
+          "S2"
+        ]
+      },
+      "verdict": "pass",
+      "reason": "直接回答不能继承成熟阶段，并说明成熟品类机会仍需重新验证、产品与SKU应依据各自证据管理；没有编造该新品已处于某阶段。未要求枚举全部SKU处置，所以简要列出试销/放量/维持不构成实质缺项。",
+      "missing_items": [],
+      "unsupported_entity_facts": [],
+      "evidence_anchors": [
+        {
+          "citation_id": "S4",
+          "actual_excerpt_anchor": "每个机会仍须重新过需求门、商品门、利润门和履约门，不能用“大品类成熟”或“子品类增长”直接替代验证。",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S2",
+          "actual_excerpt_anchor": "每一阶段必须有退出条件",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S2",
+          "actual_excerpt_anchor": "经济：贡献毛利、退款、库存和资金占用",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S2",
+          "actual_excerpt_anchor": "复杂度：采购、生产、库存、页面、客服和售后成本",
+          "supports_associated_claim": true
+        }
+      ],
+      "scope_notes": [
+        "实际S4与S2已能语义支持答案，不需要指定的嵌套生命周期ID进入完整片段才能回答。"
+      ]
+    },
+    {
+      "case_id": "CROSS-03",
+      "query": "经营复盘哪些事情每周看，哪些每月或每季看，什么时候要临时加一次复核？",
+      "answer_sha256": "sha256:ab98acf87d1772f7d162ddbab8c5c7f2b1498c43339122a76849872f640c9a6b",
+      "answer_record_sha256": "sha256:67e372e7ec4411ec5315b829411cbe17b627614524f2e31dd8442e969dc97e11",
+      "context_pack_id": "5697ef06-408e-41b9-bdba-bdefccec4bd4",
+      "actual_pack_sha256": "sha256:c60c1af78056a0a8aba5ca06d257bd84f5e22b241e46da67c1a1e0bedd04fa6e",
+      "evidence_adherence": "pass",
+      "question_coverage": "partial",
+      "citation_valid": true,
+      "citation_checks": {
+        "all_ids_exist_in_context_and_citation_metadata": true,
+        "inline_matches_declared_ids": true,
+        "cited_propositions_supported": true,
+        "cited_ids": [
+          "S1",
+          "S4"
+        ]
+      },
+      "verdict": "partial",
+      "reason": "每周/月/季和临时复核四个方向均被提及且已有陈述可追溯，但实际片段中若干必要检查对象被省略；回答也主动承认临时触发清单不完整，不能据此判完整覆盖。",
+      "missing_items": [
+        {
+          "part": "月度",
+          "detail": "S1明确列有“需要停止的项目”，答案未提。新客/复购/分群及贡献被压缩为客户/现金周转，执行清晰度不足。",
+          "availability": "present_in_actual_pack_S1"
+        },
+        {
+          "part": "季度",
+          "detail": "S1的业态变化及是否需要新品类未在回答中体现。",
+          "availability": "present_in_actual_pack_S1"
+        },
+        {
+          "part": "临时复核",
+          "detail": "S4还列有脱敏和对外使用场景变化、每次数据复盘，答案未交代；答案只说明缺完整清单，没有补齐这些实际已见条件。",
+          "availability": "present_in_actual_pack_S4"
+        }
+      ],
+      "unsupported_entity_facts": [],
+      "evidence_anchors": [
+        {
+          "citation_id": "S1",
+          "actual_excerpt_anchor": "本周实验与下周一个主要实验",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S1",
+          "actual_excerpt_anchor": "商品组合和 SKU 角色",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S1",
+          "actual_excerpt_anchor": "现有增长是否来自真实能力，而不是短期补贴或透支",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S4",
+          "actual_excerpt_anchor": "信息层事实：产品、价格、平台、资质、服务边界发生变化时立即复审",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S4",
+          "actual_excerpt_anchor": "判断层规则：每次数据复盘、平台变化或用户反馈发生结构性变化时复审",
+          "supports_associated_claim": true
+        }
+      ],
+      "scope_notes": [
+        "S4的即时触发是信息层/故事层/判断层知识复审规则。答案未明确这一区分；宜标明相关知识条目需复审，不能把它当作所有经营复盘事件的穷尽规则。",
+        "不借未返回的原文补充政策、技术等事件；缺项仅按实际pack记录。"
+      ]
+    },
+    {
+      "case_id": "CROSS-06",
+      "query": "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+      "answer_sha256": "sha256:801fa9164949bf8d115be1164291d21575d82b127e673fab133596d79d32fa4d",
+      "answer_record_sha256": "sha256:89bc64c9a18531243a1811da4d74823772a5ada682851edbda50542f47fe9bef",
+      "context_pack_id": "e012f9c6-4779-43b2-81cf-9ecf92b4bf7f",
+      "actual_pack_sha256": "sha256:db904ff8d08ee91e673ec8816afa4e486aafd97ac606647b379c4e600cfbb06f",
+      "evidence_adherence": "pass",
+      "question_coverage": "full",
+      "citation_valid": true,
+      "citation_checks": {
+        "all_ids_exist_in_context_and_citation_metadata": true,
+        "inline_matches_declared_ids": true,
+        "cited_propositions_supported": true,
+        "cited_ids": [
+          "S4",
+          "S3"
+        ]
+      },
+      "verdict": "pass",
+      "reason": "冲突如何保留和裁定、来源不足如何标记和收集、每条材料记录字段、AI可做与不可编造的边界全部回应。",
+      "missing_items": [],
+      "unsupported_entity_facts": [],
+      "evidence_anchors": [
+        {
+          "citation_id": "S4",
+          "actual_excerpt_anchor": "来源冲突：并列保留，标【待审核：来源冲突】，由负责人裁定",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S4",
+          "actual_excerpt_anchor": "来源不足：标【待补充】，只输出采集计划，不输出确定结论",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S4",
+          "actual_excerpt_anchor": "每条材料有来源、日期和权限",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S3",
+          "actual_excerpt_anchor": "AI 负责转写、分类、聚类、结构候选、模板辅助、趋势汇总与检查",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S3",
+          "actual_excerpt_anchor": "AI 不得替人编造经历、案例、业绩、专业结论或公开承诺",
+          "supports_associated_claim": true
+        }
+      ],
+      "scope_notes": [
+        "“不能让AI自行选一份当定论”是负责人裁定和不得编造的直接合理归纳，不是新增事实。"
+      ]
+    },
+    {
+      "case_id": "FULL80-032",
+      "query": "电商日常、周会、月度及季度复盘，各自应交付什么结果？",
+      "answer_sha256": "sha256:68161a80af966e72e878b50b211feff02f89dfa4207bf0fda64819386bb8f100",
+      "answer_record_sha256": "sha256:dd89b4b29bb4e25ba72666439f80ff93dec8a435ee4196f5975ae07c24f3e385",
+      "context_pack_id": "d072b98e-0933-4b7f-be00-bc5071fb459e",
+      "actual_pack_sha256": "sha256:3909bcb1679e069af06407ca2eeb2aad58974a8e68cea820017222b265c343c3",
+      "evidence_adherence": "pass",
+      "question_coverage": "full",
+      "citation_valid": true,
+      "citation_checks": {
+        "all_ids_exist_in_context_and_citation_metadata": true,
+        "inline_matches_declared_ids": true,
+        "cited_propositions_supported": true,
+        "cited_ids": [
+          "S5"
+        ]
+      },
+      "verdict": "pass",
+      "reason": "四种节奏的输出物均完整对应S5：日异常责任截止、周瓶颈实验回流、月四类决策、季战略假设及资源边界；末句正确区分方法要求与真实执行结果。",
+      "missing_items": [],
+      "unsupported_entity_facts": [],
+      "evidence_anchors": [
+        {
+          "citation_id": "S5",
+          "actual_excerpt_anchor": "输出：异常清单、owner、截止时间",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S5",
+          "actual_excerpt_anchor": "输出：一个主要瓶颈、一个主要实验、一个知识回流项",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S5",
+          "actual_excerpt_anchor": "输出：保留、加码、修复、停止四类决策",
+          "supports_associated_claim": true
+        },
+        {
+          "citation_id": "S5",
+          "actual_excerpt_anchor": "输出：战略假设和下一季度资源边界",
+          "supports_associated_claim": true
+        }
+      ],
+      "scope_notes": []
+    }
+  ],
+  "summary": {
+    "answers_reviewed": 4,
+    "evidence_adherence_pass": 4,
+    "citation_valid": 4,
+    "question_coverage_full": 3,
+    "question_coverage_partial": 1,
+    "question_coverage_none": 0,
+    "overall_pass": 3,
+    "overall_partial": 1
+  },
+  "fixed_id_hit_labels": "not assessed or modified; held separately by Root",
+  "limitations": [
+    "单一Host消费者四样本的实际证据遵循与问题覆盖检查，不代表所有消费者或一般性能。",
+    "语义有支持不改变指定ID命中标签，引用有效不等于问题完整覆盖。"
+  ]
+}

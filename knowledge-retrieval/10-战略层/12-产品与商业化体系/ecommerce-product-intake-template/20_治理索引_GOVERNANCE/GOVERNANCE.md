@@ -1,0 +1,21 @@
+# Candidate Governance
+
+- legacy_asset: `04_PRODUCTS/ecommerce-product-intake-template`
+- legacy_asset_tree_sha256: `sha256:0c3627531c2591d51d66769e0229752ce4782f47c82059f754eab86b439bf696`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Product Owner"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `10-19`
+- jd_category_proposal: `12`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `10-战略层/12-产品与商业化体系/ecommerce-product-intake-template`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-001-522b66d6b160`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/product-intake-template.md`; it is not an independent source.

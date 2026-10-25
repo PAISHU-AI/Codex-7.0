@@ -1,0 +1,8 @@
+# Version Index
+
+| knowledge_id | version | file | generated_at | updated_at | supersedes | superseded_by | is_current |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-11-PERSONAL-IP-AND-KNOWLEDGE-AGENT-NARRATIVE-REVIEW-PERSONAL-IP-KNOWLEDGE-AGENT-NARRATIVE-D0746D736FBB | 1.0 | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260917.md | 2026-09-17 | 2026-09-17 | null | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260928.md | false |
+| KB-11-PERSONAL-IP-AND-KNOWLEDGE-AGENT-NARRATIVE-REVIEW-PERSONAL-IP-KNOWLEDGE-AGENT-NARRATIVE-D0746D736FBB | 1.1 | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260928.md | 2026-09-28 | 2026-09-28 | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260917.md | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260930.md | false |
+| KB-11-PERSONAL-IP-AND-KNOWLEDGE-AGENT-NARRATIVE-REVIEW-PERSONAL-IP-KNOWLEDGE-AGENT-NARRATIVE-D0746D736FBB | 1.2 | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260928.md | 10_知识文档_KB/kb-11-personal-ip-and-knowledge-agent-narrative-review-personal-ip-knowledge-agent-narrative-d0746d736fbb-local-review__20260930.md | false |
+| KB-11-PERSONAL-IP-AND-KNOWLEDGE-AGENT-NARRATIVE-REVIEW-PERSONAL-IP-KNOWLEDGE-AGENT-NARRATIVE-D0746D736FBB | 1.3 | 10_知识文档_KB/kb-11-personal-ip-and-knowledge-agent-narrative-review-personal-ip-knowledge-agent-narrative-d0746d736fbb-local-review__20260930.md | 2026-09-30 | 2026-09-30 | 10_知识文档_KB/personal-ip-knowledge-agent-narrative-d0746d736fbb__20260930.md | null | true |

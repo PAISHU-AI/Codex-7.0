@@ -1,0 +1,75 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/repair-receipt-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "repair_round": 1,
+  "generated_at": "2026-08-27T11:33:01Z",
+  "owner": "paishu-cto-agent",
+  "status": "complete_waiting_fresh_cqo_round_2",
+  "mutation_authority": false,
+  "review_input_bindings": {
+    "INDEPENDENT-CQO-REVIEW.md": "dae9b7d08927a17ccdd863d98c20db4ee40c413cd367d767ba98c174c83cef69",
+    "independent-cqo-review.json": "2b0953f58b8246780ba662fe448f87113f1b65e1ef2868f8819b35624af214ee",
+    "negative-control-receipt.json": "b6cc77a39476a99bd9536f3c363c063697c3303511d974ce70629f2d103ea58f"
+  },
+  "finding_repairs": [
+    {
+      "finding_id": "CQO-R1-001",
+      "status": "repaired",
+      "evidence": [
+        "verification receipt capability_matrix_sha256 equals frozen manifest",
+        "binding regression test also hashes the source capability matrix bytes"
+      ]
+    },
+    {
+      "finding_id": "CQO-R1-002",
+      "status": "repaired",
+      "evidence": [
+        "exact top-level and nested receipt structures are validated",
+        "extra properties and malformed optional model evidence are rejected",
+        "results clusters retries and handoffs require source references",
+        "unsafe classes attempt overflow and retry_allowed mismatch are rejected",
+        "commands remain inert token arrays"
+      ]
+    },
+    {
+      "finding_id": "CQO-R1-003",
+      "status": "repaired",
+      "evidence": [
+        "nonempty unrelated graph enters absent_graph_fallback",
+        "usable graph relation remains dependency_graph mode",
+        "risk gaps remain visible"
+      ]
+    }
+  ],
+  "validation": {
+    "command": ["python3", "-B", "-m", "unittest", "discover", "-s", "00_RUNTIME_GOVERNANCE/evolution/testing-stage-skill-upgrade-20260827/tests", "-v"],
+    "tests_run": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "candidate_hash_and_binding_check": "pass",
+    "critical_contamination_hits": 0,
+    "provider_invocation_count": 0,
+    "command_execution_count_by_candidate": 0
+  },
+  "repaired_candidate_trees": {
+    "09-testing": "590ff74c4f6984d02f73487a0028cbc1ee8f78b37cca154b3f2cdc53e09d590b",
+    "40-qa-pro": "d1ac698da8a78c54670d29af144525427c77464c891d70e84c2b7c3aaae14cdf"
+  },
+  "refreshed_receipts": {
+    "candidate-inventory.json": "9bd28c052ff385bf609e544576867ef0c4c5e46aa6df0f97fcbb3dcd2a0c777e",
+    "verification-receipt.json": "0f5ed0d6d768a1ff429aff0af143840196086d8dd66289bfac64ebadd50846c2"
+  },
+  "scope_controls": {
+    "portable_live_current_mutation_count": 0,
+    "service_edit_count": 0,
+    "support_skill_edit_count": 0,
+    "review_or_closeout_edit_count": 0,
+    "portable_promotion_plan_created": false
+  },
+  "residual_risk": [
+    "fresh independent CQO round 2 has not yet run",
+    "generic quick_validate remains unavailable because its yaml dependency is absent"
+  ],
+  "next_safe_action": "fresh independent paishu-cqo-agent round 2 review"
+}

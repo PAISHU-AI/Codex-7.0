@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAISHU 系统详情总览｜2026-07-25</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+      background: #f5f7f4;
+    }
+
+    :root {
+      --paper: #f5f7f4;
+      --paper-2: #eef3ef;
+      --ink: #172124;
+      --muted: #536164;
+      --line: #cfd9d4;
+      --blue: #1f5f85;
+      --blue-2: #dcebf2;
+      --green: #2f7668;
+      --green-2: #dceee9;
+      --gold: #a8842c;
+      --card: #ffffff;
+      --soft: #f9fbfa;
+      --danger: #8a2d3b;
+      --mono: "Noto Sans Mono CJK SC", "Noto Sans Mono", monospace;
+      --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 10.4pt;
+      line-height: 1.72;
+    }
+
+    body {
+      counter-reset: page-section;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      position: relative;
+      padding: 21mm 20mm 18mm;
+      page-break-after: always;
+      background:
+        linear-gradient(90deg, rgba(31, 95, 133, .055) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(47, 118, 104, .05) 1px, transparent 1px),
+        var(--paper);
+      background-size: 10mm 10mm;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 5mm solid #1f5f85;
+      pointer-events: none;
+    }
+
+    .header,
+    .footer {
+      position: absolute;
+      left: 20mm;
+      right: 20mm;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 7.8pt;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .header {
+      top: 10mm;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .footer {
+      bottom: 8mm;
+      border-top: 1px solid var(--line);
+      padding-top: 3mm;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: 27pt;
+      max-width: 150mm;
+    }
+
+    h2 {
+      font-size: 19pt;
+      margin-bottom: 7mm;
+    }
+
+    h3 {
+      font-size: 12pt;
+      margin-bottom: 2.5mm;
+    }
+
+    p {
+      margin: 0 0 3.4mm;
+    }
+
+    .deck-label {
+      display: inline-block;
+      color: var(--green);
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: 8pt;
+      letter-spacing: .08em;
+      margin-bottom: 7mm;
+    }
+
+    .subtitle {
+      max-width: 145mm;
+      margin-top: 8mm;
+      font-size: 12pt;
+      color: #314044;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 10mm;
+      align-items: end;
+      min-height: 216mm;
+      padding-top: 18mm;
+    }
+
+    .cover-panel {
+      border-left: 2.5mm solid var(--gold);
+      padding-left: 7mm;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+      margin-top: 12mm;
+    }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5mm;
+      min-height: 25mm;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--blue);
+      font-size: 20pt;
+      line-height: 1;
+      margin-bottom: 2mm;
+    }
+
+    .summary-box {
+      background: #173f56;
+      color: #fff;
+      padding: 7mm;
+      border-radius: 2mm;
+    }
+
+    .summary-box h3 {
+      color: #fff;
+    }
+
+    .summary-box p {
+      color: #dcebf2;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 8pt;
+      font-weight: 500;
+      margin-bottom: 2mm;
+    }
+
+    .system-card,
+    .component-card,
+    .hook-card,
+    .engine-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 1.7mm solid var(--blue);
+      padding: 4.8mm 5mm;
+      margin-bottom: 4mm;
+      break-inside: avoid;
+    }
+
+    .component-card {
+      border-left-color: var(--green);
+    }
+
+    .hook-card {
+      border-left-color: var(--gold);
+    }
+
+    .engine-card {
+      border-left-color: #677d8a;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 20mm 1fr;
+      gap: 2mm 3mm;
+      margin-top: 2mm;
+      font-size: 9.2pt;
+    }
+
+    .meta span:nth-child(odd) {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin: 3mm 0 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 6mm;
+      padding: 1mm 2.2mm;
+      background: var(--blue-2);
+      color: #174e70;
+      border: 1px solid #bdd3de;
+      font-size: 7.8pt;
+      font-weight: 700;
+    }
+
+    .tag.green {
+      background: var(--green-2);
+      border-color: #bddbd4;
+      color: #25685d;
+    }
+
+    .tag.gold {
+      background: #f2ead7;
+      border-color: #dfcfaa;
+      color: #765c18;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin: 3mm 0 6mm;
+      break-inside: avoid;
+    }
+
+    .table th,
+    .table td {
+      border-bottom: 1px solid var(--line);
+      padding: 2.8mm 3mm;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .table th {
+      background: #e7f0ee;
+      color: #214f55;
+      font-size: 8pt;
+      letter-spacing: .04em;
+    }
+
+    .table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .flow {
+      background: #102f42;
+      color: #eaf5f2;
+      padding: 5mm;
+      font-family: var(--mono);
+      font-size: 8.7pt;
+      white-space: pre-wrap;
+      margin: 4mm 0 5mm;
+      border-left: 1.5mm solid var(--gold);
+    }
+
+    .note {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 4mm;
+      color: #334145;
+      margin: 4mm 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+    }
+
+    .list-tight {
+      margin: 0;
+      padding-left: 5mm;
+    }
+
+    .list-tight li {
+      margin-bottom: 1.5mm;
+    }
+
+    .source-list {
+      font-size: 8.2pt;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .danger {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    @media screen {
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page {
+        box-shadow: 0 8mm 22mm rgba(23, 33, 36, .14);
+        margin: 8mm 0;
+      }
+    }
+
+    @media print {
+      body {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="header"><span>PAISHU SYSTEM DETAIL</span><span>2026-07-25</span></div>
+    <div class="cover-grid">
+      <div>
+        <span class="deck-label">A14 科技系统 · Runtime Governance Report</span>
+        <h1>PAISHU 系统详情总览</h1>
+        <p class="subtitle">当前口径：原 20 个系统级对象已经收口为 12 个顶层系统，加 8 个下挂组件、钩子或执行链。写作栈已并入 Content System；PPT / PDF / HTML 创作钩子不再是顶层系统，但作为 active implementation hook 保留。</p>
+        <div class="metric-row">
+          <div class="metric"><strong>12</strong>顶层系统</div>
+          <div class="metric"><strong>8</strong>下挂组件</div>
+          <div class="metric"><strong>1</strong>活动路由</div>
+        </div>
+      </div>
+      <div class="summary-box">
+        <h3>执行结论</h3>
+        <p>当前系统不是二十个平级系统。顶层系统负责权威、治理、生产、审查和知识；下挂组件负责具体执行链。所有 route-bearing Skill 资产仍只允许一个活动路由：PAISHU Source Route。</p>
+      </div>
+    </div>
+    <div class="footer"><span>PAISHU DESIGN</span><span>Copyright © 2026 by PAISHU. All rights reserved.</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>01 / STRUCTURE</span><span>12 + 8 System Model</span></div>
+    <div class="section-kicker">// 01</div>
+    <h2>总结构</h2>
+    <div class="flow">原 20 个系统级对象
+= 12 个顶层系统
++ 8 个下挂组件 / 钩子 / 执行链
+
+被合并的关键项：
+8. Writing Stack / Human Voice System -> PAISHU Content System
+9. PPT / PDF / HTML Creation Hook System -> subordinate implementation hook</div>
+    <table class="table">
+      <thead>
+        <tr><th>层级</th><th>数量</th><th>职责</th><th>不可做的事</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>顶层系统</td><td>12</td><td>定义权威、控制面、生产域、审查层、知识治理、领域系统框架。</td><td>不能互相抢权威；不能制造审批或平台权限。</td></tr>
+        <tr><td>下挂组件</td><td>8</td><td>提供具体执行链、实现钩子、主题适配、内容知识门禁。</td><td>不能成为第二 route；不能替代顶层系统。</td></tr>
+        <tr><td>生产钩子</td><td>5</td><td>在启动、内容生产、文件交付、closeout、Obsidian 保存时触发前台流程。</td><td>不是后台 daemon；不能自动运行无关 Skill。</td></tr>
+        <tr><td>支持引擎</td><td>8</td><td>作为 explicit-only / support-only 机制提供 packet、执行或分类能力。</td><td>不能捕获最终交付 owner；不能 bypass CEO/Cleaner/Governance Master。</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>核心规则：</strong>Portable 是 canonical source；Live 是 execution mirror；Current 是 delivery derivative。任何包、镜像、审查或清理都不能反向把 Live / Current 当成第二权威源。</div>
+    <div class="footer"><span>PAISHU DESIGN</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>02 / TOP-LEVEL SYSTEMS</span><span>Runtime And Control</span></div>
+    <div class="section-kicker">// 02</div>
+    <h2>顶层系统 1-4：权威与控制面</h2>
+
+    <article class="system-card">
+      <h3>1. Canonical Portable Runtime Authority</h3>
+      <p>PAISHU Runtime 的源头权威系统。它定义 Skills、Custom Agents、memories 和 runtime rules 的 canonical source。</p>
+      <div class="meta"><span>作用</span><span>保证 Portable / Live / Current 的非竞争关系。</span><span>边界</span><span>Portable 是 canonical；Live 只是当前机器执行镜像；Current 只是发包衍生物。</span><span>验证</span><span><code>audit_portable_runtime.py</code>、restore、package freshness、final release gate。</span></div>
+      <div class="tag-row"><span class="tag">source truth</span><span class="tag green">portable-first</span><span class="tag gold">no reverse overwrite</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>2. PAISHU CEO Control Plane</h3>
+      <p>最高有界执行整合层，负责 G01-G15、跨层 runtime governance、重复工作 Skill 演进和 CEO Agent 自身演进。</p>
+      <div class="meta"><span>形态</span><span>个人 Codex Custom Agent，不是 Skill、route、Plugin、daemon 或 approval authority。</span><span>队列</span><span>STATUS、AUDIT、REMEDIATE 是同一前台 durable Queue 的不同目标深度。</span><span>边界</span><span>不能制造 A3/A4 批准；不能绕过平台权限；不能代替 Cleaner 删除。</span></div>
+      <div class="tag-row"><span class="tag">G01-G15</span><span class="tag">Queue 1.4.0</span><span class="tag green">bounded integrator</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>3. PAISHU Cleaner Governance</h3>
+      <p>前台清理治理和高风险治理资产复核系统。它从只读扫描开始，输出 P0-P4 cleanup priority 或 high-risk review report。</p>
+      <div class="meta"><span>普通清理</span><span>S1_FAST 默认快速扫描；S2_DEEP 仅在明确深扫或确认升级后运行。</span><span>高风险</span><span>覆盖 memory、project evidence、user-skills、Live、Current、治理机制等可能 stale 的 governed assets。</span><span>边界</span><span>P0-P4 不是审批等级；申请删除也不是删除授权。</span></div>
+      <div class="tag-row"><span class="tag">S1 / S2</span><span class="tag gold">P0-P4 priority</span><span class="tag green">read-only first</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>4. Governance Master Routing</h3>
+      <p>CEO 和 Cleaner 都明确未命中后才评估的只读跨 owner 路线规划系统。</p>
+      <div class="meta"><span>形态</span><span>现有 paishu-ceo-agent 的 GOVERNANCE_MASTER 模式，不是新 Agent。</span><span>输出</span><span><code>governance-master/route-plan-v1</code>，包含 primary owner、handoff owners 和下一前台任务。</span><span>边界</span><span><code>mutation_authority=false</code>，不能直接执行、同步、删除、安装或改权限。</span></div>
+      <div class="tag-row"><span class="tag">read-only route plan</span><span class="tag green">post CEO/Cleaner miss</span></div>
+    </article>
+
+    <div class="footer"><span>PAISHU DESIGN</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>03 / TOP-LEVEL SYSTEMS</span><span>Production Systems</span></div>
+    <div class="section-kicker">// 03</div>
+    <h2>顶层系统 5-7：内容、图片、文件输出</h2>
+
+    <article class="system-card">
+      <h3>5. PAISHU Content System / Content OS</h3>
+      <p>内容生产生态系统，负责组织内容 owners、写作组件、office suites、电商链、asset rules 和 content-to-image handoff。</p>
+      <div class="meta"><span>吸收</span><span>Writing stack / human-voice support 已并入此系统。</span><span>桥接</span><span>可生成 <code>paishu-content-visual-brief/v1</code> 与 <code>paishu-content-to-image-handoff/v1</code>。</span><span>边界</span><span>必须保留一个最终交付 owner；Content System 不能直接调用 GPT-Image-2。</span></div>
+      <div class="tag-row"><span class="tag">support-only</span><span class="tag green">one final owner</span><span class="tag gold">Content OS current authority</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>6. GPT-Image-2 Still-Image Skill System</h3>
+      <p>静态图片生成和编辑的唯一执行系统。</p>
+      <div class="flow">user / upstream workflow
+-> one registered vertical owner
+-> paishu-image-job/v1
+-> gpt-image-2-visual-engine
+-> system built-in GPT-Image-2
+-> paishu-image-result/v1
+-> vertical QA</div>
+      <div class="meta"><span>现有 vertical</span><span>brand identity、character consistency、collage、ecommerce visual、frontend mobile/web、localization、knowledge visualizer、poster、ppt、sequential story、typography。</span><span>硬边界</span><span>不能用外部模型、Gamma 生图、SVG、HTML/CSS、Canvas、Python 渲染替代。</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>7. PAISHU Content File Design System</h3>
+      <p>正式或近正式 HTML / PDF / PPT / Word 输出的唯一文件设计规范系统。</p>
+      <div class="meta"><span>管辖</span><span>A1-A24 文档主题、场景引擎、视觉皮肤、打印安全、Chrome headless PDF、PPT 无字主视觉。</span><span>PDF 路径</span><span>内容结构 -> HTML 设计源文件 -> 本机 Chrome headless print -> PDF。</span><span>边界</span><span>其他模板或钩子只能辅助，不能成为第二套文件输出标准。</span></div>
+      <div class="tag-row"><span class="tag">A1-A24</span><span class="tag green">HTML source authority</span><span class="tag gold">formal file standard</span></div>
+    </article>
+
+    <div class="footer"><span>PAISHU DESIGN</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>04 / TOP-LEVEL SYSTEMS</span><span>Review And Knowledge</span></div>
+    <div class="section-kicker">// 04</div>
+    <h2>顶层系统 8-12：审查、状态、知识、领域框架</h2>
+
+    <article class="system-card">
+      <h3>8. PAISHU Global Review Diagnosis System</h3>
+      <p>全局审查诊断入口，负责把 whole-system audit、G01-G15、score review、Governance Master 和 Cleaner handoff 组织在一个只读诊断框架里。</p>
+      <div class="meta"><span>触发</span><span>全局审查、审查诊断、G01-G15、runtime readiness diagnosis。</span><span>方向</span><span>Global Review 可触发 Score Review；Score Review 不可反向触发 Global Review。</span><span>边界</span><span>不是 Agent、Skill、Queue、daemon 或权限授予。</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>9. PAISHU Score Review System</h3>
+      <p>150 分评分和证据审查层，覆盖 runtime/governance base 100 分和 content/IP/brand/commerce/value extension 50 分。</p>
+      <div class="meta"><span>证据</span><span>A 当前运行验证；B 当前文件证据；C 历史证据；D 不足；X 冲突或失败。</span><span>输出</span><span>score、rating、dimension table、Findings、owner 建议、只读 handoff 请求。</span><span>边界</span><span>不能创建队列、修复、清理、同步 Live 或重建 Current。</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>10. PAISHU Runtime Health Dashboard</h3>
+      <p>当前 Runtime 的只读健康视图。</p>
+      <div class="meta"><span>展示</span><span>runtime version、authority domain、Portable/Live parity、Current checksum、latest Queue state。</span><span>限制</span><span>checksum PASS 只证明 ZIP 匹配 sidecar，不证明 freshness、restore、fresh-session 或 release gate。</span><span>边界</span><span><code>mutation_authority=false</code>；不能同步、重建、删除、调 provider。</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>11. Knowledge And Vector Governance</h3>
+      <p>本地知识根、项目知识图谱和 vector projection 治理系统。</p>
+      <div class="meta"><span>当前根</span><span><code>knowledge-retrieval/</code> 是默认知识根；<code>paishu-global-v2</code> 是 PostgreSQL + pgvector 派生投影。</span><span>Obsidian</span><span>本地个人长期知识库用于 Markdown 归档，不是 runtime authority 或 RAG 根替代品。</span><span>边界</span><span>知识根是存储/检索区；vector ingest 或状态变更需要精确授权。</span></div>
+    </article>
+
+    <article class="system-card">
+      <h3>12. Skill Domain System Framework</h3>
+      <p>将 Skill 群组分类为 explicit-only / support-only domain systems 的框架。</p>
+      <div class="meta"><span>当前域</span><span>engineering delivery、knowledge/research、commerce/growth、risk/compliance、governance control map。</span><span>作用</span><span>分类、验证 handoff、暴露冲突、返回 support packet。</span><span>边界</span><span>不能新建 active route、不能物理合并 Skill、不能捕获最终 owner。</span></div>
+    </article>
+
+    <div class="footer"><span>PAISHU DESIGN</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>05 / SUBORDINATE COMPONENTS</span><span>8 Components</span></div>
+    <div class="section-kicker">// 05</div>
+    <h2>8 个下挂组件 / 钩子 / 执行链</h2>
+
+    <article class="component-card">
+      <h3>13. Writing Stack / Human Voice Support</h3>
+      <p>原“写作栈 / 人声润色系统”。现在是 PAISHU Content System 的 absorbed component。</p>
+      <div class="meta"><span>包含</span><span><code>compact-article-writer</code>、<code>master-voice-writer</code>、<code>human-voice-polisher</code>、轻量 human-voice gate。</span><span>边界</span><span>只做写作和润色支持，不创建第二个用户可见 final。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>14. PPT / PDF / HTML Implementation Hook</h3>
+      <p>原“PPT / PDF / HTML 创作钩子系统”。顶层标签已退休，但 hook 保留为 active implementation hook。</p>
+      <div class="meta"><span>父系统</span><span>PAISHU Content System + PAISHU Content File Design System。</span><span>触发</span><span>创建、重建、美化、导出或交接 PPTX、presentation HTML、designed PDF、browser deck。</span><span>边界</span><span>不是第二套文件输出标准，不是后台 daemon。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>15. Content And Office P0/P1/P2 Suites</h3>
+      <p>内容与办公 Skill 套件，作为 PAISHU Content System 下的有界 intent owners。</p>
+      <div class="meta"><span>作用</span><span>处理内容、办公、SOP、runbook、courseware 等生产任务的分层执行。</span><span>边界</span><span>保持单 final owner，不越过 sole PAISHU Source Route。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>16. Ecommerce Six-Blades Chain</h3>
+      <p>电商六刀链，属于 PAISHU Content System。</p>
+      <div class="meta"><span>六刀</span><span>评论痛点、细分角度、内容空白、知识库编译、hook scripts、口播脚本重写。</span><span>边界</span><span>六个独立 Skills 顺序组合；没有第七个 orchestrator Skill。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>17. Commercial Content Image Chain</h3>
+      <p>商业内容图像链，横跨 Content System 和 GPT-Image-2 Still-Image Skill System。</p>
+      <div class="meta"><span>顺序</span><span>content strategy -> ad copy -> matching GPT-Image-2 vertical -> visual engine。</span><span>边界</span><span>先分析受众、场景、卖点、反对意见和合规风险，再写文案，再选图片 vertical。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>18. A1-A24 Document Theme Adapter</h3>
+      <p>文档主题适配器，属于 PAISHU Content File Design System。</p>
+      <div class="meta"><span>作用</span><span>选择 A1-A24 文档主题、场景引擎、视觉皮肤、颜色背景、主视觉策略、图表皮肤。</span><span>边界</span><span>主题模块不是第二套文件设计系统。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>19. PPT Trio Implementation Rule</h3>
+      <p>PPT Trio 实现规则，属于 Content File Design System + PPT / PDF / HTML hook。</p>
+      <div class="meta"><span>作用</span><span>控制 deck 生产链、editable layer、no-text main visual、preview QA 和 PDF export。</span><span>边界</span><span>不能用整页截图替代可编辑 PPT 层，除非用户明确降级。</span></div>
+    </article>
+
+    <article class="component-card">
+      <h3>20. Content Production Knowledge Gate</h3>
+      <p>内容生产知识门禁，属于 PAISHU Content System + Knowledge Governance。</p>
+      <div class="meta"><span>触发</span><span>正式或近正式文章、报告、提案、PPT、SOP、商业内容、客户材料等。</span><span>规则</span><span>先查本地知识和来源；没有相关知识时要求用户提交源材料。</span></div>
+    </article>
+
+    <div class="footer"><span>PAISHU DESIGN</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>06 / HOOKS AND ENGINES</span><span>Execution Boundaries</span></div>
+    <div class="section-kicker">// 06</div>
+    <h2>生产钩子与支持引擎</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>固定生产钩子</h3>
+        <article class="hook-card"><strong>Startup user-skill read</strong><p>每轮启动读取最小 user-skills。不能泛化为自动运行无关 professional Skills。</p></article>
+        <article class="hook-card"><strong>Content production knowledge gate</strong><p>正式内容输出前查本地知识；无材料则先向用户要源材料。</p></article>
+        <article class="hook-card"><strong>PPT / PDF / HTML implementation hook</strong><p>跨格式文件生产的主动 checklist，不是后台任务。</p></article>
+        <article class="hook-card"><strong>Post-delivery closeout</strong><p>交付后写 mutation_authority=false 记忆提案和只读残留报告。</p></article>
+        <article class="hook-card"><strong>Obsidian auto-write</strong><p>按规则写入本地 Markdown note；不是 Runtime memory authority。</p></article>
+      </div>
+      <div>
+        <h3>支持引擎 / Domain Systems</h3>
+        <article class="engine-card"><strong>paishu-content-system-engine</strong><p>Content System 的 explicit-only support Skill，输出 content-system packets。</p></article>
+        <article class="engine-card"><strong>gpt-image-2-visual-engine</strong><p>唯一直接调用系统内置 GPT-Image-2 的执行 owner。</p></article>
+        <article class="engine-card"><strong>paishu-engineering-delivery-system</strong><p>工程交付 support-only domain system，不拥有部署或 Git push 权威。</p></article>
+        <article class="engine-card"><strong>paishu-knowledge-research-system</strong><p>知识和研究 support-only system，不静默 ingest 或 vector publish。</p></article>
+        <article class="engine-card"><strong>paishu-commerce-growth-system</strong><p>商业增长 support-only system，不执行远程店铺、广告投放或财务建议。</p></article>
+        <article class="engine-card"><strong>paishu-risk-compliance-system</strong><p>风险合规 support-only system，不给 licensed advice 或权限变更。</p></article>
+        <article class="engine-card"><strong>paishu-governance-control-map</strong><p>只读治理地图，不能修改 Portable / Live / Current。</p></article>
+      </div>
+    </div>
+    <div class="footer"><span>PAISHU DESIGN</span><span>07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><span>07 / RETIRED LABELS</span><span>Current Disposition</span></div>
+    <div class="section-kicker">// 07</div>
+    <h2>已退休或非顶层标签</h2>
+    <table class="table">
+      <thead>
+        <tr><th>原标签</th><th>当前处置</th><th>判断</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>8. Writing stack / human-voice system</code></td><td>并入 PAISHU Content System。</td><td>不再作为顶层系统出现。</td></tr>
+        <tr><td><code>9. PPT / PDF / HTML creation hook system</code></td><td>保留为 subordinate implementation hook。</td><td>不是顶层系统；不是文件输出标准。</td></tr>
+        <tr><td><code>PAISHU Content OS</code> 作为独立顶层系统</td><td>历史概念和源资产。</td><td>当前生态权威是 PAISHU Content System。</td></tr>
+        <tr><td><code>PPT / PDF / HTML Implementation Hook</code> 作为文件输出标准</td><td>无效。</td><td>它下挂在 Content File Design System 之下。</td></tr>
+        <tr><td>Domain systems as active routes</td><td>无效。</td><td>domain systems 只能 explicit-only / support-only，活动路由仍只有 PAISHU Source Route。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>使用边界</h2>
+    <ul class="list-tight">
+      <li>任何 runtime、skill、memory、agent 的源头判断先看 Portable，不看 Current ZIP。</li>
+      <li>任何清理先由 Cleaner 只读报告，不把 P0-P4 当成删除授权。</li>
+      <li>任何图片生成或编辑只走 GPT-Image-2 still-image path。</li>
+      <li>任何正式文件输出先经过 Content File Design System，HTML 源保留为 PDF 设计权威。</li>
+      <li>任何正式内容先经过 Content Production Knowledge Gate，不能无来源编造用户知识。</li>
+      <li>任何评分或全局审查只能使用当前证据；历史记录只能解释背景。</li>
+    </ul>
+
+    <h2>来源</h2>
+    <p class="source-list">主要依据：docs/governance/paishu-system-map.md；docs/governance/paishu-content-system.md；docs/governance/gpt-image-2-skill-system.md；docs/operations/content-file-design-system.md；docs/governance/paishu-ceo-agent.md；docs/governance/paishu-cleaner-agent.md；docs/governance/governance-master-routing.md；docs/governance/paishu-global-review-diagnosis-system.md；docs/governance/paishu-score-review-system.md；docs/governance/paishu-runtime-health-dashboard.md；docs/governance/skill-domain-system-boundary-plan.md；.ai_project.md。</p>
+    <div class="footer"><span>PAISHU DESIGN</span><span>08</span></div>
+  </section>
+</body>
+</html>

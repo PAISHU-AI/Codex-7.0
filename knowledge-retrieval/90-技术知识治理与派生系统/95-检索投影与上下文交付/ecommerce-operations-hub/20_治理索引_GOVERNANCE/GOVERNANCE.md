@@ -1,0 +1,22 @@
+# Candidate Governance
+
+- legacy_asset: `09_RAG_MATERIALS/ecommerce-operations-hub`
+- legacy_asset_tree_sha256: `sha256:4c61c8fef87fffebe9065c9b804cba33b14e54466e71790a6255480e14265333`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Knowledge Steward"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `90-99`
+- jd_category_proposal: `95`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `90-技术知识治理与派生系统/95-检索投影与上下文交付/ecommerce-operations-hub`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-003-c2ff375ac8ac`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/knowledge-index.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/rag-qa-seeds.md`; it is not an independent source.

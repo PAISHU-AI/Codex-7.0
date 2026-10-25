@@ -1,0 +1,96 @@
+{
+  "schema_version": "paishu/parallel-three-track-delivery/v1",
+  "created_at": "2026-09-30T07:59:21+08:00",
+  "authorization": "User explicitly requested simultaneous three-track progress with sub-Agents; Root sole writer.",
+  "status": "completed_local_work_with_explicit_quality_and_deployment_limits",
+  "agents": {
+    "knowledge_owner": "/root/kb_local_scope_owner",
+    "retrieval_analysis": "/root/retrieval_gap_analysis",
+    "answer_consumer": "/root/context_answer_consumer",
+    "independent_answer_judge": "/root/consumer_answer_judge"
+  },
+  "consumer": {
+    "actual_answers": 6,
+    "independent_pass": 6,
+    "missing_entity_cases_abstained": 4,
+    "positive_grounded_answers": 2,
+    "scope": "one Host child Agent, fixed six packs, not universal consumers"
+  },
+  "ranking": {
+    "determinism_patch": "accepted_local_not_deployed",
+    "code_path": "services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+    "code_before_sha256": "8f20d3165578fcd8759bb113faa4f6417ebcf67269cd22be38c1cbb7aecf0c40",
+    "code_after_sha256": "sha256:239ec0c3c9b07907ab29c0ed05ed725c0ba85243728c55a4c6fd5c6e11c3dd61",
+    "tests_passed": 41,
+    "test_log": "test_chunks_keep_text_and_overlap (test_chunking.ChunkingTests.test_chunks_keep_text_and_overlap) ... ok\ntest_normalizes_whitespace (test_chunking.ChunkingTests.test_normalizes_whitespace) ... ok\ntest_rejects_invalid_chunk_config (test_chunking.ChunkingTests.test_rejects_invalid_chunk_config) ... ok\ntest_siliconflow_embeddings_are_ordered_and_dimension_checked (test_embeddings.SiliconFlowEmbeddingTests.test_siliconflow_embeddings_are_ordered_and_dimension_checked) ... ok\ntest_siliconflow_requires_api_key (test_embeddings.SiliconFlowEmbeddingTests.test_siliconflow_requires_api_key) ... ok\ntest_case_and_identifier_boundaries (test_entity_evidence.EntityEvidenceTests.test_case_and_identifier_boundaries) ... ok\ntest_digit_leading_identifiers_adjacent_to_chinese (test_entity_evidence.EntityEvidenceTests.test_digit_leading_identifiers_adjacent_to_chinese) ... ok\ntest_emitted_citation_id_counts_but_unemitted_does_not (test_entity_evidence.EntityEvidenceTests.test_emitted_citation_id_counts_but_unemitted_does_not) ... ok\ntest_existing_reviews_and_empty_context_preserved (test_entity_evidence.EntityEvidenceTests.test_existing_reviews_and_empty_context_preserved) ... ok\ntest_explicit_input_validation (test_entity_evidence.EntityEvidenceTests.test_explicit_input_validation) ... ok\ntest_explicit_names_multiple_and_deduplicated (test_entity_evidence.EntityEvidenceTests.test_explicit_names_multiple_and_deduplicated) ... ok\ntest_http_contract_forwards_entities_without_service (test_entity_evidence.EntityEvidenceTests.test_http_contract_forwards_entities_without_service) ... ok\ntest_missing_attached_identifier_retains_general_context (test_entity_evidence.EntityEvidenceTests.test_missing_attached_identifier_retains_general_context) ... ok\ntest_no_entity_is_unassessed_not_verified (test_entity_evidence.EntityEvidenceTests.test_no_entity_is_unassessed_not_verified) ... ok\ntest_present_is_not_claim_support (test_entity_evidence.EntityEvidenceTests.test_present_is_not_claim_support) ... ok\ntest_truncated_or_hidden_evidence_does_not_count (test_entity_evidence.EntityEvidenceTests.test_truncated_or_hidden_evidence_does_not_count) ... ok\ntest_auto_router_detects_relationship_question (test_knowledge_os.KnowledgeOSTests.test_auto_router_detects_relationship_question) ... ok\ntest_auto_router_preserves_identifier_precision (test_knowledge_os.KnowledgeOSTests.test_auto_router_preserves_identifier_precision) ... ok\ntest_context_pack_is_bounded_cited_and_non_executing (test_knowledge_os.KnowledgeOSTests.test_context_pack_is_bounded_cited_and_non_executing) ... ok\ntest_context_pack_rejects_unknown_consumer (test_knowledge_os.KnowledgeOSTests.test_context_pack_rejects_unknown_consumer) ... ok\ntest_effective_until_marks_invalid_independently_of_review_due (test_knowledge_os.KnowledgeOSTests.test_effective_until_marks_invalid_independently_of_review_due) ... ok\ntest_embedding_fallback_keeps_local_channels (test_knowledge_os.KnowledgeOSTests.test_embedding_fallback_keeps_local_channels) ... ok\ntest_governance_rerank_marks_expired_source_ineligible (test_knowledge_os.KnowledgeOSTests.test_governance_rerank_marks_expired_source_ineligible) ... ok\ntest_missing_source_ids_cannot_satisfy_citation_contract (test_knowledge_os.KnowledgeOSTests.test_missing_source_ids_cannot_satisfy_citation_contract) ... ok\ntest_review_due_marks_for_review_without_declaring_invalid (test_knowledge_os.KnowledgeOSTests.test_review_due_marks_for_review_without_declaring_invalid) ... ok\ntest_auto_hybrid_reports_embedding_fallback (test_knowledge_os_api.KnowledgeOSAPITests.test_auto_hybrid_reports_embedding_fallback) ... ok\ntest_context_endpoint_compiles_typed_pack (test_knowledge_os_api.KnowledgeOSAPITests.test_context_endpoint_compiles_typed_pack) ... ok\ntest_exact_route_does_not_call_embedding (test_knowledge_os_api.KnowledgeOSAPITests.test_exact_route_does_not_call_embedding) ... ok\ntest_explicit_semantic_failure_is_not_hidden (test_knowledge_os_api.KnowledgeOSAPITests.test_explicit_semantic_failure_is_not_hidden) ... ok\ntest_all_retrieval_channels_build_a_bound_query (test_knowledge_os_db_contract.KnowledgeOSDatabaseContractTests.test_all_retrieval_channels_build_a_bound_query) ... ok\ntest_semantic_channel_requires_embedding (test_knowledge_os_db_contract.KnowledgeOSDatabaseContractTests.test_semantic_channel_requires_embedding) ... ok\ntest_bounded_and_deterministic (test_lexical_recall.QueryTermTests.test_bounded_and_deterministic) ... ok\ntest_empty_single_character_and_non_chinese (test_lexical_recall.QueryTermTests.test_empty_single_character_and_non_chinese) ... ok\ntest_mixed_and_repeated_terms (test_lexical_recall.QueryTermTests.test_mixed_and_repeated_terms) ... ok\ntest_no_cross_punctuation_or_sql_wildcards (test_lexical_recall.QueryTermTests.test_no_cross_punctuation_or_sql_wildcards) ... ok\ntest_english_trigram_unchanged (test_lexical_recall.ReadOnlySQLRecallTests.test_english_trigram_unchanged) ... ok\ntest_exact_and_relationship_ties_have_stable_top_k (test_lexical_recall.ReadOnlySQLRecallTests.test_exact_and_relationship_ties_have_stable_top_k) ... ok\ntest_long_answer_recalled_and_unrelated_rejected (test_lexical_recall.ReadOnlySQLRecallTests.test_long_answer_recalled_and_unrelated_rejected) ... ok\ntest_metadata_and_type_filters (test_lexical_recall.ReadOnlySQLRecallTests.test_metadata_and_type_filters) ... ok\ntest_security_state_collection_and_time_filters (test_lexical_recall.ReadOnlySQLRecallTests.test_security_state_collection_and_time_filters) ... ok\ntest_short_terms_empty_and_literal_special_characters (test_lexical_recall.ReadOnlySQLRecallTests.test_short_terms_empty_and_literal_special_characters) ... ok\n\n----------------------------------------------------------------------\nRan 41 tests in 0.093s\n\nOK\n",
+    "independent_review": "exact/relationship window ordering and final ties accepted; source review supplements fixture scope",
+    "field_score_candidate": "not_adopted_no_hit_improvement",
+    "old_suite_hit_at_5": "7/8",
+    "new_suite_hit_at_5": "6/8",
+    "negative_empty": "0/4",
+    "remaining_gaps": [
+      "ECOM-02",
+      "CROSS-03",
+      "CROSS-06"
+    ]
+  },
+  "knowledge": {
+    "revised_ids": 2,
+    "records": [
+      {
+        "knowledge_id": "KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-AI-SHORT-DRAMA-COMIC-PREMIUM-VIDEO-PROMPT-TEMPLA-3D71EB879A73",
+        "asset_path": "60-AI能力层/61-提示词资产/aigc-video-prompt-templates",
+        "old_file": "10_知识文档_KB/ai-short-drama-comic-premium-video-prompt-template-3d71eb879a73__20260929.md",
+        "new_file": "10_知识文档_KB/ai-short-drama-comic-premium-video-prompt-template-3d71eb879a73__20260930.md",
+        "before_sha256": "sha256:50873a1acff7f9a921318237ddc068b32d6ae3dcd1145ab912c393434459a87d",
+        "after_sha256": "sha256:6f1755a34fc4e5cbb8223b54e9b361ba54701b5b0942252cf36e8539d43bcf5a",
+        "source": "60-AI能力层/61-提示词资产/aigc-video-prompt-templates/00_知识源文件_SOURCE/SRC-20260917-001/ai-short-drama-comic-premium-video-prompt-template.docx",
+        "source_sha256": "sha256:8fd0ad50f10ec0de6cf2cac5d4163f711abb821dc3cbbd9cd074ecf4800ebeda",
+        "source_locator": "word/document.xml top-level P7",
+        "source_text": "更新日期：2026-07-27"
+      },
+      {
+        "knowledge_id": "KB-61-AIGC-VIDEO-PROMPT-TEMPLATES-ECOMMERCE-AI-VIDEO-PROMPT-TEMPLATE-D28F81EDEC4A",
+        "asset_path": "60-AI能力层/61-提示词资产/aigc-video-prompt-templates",
+        "old_file": "10_知识文档_KB/ecommerce-ai-video-prompt-template-d28f81edec4a__20260929.md",
+        "new_file": "10_知识文档_KB/ecommerce-ai-video-prompt-template-d28f81edec4a__20260930.md",
+        "before_sha256": "sha256:f3cb83693b67b87564c817571fc253d9c4baa950e621702314c8df7e45e8f028",
+        "after_sha256": "sha256:5d8597b7596af4f6463d9825e5023108a0356898a58d67e3f49869e723d7a95e",
+        "source": "60-AI能力层/61-提示词资产/aigc-video-prompt-templates/00_知识源文件_SOURCE/SRC-20260917-001/ecommerce-ai-video-prompt-template.docx",
+        "source_sha256": "sha256:512e084f7827c7d610d67ca0fca795e862317400ee763d4410647f216814d1b0",
+        "source_locator": "word/document.xml top-level P7",
+        "source_text": "更新日期：2026-07-27"
+      }
+    ],
+    "other_current_ids_unchanged": 761,
+    "current_ids": 763,
+    "formal_versions": 1693,
+    "sources": 853,
+    "active": 93,
+    "review": 658,
+    "deprecated": 12,
+    "source_bytes_changed": 0,
+    "last_verified_changes": 0,
+    "source_date_changes": 0,
+    "status_changes": 0,
+    "access_changes": 0,
+    "local_indexes_checked": 4,
+    "independent_review": "CIO accepted exact content and index delta"
+  },
+  "new_service_deployments": 0,
+  "search_api_requests": 0,
+  "provider_requests": 0,
+  "historical_receipts_preserved": true,
+  "evidence_refs": {
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/PARALLEL_CONSUMER_ANSWERS__20260930.json": "sha256:b80aa6fde90f5af3153b4e447374deaf702d13d2bed49d2c7845f0f7b1c802d9",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/TEMPLATE2_DATE_CLARIFICATION_RECEIPT__20260930.json": "sha256:1c204f1044ba5c00e416135dc9b27861eca3fe9e8da4db44aa8729834793d551",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/TEMPLATE2_DATE_CLARIFICATION_PRESTATE__20260930.json": "sha256:b90df1f1d7fbb2155362214239b4eb0e86849425aacea271a494b2777119b8b9",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/LEXICAL_FIELD_SCORE_CANDIDATE_PLAN__20260930.json": "sha256:c8205a0294d6c8b7f89e79fab218ab70d8a4c9741f98a77972d12024ab3b7628",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/LEXICAL_FIELD_SCORE_CANDIDATE_RESULT__20260930.json": "sha256:b7d1303ac5e0725cb61fd75ff42993d4a900be81bf6b0e186c23649cd0e4a845",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/RANKING_ORDER_DEPLOYMENT_PLAN__20260930.json": "sha256:35a7f4a43d4ba47914cb929c98f05c3ae1948c8c035528e7f9f3313bf214d707",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/FULL_CORPUS_DISPOSITION_LEDGER__r35__20260930.json": "sha256:ac1eee597e688ce311c836a9955ff2f1460c143953ce09b833fc6e48ec5bd9f0",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/REVIEW658_SINGLE_PASS_TASK_QUEUE__r21__20260930.json": "sha256:74d762cdc766527b95fed931f52915a536fd5ec906d1b7762c1b556b014f9fac",
+    "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/REVIEW658_CORE_FORMAT_AUDIT__r19__20260930.json": "sha256:a97ac746865acb3ce7b96720fbbf3ba5ffbeca986efa83cfc6e16bedfc46d33b"
+  },
+  "remaining_action": "Ranking determinism deployment requires exact two-file backup/restart/three-request approval; no implicit consumption of prior authorization."
+}

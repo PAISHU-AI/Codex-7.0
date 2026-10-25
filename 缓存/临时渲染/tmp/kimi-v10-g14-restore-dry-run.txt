@@ -1,0 +1,26 @@
+union_preflight_ok=portable-runtime/.codex/skills
+union_preflight_ok=portable-runtime/.codex/memories
+union_preflight_accepted_target_only=portable-runtime/.codex/agents count=2
+union_preflight_ok=portable-runtime/.codex/agents
+union_preflight_ok=portable-runtime/.agents/skills
+union_preflight_ok=active-runtime-prompt
+== PAISHU Codex new Mac restore ==
+mode=dry-run
+project_root=/Users/hinchamtsang/GPT Codex PAISHU HONE 
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex/skills
+DRY-RUN: rsync -a --exclude .system portable-runtime/.codex/skills/ /Users/hinchamtsang/.codex/skills/
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex/memories
+DRY-RUN: rsync -a --exclude .git portable-runtime/.codex/memories/ /Users/hinchamtsang/.codex/memories/
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex/agents
+DRY-RUN: rsync -a portable-runtime/.codex/agents/ /Users/hinchamtsang/.codex/agents/
+DRY-RUN: mkdir -p /Users/hinchamtsang/.agents
+DRY-RUN: mkdir -p /Users/hinchamtsang/.agents/skills
+DRY-RUN: rsync -a portable-runtime/.agents/skills/ /Users/hinchamtsang/.agents/skills/
+DRY-RUN: mkdir -p /Users/hinchamtsang/.codex
+DRY-RUN: cp skill_system/codex-v5/codex-prompt-v6.0-runtime.md /Users/hinchamtsang/.codex/AGENTS.md
+restore_dry_run_ready=1
+restore_dry_run_complete=1
+To apply on the target Mac, run: scripts/restore_on_new_mac.sh --apply

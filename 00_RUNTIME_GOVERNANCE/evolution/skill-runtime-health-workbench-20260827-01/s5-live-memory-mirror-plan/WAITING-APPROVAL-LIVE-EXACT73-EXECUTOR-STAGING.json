@@ -1,0 +1,27 @@
+{
+  "schema_version": "paishu-skill-health/live-memory-exact73-executor-staging-waiting-v1",
+  "state": "WAITING_APPROVAL",
+  "approved": false,
+  "action_class": "A1",
+  "mutation_authority": false,
+  "plan_id": "skill-runtime-health-memory-live-exact73-executor-staging-20260828-01",
+  "plan_sha256": "sha256:1293d5322bab23205f2a6e9a55ededba4d1972ef515b7ad3998bb10263ec0ef7",
+  "plan_digest": "sha256:5e7d6344238c7efd36b527b65bf32a69b3988f5bbbce30dd0f4d08057b344916",
+  "live_mirror_plan_file_sha256": "sha256:da77e67f0b5bebcc47235a90d88d77bc13b63827bb71f7bc89a2a4ce1225b117",
+  "live_mirror_plan_sha256": "sha256:fca3e6d664eccf8d1ab1f140650674f091b6850d2dfcc776e4b14af5577db79a",
+  "portable_inventory_sha256": "sha256:c9971ff8efebd346c459cbc319c4180e70f077cd9bdeb95854ac847295024b9a",
+  "live_inventory_sha256": "sha256:e401bc1687311497d52620ce6fcfe5ccc745cceacedcfb939625242bb89f7238",
+  "target_count": 73,
+  "approval_text": "批准执行 Live exact73 executor staging plan skill-runtime-health-memory-live-exact73-executor-staging-20260828-01 的安全前半段，plan sha256:1293d5322bab23205f2a6e9a55ededba4d1972ef515b7ad3998bb10263ec0ef7，plan digest sha256:5e7d6344238c7efd36b527b65bf32a69b3988f5bbbce30dd0f4d08057b344916，Live mirror plan file sha256:da77e67f0b5bebcc47235a90d88d77bc13b63827bb71f7bc89a2a4ce1225b117、plan sha256:fca3e6d664eccf8d1ab1f140650674f091b6850d2dfcc776e4b14af5577db79a，Portable inventory sha256:c9971ff8efebd346c459cbc319c4180e70f077cd9bdeb95854ac847295024b9a，Live inventory sha256:e401bc1687311497d52620ce6fcfe5ccc745cceacedcfb939625242bb89f7238。仅授权在 s5-live-memory-mirror-plan/executor-staging/ 隔离构建 exact73 Live memory mirror事务执行器和评测；真实差异固定为65个Live缺失、8个同路径不同，.git必须排除。执行器必须绑定approval_text_path/sha256、0600、platform permission、durable sealed receipt、全量preflight、same-directory temp/fsync；前8个existing targets先执行，65个absent targets后执行，最后一个absent target为terminal commit。所有precommit失败必须恢复existing targets并仅对已创建且仍匹配posthash的absent targets执行条件补偿移除；terminal commit后不回滚，只允许exact73 parity settlement。运行至少6个正向、12个负向、8个对抗案例两次，并停在新的waiting_approval。本批准不授权任何真实Live写入、Current、真实authorization或receipt、cleanup、provider、network、background或未列目标。",
+  "strict_exclusions": [
+    "real Live writes",
+    "Current",
+    "real authorization",
+    "real receipt",
+    "cleanup",
+    "provider",
+    "network",
+    "background",
+    "unlisted targets"
+  ]
+}

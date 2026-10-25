@@ -1,0 +1,82 @@
+{
+  "protocol": "next-read/3.0",
+  "workflow_id": "example-workflow-001",
+  "work_item_id": "example-problem-001",
+  "input_revision": 1,
+  "owner_skill": "qixindongnian",
+  "request": {
+    "text": "虚构演示：把重复客服问题的处理经验整理成可验证方法，再做成Skill。",
+    "source_ref": "example:user-request",
+    "deliverable": "skill",
+    "scope": "create"
+  },
+  "state": {
+    "proposal_status": "PROMOTE",
+    "methodology_release": "not_evaluated",
+    "artifact_status": "not_created"
+  },
+  "artifacts": [
+    {
+      "id": "problem-001",
+      "kind": "problem_candidate",
+      "version": "1",
+      "source_ref": "example:problem-card",
+      "summary": "虚构问题候选：在明确知识库覆盖边界下处理重复问题；需求与正确率仍需验证。"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-001",
+      "text": "虚构客户报告存在重复问题。",
+      "source_ref": "example:user-statement",
+      "status": "user_stated"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "assumption-001",
+      "text": "分类规则可降低人工重复处理成本。",
+      "status": "proposed"
+    }
+  ],
+  "constraints": [
+    "示例仅用于说明字段；example:不是实际文件路径或真实证据。",
+    "不发送客户消息，不修改生产知识库。"
+  ],
+  "unresolved": [
+    "需要确定错误升级条件、对照测试和可接受风险。"
+  ],
+  "decisions": [],
+  "permissions": {
+    "allowed": [
+      "read",
+      "analyze",
+      "draft",
+      "write_local",
+      "package"
+    ],
+    "denied": [
+      "install",
+      "publish",
+      "send",
+      "pay",
+      "production_write"
+    ],
+    "source_ref": "example:user-request"
+  },
+  "return_to": null,
+  "next_read": {
+    "route_id": "Q_TO_MODEL",
+    "target_skill": "human-ai-0to1-1to100",
+    "path": "SKILL.md",
+    "reason": "问题候选足以进入规则建模，不把PROMOTE当方法已成立。",
+    "required_artifact_ids": [
+      "problem-001"
+    ],
+    "resume_at": "沿用问题与证据，从尚缺的变量、规则、反例开始。"
+  },
+  "route_status": "ready",
+  "read_receipt": null,
+  "trace": [],
+  "continuation_stack": []
+}

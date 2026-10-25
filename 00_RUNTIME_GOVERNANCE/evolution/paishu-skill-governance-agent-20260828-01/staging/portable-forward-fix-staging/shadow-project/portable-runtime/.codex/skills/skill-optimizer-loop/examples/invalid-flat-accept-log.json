@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.2",
+  "run": {
+    "doc_name": "bad-example.md",
+    "scoring_criterion": "Pass rate",
+    "metric_direction": "higher_is_better",
+    "minimum_effect": 0.02,
+    "train_size": 10,
+    "heldout_size": 10,
+    "test_slice_size": 0,
+    "round_budget": 1,
+    "source_doc_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "evaluation_manifest": {
+      "task_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evaluator_version": "pass-rate-v1",
+      "harness_version": "harness-v1",
+      "model_config_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seeds": [1],
+      "protected_metrics": {},
+      "critical_task_ids": []
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "source_doc_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "candidate_doc_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "candidate_artifact": "candidate.md",
+      "edits": [{"id": "edit-001", "op": "add", "rule": "Do X when Y.", "targets_symptom": "x", "expected_effect": "Improve pass rate."}],
+      "heldout_before": 0.5,
+      "heldout_after": 0.5,
+      "measured_gain": 0.0,
+      "verdict": "accept",
+      "reason": "Incorrectly accepted a tie.",
+      "heldout_reuse_count": 1,
+      "rotation_recorded": false,
+      "protected_metric_regressions": [],
+      "new_critical_failures": []
+    }
+  ],
+  "rejected_edit_log": [],
+  "epochs": [],
+  "final": {
+    "final_doc_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "doc_token_estimate": 20,
+    "total_accepted": 1,
+    "total_rejected": 0,
+    "stop_condition": "budget_exhausted",
+    "test_slice_score": null
+  }
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex X/Twitter 玩法观察报告</title>
+  <style>
+    @font-face { font-family: 'PAISHU-SourceHan'; src: url('file:///Users/hinchamtsang/Library/Application%20Support/%40tap/desktop/web-bundles/2026.07.23.78.1/fonts/SourceHanSansSC-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }@font-face { font-family: 'PAISHU-SourceHan'; src: url('file:///Users/hinchamtsang/Library/Fonts/%E6%80%9D%E6%BA%90%E9%BB%91%E4%BD%93%20CN%20Bold.TTF') format('truetype'); font-weight: 700; font-style: normal; }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #111820; color: #eaf2f7; }
+    body {
+      font-family: 'PAISHU-SourceHan', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      position: relative;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 20mm 19mm 18mm;
+      page-break-after: always;
+      break-after: page;
+      background:
+        radial-gradient(circle at 86% 10%, rgba(94, 234, 212, .18), transparent 38mm),
+        linear-gradient(145deg, #0d141b 0%, #111820 48%, #17212b 100%);
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 7mm;
+      border: 1px solid rgba(134, 239, 172, .16);
+      pointer-events: none;
+    }
+    .footer {
+      position: absolute;
+      left: 19mm;
+      right: 19mm;
+      bottom: 9mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #90a4b5;
+      font-size: 8.4pt;
+      border-top: 1px solid rgba(148, 163, 184, .24);
+      padding-top: 3mm;
+    }
+    .kicker { color: #67e8f9; font-size: 10pt; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 5mm 0 4mm; font-size: 25pt; line-height: 1.18; font-weight: 700; color: #f8fbff; max-width: 158mm; }
+    h2 { margin: 0 0 4mm; font-size: 17pt; line-height: 1.35; font-weight: 700; color: #f8fbff; }
+    p { margin: 0 0 3.2mm; font-size: 10.2pt; line-height: 1.72; color: #d8e5ee; }
+    .lead { font-size: 12.4pt; line-height: 1.65; color: #ecfeff; max-width: 150mm; }
+    .subtle { color: #9fb3c2; font-size: 9.2pt; line-height: 1.65; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+    .card {
+      border: 1px solid rgba(148, 163, 184, .22);
+      background: rgba(15, 23, 32, .72);
+      border-radius: 7px;
+      padding: 4mm;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .card strong, .num { color: #86efac; font-weight: 700; }
+    .chipbar { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 8mm; }
+    .chip { border: 1px solid rgba(103,232,249,.38); color: #b9f6ff; background: rgba(8,145,178,.12); padding: 1.4mm 2.6mm; border-radius: 999px; font-size: 8.8pt; }
+    .section-label { display:inline-block; margin-bottom: 4mm; padding: 1.2mm 2.4mm; border-radius: 4px; background: rgba(134,239,172,.16); color:#bbf7d0; font-size: 8.5pt; }
+    ul { margin: 0; padding-left: 5mm; }
+    li { margin: 0 0 2.3mm; font-size: 9.8pt; line-height: 1.58; color: #d8e5ee; }
+    .matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; margin-top: 3mm; }
+    .mini { display: grid; grid-template-columns: 10mm 1fr; gap: 2.6mm; align-items: start; }
+    .badge { display: inline-flex; width: 8mm; height: 8mm; align-items:center; justify-content:center; background:#164e63; border:1px solid rgba(103,232,249,.45); border-radius: 50%; color:#ecfeff; font-size:8pt; font-weight:700; }
+    .quote { border-left: 3px solid #22d3ee; padding-left: 4mm; color:#c8f7ff; margin: 4mm 0; font-size: 10pt; line-height:1.65; }
+    .code {
+      white-space: pre-wrap;
+      font-family: 'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.5pt;
+      line-height: 1.55;
+      color: #dcfce7;
+      background: #07111a;
+      border: 1px solid rgba(34,197,94,.28);
+      border-radius: 6px;
+      padding: 3mm;
+      margin: 2.5mm 0 4mm;
+    }
+    .source-table { width:100%; border-collapse: collapse; margin-top: 2mm; }
+    .source-table th, .source-table td { border-bottom: 1px solid rgba(148,163,184,.22); padding: 2mm 1.5mm; vertical-align: top; font-size: 7.7pt; line-height: 1.35; color:#d9e8f2; }
+    .source-table th { color:#a7f3d0; text-align:left; font-weight:700; }
+    a { color: #67e8f9; text-decoration: none; word-break: break-all; }
+    .cover-mark { position:absolute; right: 18mm; bottom: 34mm; font-size: 56pt; line-height: .9; color: rgba(134,239,172,.12); font-weight:700; }
+    </style>
+</head>
+<body>
+<section class='page' data-page='01'>
+<div class='kicker'>X/Twitter 公开内容观察 | 2026-07-31</div><h1>Codex 玩法正在从写代码转向管理工程系统</h1>
+<p class='lead'>X 上关于 Codex 的高频讨论，核心不是单点提示词，而是把 Codex 放进可监督、可回滚、可复用的工程流水线。</p>
+<p class='lead'>最值得吸收的玩法有四类：任务队列、并行 worktree、Skill/Automation、Harness Engineering。</p>
+<p class='lead'>本报告只采纳公开可索引内容和官方资料；X 上的自述数据、模型版本、价格与浏览量不作为硬事实。</p>
+<div class='chipbar'><span class='chip'>Codex App</span><span class='chip'>CLI</span><span class='chip'>Worktrees</span><span class='chip'>Skills</span><span class='chip'>Automations</span><span class='chip'>Harness</span><span class='chip'>AGENTS.md</span><span class='chip'>SubAgent</span></div>
+<div class='cover-mark'>CODEX<br>PLAYBOOK</div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01 / 12</span></div>
+</section>
+<section class='page' data-page='02'>
+<span class='section-label'>Method</span><h2>检索口径：X 趋势用于发现玩法，官方来源用于校准能力边界</h2><ul>
+<li>检索范围：公开 X/Twitter 帖子、X 趋势摘要、OpenAI 官方文章、OpenAI Learn 文档、openai/codex 与 openai/skills 仓库。</li>
+<li>检索方式：优先尝试 Chrome；当前 ChatGPT Chrome Extension 不可用，最终使用公开 Web 索引检索 X 内容，并保留原始链接。</li>
+<li>证据分层：官方资料 = 功能边界；X 帖子 = 社区玩法信号；Grok/X trend 摘要 = 低置信趋势线索，仅作提示。</li>
+<li>剔除原则：未验证的价格、模型版本、使用人数、性能数字、浏览量和夸张案例不进入结论。</li>
+</ul><div class='quote'>置信度规则：官方资料校准能力边界；X 帖观察玩法和趋势；无法直接打开全文的 X 页面只按可索引摘要使用。</div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>02 / 12</span></div>
+</section>
+<section class='page' data-page='03'>
+<span class='section-label'>Pattern Map</span><h2>一张图看懂：Codex 的 10 种可执行玩法</h2><div class='matrix'>
+<div class='card mini'><span class='badge'>01</span><div><p><strong>Issue 化任务</strong></p><p class='subtle'>像写 GitHub Issue 一样写 Codex prompt：背景、目标、文件、验收。</p></div></div>
+<div class='card mini'><span class='badge'>02</span><div><p><strong>Ask -&gt; Code</strong></p><p class='subtle'>先让 Codex 出计划，再切到执行，降低大改漂移。</p></div></div>
+<div class='card mini'><span class='badge'>03</span><div><p><strong>任务队列</strong></p><p class='subtle'>把边角需求、CI 失败、顺手修复放进轻量 backlog。</p></div></div>
+<div class='card mini'><span class='badge'>04</span><div><p><strong>并行 Worktree</strong></p><p class='subtle'>同仓多任务隔离运行，避免 agent 互相踩代码。</p></div></div>
+<div class='card mini'><span class='badge'>05</span><div><p><strong>Best of N</strong></p><p class='subtle'>同题多解并排，让人选方案或拼接最优实现。</p></div></div>
+<div class='card mini'><span class='badge'>06</span><div><p><strong>AGENTS.md</strong></p><p class='subtle'>把项目规则、业务约束、已知坑写进仓库本身。</p></div></div>
+<div class='card mini'><span class='badge'>07</span><div><p><strong>Skill 化</strong></p><p class='subtle'>把重复流程封成可安装、可复用的 Skill。</p></div></div>
+<div class='card mini'><span class='badge'>08</span><div><p><strong>Automation</strong></p><p class='subtle'>定时做 issue triage、CI 摘要、漏洞扫描、日报。</p></div></div>
+<div class='card mini'><span class='badge'>09</span><div><p><strong>Orchestrator</strong></p><p class='subtle'>让一个上层协调器拆任务、派 Codex/Claude/Gemini 干活。</p></div></div>
+<div class='card mini'><span class='badge'>10</span><div><p><strong>Harness GC</strong></p><p class='subtle'>用 lint、测试、定期清理 agent 来对抗代码熵增。</p></div></div>
+</div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>03 / 12</span></div>
+</section>
+<section class='page' data-page='04'>
+<span class='section-label'>Play</span><h2>玩法一：把 Codex 当任务队列，而不是一次性问答框</h2>
+<p class='lead'>Codex 最适合处理边界明确、能验证的工程任务。X 上的讨论与 OpenAI 官方建议都指向同一件事：把 prompt 写成 issue，而不是聊天愿望。</p>
+<div class='grid2'><div class='card'><p><strong>执行步骤</strong></p><ul>
+<li>建立任务卡：背景、变更目标、涉及文件、非目标、验收标准、允许命令。</li>
+<li>先 Ask/Plan：让 Codex 列路径、风险、测试方案，必要时让第二个 agent 复核计划。</li>
+<li>再执行：限定工作目录和写权限，让 Codex 修改、运行测试、汇总 diff。</li>
+<li>最后归档：把能复用的失败、命令、约束写回 AGENTS.md 或项目文档。</li>
+</ul></div><div class='card'><p><strong>X 玩法信号</strong></p>
+<p>Michael Schade 的 X 帖把关键转变概括为：不要只给尖锐小任务，要给更高层目标和上下文；OpenAI 官方也建议使用 task queue 和 GitHub-Issue 式提示。</p>
+<p class='subtle'>来源：S02, S07</p></div></div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>04 / 12</span></div>
+</section>
+<section class='page' data-page='05'>
+<span class='section-label'>Play</span><h2>玩法二：多 Agent 并行的关键不是更多模型，而是 worktree 隔离</h2>
+<p class='lead'>并行 agent 的真正成本是冲突管理。Codex App 官方强调 worktrees；X 上的 Kanban、OpenClaw、Hermes 流派也都围绕隔离、依赖、diff 和人工接管展开。</p>
+<div class='grid2'><div class='card'><p><strong>执行步骤</strong></p><ul>
+<li>同仓多分支：每个 Codex 任务一个 worktree，不触碰主工作区。</li>
+<li>依赖排序：前端、后端、测试、文档可以并行，但共享文件必须上锁。</li>
+<li>统一 review：不要相信 agent 自报完成，回到 diff、测试、截图和 PR。</li>
+<li>可中断：每个任务都能暂停、重定向、丢弃、转 PR 或合并。</li>
+</ul></div><div class='card'><p><strong>X 玩法信号</strong></p>
+<p>Cline Kanban 与 Degen Sing 的长帖都把 Codex 放在更大的调度层下；Thanh Pham 的流程则把 Codex/Claude Code 作为复核与共识环节。</p>
+<p class='subtle'>来源：S01, S09, S10, S17</p></div></div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>05 / 12</span></div>
+</section>
+<section class='page' data-page='06'>
+<span class='section-label'>Play</span><h2>玩法三：Skill 和 Automation 是 Codex 的复用层</h2>
+<p class='lead'>一次成功的 prompt 不该只留在聊天记录里。把流程 Skill 化，把周期任务 Automation 化，Codex 才能从“会做一次”变成“稳定重复做”。</p>
+<div class='grid2'><div class='card'><p><strong>执行步骤</strong></p><ul>
+<li>把重复流程写成 Skill：触发条件、步骤、资源、脚本、验证、反模式。</li>
+<li>把周期任务写成 Automation：issue triage、CI fail digest、release brief、bug sweep。</li>
+<li>团队共享：把项目级 Skill 或 AGENTS.md 放进仓库，保持版本化。</li>
+<li>保留权限边界：自动化默认只读或低风险，写入/部署/删除必须确认。</li>
+</ul></div><div class='card'><p><strong>X 玩法信号</strong></p>
+<p>Guri Singh 的 X 帖把 Agent Skills 解读为让 coding agent 按高级工程流程行动；OpenAI 官方则把 skills 和 Automations 写进 Codex app 的核心能力。</p>
+<p class='subtle'>来源：S01, S05, S12</p></div></div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>06 / 12</span></div>
+</section>
+<section class='page' data-page='07'>
+<span class='section-label'>Play</span><h2>玩法四：Harness Engineering 是高阶玩法的底座</h2>
+<p class='lead'>当 Codex 能长期写大量代码时，人最重要的工作变成设计环境、边界和反馈循环。文档只是一层，真正有效的是可执行约束。</p>
+<div class='grid2'><div class='card'><p><strong>执行步骤</strong></p><ul>
+<li>让仓库可读：项目知识进入 repo，外部聊天和口头规则要沉淀成可见文件。</li>
+<li>让规则可执行：架构分层、命名、日志、schema、文件大小用 lint/test 固化。</li>
+<li>让验证可观察：浏览器测试、视频、CI、结构检查，而不只看 agent 说“完成”。</li>
+<li>让清理常态化：周期性扫描坏模式，开小 PR 修复，而不是等到技术债爆炸。</li>
+</ul></div><div class='card'><p><strong>X 玩法信号</strong></p>
+<p>中文 X 讨论把 harness 概括为连接、保护和编排组件的那一层；OpenAI 官方实验则显示，agent-first 项目需要仓库知识、机械约束和持续清理。</p>
+<p class='subtle'>来源：S01, S02, S16</p></div></div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>07 / 12</span></div>
+</section>
+<section class='page' data-page='08'>
+<span class='section-label'>Play</span><h2>玩法五：Codex CLI 不是低配，它适合变成可见工位</h2>
+<p class='lead'>X 上有一条很实用的分支：把 Codex CLI 放进 tmux、SSH、右侧 pane 或远程机器，让它像可观察的执行工位，而不是隐藏后台。</p>
+<div class='grid2'><div class='card'><p><strong>执行步骤</strong></p><ul>
+<li>tmux 分屏：主 agent 负责理解和派工，Codex 在右侧执行，用户能看到过程。</li>
+<li>完成检测：记录任务 JSON、终端状态、最后输出，避免“跑完没人知道”。</li>
+<li>SSH 操作：远程机器上跑 Codex CLI，手机或轻终端也能接入。</li>
+<li>终端优先：脚本、日志、Obsidian/Markdown、批处理任务比 IDE 更适合 CLI。</li>
+</ul></div><div class='card'><p><strong>X 玩法信号</strong></p>
+<p>LawrenceW_Zen 的系列展示 Claude 调度 Codex SubAgent；Alex Nichol 把 SSH 视为 CLI 的移动入口；DEV Community 的 X 帖强调 Codex CLI 可管理脚本和笔记。</p>
+<p class='subtle'>来源：S03, S11, S14, S15</p></div></div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>08 / 12</span></div>
+</section>
+<section class='page' data-page='09'>
+<span class='section-label'>Templates</span><h2>可直接复制的 Codex 任务提示词模板</h2>
+<p><strong>计划先行模板</strong></p><div class='code'>先不要改文件。请阅读 &lt;路径/模块&gt;，输出实现计划：目标、涉及文件、风险、测试命令、验收标准。计划通过后再进入修改。</div>
+<p><strong>Issue 化实现模板</strong></p><div class='code'>背景：&lt;为什么要做&gt;。目标：&lt;要达成什么&gt;。非目标：&lt;不要碰什么&gt;。约束：遵守 AGENTS.md，只改 &lt;路径&gt;。验收：运行 &lt;测试命令&gt; 并说明结果。</div>
+<p><strong>并行 worktree 模板</strong></p><div class='code'>为此任务创建独立 worktree/分支。只处理 &lt;任务A&gt;。完成后给出 diff 摘要、测试结果、未解决问题，不要合并主分支。</div>
+<p><strong>复核模板</strong></p><div class='code'>以代码审查姿态检查当前 diff。优先找 correctness、security、architecture、performance、test gap。只列可行动问题，不做空泛总结。</div>
+<p><strong>清理/GC 模板</strong></p><div class='code'>只读扫描 &lt;范围&gt; 中重复模式、过大文件、绕过架构规则、失效文档。输出候选清单、证据、风险和建议，不执行删除或移动。</div>
+<p class='subtle'>这些模板是从官方最佳实践和 X 社区玩法中抽象出来的，不绑定某个单一工具版本。</p>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>09 / 12</span></div>
+</section>
+<section class='page' data-page='10'>
+<span class='section-label'>Roadmap</span><h2>落地路线：先建一个小而硬的 Codex 工作台</h2><div class='grid2'><div class='card'><p><strong>四周落地</strong></p><ul>
+<li><strong>今天：</strong>给常用仓库补一版短 AGENTS.md：目标、目录、测试、禁止项、验收规则。</li>
+<li><strong>本周：</strong>把 3 类高频任务做成模板：bug fix、feature slice、review/hardening。</li>
+<li><strong>第二周：</strong>启用 worktree 流程：每个 Codex 任务独立分支，统一 diff 和测试回收。</li>
+<li><strong>第三周：</strong>把稳定模板升级为 Skill；把重复检查升级为 Automation。</li>
+<li><strong>第四周：</strong>引入 Orchestrator：任务拆分、派工、监控、复核、失败重试、PR 合流。</li>
+</ul></div><div class='card'><p><strong>硬边界</strong></p><ul>
+<li>不要一开始就全自动部署、删文件或改生产配置。</li>
+<li>不要把长篇知识全部塞进 AGENTS.md；它应是地图，不是百科全书。</li>
+<li>不要相信自述完成；所有完成都要回到测试、diff、截图、日志或用户验收。</li>
+<li>不要把 X 上的成本、模型版本和性能数字当作采购依据，必须再查官方定价和当前版本。</li>
+</ul></div></div>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>10 / 12</span></div>
+</section>
+<section class='page' data-page='11'>
+<span class='section-label'>Sources</span><h2>来源索引与可信度边界（一）：官方与核心社区来源</h2><p class='lead'>本页保留所有进入判断链的来源。X 链接用于观察社区玩法，不替代官方功能文档；官方来源用于校准 Codex 当前能力与安全边界。</p>
+<table class='source-table'><thead><tr><th>ID</th><th>类型</th><th>标题</th><th>用途</th><th>链接</th></tr></thead><tbody>
+<tr><td>S01</td><td>official</td><td>OpenAI - Introducing the Codex app</td><td>Codex app, parallel agents, worktrees, skills, automations, sandbox boundary.</td><td><a href='https://openai.com/index/introducing-the-codex-app/'>https://openai.com/index/introducing-the-codex-app/</a></td></tr>
+<tr><td>S02</td><td>official</td><td>OpenAI - How OpenAI uses Codex</td><td>Ask mode, GitHub-Issue style prompts, AGENTS.md, task queue, Best of N.</td><td><a href='https://openai.com/business/guides-and-resources/how-openai-uses-codex/'>https://openai.com/business/guides-and-resources/how-openai-uses-codex/</a></td></tr>
+<tr><td>S03</td><td>official</td><td>OpenAI - Codex CLI documentation</td><td>CLI capability surface: browser, computer use, voice, permissions, worktrees, cloud, MCP.</td><td><a href='https://learn.chatgpt.com/docs/codex/cli'>https://learn.chatgpt.com/docs/codex/cli</a></td></tr>
+<tr><td>S04</td><td>official-code</td><td>openai/codex GitHub repository</td><td>Open-source CLI and repo-level AGENTS.md convention evidence.</td><td><a href='https://github.com/openai/codex'>https://github.com/openai/codex</a></td></tr>
+<tr><td>S05</td><td>official-code</td><td>openai/skills GitHub repository</td><td>Codex skills catalog and installable workflow-packaging evidence.</td><td><a href='https://github.com/openai/skills'>https://github.com/openai/skills</a></td></tr>
+<tr><td>S06</td><td>x-official</td><td>OpenAI Developers on X - Codex workflows discussion</td><td>Community framing: feature ideation to team shipping workflows.</td><td><a href='https://x.com/openaidevs/status/2041247305286996373'>https://x.com/openaidevs/status/2041247305286996373</a></td></tr>
+<tr><td>S07</td><td>x-post</td><td>Michael Schade on X - context and higher objectives</td><td>Shift from pointed tasks to higher-objective context; references worktrees and plan mode.</td><td><a href='https://x.com/sch/status/2018398527177801999'>https://x.com/sch/status/2018398527177801999</a></td></tr>
+<tr><td>S08</td><td>x-post</td><td>Mckay Wrigley on X - app interface increases usage</td><td>Codex app as an accessibility and usage multiplier, not just a CLI wrapper.</td><td><a href='https://x.com/mckaywrigley/status/2018389927936090373'>https://x.com/mckaywrigley/status/2018389927936090373</a></td></tr>
+<tr><td>S09</td><td>x-post</td><td>Degen Sing on X - AI manager/orchestrator layer</td><td>Orchestrator above Codex and Claude Code, worker routing, quality gates, cost caveats.</td><td><a href='https://x.com/degensing/status/2026578817016566047'>https://x.com/degensing/status/2026578817016566047</a></td></tr>
+<tr><td>S10</td><td>x-post</td><td>Thanh Pham on X - PRD, debate, consensus workflow</td><td>Codex and Claude Code review/debate a PRD and implementation output before merge.</td><td><a href='https://x.com/runsonai/status/2034010059194110092'>https://x.com/runsonai/status/2034010059194110092</a></td></tr>
+</tbody></table>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>11 / 12</span></div>
+</section>
+<section class='page' data-page='12'>
+<span class='section-label'>Sources</span><h2>来源索引与可信度边界（二）：社区工具与补充信号</h2><p class='lead'>本页延续社区玩法来源。所有第三方工具、个人流程和中文讨论均按公开观点处理，落地前仍需回到本地工程约束和官方能力边界。</p>
+<table class='source-table'><thead><tr><th>ID</th><th>类型</th><th>标题</th><th>用途</th><th>链接</th></tr></thead><tbody>
+<tr><td>S11</td><td>x-post</td><td>LawrenceW_Zen on X - Codex as visible SubAgent via tmux</td><td>Claude as dispatcher, Codex as terminal worker, visible pane, completion detection roadmap.</td><td><a href='https://x.com/LawrenceW_Zen/status/2035949835124351009'>https://x.com/LawrenceW_Zen/status/2035949835124351009</a></td></tr>
+<tr><td>S12</td><td>x-post</td><td>Guri Singh on X - Agent Skills workflow discipline</td><td>Skills as production-grade workflow constraints: spec, plan, TDD, browser checks, review.</td><td><a href='https://x.com/heygurisingh/status/2042079245548351831'>https://x.com/heygurisingh/status/2042079245548351831</a></td></tr>
+<tr><td>S13</td><td>x-post</td><td>EntireHQ on X - Codex with git-native checkpoints</td><td>Traceable, explainable, rewindable Codex workflows through checkpoints.</td><td><a href='https://x.com/EntireHQ/status/2040899220715286775'>https://x.com/EntireHQ/status/2040899220715286775</a></td></tr>
+<tr><td>S14</td><td>x-post</td><td>Alex Nichol on X - CLI via SSH</td><td>Codex CLI as a remote/mobile operation surface through SSH.</td><td><a href='https://x.com/unixpickle/status/2020362589532832101'>https://x.com/unixpickle/status/2020362589532832101</a></td></tr>
+<tr><td>S15</td><td>x-post</td><td>DEV Community on X - Codex CLI outside the IDE</td><td>Terminal-first workflow covering scripts and Obsidian-style notes.</td><td><a href='https://x.com/ThePracticalDev/status/2009632757354279374'>https://x.com/ThePracticalDev/status/2009632757354279374</a></td></tr>
+<tr><td>S16</td><td>x-post</td><td>TaNGSoFT on X - harness engineering commentary</td><td>Chinese community synthesis around harness, short AGENTS.md, constraints, garbage collection.</td><td><a href='https://x.com/TaNGSoFT/status/2034091513639276900'>https://x.com/TaNGSoFT/status/2034091513639276900</a></td></tr>
+<tr><td>S17</td><td>x-post</td><td>el.cine on X - Cline Kanban and multi-agent worktrees</td><td>Kanban/worktree UI pattern for keeping multiple coding agents observable.</td><td><a href='https://x.com/EHuanglu/status/2037199202581979533'>https://x.com/EHuanglu/status/2037199202581979533</a></td></tr>
+</tbody></table>
+<div class='footer'><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>12 / 12</span></div>
+</section>
+</body>
+</html>

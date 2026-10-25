@@ -1,0 +1,65 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/repair-verification-receipt-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "review_round": 2,
+  "generated_at": "2026-08-27T11:37:20Z",
+  "owner": "paishu-cqo-agent",
+  "status": "reject_circuit_breaker",
+  "verdict": "reject",
+  "circuit_breaker": true,
+  "blocks_portable_plan": true,
+  "mutation_authority": false,
+  "portable_plan_authorized": false,
+  "repairs": [
+    {
+      "finding_id": "CQO-R1-001",
+      "verdict": "repaired",
+      "evidence": "freeze manifest, source bytes, and refreshed verification receipt all equal e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd"
+    },
+    {
+      "finding_id": "CQO-R1-002",
+      "verdict": "incomplete_repair",
+      "repaired_evidence": [
+        "original top-level extra property is rejected",
+        "original wrong top-level types are rejected",
+        "assertion retry_allowed=true is rejected by semantic mismatch"
+      ],
+      "remaining_failure": "scope and optional model-evaluation nested objects/results remain open and are accepted by both the schema shape and helper"
+    },
+    {
+      "finding_id": "CQO-R1-003",
+      "verdict": "incomplete_repair",
+      "repaired_evidence": "the exact round-1 unrelated graph plus non-covering smoke catalog enters absent_graph_fallback",
+      "remaining_failure": "an unrelated nonempty graph plus direct catalog coverage still reports dependency_graph instead of absent_graph_fallback"
+    }
+  ],
+  "validation": {
+    "supplied_test_suite": {"tests_run": 32, "passed": 32, "failed": 0, "errors": 0},
+    "candidate_hashes": "pass",
+    "exact_capability_matrix_binding": "pass",
+    "unsafe_retry_rejection": "pass",
+    "strict_closed_receipt": "fail",
+    "all_unusable_nonempty_graphs_fallback": "fail",
+    "critical_contamination_hits": 0,
+    "provider_invocation_count": 0,
+    "command_execution_count": 0
+  },
+  "scope_controls": {
+    "changed_artifacts": [
+      "review/round-2/independent-cqo-review.json",
+      "review/round-2/negative-control-receipt.json",
+      "review/round-2/repair-verification-receipt.json",
+      "review/round-2/INDEPENDENT-CQO-REVIEW.md"
+    ],
+    "candidate_edit_count": 0,
+    "evaluation_edit_count": 0,
+    "tests_edit_count": 0,
+    "receipts_edit_count": 0,
+    "portable_live_current_edit_count": 0,
+    "service_edit_count": 0,
+    "manifest_edit_count": 0,
+    "closeout_edit_count": 0,
+    "portable_plan_created_or_authorized": false
+  },
+  "next_safe_action": "Stop under the frozen two-reject circuit breaker; a future attempt requires a new transaction and new freeze."
+}

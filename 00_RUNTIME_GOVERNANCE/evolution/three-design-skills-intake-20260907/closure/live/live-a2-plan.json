@@ -1,0 +1,88 @@
+{
+  "schema": "paishu-three-design/live-local-mirror-plan-v1",
+  "plan_id": "three-design-live-local-mirror-20260908",
+  "action_class": "A2",
+  "status": "WAITING_EXACT_APPROVAL_AND_PLATFORM_PERMISSION",
+  "local_use_only": true,
+  "redistribution_authorized": false,
+  "live_root": "/Users/hinchamtsang/.codex/skills",
+  "logical_target_count": 4,
+  "targets": [
+    {
+      "kind": "skill-tree",
+      "name": "logo-designer",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/logo-designer",
+      "target": "/Users/hinchamtsang/.codex/skills/logo-designer",
+      "operation": "create-exact-mirror-no-replace",
+      "precondition": "missing",
+      "manifest": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/three-design-skills-intake-20260907/manifests/logo-designer.tree.json",
+      "manifest_sha256": "0ddffc74a97e1ef592955c77660cadbcc013095bcaac5c2d1bbcbc7ce36bfed7",
+      "post_tree_digest": "22cd98b93165d4b6e910676398603d9505b2c9fdd6c5833a394d97eff20dfe00",
+      "file_count": 5
+    },
+    {
+      "kind": "skill-tree",
+      "name": "vi-system-designer",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/vi-system-designer",
+      "target": "/Users/hinchamtsang/.codex/skills/vi-system-designer",
+      "operation": "create-exact-mirror-no-replace",
+      "precondition": "missing",
+      "manifest": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/three-design-skills-intake-20260907/manifests/vi-system-designer.tree.json",
+      "manifest_sha256": "e8b4d4d3dbb217ce8a7959500c5bf204688e447c275f65e7a147545cfd180ff1",
+      "post_tree_digest": "490638b2ec4ca1551c10c4a214568805cb13dedb9758c62fc03a0eba5617cf09",
+      "file_count": 5
+    },
+    {
+      "kind": "skill-tree",
+      "name": "graphic-design-rules",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/graphic-design-rules",
+      "target": "/Users/hinchamtsang/.codex/skills/graphic-design-rules",
+      "operation": "create-exact-mirror-no-replace",
+      "precondition": "missing",
+      "manifest": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/three-design-skills-intake-20260907/manifests/graphic-design-rules.tree.json",
+      "manifest_sha256": "c667d07e0f2e6996efa84fd4596f3e1c9692e2ee1ddfb17ef2df7a48f7251257",
+      "post_tree_digest": "dbfd5bd801586ff697699a7a22f582eed5e4c659daacbf7879d452452f9a31f6",
+      "file_count": 4
+    },
+    {
+      "kind": "derived-file",
+      "name": "installed-professional-skills-index.md",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "target": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "operation": "atomic-replace-exact-mirror",
+      "pre_sha256": "8a96e3c822ac71f98800e66ee8eb6c4f1347620fd905c4f72b2ad9bae88235d2",
+      "pre_mode": "0o644",
+      "post_sha256": "23799d013b2bd7a0619e2c8f288684d9c6de769290b668403784ab5748d07f14",
+      "post_mode": "0o644",
+      "post_bytes": 22604
+    }
+  ],
+  "target_set_sha256": "278ed7c5e567ef9fab8f6d11b4512b88e1ee1691a423b0b90789c42b5116a143",
+  "execution": {
+    "persistent_handler_created": false,
+    "method": "after exact A2 approval and platform permission, verify source manifests and Live preconditions, stage the three trees and index through ordinary host filesystem operations, publish each absent tree with no-replace semantics, atomically replace the index, verify exact byte parity, and write a transaction-local receipt",
+    "atomicity": "per-target only; not globally atomic",
+    "partial_failure_reporting": ["committed_targets", "pending_targets", "staged_residuals"],
+    "rollback_archive": false
+  },
+  "postgates": [
+    "Portable-to-Live tree and index byte parity",
+    "Live quick_validate 3/3",
+    "Live explicit-only policy validation",
+    "fresh-session discovery in a later host-visible task"
+  ],
+  "known_nonblocking_for_local_use": {
+    "source_review": "manual-review-required",
+    "license": "unknown",
+    "public_or_colleague_redistribution": false
+  },
+  "current": {
+    "included": false,
+    "reason": "Current is a separate exact-six A2 derivative and cannot safely inherit this Live plan while source review and existing global release blockers remain"
+  },
+  "platform_permission_required": true,
+  "exclusions": ["all other Live paths", "Current", "provider", "cleanup", "permissions", "source attachments", "project memory"],
+  "mutation_authority": false,
+  "apply_performed": false,
+  "plan_sha256": "b8447a0beb712904f37f1f43e55cbea708fc997f0fa88bed77ff34f9758f90be"
+}

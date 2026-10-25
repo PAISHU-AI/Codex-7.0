@@ -1,0 +1,56 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-22T17:31:00+08:00",
+  "asset": "knowledge-retrieval/03_PEOPLE/paishu-personal-ip",
+  "publish_document": "knowledge-retrieval/10_GOVERNANCE/vector-publish/31_PAISHU个人IP知识库.md",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "批准 paishu-global-v2 向量知识库同步",
+    "action_class": "A4"
+  },
+  "preconditions": {
+    "service_health": "ok",
+    "fresh_backup": "created",
+    "backup_path_redacted": "knowledge-service/backups/paishu_knowledge-20260722-172841.dump",
+    "backup_validation": "pg_restore --list passed",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_document_count_before_ingest": 31
+  },
+  "ingest_result": {
+    "operation": "paishu-kb ingest",
+    "collection": "paishu-global-v2",
+    "ingested": 1,
+    "skipped": 30,
+    "failed": 0,
+    "ingested_document": "31_PAISHU个人IP知识库.md",
+    "revision": 1,
+    "chunks": 2,
+    "forbidden_operations_performed": []
+  },
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 32,
+    "metadata_complete": 32,
+    "publish_records": 31,
+    "source_documents": 31,
+    "database_documents": 39,
+    "disabled_extras": 8,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "status": "synced_with_disabled_extras",
+    "evidence_digest": "sha256:b594f62fd198b945a353173572363d411e8904ed51dd06b8dca3944ddfc9e70d"
+  },
+  "smoke_test": {
+    "query_summary": "PAISHU personal IP and business focus",
+    "top_result_title": "31 PAISHU个人IP知识库",
+    "top_result_source_uri": "knowledge-retrieval/10_GOVERNANCE/vector-publish/31_PAISHU个人IP知识库.md",
+    "top_result_access_tier": "internal"
+  },
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "mutation_authority": "vector_upsert_only"
+}

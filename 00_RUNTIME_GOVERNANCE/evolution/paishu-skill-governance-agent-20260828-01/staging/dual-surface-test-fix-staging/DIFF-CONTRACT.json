@@ -1,0 +1,22 @@
+{
+  "schema_version": "paishu-skill-governance-agent/dual-surface-diff-contract-v1",
+  "allowed_file": "test_frozen_evaluation.py",
+  "allowed_changes": [
+    "remove PROJECT_ROOT and the Portable-only root equality assertion",
+    "rename PORTABLE_AGENTS_ROOT to ACTIVE_AGENTS_ROOT",
+    "derive all three integration resources from AGENT_ROOT.parent",
+    "require every integration path to remain relative to ACTIVE_AGENTS_ROOT",
+    "rename only the affected integration test method"
+  ],
+  "protected": [
+    "imports",
+    "EXPECTED_HASHES values",
+    "CQO authority semantics",
+    "all unrelated test methods",
+    "production code and runtime definitions"
+  ],
+  "observed_diff_hunks": 3,
+  "source_sha256": "239d03c263267811a79613caf87907a6bc55f01725ef0f1b16580fd600ab56c3",
+  "candidate_sha256": "404d1d61db5a7463dbcd81921ca7359c2d48e35e0682070ca48d8e9235a9f6d3",
+  "mutation_authority": false
+}

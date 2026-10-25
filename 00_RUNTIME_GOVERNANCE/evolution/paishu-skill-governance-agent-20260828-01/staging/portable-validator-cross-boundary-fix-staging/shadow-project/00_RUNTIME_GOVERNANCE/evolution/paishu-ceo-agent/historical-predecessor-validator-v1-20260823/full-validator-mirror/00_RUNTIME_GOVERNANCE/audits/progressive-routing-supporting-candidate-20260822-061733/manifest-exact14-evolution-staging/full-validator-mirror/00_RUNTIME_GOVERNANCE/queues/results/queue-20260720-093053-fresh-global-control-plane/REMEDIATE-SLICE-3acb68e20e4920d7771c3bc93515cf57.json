@@ -1,0 +1,25 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-3acb68e20e4920d7771c3bc93515cf57",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Completed the approval-bound A3 durable-memory overlay into canonical Portable. The exact 20-path allowlist produced 14 atomic copies from current Live and six Portable-only preserve-target no-ops. Core conflicts used the newer audited Live side, Portable-only rollout summaries remained present, no file was deleted, and the same plan is idempotent. Portable now contains every durable file from both roots; only six Portable-only paths remain for the separately approved A4 Live writeback.",
+  "evidence_refs": [
+    "finding:G08-DURABLE-MEMORY-UNION",
+    "slice:slice-80d37bd4876c8be104eb6936ba6aa7e6",
+    "allowlist-sha256:a15a994d4ce667f0cfbaf0d5cb7eefcd300fd62a42b28c1b341a79b1a3f3ac4e",
+    "plan-file-sha256:3e85564c1879691a3c2c8de5bdb4a4396e547c0035d24d4072c1a73f8ad3dea4",
+    "authorization-sha256:7aa65b8ac964a7569834e28056a36a1cc0f0270dc31ce8bf2fde99cac645f34f",
+    "plan-id:memory-union-06c103f6120d33c9"
+  ],
+  "verification_evidence": [
+    "preview state=ready entry_count=20 write_count=14 preserved_noop_count=6",
+    "apply state=applied mutation_performed=true rollback_performed=false",
+    "same-plan rerun state=already_applied mutation_performed=false",
+    "post-A3 inventory: Live=112 files Portable=118 files",
+    "post-A3 differences: live-only=0 conflicts=0 portable-only=6",
+    "no deletion operation exists in the plan"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true
+}

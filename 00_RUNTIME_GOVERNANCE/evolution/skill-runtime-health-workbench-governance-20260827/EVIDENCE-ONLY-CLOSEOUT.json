@@ -1,0 +1,75 @@
+{
+  "schema_version": "paishu-ceo-agent/skill-factory-evidence-only-closeout-v1",
+  "created_at": "2026-08-28T00:16:11+08:00",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "SKILL_FACTORY",
+  "scope": "SKILL_EVOLUTION",
+  "status": "manual_check",
+  "transaction_disposition": "blocked",
+  "asset_decision": "retain",
+  "execution_decision": "repair-in-existing-owner-transaction-only",
+  "mutation_authority": false,
+  "apply_plan_created": false,
+  "authorization_created": false,
+  "testing_stage_successor_refrozen": false,
+  "stop_reason": "The prior skill-runtime-health-workbench transaction applied S2B-1 during this transaction's startup window and still records S2B-2 as its next action. Single-writer ownership is active or ambiguous, so this transaction must not stage a competing repair or deterministic postimage set.",
+  "target": {
+    "path": "portable-runtime/.codex/skills/skill-runtime-health-workbench",
+    "directory_mode": "0700",
+    "file_count": 4,
+    "tree_sha256": "sha256:e8f74f7301765b3ffe1129ace30485e80c3e3906ffae23df46c406f893ea852b",
+    "files": {
+      "SKILL.md": "sha256:3dd4d5f9fd100d8418bbab9607a1dfba306cc7f41a60088339ebb46f52eddcd1",
+      "agents/openai.yaml": "sha256:94994fc724f2d36a650db352df2421a7f9cc5b0d76db343b62802faeb7baae92",
+      "references/output-schema.json": "sha256:028d7ab2513b8c47981e012f3f9536f74f176293c6921776acc30c2149f4a0c8",
+      "scripts/diagnose.py": "sha256:40335b566addccf00f1bb195298f6010e3d72242ef2295fe94bed4fc80e47a5a"
+    }
+  },
+  "ownership_evidence": {
+    "owner_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01",
+    "s2b1_applied_at": "2026-08-27T23:58:58+08:00",
+    "post_verification_through": "2026-08-28T00:01:27+08:00",
+    "current_next_action": "S2B-2 rehash and new single-slice plan",
+    "installed_index_sha256": "sha256:b2c49e82efbf6f9a56e46b665916250a3942612541190e73ba6069e19b0f9edf"
+  },
+  "release_blockers": [
+    "Unsupported top-level SKILL.md frontmatter key route; official and strict validation reject the Skill.",
+    "A parent-directory symlink alias can bypass the governed Portable/Live surface check.",
+    "The governed-surface result emits a misleading generic next_action instead of CEO governance routing.",
+    "Portable contains 337 Skills while execution tier, source review, and restored installed/source manifests remain at the 336-Skill baseline.",
+    "The semantic explicit-intent-only boundary and allow_implicit_invocation:true require owner-controlled trigger/tier reconciliation."
+  ],
+  "restored_after_accidental_generator_invocation": {
+    "incident": "Two write-capable generators were mistakenly invoked with --help during source inspection. The run stopped immediately and every changed derived file was restored to its exact prior hash.",
+    "restored": true,
+    "rollback_completed_at": "2026-08-28T00:04:58+08:00",
+    "hashes": {
+      "00_RUNTIME_GOVERNANCE/manifests/installed-skills-portable.json": "sha256:ce83820347df98c6a61d8235bead808c876875062a75094d0c133da3330ef4fe",
+      "00_RUNTIME_GOVERNANCE/manifests/skill-sources.json": "sha256:56fd27aad9303f41b3c4adea4df060a16c730e430e17ec720da1b9c4fa297d08",
+      "00_RUNTIME_GOVERNANCE/manifests/skill-sources-manifest.md": "sha256:d9d4fc906a04428ba1da28afe838622c2c091f610c76e9b6c138a2d4d51d7f85",
+      "00_RUNTIME_GOVERNANCE/manifests/skill-execution-tiers.json": "sha256:76c30f46cc0a38d111e3624981a7f89870e17691b21aee4bc7e7c9abe4d4382c",
+      "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json": "sha256:1bed23f815ae562617dbb2c11f3180c815f9aecef19e71b1a12e8a58ff2e2c83",
+      "00_RUNTIME_GOVERNANCE/manifests/memories-manifest.md": "sha256:67680741ba3dc7975cf621a589e408c408ebef8d484fdb17e3392920951a818a"
+    },
+    "portable_skill_written": false,
+    "live_written": false,
+    "current_written": false
+  },
+  "independent_review": {
+    "cto_evidence_sha256": "sha256:11d0ad2f451e64f60fbafdc75b18bb2c61da1cf1a7ec489d6904093379cb890e",
+    "cto_report_sha256": "sha256:2b86e88e473042778b5cf4310355f4b93c45d53629fa60234b8f733dca2d4903",
+    "cqo_verdict": "PASS",
+    "cqo_evidence_sha256": "sha256:82be383a3277ad0d59924a0e6ef229770ccf23c27ba4b9c890c468cc88cb5f46",
+    "cqo_report_sha256": "sha256:cb3e27947651427d3eb8c4dfbc406cd85f0acfad2192fa47b5207af2ff810963"
+  },
+  "prohibited_next_steps": [
+    "candidate or shadow staging in this transaction",
+    "generator repair or generated postimages in this transaction",
+    "Portable apply",
+    "Live sync",
+    "Current rebuild",
+    "provider, account, permission, cleanup, or deletion action",
+    "Testing Stage successor re-freeze before the health-workbench owner transaction is applied and verified"
+  ],
+  "next_safe_action": "The existing CEO SKILL_FACTORY transaction owner must establish exclusive single-writer ownership, freeze current hashes, and create a new non-applying successor repair packet covering frontmatter, ancestor/resolved-path safety, finding-aware next_action, trigger/tier reconciliation, and deterministic 337-record regeneration."
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "paihang-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-2-collage-editor",
+  "owner": "gpt-image-2-collage-editor",
+  "role": "vertical-job-compiler",
+  "active_route": "<UserName> Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["editorial-collage-edit", "reference-collage-edit", "scrapbook-collage-edit"],
+  "operations": ["edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-2",
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-2-visual-engine", "required": true},
+  "contracts": {"job": "paihang-image-job/v1", "result": "paihang-image-result/v1"},
+  "exclusions": ["bookkeeping", "text-only subject reconstruction", "silent identity change", "invented factual attributes", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "collage-edit-v1",
+    "required_checks": ["reference fidelity", "identity anchors", "cutout integrity", "object count", "occlusion", "decoration boundary"],
+    "exact_glyph_qa": true
+  }
+}

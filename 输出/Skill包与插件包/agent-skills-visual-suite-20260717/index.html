@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="PAISHU Agent Skills 能力图谱 A/B/C 三种 HTML 视图统一入口。">
+  <title>PAISHU Agent Skills｜A/B/C 可视化套件</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-deep: #e9e1d2;
+      --card: #fbf9f4;
+      --ink: #1c1a17;
+      --muted: #6e675d;
+      --wine: #6b1f2a;
+      --wine-dark: #42131c;
+      --wine-soft: #eadadd;
+      --gold: #a8842c;
+      --gold-soft: #eadfbd;
+      --line: #d8d0c0;
+      --green: #3f6c4e;
+      --shadow: 0 24px 64px rgba(44, 28, 24, .12);
+      --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 11% 9%, rgba(168, 132, 44, .09), transparent 30%),
+        radial-gradient(circle at 88% 15%, rgba(107, 31, 42, .09), transparent 26%),
+        var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--wine-dark);
+      transform: translateY(-180%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .page-shell {
+      width: min(1380px, calc(100% - 40px));
+      margin: 20px auto;
+      overflow: hidden;
+      border: 1px solid rgba(107, 31, 42, .16);
+      border-radius: 30px;
+      background: rgba(251, 249, 244, .88);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, .15);
+      color: #fff;
+      background: var(--wine-dark);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .42);
+      border-radius: 50%;
+      color: var(--gold-soft);
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+
+    .topbar-note {
+      color: rgba(255, 255, 255, .72);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(310px, .68fr);
+      gap: 46px;
+      padding: 72px 64px 62px;
+      background:
+        linear-gradient(115deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .18)),
+        linear-gradient(180deg, var(--paper), var(--paper-deep));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 2px;
+      content: "";
+      background: var(--gold);
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 78px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    h1 span { color: var(--wine); }
+
+    .hero-lead {
+      max-width: 760px;
+      margin: 26px 0 0;
+      color: #4d473e;
+      font-size: clamp(17px, 1.8vw, 22px);
+      line-height: 1.75;
+    }
+
+    .hero-lead strong { color: var(--wine-dark); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .primary-link,
+    .secondary-link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .primary-link {
+      color: #fff;
+      background: var(--wine);
+      box-shadow: 0 12px 28px rgba(107, 31, 42, .2);
+    }
+
+    .secondary-link {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .64);
+    }
+
+    .primary-link:hover,
+    .secondary-link:hover { transform: translateY(-2px); }
+
+    .hero-panel {
+      align-self: center;
+      padding: 28px;
+      border: 1px solid rgba(107, 31, 42, .16);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .68);
+      box-shadow: 0 20px 50px rgba(45, 33, 29, .08);
+    }
+
+    .hero-panel-label {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      min-height: 108px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    .metric b {
+      display: block;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .governance-note {
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--gold);
+      color: #4c463e;
+      background: var(--gold-soft);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .section {
+      padding: 58px 64px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.18;
+    }
+
+    .section-heading p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .view-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .view-card {
+      position: relative;
+      display: flex;
+      min-height: 430px;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+    }
+
+    .view-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(107, 31, 42, .34);
+      box-shadow: 0 20px 42px rgba(62, 43, 34, .11);
+    }
+
+    .view-card-top {
+      position: relative;
+      min-height: 160px;
+      padding: 26px;
+      color: #fff;
+      background: var(--wine-dark);
+    }
+
+    .view-card:nth-child(2) .view-card-top {
+      color: var(--ink);
+      background: linear-gradient(135deg, #e2d1a2, var(--gold-soft));
+    }
+
+    .view-card:nth-child(3) .view-card-top {
+      background: linear-gradient(135deg, #5c1b27, #2d1017);
+    }
+
+    .view-letter {
+      position: absolute;
+      right: 20px;
+      bottom: -10px;
+      color: rgba(255, 255, 255, .12);
+      font-family: var(--serif);
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .view-card:nth-child(2) .view-letter { color: rgba(107, 31, 42, .1); }
+
+    .view-kicker {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: .78;
+    }
+
+    .view-title {
+      position: relative;
+      z-index: 1;
+      max-width: 260px;
+      margin: 22px 0 0;
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .view-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 26px;
+    }
+
+    .view-card-body p {
+      margin: 0;
+      color: #514b43;
+      line-height: 1.75;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      color: #3f3a34;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .feature-list li::before {
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      margin-top: 7px;
+      border-radius: 50%;
+      content: "";
+      background: var(--gold);
+    }
+
+    .view-cta {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding: 0 18px;
+      border: 1px solid rgba(107, 31, 42, .18);
+      border-radius: 14px;
+      color: var(--wine);
+      background: rgba(107, 31, 42, .04);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .view-cta span:last-child { font-size: 20px; }
+
+    .decision-strip {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+    }
+
+    .decision-thesis {
+      padding: 34px;
+      color: #fff;
+      background: var(--wine);
+    }
+
+    .decision-thesis small {
+      color: rgba(255, 255, 255, .7);
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .decision-thesis h2 {
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.25;
+    }
+
+    .decision-table { padding: 18px 30px; }
+
+    .decision-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .decision-row:last-child { border-bottom: 0; }
+
+    .decision-row strong { color: var(--wine); }
+
+    .decision-row span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .source-note {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-top: 28px;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .55);
+    }
+
+    .source-note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .source-note b { color: var(--ink); }
+
+    .status-pill {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--green);
+      background: #dfeadd;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 30px;
+      color: rgba(255, 255, 255, .72);
+      background: var(--wine-dark);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    footer strong { color: #fff; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding: 56px 34px; }
+      .hero-panel { max-width: 640px; }
+      .section { padding: 48px 34px; }
+      .view-grid { grid-template-columns: 1fr; }
+      .view-card { min-height: 0; }
+      .decision-strip { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+      .page-shell { width: min(100% - 20px, 1380px); margin: 10px auto; border-radius: 20px; }
+      .topbar { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .topbar-note { line-height: 1.5; }
+      .hero { padding: 42px 22px; }
+      h1 { font-size: 42px; }
+      .hero-actions { flex-direction: column; }
+      .primary-link, .secondary-link { width: 100%; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .section { padding: 40px 22px; }
+      .decision-thesis, .decision-table { padding: 24px; }
+      .decision-row { grid-template-columns: 70px 1fr; }
+      .decision-row span:last-child { grid-column: 2; }
+      .source-note { grid-template-columns: 1fr; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page-shell { width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .view-card { break-inside: avoid; }
+      .primary-link, .secondary-link, .view-cta { color: var(--wine); box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">派</span><span>PAISHU DESIGN</span></div>
+      <div class="topbar-note">AGENT SKILLS · A / B / C VISUAL SUITE</div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">PAISHU Agent Capability Atlas</p>
+          <h1 id="hero-title">平台负责执行，<br><span>PAISHU 负责决定。</span></h1>
+          <p class="hero-lead">11 个厂商 Agent Skills 不是新的“老板”，而是由 PAISHU owner 在完成能力、权限、费用和风险检查后选用的<strong>可替换执行适配器</strong>。</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="01-agent-skills-overview.html">先看 A · 能力总图 <span aria-hidden="true">→</span></a>
+            <a class="secondary-link" href="#views">比较三个版本</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="当前能力图谱摘要">
+          <p class="hero-panel-label">Current governed inventory</p>
+          <div class="metrics">
+            <div class="metric"><b>11</b><span>顶层厂商适配器</span></div>
+            <div class="metric"><b>5</b><span>PAISHU owner 责任域</span></div>
+            <div class="metric"><b>3</b><span>互补 HTML 视图</span></div>
+            <div class="metric"><b>1</b><span>唯一活动路由</span></div>
+          </div>
+          <p class="governance-note">统一规则：显式调用或 PAISHU 选择；安装、登录、授权与远程写入均不得自动发生。</p>
+        </aside>
+      </section>
+
+      <section class="section" id="views" aria-labelledby="views-title">
+        <div class="section-heading">
+          <h2 id="views-title">同一套事实，三种阅读方式</h2>
+          <p>A 解决“先看懂”，B 解决“能展示”，C 解决“能查全”。三个文件均可离线打开，互不依赖。</p>
+        </div>
+
+        <div class="view-grid">
+          <article class="view-card">
+            <div class="view-card-top">
+              <span class="view-letter" aria-hidden="true">A</span>
+              <div class="view-kicker">Overview atlas</div>
+              <h3 class="view-title">单屏能力总图</h3>
+            </div>
+            <div class="view-card-body">
+              <p>先建立 PAISHU owner 与 11 个厂商适配器的整体关系，再点击查看每项完整详情。</p>
+              <ul class="feature-list">
+                <li>按 owner 分组，一眼识别职责边界</li>
+                <li>点击或键盘打开完整详情</li>
+                <li>适合介绍、讲解与快速选型</li>
+              </ul>
+              <a class="view-cta" href="01-agent-skills-overview.html"><span>打开 A 版</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="view-card">
+            <div class="view-card-top">
+              <span class="view-letter" aria-hidden="true">B</span>
+              <div class="view-kicker">A3 static poster</div>
+              <h3 class="view-title">纯静态海报</h3>
+            </div>
+            <div class="view-card-body">
+              <p>把所有能力压缩为一张 A3 横向图，适合全屏展示、打印、截图和会议贴墙。</p>
+              <ul class="feature-list">
+                <li>单页覆盖全部 11 项</li>
+                <li>纯 HTML/CSS，无脚本依赖</li>
+                <li>A3 横向打印与背景保色</li>
+              </ul>
+              <a class="view-cta" href="02-agent-skills-poster.html"><span>打开 B 版</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="view-card">
+            <div class="view-card-top">
+              <span class="view-letter" aria-hidden="true">C</span>
+              <div class="view-kicker">Interactive dashboard</div>
+              <h3 class="view-title">交互筛选仪表盘</h3>
+            </div>
+            <div class="view-card-body">
+              <p>面向日常检索与任务路由，支持关键词和多维筛选，并保留最完整的风险与依赖信息。</p>
+              <ul class="feature-list">
+                <li>厂商、能力域、owner 组合筛选</li>
+                <li>搜索、结果计数与空状态</li>
+                <li>完整详情抽屉与安全边界</li>
+              </ul>
+              <a class="view-cta" href="03-agent-skills-dashboard.html"><span>打开 C 版</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="decision-title">
+        <div class="decision-strip">
+          <div class="decision-thesis">
+            <small>HOW TO USE</small>
+            <h2 id="decision-title">不用三选一。<br>按场景切换视图。</h2>
+          </div>
+          <div class="decision-table">
+            <div class="decision-row"><strong>A 总图</strong><span>第一次认识体系</span><span>先理解 owner 与适配器关系，再点开细节。</span></div>
+            <div class="decision-row"><strong>B 海报</strong><span>会议、截图、打印</span><span>用一页建立共同认知，不承担完整检索。</span></div>
+            <div class="decision-row"><strong>C 仪表盘</strong><span>日常选型与核查</span><span>组合筛选后查看依赖、风险和禁止自动动作。</span></div>
+          </div>
+        </div>
+
+        <div class="source-note">
+          <p><b>事实边界：</b>内容来自 canonical Portable Agent Skills、Agent policy manifest 与当前审计。页面只描述已审查能力边界，不代表 CLI、账号、凭证或远程服务已经可用。</p>
+          <span class="status-pill">离线 · 自包含 · 无外部请求</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>PAISHU DESIGN</strong>
+      <span>Copyright © 2026 by PAISHU. All rights reserved.</span>
+    </footer>
+  </div>
+</body>
+</html>
+

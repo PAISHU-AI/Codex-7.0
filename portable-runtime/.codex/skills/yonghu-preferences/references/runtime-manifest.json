@@ -1,0 +1,152 @@
+{
+  "schema_version": "paishu-runtime-manifest/v7",
+  "runtime_version": "7.0.0",
+  "compatibility_version": "7.0",
+  "display_version": "7.0",
+  "active_route": "PAISHU Source Route",
+  "runtime_root_contract": {
+    "environment_variable": "CODEX_HOME",
+    "unset_fallback": "path.join(os.homedir(), '.codex')",
+    "explicit_empty_is_error": true,
+    "explicit_relative_is_error": true,
+    "workspace_fallback_forbidden": true,
+    "live_manifest_relative_path": "skills/yonghu-preferences/references/runtime-manifest.json"
+  },
+  "canonical_source_path": "portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+  "project_pointer_path": "not_applicable",
+  "runtime_prompt_source": "skill_system/codex/codex-prompt-v7.0-runtime.md",
+  "full_prompt_source": "skill_system/codex/codex-prompt-v7.0-full.md",
+  "routing_gate_order": [
+    "CEO_SCOPE_V1",
+    "CLEANER_SCOPE_V1",
+    "GOVERNANCE_MASTER_SCOPE_V1",
+    "CONTENT_DESIGN_SCOPE_V1",
+    "EXECUTIVE_OWNER_DISPATCH_V1"
+  ],
+  "gate_policy_entrypoints": {
+    "CEO_SCOPE_V1": [
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py"
+    ],
+    "CLEANER_SCOPE_V1": [
+      "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/routing_policy.py"
+    ],
+    "GOVERNANCE_MASTER_SCOPE_V1": [
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/governance_master_policy.py"
+    ],
+    "CONTENT_DESIGN_SCOPE_V1": [
+      "portable-runtime/.codex/agents/paishu-content-design-agent/scripts/routing_policy.py"
+    ],
+    "EXECUTIVE_OWNER_DISPATCH_V1": [
+      "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+      "scripts/validate_runtime_routing_controls.py"
+    ]
+  },
+  "source_evidence_sha256": {
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md": "0268ff4207bc20b54f0e67b8d68bbd530bdb0834b1fb0c9da840221365b62a8d",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py": "efc4daba41f04b706cd235575a44f205f09979c4e28304450c7e12393961f3d0",
+    "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/routing_policy.py": "da057480e83d50b6d2a7aa55abb63dad71d34d2fbab5042851ff6e3c26bcfda0",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/governance_master_policy.py": "7a802806435e2e19f903fbf41bf75afdc04ca05fa0bad1e8c58a8e744f6b33b7",
+    "portable-runtime/.codex/agents/paishu-content-design-agent/scripts/routing_policy.py": "26ef3ebb23b049f0995201a426d2930504fd3ce88c75ccc9f648d7d5c79c1891",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json": "ad34d7e2443116c8ed819d3a6d93efe949e5acca83be8638ff2b513354ba41b5",
+    "scripts/validate_runtime_routing_controls.py": "c21653b36765f3edbebd00a071d41c277603618c9c73e9857fa096069e69a330"
+  },
+  "fixed_bootstrap_live_relative_paths": [
+    "skills/yonghu-preferences/user-skills/INDEX.md",
+    "skills/yonghu-preferences/user-skills/routing-core.md",
+    "skills/yonghu-preferences/user-skills/communication-style.md",
+    "skills/paishu-prompt-trace-guard/assets/HOST_RULES.md"
+  ],
+  "fixed_bootstrap_source_paths": [
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/communication-style.md",
+    "portable-runtime/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md"
+  ],
+  "rule_owners": {
+    "R01": "host-platform",
+    "R02": "host",
+    "R03": "host-platform",
+    "R04": "rule-governor",
+    "R05": "rule-governor",
+    "R06": "host-router",
+    "R07": "authority-registry",
+    "R08": "runtime-version",
+    "R09": "authority-registry",
+    "R10": "host-discovery",
+    "R11": "portable-manifest",
+    "R12": "selected-owner",
+    "R13": "ceo-skill-factory",
+    "R14": "host-primary",
+    "R15": "root-host",
+    "R16": "cto",
+    "R17": "cto",
+    "R18": "design-owner",
+    "R19": "project-owner",
+    "R20": "project-assistant",
+    "R21": "user-preference-owner",
+    "R22": "host-security",
+    "R23": "release-validators",
+    "R24": "rule-governor",
+    "R25": "user-preference-owner"
+  },
+  "hot_source_paths": [
+    "skill_system/codex/codex-prompt-v7.0-runtime.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/communication-style.md",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+    "portable-runtime/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md"
+  ],
+  "required_source_paths": [
+    "skill_system/codex/codex-prompt-v7.0-runtime.md",
+    "skill_system/codex/codex-prompt-v7.0-full.md",
+    "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+    "00_RUNTIME_GOVERNANCE/state/prompt-slimming-contract.json",
+    "docs/governance/prompt-slimming-contract.md",
+    "scripts/validate_prompt_slimming_contract.py",
+    "tests/test_validate_prompt_slimming_contract.py",
+    "00_RUNTIME_GOVERNANCE/schemas/runtime-manifest-v7.schema.json",
+    "scripts/validate_runtime_manifest.py",
+    "portable-runtime/.codex/skills/yonghu-preferences/references/runtime-manifest.json",
+    "portable-runtime/.codex/skills/yonghu-preferences/references/v6-bootstrap-history.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/communication-style.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-host-style.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md",
+    "portable-runtime/.codex/agents/paishu-agent-eyes-agent.toml",
+    "portable-runtime/.codex/agents/paishu-agent-eyes-agent/AGENT_RUNTIME.md",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py",
+    "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/routing_policy.py",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/governance_master_policy.py",
+    "portable-runtime/.codex/agents/paishu-content-design-agent/scripts/routing_policy.py",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/authority-hierarchy-registry.json",
+    "scripts/validate_runtime_routing_controls.py",
+    "scripts/validate_paishu_executive_agents.py",
+    "portable-runtime/MANIFEST.md",
+    "scripts/audit_runtime_version_contract.py",
+    "scripts/audit_portable_runtime_core.py",
+    "portable-runtime/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md"
+  ],
+  "budgets": {
+    "runtime_prompt_max_bytes": 8000,
+    "fixed_bootstrap_max_bytes": 18000,
+    "hot_dependency_closure_max_bytes": 50000,
+    "registered_dependency_max_bytes": 500000,
+    "context_proxy_bytes_per_unit": 4
+  },
+  "metadata": {
+    "created_at": "2026-09-14T13:32:23+08:00",
+    "updated_at": "2026-09-30T20:01:51.056698+08:00",
+    "last_verified_at": "2026-09-30T20:01:51.056698+08:00",
+    "source_hash": "sha256:6f75c07927e5ef4e0ff204f86194b148e121088c3ab3cfe570c0cfcbc00b5658",
+    "authority_scope": "portable",
+    "freshness_status": "current",
+    "supersedes": "v3-runtime-manifest-candidate"
+  },
+  "mutation_authority": false,
+  "direct_dispatch": false
+}

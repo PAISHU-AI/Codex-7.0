@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-engineering-delivery-handoff/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_system",
+    "mutation_authority",
+    "final_owner",
+    "support_owners",
+    "task_slices",
+    "forbidden_actions",
+    "validation_gates",
+    "stop_conditions"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-engineering-delivery-handoff/v1"},
+    "source_system": {"const": "PAISHU Engineering Delivery System"},
+    "mutation_authority": {"const": false},
+    "final_owner": {"type": "string", "minLength": 1},
+    "support_owners": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "task_slices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slice", "owner", "handoff"],
+        "properties": {
+          "slice": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "handoff": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "forbidden_actions": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "validation_gates": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "stop_conditions": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  }
+}
+

@@ -1,0 +1,23 @@
+{
+  "schema_version":"paishu-ceo-agent/task-result-v1",
+  "task_id":"REMEDIATE-SLICE-b0e46fb4cd2987296590aba28141c30e",
+  "outcome":"FAILED",
+  "evidence_refs":[
+    "transaction-receipt:V7-V4-ATOMIC-APPLY-RECEIPT.json",
+    "runtime-version:pass",
+    "runtime-manifest:pass",
+    "prompt-slimming:pass",
+    "routing-golden:failed-missing-host-project-control-markers",
+    "compensation:16/16-prestate-restored"
+  ],
+  "redacted_summary":"The atomic V4 transaction wrote the 16 staged poststates, then the routing golden validator found missing Host Project Control static markers in the compact routing-core payload. The transaction restored all existing preimages, removed only the four same-transaction new files, verified all 16 original prestates, and stopped without committed runtime mutation.",
+  "verification_evidence":[
+    "audit_runtime_version_contract passed before rollback",
+    "runtime manifest and prompt-slimming validators passed before rollback",
+    "routing control validator returned nonzero on preserved Host Project Control static-marker requirements",
+    "post-compensation exact prehash check passed for all 16 targets"
+  ],
+  "runtime_mutation":false,
+  "sensitive_data_included":false,
+  "raw_session_content_included":false
+}

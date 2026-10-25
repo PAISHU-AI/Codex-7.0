@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-design-agent/schemas/qa-evidence-v1.json",
+  "title": "paishu-content-design-agent/qa-evidence-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "overall_status", "checks"],
+  "properties": {
+    "schema_version": {"const": "paishu-content-design-agent/qa-evidence-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "overall_status": {"type": "string", "enum": ["pass", "partial", "waiting_input", "manual_check", "blocked"]},
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["pass", "partial", "waiting_input", "manual_check", "blocked"]},
+          "evidence": {"type": "string"},
+          "owner": {"type": "string"}
+        }
+      }
+    }
+  }
+}

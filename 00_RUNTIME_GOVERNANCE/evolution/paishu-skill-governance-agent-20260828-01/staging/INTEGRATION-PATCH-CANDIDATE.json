@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-skill-governance-agent/integration-patch-candidate-v1",
+  "mutation_authority": false,
+  "apply_authority": false,
+  "purpose": "Bind the specialized operator to CQO through a typed request and register the health workbench as an advisory CQO support capability without a direct operator-to-Skill edge.",
+  "patches": [
+    {
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-cqo-agent.toml",
+      "pre_sha256": "sha256:c8a64e2cdd5d2cc789bb11e373fd0c0b6a7eff612e3ff0456be67c8ecb09d022",
+      "search_text": "Accept a bounded handoff from the Host or\npaishu-ceo-agent, or a valid explicit request naming this Agent.",
+      "search_text_sha256": "sha256:69bd0b56bf12ee6df6ce566db14200a725c6633bf439dabedb454d4ffa1837e1",
+      "replacement_text": "Accept a bounded handoff from the Host or\npaishu-ceo-agent, a typed `paishu-skill-governance-agent/cqo-health-handoff-v1`\nrequest from paishu-skill-governance-agent, or a valid explicit request naming\nthis Agent.",
+      "replacement_text_sha256": "sha256:f6a3c646c3c8da04215e9e8665c5d8a576fe405882dc98942c577d209f276def",
+      "post_sha256": "sha256:5fa1f1018ee4f8e46496293e4cd9fc40a313f3145edd8993aecda77681e7dbf2"
+    },
+    {
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-cqo-agent/AGENT_RUNTIME.md",
+      "pre_sha256": "sha256:04600fb522c4bf43ba8a9ed597db71ebc2df1a867e207b1f6c4eb86a39fa7c78",
+      "search_text": "The Agent may select, read, and invoke professional Skills that match its quality\ndomain. This is owner-level Skill dispatch authority, not source authority,",
+      "search_text_sha256": "sha256:2a9c3d9e064298aa827981b45a0a8daca9c89a90d16e1aaa8a2929b6524d1a6e",
+      "replacement_text": "The Agent may accept a typed `paishu-skill-governance-agent/cqo-health-handoff-v1`\nrequest from the explicit-only `paishu-skill-governance-agent` when it binds one\nto five exact local non-governed Skill targets. CQO remains the sole quality\nOwner and independently validates scope before selecting any Skill. The operator\nreceives evidence only and gains no Skill-dispatch authority.\n\nThe Agent may select, read, and invoke professional Skills that match its quality\ndomain. This is owner-level Skill dispatch authority, not source authority,",
+      "replacement_text_sha256": "sha256:35bbebbf9ee2b90af3268015f692d95e5df2090e80bb6cf28a71475c20942423",
+      "post_sha256": "sha256:03ceb9157f419917d6f8d011801e754f359c558feb03a587b7d12d9c34bd8e2c"
+    },
+    {
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executive-skill-capability-map.json",
+      "pre_sha256": "sha256:f1e9b76679e2d36a1b13a7416bd29d5f6d433573d323d37b96a3c59f6a2abf73",
+      "search_text": "        \"release-packaging\"\n      ],\n      \"provider_adapter_skills\": [],\n      \"handoff_owners\": [\n        {\n          \"agent\": \"paishu-cto-agent\",\n          \"when\": \"Engineering implementation, architecture, or technical remediation becomes primary.\"\n        },",
+      "search_text_sha256": "sha256:da7327d621f716c4feb154893b61d1add1cb8a9c4e1a4454a291e276019dc473",
+      "replacement_text": "        \"release-packaging\",\n        \"skill-runtime-health-workbench\"\n      ],\n      \"provider_adapter_skills\": [],\n      \"handoff_owners\": [\n        {\n          \"agent\": \"paishu-cto-agent\",\n          \"when\": \"Engineering implementation, architecture, or technical remediation becomes primary.\"\n        },",
+      "replacement_text_sha256": "sha256:75d26d63275ec16df953c22932d460504f236656916019631148cb2608ac0534",
+      "post_sha256": "sha256:77e8422b2d45b8fbc99e40a71bbb5a380e331e80ab4768fc3a0a022c1882660e"
+    }
+  ],
+  "forbidden_semantics": [
+    "TOML Skill grant",
+    "direct paishu-skill-governance-agent to Skill dispatch",
+    "thirteenth Executive Owner registration",
+    "second active route",
+    "Portable or Live mutation without later exact approval and platform permission"
+  ]
+}

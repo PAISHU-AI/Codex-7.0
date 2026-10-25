@@ -1,0 +1,47 @@
+{
+  "schema_version": "paishu-clean-room/circuit-breaker-closeout-v1",
+  "status": "blocked",
+  "mode": "SKILL_FACTORY",
+  "route_contract": "CEO_SCOPE_V1",
+  "match_reason": "repeated_work_skill_lifecycle_requires_ceo",
+  "scope": "SKILL_EVOLUTION",
+  "active_route": "PAISHU Source Route",
+  "progress_estimate_percent": 77,
+  "completed": {
+    "evidence_lane": true,
+    "capability_coverage": "38/38",
+    "implementation_candidate": true,
+    "full_tests": "49/49",
+    "black_box_vectors": "76/76",
+    "contamination_review": "pass",
+    "candidate_skill_targets": 0
+  },
+  "blocked": {
+    "circuit_breaker_tripped": true,
+    "rejected_review_rounds": 3,
+    "promotion_review": "reject",
+    "open_blockers": [
+      "adapter_payload_contains_unclassified_or_raw_identity_and_metadata_fields",
+      "retry_may_start_provider_attempt_after_total_deadline",
+      "default_retry_backoff_hook_is_noop"
+    ]
+  },
+  "bindings": {
+    "candidate_payload_tree_sha256": "0b1a7aa0403339d24cb51325d76e833aa17f42196c0db4ab4a5a58dd0ee379a8",
+    "candidate_manifest_sha256": "17aa8b00742e4ff94ad753fed1832849abc88c668d2ac7ee2e7cd696b203fec5",
+    "round3_review_sha256": "6ddd0d15aeea7ca31a790aad8c8f29bafd4f05786a47a2fc7326990d3cff7e55",
+    "round3_probe_sha256": "92b655517d487154c942367591172a90f5005422476fb460e7cc2c633b81e9f8",
+    "round3_artifact_manifest_sha256": "f191f34e84e0b5919f212c29d24f94f6f7c6e6fcfd46dd6ee9afae27711e38d7"
+  },
+  "mutation": {
+    "project_service_promoted": false,
+    "portable_written": false,
+    "live_written": false,
+    "current_written": false,
+    "provider_called": false,
+    "cleanup_performed": false,
+    "attachment_modified": false,
+    "global_memory_updated": false
+  },
+  "next_safe_action": "start_new_foreground_transaction_with_fresh_frozen_evaluation_binding"
+}

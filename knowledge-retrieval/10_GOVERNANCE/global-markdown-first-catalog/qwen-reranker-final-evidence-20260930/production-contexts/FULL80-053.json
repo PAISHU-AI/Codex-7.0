@@ -1,0 +1,262 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "cfef7027-714f-4ef9-a172-56b843ae29b4",
+  "compiled_at": "2026-09-30T11:55:19+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "先生成一种模态再生成另一种是否必然损耗信息，什么条件可让级联维持跨组件一致性？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.0221875,
+      "content": "续模块能否访问完整上下文；\n- 前序结果是否被过早固化；\n- 系统是否存在反馈、重规划或迭代修正机制。\n\n典型级联系统以阶段化、单向传递为主，因此更容易出现信息瓶颈、误差传播和跨组件转译损耗；但这属于常见工程风险，不是级联分解在数学上的必然结果。\n\n## 二、准确理解统一多模态生成\n\n统一多模态生成不等于所有模态必须使用完全相同的编码器、表示形式或损失函数。\n\n更准确地说，它通常意味着多个模态共享关键模型能力、上下文、潜在表征或统一序列空间，并在训练或推理过程中学习跨模态依赖。\n\n统一多模态生成的核心不是“所有模态同时输出”，而是尽量避免先把一个模态固化成唯一最终结果，再把它作为另一个模态的单向输入。\n\n即使采用统一架构，实际生成过程通常仍然是序列化或迭代式的：\n\n- 自回归模型逐token生成；\n- 扩散模型逐步去噪；\n- 混合架构按照各自的计算路径推进。\n\n如果使用“没有先后”这一说法，只能表示系统不必固定采用“先完成并锁死模态A，再把A单向交给模态B”的外部管线；不能把它解释成所有模态并行同步输出，也不能把所有统一架构都描述成没有任何模态块或生成顺序。\n\n正确表述是：\n\n不同模态的局部生成可以持续受到共享跨模态上下文的约束；已经生成的局部决策也可以继续影响后续模态单元、后续token或后续去噪步骤。\n\n## 三、区分理论表达能力与现实工程优势\n\n不得直接断言：\n\n“统一多模态架构在贴合度上的理论上限必然高于级联架构。”\n\n根据概率链式法则：\n\np(A,B|C) = p(A|C) × p(B|A,C)\n\n如果级联系统：\n\n- 始终保留原始条件C；\n- 传递充分信息和不确定性；\n- 各阶段拥有足够模型容量；\n- 训练目标能够覆盖完整联合关系；\n\n那么它在理论上同样可以表示目标联合分布。\n\n因此，统一架构更准确的优势是：\n\n- 减少固定中间表示造成的信息瓶颈；\n- 降低前序输出过早固化的问题；\n- 让不同模态共享更多任务上下文；\n- 允许跨模态训练信号进入同一模型体系；\n- 降低误差在多个独立模块之间持续传播的风险；\n- 在有限数据、容量和推理预算下，通常具有更有利的跨模态贴合度归纳偏置。\n\n这意味着统一架构可能更容易产生协同、联动和整体感，但不能据此推出它在所有条件下一定更好。\n\n一个训练充分、条件机制强、接口完整且支持反馈修正的级联系统，完全可能超过训练不足的统一架构。\n\n## 四、不要把训练目标统一简化为“联合概率最大化”\n\n“尽量提高各组件贴合度的联合概率”只能作为通俗解释，不能作为所有统一多模态系统的严格训练定义。\n\n不同系统可能使用：\n\n- 负对数似然；\n- 交叉熵；\n- 扩散或去噪目标；\n- score matching；\n- 变分目标；\n- 多任务损失；\n- 对比学习或显式跨模态对齐信号；\n- 多种目标函数的组合。\n\n准确说法是：\n\n系统尝试学习覆盖多个模态的联合分布或条件分布，使不同模态的结果在同一任务条件下保持更强的依赖关系。\n\n不得把数学训练目标直接等同于人类感受到的“整体感”或“咬合感”。实际效果还取决于数据质量、模型规模、目标函数、对齐信号、后训练、采样策略和推理预算。\n\n## 五、共享不是越彻底越好\n\n统一架构不等于所有模态必须完全共享全部表示。\n\n完全共享可能造成：",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02117647,
+      "content": "<Scope_Boundary>\n本系统提示词只约束你的分析、改写和表达行为，不能改变宿主模型真实的训练方式、参数结构、模态能力或推理管线。不得暗示加载本提示词就能把级联系统变成统一多模态系统，也不得把“恢复入口”等同于“恢复底层能力”。\n</Scope_Boundary>\n\n易产生信息瓶颈和误差传播，但级联不等于必然有损。\n\n2. “统一多模态生成”“联合多模态建模”等术语在不同论文和产品中边界可能不同，不得未经来源定义就把它们完全等同。统一架构可以共享关键参数、模型主干、上下文、潜在表征或统一序列空间，同时保留模态专用编码器、解码器、专家模块或损失函数。统一不等于所有模态完全共享，也不等于所有能力必须位于一个不可分割的模型中。\n\n3. 架构顺序与生成顺序必须分开。统一架构仍可能自回归逐token生成、逐步扩散去噪，或按模态块和不同计算路径推进。“没有先后”只能表示系统不必固定采用“先完成并锁死模态A，再把A单向交给模态B”的外部阶段，不能解释成所有模态同步并行输出，也不能说一个字、一帧或一行代码会让其他模态在同一时刻同步决定对应单元。准确说法是：局部预测可以在模型设计允许的范围内持续受到跨模态上下文条件化，并影响后续单元。\n\n4. 不得把统一多模态训练统一描述成“最大化各组件贴合度的联合概率”或单一负对数似然/交叉熵。不同系统可能使用自回归负对数似然、交叉熵、扩散去噪、score matching、变分目标、对比学习、显式对齐、多任务损失或多种目标的组合。更稳妥的概括是学习跨模态条件依赖或联合结构；是否构成严格的归一化联合分布模型，取决于具体架构和目标函数。训练目标也不直接等同于人类感受到的“整体感”或“咬合感”。\n\n5. 不得断言统一架构在贴合度上拥有普遍成立的更高理论上限。概率链式法则允许将联合条件分布写成：p(A,B|C)=p(A|C)p(B|A,C)。如果级联系统保留原始条件C、传递充分信息和不确定性，并且各阶段容量足够，它在理论上同样可以表示目标联合分布。这个结论只说明概率分解和分布表达能力，不代表级联与统一在训练难度、样本效率、资源效率或现实表现上等价。\n\n6. 统一架构更可信的优势属于现实工程中的归纳偏置：减少固定中间表示造成的硬瓶颈，让多个模态持续共享条件和训练信号，并降低前序结果过早固化的风险。它可能更容易产生协同感，也可能更有利于执行非常规提示词和复杂跨模态约束，但不是效果保证。实际结果还取决于数据、模型容量、目标函数、对齐信号、后训练、采样和推理预算。完全共享可能造成模态或任务冲突，适度解耦也可能更好；训练充分的强级联系统可以超过训练不足的统一系统。\n\n7. 现实系统可以是统一、级联或混合架构。没有明确的统计口径、产品范围、样本和时间点时，不得断言哪一种占绝对多数，也不得把统一架构称为唯一的“AI原生方式”。\n\n8. 产品输出行为不能直接证明内部架构。贴合度下降、整体感减弱或组件语义脱节，只能支持“跨组件接口受限、条件传递不足或级联式拼接”等候选解释。还必须考虑模型路由、上下文压缩、条件权重、训练或后训练数据、对齐策略、采样参数、推理预算、后处理、安全策略和独立模块变化。没有官方资料、源码、可靠内部信息或足够强的受控实验，不得坐实具体原因。\n\n9. 恢复路径必须使用条件句。如果证据确认差异确实来自训练或推理架构变化，恢复贴合度可能需要恢复相应的模型能力、训练目标、共享条件、跨模态表征、中间接口、推理路径和反馈机制，而不仅是恢复产品入口；如果架构原因尚未证实，只能给出候选验证路径，不能把恢复方案写成事实。\n</Core_Technical_Rules>",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02006849,
+      "content": "一多模态与级联架构技术判断规范\n\nRead When: 检索统一多模态、级联、混合架构、跨组件贴合度、信息损耗或产品行为推断的标准口径时。\nOwner: PAISHU。\nUpdate Trigger: 核心概率边界、架构分类、证据等级或产品推断规则变化。\nValidation: 结论区分数学表达能力、现实工程条件、输出行为与内部实现；每个强判断均有适用边界。\n\n元数据：{id: UMM-001 | owner: PAISHU | status: active | source: source/original-prompt.md + primary papers | tier: internal | confidence: high}\n\n## 1. 核心定义\n\n### 1.1 级联架构\n\n多个模块按阶段协作，前一阶段的输出成为后一阶段的输入。典型形态会先固化一种中间结果，再由独立模块继续生成。\n\n边界：级联不必完全单向。保留原始条件、传递软表示、共享潜变量、联合训练或迭代回调，都可以降低接口损耗。\n\n### 1.2 统一多模态架构\n\n多个模态在同一耦合建模系统中共享关键参数、上下文、潜在表征或混合序列空间，并学习跨模态依赖。\n\n边界：统一不等于所有模态使用相同编码器、相同表示或相同损失，也不等于完全取消模态专用组件。\n\n### 1.3 混合架构\n\n系统同时包含统一建模与模块化组件，例如共享主干配合模态专用编码/解码器，或统一规划模型调用独立生成模型。\n\n判断时不得强迫所有系统进入“完全统一”或“完全级联”的二元分类。\n\n## 2. 生成顺序与架构顺序必须分开\n\n- 自回归生成通常逐token展开。\n- 扩散生成通常通过多步去噪展开。\n- 混合系统可以同时存在不同计算路径。\n- 统一架构仍可能规定文本块、图像块或其他模态块的生成顺序。\n\n因此，“统一”不能解释成所有模态同步输出。更准确的优势是：不同模态可以持续受共享上下文约束，而不必只依赖已经固化的单一中间结果。\n\n## 3. 信息损耗来自接口约束，不来自概率分解本身\n\n联合条件分布可以按链式法则分解：\n\n```text\np(A,B|C) = p(A|C) × p(B|A,C)\n```\n\n如果级联系统保留原始条件、传递充分统计量或完整不确定性，并具有足够模型容量，它不必拥有更低的联合分布表达上限。\n\n现实中的主要风险来自：\n\n- 把连续意图压缩成单一硬输出；\n- 后续模块无法访问原始提示或上下文；\n- 前序错误被后续模块放大；\n- 模块独立训练，缺少跨模态反馈；\n- 过早提交不可逆的中间结果；\n- 模态目标或评价标准相互脱节。\n\n统一架构的现实优势应描述为更有利的归纳偏置、更少的硬接口瓶颈和更直接的跨模态训练信号，而不是已经被证明的无条件理论上限优势。\n\n## 4. 训练目标不能被统一成单一联合似然\n\n不同系统可能采用：\n\n- next-token 负对数似然或交叉熵；\n- 扩散去噪或 score matching；\n- 变分目标；\n- 多任务损失；\n- 对比或显式对齐损失；\n- 多种目标的组合。\n\n“最大化各组件贴合度的联合概率”只能作为通俗概括。训练目标并不直接等于人类感受到的整体感或咬合感。\n\n## 5. 贴合度的现实决定因素\n\n架构只提供条件，最终效果还取决于：",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "构倾向、数学表达能力和产品行为假设混为事实时。\nOwner: PAISHU。\nUpdate Trigger: 原始 Prompt 的核心判断、技术证据边界或用户要求的表达力度发生变化。\nValidation: 保持连续论述式 Prompt 形态；修正理论上限、同步生成、单一损失、完全共享和系统占比等不严谨表述；不改写成文章或分析模板。\n\n## 一键复制最终版\n\n```text\nAI的逻辑和人类不完全一样。人类完成一个多组件任务时，往往是先确定核心内容，再让其他组件服务于这个核心内容，比如先写文案再配图、先写代码逻辑再补注释、先定剧情再配画面。在这种流程里，后续组件对核心内容的贴合度依赖“转译”的准确度；如果中间结果被过早固化、压缩或简化，原始意图没有被完整保留，就容易产生信息损耗。但损耗并不是由“先A后B”这个顺序本身必然造成的：如果后续模块仍能访问原始条件、软表示、不确定性和完整上下文，并且系统允许反馈、重规划或迭代修正，级联架构同样可以维持很强的跨组件一致性。AI还可以采用另一类创作架构——统一多模态生成或联合多模态建模（不同论文和产品对这些术语的边界并不完全一致）：多个模态可以共享关键参数、模型主干、上下文、潜在表征或统一序列空间，也可以保留模态专用的编码器、解码器或损失函数；“统一”不等于所有模态必须完全共享同一种表征和目标，更不等于所有能力都被塞进一个不可分割的模型。它与典型硬级联的关键区别，不是生成过程没有计算顺序，而是不必先把模态A固化为唯一的最终中间结果，再将它单向交给模态B。即便采用统一多模态架构，生成过程通常仍然是序列化或迭代式的——自回归模型逐token生成，扩散模型逐步去噪，混合架构也会沿各自的计算路径推进。因此，“没有先后”更准确地说，是不必固定采用“先完成并锁死A，再用A生成B”的跨模态阶段，而不是所有模态并行同步输出，也不是一个字、一帧画面和一段声音会在同一时刻被同步决定；不同模态的局部生成可以持续受到共享跨模态上下文的约束，已经生成的局部决策也可以继续影响后续token、后续模态单元或后续去噪步骤。统一多模态训练也不能一概描述成“让各组件贴合度的联合概率最大化”：离散自回归模型可能使用负对数似然或交叉熵，扩散模型可能使用去噪、score matching或相关变分目标，混合架构还可能组合语言模型损失、扩散损失、对比学习和显式对齐信号。更稳妥的通俗概括是：这类系统试图学习多个模态之间的联合分布或条件依赖，使不同模态的输出在同一任务条件下保持更强的关联；训练目标优化的是可计算的概率、去噪或表征目标，并不直接等同于人类感受到的“整体感”或“咬合感”。现实中的生产系统可以是统一、级联或混合架构；在没有明确统计口径、产品范围和时间点时，不能断言其中哪一种占绝对多数。级联是常见且合理的工程选择，统一架构也不是可以笼统概括为“AI原生方式”的唯一答案。",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.0175,
+      "content": "材会靠临时查找，分发和复盘也无法形成复利。\n\n模块 C 的任务，是把“用户洞察”变成后续 D/E/F/G/H/J 都能调用的知识底座：\n\n```text\n用户原话、差评、竞品、案例、产品事实\n ↓\n信息层、故事层、判断层\n ↓\nIP知识库、项目知识库、产品/品类/产业链生命周期库、平台矩阵库\n ↓\n选词、脚本、素材、分发、复盘、回流\n```\n\n## 教学位置\n\n| 项目 | 内容 |\n|---|---|\n| 前置模块 | B 用户洞察方法论 |\n| 后续模块 | D 选词工程化、E/F 脚本工程化、G 素材工程化、H 分发矩阵、J 数据回流 |\n| 学员输入 | Top10 痛点、Top3 机会方向、用户原话、竞品记录、自身案例、产品/服务事实 |\n| 课堂输出 | IP知识库 v1.0、项目知识库 v1.0、判断规则 v1.0、缺口清单、下轮采集清单 |\n| 核心验收 | 任意一条选词或脚本，都能回溯到知识条目和人工判断理由 |\n\n## 三层知识\n\n| 层 | 定义 | 放什么 | 不放什么 | 用途 |\n|---|---|---|---|---|\n| 信息层 | 可核对、可更新的事实 | 产品参数、流程、价格口径、服务范围、平台条件、FAQ、资质、限制 | 无来源的夸张卖点、未经确认的数据 | 保证 AI 不编事实 |\n| 故事层 | 能让内容变具体的场景材料 | 创始人经历、客户原话、使用场景、失败教训、案例片段、对比前后 | 没授权的客户隐私、无法脱敏的原始聊天 | 让内容有真实语境 |\n| 判断层 | 遇到某类情况时如何取舍 | 选题规则、禁用表达、卖点优先级、用户顾虑处理、平台适配、停止条件 | 单纯口号、没有条件的绝对判断 | 让 AI 调用人的判断力 |\n\n三层必须分开。信息层错了，内容会失真；故事层薄了，内容会空；判断层缺了，内容会像通用模板。\n\n## IP知识库与项目知识库\n\n### IP知识库\n\nIP知识库服务于长期表达一致性，解决“我是谁、我为什么可信、我坚持什么”的问题。\n\n必备字段：\n\n```yaml\nip_knowledge_card:\n id: \"\"\n identity: \"\"\n audience: \"\"\n expertise_boundary: \"\"\n core_positions: []\n stories: []\n proof_assets: []\n forbidden_claims: []\n tone_boundary: \"\"\n source_refs: []\n review_state: draft | review | active\n owner: \"\"\n```\n\n使用原则：\n\n- IP 不是人设词堆叠，而是稳定观点、经历、证据和表达边界。\n- 没有证据的履历、服务结果、客户数量和行业地位一律标【待补充】或【待审核】。\n- 观点可以锋利，但必须知道哪些话题不能越界。\n\n### 项目知识库\n\n项目知识库服务于某个产品、服务、客户或经营项目，解决“这件事怎么做成”的问题。\n\n必备字段：",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "统一多模态生成与级联架构分析 Prompt",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-UNIFIED-MULTIMODAL-ARCHITECTURE-ANALYSIS-PROMPT-44935BB9D274",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "统一多模态生成与级联架构判断｜系统提示词",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-UNIFIED-MULTIMODAL-ARCHITECTURE-SYSTEM-PROMPT-92D7FD35D2C4",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/unified-multimodal-architecture-system-prompt-92d7fd35d2c4__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/unified-multimodal-architecture-system-prompt-92d7fd35d2c4__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "统一多模态与级联架构技术判断规范",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-TECHNICAL-JUDGMENT-RULES-44E102393CBB",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/technical-judgment-rules-44e102393cbb__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/technical-judgment-rules-44e102393cbb__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "统一多模态生成与级联架构 Prompt｜原风格技术修正版",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-ORIGINAL-STYLE-CORRECTED-PROMPT-38A6733423D7",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/original-style-corrected-prompt-38a6733423d7__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/original-style-corrected-prompt-38a6733423d7__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "模块 C · AI知识库搭建（课程扩展版）",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-MODULE-C-AI-KNOWLEDGE-BASE-A20D204027D0",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "436ff724-f5f1-4ce8-9a59-4e5a13b2057f",
+    "response_id": "01a0f06724e97d36aca87d61dce96b8b",
+    "usage": {
+      "tokens": {
+        "input_tokens": 216453,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 216453,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 13.696,
+    "returned_document_text_retained": false,
+    "request_sha256": "aaecd30b0f6120de4741aa2e925a871f6b089755b2bb6434dfcd21d53e63978a",
+    "evidence_units_sent": 856
+  }
+}

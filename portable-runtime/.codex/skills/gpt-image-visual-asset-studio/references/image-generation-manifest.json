@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-visual-asset-studio",
+  "owner": "gpt-image-visual-asset-studio",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "explicit-only",
+  "demand_classes": ["reference-bound-visual-asset-card"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-surface",
+    "softwareAgent": {"name": "ChatGPT", "version": "gpt-image"},
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["generic character pose/expression/wardrobe sets", "ecommerce main images or SKU packs", "brand identity boards", "unreferenced subject invention", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "visual-asset-card-v2",
+    "required_checks": ["eight-slot completeness", "four whole-view distinctness", "two nonduplicate subject details", "visible palette fidelity", "grounded style keywords", "subject identity continuity", "cross-view reference fidelity", "concept-view provenance", "asymmetry and component integrity", "non-subject background exclusion", "minimal readable labels", "crop and edge safety"],
+    "exact_glyph_qa": true
+  }
+}

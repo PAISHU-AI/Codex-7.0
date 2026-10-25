@@ -1,0 +1,53 @@
+{
+  "schema_version": "paishu-runtime/a4-live-memory-mirror-plan-v1",
+  "plan_id": "v6-runtime-a4-memory-mirror-20260722",
+  "created_at": "2026-07-21T18:46:07Z",
+  "authority_status": {
+    "portable_a3_completed": true,
+    "live_a4_authorized": false,
+    "mutation_authority": false
+  },
+  "source_proposal": {
+    "path": "memory_staging/post-delivery/20260722-024607-052209-V6-0-runtime-prompt-A4-release-and-retry-engine-.md",
+    "sha256": "426530dfa508aebf35ffee1a4190a911a40730edbd189b5a28c90f86acedd5d7"
+  },
+  "portable_source": {
+    "path": "portable-runtime/.codex/memories/extensions/ad_hoc/notes/20260722-024607-052209-v6-runtime-prompt-a4-release-and-retry-engine.md",
+    "sha256": "41cbb00c3382843cbe58414a7984c1d307a36f71ebd183e1119edd5df524b5ed",
+    "authority": "Canonical Portable memory"
+  },
+  "live_target": {
+    "path": "/Users/hinchamtsang/.codex/memories/extensions/ad_hoc/notes/20260722-024607-052209-v6-runtime-prompt-a4-release-and-retry-engine.md",
+    "expected_pre_state": "absent",
+    "authority": "Live memory execution mirror"
+  },
+  "preconditions": [
+    "User grants separate exact A4 Live memory mirror approval for this plan.",
+    "Platform filesystem permission allows writing the exact Live target path.",
+    "The Portable source hash still equals 41cbb00c3382843cbe58414a7984c1d307a36f71ebd183e1119edd5df524b5ed immediately before apply.",
+    "The Live target is absent; if it exists, the plan fails closed unless it byte-identically matches the Portable source.",
+    "No secrets, OAuth tokens, browser profiles, plugin caches, app login state, API keys, raw sessions, or private provider payloads are copied."
+  ],
+  "apply_steps": [
+    "Compute SHA-256 for the Portable source and verify it matches the plan.",
+    "Create /Users/hinchamtsang/.codex/memories/extensions/ad_hoc/notes if missing.",
+    "Copy exactly one Portable source file to the exact Live target path.",
+    "Set Live file mode to 0600 to match existing memory files.",
+    "Verify Portable and Live file hashes match.",
+    "Run audit_project_memory_evidence.py and audit_portable_runtime.py; the A3-only memory diff should close after A4."
+  ],
+  "validation_commands": [
+    "shasum -a 256 \"portable-runtime/.codex/memories/extensions/ad_hoc/notes/20260722-024607-052209-v6-runtime-prompt-a4-release-and-retry-engine.md\" \"/Users/hinchamtsang/.codex/memories/extensions/ad_hoc/notes/20260722-024607-052209-v6-runtime-prompt-a4-release-and-retry-engine.md\"",
+    "cmp -s \"portable-runtime/.codex/memories/extensions/ad_hoc/notes/20260722-024607-052209-v6-runtime-prompt-a4-release-and-retry-engine.md\" \"/Users/hinchamtsang/.codex/memories/extensions/ad_hoc/notes/20260722-024607-052209-v6-runtime-prompt-a4-release-and-retry-engine.md\"",
+    "python3 -B scripts/audit_project_memory_evidence.py",
+    "python3 -B scripts/audit_portable_runtime.py",
+    "bash scripts/verify_restored_runtime.sh"
+  ],
+  "explicit_exclusions": [
+    "No Live write is authorized by this plan itself.",
+    "No Current rebuild is authorized by this plan.",
+    "No deletion, cleanup, queue retry, provider action, account action, deployment, or permission mutation is authorized.",
+    "Do not mirror any other Portable memory file under this plan."
+  ],
+  "next_user_approval_entry": "批准 A4 Live memory mirror：v6-runtime-a4-memory-mirror-20260722；只允许将 plan 中这一条 Portable memory 文件复制到同名 Live memory 目标，设置 0600，并运行计划内验证；不授权 Current rebuild 或其他 memory sync。"
+}

@@ -1,0 +1,155 @@
+<div id="{{root_id}}" class="pp-root">
+  <style>
+    #{{root_id}} {
+      color-scheme: light dark;
+      --pp-bg: Canvas;
+      --pp-ink: CanvasText;
+      --pp-muted: color-mix(in srgb, CanvasText 60%, Canvas);
+      --pp-line: color-mix(in srgb, CanvasText 14%, Canvas);
+      --pp-soft: color-mix(in srgb, CanvasText 4%, Canvas);
+      --pp-track: color-mix(in srgb, CanvasText 12%, Canvas);
+      --pp-accent: #CC7D5E;
+      --pp-accent-text: light-dark(#874028, #ffd3c1);
+      --pp-accent-on: #20130e;
+      --pp-accent-soft: color-mix(in srgb, var(--pp-accent) 13%, Canvas);
+      --pp-good: light-dark(#187846, #7cdd9e);
+      --pp-good-soft: color-mix(in srgb, var(--pp-good) 13%, Canvas);
+      --pp-warn: light-dark(#8b650b, #f5d278);
+      --pp-warn-soft: color-mix(in srgb, var(--pp-warn) 13%, Canvas);
+      --pp-shadow: light-dark(0 16px 42px rgba(0, 0, 0, .09), 0 16px 42px rgba(0, 0, 0, .32));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--pp-ink);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #{{root_id}} * { box-sizing: border-box; }
+    #{{root_id}} .pp-window {
+      background: var(--pp-bg);
+      border: 1px solid var(--pp-line);
+      border-radius: 24px;
+      box-shadow: var(--pp-shadow);
+      overflow: hidden;
+    }
+    #{{root_id}} .pp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px 8px;
+    }
+    #{{root_id}} .pp-eyebrow { display: none; }
+    #{{root_id}} h2 {
+      margin: 0;
+      color: var(--pp-ink);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+    #{{root_id}} .pp-subtitle { display: none; }
+    #{{root_id}} .pp-top-right { display: flex; align-items: center; gap: 8px; }
+    #{{root_id}} .pp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--pp-accent-soft);
+      color: var(--pp-accent-text);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #{{root_id}} .pp-pill[data-tone="good"] { background: var(--pp-good-soft); color: var(--pp-good); }
+    #{{root_id}} .pp-pill[data-tone="warn"] { background: var(--pp-warn-soft); color: var(--pp-warn); }
+    #{{root_id}} .pp-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    #{{root_id}} .pp-main { padding: 0 18px 10px; }
+    #{{root_id}} .pp-progress-head { display: flex; align-items: baseline; gap: 13px; }
+    #{{root_id}} .pp-percent {
+      font-size: 42px;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-variant-numeric: tabular-nums;
+    }
+    #{{root_id}} .pp-percent small { font-size: 18px; letter-spacing: -.03em; margin-left: 2px; }
+    #{{root_id}} .pp-estimate { color: var(--pp-muted); font-size: 11px; }
+    #{{root_id}} .pp-track { height: 8px; margin-top: 7px; border-radius: 99px; background: var(--pp-track); overflow: hidden; }
+    #{{root_id}} .pp-fill {
+      width: 70%; height: 100%; border-radius: inherit;
+      background: var(--pp-accent);
+      transition: width .45s ease;
+    }
+    #{{root_id}} .pp-track[data-tone="good"] .pp-fill { background: var(--pp-good); }
+    #{{root_id}} .pp-track[data-tone="warn"] .pp-fill { background: var(--pp-accent); }
+    #{{root_id}} .pp-track-labels { display: flex; justify-content: space-between; margin-top: 4px; color: var(--pp-muted); font-size: 11px; }
+    #{{root_id}} .pp-nodes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+    #{{root_id}} .pp-node { min-width: 0; }
+    #{{root_id}} .pp-node-line { height: 2px; border-radius: 99px; background: var(--pp-track); margin-bottom: 5px; }
+    #{{root_id}} .pp-node[data-done="true"] .pp-node-line { background: var(--pp-accent); }
+    #{{root_id}} .pp-node[data-active="true"] .pp-node-line { background: var(--pp-warn); }
+    #{{root_id}} .pp-node[data-done="true"][data-last="true"] .pp-node-line { background: var(--pp-good); }
+    #{{root_id}} .pp-node-label { color: var(--pp-muted); font-size: 11px; font-weight: 500; line-height: 1.35; }
+    #{{root_id}} .pp-node[data-done="true"] .pp-node-label,
+    #{{root_id}} .pp-node[data-active="true"] .pp-node-label { color: var(--pp-ink); }
+    #{{root_id}} .pp-detail {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      background: var(--pp-soft); padding: 9px 18px;
+      border-top: 1px solid var(--pp-line); border-bottom: 1px solid var(--pp-line);
+    }
+    #{{root_id}} .pp-detail-label { display: block; color: var(--pp-muted); font-size: 10px; letter-spacing: .08em; margin-bottom: 2px; }
+    #{{root_id}} .pp-detail-value { color: var(--pp-ink); font-size: 12px; font-weight: 600; line-height: 1.3; }
+    #{{root_id}} .pp-actions { display: flex; gap: 8px; }
+    #{{root_id}} button {
+      appearance: none; font: inherit; font-size: 15px; font-weight: 700;
+      padding: 4px; border-radius: 9px; border: 1px solid var(--pp-line);
+      color: var(--pp-ink); background: var(--pp-bg);
+      width: 32px; min-height: 32px;
+    }
+    #{{root_id}} button:hover:not(:disabled) { background: var(--pp-soft); }
+    #{{root_id}} button:disabled { opacity: .4; }
+    #{{root_id}} button.pp-next { color: var(--pp-accent-on); background: var(--pp-accent); border-color: transparent; }
+    #{{root_id}} button.pp-next:hover:not(:disabled) { filter: brightness(1.08); background: var(--pp-accent); }
+    @media (max-width: 560px) {
+      #{{root_id}} .pp-top { padding: 12px 14px 8px; flex-wrap: wrap; }
+      #{{root_id}} .pp-main { padding: 0 14px 10px; }
+      #{{root_id}} .pp-percent { font-size: 40px; }
+      #{{root_id}} .pp-nodes { gap: 4px; }
+      #{{root_id}} .pp-node-label { font-size: 11px; }
+      #{{root_id}} .pp-detail { grid-template-columns: 1fr; gap: 8px; padding: 9px 14px; }
+    }
+    @media (pointer: coarse) {
+      #{{root_id}} button { width: 44px; min-height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #{{root_id}} .pp-fill { transition: none; }
+    }
+    @media (prefers-contrast: more) {
+      #{{root_id}} { --pp-muted: color-mix(in srgb, CanvasText 78%, Canvas); --pp-line: color-mix(in srgb, CanvasText 30%, Canvas); }
+    }
+  </style>
+  <section class="pp-window" aria-label="{{aria_label}}">
+    <div class="pp-top">
+      <div>
+        <div class="pp-eyebrow">TASK PROGRESS</div>
+        <h2>{{task_title}}</h2>
+        <p class="pp-subtitle">任务节点进度</p>
+      </div>
+      <div class="pp-top-right">
+        <span class="pp-pill" id="pp-status" data-tone="{{tone}}"><span class="pp-pill-dot" aria-hidden="true"></span><span id="pp-status-text">{{status}}</span></span>
+      </div>
+    </div>
+    <div class="pp-main" aria-live="polite">
+      <div class="pp-progress-head"><div class="pp-percent"><span id="pp-percent">{{percent}}</span><small>%</small></div><div class="pp-estimate">{{estimate_label}}</div></div>
+      <div class="pp-track" id="pp-track" role="progressbar" aria-label="本次任务进度" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100"><div class="pp-fill" id="pp-fill" style="width:{{percent}}%"></div></div>
+      <div class="pp-track-labels"><span id="pp-count">{{completed_count}} / {{total_count}} 节点已完成</span><span id="pp-phase">{{phase}}</span></div>
+      <div class="pp-nodes" id="pp-nodes" aria-label="任务节点" style="grid-template-columns:repeat({{total_count}},minmax(0,1fr))">
+        {{nodes_html}}
+      </div>
+    </div>
+    <div class="pp-detail" aria-live="polite">
+      <div><span class="pp-detail-label">本次更新 · 依据</span><span class="pp-detail-value" id="pp-evidence">{{evidence}}</span></div>
+      <div><span class="pp-detail-label">{{next_label}}</span><span class="pp-detail-value" id="pp-next">{{next_action}}</span></div>
+    </div>
+  </section>
+</div>

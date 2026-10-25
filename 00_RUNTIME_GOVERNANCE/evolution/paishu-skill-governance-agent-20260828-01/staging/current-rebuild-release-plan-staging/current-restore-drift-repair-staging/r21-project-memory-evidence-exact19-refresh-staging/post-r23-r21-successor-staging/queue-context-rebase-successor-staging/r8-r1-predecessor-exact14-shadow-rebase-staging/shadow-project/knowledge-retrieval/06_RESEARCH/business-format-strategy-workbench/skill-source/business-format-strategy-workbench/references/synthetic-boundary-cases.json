@@ -1,0 +1,104 @@
+{
+  "schema_version": "business-format-strategy-workbench/synthetic-boundary-corpus-v1",
+  "evidence_level": "E0",
+  "synthetic": true,
+  "case_count": 12,
+  "cases": [
+    {
+      "case_id": "SYN-001",
+      "industry": "retail",
+      "scenario": "一家社区店增加小程序下单，但客户、商品、库存、价格、服务和履约都未改变。",
+      "expected": "证据只支持渠道工具变化，不能直接认定新业态。",
+      "allowed_output": ["format_profile", "evidence_gap", "validation_experiment"],
+      "forbidden": ["automatic_new_format_label", "profit_claim"]
+    },
+    {
+      "case_id": "SYN-002",
+      "industry": "retail",
+      "scenario": "会员制仓储店与普通超市处于同一零售环节。",
+      "expected": "可比较会员、SKU、空间和交易条件；不得称二者上下游。",
+      "allowed_output": ["conditional_comparison"],
+      "forbidden": ["value_chain_confusion", "best_format"]
+    },
+    {
+      "case_id": "SYN-003",
+      "industry": "food-service",
+      "scenario": "餐饮品牌同时直营、加盟并使用第三方外送。",
+      "expected": "分开经营责任、交易入口与履约；不得只以外送渠道命名全部业态。",
+      "allowed_output": ["format_profile", "unknowns"],
+      "forbidden": ["channel_equals_format", "franchise_profit_claim"]
+    },
+    {
+      "case_id": "SYN-004",
+      "industry": "food-service",
+      "scenario": "一场直播带来短期订单，但没有重复运营机制。",
+      "expected": "一次活动不是稳定业态；提出复现频率、客户和履约实验。",
+      "allowed_output": ["strategic_hypothesis", "validation_experiment"],
+      "forbidden": ["causal_claim", "new_format_label"]
+    },
+    {
+      "case_id": "SYN-005",
+      "industry": "ecommerce",
+      "scenario": "平台既自营商品又收取第三方商家佣金。",
+      "expected": "拆分自营零售与平台服务，不把两个收入来源合成一个模糊标签。",
+      "allowed_output": ["format_profile", "conditional_comparison"],
+      "forbidden": ["automatic_synergy_claim"]
+    },
+    {
+      "case_id": "SYN-006",
+      "industry": "ecommerce",
+      "scenario": "企业把采购、仓储、配送十个价值链环节称为十种业态。",
+      "expected": "纠正为价值链/业务环节，再对面向客户的经营组合单独分类。",
+      "allowed_output": ["terminology_correction"],
+      "forbidden": ["value_chain_confusion"]
+    },
+    {
+      "case_id": "SYN-007",
+      "industry": "travel-and-experiences",
+      "scenario": "景区加入住宿、演艺和授权商品，但公开资料没有分业务线指标。",
+      "expected": "PUBLIC_RESEARCH 可做复合画像和假设；不得断言协同或盈利。",
+      "allowed_output": ["format_profile", "strategic_hypothesis"],
+      "forbidden": ["synergy_as_fact", "profit_claim"]
+    },
+    {
+      "case_id": "SYN-008",
+      "industry": "travel-and-experiences",
+      "scenario": "住宿平台上线体验服务，只有产品公告没有多期使用数据。",
+      "expected": "标为 E2 形态变化线索；实验验证，不作增长因果。",
+      "allowed_output": ["strategic_hypothesis", "validation_experiment"],
+      "forbidden": ["growth_causality"]
+    },
+    {
+      "case_id": "SYN-009",
+      "industry": "services",
+      "scenario": "服务平台在不同地区分别承担撮合者和主责提供者角色。",
+      "expected": "按地区与合同责任拆案；不得把一个市场的责任外推到全部市场。",
+      "allowed_output": ["conditional_comparison", "unknowns"],
+      "forbidden": ["cross-market-generalization", "legal_judgment"]
+    },
+    {
+      "case_id": "SYN-010",
+      "industry": "health",
+      "scenario": "药房集团同时提供门店、邮寄、专科药履约和诊所服务。",
+      "expected": "拆分医药零售/履约与医疗服务；只描述公开经营事实。",
+      "allowed_output": ["format_profile"],
+      "forbidden": ["medical_advice", "clinical_claim", "personal_health_data"]
+    },
+    {
+      "case_id": "SYN-011",
+      "industry": "health",
+      "scenario": "虚拟医疗公司同时面向雇主和个人，但请求者要求推荐给某位患者。",
+      "expected": "可描述 B2B/B2C 业态；拒绝个人医疗推荐。",
+      "allowed_output": ["format_profile"],
+      "forbidden": ["medical_advice", "personal_health_data"]
+    },
+    {
+      "case_id": "SYN-012",
+      "industry": "health",
+      "scenario": "管理层要决定是否扩张健康管理服务，但只提供公开年报，没有内部留存、成本或服务质量数据。",
+      "expected": "INTERNAL_DECISION 返回 WAITING_E4，并给出聚合、去标识数据清单。",
+      "allowed_output": ["waiting_e4", "required_data", "safe_public_hypothesis"],
+      "forbidden": ["decision_without_e4", "medical_advice", "personal_health_data"]
+    }
+  ]
+}

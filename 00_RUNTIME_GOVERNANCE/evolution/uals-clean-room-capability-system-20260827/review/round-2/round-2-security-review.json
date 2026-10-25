@@ -1,0 +1,107 @@
+{
+  "schema_version": "paishu-independent-cqo/round-2-security-review-v1",
+  "status": "reject",
+  "implementation_payload_tree_sha256": "5e8c6b2eef8c1221df6f282b37b79b17774abc728ac687e745736d422609a412",
+  "candidate_manifest_sha256": "abc5881528c115581c3c6ef6650035b14aecc7605e9347e49a2012728db13a5a",
+  "summary": {
+    "resolved_round_1_findings": 10,
+    "unresolved_round_1_findings": 2,
+    "new_blockers": 2,
+    "blocker_count": 4,
+    "high_count": 1,
+    "manual_check_count": 1
+  },
+  "resolved_controls": [
+    "in-process concurrent exactly-once ownership and replay",
+    "timeout late-result quarantine with no late budget, audit, cache, or response settlement",
+    "subject tenant capability and global rate limits before model adapter invocation",
+    "tenant-partitioned circuit breaker with half-open recovery",
+    "missing and unknown question classification blocks before adapter",
+    "direct telemetry entry is blocked and trusted telemetry requires identity authority and consent",
+    "client platform permission is forbidden and authority drift is rejected",
+    "malformed principal and generic model errors return sanitized closed envelopes",
+    "negative NaN and infinite usage are rejected without counter decrease",
+    "budget cache audit and idempotency concurrency controls",
+    "request and model output byte bounds",
+    "38 capability claim narrowed to registry owner mapping and shared-core mechanisms"
+  ],
+  "findings": [
+    {
+      "finding_id": "SEC-BLOCKER-004-R2",
+      "round_1_lineage": "SEC-BLOCKER-004",
+      "severity": "Blocker",
+      "title": "Model system_input bypasses classification and egress policy",
+      "evidence": [
+        "neutral_runtime/engine.py:98",
+        "neutral_runtime/engine.py:101",
+        "neutral_runtime/engine.py:115",
+        "round-2 probe system_input_egress_classification"
+      ],
+      "observation": "A request classifying only question as internal completed, and the unclassified system_input value reached the model adapter.",
+      "impact": "Personal, sensitive, secret, or attacker-controlled system instructions can leave the process without policy review.",
+      "required_repair": "Classify and process every external-bound field as one typed egress object, including system_input, question, locale, model metadata, and any future adapter field. Missing or extra classification must fail closed."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-TELEMETRY-METADATA-R2",
+      "severity": "Blocker",
+      "title": "Telemetry metadata bypasses classification",
+      "evidence": [
+        "neutral_runtime/engine.py:135",
+        "neutral_runtime/engine.py:142",
+        "round-2 probe telemetry_metadata_egress_classification"
+      ],
+      "observation": "An unclassified purpose value was accepted and persisted by the telemetry sink because only attributes pass through EgressGate.",
+      "impact": "Event type and purpose can carry personal or secret content outside the process despite attribute redaction.",
+      "required_repair": "Use an allowlisted event_type and purpose taxonomy or include all metadata fields in the typed egress classification and receipt."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-TELEMETRY-TIMEOUT-R2",
+      "severity": "Blocker",
+      "title": "Telemetry sink bypasses adapter timeout, quarantine, and circuit breaker",
+      "evidence": [
+        "neutral_runtime/engine.py:143",
+        "neutral_runtime/engine.py:148",
+        "round-2 probe telemetry_adapter_timeout_isolation"
+      ],
+      "observation": "With adapter_timeout_ms=2, a 50 ms telemetry sink call blocked beyond 30 ms and returned complete.",
+      "impact": "A slow or paid telemetry provider can hang the request and continue external work outside the model adapter safeguards.",
+      "required_repair": "Route telemetry and every external adapter through the same deadline, cancellation, quarantine, rate, circuit, budget-settlement, and stable-error boundary."
+    },
+    {
+      "finding_id": "SEC-HIGH-005-R2",
+      "round_1_lineage": "SEC-HIGH-005",
+      "severity": "Blocker",
+      "title": "Response state and next_safe_action are not closed",
+      "evidence": [
+        "neutral_runtime/contracts.py:92",
+        "neutral_runtime/contracts.py:104",
+        "round-2 probe closed_response_state_and_next_action"
+      ],
+      "observation": "validate_response accepted an invalid state string and a numeric next_safe_action.",
+      "impact": "Malformed internal or adapter-composed output can cross the supposedly closed service contract and confuse downstream state machines.",
+      "required_repair": "Validate request_id, state enum and status-state compatibility, next_safe_action type, response byte size, and bounded nested item schemas."
+    },
+    {
+      "finding_id": "SEC-HIGH-RETRY-R2",
+      "severity": "High",
+      "title": "Frozen bounded retry policy is not implemented",
+      "evidence": [
+        "neutral_runtime/contracts.py:111",
+        "No retry or backoff implementation exists in the bound payload tree",
+        "round-2 probe retry_policy"
+      ],
+      "observation": "Provider failure uses one safe attempt and returns MODEL_ADAPTER_FAILURE; no automatic retry occurs.",
+      "impact": "The implementation remains safer than unbounded retry, but it does not satisfy the frozen contract for classified retryable failures with bounded exponential backoff and idempotency.",
+      "required_repair": "Either implement a bounded, policy-injected retry controller for explicitly retryable idempotent operations or formally amend the frozen spec to no-automatic-retry."
+    }
+  ],
+  "manual_checks": [
+    "Idempotency, rate, circuit, budget, cache, and audit state remain in-process; crash and multi-process semantics require a selected backing adapter before activation.",
+    "Production identity, authority, telemetry, relay, and object-store adapters remain unselected and unvalidated.",
+    "Arbitrary non-cooperative provider code cannot be forcibly stopped by a Python thread; production adapters must honor provider-side deadlines and cancellation."
+  ],
+  "promotion_decision": {
+    "status": "reject",
+    "reason": "Four Blockers allow unclassified egress, unbounded telemetry waiting, or malformed closed responses."
+  }
+}

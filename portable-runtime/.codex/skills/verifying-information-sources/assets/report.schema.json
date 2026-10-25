@@ -1,0 +1,715 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Information / Source / Evidence Verification Report",
+  "description": "只校验结构及部分判定组合；不自动验证证据真实性。",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "checked_at": {
+      "$ref": "#/$defs/date"
+    },
+    "as_of": {
+      "$ref": "#/$defs/date"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "quick",
+        "standard",
+        "audit"
+      ]
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "search_log": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/search"
+      }
+    },
+    "unreviewed_claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unreviewed"
+      }
+    },
+    "safe_wording": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "is_synthetic",
+    "checked_at",
+    "as_of",
+    "scope",
+    "mode",
+    "risk",
+    "limitations",
+    "claims",
+    "sources",
+    "evidence",
+    "search_log",
+    "unreviewed_claims",
+    "safe_wording"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "date": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        }
+      ],
+      "description": "实际已知的 ISO 日期／时间精度；未知为 null。"
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^C[1-9][0-9]*$"
+        },
+        "original_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_type": {
+          "type": "string",
+          "enum": [
+            "factual",
+            "quotation",
+            "causal",
+            "prediction",
+            "value_judgment"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "materiality": {
+          "type": "string",
+          "enum": [
+            "key",
+            "background"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "refuted",
+            "partial",
+            "misleading",
+            "disputed",
+            "insufficient",
+            "not_factual"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "not_assessed"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]*$"
+          },
+          "uniqueItems": true
+        },
+        "subclaim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^C[1-9][0-9]*$"
+          },
+          "uniqueItems": true
+        },
+        "counterevidence_check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "use_policy": {
+          "type": "string",
+          "enum": [
+            "usable",
+            "qualified",
+            "hold",
+            "exclude",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "original_text",
+        "normalized_claim",
+        "claim_type",
+        "scope",
+        "materiality",
+        "verdict",
+        "confidence",
+        "reason",
+        "evidence_ids",
+        "subclaim_ids",
+        "counterevidence_check",
+        "independence_note",
+        "missing_evidence",
+        "flags",
+        "use_policy"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "supported"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "use_policy": {
+                "type": "string",
+                "enum": [
+                  "usable",
+                  "qualified",
+                  "hold"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "refuted",
+                  "misleading"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "use_policy": {
+                "const": "exclude"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "partial"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "use_policy": {
+                "type": "string",
+                "enum": [
+                  "qualified",
+                  "hold"
+                ]
+              },
+              "subclaim_ids": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "disputed",
+                  "insufficient"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "use_policy": {
+                "const": "hold"
+              },
+              "confidence": {
+                "const": "not_assessed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "not_factual"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "use_policy": {
+                "const": "not_applicable"
+              },
+              "confidence": {
+                "const": "not_assessed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "supported",
+                  "refuted",
+                  "partial",
+                  "misleading"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_ids": {
+                "minItems": 1
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "use_policy": {
+                "const": "usable"
+              }
+            },
+            "required": [
+              "use_policy"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verdict": {
+                "const": "supported"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author_or_org": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "webpage",
+            "document",
+            "paper",
+            "dataset",
+            "media",
+            "user_material",
+            "other"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published_at": {
+          "$ref": "#/$defs/date"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date"
+        },
+        "data_period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "accessed_at": {
+          "$ref": "#/$defs/date"
+        },
+        "content_status": {
+          "type": "string",
+          "enum": [
+            "full_read",
+            "excerpt_read",
+            "snippet_only",
+            "unavailable"
+          ]
+        },
+        "origin_status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unconfirmed",
+            "disputed",
+            "synthetic"
+          ]
+        },
+        "upstream_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          },
+          "uniqueItems": true
+        },
+        "upstream_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "author_or_org",
+        "kind",
+        "locator",
+        "published_at",
+        "updated_at",
+        "data_period",
+        "accessed_at",
+        "content_status",
+        "origin_status",
+        "upstream_source_ids",
+        "upstream_note",
+        "assessment"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[1-9][0-9]*$"
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^C[1-9][0-9]*$"
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "refutes",
+            "context"
+          ]
+        },
+        "source_role": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "synthesis",
+            "lead"
+          ]
+        },
+        "entailment": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "indirect",
+            "none"
+          ]
+        },
+        "dependency_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "dependence_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "claim_id",
+        "source_id",
+        "locator",
+        "summary",
+        "quote",
+        "relation",
+        "source_role",
+        "entailment",
+        "dependency_group",
+        "dependence_note",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "searched_at": {
+          "$ref": "#/$defs/date"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "query",
+        "searched_at",
+        "purpose",
+        "outcome",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "unreviewed": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "text",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "risk": {
+            "const": "high"
+          }
+        },
+        "required": [
+          "risk"
+        ]
+      },
+      "then": {
+        "properties": {
+          "claims": {
+            "items": {
+              "properties": {
+                "use_policy": {
+                  "not": {
+                    "const": "usable"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

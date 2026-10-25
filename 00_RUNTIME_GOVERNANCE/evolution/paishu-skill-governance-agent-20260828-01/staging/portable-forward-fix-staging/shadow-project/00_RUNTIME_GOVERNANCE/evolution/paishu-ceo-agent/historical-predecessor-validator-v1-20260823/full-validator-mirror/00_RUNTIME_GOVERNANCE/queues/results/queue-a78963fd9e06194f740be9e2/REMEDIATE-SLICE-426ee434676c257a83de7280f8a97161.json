@@ -1,0 +1,24 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-426ee434676c257a83de7280f8a97161",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "The four approved G12 automation-governance targets now document the fail-closed union-first restore contract and provide a focused verifier. The verifier rejects destructive primitives in the restore script, constructs an isolated target-only memory sentinel, proves apply aborts before mutation, proves the sentinel survives, and cleans only its own bounded temporary directory.",
+  "evidence_refs": [
+    "finding:G12-AUTOMATION-GOVERNANCE-DRIFT",
+    "slice:slice-f90cf7b993e76ad9f6f421083f05cf98",
+    "post-sha256:RESTORE_ON_NEW_MAC.md=efa9c3c3d558722aafe3123720b9ee716653fb9b0c29914d9aedb7fd721373e8",
+    "post-sha256:docs/migration/portable-runtime-migration.md=2a0d392a3f301ad8fd5907c29af39be672e9f7885ee1a20483a3557785b42d29",
+    "post-sha256:portable-runtime/MANIFEST.md=4a9417d770ce67bb06250332a84943d5027224ab09cc618d8ca4c20318beb9d0",
+    "post-sha256:scripts/verify_restored_runtime.sh=886740a2fbe3e2d66574dadce4856bf2ba3a28f826962dab2633ae2dd32b8817"
+  ],
+  "verification_evidence": [
+    "bash -n scripts/restore_on_new_mac.sh: exit 0",
+    "bash -n scripts/verify_restored_runtime.sh: exit 0",
+    "bash scripts/verify_restored_runtime.sh --union-first-guard-only: union_first_restore_guard_ok=1 and PASS",
+    "focused verifier confirmed target-only memory sentinel unchanged and no runtime path created before abort",
+    "restore and focused verifier scripts contain no rm -rf primitive"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true
+}

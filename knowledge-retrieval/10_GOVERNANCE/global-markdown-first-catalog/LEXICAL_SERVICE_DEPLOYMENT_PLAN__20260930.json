@@ -1,0 +1,82 @@
+{
+  "schema_version": "paishu/lexical-deployment-plan/v1",
+  "status": "awaiting_exact_A2_authorization",
+  "mutation_authority": false,
+  "scope": "local service lexical code only",
+  "changes": [
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/lexical.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/app/app/paishu_kb/lexical.py",
+      "before_sha256": null,
+      "after_sha256": "a7a3413ff44ed7a88b3194886cb5b947ae1abb7c0ea87710682103180f6b8982",
+      "action": "create"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/app/app/paishu_kb/db.py",
+      "before_sha256": "67c4c0eabf4b9f6e4d9833abbc7653a245a0a6a26f1cc8da14b7d0cc99e8d412",
+      "after_sha256": "8f20d3165578fcd8759bb113faa4f6417ebcf67269cd22be38c1cbb7aecf0c40",
+      "action": "replace"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/lexical.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/venv/lib/python3.12/site-packages/paishu_kb/lexical.py",
+      "before_sha256": null,
+      "after_sha256": "a7a3413ff44ed7a88b3194886cb5b947ae1abb7c0ea87710682103180f6b8982",
+      "action": "create"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/venv/lib/python3.12/site-packages/paishu_kb/db.py",
+      "before_sha256": "67c4c0eabf4b9f6e4d9833abbc7653a245a0a6a26f1cc8da14b7d0cc99e8d412",
+      "after_sha256": "8f20d3165578fcd8759bb113faa4f6417ebcf67269cd22be38c1cbb7aecf0c40",
+      "action": "replace"
+    }
+  ],
+  "backup": {
+    "path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/lexical-deploy-preimage-20260930.zip",
+    "contents": "exact existing target bytes plus target prestate manifest; no credentials or corpus",
+    "must_verify_before_replacement": true
+  },
+  "database_backup": {
+    "path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/paishu_knowledge-20260930-032005.dump",
+    "sha256": "a1b2891ebe402efa606ff208449654776be0fc65ee4df64e8158a4ad5531a21d",
+    "catalog_readable": true,
+    "restore_tested": false,
+    "current_read_audit_not_covered": true
+  },
+  "restart": {
+    "target": "gui/501/com.paishu.vector-knowledge-service",
+    "command": [
+      "launchctl",
+      "kickstart",
+      "-k",
+      "gui/501/com.paishu.vector-knowledge-service"
+    ],
+    "plist": "/Users/hinchamtsang/Library/LaunchAgents/com.paishu.vector-knowledge-service.plist",
+    "plist_sha256": "d0a6f0c82cdf97026e3e19662e6032b369f980045474990a654f29baa118c8f9"
+  },
+  "validation": {
+    "health": "http://127.0.0.1:8765/health direct loopback without proxy",
+    "online_requests": "exactly 8 frozen cases, one attempt each, lexical, internal, top_k=5, as_of=2026-09-30",
+    "frozen_cases_plan": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/RETRIEVAL_ONLINE_LEXICAL8_PLAN__20260930.json",
+    "frozen_cases_plan_sha256": "7af8f7067584626fa783d6254d5f13b06b57f2deb6f01b84528ab0140abc6db1",
+    "expected_audit_delta": 8,
+    "expected_hit_at_5": 7,
+    "not_full_accuracy_claim": true,
+    "database_documents_collections_and_chunk_counts": "before/after compare"
+  },
+  "excluded": [
+    "database content/schema mutations except 8 read audit events",
+    "embedding/provider calls",
+    "ingestion",
+    "collection changes",
+    "knowledge SOURCE/content/status changes",
+    "runtime Skills/Agents/Portable/Current changes",
+    "dependency installs",
+    "backup scheduler changes",
+    "deletion"
+  ],
+  "failure_policy": "stop on prestate drift, backup validation failure, health failure or unexpected mutation; no blind repeat or automatic scope expansion",
+  "platform_permission": "requires separate escalation for external targets, backup and service restart"
+}

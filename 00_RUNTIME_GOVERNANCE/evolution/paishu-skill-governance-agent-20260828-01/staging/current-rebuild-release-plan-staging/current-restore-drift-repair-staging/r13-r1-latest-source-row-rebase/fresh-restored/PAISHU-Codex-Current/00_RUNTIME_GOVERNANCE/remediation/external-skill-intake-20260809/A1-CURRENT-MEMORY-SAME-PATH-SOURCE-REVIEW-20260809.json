@@ -1,0 +1,205 @@
+{
+  "schema_version": "paishu-ceo-agent/current-memory-same-path-source-review-v1",
+  "artifact_kind": "non_executable_a1_evidence",
+  "generated_at": "2026-08-08T19:57:29Z",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "mutation_authority": false,
+  "actions_forbidden": [
+    "queue_mutation",
+    "portable_memory_write",
+    "live_memory_write",
+    "live_sync",
+    "current_rebuild",
+    "restore",
+    "deletion",
+    "routing_change",
+    "skill_action",
+    "provider_action",
+    "login"
+  ],
+  "source_bindings": {
+    "portable_memory_root": "portable-runtime/.codex/memories",
+    "live_memory_root": "/Users/hinchamtsang/.codex/memories",
+    "catalog": {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+      "sha256": "sha256:8fe9a402be56eb229143df789612a794b925d797217092971f1c4b661ea232fe",
+      "task_count": 104
+    },
+    "capability_registry": {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "sha256": "sha256:73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71"
+    },
+    "queue_assessment": {
+      "status": "blocked_no_current_queue_binding",
+      "latest_queue_path": "00_RUNTIME_GOVERNANCE/queues/queue-20260809-024243-truthfulness-remediate.json",
+      "queue_id": "queue-9b21b25cc17397a880e2265b",
+      "queue_revision": 2,
+      "queue_catalog_sha256": "sha256:6f90d974fbe88b4481b3ac6d2dd145bb353166fde2bc6162c444bb832bf30ba5",
+      "current_catalog_sha256": "sha256:8fe9a402be56eb229143df789612a794b925d797217092971f1c4b661ea232fe",
+      "reason": "latest_queue_catalog_hash_differs_from_current_portable_catalog"
+    },
+    "rev156_assessment": {
+      "status": "not_reused",
+      "reason": "frozen_review_contract_requires_seven_conflicts_but_current_inventory_has_eight"
+    }
+  },
+  "privacy_boundary": {
+    "memory_body_decoded": false,
+    "structured_temporal_metadata_extracted": false,
+    "allowed_evidence": ["path", "sha256", "mode", "size", "mtime_ns"],
+    "freshness_and_supersession_status": "blocked_review_metadata_not_semantically_inspected"
+  },
+  "preflight": {
+    "runs": 3,
+    "snapshot_consistent": true,
+    "snapshot_sha256": [
+      "sha256:bb75ac3219ba4f71eceef43a13bc8c1c937081b64d88b58f3e1ae29b940e2114",
+      "sha256:bb75ac3219ba4f71eceef43a13bc8c1c937081b64d88b58f3e1ae29b940e2114",
+      "sha256:bb75ac3219ba4f71eceef43a13bc8c1c937081b64d88b58f3e1ae29b940e2114"
+    ],
+    "conflict_count": 8
+  },
+  "manual_decision_schema": {
+    "schema_id": "manual_resolution_v1",
+    "required": true,
+    "one_of": [
+      "retain_portable_then_exact_live_mirror",
+      "compile_portable_owned_merge_candidate",
+      "retain_both_no_action"
+    ],
+    "forbidden": [
+      "automatic_merge",
+      "live_to_portable_overwrite",
+      "unbound_live_sync",
+      "current_rebuild",
+      "deletion"
+    ],
+    "required_before_a2": [
+      "current_side_prehash_recheck",
+      "human_decision_per_path",
+      "fresh_audit_binding",
+      "new_queue_bound_to_current_catalog",
+      "exact_target_plan",
+      "user_A2_authorization",
+      "host_platform_permission"
+    ]
+  },
+  "records": [
+    {
+      "record_id": "G08-SAME-PATH-01",
+      "relative_path": "MEMORY.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:2222c365f6f5096434643487386346cc3e6e3d2d71644cade0974d3250455b12", "mode": "0600", "size": 373857, "mtime_ns": 1786114428689447653},
+      "live": {"presence": "present", "sha256": "sha256:822ef6dcdac71575f973eaf648c0b9083393a259c4e8d3d7a21a102fa33d5a32", "mode": "0600", "size": 391948, "mtime_ns": 1786200503003544492},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-02",
+      "relative_path": "automations/no-automation-id-provided/memory.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:11fd527b1011011edc90200b9c5b2cfe5a32fe385e4918302603f759f02cb2ee", "mode": "0600", "size": 2984, "mtime_ns": 1785687021354980879},
+      "live": {"presence": "present", "sha256": "sha256:80e88d8fbccdb52775548165a13d2ee9823ca9412f6e9aedc40c40a35a56cb90", "mode": "0600", "size": 3740, "mtime_ns": 1786151263401392526},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-03",
+      "relative_path": "memory_summary.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:64ff2c10a9f09791e175a910452709c430f9b662155793230c601f394328f883", "mode": "0600", "size": 92301, "mtime_ns": 1785774686344668062},
+      "live": {"presence": "present", "sha256": "sha256:aa73af194c029f543a8bb1fa6b005053c8c2f558adc9339fa2ae32f029438ede", "mode": "0600", "size": 102852, "mtime_ns": 1786200579477641861},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-04",
+      "relative_path": "raw_memories.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:f6698af377d318b5eed163cdc694c837c4a08668075a9a3701d6c7290240f987", "mode": "0600", "size": 473594, "mtime_ns": 1785774686345295323},
+      "live": {"presence": "present", "sha256": "sha256:f76660938fbe0ae8443521ab3baa12022df44f1df05e20e164ae7cc3d36c6a1c", "mode": "0600", "size": 568006, "mtime_ns": 1786200406176128496},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-05",
+      "relative_path": "rollout_summaries/2026-07-18T13-44-52-R1vX-upload_pai_zong_nb_to_github_v5_8.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:445a1645ab8138d8f5bf1929a0b8dd5beea823cb501413f6b93338f8313b97a2", "mode": "0600", "size": 3858, "mtime_ns": 1785687021355923488},
+      "live": {"presence": "present", "sha256": "sha256:ece899a084f68227cc57990a9ee3185a1980d75e941aa704001a5296e12b4464", "mode": "0600", "size": 3726, "mtime_ns": 1786200406164793807},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-06",
+      "relative_path": "rollout_summaries/2026-07-24T06-59-38-ZI2W-github_colleague_package_upload_and_file_tree_correction.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:4e742b17e1c1e1b1960a1c25782b75e7803f0783b6ad06a43bf1e4fa8a1440da", "mode": "0644", "size": 3612, "mtime_ns": 1784922070936732644},
+      "live": {"presence": "present", "sha256": "sha256:59cd8b90f7d1dd55d2489c6c555ed80456bf7ffeb77467a8c1fdcf3dd806935d", "mode": "0644", "size": 3610, "mtime_ns": 1786200406167895590},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-07",
+      "relative_path": "rollout_summaries/2026-07-30T04-33-55-1dfB-feishu_daily_summary_auth_thread_prompt_alignment.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:b65ec481dc14d90374f5ad2de6d9b6f5e4710c2f49446bc3466ed04b5f0b039f", "mode": "0600", "size": 3413, "mtime_ns": 1785687021356085986},
+      "live": {"presence": "present", "sha256": "sha256:7c13084b2a765dce8786b736f5cbdcc40949b17110c04fc8900a335c42eb8333", "mode": "0600", "size": 3281, "mtime_ns": 1786200406170719460},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    },
+    {
+      "record_id": "G08-SAME-PATH-08",
+      "relative_path": "rollout_summaries/2026-07-30T10-48-30-neQl-chinese_wordplay_meaning_explanations.md",
+      "classification": "same_path_conflict",
+      "portable": {"presence": "present", "sha256": "sha256:7baabc6b293a3f0816b153b7c958deabb69e7396dd3a5a4adcf3c2cd882363b3", "mode": "0600", "size": 1698, "mtime_ns": 1785687021356246108},
+      "live": {"presence": "present", "sha256": "sha256:db56823f4a161803b9d094e93c6343645ea7c15b3166ffb304a60d54a3d570c9", "mode": "0600", "size": 1566, "mtime_ns": 1786200406170861374},
+      "authority": {"portable": "canonical_portable", "live": "live_execution_mirror", "effective": "canonical_portable_conflict_unadjudicated"},
+      "freshness": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "supersession": {"status": "blocked_review", "reason": "metadata_not_semantically_inspected"},
+      "action_disposition": "manual_decision_required_no_automatic_resolution",
+      "manual_decision_schema_ref": "manual_resolution_v1"
+    }
+  ],
+  "release_effect": {
+    "current_release_blocked": true,
+    "reason": "eight_same_path_memory_conflicts_remain_manual_and_unresolved"
+  },
+  "next_A2_exact_scope_gate": {
+    "status": "waiting_manual_decisions_and_current_queue",
+    "required_order": [
+      "fresh_STATUS_and_AUDIT",
+      "create_or_select_current_catalog_bound_queue",
+      "freeze_per_path_decision_and_current_prehashes",
+      "obtain_plan_bound_user_A2_authorization",
+      "obtain_host_platform_permission",
+      "apply_only_approved_exact_targets",
+      "post_audit_then_current_rebuild_chain"
+    ],
+    "scope_rule": "only records with an explicit manual resolution may enter the A2 target list; a no-action result remains a release blocker"
+  },
+  "self_sha256": "sha256:e9087fb12771dba6cefe56bd1ff3b537f723b26fc8a701bb54859dde377ee69e"
+}

@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const TEST_DIR = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(TEST_DIR, '..');
+const temp = await mkdtemp(resolve(tmpdir(), 'paihang-html-editorial-'));
+const output = resolve(temp, 'fixture.html');
+
+const build = spawnSync(process.execPath, [resolve(ROOT, 'scripts/build_editable_html.mjs'), output], { encoding: 'utf8' });
+assert.equal(build.status, 0, build.stderr || build.stdout);
+const validate = spawnSync(process.execPath, [resolve(ROOT, 'scripts/validate_editable_html.mjs'), output], { encoding: 'utf8' });
+assert.equal(validate.status, 0, validate.stderr || validate.stdout);
+const html = await readFile(output, 'utf8');
+const pptxRuntime = await readFile(resolve(ROOT, 'assets/html-editorial/pptx-export-runtime.js'), 'utf8');
+assert.equal((html.match(/<button type="button" data-paihang-edit-switch/g) || []).length, 1);
+assert.equal((html.match(/<nav data-paihang-editor-actions[\s\S]*?<\/nav>/) || [''])[0].match(/<button\b/g)?.length, 8);
+assert.equal((html.match(/data-paihang-editor-actions/g) || []).length >= 2, true);
+assert.equal(html.includes('buildImagePdf'), false);
+assert.equal(html.includes('<UserName>_VENDOR_HTML2CANVAS'), false);
+assert.equal(html.includes('<UserName>_VENDOR_PPTXGENJS'), false);
+assert.equal(html.includes('<UserName>_PPTX_RUNTIME'), false);
+assert.equal(html.includes('<UserName>_UI_SYSTEM'), false);
+assert.equal(html.includes('<UserName>_SIZE_RUNTIME'), false);
+assert.equal(html.includes('<UserName>_SIZE_REQUEST'), false);
+assert.equal(html.includes('<UserName>_SIZE_PLAN'), false);
+assert.equal(html.includes('data-paihang-vendor="html2canvas"'), true);
+assert.equal(html.includes('data-paihang-vendor="jsPDF"'), true);
+assert.equal(html.includes('data-paihang-vendor="JSZip"'), true);
+assert.equal(html.includes('data-paihang-vendor="PptxGenJS"'), true);
+assert.equal(html.includes('id="paihang-ui-system"'), true);
+assert.equal(html.includes('id="paihang-size-profile-runtime"'), true);
+assert.equal(html.includes('data-paihang-size-registry'), true);
+assert.equal(html.includes('data-paihang-size-request'), true);
+assert.equal(html.includes('data-paihang-size-plan'), true);
+assert.equal(html.includes('paihang-size-plan-set-v1'), true);
+assert.equal(html.includes('<UserName>_SIZE_ROUTER_V1'), true);
+assert.equal(html.includes('data-paihang-runtime-revision="4"'), true);
+assert.equal(html.includes('data-paihang-export-pptx'), true);
+assert.equal(html.includes('<UserName>_PPTX_EXPORT_V1'), true);
+assert.equal(pptxRuntime.includes('require('), false);
+assert.equal(pptxRuntime.includes('PowerPoint.Application'), false);
+assert.equal(pptxRuntime.includes('soffice'), false);
+assert.equal(pptxRuntime.includes('fitz'), false);
+assert.equal(/<script[^>]+src=["']https?:\/\//i.test(html), false);
+process.stdout.write(JSON.stringify({ ok: true, fixture: output, bytes: Buffer.byteLength(html) }) + '\n');

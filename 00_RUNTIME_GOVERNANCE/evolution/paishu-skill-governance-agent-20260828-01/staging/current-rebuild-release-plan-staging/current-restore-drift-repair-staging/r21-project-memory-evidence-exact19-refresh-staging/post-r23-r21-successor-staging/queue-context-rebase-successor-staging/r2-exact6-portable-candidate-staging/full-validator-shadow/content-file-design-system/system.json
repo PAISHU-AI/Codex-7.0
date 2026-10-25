@@ -1,0 +1,276 @@
+{
+  "name": "paishu-content-file-design-system",
+  "displayName": "PAISHU 内容文件设计规范系统",
+  "version": "1.3.0",
+  "scope": "content-generation-output",
+  "standardAuthority": {
+    "status": "single normative standard",
+    "appliesTo": [
+      "HTML",
+      "PDF",
+      "PPT",
+      "PPTX",
+      "Word",
+      "DOCX"
+    ],
+    "rule": "For formal or near-final file/document output, this system is the only PAISHU output standard and final-output-rule.md is the single output-rule entry. Formal packages keep a design source file. Delivery formats are selected by user need or an accepted carrier plan and may be one or multiple HTML/PDF/DOCX/PPTX/XLSX files. Other themes, templates, skills, memories, or exporter tools may support implementation but must not become a parallel document-output standard. Old rule files must be removed from the active read path after absorption."
+  },
+  "finalOutputRule": {
+    "canonicalPath": "portable-runtime/.codex/skills/paishu-content-file-design/references/final-output-rule.md",
+    "status": "sole output-rule entry",
+    "designSourceRequired": true,
+    "outputFormatsByUserNeed": true,
+    "outputFormatsMeaning": "requested delivery file formats such as HTML, PDF, Word/DOCX, PPTX/PPT, XLSX, or a user-needed combination",
+    "absorbsLegacyRules": [
+      "HTML design-source rule",
+      "PDF / Word default layout standard",
+      "PPTX creation hook",
+      "cross-format visual methodology",
+      "historical format-output memory notes"
+    ],
+    "legacyRuleFilesRemovedFromActivePath": true,
+    "legacyRulesMayOnlyBe": [
+      "historical evidence"
+    ],
+    "forbidsParallelStandards": true
+  },
+  "notFor": [
+    "光核超级智体 software UI themes",
+    "desktop app packaging",
+    "app settings",
+    "app server routes"
+  ],
+  "composition": {
+    "contentFileDesignSpec": [
+      "portable-runtime/.codex/skills/paishu-content-file-design/references/final-output-rule.md",
+      "portable-runtime/.codex/skills/paishu-content-file-design/references/design-spec.md",
+      "portable-runtime/.codex/skills/paishu-content-asset-guidelines/references/content-file-design-guidelines.md"
+    ],
+    "absorbedLegacyDetails": [
+      "PDF/DOCX A4, full-page background, 20-22mm safe area, running header/footer, copyright, pagination, CJK fonts, and QA",
+      "HTML design source and PDF print source route",
+      "PPTX native editable deck chain, no-text main visuals when appropriate, and PPTX -> PDF -> all-page images QA",
+      "Cross-format visual asset, safe-zone, editable-layer, and all-page QA details"
+    ],
+    "oldRuleFileAuthority": "removed from active read path; historical evidence only",
+    "themeAdapter": {
+      "root": "content-document-theme-adapter",
+      "catalog": "content-document-theme-adapter/themes.json",
+      "browserCatalog": "content-document-theme-adapter/theme-catalog.js",
+      "themeCss": "content-document-theme-adapter/theme-adapter.css",
+      "printCss": "content-document-theme-adapter/print.css"
+    }
+  },
+  "themeNumbering": {
+    "prefix": "A",
+    "range": "A1-A24",
+    "userFacingRule": "Use A1-A24 only. Do not expose D01-D10, B01-B14, T01-T24, or 01-14 as a second theme family.",
+    "baseStyleUpgradeRule": "A11-A24 are full document themes upgraded from the old 01-14 PAISHU base style layer. Old source numbers are internal metadata only."
+  },
+  "flexibleExecutionRule": {
+    "themeControls": [
+      "structure",
+      "typographyMood",
+      "informationDensity",
+      "layoutLanguage",
+      "narrativeRhythm",
+      "printBehavior"
+    ],
+    "themeDoesNotLock": [
+      "brandColor",
+      "background",
+      "mainVisual",
+      "chartSkin",
+      "industryImagery",
+      "audienceTone"
+    ],
+    "dynamicJudgmentInputs": [
+      "topic",
+      "brand",
+      "industry",
+      "audience",
+      "scenario"
+    ]
+  },
+  "layoutSpecification": {
+    "status": "mandatory",
+    "principle": "Typography and layout are part of the final output rule. Theme skins may change, but hierarchy, font, line height, spacing, grid, safe area, title locks, pagination, and carrier-native density rules must be frozen before implementation.",
+    "sharedRules": [
+      "stable typographic hierarchy",
+      "CJK-complete font policy",
+      "line height and paragraph spacing policy",
+      "grid and safe-area policy",
+      "title line-break locks",
+      "table/chart adjacency",
+      "pagination and continuity rules",
+      "no accidental blank space, widows, or orphaned headings"
+    ],
+    "carrierRules": {
+      "HTML": "mobile-first; 375px and 430px without horizontal scroll; 15-16px body; 1.85-2.0 line-height; semantic tags and inline styles for WeChat HTML",
+      "PDF": "A4 or specified paper; full-page background; 20-22mm safe area; 10.5-11.5pt body; running header/footer and per-page raster QA",
+      "DOCX": "native Word styles; A4 default; 20-22mm margins; 10.5-11.5pt body; keepNext, widowControl, cantSplit, repeat table headers",
+      "PPTX": "native editable fixed 16:9 deck by default; default size 13.333 x 7.5 in or 1920 x 1080 design pixels; cover, table-of-contents, section-divider, body, and closing page types required; slide header/footer, body live area, title/font/font-size/color/theme rules must be frozen; 5%-7% safe zone; one main judgment per body slide; body typically 20-28pt"
+    },
+    "contractField": "typography_layout_specification",
+    "hardFailureWhenMissing": true
+  },
+  "pptxStandardLayout": {
+    "status": "mandatory when PPTX or PPT is requested",
+    "contractField": "pptx_layout_specification",
+    "slideSize": {
+      "aspectRatio": "16:9",
+      "widthIn": 13.333,
+      "heightIn": 7.5,
+      "designPixels": "1920x1080",
+      "changeRule": "Only change when the user explicitly requests a different presentation size or the delivery scene requires it."
+    },
+    "pageTypes": {
+      "cover": "Opening page with one topic, one subtitle or metadata line, and one main visual anchor; no running header by default.",
+      "tableOfContents": "Directory page with numbered section entries, a stable grid, and restrained index markers.",
+      "sectionDivider": "Chapter page with chapter number, chapter title, optional one-sentence scope, and low-density visual reset.",
+      "body": "Content page with one main judgment, comparison, table, process, chart, or evidence unit; title area, body live area, and optional side note or visual well are separated.",
+      "closing": "Ending page with one conclusion, next action, or contact boundary; no crowded recap."
+    },
+    "headerFooterPolicy": "Borrow PDF running-layer discipline but adapt it to slides: a shallow top identity layer and bottom metadata/page-number layer stay outside the body live area and never collide with titles, diagrams, or charts.",
+    "bodyLayoutPolicy": "Use a 5%-7% slide safe zone, a clear body live area, and native slide density. Do not copy PDF long-paragraph density into PPTX.",
+    "typographyPolicy": "Use editable CJK-complete fonts; set page-type-specific title, body, footnote, footer, and chart-label sizes before generation.",
+    "colorThemePolicy": "Use one primary text color, one low-saturation accent, and theme-bound background/visual colors with sufficient contrast.",
+    "themePolicy": "A1-A24 theme, scenario engine, and visual skin drive structure, typography mood, rhythm, and visual language. No single style such as guochao is the default.",
+    "hardFailureWhenMissing": true
+  },
+  "pptxVisualEnrichment": {
+    "status": "mandatory when polished PPTX or PPT is requested",
+    "contractField": "pptx_visual_enrichment",
+    "defaultBehavior": "Formal PPTX enters a pre-assembly beautification stage plus a realistic GPT-Image-2 visual asset plan unless the user explicitly requests text-only, structure-only, no-image, or minimalist no-image output.",
+    "beautificationStage": [
+      "page type assignment",
+      "one judgment per slide",
+      "title compression and locked line breaks",
+      "header/footer and body live area",
+      "visual well and image slot",
+      "grid, alignment axis, hierarchy, whitespace budget, and reading order"
+    ],
+    "assetBudget": {
+      "cover": "priority no-text realistic hero visual",
+      "tableOfContents": "low-interference structural visual or motif",
+      "sectionDivider": "priority no-text chapter reset visual",
+      "body": "realistic scene/object visuals only when they clarify the slide judgment; normally 30%-60% of body slides, not forced every page",
+      "closing": "priority quiet end-state visual"
+    },
+    "imagePipeline": {
+      "verticalOwner": "gpt-image-2-ppt-expert",
+      "engine": "gpt-image-2-visual-engine",
+      "executionPath": "system-built-in-gpt-image-2",
+      "externalOrCodeFallbackAllowed": false
+    },
+    "editableBoundary": "Titles, body text, data, tables, charts, shapes, masks, gradients, translucent overlays, page numbers, and layout elements remain editable. Generated images are visual layers only.",
+    "factualBoundary": "Without real source material, generate only conditional scenes or neutral objects; never fabricate stores, brands, orders, screenshots, user conversations, results, or cases.",
+    "qaPolicy": "PPTX -> PDF -> all-page images must inspect crop, text avoidance, contrast, factual boundary, style consistency, header/footer, editable layers, and every slide.",
+    "hardFailureWhenMissing": true
+  },
+  "crossFormatConversion": {
+    "principle": "single final output rule; design source required; delivery output formats by user need; shared content source and visual contract; native carrier generation",
+    "singleAuthoritativeOutputRule": true,
+    "legacyRulesAbsorbed": true,
+    "legacyRulesNonAuthoritative": true,
+    "legacyRuleFilesRemoved": true,
+    "designSourceRequired": true,
+    "outputFormatsByUserNeed": true,
+    "noParallelFormatStandards": true,
+    "htmlNotUniversalLayoutMaster": true,
+    "themeSkinNotFixedToSingleStyle": true,
+    "carrierRoles": {
+      "HTML": "semantic mobile/web reading source and optional PDF print source",
+      "PDF": "fixed reading/print artifact exported from validated HTML print source through local Chrome headless print",
+      "DOCX": "native editable Word document with Word styles, headers, footers, pagination, and extractable text",
+      "PPTX": "native editable presentation deck with independent slide structure"
+    },
+    "forbiddenFlows": [
+      "HTML layout directly controlling DOCX layout",
+      "HTML layout directly controlling PPTX layout",
+      "PDF or full-page screenshots used as editable DOCX/PPTX substitute",
+      "theme skin fixed to guochao or any other single visual style by default"
+    ]
+  },
+  "preflightDirectionGate": {
+    "requiredBefore": [
+      "formal PDF",
+      "HTML document",
+      "PPT",
+      "PPTX",
+      "Word",
+      "DOCX"
+    ],
+    "mustState": "本次适合哪套主题 + 哪类场景引擎 + 哪种视觉皮肤",
+    "mustConfirmBeforeWork": true,
+    "packetFields": [
+      "文档主题 A1-A24",
+      "场景引擎",
+      "视觉皮肤",
+      "颜色与背景",
+      "主视觉策略",
+      "图表皮肤",
+      "排版规范",
+      "PPTX标准版式",
+      "文件载体",
+      "最终输出规则",
+      "跨格式转换合同",
+      "渲染路径"
+    ]
+  },
+  "formalReportDecisionPackage": [
+    "内容文件设计规范系统",
+    "内容文档主题适配器",
+    "文档主题 A1-A24",
+    "场景引擎",
+    "视觉皮肤",
+    "颜色/背景",
+    "主视觉策略",
+    "图表皮肤"
+  ],
+  "pptNoTextMainVisualRule": {
+    "defaultPageTypes": [
+      "cover",
+      "tableOfContents",
+      "sectionDivider",
+      "body",
+      "closing"
+    ],
+    "visualMayContain": [
+      "background",
+      "scene",
+      "atmosphere",
+      "subject",
+      "space",
+      "visualAnchor"
+    ],
+    "mustRemainEditable": [
+      "titleText",
+      "bodyText",
+      "data",
+      "tables",
+      "charts",
+      "masks",
+      "gradients",
+      "translucentOverlays",
+      "layoutElements"
+    ]
+  },
+  "formalPdfRoute": {
+    "defaultPath": [
+      "content structure",
+      "HTML design source",
+      "local Chrome headless print",
+      "PDF"
+    ],
+    "requiredPrintRules": [
+      "@page",
+      "print-safe colors",
+      "pagination rules",
+      "background print rules",
+      "20-22mm safe area",
+      "separate page background, live area, and indentation layers"
+    ],
+    "fallbackPolicy": "Do not silently change renderer. Report the blocker and ask before switching away from local Chrome headless print."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version":"paishu/cleaner-p0-inode-unlink-evolution-v1",
+  "candidate_id":"p0-inode-unlink-v1-20260821",
+  "frozen_before_staging":true,
+  "source_report":{"path":"00_RUNTIME_GOVERNANCE/cleanup/current-release-residue-s1-20260821/SCAN-REPORT-V3.json","sha256":"12217d22378ed8282add9681a26f1f5babb5cfab6fc79979bef00852c478cfff","candidate_count":56,"p0_count":11,"p0_plan_sha256":"91db27b14700ff667cfd51235f7c2b60bdcc03ae2fa56630175e74b9ed030b5f"},
+  "existing_targets":[
+    {"path":"portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/cleanup_engine.py","sha256":"c55af9f8f3a0b321bb1e9f14f28dfbc3e9c84b377a2054dcc36a0c0e1c36f2b5"},
+    {"path":"portable-runtime/.codex/agents/paishu-cleaner-agent/contracts/cleanup-safety-contract.md","sha256":"5f016bb03e0d66d5ce44371651453c184f7ef7efbc6108389e0c11e13c5e2c7b"},
+    {"path":"portable-runtime/.codex/agents/paishu-cleaner-agent/tests/test_cleanup_engine.py","sha256":"db6627ff776eaa441b733cf7323b7ee3bd061299ee81fc51f110803e397ddf55"}
+  ],
+  "candidate_targets":["staging/paishu-cleaner-agent/scripts/cleanup_engine.py","staging/paishu-cleaner-agent/contracts/cleanup-safety-contract.md","integration-staging/paishu-cleaner-agent/tests/test_cleanup_engine.py"],
+  "cases":["exact_11_target_scope","no_authority","path_drift","fingerprint_drift","inode_drift","open_descriptor_rejected","link_count_rejected","missing_target_idempotent","partial_failure_receipt","receipt_binding","fixture_only_apply","no_real_cleanup"],
+  "approved":false,"mutation_authority":false,"actual_cleanup_forbidden":true
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "paishu-three-design/source-review-reconciliation-plan-v1",
+  "plan_id": "three-design-source-review-reconciliation-20260908",
+  "action_class": "A1",
+  "status": "WAITING_EXACT_APPROVAL",
+  "logical_target_count": 2,
+  "targets": [
+    {
+      "target": "00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json",
+      "operation": "atomic-replace-exact-postimage",
+      "pre_sha256": "d99ff430e86811fa0c58fb6bd19db6ad03f33d29cd89426df7b273d32bf9f7fe",
+      "pre_mode": "0o644",
+      "postimage": "00_RUNTIME_GOVERNANCE/evolution/three-design-skills-intake-20260907/closure/source-review/postimages/skill-source-review.json",
+      "post_sha256": "563289edbbd1fc7735776b2ec07da541f6691cf6f05d5e3ff85b7238ab2543b5",
+      "post_mode": "0o644",
+      "post_bytes": 219296
+    },
+    {
+      "target": "00_RUNTIME_GOVERNANCE/manifests/skill-source-review.md",
+      "operation": "atomic-replace-exact-postimage",
+      "pre_sha256": "1b3b06e1593f79bbd466c1a1a244ee75bb90984ebb81d1218e46f6d298e946a0",
+      "pre_mode": "0o644",
+      "postimage": "00_RUNTIME_GOVERNANCE/evolution/three-design-skills-intake-20260907/closure/source-review/postimages/skill-source-review.md",
+      "post_sha256": "530df23053fdfcf58b4fe4077dedd806a129b1aba66eeccf44fd69152b1f6873",
+      "post_mode": "0o644",
+      "post_bytes": 55671
+    }
+  ],
+  "target_set_sha256": "8015afa925df0664543c4861ff8349e3d6fbd1336c3786c9e76f395081601016",
+  "semantic_delta": {
+    "record_count_before": 337,
+    "record_count_after": 340,
+    "added_records": ["graphic-design-rules", "logo-designer", "vi-system-designer"],
+    "removed_records": [],
+    "changed_existing_records": 0,
+    "local_use_ok": true,
+    "redistribution_status": "manual-review-required",
+    "license": "unknown"
+  },
+  "expected_postcheck": {
+    "record_count_mismatch": false,
+    "skill_name_set_mismatch": false,
+    "attribution_without_license": ["graphic-design-rules", "logo-designer", "vi-system-designer"],
+    "overall_source_review_green": false
+  },
+  "execution": {
+    "persistent_handler_created": false,
+    "method": "after exact approval, recheck both preimages and postimages, stage each file in its existing target directory, atomically replace per target, verify both post-hashes, and write a transaction-local receipt",
+    "atomicity": "per-target only; not globally atomic",
+    "rollback_archive": false
+  },
+  "exclusions": ["Skills", "Live", "Current", "provider", "cleanup", "validator changes", "license invention"],
+  "mutation_authority": false,
+  "apply_performed": false,
+  "plan_sha256": "8b4844705569d2842465c90c647c23600fe477009486a1916329e5cacc58b514"
+}

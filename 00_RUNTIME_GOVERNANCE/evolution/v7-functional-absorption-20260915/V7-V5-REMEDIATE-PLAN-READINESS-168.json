@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu/v7-v5-remediate-plan-readiness-v1",
+  "created_at": "2026-09-16T00:55:41.405749+08:00",
+  "mutation_authority": false,
+  "proposal_only": true,
+  "queue_id": "queue-0848a977d601af42cc483796",
+  "queue_revision": 104,
+  "queue_sha256": "sha256:e38e6165b130689775ec27155c529f74a87a2501711aa49562d8e43b17f4b330",
+  "ready_task": "REMEDIATE-PLAN",
+  "plan_digest": null,
+  "target_bindings_digest": null,
+  "findings": [
+    {
+      "id": "G08-DURABLE-MEMORY-PARITY",
+      "state": "unbound_pending",
+      "strict_verification": "Exact Portable/Host memory byte parity, privacy and provenance checks.",
+      "current_evidence": "Fresh v5 structure and Live binding pass while raw_memory_parity=false and 168 differences persist.",
+      "authority_limit": "Host memory is observe-only; no supported note-append tool is callable here.",
+      "source_review": "Two stable memory Skill conflicts reference obsolete or conflicting current runtime sources; do not copy Host bytes to Portable solely for parity.",
+      "next_decision": "retain as governed manual divergence or obtain a platform-supported memory update path and fresh exact target authorization."
+    },
+    {
+      "id": "G15-CURRENT-PACKAGE-FRESHNESS",
+      "state": "unbound_pending",
+      "strict_verification": "Current six-file rebuild, checksum, restore, freshness and release gates.",
+      "current_evidence": "Permanent Current six prehashes unchanged; old active ZIP and prior external stage-only candidate are stale.",
+      "authority_limit": "Current build/publish was excluded from prior approvals.",
+      "next_decision": "freeze exact six-target prestate and seek separate build/publish authorization only after valid memory settlement and discovery gates."
+    }
+  ],
+  "evidence_hashes": {
+    "fresh_memory_ledger": "sha256:351746923e7a4cb6cf0e2953f22df67671e4378aea29ae38be6223db29c23984",
+    "semantic_conflict_review": "sha256:da6bd99d51c482077ed285a8ddcf014093acf0f674fea322e90048a4e5513710",
+    "v5_live_proposal": "sha256:1aa5712a69aa6c55373a9e773c894d7b28fe70dd664af808626617600f83e670"
+  },
+  "current_six_unchanged": true,
+  "REMEDIATE_PLAN_completion": "not_run",
+  "reason_not_run": "An A2 plan result cannot truthfully claim G08 strict byte-parity verification under current Host-memory boundary. Route/acceptance choice and exact target authorization remain pending.",
+  "runtime_writes": false,
+  "Current_writes": false,
+  "Host_memory_writes": false
+}

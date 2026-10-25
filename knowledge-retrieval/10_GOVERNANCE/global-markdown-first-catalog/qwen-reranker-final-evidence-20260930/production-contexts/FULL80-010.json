@@ -1,0 +1,314 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "c6a76d63-ac00-4140-b88d-e6271c5696b5",
+  "compiled_at": "2026-09-30T11:55:11+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "盘点可变现资源时要看哪五类资产，各自需要什么证据？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "Knowledge Steward.\n\n## Update Trigger\n\n新增行业样例、社群成员资源卡、服务单模板、报价边界或轻交付案例时。\n\n## Validation\n\n资源卡必须让别人一眼知道“你是谁、能提供什么、需要什么”；服务单必须让客户知道“为谁、解决什么、怎么交付、怎么开始”。\n\n## Resource Inventory\n\n先盘点五张牌：\n\n| Asset | Question | Evidence Needed |\n|---|---|---|\n| 产品和项目 | 已经拥有、代理或可以稳定交付什么？ | 产品说明、交付记录、样品、报价。 |\n| 经验和技能 | 反复解决过什么问题？别人经常为什么来问你？ | 过往经历、成果样例、咨询记录。 |\n| 客户和人群 | 谁已经信任你、听你表达、向你买过东西？ | 客户类型、私域/社群关系、复购线索。 |\n| 渠道和资源 | 能触达哪些社群、平台、供应链、场地和伙伴？ | 触达方式、资源边界、合作条件。 |\n| 案例和证据 | 哪些评价、成交记录和真实变化能证明价值？ | 客户原话、转化记录、前后对比。 |\n\n## Resource Card Template\n\n```markdown\n# 资源对接卡\n\n## 我是谁 / 我在做什么\n\n- 我服务的人群：\n- 我解决的问题：\n- 我当前所在行业/场景：\n\n## 我能提供什么\n\n- 产品/项目：\n- 经验/技能：\n- 客户/人群：\n- 渠道/资源：\n- 案例/证据：\n\n## 我需要什么 / 希望怎样合作\n\n- 当前卡点：\n- 想连接的人：\n- 最小合作尝试：\n- 可以从哪一步开始：\n\n## 边界\n\n- 我暂时不做：\n- 客户需要配合：\n- 需要进一步确认：\n```\n\n## Resource Card Example Logic\n\n弱表达：我是做餐饮的。\n\n强表达结构：\n\n- 地点/身份：我是深圳的社区餐饮经营者。\n- 经验/资源：熟悉门店运营、团餐和本地客户服务；能提供真实门店测试场景、本地供应链和运营经验。\n- 需求/合作：希望连接 AI 内容、私域获客和会员运营伙伴，先共同测试一场小型活动。\n\n强表达的价值不是包装，而是降低别人理解你、信任你和采取行动的成本。\n\n## Entry Selection Criteria\n\n选择第一个变现切入口时，只用三条标准：\n\n1. 离现金流近：优先已有客户、已有信任、客户反复提到的问题。\n2. 能真实交付：7 天内能完成一个清晰具体的轻交付，不靠夸张承诺。\n3. 市场可以验证：能找到三到五位目标客户沟通，得到付费、拒绝或修改建议。\n\n## One-Page Service Sheet Template\n\n```markdown\n# 一页服务单\n\n## 我服务谁\n\n- 具体人群：\n- 典型场景：\n\n## 他们现在最真实的问题\n\n- 问题：\n- 影响：\n- 客户原话：\n\n## 完成后能得到什么\n\n- 清晰成果：\n- 下一步：\n- 验收方式：\n\n## 我怎么交付\n\n- 周期：\n- 次数：\n- 材料：\n- 边界：\n- 客户需要配合：\n\n## 怎么开始\n\n- 轻咨询 / 小样 / 体验 / 小额付费测试：\n- 第一次沟通需要准备：\n- 最小下一步：\n```\n\n## Quality Gates",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "| 有人脉、渠道、供应链或场地资源的人。 |\n| AI + 社群共创 | 围绕真实问题组织学习、测试、案例和后续服务。 | 有共同问题群体、能组织复盘和服务的人。 |\n\n## Six-Step Minimum Commercial Loop\n\n```text\n盘点资源\n-> 选择问题\n-> 设计轻服务\n-> 公开表达\n-> 进入市场\n-> 复盘沉淀\n```\n\n| Step | Purpose | Output |\n|---|---|---|\n| 盘点资源 | 看清自己已有的商业资产。 | 产品/项目、经验/技能、客户/人群、渠道/资源、案例/证据清单。 |\n| 选择问题 | 选择真实、具体、有人在意的问题。 | 一个离现金流近、能真实交付、可市场验证的切入口。 |\n| 设计轻服务 | 把能力变成客户能买的东西。 | 一页服务单。 |\n| 公开表达 | 让目标客户听懂为什么需要你。 | 朋友圈/短视频三段表达。 |\n| 进入市场 | 找真实客户聊，获得反馈。 | 三到五位目标客户、三次对话记录、付费/拒绝/修改建议。 |\n| 复盘沉淀 | 把行动变成资产。 | 客户原话、有效表达、流程、案例、下一轮保留/修改/停止清单。 |\n\n## Operating Principle\n\n- 不从陌生身份开始，先从已有积累中找最小切口。\n- 不先追求大而全，先验证一个产品、一个问题、一个轻服务。\n- 不把内容当广告，先讲客户问题、行业判断和今天能做的小动作。\n- 不把成交理解为说服，先让客户感到被理解，并相信下一步值得尝试。\n- 不追求一次翻盘，而是每天留下公开表达、客户对话和可复用资产。\n\n<!-- PAISHU_META updated_at=2026-08-02T19:20+08:00 last_verified_at=2026-08-02T19:20+08:00 authority_scope=project source_hash=sha256:93e4582bd45dd7bea1beda3c1e4a8cc7ba91efad4dc69b076b7866efde982f28 freshness_status=current supersedes=none -->\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "fact",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01986486,
+      "content": "AI 能力标签，而是把“AI 培训、AIGC 内容、AI 系统开发、数字人、智能体和视觉模型”这些已有能力，压缩成客户能理解、能尝试、能反馈、能复盘的最小服务闭环。\n\n## PAISHU IP Commercial Loop\n\n```text\nIP 定位\n-> 资源盘点\n-> 服务切口\n-> 公开表达\n-> 客户对话\n-> 7 天验证\n-> 资产回流\n```\n\n| Step | PAISHU Adaptation | Output |\n|---|---|---|\n| IP 定位 | 从“我懂 AI”转成“我帮谁把 AI 用到内容、培训、系统和业务场景里”。 | 目标客户 + 问题场景 + 可验证结果。 |\n| 资源盘点 | 盘点培训经验、AIGC 内容案例、开发能力、媒体/文旅/电商/企业场景和可公开证据。 | 资源卡。 |\n| 服务切口 | 选择一个离现金流近、7 天能交付、客户能判断价值的轻服务。 | 一页服务单。 |\n| 公开表达 | 用真实问题、行业判断和今天能做的小动作承接咨询。 | 朋友圈/短视频/课程页表达。 |\n| 客户对话 | 先问需求和影响，再给低风险下一步，不直接推大方案。 | 客户原话、疑问、拒绝、继续聊原因。 |\n| 7 天验证 | 用一周验证需求、表达、付费意愿和交付边界。 | 测试复盘表。 |\n| 资产回流 | 把对话、服务单、脚本、案例和复盘沉淀回知识库。 | 内容资产、案例雏形、下一轮服务包。 |\n\n## Three Starting Points For PAISHU\n\n| Type | PAISHU Current Asset | First Question | First Commercial Shape |\n|---|---|---|---|\n| A 有产品/服务 | AI 培训、AI 私教课、AIGC 内容交付、AI 系统开发、数字人/智能体服务。 | 哪一个服务最容易在 7 天内给客户看见结果？ | 小课、诊断、轻咨询、系统原型、内容样片。 |\n| B 有经验/技能 | 提示词工程、AIGC 内容创作、AI 训练与数据标注、Rust/Go/Python 与前后端开发。 | 别人最常因为什么具体问题来问 PAISHU？ | 问题诊断、流程改造、Prompt/Skill 工作坊、AI 工具落地陪跑。 |\n| C 有资源/场景 | 媒体、文旅、政企培训、电商商业化、企业智能体等场景经验。 | 哪个资源能在 30 天内形成一次真实连接或共创？ | 联合活动、场景测试、案例共创、资源对接。 |\n\n## First Service Slice Criteria\n\n第一个 PAISHU IP 服务切口只用三条标准筛选：\n\n1. 离现金流近：已有客户、已有信任、客户正在问的问题优先。\n2. 能真实交付：7 天内能交付一个可感知结果，不靠夸张承诺。\n3. 市场可验证：能找到三到五位目标客户，拿到付费、拒绝或修改建议。\n\n不优先做：\n\n- 大而全的 AI 课程体系。\n- 一次性覆盖所有行业的咨询包。\n- 只展示工具能力、没有目标客户和下一步动作的内容。\n- 没有客户原话、交付边界和复盘字段的“案例包装”。\n\n## PAISHU Resource Card Template",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "fact",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01858025,
+      "content": "## 视频类\n\n传媒单位：\n\n- 江苏卫视\n- 河南卫视\n- 山东卫视\n- 芒果 TV\n- 贵州广电\n- 广州广电\n\n政企国企：\n\n- 贵州文旅\n- 湖南省博物馆\n- 国家电网（北京）\n- 广汽埃安\n- 广州酒家\n- 唐宫文创\n\n### 培训类\n\n- 安徽工会\n- 贵州广电\n- 广州广电\n- 广东省文化馆\n- 广西省文化馆\n- 湖南省文化馆\n\n### 开发类\n\n- 自研视觉批量生成系统\n- 人工智能真人文章系统\n- AI 户型图智能渲染\n- 参加 24 年 10 月澳大利亚室内展会\n- 今年 3 月 12 号印尼展会上线【待补充：这里的“今年”需要确认具体年份】\n\n## 5. 技术能力\n\n- 熟悉 Rust / Go / Python 编程，具备前后端开发经验\n- 熟悉数据库操作和数据处理\n- 擅长 AI 训练与数据标注\n- 深耕 LLM 大语言模型领域，具备 Skill 工程化能力\n\n## 6. 可用于内容生产的标准口径\n\n### 一句话定位\n\n曾宪泽是一名 AI 应用落地型创业者、提示词工程师、AIGC 创作者、AI 开发者与 AI 培训师，长期服务于政企培训、商业视频、文旅内容、电商商业化和企业级智能体建设。\n\n### 短版简介\n\n曾宪泽，派航科技创始人、光核云启创始人、深澜智能合资伙伴、站酷超级AI设计师。职业定位为提示词工程师、AIGC创作者、AI开发者、AI培训师，业务覆盖 AI 政企/企业培训、商业 AI 视频、文旅 AI 视频、电商商业化产出、AI 系统开发、数字人搭建、企业级智能体搭建与 AI 视觉模型炼制。\n\n### 内容标签\n\n- AI培训\n- AIGC创作\n- 提示词工程\n- AI系统开发\n- 企业智能体\n- 数字人封装\n- AI视觉模型\n- 商业AI视频\n- 文旅AI视频\n- 电商AI商业化\n\n## 7. 商业闭环方法论入口\n\nPAISHU 个人 IP 的商业化表达不只依赖身份、能力和案例清单，还需要把能力组织成可被客户理解、尝试、反馈和复盘的最小闭环。\n\n长期方法论入口：`kb/ip-commercial-loop.md`。\n\n核心链路：\n\n```text\nIP 定位\n-> 资源盘点\n-> 服务切口\n-> 公开表达\n-> 客户对话\n-> 7 天验证\n-> 资产回流\n```\n\n使用边界：该模块是内部服务设计和内容获客方法论，不证明任何收入、成交或客户结果。\n\n## 8. 待补充与待审核\n\n- 【待补充】“今年 3 月 12 号”的具体年份。\n- 【待补充】开发类项目的产品名称、展示链接、上线证明和可公开描述。\n- 【待审核】媒体单位、政企国企和培训单位名单的合作类型、公开授权范围与可证明材料。\n- 【待审核】微信号码是否在不同公开物料中展示。\n- 【待补充】真实资源对接卡、一页服务单、客户对话样本和 7 天测试复盘。\n\n<!-- PAISHU_META updated_at=2026-08-02T20:00+08:00 last_verified_at=2026-08-02T20:00+08:00 authority_scope=project source_hash=unknown freshness_status=current supersedes=none -->",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01528037,
+      "content": "d: ECO-LIFE-EVIDENCE-001 | knowledge_type: metric-method | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、八维证据\n\n| 维度 | 候选信号 | 不能单独证明 |\n|---|---|---|\n| 需求 | 搜索、咨询、场景、试用、支付、复购 | 搜索热度不能证明经营价值 |\n| 竞争 | 进入退出、价格带、集中、差异化 | 竞品多不必然代表增长 |\n| 技术 | 性能、成本、可靠性、标准、迭代 | 专利或发布会不等于采用 |\n| 规则 | 法规、资质、标准、平台政策 | 征求意见不等于已生效 |\n| 经济 | 毛利、贡献、现金周期、资本占用 | GMV 不等于利润 |\n| 供给 | 产能、库存、交期、良率、依赖 | 扩产不等于终端需求 |\n| 渠道 | 触达、转化、费用、退款、履约 | 曝光不等于渠道成立 |\n| 客户 | 采用、留存、投诉、迁移、流失 | 单次购买不等于关系成熟 |\n\n## 二、阶段判定原则\n\n- 至少包含一个结果信号和一个机制信号。\n- 记录相反证据，不只收集支持结论的材料。\n- 明确时间窗、地区、人群、平台和对象边界。\n- 领先、同步和滞后指标分开。\n- 目标、模拟、预测、观测和核验实际使用独立字段。\n- 没有证据时返回 E0，不用常识补全。\n\n## 三、阶段置信度\n\n```text\nlow：E0-E1，只有假设或单一弱信号\nmedium：至少 E2，多个信号方向一致但仍有冲突\nhigh：E3-E4，口径明确、跨周期或多来源验证\n```\n\n置信度不是阶段。即使判断为成长阶段，证据不足时仍应标记低置信度。\n\n## 四、阶段变化事件\n\n```yaml\nlifecycle_stage_changed:\n event_id: \"\"\n object_id: \"\"\n from_stage: \"\"\n to_stage: \"\"\n effective_at: \"\"\n trigger_signals: []\n evidence_refs: []\n evidence_level: \"\"\n confidence: \"\"\n decision_ref: \"\"\n owner: \"\"\n```\n\n## 五、无真实产品时\n\n可以填写：\n\n- 对象结构；\n- 可能阶段与判断问题；\n- 需要采集的证据；\n- 教学假设、最小实验和停止条件。\n\n不得填写：\n\n- 真实市场阶段；\n- 真实销量、增长、份额、利润或淘汰时间；\n- 已发生的替代、融合或再生结论；\n- PAISHU 已验证的经营结果。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/09-signals-metrics-and-evidence.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "资源对接卡与一页服务单",
+      "knowledge_id": "KB-51-AI-MONETIZATION-MINIMUM-LOOP-03-TOOLS-RESOURCE-CARD-SERVICE-SHEET-64B6B3186F22",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ai-monetization-minimum-loop/10_知识文档_KB/03-tools-resource-card-service-sheet-64b6b3186f22__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02",
+        "SRC-20260917-001-03",
+        "SRC-20260917-001-04",
+        "SRC-20260917-001-05",
+        "SRC-20260917-001-06",
+        "SRC-20260917-001-07",
+        "SRC-20260917-001-08",
+        "SRC-20260917-001-09",
+        "SRC-20260917-001-10",
+        "SRC-20260917-001-11",
+        "SRC-20260917-001-12",
+        "SRC-20260917-001-13",
+        "SRC-20260917-001-14",
+        "SRC-20260917-001-15",
+        "SRC-20260917-001-16",
+        "SRC-20260917-001-17",
+        "SRC-20260917-001-18",
+        "SRC-20260917-001-19",
+        "SRC-20260917-001-20",
+        "SRC-20260917-001-21",
+        "SRC-20260917-001-22",
+        "SRC-20260917-001-23",
+        "SRC-20260917-001-24",
+        "SRC-20260917-001-25",
+        "SRC-20260917-001-26",
+        "SRC-20260917-001-27",
+        "SRC-20260917-001-28",
+        "SRC-20260917-001-29",
+        "SRC-20260917-001-30"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": "2026-08-02",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ai-monetization-minimum-loop/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/03-tools-resource-card-service-sheet-64b6b3186f22__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "AI 变现最小闭环方法图",
+      "knowledge_id": "KB-51-AI-MONETIZATION-MINIMUM-LOOP-00-METHODOLOGY-MAP-B8A61F79E146",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ai-monetization-minimum-loop/10_知识文档_KB/00-methodology-map-b8a61f79e146__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02",
+        "SRC-20260917-001-03",
+        "SRC-20260917-001-04",
+        "SRC-20260917-001-05",
+        "SRC-20260917-001-06",
+        "SRC-20260917-001-07",
+        "SRC-20260917-001-08",
+        "SRC-20260917-001-09",
+        "SRC-20260917-001-10",
+        "SRC-20260917-001-11",
+        "SRC-20260917-001-12",
+        "SRC-20260917-001-13",
+        "SRC-20260917-001-14",
+        "SRC-20260917-001-15",
+        "SRC-20260917-001-16",
+        "SRC-20260917-001-17",
+        "SRC-20260917-001-18",
+        "SRC-20260917-001-19",
+        "SRC-20260917-001-20",
+        "SRC-20260917-001-21",
+        "SRC-20260917-001-22",
+        "SRC-20260917-001-23",
+        "SRC-20260917-001-24",
+        "SRC-20260917-001-25",
+        "SRC-20260917-001-26",
+        "SRC-20260917-001-27",
+        "SRC-20260917-001-28",
+        "SRC-20260917-001-29",
+        "SRC-20260917-001-30"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": "2026-08-02",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ai-monetization-minimum-loop/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/00-methodology-map-b8a61f79e146__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "PAISHU 个人 IP 商业闭环方法论",
+      "knowledge_id": "KB-11-PAISHU-PERSONAL-IP-IP-COMMERCIAL-LOOP-9D1DEC2714F3",
+      "knowledge_file": "10-战略层/11-身份定位与品牌边界/paishu-personal-ip/10_知识文档_KB/ip-commercial-loop-9d1dec2714f3__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260921-002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/user-corrected-profile.md",
+      "source_date": "2026-07-22",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/10-%E6%88%98%E7%95%A5%E5%B1%82/11-%E8%BA%AB%E4%BB%BD%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%93%81%E7%89%8C%E8%BE%B9%E7%95%8C/paishu-personal-ip/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ip-commercial-loop-9d1dec2714f3__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "PAISHU 个人 IP 档案卡",
+      "knowledge_id": "KB-11-PAISHU-PERSONAL-IP-PROFILE-CARD-AFCC04C932AD",
+      "knowledge_file": "10-战略层/11-身份定位与品牌边界/paishu-personal-ip/10_知识文档_KB/profile-card-afcc04c932ad__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260921-002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/user-corrected-profile.md",
+      "source_date": "2026-07-22",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/10-%E6%88%98%E7%95%A5%E5%B1%82/11-%E8%BA%AB%E4%BB%BD%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%93%81%E7%89%8C%E8%BE%B9%E7%95%8C/paishu-personal-ip/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/profile-card-afcc04c932ad__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "生命周期信号、指标与证据",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-09-SIGNALS-METRICS-AND-EVIDENCE-E069EC5F4CBF",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/09-signals-metrics-and-evidence-e069ec5f4cbf__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/09-signals-metrics-and-evidence-e069ec5f4cbf__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "3e3406a6-c399-4871-95cf-68d4c398a2ea",
+    "response_id": "01a0f05ea7d67cdf9e3d5aecf7c53215",
+    "usage": {
+      "tokens": {
+        "input_tokens": 193213,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 193213,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 13.123,
+    "returned_document_text_retained": false,
+    "request_sha256": "2efc6a8609d848f5215c8b60b88828f1cb4ecfb77addc62b2cb1d5c2afaa6e02",
+    "evidence_units_sent": 800
+  }
+}

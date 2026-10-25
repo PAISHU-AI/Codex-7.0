@@ -1,0 +1,120 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-29T14:44:34+08:00",
+  "source_line": "User corrected the ecommerce scope to require a platform matrix covering Taobao/Tmall, JD, Douyin and Tencent Weixin Shop, and explicitly rejected treating Weixin Shop as traditional microcommerce.",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "我要的是平台矩阵性质的电商",
+    "action_class": "A2",
+    "mutation_authority": "governed_vector_upsert_only"
+  },
+  "knowledge_assets": {
+    "total_ecommerce_assets": 9,
+    "created": 1,
+    "updated": 8,
+    "new_asset": "knowledge-retrieval/06_RESEARCH/ecommerce-platform-matrix",
+    "case_count": 5,
+    "case_policy": "teaching simulations only; no real product, store, customer or operating result claims",
+    "real_product_fields": "待补充",
+    "observation_fields": "未观测"
+  },
+  "platform_matrix": {
+    "supply": ["1688"],
+    "shelf": ["Taobao/Tmall", "JD", "Pinduoduo"],
+    "content_commerce": ["Douyin Ecommerce", "Kuaishou Ecommerce", "Xiaohongshu Ecommerce"],
+    "weixin_ecosystem_transaction": ["Weixin Shop"],
+    "local_life": ["Meituan", "Douyin Local Life"],
+    "extensions": ["secondhand", "cross-border", "vertical platforms"],
+    "weixin_shop_boundary": "formal standardised merchandise, storefront and transaction node in the Weixin ecosystem; not synonymous with traditional microcommerce or private-message selling",
+    "matrix_boundary": "each platform requires a native transaction, fulfilment and after-sales loop; cross-platform diversion, identity stitching and data merging are not assumed"
+  },
+  "preconditions": {
+    "service_health": "ok",
+    "fresh_backup": "created",
+    "backup_path_redacted": "knowledge-service/backups/paishu_knowledge-20260729-144159.dump",
+    "backup_validation": "pg_restore --list passed",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "pre_ingest_drift": {
+      "changed_documents": 8,
+      "missing_documents": 1,
+      "enabled_extras": 0
+    }
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "builder_sha256": "sha256:70e303ad1e5d81dbf84c5e15ada73f621f0335571278128d80f9249057f93c07",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "manifest_file_sha256": "sha256:574e11843047d350c9c23b0d50ebb6deaf4183a55bf479d7ad6c092f82c47395",
+    "source_manifest_digest": "sha256:d2d16714b2c9f5add5f9518f36ecfba0633e4e9f78984292bea969d7a9219d7b",
+    "included": 78,
+    "default_enabled": 46,
+    "review": 32,
+    "stable_external_ids": "legacy 01-77 preserved; ecommerce platform matrix fixed at 78"
+  },
+  "ingest": {
+    "ingested": 9,
+    "updated_revisions": 8,
+    "new_documents": 1,
+    "skipped": 69,
+    "failed": 0,
+    "delete_document": false,
+    "enable_document": false,
+    "disable_document": false
+  },
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 74,
+    "metadata_complete": 74,
+    "publish_records": 78,
+    "source_documents": 78,
+    "database_documents": 132,
+    "enabled_documents": 46,
+    "disabled_extras": 54,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "chunk_count": 602,
+    "status": "synced_with_disabled_extras",
+    "evidence_digest": "sha256:cef6d1ceff73fce2a3f7571197754a74fed94f1c942781cd798368c836b8abb7"
+  },
+  "smoke_tests": [
+    {
+      "query": "电商是不是只有淘宝 京东抖音算不算电商 平台矩阵",
+      "top_sources": ["70_电商经营_FAQ.md", "78_电商平台矩阵经营系统.md", "77_电商经营_RAG_中枢.md"],
+      "status": "passed"
+    },
+    {
+      "query": "微信小店是不是传统微商 视频号 小程序 交易平台",
+      "top_sources": ["78_电商平台矩阵经营系统.md", "70_电商经营_FAQ.md"],
+      "status": "passed"
+    },
+    {
+      "query": "跨平台价格库存活动冲突 指标不能直接相加 用户身份合并",
+      "top_sources": ["78_电商平台矩阵经营系统.md", "76_电商指标与事件契约.md"],
+      "status": "passed"
+    },
+    {
+      "query": "没有真实产品 平台选择 教学推演 结果未观测",
+      "top_sources": ["73_电商教学推演案例库.md", "78_电商平台矩阵经营系统.md", "77_电商经营_RAG_中枢.md"],
+      "status": "passed"
+    }
+  ],
+  "project_docs": {
+    "durable_doc": "docs/knowledge/ecommerce-platform-matrix-knowledge-base.md",
+    "durable_doc_sha256": "sha256:a18ffb03fc76d1d7dd4d0f5c761104f7178b278567edbc7c407350ea5fffc4fe",
+    "docs_index_sha256": "sha256:f5635a7541d9348a0fcc57b57ac22402320fe939a4166a304ff487a938744e09",
+    "project_memory_sha256": "sha256:c352655d676e09bdcb32346a2ebec83e328b85310c6cb1e28d37b1cf7714c821"
+  },
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "source_authority_preserved": true,
+  "notes": [
+    "Canonical source remains knowledge-retrieval/.",
+    "Vector collection remains a derived retrieval projection only.",
+    "Official-source URLs record current review entry points; account, category, fee and capability facts require same-day revalidation before real operation.",
+    "No Portable Runtime, Live Runtime, Current package, Skill, Agent, remote platform account or source deletion was changed."
+  ]
+}

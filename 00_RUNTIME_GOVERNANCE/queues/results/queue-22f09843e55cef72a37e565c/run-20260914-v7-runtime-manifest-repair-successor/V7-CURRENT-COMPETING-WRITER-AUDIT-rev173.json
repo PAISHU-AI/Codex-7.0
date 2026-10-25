@@ -1,0 +1,58 @@
+{
+  "schema_version": "paishu-prompt-v7/current-competing-writer-audit-v2",
+  "generated_at": "2026-09-15T00:18:33+08:00",
+  "active_queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-runtime-manifest-repair-successor.json",
+    "sha256": "4bc6f3d171bc0d766fe802d967e54acd0166b3b835dedf7ffc5b348c5e5003a1",
+    "revision": 173,
+    "current_task_status": "WAITING_APPROVAL",
+    "current_task_has_approval": false,
+    "current_candidate_active": true,
+    "current_write_active": false
+  },
+  "reviewed_writers": [
+    {
+      "writer": "v5",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-rights-selected-current-release-v5.json",
+      "sha256": "9dafc991cf4a875f20b65b5902796d8838b20b2fe7e11cd6bc961905e5fa07ae",
+      "queue_id": "queue-4f2fa1d51d89a07d40abbccd",
+      "run_id": "run-20260914-rights-selected-current-release-v5",
+      "revision": 164,
+      "state": "RUNNING",
+      "current_stage": "VERIFY",
+      "canonical_validation": "failed",
+      "lease_count": 0,
+      "current_task_status": "SUCCEEDED",
+      "current_task_attempts": 1,
+      "current_task_has_approval": true,
+      "current_task_has_result": true,
+      "current_write_active": false
+    },
+    {
+      "writer": "v8",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260914-rights-selected-current-release-v8.json",
+      "sha256": "476827a63f5763e6cb56e532ad6d20c6bf6ab722d00e5f5c0791228dccce7b09",
+      "queue_id": "queue-21d63037688a7889287ce956",
+      "run_id": "run-20260914-rights-selected-current-release-v8",
+      "revision": 90,
+      "state": "RUNNING",
+      "current_stage": "REMEDIATE",
+      "canonical_validation": "pass",
+      "lease_count": 0,
+      "current_task_status": "PENDING",
+      "current_task_attempts": 0,
+      "current_task_has_approval": false,
+      "current_task_has_result": false,
+      "current_write_active": false
+    }
+  ],
+  "assessment": {
+    "v5": "historical Current writer; its Current task is terminal SUCCEEDED but the Queue fails current canonical validation and must not be resumed as authority",
+    "v8": "valid potential competing writer; no Current approval or lease exists, but its RUNNING Queue can progress toward a later Current gate",
+    "exclusive_writer_required": true,
+    "required_before_active_current_approval": "Root must resolve or terminally retire competing v5/v8 lineages under separate exact authority; this audit grants none."
+  },
+  "mutation_authority": false,
+  "execution_performed": false,
+  "audit_digest": "8b2c22c06460254783f5d050d04f0a462e4eb1c4cbc9ed2071b01c327b9fa82a"
+}

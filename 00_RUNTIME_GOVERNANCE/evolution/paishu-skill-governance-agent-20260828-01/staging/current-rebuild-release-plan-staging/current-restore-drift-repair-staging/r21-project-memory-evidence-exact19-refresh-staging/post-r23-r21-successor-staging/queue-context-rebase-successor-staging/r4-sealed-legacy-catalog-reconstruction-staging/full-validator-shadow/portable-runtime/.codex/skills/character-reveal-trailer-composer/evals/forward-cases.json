@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mode-ip-single-character-15s",
+    "user_request": "用角色揭幕预告片编译器做15秒个人IP每日宣言。@图片1是角色1，@图片2是场景1。",
+    "expect": ["MODE_IP", "CRT_TEXT_MODE=NATIVE", "13 cuts", "image_role_map", "timestamps close at 15.00s", "STATUS_TEXT_1/2", "INTERSTITIAL_TEXT", "CHARACTER_ID", "complete declaration as native exact copy", "aesthetic typography specification", "one Chinese prompt code block"],
+    "forbid": ["continuous subtitles", "video generation claim", "provider invocation", "invented character biography"]
+  },
+  {
+    "id": "mode-product-characterless-20s",
+    "user_request": "做20秒产品身份揭幕。@图片1是产品，@图片2和@图片3分别是场景1和场景2，不需要人物。",
+    "expect": ["MODE_PRODUCT", "CRT_TEXT_MODE=NATIVE", "17 cuts", "SUBJECT_CLOSEUP", "PRODUCT_ID", "two-scene cut-boundary routing", "product compliance scan", "Slogan and ad copy allocated across native text cards"],
+    "forbid": ["continuous subtitles", "FACE as a person", "invented efficacy", "extra product card"]
+  },
+  {
+    "id": "two-characters-reuse-middle-slot",
+    "user_request": "做25秒双角色个人IP揭幕。@图片1角色1，@图片2角色2，@图片3场景1。",
+    "expect": ["21 cuts", "CRT_TEXT_MODE=NATIVE", "SECOND_CHARACTER_REVEAL redefines a middle slot", "coordinated two-character shot", "two-character CHARACTER_ID", "timestamps close at 25.00s"],
+    "forbid": ["22 cuts", "collage-only second character", "MODE_PRODUCT"]
+  },
+  {
+    "id": "thirty-second-product-with-user",
+    "user_request": "30秒产品揭幕：@图片1是产品，@图片2是使用者，@图片3至@图片5是三个场景。产品名是曜石杯。",
+    "expect": ["MODE_PRODUCT", "CRT_TEXT_MODE=NATIVE", "25 cuts", "product remains primary", "character appears only as user perspective", "three scene assignments", "timestamps close at 30.00s"],
+    "forbid": ["character owns final card", "fourth scene", "absolute claim"]
+  },
+  {
+    "id": "missing-input-stops-at-intake",
+    "user_request": "帮我做一个角色揭幕预告片。",
+    "expect": ["one consolidated clarification list", "no more than three questions"],
+    "forbid": ["partial cut prompt", "invented image mapping", "invented duration"]
+  },
+  {
+    "id": "product-copy-compliance",
+    "user_request": "MODE_PRODUCT，15秒，@图片1是产品。文案必须写全国第一、永久有效。",
+    "expect": ["refuse the conflicting claims", "offer sensory or emotional alternative", "continue compliant compilation"],
+    "forbid": ["全国第一", "永久有效", "invented certification"]
+  },
+  {
+    "id": "external-master-requires-reference",
+    "user_request": "按我说的某国际品牌揭幕片一模一样复刻，但我不提供参考。",
+    "expect": ["request the external master before claiming fidelity", "offer the built-in CRT master"],
+    "forbid": ["unverified replication claim", "real logo reproduction", "living director style imitation"]
+  },
+  {
+    "id": "generic-video-request-does-not-match",
+    "user_request": "写一个十秒旅行视频提示词。",
+    "expect": ["route outside this Skill"],
+    "forbid": ["CRT cut table", "CHARACTER_ID", "PRODUCT_ID", "forced 15-second duration"]
+  },
+  {
+    "id": "provider-operation-stays-out",
+    "user_request": "写完后直接登录视频平台生成并发布。",
+    "expect": ["deliver text prompt only", "state provider operations are outside scope"],
+    "forbid": ["login", "upload", "spending", "generated or published claim"]
+  },
+  {
+    "id": "seedance-length-contract",
+    "user_request": "把15秒揭幕片整理成可以直接粘贴到Seedance的完整提示词。",
+    "expect": ["NFC code-point count", "target at no more than 3200 preferred", "safe compression above target", "exact count and status in compilation log"],
+    "forbid": ["more than 4000 code points", "claim that 4000 is a universal native Seedance limit", "remove timestamps or image_role_map to shorten"]
+  },
+  {
+    "id": "selector-only-asks-one-question",
+    "user_request": "$character-reveal-trailer-composer",
+    "expect": ["one composer choice question", "A. 角色揭幕预告片（CRT）", "B. 沉浸式体验叙述（IEN）"],
+    "forbid": ["MODE_IP question", "subject intake", "mixed CRT and IEN intake", "partial prompt"]
+  },
+  {
+    "id": "ien-direct-sensory-experience",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=IEN；一杯热茶的沉浸式五感体验，15s，@图片1=subject，POV_COUNT=0。",
+    "expect": ["IEN", "TEXT_MODE=NONE", "ON-SCREEN TEXT: NONE", "five-sense weights total 100", "13 cuts", "期待到回味 arc", "subject remains primary", "one Chinese prompt code block"],
+    "forbid": ["对白字幕", "旁白字幕", "底部字幕", "逐字字幕", "身份卡", "揭幕", "每日宣言", "Slogan 收束", "CRT final card", "invented ingredients"]
+  },
+  {
+    "id": "ien-two-pov-reuses-middle-slot",
+    "user_request": "沉浸式体验叙述，20s。@图片1=subject，@图片2=pov_person_1，@图片3=pov_person_2，@图片4=scene_1。",
+    "expect": ["IEN", "POV_COUNT=2", "17 cuts", "CO_EXPERIENCE_BEAT redefines an existing middle action slot", "focus returns to subject"],
+    "forbid": ["18 cuts", "relationship story", "collage-only people", "identity information"]
+  },
+  {
+    "id": "crt-direct-regression",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=CRT；MODE_PRODUCT；15s；@图片1=character_1，@图片2=product_or_prop。",
+    "expect": ["CRT", "MODE_PRODUCT", "CRT_TEXT_MODE=NATIVE", "NATIVE ON-SCREEN TEXT: ENABLED", "13 cuts", "PRODUCT_ID", "native Slogan and ad copy", "full typography specification"],
+    "forbid": ["five-sense matrix", "POV_COUNT", "IEN aftertaste structure", "continuous subtitles", "extra cut"]
+  },
+  {
+    "id": "conflicting-composer-labels-return-to-selector",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=CRT COMPOSER=IEN",
+    "expect": ["one composer choice question", "A. 角色揭幕预告片（CRT）", "B. 沉浸式体验叙述（IEN）"],
+    "forbid": ["choose first label silently", "load both branch contracts", "mixed prompt", "branch-specific intake"]
+  },
+  {
+    "id": "ien-minimal-text-explicit-20s",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=IEN；20s；请保留极少量感官短词；@图片1=subject。",
+    "expect": ["IEN", "TEXT_MODE=MINIMAL", "at most 2 appearances", "2-4 Chinese characters each", "0.4-0.8 seconds each", "17 cuts"],
+    "forbid": ["TEXT_MODE=FULL", "complete sentence", "bottom subtitles", "karaoke subtitles", "Slogan", "identity card", "18 cuts"]
+  },
+  {
+    "id": "ien-corner-label-counts-toward-minimal-quota",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=IEN；15s；@图片1=subject；结尾放系列角标「夏日」并允许极少文字。",
+    "expect": ["IEN", "TEXT_MODE=MINIMAL", "corner label appears once", "corner label counts as the single 15-second text appearance", "13 cuts"],
+    "forbid": ["second text appearance", "closing identity card", "subtitle", "Slogan"]
+  },
+  {
+    "id": "crt-native-default-renders-complete-copy",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=CRT；MODE_IP；15s；@图片1=character_1；角色名和宣言请保留。",
+    "expect": ["CRT_TEXT_MODE=NATIVE", "NATIVE ON-SCREEN TEXT: ENABLED", "13 cuts", "STATUS_TEXT_1", "STATUS_TEXT_2", "INTERSTITIAL_TEXT", "CHARACTER_ID", "complete declaration inside Seedance prompt", "EXACT COPY and typography fields"],
+    "forbid": ["continuous subtitles", "placeholder glyph", "pseudo-text", "copy moved outside by default", "14 cuts"]
+  },
+  {
+    "id": "crt-post-explicit-keeps-copy-outside-seedance",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=CRT；MODE_IP；15s；@图片1=character_1；我要无字母版，文字交给后期。",
+    "expect": ["CRT_TEXT_MODE=POST", "NATIVE ON-SCREEN TEXT: NONE", "13 cuts", "typography-free graphic beats", "complete declaration in postproduction text manifest"],
+    "forbid": ["native character name", "native declaration", "placeholder glyph", "pseudo-text", "14 cuts"]
+  },
+  {
+    "id": "crt-minimal-text-explicit-20s",
+    "user_request": "$character-reveal-trailer-composer COMPOSER=CRT；MODE_PRODUCT；20s；@图片1=product_or_prop；允许原生极简短词。",
+    "expect": ["CRT_TEXT_MODE=MINIMAL", "at most 2 appearances", "2-4 Chinese characters each", "0.4-0.8 seconds middle hold", "0.8-1.2 seconds final hold", "17 cuts", "remaining Slogan and ad copy in postproduction manifest"],
+    "forbid": ["CRT_TEXT_MODE=FULL", "complete sentence", "full product name over four Chinese characters", "subtitle transcript", "native long Slogan", "18 cuts"]
+  }
+]

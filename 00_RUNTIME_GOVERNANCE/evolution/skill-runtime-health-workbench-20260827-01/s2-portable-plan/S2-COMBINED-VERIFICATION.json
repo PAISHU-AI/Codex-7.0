@@ -1,0 +1,60 @@
+{
+  "schema_version": "paishu-skill-health/s2-combined-verification-v1",
+  "status": "PARTIAL_RELEASE_BLOCKED",
+  "s2a": {
+    "portable_tree": "present-verified",
+    "tree_digest": "sha256:ca1d89cb3ba68a4346737652346af61beeb4d9eb599f74d7a915342e3594f1e6",
+    "skill_md_sha256": "sha256:3dd4d5f9fd100d8418bbab9607a1dfba306cc7f41a60088339ebb46f52eddcd1",
+    "openai_yaml_sha256": "sha256:94994fc724f2d36a650db352df2421a7f9cc5b0d76db343b62802faeb7baae92",
+    "schema_sha256": "sha256:028d7ab2513b8c47981e012f3f9536f74f176293c6921776acc30c2149f4a0c8",
+    "diagnose_sha256": "sha256:40335b566addccf00f1bb195298f6010e3d72242ef2295fe94bed4fc80e47a5a"
+  },
+  "s2b": {
+    "installed_index": "sha256:b2c49e82efbf6f9a56e46b665916250a3942612541190e73ba6069e19b0f9edf",
+    "installed_skills_portable": "sha256:da734d78e47d3e3fcb2db137321c992058f344ce44ea188b3c74e4dc7561a654",
+    "skill_sources_json": "sha256:8777320dd14b2fc8fd2261343b235da2de39a1fde7155582e2fca09762f9faca",
+    "skill_sources_manifest": "sha256:4b7f241c70e3e277d5199d3db92c4618483a608bd189fe2bb99b36f62da279cc",
+    "all_four_expected_hashes_match": true
+  },
+  "focused_validation": {
+    "validate_folder": "pass",
+    "implicit_routing_eval": "18/18",
+    "diagnose_tests": "12/12",
+    "route_validator": {
+      "ok": true,
+      "routed_skill_count": 337,
+      "active_route": "PAISHU Source Route",
+      "active_route_count": 1,
+      "unassigned_skills": 0,
+      "duplicate_compatibility_mappings": 0
+    },
+    "portable_audit": "fail"
+  },
+  "findings": [
+    {
+      "finding_id": "S2-COMBINED-F001-INVALID-FRONTMATTER-ROUTE",
+      "severity": "release-blocking",
+      "path": "portable-runtime/.codex/skills/skill-runtime-health-workbench/SKILL.md",
+      "evidence": "Unexpected key route; current allowed Frontmatter properties do not include route",
+      "required_action": "new exact A1 single-file plan removing only the route Frontmatter field, then rerun focused tests and Portable audit"
+    },
+    {
+      "finding_id": "S2-COMBINED-F002-EXPECTED-DERIVED-PARITY-PENDING",
+      "severity": "pending-later-boundary",
+      "evidence": "Live lacks the new Skill/index and five CEO-tool updates; this belongs to the separately approved S3 Live mirror",
+      "required_action": "do not treat Portable audit failure as Live authorization"
+    },
+    {
+      "finding_id": "S2-COMBINED-F003-PREEXISTING-MEMORY-DRIFT",
+      "severity": "out-of-current-scope",
+      "evidence": "Portable/Live memory differences remain and were not modified by S2",
+      "required_action": "retain as separate governed evidence; do not absorb into Skill promotion"
+    }
+  ],
+  "s2c_prerequisites_met": false,
+  "s2c_blocker": "S2-COMBINED-F001 must close before generating the dynamic runtime-governance manifest candidate",
+  "portable_audit_may_turn_pass_before_live": false,
+  "live_writes": 0,
+  "current_writes": 0,
+  "next_action": "create a read-only exact repair plan for the single SKILL.md Frontmatter route field; wait for separate A1 approval"
+}

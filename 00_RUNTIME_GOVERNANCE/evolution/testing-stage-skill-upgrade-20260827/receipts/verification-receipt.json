@@ -1,0 +1,80 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/verification-receipt-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827",
+  "generated_at": "2026-08-27T11:32:08Z",
+  "status": "complete_repair_round_1_waiting_independent_review_round_2",
+  "owner": "paishu-cto-agent",
+  "mutation_authority": false,
+  "input_bindings": {
+    "freeze_manifest": "evaluation/freeze-manifest.json",
+    "clean_room_spec_sha256": "1b6733e7531878765398501919b0c39f43e6f355a656ef402424d726e4b72935",
+    "capability_matrix_sha256": "e0d311f7c5c5c2958b51bfaf4988cd9bde2d38aef01e697dcc2c3275e5e029fd",
+    "contamination_denylist_sha256": "e2922c882d12336191e3b8e60af039607d313f788163016e0731027eb64e725e",
+    "llm_evaluation_design_sha256": "a722c11f7436a02b2384230e187b2326c9f92aeb4c1bcf8e58c86d8a0efad318"
+  },
+  "artifacts": {
+    "candidate_inventory": "receipts/candidate-inventory.json",
+    "frozen_cases": {
+      "path": "evaluation/frozen-cases.json",
+      "sha256": "0e292c3e74c0767d62d7510ba73272239f8357050e826eb6815d961a45b87dee",
+      "case_count": 17
+    },
+    "tests": {
+      "test_qa_planner.py": "e3e9089812a2b124c265e6488644e73a9995ab01bd67fee9fb34f042ea60f0a5",
+      "test_candidate_contracts.py": "2315c7b2655aa06da02619a904f15da85eb74263ba63dd5494c27b0206a053b5"
+    },
+    "implementation_notes_sha256": "3ad011d9438238a6faff462167e3cbdd019d4a8024e451e5f466318e8fc63ad8"
+  },
+  "validation": {
+    "command": ["python3", "-B", "-m", "unittest", "discover", "-s", "00_RUNTIME_GOVERNANCE/evolution/testing-stage-skill-upgrade-20260827/tests", "-v"],
+    "test_count": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "covered_controls": [
+      "impact_selection",
+      "absent_graph_fallback",
+      "dag_cycle_rejection",
+      "bounded_batches",
+      "resource_budget_rejection",
+      "retry_eligibility",
+      "typed_failure_clustering",
+      "receipt_validation",
+      "strict_nested_receipt_validation",
+      "retry_semantic_invariants",
+      "required_source_references",
+      "malformed_and_untrusted_command_input",
+      "no_project_runtime_fallback",
+      "nonempty_unusable_graph_fallback",
+      "frozen_source_binding_equality",
+      "skill_overlap_handoffs",
+      "frontmatter_and_scaffold_validation",
+      "critical_contamination_zero_hit"
+    ],
+    "quick_validate": {
+      "status": "unavailable",
+      "reason": "global quick_validate.py requires the unavailable yaml module in both checked Python runtimes",
+      "replacement_evidence": "transaction unit tests validate frontmatter names, descriptions, placeholders, JSON, AST imports, boundaries, and contamination"
+    }
+  },
+  "protected_metrics": {
+    "skill_count_delta": 0,
+    "edited_existing_skill_count": 2,
+    "support_skill_edit_count": 0,
+    "active_route_count": 1,
+    "critical_contamination_hits": 0,
+    "provider_invocation_count": 0,
+    "portable_live_current_mutation_count": 0
+  },
+  "stale_reference_replacements": {
+    "production-readiness-pro": "production-audit",
+    "project-sync-audit": "project-assistant",
+    "candidate_only": true
+  },
+  "residual_risk": [
+    "fresh independent CQO round 2 review has not yet run",
+    "generic quick_validate.py was unavailable because its yaml dependency is absent; equivalent focused static checks passed"
+  ],
+  "next_safe_action": "fresh paishu-cqo-agent round 2 review of the repaired frozen candidate and receipts",
+  "portable_promotion_plan_created": false
+}

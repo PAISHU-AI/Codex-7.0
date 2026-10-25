@@ -1,0 +1,92 @@
+{
+  "schema_version": "paishu-prompt-v7/v5-atomic-apply-receipt-v1",
+  "status": "applied",
+  "queue_revision_at_apply": 114,
+  "manifest_sha256": "5d0ec541ad63cca2e7f4f1b51f2984b4e2d37cef6f5246a2aabf8b8be638dd57",
+  "target_count": 16,
+  "posthash_verified": 16,
+  "created_count": 4,
+  "updated_count": 12,
+  "communication_style_sha256": "5ca89e4e21673c821ffb0ac32a3166a20fe61994d238260eb1bd4ba8f7e1a43e",
+  "behavior_case_count": 26,
+  "validations": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/audit_runtime_version_contract.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5ae898216de2738f13ee7ebfca57aacfb7774027cdf55280e127ebd2aa10fb71",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "{\n  \"ok\": true,\n  \"runtime_version\": \"7.0.0\",\n  \"compatibility_version\": \"6.0\",\n  \"display_version\": \"7.0\",\n  \"errors\": []\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/validate_runtime_manifest.py",
+        "--root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE "
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e7de3ad1f009723e77bc5edc305284a20a419f70b508fce2ff335920aefadb31",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "{\n  \"schema_version\": \"paishu-runtime-manifest-validation/v7\",\n  \"ok\": true,\n  \"failures\": [],\n  \"runtime_bytes\": 3903,\n  \"fixed_bootstrap_bytes\": 13720,\n  \"hot_dependency_closure_bytes\": 36866,\n  \"registered_dependency_bytes\": 439589,\n  \"context_proxy_units\": 4406,\n  \"dead_reference_count\": 0,\n  \"duplicate_owner_count\": 0,\n  \"gate_policy_count\": 5,\n  \"runtime_lookup_contract_valid\": true,\n  \"mutation_authority\": false\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/validate_prompt_slimming_contract.py",
+        "--root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE "
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b4222884b255b1b5273c40f0d13ab472d234fa140223545fcf65d5895c3d85c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": " true,\n  \"failures\": [],\n  \"prompt_checks\": [\n    {\n      \"name\": \"runtime\",\n      \"bytes\": 3903,\n      \"limit\": 8000,\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"full\",\n      \"bytes\": 2180,\n      \"limit\": 8000,\n      \"status\": \"PASS\"\n    }\n  ],\n  \"runtime_manifest_validation\": {\n    \"schema_version\": \"paishu-runtime-manifest-validation/v7\",\n    \"ok\": true,\n    \"failures\": [],\n    \"runtime_bytes\": 3903,\n    \"fixed_bootstrap_bytes\": 13720,\n    \"hot_dependency_closure_bytes\": 36866,\n    \"registered_dependency_bytes\": 439589,\n    \"context_proxy_units\": 4406,\n    \"dead_reference_count\": 0,\n    \"duplicate_owner_count\": 0,\n    \"gate_policy_count\": 5,\n    \"runtime_lookup_contract_valid\": true,\n    \"mutation_authority\": false\n  },\n  \"mutation_authority\": false,\n  \"direct_dispatch\": false\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/validate_runtime_routing_controls.py",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "72f5a8613ef8de18c65bcba7c6352c1139d1128e26d12869d69d40fcf8427c6d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "s\": \"not_required\",\n        \"ledger_status\": \"none\",\n        \"independent_review_status\": \"not_required\"\n      },\n      {\n        \"id\": \"host-project-control-honest-independent-review-negative\",\n        \"kind\": \"static_host_coordination_discipline\",\n        \"is_active_route\": false,\n        \"new_dispatch_authority\": false,\n        \"final_acceptance_status\": \"not_performed\",\n        \"applies\": true,\n        \"qualifying_evidence\": [\n          \"materially_high_risk\"\n        ],\n        \"next_pre_dispatch_step\": \"create_concise_brief_before_new_dispatch\",\n        \"reuse_status\": \"no_compatible_record\",\n        \"brief_status\": \"required\",\n        \"ledger_status\": \"not_required\",\n        \"independent_review_status\": \"not_performed\"\n      }\n    ],\n    \"static_failures\": []\n  },\n  \"failures\": []\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "tests/test_validate_prompt_slimming_contract.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ccf7b54f144d3e9682c95e71a54d347376487292982197f61b4f9bb2d6f65cc8",
+      "output_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.029s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "tests/test_validate_runtime_routing_controls.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "07f64c4c97051d4151797dbf46f7947a08cceebdf11a0ff79c613781e6ac6b44",
+      "output_tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.085s\n\nOK\n"
+    }
+  ],
+  "compensation_performed": false,
+  "excluded_surfaces_modified": false,
+  "runtime_mutation_performed": true,
+  "applied_at": "2026-09-14T15:18:44+08:00"
+}

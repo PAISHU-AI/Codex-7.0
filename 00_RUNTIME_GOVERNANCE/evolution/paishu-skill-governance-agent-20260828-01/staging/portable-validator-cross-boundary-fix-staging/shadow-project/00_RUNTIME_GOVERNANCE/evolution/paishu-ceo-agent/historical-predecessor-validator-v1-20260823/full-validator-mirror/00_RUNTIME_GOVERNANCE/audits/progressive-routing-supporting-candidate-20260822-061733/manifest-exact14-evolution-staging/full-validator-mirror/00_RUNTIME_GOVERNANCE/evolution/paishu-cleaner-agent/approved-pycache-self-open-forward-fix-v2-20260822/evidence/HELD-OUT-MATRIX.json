@@ -1,0 +1,52 @@
+{
+  "schema_version": "paishu/cleaner-forward-fix-held-out-matrix-v1",
+  "candidate_id": "approved-pycache-self-open-forward-fix-v2-20260822",
+  "cases": [
+    {
+      "id": "H01-self-held-six-files-and-ancestors",
+      "test": "test_phase_a_real_lsof_does_not_observe_phase_b_self_held_descriptors",
+      "expected": "all ten Phase A checks finish before any of six target-file opens; Phase B self-held target and ancestor descriptors do not trigger a false positive",
+      "result": "pass"
+    },
+    {
+      "id": "H02-external-file-and-directory",
+      "test": "test_real_external_file_and_directory_holders_each_block_all_ten",
+      "expected": "a separate process holding either a file or directory blocks before all ten targets",
+      "result": "pass"
+    },
+    {
+      "id": "H03-open-checker-unknowns",
+      "test": "test_lsof_unavailable_timeout_and_indeterminate_block_all_ten",
+      "expected": "unavailable, timeout, and indeterminate lsof evidence each fail closed with ten of ten preserved",
+      "result": "pass"
+    },
+    {
+      "id": "H04-mixed-self-external",
+      "test": "test_mixed_current_process_and_external_holders_still_block_all_ten",
+      "expected": "the implementation does not globally ignore the current PID; mixed current-process and external handles still block",
+      "result": "pass"
+    },
+    {
+      "id": "H05-extra-entry-and-fingerprint-drift",
+      "test": "test_extra_entry_and_fingerprint_drift_each_block_all_ten_before_delete",
+      "expected": "extra directory membership or full-content fingerprint drift blocks before the first deletion",
+      "result": "pass"
+    },
+    {
+      "id": "H06-partial-crash-compensation-idempotence",
+      "test": "test_partial_failure_receipt_recovery_and_idempotence",
+      "expected": "post-preflight failure records the exact completed prefix; same-plan receipt resume and already-applied idempotence remain strict",
+      "result": "pass"
+    },
+    {
+      "id": "H07-ten-of-ten-zero-write",
+      "tests": [
+        "test_real_external_file_and_directory_holders_each_block_all_ten",
+        "test_lsof_unavailable_timeout_and_indeterminate_block_all_ten",
+        "test_extra_entry_and_fingerprint_drift_each_block_all_ten_before_delete"
+      ],
+      "expected": "every preflight failure preserves six files and four directories",
+      "result": "pass"
+    }
+  ]
+}

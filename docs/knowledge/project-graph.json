@@ -1,0 +1,836 @@
+{
+  "schema_version": "1.1",
+  "generated_at": "2026-10-01T06:12:42.417542+00:00",
+  "activation": "KG2",
+  "nodes": [
+    {
+      "id": "config.portable-skill-authority",
+      "type": "config",
+      "name": "Canonical portable Skill authority",
+      "summary": "portable-runtime/.codex/skills remains the canonical user-managed Skill authority and is distinct from the personal custom-Agent authority.",
+      "evidence": [
+        ".ai_project.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-10-01T06:12:42.417542+00:00",
+      "source_hash": "sha256:e8210a194e67f077288703e541328f8ce65fd2add7291e1491ccf40c4147375b",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; original authority statements preserved verbatim under dated-checkpoint qualification, currentAGENTS confirms Portable skills/customAgents distinct authority; runtime execution not reverified"
+    },
+    {
+      "id": "module.knowledge-source",
+      "type": "module",
+      "name": "Canonical local knowledge source",
+      "summary": "knowledge-retrieval is the reviewed source authority; derived vector data does not replace it.",
+      "evidence": [
+        "docs/knowledge/local-knowledge-base-workflow.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:e7d75c4b8bae65fe91acf47fe60df60ea50b079d6e3772050139bb1cc67862ac",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "id": "module.vector-publish",
+      "type": "module",
+      "name": "Hash-pinned vector publish projection",
+      "summary": "The 29-file named publish root is a derived projection with source-asset and publish-file hashes.",
+      "evidence": [
+        "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:9a903ee8b524966edfbea6519d02f588cf31711cf7a658c4ef16e854b2441493"
+    },
+    {
+      "id": "module.vector-service",
+      "type": "module",
+      "name": "PAISHU Knowledge OS retrieval and context service",
+      "summary": "The governed contract defines PostgreSQL, pgvector and pg_trgm routed retrieval and a derived paishu-context-pack/v1 projection; source authority stays with the registered local knowledge root.",
+      "evidence": [
+        "docs/knowledge/global-vector-knowledge-service.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:ff51400e07aed394bdf207b675ab9574eb715e49a8be0f79de14c4d569036eef",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "id": "config.vector-installer-approval",
+      "type": "config",
+      "name": "Vector installer dry-run/apply/ingest boundary",
+      "summary": "Direct installer is dry-run by default; apply and bootstrap ingestion are separate explicit operations.",
+      "evidence": [
+        "services/paishu-vector-knowledge-service/scripts/install_local_service.sh"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:22251d963bd055e370023c88c64c61c88ae2c57efb1cbfce7786e7f826b0568e"
+    },
+    {
+      "id": "config.database-secret-transport",
+      "type": "config",
+      "name": "Database password non-argv transport",
+      "summary": "The installer passes the generated role password through a command-scoped environment value and psql getenv.",
+      "evidence": [
+        "services/paishu-vector-knowledge-service/scripts/install_local_service.sh"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:22251d963bd055e370023c88c64c61c88ae2c57efb1cbfce7786e7f826b0568e"
+    },
+    {
+      "id": "config.newapi-secret-transport",
+      "type": "config",
+      "name": "New API token non-argv transport",
+      "summary": "New API token execution supports controlled environment-variable delivery and rejects secret-bearing positional arguments.",
+      "evidence": [
+        "portable-runtime/.codex/skills/newapi/SKILL.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-07-17T20:21:30+08:00",
+      "source_hash": "sha256:f114e2245c4e32758c7f351ed5e89754a5d0d48d96a782cec811f474cbc715fe"
+    },
+    {
+      "id": "config.current-package-scope",
+      "type": "config",
+      "name": "Owner Current governed source scope",
+      "summary": "The Current package source contract includes project services and the complete portable runtime, while the exact mutable foreground ledger 00_RUNTIME_GOVERNANCE/queues remains workspace-local and package residue is rejected.",
+      "evidence": [
+        "scripts/current_package_contract.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:d953333cc93a717f8d570231158d6bdff3dc0d319a187ed87d6a2f2d820368fa",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "id": "config.profile-package-scope",
+      "type": "config",
+      "name": "Personal and colleague dependency boundary",
+      "summary": "Personal includes project vector service source and personal custom Agents. Colleague removes source-owner custom Agents and may include a separately governed service install kit; owner knowledge/runtime state remains excluded.",
+      "evidence": [
+        "scripts/build_asset_pack.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-10-03T07:27:42.197902+00:00",
+      "source_hash": "sha256:2c5108baf6b8defb70846e7468462be2df65f5fa7aad1d1e24b786a92087bda1",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "id": "config.daily-package-scope",
+      "type": "config",
+      "name": "Daily governed service scope",
+      "summary": "Project services and personal custom Agents participate in the content-addressed daily governed inventory under distinct scope and category labels.",
+      "evidence": [
+        "scripts/build_daily_asset_pack.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:e3d5756fb6aa2e475402586a5030caf33dd7bd0b25962c394e4ca45a58f1be4a"
+    },
+    {
+      "id": "module.project-memory",
+      "type": "module",
+      "name": "Canonical project-memory evidence layer",
+      "summary": "Project memory uses one retrieval index, one evidence ledger, and one canonical invalidation file.",
+      "evidence": [
+        "docs/memory/README.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-07-17T20:21:30+08:00",
+      "source_hash": "sha256:42e68b0c3aef74fdb6669807c9eb43b04b955ac8c19e01f79b8e0c59ca9e50fd"
+    },
+    {
+      "id": "risk.secret-bearing-argv",
+      "type": "risk",
+      "name": "Secret-bearing process arguments",
+      "summary": "Secrets in argv may be exposed to process inspection or logs and are forbidden by the current project boundary.",
+      "evidence": [
+        "docs/database/README.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-07-31T12:00:00+08:00",
+      "source_hash": "sha256:b6848abd0f098a2ffd0a7bfc06bad038b6a39d937df2f460e9cefe1a45ddec16"
+    },
+    {
+      "id": "module.paishu-ceo-control-plane",
+      "type": "module",
+      "name": "Retired PAISHU CEO Skill control plane",
+      "summary": "The former same-named Skill carrier coordinated environment capsules, G01-G15 governance, and Skill evolution but is superseded by an actual personal Codex custom Agent.",
+      "evidence": [
+        "docs/governance/paishu-ceo-agent.md"
+      ],
+      "status": "superseded",
+      "valid_from": "2026-07-18",
+      "valid_to": "2026-07-18",
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:55699a135ab7ce107fa038631be2681c11746b3095d046f1e59e13a8a77862a2"
+    },
+    {
+      "id": "test.paishu-ceo-control-plane",
+      "type": "test",
+      "name": "Retired PAISHU CEO Skill structural gate",
+      "summary": "The former Skill-frontmatter and packet validator is superseded by the custom-Agent TOML, resource, test, eval, legacy-absence, and Live-parity validator.",
+      "evidence": [
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "status": "superseded",
+      "valid_from": "2026-07-18",
+      "valid_to": "2026-07-18",
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:7ddf7043cc15c5a835e4c552015864d4a86e1d937d8a281acc50e296a5bfec46"
+    },
+    {
+      "id": "config.portable-custom-agent-authority",
+      "type": "config",
+      "name": "Canonical portable personal custom-Agent authority",
+      "summary": "portable-runtime/.codex/agents is canonical for personal custom-Agent definitions and resources; $HOME/.codex/agents is the exact Live execution mirror.",
+      "evidence": [
+        "scripts/audit_portable_runtime.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T08:39:29.178687+00:00",
+      "source_hash": "sha256:641c188f56dcdb40bb8685a01d02dc1d4d69e7508b60adc37351bb468ebfba3f",
+      "authority_scope": "project",
+      "review_scope": "source relationship reverified: authority and exact Agent mirror validation remain mandatory; V8 extends only selected internal Current code profile with no Host memory write",
+      "last_verified_at": "2026-09-30T09:39:47.419259+00:00"
+    },
+    {
+      "id": "module.paishu-ceo-custom-agent",
+      "type": "module",
+      "name": "PAISHU CEO personal Codex custom Agent",
+      "summary": "The standalone paishu-ceo-agent TOML is the sole same-class entrypoint for owner capsules, G01-G15 governance, repeated-work Skill evolution, CEO self-evolution, and the post-gate read-only Governance Master plan; absorbed Skills are provenance rather than runtime dependencies.",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-ceo-agent.toml"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:fbb2c144bcf6dee706cf32429a0c9ec9fceca202c10b31db037aa4bda40fe167"
+    },
+    {
+      "id": "module.paishu-ceo-internal-capabilities",
+      "type": "module",
+      "name": "PAISHU CEO Agent internal capability registry",
+      "summary": "A hash-bound registry makes runtime-asset governance, evidence readiness, Skill Factory, Agent evolution, and post-gate read-only Governance Master coordination internal Agent capability families while forbidding overlapping Skill dispatch.",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3"
+    },
+    {
+      "id": "test.paishu-ceo-custom-agent",
+      "type": "test",
+      "name": "PAISHU CEO custom-Agent release gate",
+      "summary": "The validator checks the TOML carrier, unique-entry contract, five internal capability families, dynamically discovered task and test counts, primary and Governance Master routing evals, competing-Skill absence, and exact Portable/Live parity.",
+      "evidence": [
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T16:06:02.575266+00:00",
+      "source_hash": "sha256:0fa781a028d8306de064d1cd92c59345df0abfd4dc9bed2031ddd62eb96f3cfd",
+      "authority_scope": "project",
+      "review_scope": "source-relationship rechecked against current validator and native STATUS; historical restore assertion not reverified"
+    },
+    {
+      "id": "module.paishu-cleaner-custom-agent",
+      "type": "module",
+      "name": "PAISHU Cleaner personal Codex custom Agent",
+      "summary": "The Portable-staged paishu-cleaner-agent owns bounded foreground cleanup scans plus an independent high-risk governed-asset audit and Chinese selection-review channel; ordinary P0-P3 and high-risk candidates remain disjoint, every copyback is review-only with mutation_authority=false, and Live discovery and Current packaging remain pending separate authorization.",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-cleaner-agent.toml"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:27bf6a23fa9594e09dd039ff33d5fc8d0a9f21dc6ecf4e6f14e8517ee15886e9"
+    },
+    {
+      "id": "module.cleaner-high-risk-review",
+      "type": "module",
+      "name": "Cleaner high-risk governed-asset review",
+      "summary": "AUDIT_HIGH_RISK emits a versioned Chinese review plan for seven governed categories while retaining exact identifiers and paths; REVIEW_HIGH_RISK_SELECTION accepts only its Run-ID, plan-hash, candidate-ID and fingerprint-bound copyback and creates review intake without mutation authority.",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-cleaner-agent/contracts/high-risk-audit-contract.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:0b5976e612d5cc131cda8059d5d08784b93f7e21e9fccf76e73a611b7f16d3fc"
+    },
+    {
+      "id": "risk.cleaner-high-risk-false-deletion-authority",
+      "type": "risk",
+      "name": "High-risk governed-asset false deletion authority",
+      "summary": "A stale-looking memory, preference, Live, Current, mechanism, or other governed asset could lose unique or authoritative state if a translated copyback were mistaken for deletion authority; static blocks and fresh evidence gates keep every such selection review-only.",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/high_risk_audit.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:3c6ef2671eeee262272fa2fa5ead09962f184728ae3712f661a4efd4b2435c52",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "id": "test.paishu-cleaner-custom-agent",
+      "type": "test",
+      "name": "PAISHU Cleaner custom-Agent release gate",
+      "summary": "The validator checks the read-only TOML carrier, dynamically discovered unit tests and route/negative evaluations, resource and route contracts, same-named-Skill absence, and optional exact Portable-Live parity; fresh-task discovery remains manual.",
+      "evidence": [
+        "scripts/validate_paishu_cleaner_agent.py"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:47f73a5d13b018a70b87dad536905e68359ea4cd9e3deb2ae71588b96b859a7c"
+    },
+    {
+      "id": "module.governance-master-route",
+      "type": "module",
+      "name": "Governance Master post-gate route",
+      "summary": "A Portable-staged, read-only seventh CEO Agent mode runs only after conclusive CEO and Cleaner narrow-owner misses and returns a bounded multi-owner route plan without mutation or direct dispatch.",
+      "evidence": [
+        "docs/governance/governance-master-routing.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:4dd94ebe9af0056b40c40a3543e2f272e1bf49e24eabf078d80d45c1312a9a9d"
+    },
+    {
+      "id": "module.paishu-knowledge-os-2",
+      "type": "module",
+      "name": "PAISHU Knowledge OS 2.0",
+      "summary": "Authority-first typed knowledge, derived hybrid retrieval and bounded context compilation; selected local activation is documented on 2026-08-12. Provider re-index, vector coverage and Current acceptance remain separate; current runtime health is not asserted by this graph.",
+      "evidence": [
+        "docs/knowledge/paishu-knowledge-os-2.0.md"
+      ],
+      "status": "active",
+      "valid_from": "2026-08-12",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:75446b8e136a7389065a465e84e2391ba55a5f92c9764658c068ccdda9f9f526",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    }
+  ],
+  "edges": [
+    {
+      "from": "module.paishu-knowledge-os-2",
+      "to": "module.knowledge-source",
+      "type": "depends_on",
+      "evidence": [
+        "docs/knowledge/paishu-knowledge-os-2.0.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-08-12",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:75446b8e136a7389065a465e84e2391ba55a5f92c9764658c068ccdda9f9f526",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "module.vector-service",
+      "to": "module.paishu-knowledge-os-2",
+      "type": "implements",
+      "evidence": [
+        "docs/knowledge/paishu-knowledge-os-2.0.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-08-12",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:75446b8e136a7389065a465e84e2391ba55a5f92c9764658c068ccdda9f9f526",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "module.vector-publish",
+      "to": "module.knowledge-source",
+      "type": "depends_on",
+      "evidence": [
+        "scripts/build_vector_publish_root.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:241fa7f3fd45b2b710983e77ab339dcf1d7430f8c464e1a0a7f34431692024d3"
+    },
+    {
+      "from": "module.vector-service",
+      "to": "module.knowledge-source",
+      "type": "depends_on",
+      "evidence": [
+        "docs/knowledge/global-vector-knowledge-service.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:ff51400e07aed394bdf207b675ab9574eb715e49a8be0f79de14c4d569036eef",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "module.vector-service",
+      "to": "config.vector-installer-approval",
+      "type": "configured_by",
+      "evidence": [
+        "services/paishu-vector-knowledge-service/scripts/install_local_service.sh"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:22251d963bd055e370023c88c64c61c88ae2c57efb1cbfce7786e7f826b0568e"
+    },
+    {
+      "from": "module.vector-service",
+      "to": "config.database-secret-transport",
+      "type": "configured_by",
+      "evidence": [
+        "services/paishu-vector-knowledge-service/scripts/install_local_service.sh"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:22251d963bd055e370023c88c64c61c88ae2c57efb1cbfce7786e7f826b0568e"
+    },
+    {
+      "from": "config.database-secret-transport",
+      "to": "risk.secret-bearing-argv",
+      "type": "mitigates",
+      "evidence": [
+        "docs/database/README.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-07-31T12:00:00+08:00",
+      "source_hash": "sha256:b6848abd0f098a2ffd0a7bfc06bad038b6a39d937df2f460e9cefe1a45ddec16"
+    },
+    {
+      "from": "config.newapi-secret-transport",
+      "to": "risk.secret-bearing-argv",
+      "type": "mitigates",
+      "evidence": [
+        "portable-runtime/.codex/skills/newapi/SKILL.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-07-17T20:21:30+08:00",
+      "source_hash": "sha256:f114e2245c4e32758c7f351ed5e89754a5d0d48d96a782cec811f474cbc715fe"
+    },
+    {
+      "from": "config.current-package-scope",
+      "to": "module.vector-service",
+      "type": "depends_on",
+      "evidence": [
+        "docs/deployment/README.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:91aae93181d0be07804f71bf638d363a11dda4a10afb21cddcc37f44d4166335"
+    },
+    {
+      "from": "config.profile-package-scope",
+      "to": "module.vector-service",
+      "type": "related_to",
+      "evidence": [
+        "scripts/build_asset_pack.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-10-03T07:27:42.197902+00:00",
+      "source_hash": "sha256:2c5108baf6b8defb70846e7468462be2df65f5fa7aad1d1e24b786a92087bda1",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "config.daily-package-scope",
+      "to": "module.vector-service",
+      "type": "depends_on",
+      "evidence": [
+        "scripts/build_daily_asset_pack.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:e3d5756fb6aa2e475402586a5030caf33dd7bd0b25962c394e4ca45a58f1be4a"
+    },
+    {
+      "from": "config.portable-skill-authority",
+      "to": "module.project-memory",
+      "type": "documented_by",
+      "evidence": [
+        ".ai_project.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-17",
+      "valid_to": null,
+      "last_verified": "2026-10-01T06:12:42.417542+00:00",
+      "source_hash": "sha256:e8210a194e67f077288703e541328f8ce65fd2add7291e1491ccf40c4147375b",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; original authority statements preserved verbatim under dated-checkpoint qualification, currentAGENTS confirms Portable skills/customAgents distinct authority; runtime execution not reverified"
+    },
+    {
+      "from": "module.paishu-ceo-control-plane",
+      "to": "config.portable-skill-authority",
+      "type": "depends_on",
+      "evidence": [
+        "docs/governance/paishu-ceo-agent.md"
+      ],
+      "confidence": "confirmed",
+      "status": "superseded",
+      "valid_from": "2026-07-18",
+      "valid_to": "2026-07-18",
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:55699a135ab7ce107fa038631be2681c11746b3095d046f1e59e13a8a77862a2"
+    },
+    {
+      "from": "module.paishu-ceo-control-plane",
+      "to": "test.paishu-ceo-control-plane",
+      "type": "validated_by",
+      "evidence": [
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "confidence": "confirmed",
+      "status": "superseded",
+      "valid_from": "2026-07-18",
+      "valid_to": "2026-07-18",
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:7ddf7043cc15c5a835e4c552015864d4a86e1d937d8a281acc50e296a5bfec46"
+    },
+    {
+      "from": "module.paishu-ceo-custom-agent",
+      "to": "config.portable-custom-agent-authority",
+      "type": "depends_on",
+      "evidence": [
+        "scripts/audit_portable_runtime.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T08:39:29.178687+00:00",
+      "source_hash": "sha256:641c188f56dcdb40bb8685a01d02dc1d4d69e7508b60adc37351bb468ebfba3f",
+      "authority_scope": "project",
+      "review_scope": "source relationship reverified: authority and exact Agent mirror validation remain mandatory; V8 extends only selected internal Current code profile with no Host memory write",
+      "last_verified_at": "2026-09-30T09:39:47.419397+00:00"
+    },
+    {
+      "from": "module.paishu-ceo-custom-agent",
+      "to": "module.paishu-ceo-internal-capabilities",
+      "type": "uses",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3"
+    },
+    {
+      "from": "module.paishu-ceo-internal-capabilities",
+      "to": "test.paishu-ceo-custom-agent",
+      "type": "validated_by",
+      "evidence": [
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T16:06:02.575266+00:00",
+      "source_hash": "sha256:0fa781a028d8306de064d1cd92c59345df0abfd4dc9bed2031ddd62eb96f3cfd",
+      "authority_scope": "project",
+      "review_scope": "source-relationship rechecked against current validator and native STATUS; historical restore assertion not reverified"
+    },
+    {
+      "from": "module.paishu-ceo-custom-agent",
+      "to": "test.paishu-ceo-custom-agent",
+      "type": "validated_by",
+      "evidence": [
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T16:06:02.575266+00:00",
+      "source_hash": "sha256:0fa781a028d8306de064d1cd92c59345df0abfd4dc9bed2031ddd62eb96f3cfd",
+      "authority_scope": "project",
+      "review_scope": "source-relationship rechecked against current validator and native STATUS; historical restore assertion not reverified"
+    },
+    {
+      "from": "module.paishu-ceo-custom-agent",
+      "to": "module.paishu-ceo-control-plane",
+      "type": "supersedes",
+      "evidence": [
+        "docs/governance/paishu-ceo-agent.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:5022320f93b3be28d145edfb0440aef1ced8e46cd9fc3960107d6213a07655e1"
+    },
+    {
+      "from": "test.paishu-ceo-custom-agent",
+      "to": "test.paishu-ceo-control-plane",
+      "type": "supersedes",
+      "evidence": [
+        "scripts/validate_paishu_ceo_agent.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T16:06:02.575266+00:00",
+      "source_hash": "sha256:0fa781a028d8306de064d1cd92c59345df0abfd4dc9bed2031ddd62eb96f3cfd",
+      "authority_scope": "project",
+      "review_scope": "source-relationship rechecked against current validator and native STATUS; historical restore assertion not reverified"
+    },
+    {
+      "from": "config.current-package-scope",
+      "to": "module.paishu-ceo-custom-agent",
+      "type": "depends_on",
+      "evidence": [
+        "scripts/build_current_package.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:b8adf56c579fea2c79fee871418dfd2634a152b7ddc625ef5af63779efa20417",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "config.profile-package-scope",
+      "to": "module.paishu-ceo-custom-agent",
+      "type": "related_to",
+      "evidence": [
+        "scripts/build_asset_pack.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-10-03T07:27:42.197902+00:00",
+      "source_hash": "sha256:2c5108baf6b8defb70846e7468462be2df65f5fa7aad1d1e24b786a92087bda1",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "config.daily-package-scope",
+      "to": "module.paishu-ceo-custom-agent",
+      "type": "related_to",
+      "evidence": [
+        "scripts/build_daily_asset_pack.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:e3d5756fb6aa2e475402586a5030caf33dd7bd0b25962c394e4ca45a58f1be4a"
+    },
+    {
+      "from": "config.portable-custom-agent-authority",
+      "to": "module.project-memory",
+      "type": "documented_by",
+      "evidence": [
+        ".ai_project.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-18",
+      "valid_to": null,
+      "last_verified": "2026-10-01T06:12:42.417542+00:00",
+      "source_hash": "sha256:e8210a194e67f077288703e541328f8ce65fd2add7291e1491ccf40c4147375b",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; original authority statements preserved verbatim under dated-checkpoint qualification, currentAGENTS confirms Portable skills/customAgents distinct authority; runtime execution not reverified"
+    },
+    {
+      "from": "module.paishu-cleaner-custom-agent",
+      "to": "config.portable-custom-agent-authority",
+      "type": "depends_on",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-cleaner-agent.toml"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:27bf6a23fa9594e09dd039ff33d5fc8d0a9f21dc6ecf4e6f14e8517ee15886e9"
+    },
+    {
+      "from": "module.paishu-cleaner-custom-agent",
+      "to": "test.paishu-cleaner-custom-agent",
+      "type": "validated_by",
+      "evidence": [
+        "scripts/validate_paishu_cleaner_agent.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:47f73a5d13b018a70b87dad536905e68359ea4cd9e3deb2ae71588b96b859a7c"
+    },
+    {
+      "from": "module.paishu-cleaner-custom-agent",
+      "to": "module.paishu-ceo-custom-agent",
+      "type": "depends_on",
+      "evidence": [
+        "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:94ebc718fe1818961b08a277e3c2bb6db89eebb85233c00373c752d2f8f2915c",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "module.paishu-cleaner-custom-agent",
+      "to": "module.cleaner-high-risk-review",
+      "type": "uses",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-cleaner-agent/contracts/high-risk-audit-contract.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-07-21T08:19:10Z",
+      "source_hash": "sha256:0b5976e612d5cc131cda8059d5d08784b93f7e21e9fccf76e73a611b7f16d3fc"
+    },
+    {
+      "from": "module.cleaner-high-risk-review",
+      "to": "risk.cleaner-high-risk-false-deletion-authority",
+      "type": "mitigates",
+      "evidence": [
+        "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/high_risk_audit.py"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:3c6ef2671eeee262272fa2fa5ead09962f184728ae3712f661a4efd4b2435c52",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    },
+    {
+      "from": "module.governance-master-route",
+      "to": "module.paishu-ceo-custom-agent",
+      "type": "uses",
+      "evidence": [
+        "docs/governance/governance-master-routing.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-16T13:12:00+08:00",
+      "source_hash": "sha256:4dd94ebe9af0056b40c40a3543e2f272e1bf49e24eabf078d80d45c1312a9a9d"
+    },
+    {
+      "from": "module.governance-master-route",
+      "to": "module.paishu-cleaner-custom-agent",
+      "type": "depends_on",
+      "evidence": [
+        "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md"
+      ],
+      "confidence": "confirmed",
+      "status": "active",
+      "valid_from": "2026-07-19",
+      "valid_to": null,
+      "last_verified": "2026-09-30T05:08:08.254835+00:00",
+      "source_hash": "sha256:94ebc718fe1818961b08a277e3c2bb6db89eebb85233c00373c752d2f8f2915c",
+      "authority_scope": "project",
+      "review_scope": "source-relationship-only; runtime execution not reverified"
+    }
+  ],
+  "updated_at": "2026-09-30T09:39:47.419438+00:00",
+  "last_verified_at": "2026-09-30T08:39:29.178687+00:00",
+  "authority_scope": "project",
+  "source_hash": "sha256:a8e19341701f88160edd0eecff5246190f83bf2c1d9c44ad081b57bcee1147b5",
+  "freshness_status": "current",
+  "supersedes": "project-graph.json@a8e19341701f88160edd0eecff5246190f83bf2c1d9c44ad081b57bcee1147b5",
+  "superseded_by": null
+}

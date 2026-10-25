@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-shadow-results-v1",
+  "evaluation_id": "catalog-drift-settled-mutation-recovery-v1-20260822",
+  "state": "SHADOW_PASS",
+  "baseline": {
+    "real_queue_revision": 177,
+    "result": "rejected",
+    "error_class": "QueueError",
+    "error": "catalog-drift successor termination forbids runtime-mutating task receipts"
+  },
+  "candidate": {
+    "real_queue_binding": "passed",
+    "queue_id": "queue-355149c8b25ac560d4ba0780",
+    "binding_revision": 177,
+    "receipt_hash_count": 85,
+    "settled_mutation_receipt_count": 2,
+    "frozen_candidate_tests": {"passed": 21, "failed": 0},
+    "portable_queue_regression_with_candidate_engine": {"passed": 305, "failed": 0},
+    "canonical_postimage_unit_tests": {"passed": 9, "failed": 0}
+    ,"project_promoter_prepare": {"passed": true, "approval_created": false, "portable_mutation_performed": false}
+    ,"project_promoter_inspect": {"passed": true, "mutation_performed": false, "portable_only": true}
+  },
+  "controls": {
+    "positive": "4/4 accepted",
+    "negative": "10/10 rejected",
+    "held_out": "7/7 rejected",
+    "malformed_structured_history": "WAITING_LEDGER_INVALID",
+    "tampered_nonportable_bundle": "BUNDLE_SCOPE_INVALID",
+    "target_drift": "rejected",
+    "unknown_runtime_mutation": "rejected",
+    "non_mutating_receipts": "unchanged",
+    "runtime_side_effects": 0
+  },
+  "protected_state": {
+    "canonical_portable_mutated": false,
+    "live_mutated": false,
+    "current_mutated": false,
+    "source_queue_mutated": false
+  },
+  "approved": false,
+  "mutation_authority": false
+}

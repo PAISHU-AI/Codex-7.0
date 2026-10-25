@@ -1,0 +1,11 @@
+# Knowledge Index
+
+| knowledge_id | title | scope | current_version | current_file | status | freshness_status | source_ids | last_verified_at | review_due_at | owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-00-FOUR-LAYER-TWELVE-LOOP-B2539B0CF40F | 电商经营四层十二环 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/00-four-layer-twelve-loop-b2539b0cf40f__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-21 | 2026-12-21 | PAISHU |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-01-MARKET-AND-PRODUCT-METHODS-2CFA903DE693 | 市场、需求与商品方法 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/01-market-and-product-methods-2cfa903de693__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-21 | 2026-12-21 | PAISHU |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-02-GROWTH-CONVERSION-METHODS-290CFF1165B9 | 流量与转化方法 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/02-growth-conversion-methods-290cff1165b9__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-03-DELIVERY-PROFIT-METHODS-D5813F196677 | 履约、服务、利润与复购方法 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/03-delivery-profit-methods-d5813f196677__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-21 | 2026-12-21 | PAISHU |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-04-EXPERIMENT-REVIEW-SYSTEM-F7E88724E83D | 电商实验与复盘系统 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/04-experiment-review-system-f7e88724e83d__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-21 | 2026-12-21 | PAISHU |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-05-OPERATOR-CADENCE-4C5F1782CDB0 | 电商经营节奏 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/05-operator-cadence-4c5f1782cdb0__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |
+| KB-51-ECOMMERCE-OPERATING-METHODOLOGY-06-LIFECYCLE-AND-PORTFOLIO-METHOD-0BBF2CC81654 | 生命周期与组合经营方法 | 50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology | 1.0 | 10_知识文档_KB/06-lifecycle-and-portfolio-method-0bbf2cc81654__20260917.md | active | current | SRC-20260917-001-01 | 2026-09-20 | 2026-12-20 | PAISHU |

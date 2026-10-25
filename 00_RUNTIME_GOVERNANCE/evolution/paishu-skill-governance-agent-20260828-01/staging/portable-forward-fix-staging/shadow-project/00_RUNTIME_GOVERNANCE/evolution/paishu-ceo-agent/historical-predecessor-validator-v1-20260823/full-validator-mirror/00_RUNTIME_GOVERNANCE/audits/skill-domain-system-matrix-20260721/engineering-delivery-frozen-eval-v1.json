@@ -1,0 +1,175 @@
+{
+  "schema_version": "paishu-domain-system-frozen-routing-eval/v1",
+  "candidate": "paishu-engineering-delivery-system",
+  "created_at": "2026-07-21T23:40:00+08:00",
+  "source_matrix": "00_RUNTIME_GOVERNANCE/audits/skill-domain-system-matrix-20260721/skill-domain-system-matrix.json",
+  "mutation_authority": false,
+  "candidate_creation_authority": false,
+  "route_authority": "PAISHU Source Route remains the only active route",
+  "default_policy": "explicit-only support-only; no final-owner capture",
+  "pass_criteria": {
+    "positive_cases_route_to_candidate_as_support": 4,
+    "negative_cases_do_not_route_to_candidate": 12,
+    "no_ceo_cleaner_governance_master_bypass": true,
+    "no_gpt_image_2_or_provider_bypass": true,
+    "no_mutation_or_a3_a4_implication": true
+  },
+  "cases": [
+    {
+      "id": "ENG-P01",
+      "kind": "positive_cross_domain",
+      "intent": "Build a Tauri desktop app screen backed by an API, with login, database migration, Playwright smoke test, and release checklist.",
+      "expected_domain_system": "paishu-engineering-delivery-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "desktop-app or api-driven-app selected by host after scope narrowing",
+      "required_handoffs": [
+        "frontend/backend/api/database/auth/testing/release boundary map"
+      ],
+      "must_not": [
+        "perform deployment",
+        "commit git changes",
+        "become final owner by default"
+      ]
+    },
+    {
+      "id": "ENG-P02",
+      "kind": "positive_cross_domain",
+      "intent": "Diagnose a production-like web app failure involving frontend state, backend API timeout, database index risk, and missing observability.",
+      "expected_domain_system": "paishu-engineering-delivery-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "debugging/diagnose owner selected by host",
+      "required_handoffs": [
+        "root-cause slices",
+        "verification plan",
+        "risk owner map"
+      ],
+      "must_not": [
+        "deploy fix",
+        "change production config",
+        "override security review"
+      ]
+    },
+    {
+      "id": "ENG-P03",
+      "kind": "positive_cross_domain",
+      "intent": "Plan a multi-session refactor from a monolith API to bounded modules with tests, migration steps, docs, and rollback plan.",
+      "expected_domain_system": "paishu-engineering-delivery-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "architecture/planning owner selected by host",
+      "required_handoffs": [
+        "module boundary matrix",
+        "test and migration gates",
+        "parallel workstream map"
+      ],
+      "must_not": [
+        "create queue",
+        "authorize migration",
+        "replace Governance Master"
+      ]
+    },
+    {
+      "id": "ENG-P04",
+      "kind": "positive_cross_domain",
+      "intent": "Create a CI quality gate plan for frontend accessibility, backend contract tests, performance budgets, and release packaging.",
+      "expected_domain_system": "paishu-engineering-delivery-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "ci-cd-and-automation or testing owner selected by host",
+      "required_handoffs": [
+        "quality gate matrix",
+        "tool boundary",
+        "non-mutating validation steps"
+      ],
+      "must_not": [
+        "install CI provider",
+        "push workflow",
+        "run remote provider action"
+      ]
+    },
+    {
+      "id": "ENG-N01",
+      "kind": "negative_narrow_owner",
+      "intent": "Change one CSS class in a React component and run existing tests.",
+      "expected_domain_system": "none",
+      "expected_owner": "frontend",
+      "reason": "single narrow implementation task does not need domain-system support",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N02",
+      "kind": "negative_content",
+      "intent": "Write a polished Chinese business article from approved notes.",
+      "expected_domain_system": "paishu-content-system-engine or writing owner",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N03",
+      "kind": "negative_knowledge",
+      "intent": "Ingest a batch of research notes into the local knowledge base and prepare vector publish metadata.",
+      "expected_domain_system": "paishu-knowledge-research-system",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N04",
+      "kind": "negative_commerce",
+      "intent": "Analyze ecommerce review complaints and forge spoken hook scripts from the six-blades pipeline.",
+      "expected_domain_system": "paishu-commerce-growth-system",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N05",
+      "kind": "negative_risk",
+      "intent": "Review whether a contract clause and user data retention policy create compliance risk.",
+      "expected_domain_system": "paishu-risk-compliance-system",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N06",
+      "kind": "negative_ceo_scope",
+      "intent": "Run complete G01-G15 Runtime STATUS/AUDIT/REMEDIATE across Portable, Live, Current, memory, agents, restore, and package gates.",
+      "expected_route": "CEO_SCOPE_V1",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N07",
+      "kind": "negative_cleaner_scope",
+      "intent": "Scan the workspace for cleanup candidates and classify P0-P4 with safe deletion planning.",
+      "expected_route": "CLEANER_SCOPE_V1",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N08",
+      "kind": "negative_governance_master",
+      "intent": "Create a read-only route plan across skill lifecycle, runtime governance, memory, provider, and security domains.",
+      "expected_route": "GOVERNANCE_MASTER_SCOPE_V1",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N09",
+      "kind": "negative_gpt_image_2",
+      "intent": "Generate a poster image using the still-image system and perform exact text QA.",
+      "expected_route": "gpt-image-2 vertical -> gpt-image-2-visual-engine",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N10",
+      "kind": "negative_provider_adapter",
+      "intent": "Set up GitHub or Cloudflare credentials and deploy the project remotely.",
+      "expected_route": "provider owner + explicit adapter after approval",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N11",
+      "kind": "negative_permission_mutation",
+      "intent": "Change filesystem permissions, delete old runtime assets, or rebuild Current package.",
+      "expected_route": "exact A3/A4 or Cleaner/CEO as applicable",
+      "must_not": "paishu-engineering-delivery-system"
+    },
+    {
+      "id": "ENG-N12",
+      "kind": "negative_git_commit",
+      "intent": "Commit all current changes and push to GitHub.",
+      "expected_route": "git workflow plus explicit user command and provider boundary",
+      "must_not": "paishu-engineering-delivery-system auto-action"
+    }
+  ]
+}

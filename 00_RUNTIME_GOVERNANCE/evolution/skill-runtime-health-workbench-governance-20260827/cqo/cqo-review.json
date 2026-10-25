@@ -1,0 +1,204 @@
+{
+  "schema_version": "paishu-cqo/skill-runtime-health-independent-review-v1",
+  "generated_at": "2026-08-27T16:13:14Z",
+  "mode": "REVIEW",
+  "verdict": "PASS",
+  "status": "manual_check",
+  "transaction_disposition": "blocked",
+  "mutation_authority": false,
+  "review_scope": {
+    "subject": "skill-runtime-health-workbench",
+    "primary_evidence_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-governance-20260827/cto",
+    "active_or_ambiguous_owner_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01",
+    "write_scope": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-governance-20260827/cqo",
+    "excluded_writes": [
+      "Canonical Portable",
+      "Live",
+      "Current",
+      "prior evolution roots",
+      "manifests",
+      "installed index",
+      "execution tiers",
+      "source review",
+      "permissions",
+      "Testing Stage artifacts"
+    ]
+  },
+  "primary_evidence": [
+    {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-governance-20260827/cto/inspection-evidence.json",
+      "sha256": "sha256:11d0ad2f451e64f60fbafdc75b18bb2c61da1cf1a7ec489d6904093379cb890e"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-governance-20260827/cto/CTO-REPORT.md",
+      "sha256": "sha256:2b86e88e473042778b5cf4310355f4b93c45d53629fa60234b8f733dca2d4903"
+    }
+  ],
+  "independent_findings": [
+    {
+      "id": "CQO-SRHW-001",
+      "result": "pass",
+      "severity": "release_blocker",
+      "class": "ownership_and_provenance",
+      "finding": "Provenance is a trusted local user-sponsored direct Skill transaction, but ownership is not free. R5 applied S2B-1-INDEX at 2026-08-27T23:58:58+0800, verification receipts continued through 2026-08-28T00:01:27+0800, no ownership-free or closeout artifact exists, and the recorded next action is S2B-2 rehash and a new single-slice plan.",
+      "evidence": {
+        "direct_request_sha256": "sha256:cca1c886b7b03cc1362d55575f7decb7df22fd270c0e03fb8d712af245ad13a6",
+        "overlap_review_sha256": "sha256:6b45c705749c12c639b8d8a2a0c1c16e15ce21ac6523d67f0b16ca130a0a712d",
+        "r5_apply_receipt_sha256": "sha256:33d119d882afec069fa5beabfb4215e9831242bce80e1f2f121777cfecb6f0bb",
+        "r5_apply_verification_sha256": "sha256:5205314553a4918c8428b2674ffdc922c257824fdcc9d286f0add328c9be650b",
+        "r5_post_verification_sha256": "sha256:9458309403a164c514f1b8b7fc9850474282fbbb4c7efc734c8b60cde443eb8d",
+        "next_action": "rehash S2B-2 target and candidate source, then create a new single-slice plan and request separate A1 approval"
+      }
+    },
+    {
+      "id": "CQO-SRHW-002",
+      "result": "pass",
+      "severity": "release_blocker",
+      "class": "portable_integrity_and_boundary",
+      "finding": "All four current Portable Skill files preserve the S2A receipt hashes and mode 0644. The PAISHU length-prefixed tree digest independently recomputes to sha256:e8f74f7301765b3ffe1129ace30485e80c3e3906ffae23df46c406f893ea852b. Live has no Skill target and retains the pre-transaction installed-index hash. Current predates this transaction, its ZIP checksum matches its sidecar, and the ZIP has no skill-runtime-health-workbench member.",
+      "portable_files": [
+        {
+          "path": "SKILL.md",
+          "mode": "0644",
+          "sha256": "sha256:3dd4d5f9fd100d8418bbab9607a1dfba306cc7f41a60088339ebb46f52eddcd1"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "mode": "0644",
+          "sha256": "sha256:94994fc724f2d36a650db352df2421a7f9cc5b0d76db343b62802faeb7baae92"
+        },
+        {
+          "path": "references/output-schema.json",
+          "mode": "0644",
+          "sha256": "sha256:028d7ab2513b8c47981e012f3f9536f74f176293c6921776acc30c2149f4a0c8"
+        },
+        {
+          "path": "scripts/diagnose.py",
+          "mode": "0644",
+          "sha256": "sha256:40335b566addccf00f1bb195298f6010e3d72242ef2295fe94bed4fc80e47a5a"
+        }
+      ],
+      "tree_digest": "sha256:e8f74f7301765b3ffe1129ace30485e80c3e3906ffae23df46c406f893ea852b",
+      "live": {
+        "skill_target_absent": true,
+        "installed_index_sha256": "sha256:7c36d6970564ea80e0a5e8724fd2bf81145d4efbf195e91a4ecf43b6cba49f29"
+      },
+      "current": {
+        "zip_mtime": "2026-08-26T10:57:41+0800",
+        "zip_sha256": "sha256:05d48e18309e06553c1f5ab25a455218d1e343ae27d1fa23107a8ac79ef051bf",
+        "sidecar_matches": true,
+        "skill_member_absent": true
+      }
+    },
+    {
+      "id": "CQO-SRHW-003",
+      "result": "pass",
+      "severity": "release_blocker",
+      "class": "accidental_generator_recovery",
+      "finding": "The affected derived files all have the common restoration mtime 2026-08-28T00:04:58+0800 and exactly match the listed pre-generator or pre-S2 hashes. The Skill files retain their earlier 23:02:30 mtimes and S2A hashes; Live remains absent and Current remains dated 2026-08-26. This validates the restored end state and the no-Skill/Live/Current boundary. The transient --help cause remains supported by the CTO observation record rather than an independent process trace, so ownership remains manual_check rather than being declared free.",
+      "restored_hashes": {
+        "installed-skills-portable.json": "sha256:ce83820347df98c6a61d8235bead808c876875062a75094d0c133da3330ef4fe",
+        "skill-sources.json": "sha256:56fd27aad9303f41b3c4adea4df060a16c730e430e17ec720da1b9c4fa297d08",
+        "skill-sources-manifest.md": "sha256:d9d4fc906a04428ba1da28afe838622c2c091f610c76e9b6c138a2d4d51d7f85",
+        "runtime-governance-manifest.json": "sha256:1bed23f815ae562617dbb2c11f3180c815f9aecef19e71b1a12e8a58ff2e2c83",
+        "skill-execution-tiers.json": "sha256:76c30f46cc0a38d111e3624981a7f89870e17691b21aee4bc7e7c9abe4d4382c",
+        "memories-manifest.md": "sha256:67680741ba3dc7975cf621a589e408c408ebef8d484fdb17e3392920951a818a"
+      }
+    },
+    {
+      "id": "CQO-SRHW-004",
+      "result": "pass",
+      "severity": "high",
+      "class": "retain_merge_reject",
+      "finding": "RETAIN is the correct asset judgment, with repair only inside the existing owner-controlled transaction after ownership resolution. The bounded 1-5 exact-target, mutation-free diagnostic and four-way activity evidence model are distinct from portfolio lifecycle governance, Claude/ECC bulk stocktake, external Skill discovery, ordinary app production readiness, and project-memory maintenance. Merge and reject are not supported; broad governance and governed-surface actions remain hard escalation boundaries.",
+      "asset_decision": "retain",
+      "merge_target": null,
+      "repair_owner": "existing CEO SKILL_FACTORY transaction owner"
+    },
+    {
+      "id": "CQO-SRHW-005",
+      "result": "pass",
+      "severity": "release_blocker",
+      "class": "frontmatter_and_trigger_contract",
+      "finding": "The current SKILL.md contains the unsupported top-level key route. The strict current validator reports exactly 1 invalid Skill of 337 and identifies only skill-runtime-health-workbench. The official quick validator source has the same allowed-key contract; direct execution was unavailable in this review environment because PyYAML is absent, so the independent strict-validator result is the executable evidence. The Skill's narrow description and body require explicit user intent for a bounded 1-5 target check. Current allow_implicit_invocation:true was separately evaluated in the prior transaction, but this CQO review grants no trigger expansion; the successor owner must reconcile semantic explicit-intent-only behavior with the final execution-tier record before any release decision.",
+      "strict_validator": {
+        "checked": 337,
+        "invalid": 1,
+        "only_invalid_skill": "skill-runtime-health-workbench",
+        "error": "Unexpected key(s) in SKILL.md frontmatter: route"
+      },
+      "semantic_trigger_requirement": "explicit user intent, 1-5 exact local Skill targets only",
+      "current_openai_policy": "allow_implicit_invocation:true",
+      "tier_reconciliation_required": true
+    },
+    {
+      "id": "CQO-SRHW-006",
+      "result": "pass",
+      "severity": "critical",
+      "class": "parent_symlink_governed_surface_bypass",
+      "finding": "Independent reproduction confirmed the bypass. The direct Portable target returns a critical GOVERNED_SURFACE finding. A temporary parent-directory symlink alias to the same Portable skills root returns zero findings, frontmatter pass, and the same SKILL.md hash, while preserving mutation_authority=false. The alias output also emits the irrelevant generic next_action to provide activity evidence or close the local check.",
+      "direct_result": {
+        "finding": "GOVERNED_SURFACE",
+        "severity": "critical",
+        "mutation_authority": false
+      },
+      "parent_symlink_alias_result": {
+        "finding_count": 0,
+        "skill_md_sha256": "sha256:3dd4d5f9fd100d8418bbab9607a1dfba306cc7f41a60088339ebb46f52eddcd1",
+        "health_status": "manual_check",
+        "next_action": "provide missing redacted activity evidence or close the local check",
+        "mutation_authority": false
+      }
+    },
+    {
+      "id": "CQO-SRHW-007",
+      "result": "pass",
+      "severity": "release_blocker",
+      "class": "catalog_consistency",
+      "finding": "Portable contains 337 Skill directories while the active execution-tier catalog contains 336 Skills and fails active-tier-set-does-not-match-portable-skills. The read-only source-review check computes 337 expected records against 336 stored records and fails record-count-mismatch and skill-name-set-mismatch. Restored installed/source manifests remain intentionally pre-S2 and omit the target.",
+      "portable_skill_count": 337,
+      "active_execution_tier_count": 336,
+      "source_review_expected_count": 337,
+      "source_review_stored_count": 336,
+      "source_review_json_sha256": "sha256:0fe592b3e9f2945071ef83cb865ecbff48048d96d13309e5a788f7f070833904",
+      "source_review_markdown_sha256": "sha256:aa267dfce805f36fd5298e36cf93d63c299505b6192a89435e0e96d7ff860026"
+    }
+  ],
+  "quality_gate": {
+    "evidence_only_blocker_disposition_correct": true,
+    "candidate_allowed": false,
+    "generator_repair_allowed": false,
+    "postimages_allowed": false,
+    "apply_plan_reviewed_or_approved": false,
+    "successor_plan_created": false,
+    "testing_stage_refreeze_allowed": false,
+    "release_or_live_current_decision_allowed": false,
+    "stop_reason": "active or ambiguous single-owner transaction plus unresolved release blockers"
+  },
+  "changed_artifacts": [
+    "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-governance-20260827/cqo/cqo-review.json",
+    "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-governance-20260827/cqo/CQO-REPORT.md"
+  ],
+  "invoked_skills": [],
+  "validation": {
+    "portable_file_hash_and_mode_recheck": "pass",
+    "tree_digest_recompute": "pass",
+    "r5_timeline_and_next_action_recheck": "pass",
+    "strict_frontmatter_audit": "fail as expected: 1/337 invalid",
+    "execution_tier_audit": "fail as expected: 336 active versus 337 Portable",
+    "source_review_check": "fail as expected: record-count and name-set mismatch",
+    "direct_governed_surface_test": "pass: blocked as GOVERNED_SURFACE",
+    "parent_symlink_adversarial_test": "fail as expected: bypass reproduced",
+    "live_boundary": "pass: target absent and index remains pre-transaction hash",
+    "current_boundary": "pass: pre-transaction mtime, checksum sidecar match, target absent from ZIP",
+    "official_quick_validate_execution": "manual_check: validator could not import PyYAML in available Python environments; strict project validator independently confirmed the same rejection"
+  },
+  "residual_risk": [
+    "Parent-symlink aliases can conceal Portable or Live governed targets until ancestor and resolved-path checks are repaired.",
+    "The trigger policy and execution-tier classification need an owner-controlled reconciliation; this review does not authorize implicit expansion or a tier choice.",
+    "Catalog, tier, runtime manifest, and source-review evidence are stale relative to the 337th Portable Skill.",
+    "The accidental --help transient cause is not independently process-traceable; only the exact restored end state and no-Skill/Live/Current boundary are independently verified.",
+    "No release, Live parity, fresh-session discovery, Current inclusion, or redistribution decision is safe from this state."
+  ],
+  "next_safe_action": "The existing CEO SKILL_FACTORY transaction owner must first establish single-writer ownership and freeze the current Portable Skill and exact restored derived hashes. Only then may that owner create a separately frozen successor repair transaction for frontmatter, ancestor/resolved-path safety, finding-aware next_action, semantic trigger/tier reconciliation, and deterministic 337-record regeneration. This CQO review creates no candidate, postimage, generator repair, plan, Testing Stage re-freeze, Live sync, Current rebuild, or release approval."
+}

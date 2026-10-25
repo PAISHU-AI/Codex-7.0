@@ -1,0 +1,38 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/generator-discovery-v1",
+  "transaction_id": "testing-stage-skill-upgrade-20260827-successor-v1-promotion-plan-v2",
+  "status": "blocked_before_shadow_generation",
+  "canonical_skill_count": 336,
+  "generators": [
+    {
+      "path": "scripts/generate_runtime_governance_manifests.py",
+      "sha256": "5e9e2ef05d065898eceecdcabee302c07d639b3b87b8c3706d57165c82851239",
+      "argv": ["python3", "-B", "scripts/generate_runtime_governance_manifests.py"],
+      "outputs_in_scope": ["installed-skills-portable.json", "skill-sources.json", "skill-sources-manifest.md"],
+      "deterministic_for_frozen_shadow": true
+    },
+    {
+      "path": "scripts/generate_skill_source_review.py",
+      "sha256": "60f209ec3c23205db690714c0e39f2315f1b3a51396a35ae6fce1052a0e3f632",
+      "argv": ["python3", "-B", "scripts/generate_skill_source_review.py"],
+      "outputs_in_scope": ["skill-source-review.json", "skill-source-review.md"],
+      "deterministic_for_frozen_shadow": false,
+      "blocker": "manifest_payload writes datetime.now().isoformat(timespec=seconds) without a fixed-time input or deterministic mode"
+    },
+    {
+      "path": "scripts/generate_skill_execution_tiers.py",
+      "sha256": "f4e1e77c134cd75d2ab7cc95f2eb5a6d303f4eea012b05ddc6ba59db97440cc9",
+      "argv": ["python3", "-B", "scripts/generate_skill_execution_tiers.py"],
+      "outputs_in_scope": ["skill-execution-tiers.json"],
+      "deterministic_for_frozen_shadow": true
+    }
+  ],
+  "missing_canonical_generator": {
+    "output": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+    "generator_found": false,
+    "blocker": "no current canonical script or argv reconstructs the installed index from the 336-skill Portable authority"
+  },
+  "mutation_authority": false,
+  "shadow_created": false,
+  "portable_mutation": false
+}

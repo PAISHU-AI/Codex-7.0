@@ -1,0 +1,64 @@
+{
+  "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+  "authorization": {
+    "authorization_digest": "558d40497abceaea1c7100db97d84f65cb017cd9f298c20e751d97877eaaf929",
+    "decision": "approved",
+    "plan_digest": "3cd5e6b2a461043825b5bd121a65606b21f418e7c788c10449e8e6ba6a038401",
+    "reason": "Exact P3 three-candidate Portable promotion approved by the user with rollback; no other authority is granted.",
+    "status": "approved"
+  },
+  "plan": {
+    "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+    "action_class": "A3",
+    "operation": "P3-promote-candidates-3",
+    "plan_digest": "3cd5e6b2a461043825b5bd121a65606b21f418e7c788c10449e8e6ba6a038401",
+    "queue_binding": {
+      "queue_id": "queue-355149c8b25ac560d4ba0780",
+      "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260821-232809-combined-remediate-successor.json",
+      "queue_revision": 104,
+      "queue_sha256": "c31fd8769af5289bb7fcb7c12c717cd3dfda0b962f339984c219006fb56ef33d",
+      "catalog_sha256": "8fe9a402be56eb229143df789612a794b925d797217092971f1c4b661ea232fe",
+      "queue_plan_digest": "3cd5e6b2a461043825b5bd121a65606b21f418e7c788c10449e8e6ba6a038401",
+      "queue_target_bindings_digest": "08f5fc0d56388918fbe9504d3605482584d90acdbeed92141171018c3febfe36",
+      "phase_slice_bindings_digest": "a8432017c12e03524d5440261779937c4662b61787dc9eebe91e701b32d3688e"
+    },
+    "scope": {
+      "portable_only": true,
+      "current": false,
+      "delete": false,
+      "install": false,
+      "live": false,
+      "memory": false,
+      "post_audit_generator": false,
+      "queue_mutation": false,
+      "remediation_apply": false,
+      "sync": false
+    },
+    "targets": [
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/MEMORY.md",
+        "pre_sha256": "7e4f97da8000046872976cff86a44449517584ce61d629916cc7fe49e8de90dc",
+        "pre_mode": 384,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/memory_summary.md",
+        "pre_sha256": "5c62cd94ea981af81716c75ecfdfeb6f5dd4c2193492413347550c6d71add05e",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/raw_memories.md",
+        "pre_sha256": "cee4ed625306c06e7fac41e542a30fac3416e66e2fe623349e137e90f4b047b3",
+        "pre_mode": 384,
+        "target_parent_directory": null
+      }
+    ],
+    "implementation": [
+      "Atomically replace exactly three Portable aggregate targets from the verified lossless candidate tree with rollback."
+    ],
+    "verification": [
+      "Verify candidate tree digest, privacy, unique coverage, post hashes, and rollback preimages."
+    ]
+  }
+}

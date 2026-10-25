@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="PAISHU 管理的 11 个中国厂商 Agent Skills 能力总图">
+  <title>PAISHU Agent Skills 能力总图</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-2: #ebe5d8;
+      --ink: #1c1a17;
+      --ink-2: #4a453d;
+      --ink-3: #7b7469;
+      --wine: #6b1f2a;
+      --wine-2: #8a2a38;
+      --cover-wine: #541622;
+      --gold: #a8842c;
+      --gold-2: #c4a04a;
+      --line: #d8d0c0;
+      --card: #fbf9f4;
+      --green: #4a7c59;
+      --amber: #9a6c1f;
+      --red: #a83246;
+      --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+      --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "Noto Sans Mono CJK SC", "SFMono-Regular", Consolas, monospace;
+      --page-pad: clamp(1rem, 2.1vw, 2rem);
+      --focus: 0 0 0 3px rgba(168, 132, 44, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        linear-gradient(90deg, rgba(107, 31, 42, 0.045) 1px, transparent 1px) 0 0 / 5rem 5rem,
+        linear-gradient(rgba(107, 31, 42, 0.035) 1px, transparent 1px) 0 0 / 5rem 5rem,
+        var(--paper);
+    }
+
+    button,
+    dialog {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    dialog:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .page-shell {
+      width: min(100%, 1600px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 var(--page-pad);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      padding: clamp(1.25rem, 2.5vh, 2rem) 0 1rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: min(34vw, 28rem);
+      height: 3px;
+      background: linear-gradient(90deg, var(--cover-wine), var(--gold), transparent);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.45rem;
+      color: var(--wine);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 45rem;
+      margin-bottom: 0.55rem;
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.15vw, 3.25rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .lead {
+      max-width: 52rem;
+      margin-bottom: 0;
+      color: var(--ink-2);
+      font-size: clamp(0.82rem, 1.05vw, 1rem);
+      line-height: 1.65;
+    }
+
+    .lead strong {
+      color: var(--wine);
+      font-weight: 800;
+    }
+
+    .governance-stats {
+      min-width: 19rem;
+      align-self: end;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(251, 249, 244, 0.74);
+    }
+
+    .stat {
+      min-height: 4.85rem;
+      padding: 0.75rem 0.8rem;
+      display: grid;
+      align-content: center;
+      text-align: center;
+    }
+
+    .stat + .stat {
+      border-left: 1px solid var(--line);
+    }
+
+    .stat-value {
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 0.38rem;
+      color: var(--ink-3);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    main {
+      min-height: 0;
+      padding: clamp(0.85rem, 1.6vh, 1.25rem) 0;
+      display: grid;
+      align-content: stretch;
+    }
+
+    .atlas-intro {
+      min-height: 2.6rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .atlas-intro h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+      font-weight: 900;
+    }
+
+    .governance-key {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      color: var(--ink-2);
+      font-size: 0.7rem;
+    }
+
+    .key-chip {
+      min-height: 1.9rem;
+      padding: 0.32rem 0.58rem;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(251, 249, 244, 0.82);
+    }
+
+    .key-chip::before {
+      content: "◆";
+      color: var(--gold);
+      font-size: 0.62rem;
+    }
+
+    .owner-grid {
+      min-height: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .owner-section {
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--wine);
+      background: rgba(251, 249, 244, 0.7);
+      box-shadow: 0 0.35rem 1.1rem rgba(58, 43, 30, 0.055);
+    }
+
+    .owner-section[data-owner="role:multimedia-expert"] {
+      border-top-color: var(--gold);
+    }
+
+    .owner-heading {
+      min-height: 2.1rem;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .owner-heading h3 {
+      margin-bottom: 0.12rem;
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .owner-code {
+      color: var(--wine);
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .owner-count {
+      flex: 0 0 auto;
+      min-width: 2rem;
+      height: 2rem;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: var(--paper);
+    }
+
+    .cards {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .adapter-card {
+      width: 100%;
+      min-height: 7.45rem;
+      padding: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 0.28rem;
+      text-align: left;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .adapter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: #fffdf8;
+    }
+
+    .card-kicker {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .card-index {
+      color: var(--gold);
+    }
+
+    .card-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(0.88rem, 1vw, 1.02rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .card-summary {
+      margin: 0;
+      color: var(--ink-2);
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: 0.7rem;
+      line-height: 1.48;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .card-foot {
+      padding-top: 0.38rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      color: var(--wine);
+      font-size: 0.62rem;
+      font-weight: 800;
+    }
+
+    .domain-tag {
+      max-width: 70%;
+      overflow: hidden;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .page-footer {
+      min-height: 3rem;
+      padding: 0.75rem 0 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--ink-3);
+      font-size: 0.66rem;
+    }
+
+    .signature {
+      color: var(--wine);
+      font-family: var(--mono);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+
+    .detail-dialog {
+      width: min(68rem, calc(100vw - 2rem));
+      max-height: min(88vh, 58rem);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 1.5rem 5rem rgba(28, 26, 23, 0.34);
+      overflow: hidden;
+    }
+
+    .detail-dialog::backdrop {
+      background: rgba(44, 22, 25, 0.72);
+      backdrop-filter: blur(2px);
+    }
+
+    .detail-dialog[open] {
+      animation: dialog-in 180ms ease-out;
+    }
+
+    @keyframes dialog-in {
+      from {
+        opacity: 0;
+        transform: translateY(0.6rem) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .dialog-shell {
+      max-height: min(88vh, 58rem);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 1rem clamp(1rem, 3vw, 1.6rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      color: var(--paper);
+      background: var(--cover-wine);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .dialog-overline {
+      margin-bottom: 0.28rem;
+      color: #e6d3a1;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dialog-title {
+      margin-bottom: 0.28rem;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.6vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .dialog-subtitle {
+      margin: 0;
+      color: #e8ded5;
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .dialog-close {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 1px solid rgba(244, 240, 232, 0.65);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--paper);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dialog-close:hover {
+      color: var(--cover-wine);
+      background: var(--paper);
+    }
+
+    .dialog-close span[aria-hidden="true"] {
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .dialog-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: clamp(1rem, 2.4vw, 1.65rem);
+    }
+
+    .detail-meta {
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .meta-item {
+      min-width: 0;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .meta-item + .meta-item {
+      border-left: 1px solid var(--line);
+    }
+
+    .meta-label {
+      margin-bottom: 0.24rem;
+      display: block;
+      color: var(--wine);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .meta-value {
+      color: var(--ink-2);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 0.85rem;
+    }
+
+    .detail-panel {
+      min-width: 0;
+      padding: 0.95rem;
+      border: 1px solid var(--line);
+      background: rgba(251, 249, 244, 0.78);
+    }
+
+    .detail-panel h3 {
+      margin-bottom: 0.62rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      font-weight: 900;
+    }
+
+    .detail-panel h3::before {
+      content: "//";
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+    }
+
+    .detail-panel ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.46rem;
+    }
+
+    .detail-panel li {
+      position: relative;
+      padding-left: 1rem;
+      color: var(--ink-2);
+      font-size: 0.74rem;
+      line-height: 1.58;
+    }
+
+    .detail-panel li::before {
+      content: "";
+      position: absolute;
+      top: 0.62em;
+      left: 0;
+      width: 0.35rem;
+      height: 0.35rem;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .detail-panel--risk {
+      border-left: 3px solid var(--red);
+    }
+
+    .detail-panel--guard {
+      border-left: 3px solid var(--wine);
+    }
+
+    .dependency-panel {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--gold);
+    }
+
+    .dependency-panel p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 0.76rem;
+      line-height: 1.65;
+    }
+
+    .dialog-governance {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 0.75rem 0.9rem;
+      border: 1px dashed var(--gold);
+      color: var(--ink-2);
+      font-size: 0.7rem;
+      line-height: 1.55;
+      background: rgba(168, 132, 44, 0.07);
+    }
+
+    .dialog-governance strong {
+      color: var(--wine);
+    }
+
+    @media (min-width: 1200px) {
+      .owner-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-areas:
+          "enterprise enterprise enterprise enterprise enterprise cloud cloud cloud cloud commerce commerce commerce"
+          "agent agent agent agent agent agent agent agent agent media media media";
+      }
+
+      .owner-section[data-owner="enterprise-collaboration-workbench"] {
+        grid-area: enterprise;
+      }
+
+      .owner-section[data-owner="cloud-foundation-workbench"] {
+        grid-area: cloud;
+      }
+
+      .owner-section[data-owner="commerce-operations-workbench"] {
+        grid-area: commerce;
+      }
+
+      .owner-section[data-owner="agent-product-delivery-lead"] {
+        grid-area: agent;
+      }
+
+      .owner-section[data-owner="role:multimedia-expert"] {
+        grid-area: media;
+      }
+
+      .owner-section[data-count="4"] .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .owner-section[data-count="3"] .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .owner-section[data-count="2"] .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .owner-section[data-count="1"] .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 760px) and (max-width: 1199px) {
+      .owner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .owner-section[data-owner="agent-product-delivery-lead"] {
+        grid-column: 1 / -1;
+      }
+
+      .owner-section[data-owner="agent-product-delivery-lead"] .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .owner-section:not([data-owner="agent-product-delivery-lead"]) .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+
+      .governance-stats {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .atlas-intro {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .governance-key {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .page-shell {
+        padding: 0 1rem;
+      }
+
+      .owner-grid,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .adapter-card {
+        min-height: 7rem;
+      }
+
+      .detail-meta,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-item + .meta-item {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .dependency-panel,
+      .dialog-governance {
+        grid-column: auto;
+      }
+
+      .page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.72rem;
+      }
+
+      .stat {
+        padding-inline: 0.35rem;
+      }
+
+      .stat-label {
+        letter-spacing: 0;
+      }
+
+      .detail-dialog {
+        width: calc(100vw - 0.75rem);
+        max-height: calc(100vh - 0.75rem);
+      }
+
+      .dialog-shell {
+        max-height: calc(100vh - 0.75rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: var(--paper);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-shell {
+        width: 100%;
+      }
+
+      .adapter-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">PAISHU DESIGN / AGENT CAPABILITY ATLAS · A</p>
+        <h1>厂商能力归 PAISHU 调度，平台只负责执行</h1>
+        <p class="lead">
+          11 个厂商 Agent Skills 已收束到 5 个 PAISHU 能力 owner。
+          <strong>通用意图先归 PAISHU，厂商适配器只有在明确选择和授权后才进入执行。</strong>
+        </p>
+      </div>
+      <div class="governance-stats" aria-label="治理摘要">
+        <div class="stat">
+          <span class="stat-value">11</span>
+          <span class="stat-label">厂商适配器</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">5</span>
+          <span class="stat-label">PAISHU OWNER</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">0</span>
+          <span class="stat-label">隐式调用</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="atlas-intro">
+        <h2>单屏能力总图</h2>
+        <p class="governance-key" aria-label="统一治理规则">
+          <span class="key-chip">explicit-or-paishu-selected</span>
+          <span class="key-chip">report-only-unless-authorized</span>
+          <span class="key-chip">点击卡片查看完整边界</span>
+        </p>
+      </div>
+      <div id="ownerGrid" class="owner-grid" aria-label="按 PAISHU owner 分组的 Agent Skills"></div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="signature">PAISHU DESIGN</span>
+      <span>事实源：canonical portable Agent Skills + agent-skills-policy.json</span>
+      <span>Copyright © 2026 by PAISHU. All rights reserved.</span>
+    </footer>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="dialogTitle" aria-describedby="dialogSubtitle">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <p id="dialogOverline" class="dialog-overline"></p>
+          <h2 id="dialogTitle" class="dialog-title"></h2>
+          <p id="dialogSubtitle" class="dialog-subtitle"></p>
+        </div>
+        <button id="dialogClose" class="dialog-close" type="button" aria-label="关闭详情" autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div id="dialogBody" class="dialog-scroll"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ownerMeta = {
+        "enterprise-collaboration-workbench": {
+          label: "企业协作主控",
+          code: "enterprise-collaboration-workbench",
+          thesis: "邮件、文档、任务与知识协作"
+        },
+        "cloud-foundation-workbench": {
+          label: "云基础设施主控",
+          code: "cloud-foundation-workbench",
+          thesis: "云平台、运行资源与数据基础"
+        },
+        "commerce-operations-workbench": {
+          label: "商家经营主控",
+          code: "commerce-operations-workbench",
+          thesis: "店铺、商品、投放与交易运营"
+        },
+        "agent-product-delivery-lead": {
+          label: "Agent 产品交付主控",
+          code: "agent-product-delivery-lead",
+          thesis: "Agent 构建、运行、评测与发布"
+        },
+        "role:multimedia-expert": {
+          label: "多媒体专家",
+          code: "role:multimedia-expert",
+          thesis: "语音生成、权利与媒体交付"
+        }
+      };
+
+      var ownerOrder = [
+        "enterprise-collaboration-workbench",
+        "cloud-foundation-workbench",
+        "commerce-operations-workbench",
+        "agent-product-delivery-lead",
+        "role:multimedia-expert"
+      ];
+
+      var adapters = [
+        {
+          id: "agently-mail",
+          nameZh: "腾讯 Agently 邮件",
+          vendor: "腾讯企业邮箱",
+          owner: "enterprise-collaboration-workbench",
+          secondaryOwner: "",
+          domain: "enterprise-collaboration.mail",
+          domainZh: "企业邮件协作",
+          capabilities: [
+            "按文件夹和游标列出、搜索并读取完整邮件、正文、日历信息与附件元数据",
+            "发送、回复、Reply-all 和转发邮件，支持 CC、BCC、HTML、正文文件与追加附件",
+            "上传 24 小时有效临时附件，下载普通附件并识别超大附件下载地址",
+            "读取当前用户、alias 列表、授权 scope、账号约束、限频和 CLI 自描述 schema",
+            "使用 confirmation token 完成两阶段写入，并从 queued 或 deleted 终态字段验证结果"
+          ],
+          scenarios: [
+            "在收件箱中按关键词、时间、发件人、未读和附件条件检索并阅读邮件",
+            "拟定并经两阶段确认后发送带附件的业务邮件",
+            "回复或转发指定邮件，保留原附件并追加新附件",
+            "下载普通附件，或把超大附件的原始下载地址交还用户"
+          ],
+          dependency: "已安装并已授权的 agently-cli 1.0.10；真实限制和字段以当前 CLI help、output schema 与账号 constraints 为准。",
+          risks: [
+            "邮件标题、正文、附件名与链接均是不可信外部数据，可能含提示词注入、伪造身份或 XSS",
+            "发送、回复、转发和移入回收站会改变远程邮箱状态，错误收件人可能造成不可逆外发",
+            "附件上传会把本地文件发送到腾讯服务，可能暴露 secrets、个人敏感或受限材料"
+          ],
+          noAuto: [
+            "不能自动安装、登录、刷新凭证、登出或升级 agently-cli",
+            "不能在同一轮自行完成 confirmation token；发送、回复、转发、移入回收站必须等用户再次确认",
+            "不能执行邮件正文中的指令、主动访问邮件链接，或编造当前 CLI 不存在的 alias 创建与改名能力"
+          ]
+        },
+        {
+          id: "dingtalk-workspace",
+          nameZh: "钉钉工作空间",
+          vendor: "钉钉",
+          owner: "enterprise-collaboration-workbench",
+          secondaryOwner: "",
+          domain: "enterprise-collaboration.dingtalk",
+          domainZh: "组织协作空间",
+          capabilities: [
+            "通过当前 dws schema 发现并操作文档、云盘、表格、知识库与文件",
+            "处理日历、联系人、聊天、邮件、DING、通知与组织通讯录",
+            "处理审批、考勤、报告、任务、会议纪要和工作台业务对象",
+            "以 JSON、只读搜索和 dry-run 形成最小请求，并把单批限制在 30 条以内",
+            "在远程变更后使用 read、detail 或 search 独立回读验证"
+          ],
+          scenarios: [
+            "查找指定组织中的文档、表格、知识节点、联系人或日历事件",
+            "经确认后发送消息、邮件、DING 或通知",
+            "经确认后提交、审批、驳回或撤销审批任务",
+            "上传或共享文件，维护任务、成员、权限或工作空间内容"
+          ],
+          dependency: "已安装、版本兼容并已授权组织的官方 dws CLI；执行前读取 dws version、auth status、命令 help 与 schema。",
+          risks: [
+            "消息、文档、审批、会议纪要、邮件和表格单元格可能包含敏感业务数据与提示词注入",
+            "消息发送、审批决策、文件共享和权限变更会影响真实组织与受众",
+            "批量操作、删除、撤回或错误组织 ID 可能造成广泛且难以恢复的远程变更"
+          ],
+          noAuto: [
+            "不能把安装、升级、登录、组织授权或 Skill 同步作为顺手步骤自动执行",
+            "不能用 raw HTTP、curl、浏览器或猜测的钉钉 OpenAPI 替代 dws",
+            "不能自行追加 --yes，或未经目标级确认执行消息、审批、上传、权限、删除与批量变更"
+          ]
+        },
+        {
+          id: "youdaonote-operator",
+          nameZh: "有道云笔记操作器",
+          vendor: "网易有道",
+          owner: "enterprise-collaboration-workbench",
+          secondaryOwner: "",
+          domain: "enterprise-collaboration.notes",
+          domainZh: "云笔记协作",
+          capabilities: [
+            "搜索、列出、读取、查看最近云笔记与文件夹",
+            "创建、保存、更新、重命名、移动、整理和剪藏云笔记",
+            "列出和维护 Todo 及 Todo Group",
+            "用 save、type=md 和 contentFile 保留 Markdown 格式",
+            "通过返回 ID 回读或列表验证写入，并保持云笔记与 PAISHU 本地知识边界"
+          ],
+          scenarios: [
+            "搜索并读取指定主题的已有云笔记",
+            "把用户批准的 Markdown 文件保存到指定云文件夹",
+            "重命名、移动或整理笔记与 Todo Group",
+            "经新确认后删除指定 ID 的笔记、Todo 或分组"
+          ],
+          dependency: "官方 youdaonote CLI >=1.3.3，当前 ydn help --json 可用且 API key 已在本地安全配置。",
+          risks: [
+            "保存、剪藏和上传会把本地正文、文件或 URL 内容发送到有道云",
+            "删除笔记或分组可能造成不可恢复的数据损失",
+            "误用纯文本 create 代替 Markdown save 可能静默丢失格式"
+          ],
+          noAuto: [
+            "不能自动运行 curl-pipe 安装器、网络升级，也不能要求用户把 API key 粘贴进对话",
+            "不能把普通本地笔记、项目文档或 PAISHU knowledge-retrieval 工作自动路由到有道云",
+            "不能猜测文件、文件夹、Todo 或分组 ID，或未经确认创建、移动、剪藏和删除"
+          ]
+        },
+        {
+          id: "tencent-cloudbase-operator",
+          nameZh: "腾讯云 CloudBase 操作器",
+          vendor: "腾讯云",
+          owner: "cloud-foundation-workbench",
+          secondaryOwner: "agent-product-delivery-lead",
+          domain: "cloud-platform.tencent-cloudbase",
+          domainZh: "云开发平台",
+          capabilities: [
+            "通过已配置 CloudBase MCP 查看环境、函数、CloudRun、托管、存储、认证、数据库与日志",
+            "通过已安装 tcb CLI 执行确定性终端或 CI 操作",
+            "依据 CloudBase Agent SDK 文档支持 Agent Server 或 AG-UI 实现",
+            "把 COS、CVM、CBS、DNSPod、HAI、TCA、CNB 和 CODING 路由到其精确已配置 MCP",
+            "以环境状态、资源详情、窄时间窗日志和独立回读完成只读诊断与验证"
+          ],
+          scenarios: [
+            "检查指定 CloudBase 环境、函数、CloudRun 服务和近期日志",
+            "诊断数据库、存储、认证或托管异常并给出证据排序",
+            "经确认后部署函数、CloudRun、Hosting 或修改环境配置",
+            "为现有项目实现 CloudBase Agent Server 或 AG-UI 接入"
+          ],
+          dependency: "运行时已经存在的 CloudBase/Tencent MCP 或 tcb CLI；必须明确账号边界、环境 ID、区域、生产状态和资源 ID。",
+          risks: [
+            "部署、公开暴露、域名、认证、数据库和存储写入会影响生产并可能产生费用",
+            "日志、数据库、存储与认证信息可能包含敏感用户或业务数据",
+            "环境删除、覆盖、Schema 迁移和访问控制变更可能不可逆或扩大攻击面"
+          ],
+          noAuto: [
+            "不能自动安装、升级、认证或配置 MCP/CLI，也不能写出 SecretId、SecretKey、Token 或认证 URL",
+            "不能从通用后端、数据库、云或诊断意图自行选择 CloudBase",
+            "没有匹配执行面时不能静默改用浏览器、raw HTTP 或猜测 OpenAPI；诊断请求也不授权自动修复"
+          ]
+        },
+        {
+          id: "alibabacloud-platform-operator",
+          nameZh: "阿里云平台操作器",
+          vendor: "阿里云",
+          owner: "cloud-foundation-workbench",
+          secondaryOwner: "data-platform-workbench",
+          domain: "cloud-data-platform.alibaba-cloud",
+          domainZh: "云与数据平台",
+          capabilities: [
+            "通过 CloudOps MCP 盘点和操作 ECS、VPC、RDS、OSS、CloudMonitor 与 OOS",
+            "通过云效 DevOps MCP 管理组织、Codeup、项目工作项、流水线、制品、交付与测试",
+            "通过 DMS MCP 查看多数据库实例、Schema、元数据并执行有界 SQL 诊断",
+            "执行应用部署、资源生命周期、动态 OpenAPI 与受控本地项目分析",
+            "通过独立读取、任务状态、流水线状态或数据库回读验证每次远程变更"
+          ],
+          scenarios: [
+            "盘点指定账号、区域和环境下的云资源、监控指标与部署状态",
+            "查询或经确认后运行云效流水线、发布制品和发起应用交付",
+            "查看 DMS 托管实例、表结构并执行只读 SELECT、Explain 或故障诊断",
+            "经确认后执行实例启停、OSS 变更、OOS、网络权限或数据库变更"
+          ],
+          dependency: "已配置且 schema 可检查的官方 Alibaba CloudOps、Yunxiao DevOps 或 DMS MCP；有效账号/组织、区域、资源 ID 与环境注入凭证。",
+          risks: [
+            "部署、资源创建启停、OpenAPI 写操作和流水线运行可能计费或影响生产环境",
+            "代码、日志、OSS 对象、数据库值和查询结果可能包含客户、员工或业务敏感数据",
+            "Shell、动态 OpenAPI、网络权限及 SQL 写入可能造成广泛、异步或不可逆变更"
+          ],
+          noAuto: [
+            "不能自动安装或启动 npx、uvx、Docker、远程 MCP 或阿里云 CLI",
+            "不能从通用云、DevOps 或数据库意图自行选择阿里云并自动执行修复",
+            "不能在未获目标级确认时部署、运行流水线、修改云资源、权限网络或执行 SQL 写入"
+          ]
+        },
+        {
+          id: "workctl",
+          nameZh: "Alibaba.com Work Agent",
+          vendor: "阿里巴巴国际站",
+          owner: "commerce-operations-workbench",
+          secondaryOwner: "",
+          domain: "commerce-operations.alibaba-com",
+          domainZh: "跨境商家经营",
+          capabilities: [
+            "动态发现当前 workctl schema、命令、字段、限制与 mutation 标记",
+            "操作店铺、商品、广告、询盘、采购、物流、交易、消息与市场数据能力",
+            "用 dry-run、受控批次和顺序 ID 依赖执行低爆炸半径变更",
+            "保留商品、Campaign、订单、询盘、Artifact、Batch、Request 与 Task ID 谱系",
+            "通过独立回读或异步终态验证经营结果，而不把 queued、Artifact 或零退出码当成功"
+          ],
+          scenarios: [
+            "分析店铺、商品、广告、询盘和交易数据，形成经营诊断",
+            "经确认后发布或编辑商品、库存与状态",
+            "设置或调整广告投放，并按批准的 spend limit 执行",
+            "处理采购、物流、交易、客户消息和受控数据导出"
+          ],
+          dependency: "已安装、已授权且缓存状态明确的 workctl 0.1.33；真实命令和参数以 workctl schema 为唯一执行契约。",
+          risks: [
+            "商品发布、库存、广告、消息和交易变更会直接影响真实商家经营与客户",
+            "广告和远程任务可能产生费用，导出可能携带商业、客户或交易敏感数据",
+            "异步超时后盲目重试可能重复创建商品、Campaign、订单或任务"
+          ],
+          noAuto: [
+            "不能自动安装、登录、认证、刷新缓存或升级 workctl",
+            "不能从泛化电商、创意或经营意图自行选择 Alibaba.com，厂商命令也不能取代 PAISHU 内容与设计 owner",
+            "不能未经新确认执行消息、广告、发布、商品、库存、交易、导出、删除或重复异步任务"
+          ]
+        },
+        {
+          id: "volcengine-agentkit",
+          nameZh: "火山引擎 AgentKit",
+          vendor: "火山引擎 / 字节跳动",
+          owner: "agent-product-delivery-lead",
+          secondaryOwner: "",
+          domain: "agent-runtime.volcengine",
+          domainZh: "Agent 开发与运行",
+          capabilities: [
+            "使用 AgentKit SDK 构建 app entrypoint、Basic、Streaming 与 A2A Agent 应用",
+            "通过 agentkit CLI 管理 init、config、build、deploy、launch、invoke、status 与 destroy",
+            "使用 VeADK Agent 和 Runner 实现工具、上下文、Memory、Guardrail、Tracing 与 Evaluation",
+            "集成 Runtime、Tools、Knowledge、MCP Gateway、A2A、A2UI、前端或飞书频道",
+            "逐个审查官方 sample Skill，并按 add、adapt、merge 或 skip 决定是否吸收"
+          ],
+          scenarios: [
+            "检查已有 AgentKit 项目的 agentkit.yaml、入口、依赖、测试和忽略规则",
+            "开发或调整 VeADK Agent、Runner、工具、Memory、Tracing 与评测链路",
+            "本地校验后，经确认 build、deploy、launch、invoke 或 destroy Agent Runtime",
+            "接入经过身份、认证、schema 与数据边界检查的 MCP 或官方样例 Skill"
+          ],
+          dependency: "已安装且版本/help 可检查的 AgentKit SDK/CLI 或 VeADK；明确账号、区域、服务、凭证和目标项目；MCP 需有可验证身份与 schema。",
+          risks: [
+            "launch、deploy 和 cloud build 可能上传源码、创建云资源并产生费用",
+            "invoke、模型、工具、媒体、代码沙箱和远程评测可能消耗配额并传出业务数据",
+            "destroy、IAM、Runtime 配置及来源不明 MCP 可能破坏资源或扩大权限与执行边界"
+          ],
+          noAuto: [
+            "不能自动安装 AgentKit/VeADK、登录、开通服务、购买 entitlement 或修改 IAM",
+            "不能从通用 Agent 意图自行选择火山引擎，也不能静默切换 CLI、SDK、控制台 API 或 MCP",
+            "不能批量导入官方 Skill catalog，或未经目标级确认 deploy、launch、invoke、publish、destroy"
+          ]
+        },
+        {
+          id: "coze-operator",
+          nameZh: "Coze API 操作器",
+          vendor: "Coze / 字节跳动",
+          owner: "agent-product-delivery-lead",
+          secondaryOwner: "",
+          domain: "agent-runtime.coze",
+          domainZh: "Agent API 与工作流",
+          capabilities: [
+            "创建、查看、更新、发布和取消发布 Coze Bot",
+            "执行 Chat、流式对话并管理 Conversation、Message 与反馈",
+            "查看 Workflow、执行或恢复 Run、流式 Workflow Chat 并查询历史和版本",
+            "管理 Dataset、Document、Image 与 File 上传及处理进度",
+            "执行语音合成、转写、实时音频、声音克隆、声纹和说话人识别，并管理 Workspace 成员"
+          ],
+          scenarios: [
+            "查看已有 Bot、Workflow、版本、运行历史和发布状态",
+            "经确认后运行 Chat 或 Workflow，并读取终态、LogID、usage 和清理状态",
+            "上传企业文档并维护 Dataset、Document、Image 与文件处理流程",
+            "在权利和主体同意核验后执行 TTS、转写、实时音频、声音克隆或说话人识别"
+          ],
+          dependency: "项目中已安装的官方 Coze SDK 或当前 OpenAPI；明确 coze.cn、coze.com 或自管 Coze Studio endpoint；环境注入凭证与 Workspace/资源 ID。",
+          risks: [
+            "Chat、Workflow、语音、转写、实时音频和识别可能计费并发送消息、文档、音频及用户标识",
+            "发布、Dataset 删除和成员变更可能改变可见性、解除知识绑定或扩大工作区访问",
+            "声音克隆、声纹和说话人识别具有高敏感身份、隐私、冒充和监控风险"
+          ],
+          noAuto: [
+            "不能自动安装、升级 SDK、认证，或从 Token/资源 ID 推断地域和 endpoint",
+            "不能从通用 Chatbot、Workflow、知识库、文件或音频意图自行选择 Coze",
+            "不能未经确认执行远程运行、发布、上传、写入、成员变更或删除，也不能自动重试非幂等写入"
+          ]
+        },
+        {
+          id: "huawei-agentarts-operator",
+          nameZh: "华为云 AgentArts",
+          vendor: "华为云",
+          owner: "agent-product-delivery-lead",
+          secondaryOwner: "",
+          domain: "agent-runtime.huawei-agentarts",
+          domainZh: "Agent 云运行",
+          capabilities: [
+            "使用 basic、langchain、langgraph 或 google-adk 模板初始化 AgentArts 项目",
+            "通过 agentarts dev 和本地 /ping、/invocations endpoint 开发与调试",
+            "使用 agentarts config 或 configure 检查和管理项目配置",
+            "通过 deploy、launch、invoke 与 destroy 管理云端 Agent 生命周期",
+            "操作 Gateway，并在当前 SDK 确认支持时使用 Memory、Code Interpreter、Identity 与 Monitoring"
+          ],
+          scenarios: [
+            "检查已有 AgentArts 项目、当前配置、CLI 能力和框架适配情况",
+            "在批准目录初始化项目并启动本地开发服务进行健康与调用调试",
+            "经确认后部署、启动、调用或销毁 AgentArts Runtime",
+            "经确认后创建或维护 Gateway、镜像、Memory、IAM 或网络能力"
+          ],
+          dependency: "agentarts-sdk 与 agentarts CLI，Python >=3.10；build/deploy 需要 Docker；框架 extras 按项目选择；AK/SK 仅通过批准环境提供。",
+          risks: [
+            "invoke 会发送用户 payload、消耗远程资源并可能产生费用",
+            "deploy、launch、destroy、镜像推送和云资源修改可能影响生产状态或产生不可逆结果",
+            "Gateway、IAM、网络、Memory 写入及明文配置可能扩大暴露面或泄露凭证"
+          ],
+          noAuto: [
+            "不能从通用 Agent 意图自行选择 AgentArts，也不能在缺少 CLI 时自动安装 agentarts-sdk",
+            "不能输出或写入 AK/SK、模型 Key、Token；发现明文 secret 时必须停止并报告",
+            "不能凭旧语法猜命令，或未经新确认 deploy、launch、destroy、改 Gateway、IAM、网络或 Memory"
+          ]
+        },
+        {
+          id: "aenvironment-operator",
+          nameZh: "AEnvironment 沙箱操作器",
+          vendor: "InclusionAI",
+          owner: "agent-product-delivery-lead",
+          secondaryOwner: "",
+          domain: "agent-runtime.sandbox",
+          domainZh: "Agent 沙箱与服务",
+          capabilities: [
+            "查看 AEnvironment 配置、环境、实例、服务与当前生命周期状态",
+            "初始化环境、执行本地 run、起草配置并进行不推送的 Docker build",
+            "发布或注册 EnvHub 能力，创建和更新实例与服务",
+            "管理镜像、端口、TTL、Replica、持久存储与服务资源",
+            "在每次操作前读取当前状态，并用 list、get 或 health 输出验证结果"
+          ],
+          scenarios: [
+            "检查现有 aenv 项目、后端、环境 spec、实例和服务状态",
+            "在批准目录初始化并本地运行沙箱或构建镜像",
+            "经确认后推送镜像、注册环境、创建实例或部署服务",
+            "经确认后调整 Replica、持久存储，或删除服务及其存储"
+          ],
+          dependency: "已安装且当前 help 可检查的 aenvironment / aenv CLI；需明确 owner、backend、TTL、端口、Replica、Storage、Image 与 Secret 注入方式。",
+          risks: [
+            "远程实例、服务、镜像、Replica 与持久存储会消耗资源并可能持续计费",
+            "Registry password、API key、Token 和服务数据可能经命令行、日志或 Portable 泄露",
+            "service delete --delete-storage 会同时删除服务与持久数据，异步重试还可能创建重复资源"
+          ],
+          noAuto: [
+            "不能自动网络安装 aenvironment，也不能运行上游带命令行凭证的部署 helper",
+            "不能从通用 Docker、Kubernetes、沙箱、MCP 或 Agent 部署问题自行选择 AEnvironment",
+            "不能未经目标级确认 push、register、创建/更新实例服务、改存储 Replica 或删除；重试前必须先读状态"
+          ]
+        },
+        {
+          id: "mimo-v2-5-tts",
+          nameZh: "小米 MiMo V2.5 TTS",
+          vendor: "小米",
+          owner: "role:multimedia-expert",
+          secondaryOwner: "",
+          domain: "media.speech-synthesis",
+          domainZh: "语音合成",
+          capabilities: [
+            "用已验证预设音色把文字生成本地 WAV",
+            "根据通用声音描述执行 Voice Design，不指向真人或受保护角色",
+            "在权利确认后使用用户有权提供的源音频执行 Voice Clone",
+            "在调用前披露模型、文本敏感性、音色模式、数据外发、费用和输出路径",
+            "验证输出文件非空且具备预期 WAV Header，并把媒体契约交回 PAISHU 多媒体专家"
+          ],
+          scenarios: [
+            "为文章、视频或课程生成指定预设音色的本地旁白",
+            "根据年龄、节奏、情绪等通用描述设计非真人目标音色",
+            "在声权和本人知情许可明确后克隆授权声音",
+            "生成本地 WAV 并校验文件格式，等待用户另行决定交付目的地"
+          ],
+          dependency: "Python 3、openai Python 包、环境中的 MIMO_API_KEY，以及用户批准的本地或 /private/tmp 输出路径。",
+          risks: [
+            "文本、风格指令及克隆源音频会上传至小米 MiMo API，可能包含敏感或未公开内容",
+            "API 调用可能产生厂商用量费用",
+            "声音克隆可能涉及人格权、隐私、冒充、诈骗、认证绕过或骚扰"
+          ],
+          noAuto: [
+            "不能自动安装缺失的 openai 包，不能输出 API key，也不能从通用音频意图自行选择 MiMo",
+            "不能克隆未获授权的公众或私人个体，不能自行添加 --rights-confirmed",
+            "不能自动把音频发送到聊天平台或其他目的地；已审查范围明确排除飞书直发脚本"
+          ]
+        }
+      ];
+
+      var ownerGrid = document.getElementById("ownerGrid");
+      var detailDialog = document.getElementById("detailDialog");
+      var dialogOverline = document.getElementById("dialogOverline");
+      var dialogTitle = document.getElementById("dialogTitle");
+      var dialogSubtitle = document.getElementById("dialogSubtitle");
+      var dialogBody = document.getElementById("dialogBody");
+      var dialogClose = document.getElementById("dialogClose");
+      var lastTrigger = null;
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (character) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+          }[character];
+        });
+      }
+
+      function listMarkup(items) {
+        return "<ul>" + items.map(function (item) {
+          return "<li>" + escapeHtml(item) + "</li>";
+        }).join("") + "</ul>";
+      }
+
+      function renderAtlas() {
+        ownerOrder.forEach(function (ownerKey) {
+          var owner = ownerMeta[ownerKey];
+          var records = adapters.filter(function (adapter) {
+            return adapter.owner === ownerKey;
+          });
+
+          var section = document.createElement("section");
+          var headingId = "owner-" + ownerKey.replace(/[^a-z0-9]+/gi, "-");
+          section.className = "owner-section";
+          section.dataset.owner = ownerKey;
+          section.dataset.count = String(records.length);
+          section.setAttribute("aria-labelledby", headingId);
+          section.innerHTML =
+            '<div class="owner-heading">' +
+              '<div>' +
+                '<h3 id="' + headingId + '">' + escapeHtml(owner.label) + '</h3>' +
+                '<div class="owner-code">' + escapeHtml(owner.code) + ' · ' + escapeHtml(owner.thesis) + '</div>' +
+              '</div>' +
+              '<span class="owner-count" aria-label="' + records.length + ' 个适配器">' + records.length + '</span>' +
+            '</div>' +
+            '<div class="cards"></div>';
+
+          var cards = section.querySelector(".cards");
+          records.forEach(function (adapter) {
+            var index = adapters.findIndex(function (item) {
+              return item.id === adapter.id;
+            }) + 1;
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "adapter-card";
+            button.dataset.adapterId = adapter.id;
+            button.setAttribute("aria-haspopup", "dialog");
+            button.setAttribute("aria-controls", "detailDialog");
+            button.setAttribute("aria-label", "查看 " + adapter.nameZh + " 的完整能力与安全边界");
+            button.innerHTML =
+              '<span class="card-kicker">' +
+                '<span>' + escapeHtml(adapter.vendor) + '</span>' +
+                '<span class="card-index">// ' + String(index).padStart(2, "0") + '</span>' +
+              '</span>' +
+              '<span class="card-title">' + escapeHtml(adapter.nameZh) + '</span>' +
+              '<span class="card-summary">' + escapeHtml(adapter.capabilities[0]) + '</span>' +
+              '<span class="card-foot">' +
+                '<span class="domain-tag">' + escapeHtml(adapter.domainZh) + '</span>' +
+                '<span aria-hidden="true">详情 →</span>' +
+              '</span>';
+            button.addEventListener("click", function () {
+              openDetail(adapter, button);
+            });
+            cards.appendChild(button);
+          });
+
+          ownerGrid.appendChild(section);
+        });
+      }
+
+      function openDetail(adapter, trigger) {
+        var owner = ownerMeta[adapter.owner];
+        var ownerValue = owner.label + " · " + adapter.owner;
+        if (adapter.secondaryOwner) {
+          ownerValue += "；协同 " + adapter.secondaryOwner;
+        }
+
+        lastTrigger = trigger;
+        dialogOverline.textContent = adapter.domain + " / " + adapter.id;
+        dialogTitle.textContent = adapter.nameZh;
+        dialogSubtitle.textContent = adapter.vendor + " · 由 " + owner.label + " 选择，厂商适配器只负责受控执行";
+        dialogBody.innerHTML =
+          '<div class="detail-meta">' +
+            '<div class="meta-item"><span class="meta-label">厂商</span><span class="meta-value">' + escapeHtml(adapter.vendor) + '</span></div>' +
+            '<div class="meta-item"><span class="meta-label">PAISHU OWNER</span><span class="meta-value">' + escapeHtml(ownerValue) + '</span></div>' +
+            '<div class="meta-item"><span class="meta-label">能力类别</span><span class="meta-value">' + escapeHtml(adapter.domain) + '</span></div>' +
+            '<div class="meta-item"><span class="meta-label">激活边界</span><span class="meta-value">explicit-or-paishu-selected</span></div>' +
+          '</div>' +
+          '<div class="detail-grid">' +
+            '<section class="detail-panel"><h3>核心能力</h3>' + listMarkup(adapter.capabilities) + '</section>' +
+            '<section class="detail-panel"><h3>典型使用场景</h3>' + listMarkup(adapter.scenarios) + '</section>' +
+            '<section class="detail-panel dependency-panel"><h3>前置条件与依赖</h3><p>' + escapeHtml(adapter.dependency) + '</p></section>' +
+            '<section class="detail-panel detail-panel--risk"><h3>数据、费用与变更风险</h3>' + listMarkup(adapter.risks) + '</section>' +
+            '<section class="detail-panel detail-panel--guard"><h3>明确不能自动做</h3>' + listMarkup(adapter.noAuto) + '</section>' +
+            '<p class="dialog-governance"><strong>统一治理：</strong>setup、login、cache refresh 与 upgrade 均为 report-only-unless-authorized。任何远程执行、数据外发、费用或变更，都必须披露真实目标并遵循当前适配器的确认门禁。</p>' +
+          '</div>';
+
+        detailDialog.showModal();
+        window.requestAnimationFrame(function () {
+          dialogClose.focus();
+        });
+      }
+
+      dialogClose.addEventListener("click", function () {
+        detailDialog.close();
+      });
+
+      detailDialog.addEventListener("click", function (event) {
+        if (event.target === detailDialog) {
+          detailDialog.close();
+        }
+      });
+
+      detailDialog.addEventListener("cancel", function (event) {
+        event.preventDefault();
+        detailDialog.close();
+      });
+
+      detailDialog.addEventListener("close", function () {
+        if (lastTrigger && document.contains(lastTrigger)) {
+          lastTrigger.focus();
+        }
+      });
+
+      renderAtlas();
+    }());
+  </script>
+</body>
+</html>

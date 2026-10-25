@@ -1,0 +1,82 @@
+{
+  "schema_version": "paishu-testing-stage-skill-upgrade/freeze-manifest-v2",
+  "transaction_id": "testing-stage-skill-upgrade-20260827-successor-v1",
+  "run_id": "testing-stage-successor-v1-20260827",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "SKILL_FACTORY",
+  "scope": "SKILL_EVOLUTION",
+  "qualification_path": "user-authorized-successor-repair",
+  "phase": "PLAN",
+  "frozen_before_candidate_mutation": true,
+  "prior_transaction": {
+    "disposition": "terminal-read-only",
+    "closeout_sha256": "4f0a592349042924d09abb7fff334189f43d0f9349f2eee3a1a2c2ea612cc8a5",
+    "authorization_inherited": false,
+    "review_identity_inherited": false,
+    "rejected_round_count_inherited": false,
+    "mutable_state_inherited": false
+  },
+  "canonical_source_preimages": {
+    "portable-runtime/.codex/skills/09-testing": {
+      "file_count": 1,
+      "tree_sha256": "1e57779f99d1b81418e0e9e0f999788e5736a29f04eda6eb05e526a77e94ee0e",
+      "SKILL.md_sha256": "1a7074a8f164eae3759a9844c789ea41d17fa06f3d91e26be4d32177d3e39b3d"
+    },
+    "portable-runtime/.codex/skills/40-qa-pro": {
+      "file_count": 1,
+      "tree_sha256": "8233704576d0b1a95e035971552973f5ff173b4dd4c9dea7cbb476b8bd7cde58",
+      "SKILL.md_sha256": "7c82378ea484eefe3da0814ac5fcf4b4862f0c1d0b21e780a78c255c6bf9320b"
+    }
+  },
+  "candidate_baseline": {
+    "09-testing_tree_sha256": "aa627e0fff19eaf30c30691aa998c64318ff62aaee6ab8c2eaaa542449180ed9",
+    "40-qa-pro_tree_sha256": "9cda83c1f8aa604f21716981bc3b348962cbbffeac35a62a95c8a1b383043a4c",
+    "prior_reported_testing_tree_sha256": "590ff74c4f6984d02f73487a0028cbc1ee8f78b37cca154b3f2cdc53e09d590b",
+    "prior_reported_qa_pro_tree_sha256": "d1ac698da8a78c54670d29af144525427c77464c891d70e84c2b7c3aaae14cdf"
+  },
+  "evaluation": {
+    "legacy_suite": [
+      "tests/test_candidate_contracts.py@2315c7b2655aa06da02619a904f15da85eb74263ba63dd5494c27b0206a053b5",
+      "tests/test_qa_planner.py@e3e9089812a2b124c265e6488644e73a9995ab01bd67fee9fb34f042ea60f0a5"
+    ],
+    "focused_cases": "evaluation/frozen-cases.json",
+    "minimum_effect": "all focused blocker probes pass and all prior 32 tests remain green",
+    "protected_metrics": [
+      "32/32 prior tests",
+      "zero prohibited runtime/provider/project contamination",
+      "standalone 09-testing and 40-qa-pro identities",
+      "sole PAISHU Source Route",
+      "no stale support-owner references"
+    ],
+    "critical_case_floor": "zero focused false accepts and zero graph mode misattribution",
+    "stop_condition": "PASS by fresh independent CQO or circuit trip after two fresh rejects"
+  },
+  "fresh_independent_cqo": {
+    "canonical_task_identity": "/root/ceo_testing_stage_successor_v1/successor_v1_cqo",
+    "write_authority": false,
+    "review_round": 1,
+    "verdict_deferred_until_candidate_freeze": true
+  },
+  "writer_boundary": {
+    "owner": "fresh paishu-cto-agent child",
+    "allowed": [
+      "successor-v1/candidate",
+      "successor-v1/tests",
+      "successor-v1/implementation"
+    ],
+    "forbidden": [
+      "portable-runtime",
+      "Live",
+      "Current",
+      "paishu-neutral-capability-runtime",
+      "Provider",
+      "accounts",
+      "permissions",
+      "cleanup"
+    ]
+  },
+  "mutation_authority": false,
+  "portable_apply_performed": false,
+  "live_apply_performed": false,
+  "current_apply_performed": false
+}

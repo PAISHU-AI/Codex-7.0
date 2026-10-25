@@ -1,0 +1,371 @@
+{
+  "schema_version": "paishu-clean-room/capability-system-spec-v1",
+  "spec_id": "neutral-capability-system-20260827",
+  "status": "frozen_candidate",
+  "implementation_posture": {
+    "deployment_role": "project_level_service",
+    "is_skill": false,
+    "is_route": false,
+    "is_agent_roster": false,
+    "source_expression_dependency": false,
+    "provider_neutral": true,
+    "external_adapters_enabled_by_default": false,
+    "network_enabled_by_default": false,
+    "credential_literals_allowed": false
+  },
+  "coverage": {
+    "required_capability_count": 38,
+    "covered_capability_count": 38,
+    "capability_id_pattern": "^CAP-[0-9]{3}$",
+    "missing_capability_ids": [],
+    "duplicate_capability_ids": [],
+    "coverage_status": "complete"
+  },
+  "architecture": {
+    "layers": [
+      {
+        "layer_id": "LAYER-CORE",
+        "purpose": "Provider-neutral cross-domain runtime mechanisms and capability invocation.",
+        "components": [
+          "request-envelope-validator",
+          "trusted-principal-verifier",
+          "tenant-policy-engine",
+          "capability-state-machine",
+          "model-gateway",
+          "budget-accounting",
+          "privacy-safe-cache",
+          "localization-registry",
+          "contextual-assistance",
+          "pii-redaction-egress-gate",
+          "opt-in-telemetry",
+          "audit-and-recovery",
+          "adapter-registry"
+        ]
+      },
+      {
+        "layer_id": "LAYER-CAPABILITY",
+        "purpose": "Thirty-eight neutral capability contracts implemented through the shared core without command or route semantics.",
+        "components": ["capability-registry", "workflow-engine", "evidence-receipt-builder", "black-box-test-registry"]
+      }
+    ],
+    "dependency_direction": ["LAYER-CAPABILITY->LAYER-CORE", "LAYER-CORE->HOST_INJECTED_ADAPTERS"],
+    "forbidden_dependencies": ["provider_sdk_in_core", "hardcoded_external_schema", "ambient_credential_lookup", "source_archive_runtime_dependency"]
+  },
+  "request_envelope": {
+    "required": ["request_id", "capability_id", "operation", "tenant_id", "principal", "scope", "input", "evidence_refs", "authorization"],
+    "properties": {
+      "request_id": "nonempty_idempotency_key",
+      "capability_id": "registered_CAP_id",
+      "operation": "assess|plan|apply|verify|recover",
+      "tenant_id": "opaque_nonempty_identifier",
+      "principal": "trusted_principal_envelope",
+      "scope": "bounded_exact_target_or_read_scope",
+      "input": "capability_specific_object",
+      "evidence_refs": "zero_or_more_immutable_references",
+      "authorization": "operation_and_target_bound_authority"
+    },
+    "additional_properties": false
+  },
+  "response_envelope": {
+    "required": ["request_id", "capability_id", "status", "state", "outputs", "findings", "receipts", "errors", "residual_risk", "next_safe_action"],
+    "properties": {
+      "status": "complete|partial|waiting_input|waiting_approval|manual_check|blocked|failed",
+      "state": "capability_state",
+      "outputs": "capability_specific_object",
+      "findings": "stable_id_severity_evidence_array",
+      "receipts": "hash_bound_redacted_receipt_array",
+      "errors": "stable_error_array",
+      "residual_risk": "bounded_risk_array",
+      "next_safe_action": "one_foreground_action_or_null"
+    },
+    "additional_properties": false
+  },
+  "trusted_principal_contract": {
+    "required": ["subject_id", "tenant_id", "entitlements", "auth_strength", "issued_at", "expires_at", "issuer_ref"],
+    "rules": [
+      "principal_must_be_supplied_by_a_trusted_host_adapter",
+      "tenant_id_must_match_request_tenant_id",
+      "expired_or_unverifiable_principal_is_rejected",
+      "entitlements_are_generic_capability_actions_not_business_roles",
+      "client_supplied_subject_or_tenant_values_are_untrusted_until_verified",
+      "authorization_is_default_deny_and_resource_scoped"
+    ]
+  },
+  "authorization_contract": {
+    "decision_inputs": ["verified_principal", "tenant_id", "capability_id", "operation", "exact_scope", "resource_attributes", "authorization_reference", "platform_permission_status"],
+    "decision_outputs": ["allow", "deny", "waiting_approval", "manual_check"],
+    "rules": [
+      "read_operations_require_tenant_and_scope_authorization",
+      "apply_and_recover_require_exact_target_and_precondition_binding",
+      "external_actions_require_explicit_user_authorization_and_independent_platform_permission",
+      "scope_or_precondition_drift_invalidates_authority",
+      "one_tenant_cannot_read_write_or_infer_another_tenants_protected_state",
+      "no_adapter_may_expand_core_authority"
+    ]
+  },
+  "lifecycle_contract": {
+    "states": ["intake", "assessed", "planned", "waiting_approval", "authorized", "applying", "verifying", "complete", "partial", "manual_check", "blocked", "failed", "recovering"],
+    "allowed_transitions": [
+      "intake->assessed",
+      "assessed->planned",
+      "planned->waiting_approval",
+      "planned->verifying",
+      "waiting_approval->authorized",
+      "authorized->applying",
+      "applying->verifying",
+      "verifying->complete",
+      "verifying->partial",
+      "verifying->manual_check",
+      "any_nonterminal->blocked",
+      "applying->failed",
+      "failed->recovering",
+      "recovering->verifying"
+    ],
+    "forbidden_transitions": ["intake->applying", "planned->applying", "blocked->applying", "complete->applying"],
+    "idempotency": "same_request_id_and_same_bound_inputs_must_not_duplicate_side_effects",
+    "recovery": "recovery_must_bind_original_receipt_exact_targets_and_current_state"
+  },
+  "model_gateway_contract": {
+    "adapter_state_default": "disabled",
+    "request_fields": ["request_id", "tenant_id", "subject_id", "feature_id", "model_class", "system_input", "user_input", "locale", "data_classification", "cache_policy", "budget_context"],
+    "response_fields": ["status", "content", "usage", "cached", "provider_ref", "policy_receipt"],
+    "rules": [
+      "all_model_calls_pass_through_one_gateway",
+      "gateway_invokes_pii_egress_gate_before_any_adapter",
+      "gateway_checks_user_tenant_and_global_budget_before_generation",
+      "gateway_records_usage_after_success_and_attempt_metadata_after_safe_failure",
+      "provider_name_schema_endpoint_and_credentials_exist_only_in_injected_adapter_configuration",
+      "no_adapter_means_ADAPTER_DISABLED_without_network_attempt"
+    ]
+  },
+  "budget_accounting_contract": {
+    "dimensions": ["user", "tenant", "global"],
+    "required_counters": ["request_count", "input_units", "output_units", "estimated_cost", "cache_hit_count", "rejected_budget_count"],
+    "rules": [
+      "check_all_applicable_budgets_before_external_generation",
+      "reserve_then_reconcile_usage_for_concurrent_requests",
+      "prices_and_unit_rates_are_versioned_inputs_not_constants",
+      "missing_or_stale_rate_data_yields_manual_check_for_currency_claims",
+      "detailed_user_usage_requires_explicit entitlement",
+      "accounting_records_use_opaque_identifiers"
+    ]
+  },
+  "safe_cache_contract": {
+    "adapter_state_default": "disabled",
+    "eligibility": ["pii_free", "tenant_safe", "context_complete", "idempotent", "policy_allowed"],
+    "key_material": ["tenant_partition_if_required", "model_class", "normalized_system_input", "normalized_user_input", "locale", "policy_version"],
+    "rules": [
+      "ineligible_requests_bypass_cache",
+      "cache_key_must_include_every_output_affecting_input",
+      "tenant_specific_entries_are_never_cross_tenant",
+      "retention_and_invalidation_are_explicit",
+      "concurrent_fill_must_not_lose_or_corrupt_entries",
+      "disabled_adapter_returns_cache_miss_without_external_action"
+    ]
+  },
+  "localization_contract": {
+    "adapter_state_default": "disabled",
+    "rules": [
+      "canonical_text_has_stable_content_derived_key",
+      "locale_artifacts_are_versioned_and parity_checked",
+      "fallback_locale_is_explicit",
+      "missing_or_stale_translation_is observable",
+      "markup_and substitution parameters are validated",
+      "localization_storage_is accessed only through the store interface"
+    ]
+  },
+  "contextual_assistance_contract": {
+    "inputs": ["question", "redacted_surface_context", "locale", "trusted_principal", "grounding_refs"],
+    "rules": [
+      "assistance_is_cross_domain_and_has_no embedded business-role profile",
+      "surface context is size bounded and redacted before model egress",
+      "grounding access is tenant and entitlement checked",
+      "personalized or sensitive responses are not pooled",
+      "absence of model adapter yields deterministic unavailable response",
+      "response includes grounding and policy receipt"
+    ]
+  },
+  "pii_redaction_egress_contract": {
+    "classifications": ["public", "internal", "personal", "sensitive", "secret"],
+    "actions": ["allow", "redact", "pseudonymize", "block", "manual_check"],
+    "rules": [
+      "secret data never leaves the process boundary",
+      "sensitive data is blocked unless an explicit reviewed policy allows a minimal field set",
+      "personal identifiers are removed or pseudonymized before external calls and telemetry",
+      "redaction produces a receipt without raw removed values",
+      "unknown classification fails closed"
+    ]
+  },
+  "opt_in_telemetry_contract": {
+    "adapter_state_default": "disabled",
+    "event_fields": ["event_id", "occurred_at", "tenant_id", "pseudonymous_subject_ref", "event_type", "purpose", "attributes", "schema_version", "consent_state"],
+    "rules": [
+      "user_behavior telemetry requires explicit opt in",
+      "system health events may be recorded under an approved operational purpose",
+      "attributes pass through the pii egress gate",
+      "queries must be targeted bounded and authorized",
+      "retention and deletion policy are adapter independent",
+      "disabled adapter drops no silently claimed durable evidence and returns a disabled receipt"
+    ]
+  },
+  "audit_and_recovery_contract": {
+    "audit_event_fields": ["event_id", "request_id", "tenant_id", "principal_ref", "capability_id", "operation", "decision", "target_hashes", "result_hashes", "error_code", "occurred_at"],
+    "rules": [
+      "audit receipts contain no raw secrets or sensitive payloads",
+      "durable audit is claimed only when an enabled store adapter confirms persistence",
+      "mutation receipts bind target preconditions and postconditions",
+      "recovery never broadens the original scope",
+      "partial recovery reports exact residual state",
+      "audit and recovery are independently testable from provider adapters"
+    ]
+  },
+  "adapter_interfaces": [
+    {
+      "adapter_id": "identity-adapter",
+      "default_state": "disabled",
+      "operations": ["verify_principal", "refresh_principal_metadata"],
+      "forbidden": ["persist_raw_tokens_in_core", "trust_client_tenant_without_verification"]
+    },
+    {
+      "adapter_id": "object-store-adapter",
+      "default_state": "disabled",
+      "operations": ["get", "put_if_absent", "compare_exchange", "list_page", "delete_if_authorized"],
+      "forbidden": ["implicit_global_root", "unconditional_overwrite", "unbound_delete"]
+    },
+    {
+      "adapter_id": "model-adapter",
+      "default_state": "disabled",
+      "operations": ["generate"],
+      "forbidden": ["direct_feature_call", "ambient_credential_discovery", "provider_schema_in_core"]
+    },
+    {
+      "adapter_id": "telemetry-sink-adapter",
+      "default_state": "disabled",
+      "operations": ["emit_batch", "query_bounded", "delete_subject_if_authorized"],
+      "forbidden": ["unbounded_query", "raw_personal_identifier", "implicit_opt_in"]
+    },
+    {
+      "adapter_id": "message-relay-adapter",
+      "default_state": "disabled",
+      "operations": ["submit", "verify_status"],
+      "forbidden": ["hardcoded_external_schema", "unapproved_external_send", "core_token_storage"]
+    }
+  ],
+  "adapter_configuration_contract": {
+    "allowed_core_metadata": ["adapter_id", "enabled", "capability_flags", "config_reference_names", "timeout_ms", "retry_policy", "health_state"],
+    "forbidden_core_fields": ["credential_value", "token_value", "password_value", "provider_specific_payload_schema", "literal_external_endpoint"],
+    "rules": [
+      "all_adapters_are_off_by_default",
+      "enablement_is_explicit_per_environment and tenant policy",
+      "configuration contains secret references only",
+      "adapter health does not grant authorization",
+      "adapter output is validated before entering core state"
+    ]
+  },
+  "common_error_contract": {
+    "fields": ["code", "class", "retryable", "safe_message", "evidence_hash", "occurred_at"],
+    "classes": ["validation", "authorization", "permission", "policy", "adapter", "conflict", "timeout", "drift", "verification", "internal"],
+    "rules": [
+      "stable_codes_only",
+      "no raw provider response or secret in error",
+      "retryable is explicit",
+      "authorization policy and drift errors are not automatically retried",
+      "partial output must state completeness boundary"
+    ]
+  },
+  "performance_contract": {
+    "core_objectives": [
+      "validation_and_authorization complete before adapter invocation",
+      "all list and query operations are paginated or bounded",
+      "retries use bounded exponential policy with idempotency",
+      "request and adapter timeouts are explicit",
+      "high cardinality telemetry dimensions are rejected",
+      "large payloads stream or fail before memory exhaustion"
+    ],
+    "measurement_fields": ["duration_ms", "queue_ms", "adapter_ms", "cache_status", "input_bytes", "output_bytes", "retry_count"],
+    "thresholds": "environment_injected_and_versioned_not_hardcoded"
+  },
+  "capability_contracts": [
+    {"capability_id": "CAP-001", "execution_class": "workflow", "intent": "inclusive interface assessment", "required_gates": ["bounded_scope", "manual_access_check"], "success_condition": "findings and verification are complete or explicitly manual"},
+    {"capability_id": "CAP-002", "execution_class": "workflow", "intent": "model safety and factuality evaluation", "required_gates": ["frozen_cases", "human_escalation"], "success_condition": "risk decision is evidence bound"},
+    {"capability_id": "CAP-003", "execution_class": "workflow", "intent": "analytics definition and validation", "required_gates": ["metric_version", "data_lineage"], "success_condition": "results reconcile to governed inputs"},
+    {"capability_id": "CAP-004", "execution_class": "workflow", "intent": "architecture decisioning", "required_gates": ["current_state", "tradeoff_review"], "success_condition": "decision and validation plan are testable"},
+    {"capability_id": "CAP-005", "execution_class": "workflow", "intent": "backup and recovery readiness", "required_gates": ["asset_inventory", "restore_test"], "success_condition": "sample recovery is hash verified"},
+    {"capability_id": "CAP-006", "execution_class": "workflow", "intent": "defect triage and repair", "required_gates": ["reproduction", "authorized_change", "regression_test"], "success_condition": "cause and repair are verified"},
+    {"capability_id": "CAP-007", "execution_class": "core", "intent": "privacy safe caching", "required_gates": ["eligibility", "key_completeness", "tenant_partition"], "success_condition": "hit behavior preserves correctness and privacy"},
+    {"capability_id": "CAP-008", "execution_class": "workflow", "intent": "behavior preserving code hygiene", "required_gates": ["usage_evidence", "baseline"], "success_condition": "removals preserve observable behavior"},
+    {"capability_id": "CAP-009", "execution_class": "workflow", "intent": "governed content operations", "required_gates": ["approved_sources", "claim_review"], "success_condition": "artifacts have claim lineage"},
+    {"capability_id": "CAP-010", "execution_class": "core", "intent": "budget and cost accounting", "required_gates": ["usage_reconciliation", "fresh_rates"], "success_condition": "user tenant and global counters reconcile"},
+    {"capability_id": "CAP-011", "execution_class": "workflow", "intent": "data structure and query safety", "required_gates": ["query_evidence", "migration_recovery"], "success_condition": "integrity and performance checks pass"},
+    {"capability_id": "CAP-012", "execution_class": "workflow", "intent": "technical debt prioritization", "required_gates": ["impact_evidence", "owner"], "success_condition": "roadmap items are evidence ranked"},
+    {"capability_id": "CAP-013", "execution_class": "workflow", "intent": "software delivery governance", "required_gates": ["artifact_hash", "authorization", "platform_permission", "health"], "success_condition": "target is healthy and receipt bound"},
+    {"capability_id": "CAP-014", "execution_class": "workflow", "intent": "dependency and environment evolution", "required_gates": ["integrity_lock", "compatibility_test"], "success_condition": "approved updates pass compatibility"},
+    {"capability_id": "CAP-015", "execution_class": "workflow", "intent": "documentation freshness", "required_gates": ["authoritative_sources", "example_verification"], "success_condition": "documents match current evidence"},
+    {"capability_id": "CAP-016", "execution_class": "workflow", "intent": "developer productivity", "required_gates": ["measured_baseline", "fresh_environment"], "success_condition": "friction reduction is measured"},
+    {"capability_id": "CAP-017", "execution_class": "workflow", "intent": "controlled outcome experimentation", "required_gates": ["predeclared_design", "privacy_review", "validity_review"], "success_condition": "effect and uncertainty are honestly bounded"},
+    {"capability_id": "CAP-018", "execution_class": "core", "intent": "model output regression evaluation", "required_gates": ["frozen_case_set", "baseline", "scorer_calibration"], "success_condition": "gate decision is reproducible"},
+    {"capability_id": "CAP-019", "execution_class": "orchestrator", "intent": "bounded feature delivery", "required_gates": ["acceptance_criteria", "single_writer_ownership", "verification"], "success_condition": "criteria pass without scope drift"},
+    {"capability_id": "CAP-020", "execution_class": "core", "intent": "feature toggle lifecycle", "required_gates": ["safe_default", "owner", "expiry"], "success_condition": "toggle is observed then retired"},
+    {"capability_id": "CAP-021", "execution_class": "adapter", "intent": "durable object persistence", "required_gates": ["adapter_selection", "key_validation", "concurrency_precondition"], "success_condition": "versioned operations are conflict safe"},
+    {"capability_id": "CAP-022", "execution_class": "core", "intent": "cross-domain contextual assistance", "required_gates": ["context_redaction", "grounding_access", "budget"], "success_condition": "guidance is bounded and grounded"},
+    {"capability_id": "CAP-023", "execution_class": "core", "intent": "localization registry and parity", "required_gates": ["stable_key", "locale_parity"], "success_condition": "missing and stale translations are observable"},
+    {"capability_id": "CAP-024", "execution_class": "workflow", "intent": "incident response", "required_gates": ["emergency_scope", "health_recovery", "post_review"], "success_condition": "service is stable and evidence reviewed"},
+    {"capability_id": "CAP-025", "execution_class": "workflow", "intent": "frontend loading performance", "required_gates": ["device_profiles", "before_after_metrics", "interaction_correctness"], "success_condition": "user-visible metrics improve without regression"},
+    {"capability_id": "CAP-026", "execution_class": "core", "intent": "observability and alerting", "required_gates": ["service_owner", "signal_coverage", "synthetic_validation"], "success_condition": "alerts are actionable and tested"},
+    {"capability_id": "CAP-027", "execution_class": "workflow", "intent": "system performance optimization", "required_gates": ["representative_workload", "correctness_invariants", "comparable_runs"], "success_condition": "gain is measurable and correct"},
+    {"capability_id": "CAP-028", "execution_class": "core", "intent": "privacy and egress governance", "required_gates": ["data_map", "classification", "rights_test"], "success_condition": "data flows retention egress and rights are verified"},
+    {"capability_id": "CAP-029", "execution_class": "workflow", "intent": "controlled refactoring", "required_gates": ["behavior_baseline", "small_slices", "boundary_check"], "success_condition": "structure improves with behavior preserved"},
+    {"capability_id": "CAP-030", "execution_class": "workflow", "intent": "independent code review", "required_gates": ["immutable_change_refs", "severity_evidence"], "success_condition": "actionable findings are evidence located"},
+    {"capability_id": "CAP-031", "execution_class": "workflow", "intent": "security assessment and retest", "required_gates": ["authorized_scope", "threat_model", "safe_testing"], "success_condition": "risks are reproduced or explicitly uncertain"},
+    {"capability_id": "CAP-032", "execution_class": "workflow", "intent": "end-to-end journey testing", "required_gates": ["isolated_environment", "observable_assertions", "artifact_redaction"], "success_condition": "journey results are deterministic or classified flaky"},
+    {"capability_id": "CAP-033", "execution_class": "workflow", "intent": "integration contract testing", "required_gates": ["versioned_contract", "isolated_dependency", "cleanup"], "success_condition": "boundary and state invariants pass"},
+    {"capability_id": "CAP-034", "execution_class": "workflow", "intent": "controlled load testing", "required_gates": ["target_authority", "safety_limits", "calibrated_generator"], "success_condition": "load curve is measured within stop limits"},
+    {"capability_id": "CAP-035", "execution_class": "workflow", "intent": "isolated unit testing", "required_gates": ["behavior_contract", "deterministic_fixture"], "success_condition": "tests detect defined faults"},
+    {"capability_id": "CAP-036", "execution_class": "workflow", "intent": "user experience improvement", "required_gates": ["user_evidence", "acceptance_criteria", "accessibility"], "success_condition": "validated friction reduction is traceable"},
+    {"capability_id": "CAP-037", "execution_class": "adapter", "intent": "opt-in operational telemetry", "required_gates": ["opt_in", "pii_egress", "bounded_query", "adapter_selection"], "success_condition": "events are purpose limited and query bounded"},
+    {"capability_id": "CAP-038", "execution_class": "adapter", "intent": "external identity and message relay", "required_gates": ["adapter_selection", "tenant_binding", "explicit_external_authority", "callback_validation"], "success_condition": "transaction is verified without core credential persistence"}
+  ],
+  "black_box_verification_contract": {
+    "matrix_vector_minimum_per_capability": 2,
+    "required_coverage": "38_of_38",
+    "required_core_tests": [
+      "tenant_cross_access_denied",
+      "client_tenant_claim_not_trusted",
+      "all_adapters_disabled_causes_zero_external_attempts",
+      "model_gateway_budget_rejection_before_adapter_call",
+      "user_tenant_global_budget_reconciliation",
+      "personal_data_redacted_before_model_and_telemetry_egress",
+      "sensitive_request_cache_bypass",
+      "locale_affects_cache_and_response_contract",
+      "contextual_help_grounding_access_enforced",
+      "telemetry_requires_opt_in",
+      "audit_receipt_contains_no_raw_secret",
+      "recovery_rejects_scope_or_precondition_drift"
+    ],
+    "required_adapter_tests": [
+      "provider_schema_absent_from_core",
+      "credential_literal_absent",
+      "disabled_adapter_no_network",
+      "adapter_timeout_bounded",
+      "adapter_output_schema_validated",
+      "idempotent_retry_does_not_duplicate_side_effect"
+    ],
+    "required_negative_control_reference": "scope-deletion-negative-controls.json",
+    "required_contamination_control_reference": "contamination-denylist.json"
+  },
+  "freeze_rules": {
+    "implementation_read_allowlist": ["clean-room-spec.json", "contamination-denylist.json"],
+    "source_archive_access_for_implementers": false,
+    "matrix_access_for_implementers": false,
+    "spec_change_requires_new_hash_and_independent_review": true,
+    "source_denylist_match_blocks_candidate": true,
+    "negative_scope_control_failure_blocks_candidate": true
+  },
+  "manual_checks": [
+    {"capability_id": "CAP-021", "reason_code": "BACKING_STORE_ADAPTER_UNSELECTED"},
+    {"capability_id": "CAP-037", "reason_code": "TELEMETRY_SINK_ADAPTER_UNSELECTED"},
+    {"capability_id": "CAP-038", "reason_code": "EXTERNAL_RELAY_CONTRACT_UNSELECTED"}
+  ],
+  "mutation_authority": false,
+  "runtime_mutation_performed": false
+}

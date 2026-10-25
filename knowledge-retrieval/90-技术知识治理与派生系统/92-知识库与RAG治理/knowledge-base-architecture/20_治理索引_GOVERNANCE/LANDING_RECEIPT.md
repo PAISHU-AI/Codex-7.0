@@ -1,0 +1,12 @@
+# Landing Receipt
+
+- batch_id: `AB-20260917-009-7157ad2fd2f1`
+- authorization_id: `global-continue-20260917-AB-20260917-009-7157ad2fd2f1`
+- business_date: `2026-09-17`
+- legacy_prehash: `sha256:675358f95f35aa4d3c9f302e64bf9aa3d607e0bd9349913a368145a5b6f763da`
+- staged_target_tree_sha256_before_receipt: `sha256:4fdeaeea989d59e081604afb0e7ce992aa912b52d95665165b6f4ef1e7e973b9`
+- final_ids: `KB-92-KNOWLEDGE-BASE-ARCHITECTURE-01-ARCHITECTURE-PRINCIPLES-CD748AE26A6E, KB-92-KNOWLEDGE-BASE-ARCHITECTURE-02-AI-READING-PROTOCOL-38EAC8DABD17, KB-92-KNOWLEDGE-BASE-ARCHITECTURE-03-METADATA-AND-GOVERNANCE-697DF84557E4, KB-92-KNOWLEDGE-BASE-ARCHITECTURE-04-RAG-AND-VECTOR-BOUNDARY-4F13A5EEB6B6, KB-92-KNOWLEDGE-BASE-ARCHITECTURE-RAG-CARDS-F616B08FDF48`
+- source_byte_parity: `true`
+- content_applicability_verified: `false`
+- current_selection_changed: `false`
+- vector_changed: `false`

@@ -1,0 +1,288 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "513117e6-e87d-4fdd-805d-ed1f86e5cb23",
+  "compiled_at": "2026-09-30T11:55:20+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "电商六把刀的完整闭环在哪停止，缺少阶段材料时怎么处理，ready是否保证商业效果？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "or、正负触发与端到端走查全部通过。\n\n## 1. 产品定义\n\n“电商六把刀”是六个独立 Codex Skills 组成的电商内容生产系统。每个 Skill 都有独立触发、输入门、输出契约和失败状态；完整闭环通过统一 artifact 传递执行，不依赖第七个业务 Skill。\n\n闭环范围止于可拍摄的口语化脚本交付，不包含发布、投流、转化数据采集与发布后复盘。\n\n## 2. 固定顺序\n\n```text\nreview-pain-map\n→ niche-entry-map\n→ content-whitespace-map\n→ commerce-master-kb\n→ hook-script-batch\n→ spoken-script-batch\n```\n\n阶段不可静默跳过。若用户缺少某阶段材料，返回 `needs-input` 并列出缺口；只有用户明确要求单刀调用时才只执行对应阶段。\n\n## 3. 公共 Artifact Envelope\n\n每个阶段输出以下字段：\n\n```yaml\nschema_version: commerce-content-pipeline/v1\nartifact_type: review-pain-map | niche-entry-map | content-whitespace-map | commerce-master-kb | hook-script-batch | spoken-script-batch\nartifact_id: 稳定且唯一的 kebab-case 或 UUID 标识\nsource_refs: []\nassumptions: []\nunknowns: []\nwarnings: []\nstatus: ready | needs-input | needs-review\npayload: {}\n```\n\n- `source_refs` 必须能定位原始评论、竞品材料、产品资料或上游 artifact。\n- `assumptions` 只记录明确标注的推断；不得伪装成事实。\n- `unknowns` 记录阻止可靠输出的缺失项。\n- `warnings` 记录样本限制、合规复核、时效或证据风险。\n- `ready` 只表示满足本阶段契约，不表示平台合规、市场效果或商业结果已获保证。\n\n## 4. 六阶段职责\n\n### 4.1 差评官\n\n- 输入：差评原文、图片转写或文件；每条尽量带 `review_id` 与来源。\n- 处理：删除同一提交的精确/重复副本；不同用户表达同一痛点时归为同主题但分别计数。\n- 输出：有效评论数、主题数、每主题 frequency、代表原话、证据引用、内容方向、关键词。\n- 禁止：把语义聚类误当记录去重；无来源画像推断；为凑 Top10 拆主题。\n\n### 4.2 锐角切入官\n\n- 输入：产品/品类、适用人群、review-pain-map、竞品主打场景。\n- 输出：痛点集中度与情绪证据、三个或更少的互斥细分切入口、竞品覆盖对照。\n- 禁止：无证据人群画像、市场份额数字、把排序位置当情绪强度。\n\n### 4.3 空位测绘官",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02117647,
+      "content": "needs-review`。\n- `payload`：阶段专属 JSON 对象，结构由该阶段 output contract 定义。\n\n不得在公共层增加 `mode`、`upstream_artifact_ids` 或其他字段。\n不得使用 `complete`、`partial`、`blocked`、`needs_input` 等替代状态。\n\n## 状态语义\n\n- `ready`：必需输入、证据和结构均满足当前阶段契约，可以交给下一阶段；不代表市场效果或发布合规已获保证。\n- `needs-input`：缺少完成本阶段所必需的材料；`unknowns` 必须明确列出可补交项，不得补造结果。\n- `needs-review`：存在来源冲突、事实争议、边界判断或高风险内容，需要人工或新增证据裁定；`unknowns` 或 `warnings` 至少一项非空。\n\n只有 `ready` artifact 可以自动进入下一阶段。\n`needs-input` 与 `needs-review` 都必须停止闭环，并一次汇总当前可识别的缺口或裁定事项。\n\n## 来源与上游引用\n\n原始材料引用必须能定位到文件、表格行、评论记录、截图区域、URL 或用户消息。\n组合模式通过 `source_refs` 引用上游 artifact，格式固定为：\n\n```text\nartifact:<artifact_type>:<artifact_id>\n```\n\n下游必须验证上游 `schema_version`、`artifact_type`、`artifact_id`、`status` 和自身所需 payload 字段。\n下游不得重写上游 `artifact_id`，也不得把展示用 Markdown 摘要冒充 artifact。\n\n第四阶段为产品事实生成 `fact_id` 并保留原始 `source_ref`。\n第五、六阶段引用事实时必须保留 `fact_id`；最终脚本应能沿 `fact_id` 回到第四阶段，再沿 `source_ref` 回到原始材料。\n\n## 证据与安全边界\n\n- 不得虚构评论、人物、体验、产品事实、竞品事实、案例、价格、数字或效果承诺。\n- 推断必须写入 `assumptions`，缺失必须写入 `unknowns`，冲突或高风险判断必须进入 `needs-review`。\n- 静态风险词表只能用于预筛，不得宣称覆盖最新法律、地区、品类或平台规则。\n- 发布前必须按目标地区、品类和平台的当次官方规则复核。\n- 不得输出或保留账号、电话、地址等不必要的个人敏感标识。\n\n## 交接验收\n\n每次交接前确认：\n\n1. 公共 envelope 字段精确、版本正确且没有非法状态。\n2. 当前 artifact 类型与执行阶段一致。\n3. `source_refs` 覆盖当前阶段使用的原始材料与上游 artifact。\n4. 阶段专属 validator 通过。\n5. 所有数字、引语和产品事实可追溯，未知项没有被改写成事实。\n6. 只有 `ready` 结果进入下一阶段。\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01537736,
+      "content": "| 有人脉、渠道、供应链或场地资源的人。 |\n| AI + 社群共创 | 围绕真实问题组织学习、测试、案例和后续服务。 | 有共同问题群体、能组织复盘和服务的人。 |\n\n## Six-Step Minimum Commercial Loop\n\n```text\n盘点资源\n-> 选择问题\n-> 设计轻服务\n-> 公开表达\n-> 进入市场\n-> 复盘沉淀\n```\n\n| Step | Purpose | Output |\n|---|---|---|\n| 盘点资源 | 看清自己已有的商业资产。 | 产品/项目、经验/技能、客户/人群、渠道/资源、案例/证据清单。 |\n| 选择问题 | 选择真实、具体、有人在意的问题。 | 一个离现金流近、能真实交付、可市场验证的切入口。 |\n| 设计轻服务 | 把能力变成客户能买的东西。 | 一页服务单。 |\n| 公开表达 | 让目标客户听懂为什么需要你。 | 朋友圈/短视频三段表达。 |\n| 进入市场 | 找真实客户聊，获得反馈。 | 三到五位目标客户、三次对话记录、付费/拒绝/修改建议。 |\n| 复盘沉淀 | 把行动变成资产。 | 客户原话、有效表达、流程、案例、下一轮保留/修改/停止清单。 |\n\n## Operating Principle\n\n- 不从陌生身份开始，先从已有积累中找最小切口。\n- 不先追求大而全，先验证一个产品、一个问题、一个轻服务。\n- 不把内容当广告，先讲客户问题、行业判断和今天能做的小动作。\n- 不把成交理解为说服，先让客户感到被理解，并相信下一步值得尝试。\n- 不追求一次翻盘，而是每天留下公开表达、客户对话和可复用资产。\n\n<!-- PAISHU_META updated_at=2026-08-02T19:20+08:00 last_verified_at=2026-08-02T19:20+08:00 authority_scope=project source_hash=sha256:93e4582bd45dd7bea1beda3c1e4a8cc7ba91efad4dc69b076b7866efde982f28 freshness_status=current supersedes=none -->\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01416667,
+      "content": "有证据时不得宣布需求成立。\n\n### 3. 形成供给与商品事实卡\n\n- 操作：填写 `04_PRODUCTS/ecommerce-product-intake-template`。\n- 输出：规格、功能、限制、成本、库存、资质、素材和售后边界。\n- 检查点：每个卖点均能指向来源证据。\n- 异常：关键信息缺失则停止对外商品文案。\n\n### 4. 核算交易与贡献\n\n- 操作：列出售价、优惠、商品成本、平台/渠道、履约和售后可变成本。\n- 输出：单笔贡献模型和敏感项。\n- 检查点：成交额、净销售额、商品毛利与贡献毛利不混用。\n- 异常：成本不全时保持【待补充】，不得用行业均值冒充。\n\n### 5. 设计商品表达\n\n- 操作：把需求证据映射到标题、主图、详情页、FAQ、服务承诺和风险说明。\n- 输出：一套可核验的商品信息架构。\n- 检查点：首屏回答“给谁、解决什么、凭什么、有什么限制”。\n- 异常：素材或证据不足时只产出结构稿。\n\n### 6. 设计平台矩阵\n\n- 操作：使用 `06_RESEARCH/ecommerce-platform-matrix/`，按用户、商品、内容、供给、履约、利润、合规、服务、数据和组织能力给候选平台评分。\n- 输出：一个主交易平台、一个增长/内容平台、一个关系与复购节点，以及按需启用的供给、本地生活或跨境节点；未选择的平台记录原因。\n- 检查点：每个平台有唯一经营角色、平台内商品—交易—履约—售后闭环和退出条件；微信小店不得被写成传统微商。\n- 异常：没有真实产品时只产出教学组合，全部评分与结果保持【待补充】/【未观测】。\n\n### 7. 选择平台内流量路径\n\n- 操作：按已选平台区分货架搜索、推荐内容、短视频、直播、店铺、生态触点、本地生活或付费流量，并定义平台内入口意图。\n- 输出：平台—触点—内容—商品—交易—指标映射。\n- 检查点：每个入口有明确的平台内下一步，不只追曝光；跨平台跳转、联系方式和用户迁移另过规则门。\n- 异常：任何远程发布、投放或账号动作需单独授权。\n\n### 8. 设计转化实验\n\n- 操作：一次只验证一个主要假设，冻结基线、变量、时间窗、主指标、护栏指标和停止条件；可引用一张经验卡作为待验证启发。\n- 输出：实验卡，包含继续/停止/修改/放大的决策规则。\n- 检查点：目标、模拟、预测、观测和已核验实际结果分开；经验卡不是结果证据。\n- 异常：样本不足或多变量同时变化时只记录方向，不下确定结论。\n\n### 9. 校验矩阵库存、价格与履约\n\n- 操作：核对真实总库存、平台可售配额、锁库/回补、各平台价格与活动、承诺时效、包装、发货、物流和异常方案。\n- 输出：平台库存—价格—活动—履约冲突表与升级路径。\n- 检查点：每个平台页面承诺与真实能力一致，订单和售后责任回到所属平台。\n- 异常：超卖、延迟、破损或不可达区域须触发停售/提示建议，由真实运营者执行。\n\n### 10. 建立客服售后与复购\n\n- 操作：把咨询、退款、退货、投诉按原因分类，定义解决口径和知识回流；复购触达遵守授权。\n- 输出：FAQ、原因码、责任人和修正动作。\n- 检查点：售后问题能回到商品、页面、履约或供应链责任域。\n- 异常：涉及争议、强监管品类或人身财产安全时升级专业复核。\n\n### 11. 分平台复盘并回流知识",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "fact",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01986486,
+      "content": "讲判断和断点；今天能做什么，给一个低风险下一步，如诊断、轻咨询、小样、原型或流程检查。\n\nSource ref: `kb/ip-commercial-loop.md`, `knowledge-retrieval/06_RESEARCH/ai-monetization-minimum-loop/kb/04-content-sales-dialogue.md`.\n\n### PAISHU-IP-Q003: PAISHU 的第一个服务切口怎么选？\n\nA: 只看三条：离现金流近，优先已有客户和已有信任；能真实交付，7 天内能给客户看到一个结果；市场可验证，能找到三到五位目标客户拿到付费、拒绝或修改建议。\n\nSource ref: `kb/ip-commercial-loop.md`, `knowledge-retrieval/06_RESEARCH/ai-monetization-minimum-loop/kb/03-tools-resource-card-service-sheet.md`.\n\n### PAISHU-IP-Q004: 这套方法能不能证明 PAISHU 已经有确定收入结果？\n\nA: 不能。本模块是个人 IP 商业闭环方法论和内部执行框架，不是业绩证明。真实收入、成交、客户结果和合作深度必须由客户原话、成交/拒绝记录、交付结果和授权证据补齐后才能写成事实。\n\nSource ref: `kb/ip-commercial-loop.md`, `governance.md`.\n\n## Open Items\n\n- 【待补充】PAISHU 当前最优先测试的一个服务切口。\n- 【待补充】三到五位目标客户画像和真实对话样本。\n- 【待补充】PAISHU 资源对接卡和一页服务单的真实版本。\n- 【待补充】7 天测试后的成交、拒绝、修改建议和复盘记录。\n- 【待审核】任何公开物料中的收益、增长、客户结果和合作背书表达。\n\n<!-- PAISHU_META updated_at=2026-08-02T20:00+08:00 last_verified_at=2026-08-02T20:00+08:00 authority_scope=project source_hash=unknown freshness_status=current supersedes=none -->\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/ip-commercial-loop.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/user-corrected-profile.md`",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "电商六把刀执行规范",
+      "knowledge_id": "KB-65-ECOMMERCE-SIX-BLADES-ECOMMERCE-SIX-BLADES-SPEC-40B4F9577FA6",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/ecommerce-six-blades/10_知识文档_KB/ecommerce-six-blades-spec-40b4f9577fa6__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/02_SOP/ecommerce-six-blades/kb/LICENSE",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/ecommerce-six-blades/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ecommerce-six-blades-spec-40b4f9577fa6__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "`commerce-content-pipeline/v1` 公共契约",
+      "knowledge_id": "KB-65-ECOMMERCE-SIX-BLADES-PIPELINE-CONTRACT-52A96378AFEA",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/ecommerce-six-blades/10_知识文档_KB/pipeline-contract-52a96378afea__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/02_SOP/ecommerce-six-blades/kb/LICENSE",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/ecommerce-six-blades/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/pipeline-contract-52a96378afea__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "AI 变现最小闭环方法图",
+      "knowledge_id": "KB-51-AI-MONETIZATION-MINIMUM-LOOP-00-METHODOLOGY-MAP-B8A61F79E146",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ai-monetization-minimum-loop/10_知识文档_KB/00-methodology-map-b8a61f79e146__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02",
+        "SRC-20260917-001-03",
+        "SRC-20260917-001-04",
+        "SRC-20260917-001-05",
+        "SRC-20260917-001-06",
+        "SRC-20260917-001-07",
+        "SRC-20260917-001-08",
+        "SRC-20260917-001-09",
+        "SRC-20260917-001-10",
+        "SRC-20260917-001-11",
+        "SRC-20260917-001-12",
+        "SRC-20260917-001-13",
+        "SRC-20260917-001-14",
+        "SRC-20260917-001-15",
+        "SRC-20260917-001-16",
+        "SRC-20260917-001-17",
+        "SRC-20260917-001-18",
+        "SRC-20260917-001-19",
+        "SRC-20260917-001-20",
+        "SRC-20260917-001-21",
+        "SRC-20260917-001-22",
+        "SRC-20260917-001-23",
+        "SRC-20260917-001-24",
+        "SRC-20260917-001-25",
+        "SRC-20260917-001-26",
+        "SRC-20260917-001-27",
+        "SRC-20260917-001-28",
+        "SRC-20260917-001-29",
+        "SRC-20260917-001-30"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-manifest.yml",
+      "source_date": "2026-08-02",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ai-monetization-minimum-loop/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/00-methodology-map-b8a61f79e146__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "电商运营全链路 SOP",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATIONS-PLAYBOOK-ECOMMERCE-OPERATIONS-PLAYBOOK-3464DE448012",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operations-playbook/10_知识文档_KB/ecommerce-operations-playbook-3464de448012__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operations-playbook/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ecommerce-operations-playbook-3464de448012__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "PAISHU 个人 IP 商业闭环方法论",
+      "knowledge_id": "KB-11-PAISHU-PERSONAL-IP-IP-COMMERCIAL-LOOP-9D1DEC2714F3",
+      "knowledge_file": "10-战略层/11-身份定位与品牌边界/paishu-personal-ip/10_知识文档_KB/ip-commercial-loop-9d1dec2714f3__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260921-002"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/user-corrected-profile.md",
+      "source_date": "2026-07-22",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/10-%E6%88%98%E7%95%A5%E5%B1%82/11-%E8%BA%AB%E4%BB%BD%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%93%81%E7%89%8C%E8%BE%B9%E7%95%8C/paishu-personal-ip/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ip-commercial-loop-9d1dec2714f3__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "66b42af8-601a-4b74-9c05-22cf9dfdcae1",
+    "response_id": "01a0f0684554762fa37a9acfe5a7540d",
+    "usage": {
+      "tokens": {
+        "input_tokens": 210961,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 210961,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 13.859,
+    "returned_document_text_retained": false,
+    "request_sha256": "243ad2b8784906924929fcd644d83623149ef92401acccde5499b0179ed4d4ec",
+    "evidence_units_sent": 866
+  }
+}

@@ -1,0 +1,21 @@
+# Candidate Governance
+
+- legacy_asset: `01_FAQ/ecommerce-operations-faq`
+- legacy_asset_tree_sha256: `sha256:ec8c5d511b9f021dacd664abc90e4bddcf1e13fcb851958154b24ca8c2844f02`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Knowledge Steward"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `50-59`
+- jd_category_proposal: `53`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `50-方法论与交付层/53-服务FAQ与学员支持/ecommerce-operations-faq`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_user-continue-20260917-phase2-landing`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/faq.md`; it is not an independent source.

@@ -1,0 +1,69 @@
+{
+  "schema_version": "paishu-independent-cqo/round-3-security-review-v1",
+  "status": "reject",
+  "implementation_payload_tree_sha256": "0b1a7aa0403339d24cb51325d76e833aa17f42196c0db4ab4a5a58dd0ee379a8",
+  "candidate_manifest_sha256": "17aa8b00742e4ff94ad753fed1832849abc88c668d2ac7ee2e7cd696b203fec5",
+  "resolved_round_2_findings": [
+    "system_input now requires exact classification",
+    "telemetry event_type purpose and attributes require exact classification",
+    "telemetry uses timeout quarantine and circuit breaker",
+    "response state request_id next_safe_action and byte size are closed",
+    "retry is restricted to RetryableAdapterError with max three attempts",
+    "authorization PII budget rate circuit-open timeout and generic provider errors are not retried",
+    "retry preserves request id concurrent idempotency one logical budget charge and one audit event"
+  ],
+  "findings": [
+    {
+      "finding_id": "SEC-BLOCKER-MODEL-OUTBOUND-CLASSIFICATION-R3",
+      "severity": "Blocker",
+      "title": "Not every model adapter outbound field passes through classification and egress policy",
+      "evidence": [
+        "neutral_runtime/engine.py:100",
+        "neutral_runtime/engine.py:106",
+        "neutral_runtime/engine.py:120",
+        "Round 3 probe all_model_outbound_fields_classified"
+      ],
+      "observation": "A request completed while raw subject_id, model_class, and locale values reached the model adapter without classification or pseudonymization.",
+      "impact": "A trusted principal may contain a personal identifier, and client-controlled metadata can carry sensitive text outside the process despite the claim that every outbound field is classified.",
+      "required_repair": "Build one complete outbound object before the egress gate. Pseudonymize or remove subject identity, validate or classify model_class and locale, and ensure no field is appended after policy processing."
+    },
+    {
+      "finding_id": "SEC-BLOCKER-RETRY-TOTAL-DEADLINE-R3",
+      "severity": "Blocker",
+      "title": "A retry can start after the total deadline",
+      "evidence": [
+        "neutral_runtime/engine.py:168",
+        "neutral_runtime/engine.py:180",
+        "Round 3 probe retry_total_deadline_no_post_deadline_attempt"
+      ],
+      "observation": "The first typed retryable failure invoked a backoff hook that exceeded the total deadline, but the loop still started a second adapter attempt with attempt_started_within_deadline=false.",
+      "impact": "An external call can begin after the governed deadline, violating the bounded retry and no-post-timeout-call contract.",
+      "required_repair": "After backoff and immediately before executor submission, re-check the total deadline. Do not create or submit a future when the remaining time is non-positive."
+    },
+    {
+      "finding_id": "SEC-HIGH-RETRY-BACKOFF-DEFAULT-R3",
+      "severity": "High",
+      "title": "Default retry backoff hook performs no delay",
+      "evidence": [
+        "neutral_runtime/engine.py:38",
+        "neutral_runtime/engine.py:180"
+      ],
+      "observation": "Exponential values are emitted, but the default hook is a no-op; effective delay depends entirely on host injection.",
+      "impact": "A promoted service can run tight retries unless the host provides a conforming scheduler or sleep hook.",
+      "required_repair": "Provide an internal deadline-aware backoff implementation or make a conforming backoff adapter a mandatory startup precondition that fails closed when absent."
+    }
+  ],
+  "cooperative_cancellation_boundary": {
+    "status": "manual_check",
+    "runtime_claim_is_honest": true,
+    "architecture_explicitly_states_python_cannot_force_stop_provider_code": true,
+    "late_results_are_quarantined_without_budget_audit_cache_or_response_settlement": true,
+    "production_adapter_requirement": "Each production adapter must honor deadline_monotonic and cancellation_event and provide provider-side cancellation or idempotency.",
+    "activation_evidence_missing": true,
+    "decision": "This is an acceptable explicit manual production-adapter boundary, not a hidden completion claim."
+  },
+  "promotion_decision": {
+    "status": "reject",
+    "reason": "Two reproducible Blockers permit unclassified model metadata egress and post-deadline retry invocation."
+  }
+}

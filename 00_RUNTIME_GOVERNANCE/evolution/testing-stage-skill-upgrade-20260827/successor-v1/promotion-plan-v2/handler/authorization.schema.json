@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact three-target promotion authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "approved", "apply", "plan_id", "plan_file_sha256", "plan_sha256", "handler_sha256", "target_set_sha256", "targets", "exclusions", "project_root", "authorization_flag"],
+  "properties": {
+    "schema": {"const": "paishu-testing-stage-promotion-authorization/v2"},
+    "approved": {"const": true},
+    "apply": {"const": true},
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "handler_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "targets": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}},
+    "exclusions": {"type": "array", "minItems": 13, "maxItems": 13, "items": {"type": "string"}},
+    "project_root": {"type": "string", "minLength": 1},
+    "authorization_flag": {"type": "string", "minLength": 1}
+  }
+}

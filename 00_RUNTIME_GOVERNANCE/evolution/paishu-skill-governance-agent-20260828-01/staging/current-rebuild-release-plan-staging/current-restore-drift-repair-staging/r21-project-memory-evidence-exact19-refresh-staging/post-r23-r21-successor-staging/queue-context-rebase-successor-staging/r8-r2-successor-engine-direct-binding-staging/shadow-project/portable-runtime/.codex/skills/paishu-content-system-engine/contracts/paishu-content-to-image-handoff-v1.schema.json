@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-to-image-handoff/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "source_system",
+    "source_brief_schema",
+    "target_system",
+    "target_registry",
+    "selected_image_vertical",
+    "target_job_contract",
+    "target_result_contract",
+    "visual_brief",
+    "boundary"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-content-to-image-handoff/v1"},
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,95}$"
+    },
+    "source_system": {"const": "PAISHU Content System"},
+    "source_brief_schema": {"const": "paishu-content-visual-brief/v1"},
+    "target_system": {"const": "GPT-Image-2 Skill System"},
+    "target_registry": {"const": "image-generation-registry/v1"},
+    "selected_image_vertical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_skill", "demand_class"],
+      "properties": {
+        "owner_skill": {"type": "string", "minLength": 1},
+        "demand_class": {"type": "string", "minLength": 1}
+      }
+    },
+    "target_job_contract": {"const": "paishu-image-job/v1"},
+    "target_result_contract": {"const": "paishu-image-result/v1"},
+    "visual_brief": {"type": "object"},
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_system_direct_image_invocation",
+        "gpt_image_2_engine_internal_change",
+        "external_still_image_model_allowed",
+        "code_rendered_fallback_allowed",
+        "model_receives_content_system_reasoning",
+        "model_receives_only_vertical_generation_instruction",
+        "single_final_content_owner"
+      ],
+      "properties": {
+        "content_system_direct_image_invocation": {"const": false},
+        "gpt_image_2_engine_internal_change": {"const": false},
+        "external_still_image_model_allowed": {"const": false},
+        "code_rendered_fallback_allowed": {"const": false},
+        "model_receives_content_system_reasoning": {"const": false},
+        "model_receives_only_vertical_generation_instruction": {"const": true},
+        "single_final_content_owner": {"const": true}
+      }
+    }
+  }
+}

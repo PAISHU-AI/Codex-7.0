@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paihang.local/schemas/skill-distillation/stage-transition-receipt-v1.schema.json",
+  "title": "<UserName> Skill Distillation Stage Transition Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "receipt_id",
+    "sequence",
+    "from_stage",
+    "to_stage",
+    "stage_status",
+    "previous_state_sha256",
+    "next_state_sha256",
+    "next_state_snapshot",
+    "artifact_hashes",
+    "atomic_replace_evidence",
+    "created_at",
+    "mutation_authority"
+  ],
+  "properties": {
+    "schema": {"const": "paihang-skill-distillation-transition-receipt-v1"},
+    "receipt_id": {"type": "string", "pattern": "^[0-9]{6}-[a-z-]+$"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "from_stage": {"type": ["string", "null"]},
+    "to_stage": {"type": "string"},
+    "stage_status": {"type": "string"},
+    "previous_state_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "next_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "next_state_snapshot": {"type": "object"},
+    "artifact_hashes": {"type": "array"},
+    "atomic_replace_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "same_directory_temp", "file_fsync", "os_replace", "directory_fsync"],
+      "properties": {
+        "method": {"const": "same-directory-temp+fsync+os.replace+directory-fsync"},
+        "same_directory_temp": {"const": true},
+        "file_fsync": {"const": true},
+        "os_replace": {"const": true},
+        "directory_fsync": {"const": true}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "mutation_authority": {"const": false}
+  }
+}

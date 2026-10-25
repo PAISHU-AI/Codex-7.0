@@ -1,0 +1,98 @@
+{
+  "schema_version": "uals-successor/closeout-v1",
+  "transaction_id": "uals-clean-room-successor-v1-20260827",
+  "status": "complete",
+  "phase": "CLOSEOUT",
+  "prior_transaction": {
+    "closeout_sha256": "08b13cc3868c43bf18c6251865efc479f70ad44578fd7cdcb8589645b556dc5f",
+    "read_only": true,
+    "authorization_inherited": false,
+    "evaluation_rounds_inherited": false,
+    "rejected_rounds_inherited": false,
+    "mutable_state_inherited": false
+  },
+  "successor": {
+    "candidate_file_count": 28,
+    "candidate_tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+    "candidate_inventory_sha256": "f558fc39485ce3afc7a398ec90e354f04d9b35fe5952131929259ba3375881f4",
+    "changed_files": {
+      "neutral_runtime/adapters.py": "746ea6613da5e79ff625d189c5e6a66d55b66a75a4f06a5055a4e572980a7164",
+      "neutral_runtime/engine.py": "00ad4eff717ebc1f2392908ff24e1e12f16ff4758ae0ef80d0f2877ee68fd626"
+    },
+    "deterministic_suite": "49/49",
+    "focused_probes": "5/5",
+    "black_box_vectors": "76/76",
+    "capability_coverage": "38/38",
+    "security_load_recovery": "pass",
+    "education_scope_absence": "pass",
+    "automated_contamination": "pass",
+    "network_calls": 0,
+    "provider_calls": 0
+  },
+  "independent_cqo": {
+    "identity": "uals-successor-v1-cqo-review-1",
+    "verdict": "pass",
+    "review_sha256": "c1f0c5d6c18d8d93133380cefd1461b0116cd600cf5674152e2fc84e070a6a40",
+    "manual_checks": [
+      "provider-side cooperative cancellation and remote idempotency",
+      "CAP-021 CAP-037 CAP-038 selected adapter subcontracts",
+      "semantic phrase and source-structure contamination beyond exact-hash evidence"
+    ]
+  },
+  "promotion_plan": {
+    "status": "applied_and_verified",
+    "plan_sha256": "08b837f8654de1cd807fdb9f787ed82d1b83364942a0cce38c7ebfed5f29c175",
+    "handler_sha256": "2297e5c5799a7684972ce4467070a75c023006309c5865381869a122809f42e0",
+    "target_set_sha256": "10c0c04f02b75f28c0c3d51e8b489f9a9089c20008397ba5ef9b730189960ad5",
+    "exact_target": "services/paishu-neutral-capability-runtime",
+    "target_precondition": "absent",
+    "target_count": 1,
+    "authorization_sha256": "789725e090496750ad2d96c08df1aee8522d4ebbab3cc98a4494a79bfab02214",
+    "receipt_sha256": "0d88329d8aa2c1fd6b46497a686e53402ea9cd65ef16139e37ec18627ad157de",
+    "verification_sha256": "fbb9b94fd2a83613e42398f2136007e1e64044077ca812a4689a44252d5f8052",
+    "mutation_authority": false,
+    "promotion_authority": false,
+    "apply_performed": true,
+    "post_file_count": 28,
+    "post_tree_sha256": "b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2",
+    "rollback_performed": false,
+    "rollback_state": "not_needed"
+  },
+  "repetition_closeout": {
+    "fingerprint_sha256": "b902e6397e6f3f66599b4063b8793d78f661ca930867851e964727966ef8509d",
+    "fingerprint_validated": true,
+    "record_status": "unavailable",
+    "record_reason": "this transaction did not authorize a write to the external global repetition database",
+    "candidate_query_performed": true,
+    "candidate_query_count": 0,
+    "threshold": "3 occurrences across 2 independent runs",
+    "iteration_route": "automation-only",
+    "candidate_handoff": "skipped"
+  },
+  "circuit_breaker": {
+    "tripped": false,
+    "successor_rejected_rounds": 0,
+    "threshold": 2
+  },
+  "formal_target_state": "present_verified",
+  "portable_write_performed": false,
+  "live_write_performed": false,
+  "current_write_performed": false,
+  "provider_call_performed": false,
+  "account_change_performed": false,
+  "permission_change_performed": false,
+  "cleanup_performed": false,
+  "transactional_temp_residue_removed": true,
+  "project_audit": {
+    "status": "non_green_preexisting_unrelated",
+    "output_sha256": "6f48f84a20eb1c44e0a5b26802517bc62683d50a010eb1e98adba070b6ac2c2c",
+    "active_route_ok": true,
+    "custom_agent_validation_ok": true,
+    "nonempty_diff_categories": ["codex_memories"],
+    "surface_hashes_unchanged": true
+  },
+  "mutation_authority": false,
+  "apply_performed": true,
+  "approval_consumed": "确认执行 UALS successor-v1 Promotion Plan（SHA-256: 08b837f8654de1cd807fdb9f787ed82d1b83364942a0cce38c7ebfed5f29c175），仅将已审候选 tree b15e034c8bf7c3dc13140515747bf1b9e8c2f22bf677e553da1c0467432c75d2 原子提升到唯一当前缺失目标 services/paishu-neutral-capability-runtime；不触碰 Portable、Live、Current、Provider、账户、权限或清理。",
+  "next_safe_action": "no further action required for this project-local service promotion; adapter-specific production qualification remains manual_check"
+}

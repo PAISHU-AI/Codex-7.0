@@ -1,0 +1,20 @@
+# Candidate Governance
+
+- legacy_asset: `06_RESEARCH/ai-job-efficiency-suite-intake`
+- legacy_asset_tree_sha256: `sha256:76bf51f2010e92e80dd731a8de30254a0889c6e47fd1e9aa3ce1a090f4f3fee2`
+- legacy_status_evidence: `review`
+- legacy_owner_evidence: `"Project Assistant + Rule Governor + Knowledge Base Architect"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `70-79`
+- jd_category_proposal: `74`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `70-外部知识与研究/74-技术与产业趋势/ai-job-efficiency-suite-intake`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-AB-20260917-004-ac541a0de5e7`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`

@@ -1,0 +1,94 @@
+{
+  "schema_version": "paishu/knowledge-audit-contract-a1-plan-v1",
+  "owner": "PAISHU",
+  "created_at": "2026-09-23",
+  "status": "awaiting_exact_authorization",
+  "action_class": "A1",
+  "legacy_internal_action_class": "A3",
+  "objective": "Add an optional explicit audit manifest so G10 compares the 52 enabled canonical Markdown documents by stable external_id and raw-byte SHA-256 while preserving the legacy YAML ingestion contract.",
+  "targets": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py",
+      "pre_sha256": "f52d6275d3e061439736b87e173394ab22a0fbae46803016d4d033fdd8ccd4d0",
+      "post_sha256": "66b6517994bd4855fbaac2b9e6ca15f36912e5a8ea7f02fce63eb5ee8fb85c88"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_knowledge_governance.py",
+      "pre_sha256": "6d1106e47caa3dc7b80ff17ae5c50d04e580c48caeed045ebdb239750badf30b",
+      "post_sha256": "4e73699166523c202f610e87a34fec1858ce9e5b87e3392222482464d42e3074"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/knowledge-governance-contract.md",
+      "pre_sha256": "e4d35aadba8edf64a356e0725ff841f84ba3dc3a8e29837c6892cad88f109df5",
+      "post_sha256": "6c91616282a2879c635a55bf7afa55215fd16b1d16e9e5356bb7d5694fdbbaa9"
+    },
+    {
+      "path": "knowledge-retrieval/.paishu-knowledge-root.json",
+      "pre_sha256": "88419fc9e978f665fe6ebc3c0a6e943c4512921520ffc55262b31f871b825cae",
+      "post_sha256": "0c6394efe6ea949f7e7b7e7de0f17a2c732795554a44eb892d5cb683e21a7147"
+    },
+    {
+      "path": "knowledge-retrieval/10_GOVERNANCE/vector-publish-current-manifest.json",
+      "pre_sha256": null,
+      "pre_state": "absent",
+      "post_sha256": "3a86525858ec95799ad581be84440ddb23251145870dae3cef1d8d3c697a83f3"
+    }
+  ],
+  "read_only_inputs": [
+    {
+      "path": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+      "sha256": "9a903ee8b524966edfbea6519d02f588cf31711cf7a658c4ef16e854b2441493"
+    },
+    {
+      "path": "knowledge-retrieval/10_GOVERNANCE/vector-publish-markdown-first-kq4-manifest.json",
+      "sha256": "f33fd0debdd7ce0c7f39226d73a5224aee01a4b920b815d5c7738f429c3da4e4"
+    },
+    {
+      "path": "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/phase2-high-value-candidates/VECTOR_PUBLISH_MANIFEST_R02.json",
+      "sha256": "ad6aa8ddaf19b30b09b27c03e749d20793835476a91a7c99de5eb9fc24dc9c45"
+    }
+  ],
+  "candidate_validation": {
+    "isolated_unit_tests": "28/28 PASS",
+    "manifest_documents": 52,
+    "unique_external_ids": 52,
+    "unique_knowledge_ids": 52,
+    "unique_canonical_paths": 52,
+    "service_status": "synced_with_disabled_extras",
+    "database_documents": 1375,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "enabled_extras": 0,
+    "disabled_extras": 1323,
+    "unknown_extras": 0,
+    "vector_findings": 0,
+    "repair_plan_items": 0
+  },
+  "apply_contract": {
+    "preserve_legacy_publish_root": true,
+    "preserve_legacy_manifest": true,
+    "live_mirror_included": false,
+    "current_rebuild_included": false,
+    "database_change": false,
+    "vector_change": false,
+    "provider_change": false,
+    "collection_change": false,
+    "model_dimension_schema_change": false,
+    "document_enable_disable_delete": false
+  },
+  "required_post_apply_checks": [
+    "five target post-hashes match",
+    "knowledge governance unit tests pass",
+    "PAISHU CEO portable-only validator passes",
+    "internal capability gate remains 104 tasks across 15 domains",
+    "Markdown-first validator returns zero errors",
+    "G10 audit returns 52 source documents, zero missing/changed/enabled/unknown extras, 1323 disabled extras, zero findings and zero repair items"
+  ],
+  "digest_basis": "sha256 of canonical UTF-8 JSON after removing plan_digest and authorization_phrase",
+  "authorization_phrase": "我以知识库负责人 PAISHU 身份，授权执行审计契约 A1 计划 896fbd070ea12d87ee2cf6089a997adc3b2083b720ff251bae51a6f4485e6a5a：仅修改计划内5个目标，启用52份当前知识文档的显式 external_id 审计清单并保留旧发布清单兼容；禁止修改 Live、Current、数据库、向量、集合、Provider、模型、维度或 Schema，禁止启用、禁用或删除任何向量文档。",
+  "plan_digest": "896fbd070ea12d87ee2cf6089a997adc3b2083b720ff251bae51a6f4485e6a5a",
+  "mutation_authority": false,
+  "runtime_mutation_performed": false,
+  "vector_changed": false,
+  "database_changed": false
+}

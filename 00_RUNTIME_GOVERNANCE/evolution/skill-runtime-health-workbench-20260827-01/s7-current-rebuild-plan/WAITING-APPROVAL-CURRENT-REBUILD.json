@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-skill-health/current-rebuild-release-waiting-v1",
+  "state": "WAITING_APPROVAL",
+  "approved": false,
+  "action_class": "A2",
+  "mutation_authority": false,
+  "plan_id": "skill-runtime-health-current-rebuild-release-20260828-01",
+  "plan_sha256": "sha256:e61896c91ea87999c7038b65758d1e0d4aca0042679a91bd54c426b721e0b932",
+  "plan_digest": "sha256:bcf863283e99ba1d0b2978e09a67401c48972966dbf12d5746cf35884ca9ee0a",
+  "current_surface_prestate_digest": "sha256:bad0ac882bed7f3d665bea3329cae0ae06f106d78e5cc2e65ac73384d6de0c54",
+  "canonical_settlement_sha256": "sha256:7d89d5bb6cf9d410fb08891125e2ad5806219cdc384ca749f2a7fde1d9689025",
+  "portable_live_inventory_sha256": "sha256:c9971ff8efebd346c459cbc319c4180e70f077cd9bdeb95854ac847295024b9a",
+  "approval_text": "批准执行 Current rebuild/release plan skill-runtime-health-current-rebuild-release-20260828-01，plan sha256:e61896c91ea87999c7038b65758d1e0d4aca0042679a91bd54c426b721e0b932，plan digest sha256:bcf863283e99ba1d0b2978e09a67401c48972966dbf12d5746cf35884ca9ee0a，Current surface prestate digest sha256:bad0ac882bed7f3d665bea3329cae0ae06f106d78e5cc2e65ac73384d6de0c54，canonical settlement sha256:7d89d5bb6cf9d410fb08891125e2ad5806219cdc384ca749f2a7fde1d9689025，Portable/Live inventory sha256:c9971ff8efebd346c459cbc319c4180e70f077cd9bdeb95854ac847295024b9a。仅授权使用 build_current_package.py sha256:a1d078392663db06d104e93b5294404b358c5ef724c3fbb259ea034611c3c7fa 和 current_package_contract.py sha256:ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb 重建 PAISHU-Codex-Current：先在项目临时 staging 完成新ZIP，确认archive ready后删除 Current 永久面中计划绑定的旧6文件并发布新6文件。我确认该 Current publish 无回滚；任何prestate、source、builder或validator漂移必须在删除前停止，publish后异常只允许对新Current做focused settlement，不得恢复旧Current。发布后运行delivery-surface、checksum/freshness、restore dry-run、restored-runtime及final_release_check --package验证；clean_after_delivery仅允许report-only，不授权实际cleanup。本批准不授权Mac/Win、Portable、Live、memory、provider、network、background或其他输出路径。",
+  "strict_exclusions": [
+    "Mac surface mutation",
+    "Win surface mutation",
+    "Portable mutation",
+    "Live mutation",
+    "memory mutation",
+    "actual cleanup",
+    "provider",
+    "network",
+    "background",
+    "other output paths"
+  ]
+}

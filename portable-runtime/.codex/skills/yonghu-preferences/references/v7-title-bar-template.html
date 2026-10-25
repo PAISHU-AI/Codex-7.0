@@ -1,0 +1,53 @@
+<div id="{{root_id}}" class="pv7-root">
+  <style>
+    #{{root_id}} {
+      color-scheme: light dark;
+      --pv7-bg: light-dark(#fbfaf9, #111111);
+      --pv7-border: light-dark(#ded8d4, #383838);
+      --pv7-ink: light-dark(#201b19, #f5f2f0);
+      --pv7-muted: light-dark(#5d5551, #c9c4c0);
+      --pv7-accent: #CC7D5E;
+      --pv7-pill: light-dark(#f3e7e1, #2b211e);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      width: 100%; box-sizing: border-box;
+    }
+    #{{root_id}} * { box-sizing: border-box; }
+    #{{root_id}} .pv7-bar {
+      min-height: 60px; display: flex; align-items: center; gap: 12px;
+      padding: 9px 14px; border: 1px solid var(--pv7-border);
+      border-left: 4px solid var(--pv7-accent); border-radius: 16px;
+      background: var(--pv7-bg); color: var(--pv7-ink);
+    }
+    #{{root_id}} .pv7-avatar {
+      width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--pv7-pill); font-size: 18px; line-height: 1;
+    }
+    #{{root_id}} .pv7-roles {
+      min-width: 0; flex: 1; display: flex; align-items: center; gap: 10px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+    }
+    #{{root_id}} .pv7-roles::-webkit-scrollbar { display: none; }
+    #{{root_id}} .pv7-role { color: var(--pv7-muted); font-size: 12px; font-weight: 600; }
+    #{{root_id}} .pv7-role[data-primary="true"] { color: var(--pv7-ink); font-size: 15px; font-weight: 750; }
+    #{{root_id}} .pv7-sep { color: var(--pv7-accent); font-size: 14px; font-weight: 700; }
+    #{{root_id}} .pv7-version {
+      flex: 0 0 auto; padding: 8px 9px; border-radius: 999px;
+      color: var(--pv7-accent); background: var(--pv7-pill);
+      font-size: 11px; font-weight: 750;
+    }
+    @media (max-width: 520px) {
+      #{{root_id}} .pv7-bar { gap: 9px; padding: 8px 10px; min-height: 54px; }
+      #{{root_id}} .pv7-roles { gap: 7px; }
+      #{{root_id}} .pv7-role { font-size: 11px; }
+      #{{root_id}} .pv7-role[data-primary="true"] { font-size: 14px; }
+    }
+    @media (prefers-contrast: more) {
+      #{{root_id}} { --pv7-border: light-dark(#8d817a, #a9a09c); --pv7-muted: light-dark(#332d29, #e7e1de); }
+    }
+  </style>
+  <div class="pv7-bar" role="banner" aria-label="{{aria_label}}">
+    <span class="pv7-avatar" aria-hidden="true">🎭</span>
+    <span class="pv7-roles">{{roles_html}}</span>
+    <span class="pv7-version">v7.0</span>
+  </div>
+</div>

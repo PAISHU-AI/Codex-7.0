@@ -1,0 +1,49 @@
+{
+  "schema_version": "paishu-skill-health/specialist-agent-design-proposal-v1",
+  "status": "rejected-under-current-authority-model",
+  "mutation_authority": false,
+  "proposed_slug": "paishu-skill-governance-agent",
+  "parent_owner": "paishu-cto-agent",
+  "proposed_identity": "explicit-only narrow specialist execution Agent for 1-5 local Skill diagnostics; not an Executive Owner, second CEO, router, route, daemon, scheduler, or authority source",
+  "architectural_finding": "A CTO-subordinate specialist cannot dispatch a professional Skill. The actual system has no TOML Skill grant or static binding; the advisory capability map cannot create one.",
+  "decision": "reject-and-use-cto-direct-skill-selection",
+  "recommended_runtime_path": "Host or CEO selects paishu-cto-agent; CTO reads and invokes skill-runtime-health-workbench for the bounded dispatch",
+  "why_not_create": [
+    "the proposed Agent has no legal authority unavailable to CTO",
+    "direct specialist-to-Skill dispatch would add a forbidden privilege edge",
+    "the FDE precedent requires CTO-subordinate specialists to return Skill requests to CTO",
+    "adding an Agent would add routing and maintenance cost without a distinct Agent-level state machine"
+  ],
+  "binding_contract": {
+    "static_binding": false,
+    "toml_skill_grant": false,
+    "capability_map_binding": false,
+    "legal_dispatch": "paishu-cto-agent -> skill-runtime-health-workbench",
+    "skill_must_be_read_before_use": true,
+    "one_active_owner": "paishu-cto-agent"
+  },
+  "policy": {
+    "agent_implicit_invocation": false,
+    "skill_allow_implicit_invocation": false,
+    "foreground_only": true,
+    "target_limit": 5
+  },
+  "hypothetical_targets_if_future_independent_evidence_reverses_rejection": [
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent.toml",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/AGENT_RUNTIME.md",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/contracts/local-skill-diagnostics-contract.md",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/schemas/intake-v1.json",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/scripts/intake_policy.py",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/tests/test_agent_definition.py",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/tests/test_intake_policy.py",
+    "portable-runtime/.codex/agents/paishu-skill-governance-agent/evals/intake-cases.jsonl",
+    "scripts/validate_paishu_skill_governance_agent.py",
+    "docs/governance/paishu-skill-governance-agent.md"
+  ],
+  "future_transaction_if_reconsidered": {
+    "mode": "EVOLVE_AGENT",
+    "independent_from_skill_promotion": true,
+    "required_sequence": ["observe", "qualify", "freeze-eval", "isolated-stage", "tests", "shadow", "waiting-approval", "independent-rule-governor-apply", "portable-first", "live-parity", "fresh-session", "current-release"],
+    "skill_dispatch_authority": false
+  }
+}

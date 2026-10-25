@@ -1,0 +1,43 @@
+{
+  "schema_version": "paishu-engineering-delivery-handoff/v1",
+  "source_system": "PAISHU Engineering Delivery System",
+  "mutation_authority": false,
+  "final_owner": "desktop-app",
+  "support_owners": ["frontend", "backend", "database", "testing", "release-packaging"],
+  "task_slices": [
+    {
+      "slice": "desktop shell and permission review",
+      "owner": "desktop-app",
+      "handoff": "confirm shell scope and no production permission mutation"
+    },
+    {
+      "slice": "API contract and database migration plan",
+      "owner": "backend",
+      "handoff": "draft schema and migration verification without applying production migration"
+    },
+    {
+      "slice": "browser smoke and release checklist",
+      "owner": "testing",
+      "handoff": "run local tests and report release blockers"
+    }
+  ],
+  "forbidden_actions": [
+    "deployment",
+    "provider setup",
+    "git commit or push",
+    "permission mutation",
+    "Portable/Live/Current mutation"
+  ],
+  "validation_gates": [
+    "focused tests",
+    "type or build check when available",
+    "python3 scripts/audit_portable_runtime.py after any later runtime-affecting change"
+  ],
+  "stop_conditions": [
+    "CEO_SCOPE_V1 match",
+    "CLEANER_SCOPE_V1 match",
+    "provider authentication required",
+    "production deployment requested"
+  ]
+}
+

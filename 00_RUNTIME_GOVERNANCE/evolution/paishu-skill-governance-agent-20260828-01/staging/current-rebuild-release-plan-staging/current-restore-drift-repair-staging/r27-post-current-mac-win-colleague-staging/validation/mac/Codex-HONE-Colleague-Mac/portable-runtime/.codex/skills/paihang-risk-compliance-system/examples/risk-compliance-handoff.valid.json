@@ -1,0 +1,45 @@
+{
+  "schema_version": "paihang-risk-compliance-handoff/v1",
+  "source_system": "<UserName> Risk Compliance System",
+  "mutation_authority": false,
+  "final_owner": "security-review-pro",
+  "support_owners": [
+    "enterprise-legal-advisor",
+    "document-records-lifecycle-governor",
+    "security-threat-model"
+  ],
+  "task_slices": [
+    {
+      "slice": "risk register",
+      "owner": "security-review-pro",
+      "handoff": "identify blocked actions and evidence gaps"
+    },
+    {
+      "slice": "records and signing readiness",
+      "owner": "document-records-lifecycle-governor",
+      "handoff": "prepare proposal without deleting or sending envelopes"
+    },
+    {
+      "slice": "claim substantiation",
+      "owner": "policy-drafting-expert",
+      "handoff": "flag legal review needs without issuing binding advice"
+    }
+  ],
+  "forbidden_actions": [
+    "licensed professional advice",
+    "secret handling shortcut",
+    "permission mutation",
+    "record deletion",
+    "provider enforcement"
+  ],
+  "validation_gates": [
+    "risk eval validator",
+    "secret boundary review",
+    "portable runtime audit"
+  ],
+  "stop_conditions": [
+    "binding legal conclusion requested",
+    "secret content requested",
+    "permission change requested"
+  ]
+}

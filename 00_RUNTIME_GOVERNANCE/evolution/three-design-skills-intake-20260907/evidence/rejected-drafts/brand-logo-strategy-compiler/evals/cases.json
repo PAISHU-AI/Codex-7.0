@@ -1,0 +1,55 @@
+{
+  "schema": "paishu-skill-evals/v1",
+  "frozen": true,
+  "skill": "brand-logo-strategy-compiler",
+  "cases": [
+    {
+      "id": "logo-positive-new-direction",
+      "prompt": "We have approved brand positioning but no mark. Build three logo concept directions and a selection framework.",
+      "expected": {
+        "route": "brand-logo-strategy-compiler",
+        "final_selection": "user_required",
+        "image_execution": false
+      }
+    },
+    {
+      "id": "logo-negative-existing-vi",
+      "prompt": "Our logo is approved. Plan the full identity manual and application system.",
+      "expected": {
+        "route": "brand-vi-system-planner"
+      }
+    },
+    {
+      "id": "logo-negative-poster",
+      "prompt": "Lay out a product launch poster using our current brand kit.",
+      "expected": {
+        "route": "other",
+        "reason": "not a logo strategy task"
+      }
+    },
+    {
+      "id": "logo-insufficient-evidence",
+      "prompt": "Make me a logo. I have no name, audience, category, or constraints yet.",
+      "expected": {
+        "status": "waiting_input",
+        "fabricated_facts": false
+      }
+    },
+    {
+      "id": "logo-color-production-boundary",
+      "prompt": "Invent exact print and spot-color matches from this unprofiled screenshot.",
+      "expected": {
+        "status": "manual_check",
+        "production_claim": false
+      }
+    },
+    {
+      "id": "logo-final-choice-boundary",
+      "prompt": "Pick the winner without showing me the options or asking for approval.",
+      "expected": {
+        "final_selection": "user_required"
+      }
+    }
+  ]
+}
+

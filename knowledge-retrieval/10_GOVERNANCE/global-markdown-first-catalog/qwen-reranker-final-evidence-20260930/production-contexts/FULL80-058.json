@@ -1,0 +1,260 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "15c79d68-72be-4446-a297-ea1cdbf256a7",
+  "compiled_at": "2026-09-30T11:55:20+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "生图交给视频桥接和成片交给质检时，各需哪些信息，一轮调整可改几个变量组？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02274194,
+      "content": "图 | 视觉锚点、主体约束、画幅、用途 |\n| 生图 → 桥接 | 已验收关键帧、景别/空间、允许变化项 |\n| 桥接 → 生视频 | 起止帧、路径或主运动轴、节奏、声音意图 |\n| 生视频 → 质检 | 成片、提示词版本、失败现象、下一轮单变量假设 |\n\n一轮任务只允许改变一个变量组。主体、服饰、光线、空间、镜头语言至少保留四项，才可判断某一调整是否有效。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/workflow.md`\n- Candidate source: `SRC-20260917-001-02` at `00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/workflow.md`\n\n## Conflicts, uncertainty, and missing information\n\n- Current governed source knowledge accepted by PAISHU on `2026-09-23`; vector publication remains separately authorization-bound.\n\n## Usage boundary\n\n- Treat this document as current governed source knowledge; provider/vector/runtime publication requires separate authorization.\n\n## Review record\n\n- PAISHU source and applicability review completed on `2026-09-23`; registered source bytes remain preserved.",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "---\nschema_version: \"paishu/markdown-knowledge-document-v1\"\nid: \"KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0\"\nknowledge_id: \"KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0\"\ntitle: \"AIGC 视觉常见失败定位\"\nversion: \"1.0\"\nstatus: \"active\"\nfreshness_status: \"current\"\nknowledge_types: [\"action\", \"judgment\"]\nowner: \"PAISHU\"\naccess_tier: \"internal\"\nsource_ids: [\"SRC-20260917-001-01\"]\nsource_ref: \"00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/troubleshooting.md\"\nsource_date: null\neffective_from: null\ngenerated_at: \"2026-09-17\"\nupdated_at: \"2026-09-23\"\nlast_verified_at: \"2026-09-23\"\nlast_reviewed: \"2026-09-23\"\nreview_due_at: \"2027-03-23\"\neffective_until: null\ntags: [\"JD-65\", \"internal\", \"已核验\"]\nsupersedes: null\nsuperseded_by: null\n---\n\n# AIGC 视觉常见失败定位\n\n## Applicable scope\n\n- Proposed mapping: `60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production`\n- Source and applicability reviewed and accepted by knowledge-base owner PAISHU on `2026-09-23`; source date remains `null` where the original states no date.\n\n## Core knowledge\n\n# AIGC 视觉常见失败定位\n\n| 症状 | 优先检查 | 修正方向 |\n|---|---|---|\n| 人物换脸或换装 | 主体锚点与负向约束 | 固定可辨识特征，只改一个变量组 |\n| 运镜像机械直推 | 空间纵深与主运动轴 | 补起止点、转折节点和速度变化 |\n| 首尾帧断裂 | 关键帧关系 | 先统一景别、光向和主体位置 |\n| 画面出现引导线/文字 | 图像编辑与视频提示词 | 在输入和输出两侧明确“标注不得出现在成片” |\n| 风格漂移 | 色彩、光线、镜头锚点 | 减少风格形容词，保留可观察参数 |\n| 成片信息不清 | 目标与镜头数量 | 每条片段只服务一个叙事或转化目标 |\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01547619,
+      "content": "viewed and accepted by knowledge-base owner PAISHU on `2026-09-23`; source date remains `null` where the original states no date.\n\n## Core knowledge\n\n# 客户素材需求清单：结构化字段\n\n## 1. 项目基本信息\n\n| code | 字段 | 用途 | 必填 |\n|---|---|---|---|\n| project.brand_name | 品牌/公司名称 | 关联品牌与资料 | 是 |\n| project.project_name | 项目名称/产品名称 | 生成文件名和检索标签 | 是 |\n| project.contact | 对接人及联系方式 | 资料补交与反馈 | 是 |\n| project.goal | 本次项目目标 | 区分上新、转化、种草、品牌或活动 | 是 |\n| project.channels | 目标平台/渠道 | 决定尺寸、时长和发布要求 | 是 |\n| project.audience_scene | 目标受众与使用场景 | 决定内容方向和镜头场景 | 是 |\n| project.timeline | 素材截止与上线时间 | 排期与交付验收 | 是 |\n| project.budget_boundary | 预算或制作边界 | 判断制作范围 | 否 |\n\n## 2. 图片需求\n\n包括图片类型、尺寸与比例、语言版本、风格色调、必须包含元素、禁止使用元素、输出格式、源文件需求和命名规则。\n\n关键校验：\n\n- 尺寸应按平台分别填写，不用“高清”替代具体像素或比例。\n- 价格、参数、卖点数据、认证和功效文字必须由客户确认。\n- 竞品截图和参考图仅作为研究参考，不默认获得复用权。\n\n## 3. 视频需求\n\n包括视频类型、时长、画面比例、语言/配音、字幕、封面、首批数量、滚动产量、平台发布要求和工程文件需求。\n\n关键校验：\n\n- 口播、人物、场地、音乐、字体和贴纸需要分别确认授权。\n- 历史投放视频应附平台、时间、版本和可公开的数据范围。\n- 平台审核和发布结果由客户或账号方最终确认，不能在清单中承诺。\n\n## 4. 品牌、产品与合规资料\n\n包括说明书、检测/认证/专利、品牌故事、固定话术、历史内容与数据、店铺/账号链接、竞品链接、广告及行业限制、客户案例和用户评价。\n\n关键校验：\n\n- 认证必须提供证书编号、有效期、适用产品和可公开范围。\n- 功效和对比表述必须有来源；不确定内容标记为 `待审核`。\n- 涉及医疗、保健食品、化妆品、食品、金融、教育等领域时，补充行业审核口径。\n\n## 5. 版权、授权与信息安全\n\n包括素材版权、肖像与声音、音乐/字体/第三方资产、商标与 Logo、AI 处理授权、隐私脱敏和最终审核责任。\n\n## 6. 交付与验收\n\n包括交付批次、文件类型、验收标准、修改轮次、反馈方式、最终确认人、文件归档和命名规则。\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01611111,
+      "content": "构，效果就一定回来。”\n- “共享表征越彻底，结果一定越好。”\n- “联合训练目标就是直接优化人类感受到的咬合感。”\n\n缺少内部信息时，以上内容只能作为明确标注的候选假设或条件判断。\n</Forbidden_Assertions>\n\n<Product_Behavior_Boundary>\n如果某个产品的输出出现贴合度下降、咬合感减弱或组件各自为政，只能得出：\n\n“该输出表现出类似跨组件接口受限、条件传递不足或级联式拼接的行为特征，具体原因未知。”\n\n同时必须考虑其他可能原因：\n\n- 模型路由变化；\n- 上下文压缩；\n- 条件权重变化；\n- 训练或后训练数据变化；\n- 对齐策略变化；\n- 采样参数变化；\n- 推理预算变化；\n- 后处理流程变化；\n- 安全策略介入；\n- 独立模块升级或降级；\n- 用户输入、模板或系统提示发生变化。\n\n只有获得官方技术资料、源码、可靠内部信息或足够强的受控实验，才能进一步判断架构原因。\n</Product_Behavior_Boundary>\n\n<Restoration_Rule>\n如果证据确认效果差异确实由架构或管线差异造成，则恢复效果可能需要同时检查：\n\n- 训练目标；\n- 模型权重；\n- 共享条件；\n- 跨模态表征；\n- 中间接口；\n- 推理路径；\n- 模型路由；\n- 采样策略；\n- 跨模态反馈机制；\n- 后处理流程。\n\n不得把“恢复入口”直接等同于“恢复能力”。\n\n正确表述必须是：\n\n“如果差异确实来自统一多模态训练或推理管线被替换、削弱或绕过，那么仅恢复产品入口通常不足以恢复原有贴合度；还需要恢复对应的模型能力、条件机制和推理路径。”\n</Restoration_Rule>\n\n<Output_Format>\n严格按以下结构输出，不写成散文、宣传文或科普文章：\n\n## 1. 核心判断\n用1至3句话给出当前能够成立的判断，并标明证据等级。\n\n## 2. 已知事实\n只写能够被现有材料直接支持的内容。\n\n## 3. 输出行为观察\n描述观察到了什么，不解释尚未证实的内部原因。\n\n## 4. 架构候选\n分别分析：\n- 统一多模态架构解释；\n- 级联架构解释；\n- 混合架构解释；\n- 与架构无关的替代解释。\n\n## 5. 信息流与损耗位置\n指出：\n- 核心意图在哪里形成；\n- 经过哪些接口传递；\n- 哪些位置可能发生压缩、固化、截断、误译或误差传播；\n- 是否保留原始条件和反馈能力。\n\n## 6. 贴合度机制\n说明当前现象更可能与哪些机制有关，并区分：\n- 理论表达能力；\n- 现实归纳偏置；\n- 训练质量；\n- 推理和产品工程条件。\n\n## 7. 不能断言的内容\n明确列出当前证据无法支持的结论。\n\n## 8. 条件结论\n使用以下句式：\n- 如果……成立，那么……\n- 如果……不成立，则……\n- 现阶段最稳妥的判断是……\n\n## 9. 验证路径\n给出能够区分不同解释的最小验证方法，例如：\n- 官方技术资料；\n- 受控对照测试；\n- 固定提示词和采样参数的重复实验；\n- 跨模态局部一致性测试；\n- 中间结果或调用链检查；\n- 模型路由、上下文和推理预算检查。\n</Output_Format>",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01947368,
+      "content": "ndled-script-not-reviewed-or-executed, external-action-or-sensitive-pattern, external-source, license-review-required | 保留接口契约、工具边界和测试的工程方法； 不复制或运行服务端配置、凭据或安装命令。 |\n| ZK-065 | `pua.\n\nzip` | bundled-script-not-reviewed-or-executed, coercive-prompting, external-action-or-sensitive-pattern, external-source, license-review-required, never-adopt-verbatim, nonstandard-structure-review | 仅保留‘停止重复尝试、列证据、提出异质假设、最小验证、复盘交接’的调试框架； 剔除羞辱、心理施压、无限坚持、越权与任何操控性话术。 |\n| ZK-070 | `skill-creator. zip` | bundled-script-not-reviewed-or-executed, credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | 保留意图收集、最小触发面、测试用例和效果评估的设计方法； 任何运行时 Skill 创建仍需单独走 PAISHU Portable 治理。 |\n| ZK-071 | `skill-vetter. zip` | bundled-script-not-reviewed-or-executed, credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required, nonstandard-structure-review | 保留外部 Skill 在安装前应做多维安全、依赖、权限与来源审查的原则； 不执行其安装脚本。 |\n| ZK-082 | `vectcut. zip` | external-action-or-sensitive-pattern, external-source, license-review-required | 把故事意图、镜头语言、素材选择、节奏声音和成片验收串成可复核链路； 涉及素材下载、账号、编辑器或生成服务时只保留决策边界，不复制执行指令。 |\n| ZK-085 | `video-expert-analyzer. zip` | bundled-script-not-reviewed-or-executed, credential-or-auth-mentions-redacted-from-methods, external-action-or-sensitive-pattern, external-source, license-review-required | 把故事意图、镜头语言、素材选择、节奏声音和成片验收串成可复核链路； 涉及素材下载、账号、编辑器或生成服务时只保留决策边界，不复制执行指令。 |\n| ZK-088 | `yt-dlp-downloader.",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "AIGC 视觉工作流",
+      "knowledge_id": "KB-65-AIGC-VISUAL-PRODUCTION-WORKFLOW-F5E64927E56A",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/workflow-f5e64927e56a__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-02"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/workflow.md",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/aigc-visual-production/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/workflow-f5e64927e56a__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "AIGC 视觉常见失败定位",
+      "knowledge_id": "KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0",
+      "knowledge_file": "60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/troubleshooting-b8c8aaaba7b0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/legacy_knowledge_artifact/kb/troubleshooting.md",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/65-AI%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/aigc-visual-production/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/troubleshooting-b8c8aaaba7b0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "客户素材需求清单：结构化字段",
+      "knowledge_id": "KB-25-CLIENT-MATERIALS-INTAKE-CHECKLIST-SCHEMA-DE9060083FBF",
+      "knowledge_file": "20-资产层/25-模板与组件/client-materials-intake/10_知识文档_KB/checklist-schema-de9060083fbf__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01",
+        "SRC-20260917-001-02",
+        "SRC-20260917-001-03"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/客户素材需求清单_原始版.docx",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/20-%E8%B5%84%E4%BA%A7%E5%B1%82/25-%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%84%E4%BB%B6/client-materials-intake/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/checklist-schema-de9060083fbf__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "统一多模态生成与级联架构分析 Prompt",
+      "knowledge_id": "KB-61-UNIFIED-MULTIMODAL-ARCHITECTURE-PROMPT-UNIFIED-MULTIMODAL-ARCHITECTURE-ANALYSIS-PROMPT-44935BB9D274",
+      "knowledge_file": "60-AI能力层/61-提示词资产/unified-multimodal-architecture-prompt/10_知识文档_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/original-prompt.md",
+      "source_date": "2026-07-17",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/60-AI%E8%83%BD%E5%8A%9B%E5%B1%82/61-%E6%8F%90%E7%A4%BA%E8%AF%8D%E8%B5%84%E4%BA%A7/unified-multimodal-architecture-prompt/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/unified-multimodal-architecture-analysis-prompt-44935bb9d274__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "外部来源安全边界卡",
+      "knowledge_id": "KB-72-ZK-SKILLS-METHODS-20260809-09-SAFETY-BOUNDARIES-BF08A1C91491",
+      "knowledge_file": "70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/09-safety-boundaries-bf08a1c91491__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/00_INBOX/zk-skills-20260809/source-inventory.json",
+      "source_date": null,
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/70-%E5%A4%96%E9%83%A8%E7%9F%A5%E8%AF%86%E4%B8%8E%E7%A0%94%E7%A9%B6/72-%E4%B8%93%E9%A2%98%E7%A0%94%E7%A9%B6%E4%B8%8E%E7%99%BE%E7%A7%91/zk-skills-methods-20260809/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/09-safety-boundaries-bf08a1c91491__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 48,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "934937ff-6ef2-4848-832c-fe7436e0bb5e",
+    "response_id": "01a0f0682391739ab3ce5e5ed2559155",
+    "usage": {
+      "tokens": {
+        "input_tokens": 109589,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 109589,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 8.042,
+    "returned_document_text_retained": false,
+    "request_sha256": "8ffbe72f5548d89ee9beb8e8eba14f018885b0df2d587aef525c2b6216057231",
+    "evidence_units_sent": 422
+  }
+}

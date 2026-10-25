@@ -1,0 +1,198 @@
+{
+  "schema_version": "paishu-g11-readonly-capability-inventory-v1",
+  "captured_at": "2026-07-24T01:57:27+08:00",
+  "mutation_authority": false,
+  "scope": {
+    "allowed": [
+      "read currently visible plugin/App/MCP/tool surface availability",
+      "read plugin permission mode",
+      "read minimal auth/profile/account status only when a dedicated identity/status endpoint exists"
+    ],
+    "forbidden": [
+      "login",
+      "install",
+      "upload",
+      "write remote state",
+      "remote E2E",
+      "Live sync",
+      "Current rebuild",
+      "GLOBAL_CLOSED claim"
+    ]
+  },
+  "privacy": {
+    "raw_personal_identifiers_stored": false,
+    "raw_business_content_stored": false,
+    "notes": [
+      "Gmail profile returned an authenticated profile; email, id, picture URL, and name are intentionally not stored here.",
+      "GitHub installation/account status returned at least one installed user account; raw installation id and account id are intentionally not stored here.",
+      "Hugging Face whoami returned an authenticated user; raw username is intentionally not stored here.",
+      "Business-content listing endpoints such as brand kits, sites, docs, designs, emails, repositories, and files were not called."
+    ]
+  },
+  "permission_default": {
+    "mode": "Allow low-risk actions",
+    "source": "Plugin Management _get_app_permissions"
+  },
+  "surfaces": [
+    {
+      "name": "Gmail",
+      "category": "provider_connector",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "available-authorized",
+      "auth_probe": "dedicated profile endpoint returned authenticated profile",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "GitHub",
+      "category": "provider_connector",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "available-authorized",
+      "auth_probe": "installed accounts and installations endpoints returned at least one installed user account",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Hugging Face",
+      "category": "provider_connector",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "available-authorized",
+      "auth_probe": "whoami endpoint returned authenticated identity",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Canva",
+      "category": "provider_app",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "unknown",
+      "auth_probe": "not called; available status is permission-surface only because brand-kit listing may expose user content",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Sites",
+      "category": "provider_app",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "unknown",
+      "auth_probe": "not called; site listing may expose user content and was outside minimal auth-status inventory",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Gamma",
+      "category": "provider_app",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "unknown",
+      "auth_probe": "no dedicated minimal auth endpoint was used",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Codex Document Control",
+      "category": "app_control",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "unknown",
+      "auth_probe": "no connected document session inventory was called in this G11 provider/App pass",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Adobe (formerly Photoshop)",
+      "category": "provider_app",
+      "permission_status": "found",
+      "permission_mode": "Use my default",
+      "availability": "unknown",
+      "auth_probe": "not called; brand and board endpoints may expose or create provider resources",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Data Analytics",
+      "category": "tool_surface",
+      "permission_status": "not_installed_by_name",
+      "permission_mode": null,
+      "availability": "unknown",
+      "auth_probe": "tool/skill surfaces are visible in runtime metadata, but plugin permission lookup by name returned not_installed",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Browser",
+      "category": "local_tool_surface",
+      "permission_status": "bundled_surface_seen",
+      "permission_mode": null,
+      "availability": "unknown",
+      "auth_probe": "local bundled tool surface seen in plugin cache; no browser session or remote page was opened",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Chrome",
+      "category": "local_tool_surface",
+      "permission_status": "bundled_surface_seen",
+      "permission_mode": null,
+      "availability": "unknown",
+      "auth_probe": "local bundled tool surface seen in plugin cache; no Chrome automation was invoked",
+      "content_read": false,
+      "mutation": false
+    },
+    {
+      "name": "Computer Use",
+      "category": "local_tool_surface",
+      "permission_status": "bundled_surface_seen",
+      "permission_mode": null,
+      "availability": "unknown",
+      "auth_probe": "local bundled tool surface seen in plugin cache; no desktop capture/control was invoked",
+      "content_read": false,
+      "mutation": false
+    }
+  ],
+  "recommended_plugins_not_installed": [
+    "Atlassian Rovo",
+    "Box",
+    "Figma",
+    "Google Calendar",
+    "Google Drive",
+    "Notion",
+    "Outlook Calendar",
+    "Outlook Email",
+    "SharePoint",
+    "Slack",
+    "Teams"
+  ],
+  "commands_and_tools_used": [
+    "Plugin Management _get_app_permissions for exact named apps",
+    "Gmail _get_profile",
+    "GitHub _list_installed_accounts",
+    "GitHub _list_installations",
+    "Hugging Face _hf_whoami",
+    "local find over ~/.codex/plugins/cache",
+    "local read of G11-REMAINING-CLOSURE-PLAN.md"
+  ],
+  "not_called": [
+    "Gmail message search/read/list labels/list drafts/send/draft/archive/delete",
+    "GitHub repository/issue/PR content operations",
+    "Hugging Face model/dataset/space/job operations",
+    "Canva brand kit/design operations",
+    "Sites list/save/deploy/domain operations",
+    "Gamma generation operations",
+    "Adobe brand/board operations",
+    "Codex Document Control session inspection",
+    "remote E2E probes"
+  ],
+  "g11_result": {
+    "provider_authorization_inventory": "partial_pass",
+    "protected_app_state": "manual_check",
+    "remote_e2e_behavior": "manual_check",
+    "fresh_session_custom_agent_discovery": "manual_check",
+    "overall_g11": "manual_check"
+  }
+}

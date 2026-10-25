@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+import importlib.util,json,os
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+P=Path(__file__).resolve().parents[3];E=P/"portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py";Q=P/"00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-prompt-migration-v5-successor.json";O=P/"00_RUNTIME_GOVERNANCE/queues/authorizations/queue-22f09843e55cef72a37e565c-v5-memory-sync-not-applicable-rev119.json";T="REMEDIATE-RUNTIME-MEMORY-SYNC"
+s=importlib.util.spec_from_file_location("v5_na_engine",E);e=importlib.util.module_from_spec(s);s.loader.exec_module(e);q=e.load_queue(Q);d={"schema_version":e.APPROVAL_SCHEMA,"task_id":T,"decision":"not_applicable","approver":"paishu-owner","rationale":"V5 exact source migration excludes Host and Runtime memory synchronization.","queue_id":q["queue_id"],"catalog_sha256":q["catalog_sha256"],"target_mode":"REMEDIATE","binding_revision":q["revision"],"plan_digest":q["plan_digest"],"target_bindings_digest":q["target_bindings_digest"],"issued_at":datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds"),"sensitive_data_included":False,"raw_session_content_included":False,"engine_sha256":e.engine_sha256(),"phase_slice_bindings_digest":q["phase_slice_bindings_digest"]};body=json.dumps(d,ensure_ascii=False,indent=2).encode()+b"\n";fd=os.open(O,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.write(fd,body);os.fsync(fd);os.close(fd)

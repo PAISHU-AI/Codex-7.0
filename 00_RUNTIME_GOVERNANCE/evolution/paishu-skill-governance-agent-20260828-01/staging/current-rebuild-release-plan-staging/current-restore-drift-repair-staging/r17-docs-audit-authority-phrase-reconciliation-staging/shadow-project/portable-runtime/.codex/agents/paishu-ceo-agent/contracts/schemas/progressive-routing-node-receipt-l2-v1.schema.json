@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"paishu-progressive-routing-node-receipt-l2-v1.schema.json",
+  "type":"object",
+  "required":["schema_version","receipt_id","run_id","route_contract","gate_outcomes","entrypoint","primary_owner","support_owner_handoffs","allowed_edge_id","stable_reason_code","queue_id","audit_id","finding_ids","catalog_sha256","capability_registry_sha256","progressive_registry_sha256","target_realpaths","target_prehashes","plan_digest","action_class","authorization_status","platform_permission_status","validation_evidence","drift_status","freshness_status","mutation_authority","runtime_mutation_performed","next_safe_action","timestamp"],
+  "properties":{
+    "schema_version":{"const":"paishu-progressive-routing/node-receipt-l2/v1"},"receipt_id":{"type":"string"},"run_id":{"type":"string"},
+    "route_contract":{"type":"string"},"gate_outcomes":{"type":"array","items":{"type":"object"}},"entrypoint":{"type":"string"},
+    "primary_owner":{"type":["string","null"]},"support_owner_handoffs":{"type":"array","items":{"type":"object"}},
+    "allowed_edge_id":{"type":["string","null"]},"stable_reason_code":{"type":"string"},"queue_id":{"type":["string","null"]},
+    "audit_id":{"type":["string","null"]},"finding_ids":{"type":"array","items":{"type":"string"}},
+    "catalog_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"capability_registry_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "progressive_registry_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"target_realpaths":{"type":"array","items":{"type":"string"}},
+    "target_prehashes":{"type":"object","additionalProperties":{"type":["string","null"]}},"plan_digest":{"type":"string"},
+    "action_class":{"enum":["A0","A1","A2"]},"authorization_status":{"enum":["not_required","waiting_A2","authorized","invalidated"]},
+    "authorization_evidence_hash":{"type":["string","null"]},"platform_permission_status":{"enum":["not_required","unknown","required","granted","denied"]},
+    "phase_slice_binding":{"type":["object","null"]},"validation_evidence":{"type":"array","items":{"type":"object"}},
+    "posthashes":{"type":"object","additionalProperties":{"type":["string","null"]}},"drift_status":{"enum":["not_checked","match","drift"]},
+    "freshness_status":{"enum":["candidate","current","stale","unknown"]},"closeout_status":{"type":["string","null"]},
+    "mutation_authority":{"type":"boolean"},"runtime_mutation_performed":{"type":"boolean"},"next_safe_action":{"type":"string"},"timestamp":{"type":"string","format":"date-time"}
+  },
+  "additionalProperties":true
+}

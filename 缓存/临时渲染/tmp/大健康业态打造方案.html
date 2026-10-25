@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大健康业态从诊断到资产化打造方案｜PAISHU</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root {
+      --ink: #06111a;
+      --paper: #f4f7f6;
+      --paper2: #e7efec;
+      --line: rgba(10, 43, 53, .18);
+      --white: #f6faf9;
+      --muted: #a8bbb8;
+      --cyan: #7ce7d8;
+      --cyan2: #0da99e;
+      --pink: #fe837b;
+      --sun: #f5ca65;
+      --blue: #7bc5fb;
+      --dark: #061118;
+      --dark2: #0b2025;
+      --danger: #f06c70;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dce4e1; color: var(--ink); font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", sans-serif; }
+    .page {
+      position: relative; width: 210mm; height: 297mm; overflow: hidden;
+      padding: 18mm 20mm 16mm; background:
+        radial-gradient(circle at 90% 8%, rgba(124,231,216,.17), transparent 26%),
+        radial-gradient(circle at 4% 92%, rgba(254,131,123,.12), transparent 28%),
+        linear-gradient(135deg, #07141a, #0a252a 53%, #081619);
+      color: var(--white); break-after: page; page-break-after: always;
+    }
+    .page::before { content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size: 10mm 10mm; mask-image: linear-gradient(to bottom, black, transparent 88%); pointer-events:none; }
+    .page.light { background: var(--paper); color: var(--ink); }
+    .page.light::before { background-image: linear-gradient(rgba(6,17,26,.035) 1px,transparent 1px), linear-gradient(90deg,rgba(6,17,26,.035) 1px,transparent 1px); }
+    .page.cyan-page { background: linear-gradient(135deg,#06181d,#0c3f42 58%,#145f62); }
+    .page.rose-page { background: linear-gradient(135deg,#1b1320,#592c35 63%,#202022); }
+    .page.sand-page { background: linear-gradient(135deg,#f4ecd5,#eee1bd 56%,#dbd4ba); color: #17262b; }
+    .page > * { position: relative; z-index: 1; }
+    .nav { height: 9mm; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.18); font-size:8.5pt; letter-spacing:.12em; color: var(--muted); }
+    .light .nav, .sand-page .nav { border-color:var(--line); color:#53726d; }
+    .brand { display:flex; gap:2.5mm; align-items:center; font-weight:800; letter-spacing:.1em; }
+    .mark { width:5.2mm; height:5.2mm; border-radius:50%; background:var(--cyan); color:var(--dark); display:grid; place-items:center; font-size:7pt; letter-spacing:0; font-weight:900; }
+    .nav-right { font-size:7.5pt; letter-spacing:.09em; }
+    .footer { position:absolute; left:20mm; right:20mm; bottom:8.5mm; display:flex; justify-content:space-between; color:rgba(232,246,244,.6); font-size:7.5pt; letter-spacing:.08em; }
+    .light .footer, .sand-page .footer { color:#55706c; }
+    .kicker { margin-top:13mm; color:var(--cyan); font-size:10pt; font-weight:800; letter-spacing:.15em; }
+    h1,h2,h3,p { margin:0; }
+    h1 { margin-top:8mm; max-width:135mm; font-size:34pt; line-height:1.18; letter-spacing:-.04em; font-weight:900; }
+    h2 { font-size:23pt; line-height:1.25; letter-spacing:-.035em; font-weight:900; }
+    h3 { font-size:12.5pt; line-height:1.35; font-weight:800; }
+    .lead { margin-top:5mm; max-width:137mm; font-size:12pt; line-height:1.7; color:#c2d8d5; }
+    .light .lead, .sand-page .lead { color:#4c6966; }
+    .rule { width:31mm; height:2px; margin:8mm 0; background:linear-gradient(90deg,var(--pink),var(--cyan),transparent); }
+    .cover-ring { position:absolute; width:134mm; height:134mm; right:-42mm; bottom:-24mm; border:1px solid rgba(124,231,216,.45); border-radius:50%; box-shadow: inset 0 0 0 15mm rgba(124,231,216,.04), inset 0 0 0 31mm rgba(124,231,216,.05), 0 0 35mm rgba(124,231,216,.12); }
+    .cover-block { position:absolute; bottom:29mm; left:20mm; width:119mm; border-left:2px solid var(--pink); padding:4mm 0 4mm 5mm; color:#d2e6e2; font-size:11pt; line-height:1.75; }
+    .cover-meta { position:absolute; right:20mm; bottom:22mm; text-align:right; color:#a7cbc6; font-size:8pt; line-height:1.8; letter-spacing:.1em; }
+    .page-title { margin-top:13mm; display:flex; gap:5mm; align-items:flex-start; }
+    .page-no { flex:0 0 auto; color:var(--pink); font-weight:900; letter-spacing:.06em; font-size:16pt; line-height:1.2; }
+    .page-title p { margin-top:3mm; max-width:139mm; color:#c6dbd7; line-height:1.65; font-size:11.2pt; }
+    .light .page-title p, .sand-page .page-title p { color:#4c6864; }
+    .grid { display:grid; gap:4mm; margin-top:9mm; }
+    .g2 { grid-template-columns:repeat(2,1fr); }
+    .g3 { grid-template-columns:repeat(3,1fr); }
+    .card { min-height:35mm; padding:5mm; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.055); border-radius:2.5mm; }
+    .light .card, .sand-page .card { background:rgba(255,255,255,.5); border-color:var(--line); }
+    .card .mini { display:block; margin-bottom:3mm; color:var(--cyan); font-size:8pt; font-weight:900; letter-spacing:.13em; }
+    .light .card .mini, .sand-page .card .mini { color:#087c76; }
+    .card p { margin-top:2mm; font-size:9.6pt; line-height:1.6; color:#c3d7d4; }
+    .light .card p, .sand-page .card p { color:#4c6765; }
+    .card.pink { border-top:3px solid var(--pink); }
+    .card.yellow { border-top:3px solid var(--sun); }
+    .card.blue { border-top:3px solid var(--blue); }
+    .card.cyan { border-top:3px solid var(--cyan); }
+    .statement { margin-top:9mm; padding:5.5mm 6mm; background:rgba(124,231,216,.1); border-left:3px solid var(--cyan); color:#dff4ef; font-size:12pt; line-height:1.6; font-weight:700; }
+    .light .statement, .sand-page .statement { background:rgba(13,169,158,.12); color:#173d3a; }
+    .nine { display:grid; grid-template-columns:repeat(3,1fr); gap:3.5mm; margin-top:8mm; }
+    .nine > div { min-height:31mm; border:1px solid rgba(255,255,255,.21); border-radius:2.5mm; padding:4.5mm; background:rgba(255,255,255,.06); }
+    .nine b { display:block; color:var(--cyan); font-size:13pt; line-height:1; }
+    .nine span { display:block; margin-top:2.5mm; font-weight:800; font-size:9.5pt; line-height:1.45; }
+    .scope { margin-top:7mm; padding:4.5mm 5mm; border:1px dashed rgba(124,231,216,.7); color:#d4ece8; font-size:9.7pt; line-height:1.55; }
+    .light .nine > div, .sand-page .nine > div { background:rgba(255,255,255,.58); border-color:var(--line); }
+    .light .nine b, .sand-page .nine b { color:#087c76; }
+    .light .nine span, .sand-page .nine span { color:#173330; }
+    .light .scope, .sand-page .scope { color:#164642; border-color:rgba(13,169,158,.55); background:rgba(13,169,158,.08); }
+    .flow { margin-top:12mm; display:flex; align-items:stretch; gap:0; }
+    .flow-item { position:relative; flex:1; padding:5.5mm 3.5mm 4.5mm; min-height:40mm; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); }
+    .flow-item + .flow-item { border-left:0; }
+    .flow-item b { color:var(--cyan); font-size:8pt; letter-spacing:.1em; }
+    .flow-item span { display:block; margin-top:3mm; font-size:10pt; line-height:1.45; font-weight:800; }
+    .flow-item small { display:block; margin-top:2mm; font-size:8.2pt; line-height:1.45; color:#b6ceca; }
+    .build-lane { margin-top:8mm; display:grid; grid-template-columns:25mm 1fr; gap:4mm; }
+    .lane-num { color:var(--cyan); font-size:23pt; font-weight:900; line-height:1; }
+    .lane-row { display:grid; grid-template-columns:31mm 1fr 42mm; gap:3mm; padding:3.4mm 0; border-top:1px solid rgba(255,255,255,.16); font-size:9.5pt; line-height:1.45; }
+    .lane-row b { color:#eaf8f5; } .lane-row span { color:#b9d0cc; } .lane-row em { color:var(--sun); font-style:normal; font-size:8.4pt; }
+    .light .lane-row { border-color:var(--line); } .light .lane-row b { color:#13302f; } .light .lane-row span { color:#4d6966; } .light .lane-row em { color:#9a6820; }
+    .table { margin-top:8mm; border-top:1px solid rgba(255,255,255,.28); }
+    .tr { display:grid; grid-template-columns:28mm 1fr 43mm; border-bottom:1px solid rgba(255,255,255,.18); min-height:16mm; }
+    .tr div { padding:3.5mm 3mm; font-size:9.2pt; line-height:1.45; }
+    .tr .head { color:var(--cyan); font-weight:900; font-size:8.3pt; letter-spacing:.09em; }
+    .tr div:last-child { color:var(--sun); }
+    .light .table,.light .tr { border-color:var(--line); } .light .tr .head { color:#087c76; } .light .tr div:last-child { color:#9a6820; }
+    .asset-board { margin-top:8mm; display:grid; grid-template-columns:1.2fr .8fr; gap:5mm; }
+    .asset-stage { min-height:122mm; border:1px solid rgba(255,255,255,.26); border-radius:3mm; padding:7mm; background:linear-gradient(145deg, rgba(124,231,216,.13), rgba(255,255,255,.035)); }
+    .asset-stage .dots { height:50mm; display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+    .asset-stage .dot { border-radius:50%; border:1px solid rgba(255,255,255,.4); background:radial-gradient(circle at 32% 30%, rgba(124,231,216,.8), rgba(124,231,216,.05) 65%); }
+    .asset-stage .dot:nth-child(2) { background:radial-gradient(circle at 32% 30%, rgba(254,131,123,.8), rgba(254,131,123,.04) 65%); }
+    .asset-stage .dot:nth-child(3) { background:radial-gradient(circle at 32% 30%, rgba(245,202,101,.75), rgba(245,202,101,.04) 65%); }
+    .asset-stage h3 { margin-top:5mm; font-size:15pt; } .asset-stage p { margin-top:3mm; color:#c4dad6; font-size:10pt; line-height:1.65; }
+    .asset-list { display:grid; gap:3.5mm; align-content:start; }
+    .asset-list .card { min-height:27mm; }
+    .film { margin-top:8mm; height:39mm; border-top:2px dashed rgba(255,255,255,.65); border-bottom:2px dashed rgba(255,255,255,.65); display:grid; grid-template-columns:repeat(7,1fr); gap:2mm; padding:4mm 0; }
+    .film div { background:linear-gradient(145deg,rgba(254,131,123,.55),rgba(124,231,216,.2)); border-radius:1.5mm; }
+    .film div:nth-child(even) { background:linear-gradient(145deg,rgba(124,197,251,.52),rgba(245,202,101,.18)); }
+    .triptych { margin-top:9mm; display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+    .triptych > div { min-height:75mm; padding:5mm; border-radius:3mm; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); }
+    .triptych b { font-size:16pt; color:var(--cyan); } .triptych p { margin-top:5mm; color:#c5dad7; font-size:10pt; line-height:1.65; }
+    .loop { margin:13mm auto 0; width:138mm; height:138mm; position:relative; border:2px solid rgba(124,231,216,.66); border-radius:50%; box-shadow:inset 0 0 0 10mm rgba(124,231,216,.05), 0 0 18mm rgba(124,231,216,.1); }
+    .loop-core { position:absolute; inset:42mm; display:grid; place-items:center; border-radius:50%; background:rgba(124,231,216,.15); text-align:center; font-weight:900; line-height:1.5; }
+    .tag { position:absolute; width:44mm; padding:3.5mm; border:1px solid rgba(255,255,255,.24); border-radius:2mm; background:#0d282d; font-size:8.7pt; line-height:1.45; }
+    .tag b { color:var(--cyan); }
+    .tag.a { top:-3mm; left:45mm; } .tag.b { top:48mm; right:-27mm; } .tag.c { bottom:-3mm; left:45mm; } .tag.d { top:48mm; left:-27mm; }
+    .gates { margin-top:10mm; display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+    .gate { min-height:34mm; padding:4mm; background:rgba(255,255,255,.06); border-top:3px solid var(--cyan); }
+    .gate:nth-child(2) { border-color:var(--pink); } .gate:nth-child(3) { border-color:var(--sun); } .gate:nth-child(4) { border-color:var(--blue); }
+    .gate b { font-size:10pt; } .gate p { margin-top:2mm; color:#c2d8d4; font-size:8.5pt; line-height:1.5; }
+    .closing { margin-top:22mm; max-width:140mm; font-size:28pt; font-weight:900; line-height:1.28; letter-spacing:-.035em; }
+    .closing span { color:var(--cyan); }
+    .check { margin-top:11mm; display:grid; grid-template-columns:repeat(2,1fr); gap:3mm; }
+    .check div { padding:4mm; border-left:2px solid var(--pink); background:rgba(255,255,255,.06); font-size:9.5pt; line-height:1.55; }
+    .check b { color:var(--cyan); }
+    @media screen { .page { margin:12px auto; box-shadow:0 12px 35px rgba(6,17,26,.22); } }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="cover-ring"></div>
+    <div class="nav"><div class="brand"><span class="mark">P</span>PAISHU / HEALTH FORMAT</div><div class="nav-right">从诊断到资产化 · 业态打造版</div></div>
+    <div class="kicker">HEALTH FORMAT / ASSET OPERATING SYSTEM</div>
+    <h1>大健康业态<br>从诊断到资产化<br>打造方案</h1>
+    <div class="rule"></div>
+    <p class="lead">以用户确认的九大领域为产业全景；以一条选定业务线为独立打造单元。把诊断、Agent、知识库、AI 流程助手、视觉资产、短剧化、分发与更新，建设成可持续调用的经营资产系统。</p>
+    <div class="cover-block">不预设陪跑周期，不以一轮内容交付为终点。每一阶段由范围、资料、授权、责任人与验收条件共同决定是否进入下一阶段。</div>
+    <div class="cover-meta">PAISHU<br>CONTENT &amp; DATA ASSET WORKBENCH<br>2026</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>01</span></div>
+  </section>
+
+  <section class="page cyan-page">
+    <div class="nav"><div class="brand"><span class="mark">00</span>ASSET OPERATING SYSTEM</div><div class="nav-right">原方案主链 · 完整保留</div></div>
+    <div class="page-title"><div class="page-no">00</div><div><h2>不是做一批内容，而是建立九项可复用资产</h2><p>原方案的核心不是普通传播服务，而是把企业的判断、资料、流程、表达与反馈连接为会持续更新的经营系统。</p></div></div>
+    <div class="flow">
+      <div class="flow-item"><b>01</b><span>业态诊断</span><small>先识别业务线、断点、资料与责任。</small></div>
+      <div class="flow-item"><b>02–04</b><span>智能资产</span><small>企业 Agent、知识库、AI 流程助手。</small></div>
+      <div class="flow-item"><b>05–07</b><span>表达资产</span><small>视觉、IP/品牌/产品短剧化、AI 3D 延展。</small></div>
+      <div class="flow-item"><b>08–09</b><span>增长与回流</span><small>内容分发训练、数据复盘、知识更新。</small></div>
+    </div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">ORIGINAL VALUE</span><h3>短剧化仍是核心表达</h3><p>让故事、案例、服务场景与产品价值进入连续、可复用的内容表达，而不只发布零散素材。</p></div>
+      <div class="card yellow"><span class="mini">FORMAT ADAPTATION</span><h3>大健康只改变边界</h3><p>行业适配发生在业务线、资料、审校与责任上；不以泛化业态框架替换原资产化主链。</p></div>
+      <div class="card cyan"><span class="mini">BUILDING LOGIC</span><h3>建设不是陪跑</h3><p>以阶段成果与可调用性推进，周期随业务复杂度、授权与验收条件而定。</p></div>
+    </div>
+    <div class="statement">建设对象是“可追溯、可调用、可审校、可更新”的经营资产；不是诊疗建议、监管分类或结果承诺。</div>
+    <div class="footer"><span>PAISHU · 大健康业态资产化</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">Ⅰ</span>HEALTH INDUSTRY PANORAMA</div><div class="nav-right">九大核心领域 · 用户确认口径</div></div>
+    <div class="page-title"><div class="page-no">Ⅰ</div><div><h2>九大核心领域：产业全景，而不是一次性范围</h2><p>以下九类是本方案的行业适配边界。每一类都可以进入项目选择，但不会被自动混为同一项目范围。</p></div></div>
+    <div class="nine">
+      <div><b>01</b><span>医疗服务与医疗产业</span></div>
+      <div><b>02</b><span>医药与医疗器械产业</span></div>
+      <div><b>03</b><span>健康管理与预防产业</span></div>
+      <div><b>04</b><span>健康食品与保健品产业</span></div>
+      <div><b>05</b><span>健康养老与康养产业</span></div>
+      <div><b>06</b><span>健康科技与数字医疗产业</span></div>
+      <div><b>07</b><span>健康旅游与养生产业</span></div>
+      <div><b>08</b><span>运动健康与休闲产业</span></div>
+      <div><b>09</b><span>健康保险与金融产业</span></div>
+    </div>
+    <div class="scope"><b>范围规则：</b>一次先锚定一条业务线；若涉及跨领域经营，分别确认事实、资料、数据边界、责任、流程与验收。九大领域用于经营建模，不构成医学、法律或监管判断。</div>
+    <div class="footer"><span>PAISHU · 产业全景 / 业务线选择</span><span>03</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">A</span>FORMAT SELECTION</div><div class="nav-right">从全景到一条业务线</div></div>
+    <div class="page-title"><div class="page-no">A</div><div><h2>从产业全景中，选定一条业务线独立打造</h2><p>先把对象说清楚，才谈资产化。业务线是资料、服务、内容、数据、责任与验收的共同边界。</p></div></div>
+    <div class="build-lane">
+      <div class="lane-num">01</div>
+      <div>
+        <div class="lane-row"><b>选定对象</b><span>所属领域、业务线、地区/渠道、目标人群与服务入口。</span><em>待客户确认</em></div>
+        <div class="lane-row"><b>明确可用资料</b><span>服务/产品说明、品牌材料、FAQ、SOP、内容、案例与审批记录。</span><em>授权后纳入</em></div>
+        <div class="lane-row"><b>设定责任</b><span>业务负责人、专业审校、隐私/法务/广告合规与内容负责人。</span><em>明确到人</em></div>
+        <div class="lane-row"><b>冻结首批场景</b><span>优先服务流程、内容主题、常见问题与团队协作动作。</span><em>可验收</em></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card cyan"><span class="mini">IN SCOPE</span><h3>方法可复用</h3><p>诊断、资产、流程、表达、反馈和更新的建设方法可以复用。</p></div>
+      <div class="card pink"><span class="mini">SEPARATE CONFIRMATION</span><h3>事实必须分开确认</h3><p>跨领域时，不能把集团标签、资料或数据混作同一条业务线的事实。</p></div>
+    </div>
+    <div class="footer"><span>PAISHU · 范围与责任冻结</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">00</span>FORMAT DIAGNOSIS</div><div class="nav-right">原方案模块：企业诊断</div></div>
+    <div class="page-title"><div class="page-no">00</div><div><h2>业态诊断：先看清业务、资料、服务链与责任</h2><p>保留原方案“诊断先行”的逻辑：先识别经营断点，再决定哪些 Agent、知识、流程与表达资产值得优先建设。</p></div></div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">A / 经营体检</span><h3>业务与触点</h3><p>识别服务入口、客户问题、团队协作、内容表达与承接链路的真实断点。</p></div>
+      <div class="card yellow"><span class="mini">B / 资产盘点</span><h3>资料与证据</h3><p>盘清产品/服务材料、品牌表达、案例、SOP、历史内容、视觉素材与授权状态。</p></div>
+      <div class="card blue"><span class="mini">C / 方案冻结</span><h3>优先级与接口</h3><p>确定首批 Agent、知识库、流程助手、视觉与短剧化资产及人工复核接口。</p></div>
+    </div>
+    <div class="table">
+      <div class="tr"><div class="head">诊断对象</div><div class="head">需要回答的问题</div><div class="head">产出</div></div>
+      <div class="tr"><div>经营</div><div>哪条业务线、哪类触点、哪项服务动作最需要统一口径？</div><div>业务线资产地图</div></div>
+      <div class="tr"><div>资料</div><div>哪些材料有来源、版本、授权与责任人，哪些仍待补充？</div><div>资料清单与缺口</div></div>
+      <div class="tr"><div>风险</div><div>哪些事项只可进入人工审校，不能自动生成或对外表达？</div><div>边界与复核清单</div></div>
+    </div>
+    <div class="footer"><span>PAISHU · 诊断不是问卷，是建设入口</span><span>05</span></div>
+  </section>
+
+  <section class="page cyan-page">
+    <div class="nav"><div class="brand"><span class="mark">01</span>ENTERPRISE AGENT</div><div class="nav-right">原方案模块：企业 Agent</div></div>
+    <div class="page-title"><div class="page-no">01</div><div><h2>企业 Agent：让已确认口径进入高频动作</h2><p>保留“老板、团队、关键角色”的企业 Agent 架构，但在大健康场景中只调用已确认的经营资料与待审规则。</p></div></div>
+    <div class="grid g3">
+      <div class="card cyan"><span class="mini">BOSS</span><h3>经营判断 Agent</h3><p>沉淀业务定位、优先级、服务边界、品牌表达与已确认判断标准。</p></div>
+      <div class="card yellow"><span class="mini">TEAM</span><h3>团队协作 Agent</h3><p>服务、市场、客服、销售、运营使用同一套业务上下文与协作口径。</p></div>
+      <div class="card pink"><span class="mini">ROLE</span><h3>场景角色 Agent</h3><p>按业务线配置资料检索、草拟、分流、留痕与待审提醒的调用方式。</p></div>
+    </div>
+    <div class="statement">Agent 只用于检索、调用、草拟、分流与提示待审项；不替代医学、隐私、广告、法律或业务责任人。</div>
+    <div class="footer"><span>PAISHU · 企业 Agent 架构</span><span>06</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">02</span>KNOWLEDGE ASSETS</div><div class="nav-right">原方案模块：全域知识库</div></div>
+    <div class="page-title"><div class="page-no">02</div><div><h2>九类知识资产库：把分散资料变成可用记忆</h2><p>保留原方案“企业知道的一切，随时可查、可写、可复用”的能力，但每条资料都要有来源、版本、授权与责任。</p></div></div>
+    <div class="nine">
+      <div><b>01</b><span>企业故事库</span></div><div><b>02</b><span>品牌资产库</span></div><div><b>03</b><span>项目知识库</span></div>
+      <div><b>04</b><span>产品 / 服务知识库</span></div><div><b>05</b><span>客户问题库</span></div><div><b>06</b><span>成交与承接话术库</span></div>
+      <div><b>07</b><span>SOP 制度库</span></div><div><b>08</b><span>历史内容库</span></div><div><b>09</b><span>案例证据库</span></div>
+    </div>
+    <div class="scope"><b>纳入规则：</b>仅纳入有来源、版本、授权和责任人的业务材料。不得纳入姓名、病历、处方、诊断、检测、保险号、设备标识或可回溯个人的健康信息。</div>
+    <div class="footer"><span>PAISHU · 可追溯知识资产</span><span>07</span></div>
+  </section>
+
+  <section class="page rose-page">
+    <div class="nav"><div class="brand"><span class="mark">03</span>AI PROCESS ASSISTANTS</div><div class="nav-right">原方案模块：AI 流程助手</div></div>
+    <div class="page-title"><div class="page-no">03</div><div><h2>AI 流程助手：把资料、服务与反馈接成协作链</h2><p>保留原方案“让 SOP 可调用、可复用”的主张；流程助手不是替代团队，而是把已确认动作拆成可执行的协作链。</p></div></div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">01</span><h3>选题流程助手</h3><p>从已确认的客户问题、服务主题与反馈中整理可审校选题。</p></div>
+      <div class="card yellow"><span class="mini">02</span><h3>脚本流程助手</h3><p>把品牌故事、服务场景、常见误解与正确承接写成表达草案。</p></div>
+      <div class="card blue"><span class="mini">03</span><h3>封面流程助手</h3><p>按统一视觉结构与授权素材规则，准备封面和信息物料。</p></div>
+      <div class="card cyan"><span class="mini">04</span><h3>话术流程助手</h3><p>把咨询、评论、预约与服务 FAQ 整理为非个体化承接口径。</p></div>
+      <div class="card pink"><span class="mini">05</span><h3>复盘流程助手</h3><p>归集有效表达、失效原因与待验证问题，不自动下经营结论。</p></div>
+      <div class="card yellow"><span class="mini">06</span><h3>知识更新流程助手</h3><p>将已复核内容回写知识库，保留版本、来源与责任人。</p></div>
+    </div>
+    <div class="footer"><span>PAISHU · SOP 变成可调用协作链</span><span>08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">04</span>AI VISUAL ASSETS</div><div class="nav-right">原方案模块：AI 视觉资产</div></div>
+    <div class="page-title"><div class="page-no">04</div><div><h2>企业 AI 视觉资产：让服务识别与品牌表达可复用</h2><p>保留原方案“真人、产品、道具、场景与周边进入同一资产库”的思路；在大健康中，视觉只承载已授权、已确认的事实表达。</p></div></div>
+    <div class="asset-board">
+      <div class="asset-stage"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><h3>从一次性素材，变成可持续调用的视觉资产组</h3><p>角色识别、服务场景、产品/信息物料、空间与道具、品牌符号与活动组件均可形成版本化资产。</p></div>
+      <div class="asset-list">
+        <div class="card cyan"><span class="mini">ROLE</span><h3>授权角色</h3><p>创始人、服务人员、品牌角色的身份与出镜授权明确。</p></div>
+        <div class="card yellow"><span class="mini">SERVICE</span><h3>服务场景</h3><p>真实服务流程、空间与触点；不虚构诊疗场景。</p></div>
+        <div class="card blue"><span class="mini">MATERIAL</span><h3>产品 / 信息物料</h3><p>服务说明、品牌信息、活动物料与已确认产品元素。</p></div>
+        <div class="card pink"><span class="mini">PROP</span><h3>品牌道具</h3><p>活动、直播、展陈和内容表达中可反复出现的品牌物件。</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>PAISHU · 视觉资产不是医疗证据</span><span>09</span></div>
+  </section>
+
+  <section class="page cyan-page">
+    <div class="nav"><div class="brand"><span class="mark">05</span>SHORT DRAMA ENGINE</div><div class="nav-right">原方案模块：IP / 品牌 / 产品短剧化</div></div>
+    <div class="page-title"><div class="page-no">05</div><div><h2>企业 IP、品牌与产品短剧化：以服务情境建立可信表达</h2><p>这是原方案最不能丢失的核心：把企业不只发内容，升级为把人物、故事、服务价值与用户场景连续剧化。</p></div></div>
+    <div class="film"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="triptych">
+      <div><b>角色</b><p>谁在说：创始人、品牌角色、服务角色或真实授权的业务角色，建立连续出场与稳定表达。</p></div>
+      <div><b>情境</b><p>说什么：真实服务场景、常见问题、认知误解、流程选择与品牌价值，不用夸张医疗冲突替代事实。</p></div>
+      <div><b>承接</b><p>如何继续：评论、私信、预约、FAQ 与人工转交，进入明确责任人的后续动作。</p></div>
+    </div>
+    <div class="scope"><b>内容红线：</b>不使用患者故事、医生背书、疗效/安全暗示、前后对比、个体化建议或未经确认的服务承诺。所有对外表达进入对应审校流程。</div>
+    <div class="footer"><span>PAISHU · 有故事 / 有服务 / 有承接</span><span>10</span></div>
+  </section>
+
+  <section class="page sand-page">
+    <div class="nav"><div class="brand"><span class="mark">06</span>AI 3D EXTENSION</div><div class="nav-right">原方案模块：品牌周边与 AI 3D 延展</div></div>
+    <div class="page-title"><div class="page-no">06</div><div><h2>AI 3D 周边：把产品、场景与道具沉淀为可调用资产</h2><p>当角色、服务场景与品牌符号稳定后，保留原方案的周边、虚拟产品、展示模型和宣传物料延展能力。</p></div></div>
+    <div class="grid g3">
+      <div class="card yellow"><span class="mini">01 / BRAND</span><h3>品牌周边</h3><p>IP 形象、品牌符号、活动礼品与社群物料，形成可展示、可传播的资产。</p></div>
+      <div class="card blue"><span class="mini">02 / 3D</span><h3>AI 3D 资产</h3><p>已确认产品、空间、服务场景或品牌道具的展示模型，为视频、直播与展陈提供接口。</p></div>
+      <div class="card cyan"><span class="mini">03 / MATERIAL</span><h3>宣传物料</h3><p>将标准资产转为海报、封面、展架、活动页和社群预告，减少重复设计。</p></div>
+    </div>
+    <div class="table">
+      <div class="tr"><div class="head">延展方向</div><div class="head">业务用途</div><div class="head">回到资产库</div></div>
+      <div class="tr"><div>展示模型</div><div>业务介绍、展厅、活动与服务说明。</div><div>产品/服务与视觉资产库</div></div>
+      <div class="tr"><div>品牌道具</div><div>短剧伏笔、直播、活动与社群内容。</div><div>道具与剧情资产库</div></div>
+      <div class="tr"><div>宣传组件</div><div>内容封面、预告、展架与活动传播。</div><div>品牌物料与历史内容库</div></div>
+    </div>
+    <div class="scope"><b>表达边界：</b>设计表现不等于医疗安全、疗效、专业资质或服务承诺的证据。</div>
+    <div class="footer"><span>PAISHU · AI 3D 与品牌资产延展</span><span>11</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">07</span>GROWTH DISTRIBUTION</div><div class="nav-right">原方案模块：内容分发增长培训</div></div>
+    <div class="page-title"><div class="page-no">07</div><div><h2>内容分发增长培训：让已审校表达被团队正确使用</h2><p>保留原方案围绕反馈、内容与承接训练增长动作的逻辑，但增长不再是结果承诺，而是团队可执行、可复盘的内容运营能力。</p></div></div>
+    <div class="grid g3">
+      <div class="card pink"><span class="mini">FEEDBACK</span><h3>反馈归集</h3><p>把评论、私信、咨询、评价与服务问题按来源、场景与责任人归集。</p></div>
+      <div class="card yellow"><span class="mini">CONTENT</span><h3>内容适配</h3><p>将短剧切片、图文、直播脚本、FAQ 与私域素材按渠道进行已审校改写。</p></div>
+      <div class="card cyan"><span class="mini">HANDOFF</span><h3>承接与转交</h3><p>建立欢迎语、分层、FAQ、预约与人工升级的统一协作动作。</p></div>
+    </div>
+    <div class="statement">团队训练的交付是“正确使用已确认表达与流程”的能力，不承诺流量、转化、复购或平台结果，也不自动发布。</div>
+    <div class="footer"><span>PAISHU · 分发、承接与团队训练</span><span>12</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">08</span>DATA RETURN LOOP</div><div class="nav-right">原方案模块：数据复盘与知识更新</div></div>
+    <div class="page-title"><div class="page-no">08</div><div><h2>数据复盘与知识更新：让获授权信号驱动下一次迭代</h2><p>原方案的闭环完整保留：诊断 → 资产 → 短剧 → 分发 → 反馈 → 知识更新。区别是只允许使用最小必要、获授权的聚合或去标识经营信号。</p></div></div>
+    <div class="loop">
+      <div class="loop-core">经营资产<br>持续更新</div>
+      <div class="tag a"><b>有效选题</b><br>进入脚本库与内容资产库。</div>
+      <div class="tag b"><b>客户问题</b><br>进入 FAQ、话术与人工分流规则。</div>
+      <div class="tag c"><b>服务反馈</b><br>进入案例证据、流程改进与待验证清单。</div>
+      <div class="tag d"><b>失效原因</b><br>进入复盘库与下一轮优化假设。</div>
+    </div>
+    <div class="footer"><span>PAISHU · 聚合反馈 / 版本化知识更新</span><span>13</span></div>
+  </section>
+
+  <section class="page rose-page">
+    <div class="nav"><div class="brand"><span class="mark">V</span>VALIDATION &amp; REVIEW</div><div class="nav-right">建设阶段 · 以验收条件推进</div></div>
+    <div class="page-title"><div class="page-no">V</div><div><h2>验证、审校与团队接管：九项资产如何持续运行</h2><p>不以“做完一轮”为结束，而是为每一项资产建立来源、责任、可调用性、审校与更新门，交由团队继续使用与维护。</p></div></div>
+    <div class="gates">
+      <div class="gate"><b>范围门</b><p>业务线、服务对象、首批场景与资料范围明确。</p></div>
+      <div class="gate"><b>来源门</b><p>资料有版本、授权、来源与可追溯责任。</p></div>
+      <div class="gate"><b>表达门</b><p>对外内容经过业务与必要专业审校。</p></div>
+      <div class="gate"><b>更新门</b><p>反馈、未知与新资料进入版本化更新流程。</p></div>
+    </div>
+    <div class="table">
+      <div class="tr"><div class="head">事项</div><div class="head">系统可做什么</div><div class="head">必须人工复核</div></div>
+      <div class="tr"><div>内容与资料</div><div>检索、草拟、分流、记录来源与提示缺口。</div><div>医疗、广告与业务表达</div></div>
+      <div class="tr"><div>数据与反馈</div><div>归集去标识/聚合信号，输出观察与待验证假设。</div><div>隐私、数据授权与经营判断</div></div>
+      <div class="tr"><div>敏感事项</div><div>标记并转交对应责任人，不自动处理。</div><div>许可、处方、保险、支付、跨境数据</div></div>
+    </div>
+    <div class="footer"><span>PAISHU · 资产可运行，责任不外包</span><span>14</span></div>
+  </section>
+
+  <section class="page light">
+    <div class="nav"><div class="brand"><span class="mark">R</span>READINESS CHECK</div><div class="nav-right">启动与阶段验收条件</div></div>
+    <div class="page-title"><div class="page-no">R</div><div><h2>从一条业务线开始，按建设条件推进</h2><p>不以 90 天为时间约束；以下条件具备后进入建设，条件变化时回到诊断和范围冻结，而不是强行推进。</p></div></div>
+    <div class="check">
+      <div><b>01 / 行业与业务线</b><br>确认九大领域中的所属位置，以及本次独立打造的业务线与场景。</div>
+      <div><b>02 / 可用资料与授权</b><br>确认可纳入的服务、产品、品牌、SOP、内容、案例与视觉材料。</div>
+      <div><b>03 / 首批建设主线</b><br>明确九项链路中先建设哪些资产、由谁使用、怎样验收。</div>
+      <div><b>04 / 审校与责任人</b><br>指定业务、专业审校、隐私、法务/广告合规与更新责任人。</div>
+      <div><b>05 / 反馈与更新</b><br>确认可用的聚合/去标识反馈信号、复盘频率与版本管理方法。</div>
+      <div><b>06 / 阶段验收</b><br>按范围、来源、资产、流程、抽样调用与更新记录进行验收，不预设经营结果。</div>
+    </div>
+    <div class="statement">每次通过验收，下一项资产才能进入稳定使用；每次发现新风险或资料缺口，都回到相应的诊断与审校节点。</div>
+    <div class="footer"><span>PAISHU · 从建设条件进入资产运行</span><span>15</span></div>
+  </section>
+
+  <section class="page">
+    <div class="nav"><div class="brand"><span class="mark">P</span>PAISHU / HEALTH FORMAT</div><div class="nav-right">建设收束 · 持续迭代</div></div>
+    <div class="closing">从一条业务线开始，<br>持续打造<span>可复制、可审校、可更新</span>的大健康业态资产。</div>
+    <div class="rule"></div>
+    <p class="lead">原方案“从诊断到资产化”的骨架完整保留：诊断、Agent、知识库、流程助手、视觉资产、IP/品牌/产品短剧化、AI 3D 周边、内容分发增长培训与数据复盘知识更新，构成一个持续运行的经营资产系统。</p>
+    <div class="check">
+      <div><b>一条业务线</b><br>先完成一个可验证、可使用的建设单元。</div>
+      <div><b>九项资产链路</b><br>让业务判断、表达和协作不再散落在个人经验中。</div>
+      <div><b>人工责任在场</b><br>专业、隐私、广告、法务与业务判断始终由指定责任人把关。</div>
+      <div><b>持续更新</b><br>用获授权反馈修正知识、流程和下一轮表达。</div>
+    </div>
+    <div class="cover-meta">PAISHU<br>HEALTH FORMAT ASSET OPERATING SYSTEM<br>FROM DIAGNOSIS TO ASSETIZATION</div>
+    <div class="footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>16</span></div>
+  </section>
+</body>
+</html>

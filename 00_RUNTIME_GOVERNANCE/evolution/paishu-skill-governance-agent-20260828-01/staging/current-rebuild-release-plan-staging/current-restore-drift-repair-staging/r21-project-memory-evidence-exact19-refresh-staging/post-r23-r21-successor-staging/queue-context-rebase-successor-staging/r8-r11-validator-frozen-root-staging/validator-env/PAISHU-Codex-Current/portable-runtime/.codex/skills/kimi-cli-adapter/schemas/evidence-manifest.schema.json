@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paishu.local/schemas/kimi-cli-manifest-v1.json",
+  "title": "PAISHU Kimi CLI Manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "created_at_utc",
+    "command",
+    "kimi_path",
+    "kimi_version",
+    "skills_dirs",
+    "formal_carriers",
+    "agent_contexts",
+    "agent_inheritance_policy",
+    "carrier_defaults",
+    "visual_plan_access",
+    "visual_generation_chain",
+    "selected_model",
+    "cli_model",
+    "model_resolution",
+    "selected_thinking",
+    "thinking_cli_supported",
+    "thinking_passed_to_cli",
+    "thinking_delivery",
+    "prompt_file",
+    "prompt_sha256",
+    "response_file",
+    "stderr_file",
+    "exit_code",
+    "timeout_seconds",
+    "max_attempts",
+    "retry_transient_failures",
+    "attempt_count",
+    "fallback_after_attempts",
+    "stop_reason",
+    "attempts",
+    "timed_out",
+    "failure_class",
+    "fallback_recommended",
+    "data_leaves_device",
+    "confirmation",
+    "mutation_authority",
+    "provider_mutation",
+    "notes"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "const": "paishu-kimi-cli-manifest/v1"
+    },
+    "created_at_utc": {
+      "type": "string"
+    },
+    "command": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kimi_path": {
+      "type": ["string", "null"]
+    },
+    "kimi_version": {
+      "type": ["string", "null"]
+    },
+    "skills_dirs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formal_carriers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "html",
+          "pptx",
+          "pdf"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "agent_contexts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "host",
+          "sub-agent",
+          "agentswarm",
+          "cluster-agent",
+          "background-agent"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "agent_inheritance_policy": {
+      "type": "object",
+      "required": [
+        "applies_to",
+        "inherits_kimi_first_for_formal_carriers",
+        "default_model",
+        "default_thinking",
+        "must_not_downgrade_defaults_without_explicit_override"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "sub-agent",
+              "agentswarm",
+              "cluster-agent",
+              "background-agent"
+            ]
+          }
+        },
+        "inherits_kimi_first_for_formal_carriers": {
+          "type": "boolean"
+        },
+        "default_model": {
+          "const": "K3-256k"
+        },
+        "default_thinking": {
+          "const": "high"
+        },
+        "must_not_downgrade_defaults_without_explicit_override": {
+          "type": "boolean"
+        }
+      }
+    },
+    "carrier_defaults": {
+      "type": "object",
+      "required": [
+        "applies_to",
+        "default_model",
+        "default_thinking",
+        "model_default_applied",
+        "thinking_default_applied"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "html",
+              "pptx",
+              "pdf"
+            ]
+          }
+        },
+        "default_model": {
+          "const": "K3-256k"
+        },
+        "default_thinking": {
+          "const": "high"
+        },
+        "model_default_applied": {
+          "type": "boolean"
+        },
+        "thinking_default_applied": {
+          "type": "boolean"
+        }
+      }
+    },
+    "visual_plan_access": {
+      "type": "object",
+      "required": [
+        "full_visual_plan_allowed",
+        "approved_prompt_envelope_only",
+        "allowed_scope",
+        "direct_local_file_read_by_kimi",
+        "prohibited_data_still_excluded"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "full_visual_plan_allowed": {
+          "type": "boolean"
+        },
+        "approved_prompt_envelope_only": {
+          "const": true
+        },
+        "allowed_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "direct_local_file_read_by_kimi": {
+          "const": false
+        },
+        "prohibited_data_still_excluded": {
+          "const": true
+        }
+      }
+    },
+    "visual_generation_chain": {
+      "type": "object",
+      "required": [
+        "actual_chain",
+        "semantic_equivalence",
+        "guizang_ppt_skill_called",
+        "claim_guizang_as_owner_or_execution_step"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "actual_chain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "semantic_equivalence": {
+          "type": "string"
+        },
+        "guizang_ppt_skill_called": {
+          "const": false
+        },
+        "claim_guizang_as_owner_or_execution_step": {
+          "const": false
+        }
+      }
+    },
+    "selected_model": {
+      "type": ["string", "null"]
+    },
+    "cli_model": {
+      "type": ["string", "null"]
+    },
+    "model_resolution": {
+      "type": "object",
+      "required": [
+        "requested_model",
+        "cli_model",
+        "resolved",
+        "source",
+        "error"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "requested_model": {
+          "type": ["string", "null"]
+        },
+        "cli_model": {
+          "type": ["string", "null"]
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": ["string", "null"]
+        },
+        "model": {
+          "type": ["string", "null"]
+        },
+        "max_context_size": {
+          "type": ["integer", "null"]
+        },
+        "support_efforts": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "default_effort": {
+          "type": ["string", "null"]
+        },
+        "error": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "selected_thinking": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "thinking_cli_supported": {
+      "type": "boolean"
+    },
+    "thinking_passed_to_cli": {
+      "type": "boolean"
+    },
+    "thinking_delivery": {
+      "type": "string",
+      "enum": [
+        "cli-flag",
+        "prompt-envelope",
+        "none"
+      ]
+    },
+    "prompt_file": {
+      "type": "string"
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "response_file": {
+      "type": "string"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "retry_transient_failures": {
+      "type": "boolean"
+    },
+    "attempt_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "fallback_after_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "stop_reason": {
+      "type": "string",
+      "enum": [
+        "success",
+        "terminal-provider-failure",
+        "attempts-exhausted"
+      ]
+    },
+    "attempts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "attempt",
+          "exit_code",
+          "timed_out",
+          "failure_class",
+          "response_file",
+          "stderr_file"
+        ],
+        "properties": {
+          "attempt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "timed_out": {
+            "type": "boolean"
+          },
+          "failure_class": {
+            "type": ["string", "null"],
+            "enum": [
+              null,
+              "empty-response",
+              "provider-auth-token-or-quota",
+              "timeout",
+              "provider-command-error"
+            ]
+          },
+          "response_file": {
+            "type": "string"
+          },
+          "stderr_file": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timed_out": {
+      "type": "boolean"
+    },
+    "failure_class": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "empty-response",
+        "provider-auth-token-or-quota",
+        "timeout",
+        "provider-command-error"
+      ]
+    },
+    "fallback_recommended": {
+      "type": "boolean"
+    },
+    "data_leaves_device": {
+      "const": true
+    },
+    "confirmation": {
+      "const": "confirm-external-send"
+    },
+    "mutation_authority": {
+      "const": false
+    },
+    "provider_mutation": {
+      "const": false
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-image-result/v1",
+  "title": "PAISHU Image Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "vertical_skill",
+    "engine",
+    "status",
+    "model_execution_path",
+    "softwareAgent",
+    "actual_builtin_generation_performed",
+    "fallback_used",
+    "code_rendered_deliverable",
+    "artifacts",
+    "qa_results",
+    "residual_risks"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-image-result/v1"},
+    "job_id": {"type": "string", "minLength": 1},
+    "vertical_skill": {"type": "string", "minLength": 1},
+    "engine": {"const": "gpt-image-visual-engine"},
+    "status": {"enum": ["completed", "partial", "unavailable", "manual_check", "failed"]},
+    "model_execution_path": {"const": "system-built-in-gpt-image-surface"},
+    "softwareAgent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "ChatGPT"},
+        "version": {"const": "gpt-image"}
+      }
+    },
+    "actual_builtin_generation_performed": {"type": "boolean"},
+    "fallback_used": {"const": false},
+    "code_rendered_deliverable": {"const": false},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "reference", "actual_generated_image"],
+        "properties": {
+          "artifact_id": {"type": "string", "minLength": 1},
+          "reference": {"type": "string", "minLength": 1},
+          "actual_generated_image": {"const": true}
+        }
+      }
+    },
+    "qa_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "evidence"],
+        "properties": {
+          "check": {"type": "string", "minLength": 1},
+          "status": {"enum": ["pass", "fail", "manual_check", "not_applicable"]},
+          "evidence": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "residual_risks": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "completed"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "actual_builtin_generation_performed": {"const": true},
+          "artifacts": {"minItems": 1}
+        }
+      }
+    }
+  ]
+}

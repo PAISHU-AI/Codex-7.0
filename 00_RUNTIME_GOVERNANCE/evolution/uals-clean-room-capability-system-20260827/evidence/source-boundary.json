@@ -1,0 +1,77 @@
+{
+  "schema_version": "paishu-clean-room/source-boundary-v1",
+  "lane_id": "evidence-specification-lane",
+  "inspection_mode": "static_read_only",
+  "source_locator": "user_supplied_attachment",
+  "source_sha256": "d52cb2b6579f2fd600a8b0d5d011d45415ead5f2f5fdc3d1de66cb4c56d1c898",
+  "source_bytes": 264533,
+  "fresh_extraction": {
+    "performed": true,
+    "prior_extraction_reused": false,
+    "temporary_root_class": "fresh_ephemeral_local_directory",
+    "extracted_files_made_read_only": true
+  },
+  "archive_inventory": {
+    "top_level_regular_file_count": 4,
+    "nested_archive_count": 2,
+    "capability_source_count": 38,
+    "source_document_count": 82,
+    "nested_archive_sha256": [
+      "213e0b60015c7c05363d40e03c7ae64f1070cc1954b11b55b86d046430719f83",
+      "2aa6b54f3b7cad89462119a336680e1614799e6fe164dabf1c94eaa82669681e"
+    ]
+  },
+  "inspection_permissions": {
+    "read_source_bytes": true,
+    "hash_source_bytes": true,
+    "inventory_archive_members": true,
+    "derive_abstract_behavior": true,
+    "execute_source_code": false,
+    "invoke_installer": false,
+    "invoke_package_manager": false,
+    "invoke_provider_or_network": false,
+    "copy_source_expression": false,
+    "copy_source_structure": false,
+    "copy_source_assets": false
+  },
+  "transfer_boundary": {
+    "allowed": [
+      "capability_count",
+      "abstract_intent",
+      "abstract_input_and_output_shapes",
+      "abstract_state_and_error_behavior",
+      "abstract_security_and_performance constraints",
+      "black_box_observable expectations"
+    ],
+    "denied": [
+      "source prose",
+      "source code",
+      "source comments",
+      "source commands",
+      "source file structure",
+      "source agent identities or roster",
+      "source installer behavior",
+      "source provider schemas",
+      "source visual or binary assets"
+    ]
+  },
+  "manual_checks": [
+    {
+      "capability_id": "CAP-021",
+      "reason_code": "BACKING_STORE_ADAPTER_UNSELECTED",
+      "status": "manual_check"
+    },
+    {
+      "capability_id": "CAP-037",
+      "reason_code": "TELEMETRY_SINK_ADAPTER_UNSELECTED",
+      "status": "manual_check"
+    },
+    {
+      "capability_id": "CAP-038",
+      "reason_code": "EXTERNAL_RELAY_CONTRACT_UNSELECTED",
+      "status": "manual_check"
+    }
+  ],
+  "runtime_mutation_performed": false,
+  "source_modified": false
+}

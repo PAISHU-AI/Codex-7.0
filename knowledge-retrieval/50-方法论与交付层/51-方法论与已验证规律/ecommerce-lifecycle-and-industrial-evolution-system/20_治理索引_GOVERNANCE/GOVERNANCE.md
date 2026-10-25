@@ -1,0 +1,31 @@
+# Candidate Governance
+
+- legacy_asset: `06_RESEARCH/ecommerce-lifecycle-and-industrial-evolution-system`
+- legacy_asset_tree_sha256: `sha256:b200c71495a0b2bea7b2b3142c0ea6743b430d24c30ed3ceb73cdf02d3e6009a`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Commerce Operations Owner"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `50-59`
+- jd_category_proposal: `51`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-002-195f1337c340`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/00-system-map-and-canonical-vocabulary.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/01-nested-lifecycle-model.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/02-demand-and-category-lifecycle.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/03-industry-and-value-chain-lifecycle.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/04-product-and-sku-lifecycle.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/05-channel-brand-and-customer-lifecycle.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/06-innovation-iteration-elimination.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/07-industrial-convergence.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/08-portfolio-and-resource-allocation.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/09-signals-metrics-and-evidence.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/10-review-cadence-and-decision-gates.md`; it is not an independent source.

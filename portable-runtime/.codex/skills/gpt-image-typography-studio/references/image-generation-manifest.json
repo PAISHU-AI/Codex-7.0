@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-typography-studio",
+  "owner": "gpt-image-typography-studio",
+  "role": "vertical-job-compiler",
+  "active_route": "PAISHU Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["art-typography", "logo-lettering", "title-lettering"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-surface",
+    "softwareAgent": {"name": "ChatGPT", "version": "gpt-image"},
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-visual-engine", "required": true},
+  "contracts": {"job": "paishu-image-job/v1", "result": "paishu-image-result/v1"},
+  "exclusions": ["poster composition", "font file production", "typeface licensing", "code-rendered typography", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "typography-v1",
+    "required_checks": ["character-by-character match", "punctuation match", "reading order", "legibility", "no extra controlled text"],
+    "exact_glyph_qa": true
+  }
+}

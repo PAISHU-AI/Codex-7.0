@@ -1,0 +1,25 @@
+{
+  "schema_version":"paishu-skill-health/s3-live-plan-v1",
+  "plan_id":"skill-runtime-health-s3-live-exact10-20260828-01",
+  "plan_digest":"sha256:3aed040794bdd3df2dac8f9267c3c503f5c435306ac5ed57adec3473b1f62c2c",
+  "state":"WAITING_TOOLING",
+  "mutation_authority":false,
+  "action_class":"A2",
+  "target_count":10,
+  "target_bindings_file_sha256":"sha256:4d1dcf5d3e56f0689dbc587a06ccd88ae9b5823a121846e89c173cea95258b46",
+  "target_binding_digest":"sha256:a21e9945adbe62e2a537e159fed6c4a39c5c33f51a3fb37b3cf0c1a70c80f757",
+  "dependencies":{"portable_complete":true,"s2c_receipt_sha256":"sha256:33c59f83b7fb0ec279f473df11fb04acd3e0bd4e59fa7a71ee8fd2383ccff4a7","fresh_session":"after Live only","current":"after fresh-session settlement only"},
+  "slices":[
+    {"id":"L1-CEO5","targets":5,"operation":"same-directory exclusive temps plus atomic replace","preimages":"mode0600 durable before first replace","compensation":"restore every replaced target only when current bytes equal exact posthash and preimage equals exact prehash; third-party drift blocks"},
+    {"id":"L2-SKILL4","targets":4,"operation":"construct exact four-file tree under random same-parent staging and publish absent root with kernel no-clobber rename","compensation":"if later slice fails, remove only transaction-created root when exact tree digest and inode identities remain unchanged; otherwise compensation blocked"},
+    {"id":"L3-INDEX","targets":1,"operation":"same-directory exclusive temp plus atomic replace","compensation":"restore exact preimage only on exact post-state"}
+  ],
+  "atomicity":"one foreground exact10 compensated transaction; receipt PREPARED before first mutation; slice completion durable; failure restores prior slices in reverse order where exact identities permit; never overwrite third-party drift",
+  "executor_requirements":["fixed exact10 allowlist","mode0600 authorization bound to plan/executor/targets","O_NOFOLLOW and nlink=1","source rehash before every write boundary","lock identity","receipt self-seal and CAS","file and parent fsync","crash recover","no free target/source/argv","no network/subprocess/eval/exec","no cleanup beyond transaction-owned temps and conditional exact compensation"],
+  "validation":["Portable/Live byte parity exact10","CEO focused tests and internal capability validation","Skill diagnose12/12","implicit routing18/18","Live index unique entry","fresh-session discovery in later phase"],
+  "excluded_project_manifests":["installed-skills-portable.json","skill-sources.json","skill-sources-manifest.md","runtime-governance-manifest.json"],
+  "exclusion_reason":"project governance evidence is not a Live runtime mirror surface",
+  "apply_authorization_ready":false,
+  "tooling_blocker":"no currently verified executor spans five existing Live Agent files, one absent four-file Live Skill tree, and one existing Live index in a single compensated transaction",
+  "not_authorized":["Live apply","Current","fresh-session claim","Agent resource changes outside exact CEO5","cleanup","provider","background"]
+}

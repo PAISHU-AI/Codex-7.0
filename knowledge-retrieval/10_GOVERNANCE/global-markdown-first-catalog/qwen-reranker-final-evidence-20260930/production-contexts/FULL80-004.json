@@ -1,0 +1,253 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "f064dcf8-33fc-4884-8c2f-4977d4ec2442",
+  "compiled_at": "2026-09-30T11:55:10+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "新建产品事实卡尚未取得资料时，生命周期阶段和证据等级应该如何填写？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "产品事实卡模板\n\n> 当前仅为模板。除模板说明外，以下所有业务字段默认【待补充】。\n\n元数据：{id: PRODUCT-TEMPLATE-001 | owner: PAISHU Product Owner | status: active | source: source/schema-basis.md | tier: internal}\n\n## 一、身份\n\n- `product_id`：【待补充】\n- `product_name`：【待补充】\n- `product_type`：实物 / 服务 / 数字商品 / 组合【待补充】\n- `brand_or_rights_holder`：【待补充】\n- `status`：draft\n- `owner`：【待补充】\n- `source_ref`：【待补充】\n- `last_verified_at`：【待补充】\n\n## 一-A、生命周期身份\n\n- `demand_scene_id`：【待补充】\n- `category_id` / `subcategory_id`：【待补充】\n- `industry_id`：【待补充】\n- `value_chain_position`：【待补充；说明上游、制造、品牌、渠道、服务或其他角色】\n- `product_generation_id`：【待补充】\n- `evolves_from`：【待补充；无则写 none】\n- `product_line_id`：【待补充】\n- `model_id`：【待补充】\n- `sku_ids`：【待补充】\n- `lifecycle_scope`：【待补充；地区、人群、平台、时间窗】\n- `category_stage_assumption`：【待审核；L0-L6】\n- `product_stage_assumption`：【待审核；L0-L6】\n- `sku_stage`：【待审核；draft/test_sale/scale/stable/harvest/clearance/inactive】\n- `stage_evidence_level`：【E0/E1/E2/E3/E4；当前默认 E0】\n- `stage_evidence_refs`：【待补充】\n- `predecessor_refs` / `successor_refs`：【待补充】\n- `substitution_risk`：【待补充】\n- `iteration_trigger`：【待补充】\n- `launch_gate` / `scale_gate` / `sunset_gate`：【待补充】\n- `next_lifecycle_review_at`：【待补充】\n\n不得从品类阶段自动推导产品或 SKU 阶段；没有真实来源时阶段只可标记为假设。\n\n## 二、用户与场景\n\n- 目标人群：【待补充】\n- 使用场景：【待补充】\n- 用户任务/痛点：【待补充】\n- 现有替代方案：【待补充】\n- 不适用人群或禁用场景：【待补充】\n\n## 二-A、选品与商品力判断",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02006849,
+      "content": "rations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、生命周期是十二环的横向维度\n\n四层十二环回答“经营系统有哪些环节”，生命周期方法回答“这些环节正在管理哪个对象、对象处于什么阶段、下一步应做什么”。\n\n每次方法调度先写六个字段：\n\n```yaml\nobject_id: \"\"\nobject_type: demand_scene | category | industry | value_chain | product_system | channel_platform | brand_customer | capability_knowledge\nscope: \"\"\nlifecycle_stage: L0 | L1 | L2 | L3 | L4 | L5 | L6\nevidence_level: E0 | E1 | E2 | E3 | E4\nportfolio_decision: explore | validate | build | scale | defend | harvest | exit | regenerate\n```\n\n## 二、阶段 × 方法\n\n| 阶段 | 首要方法 | 主要风险 |\n|---|---|---|\n| 潜伏/萌芽 | 需求证据、趋势假设、低成本研究 | 用热度制造伪需求 |\n| 验证 | 产品事实、小样本试销、单位经济初算 | 过早放量 |\n| 成长 | 商品组合、平台角色、供给与质量 | 流量快于履约能力 |\n| 规模化 | 标准化、库存、现金、组织节奏 | 规模掩盖利润和风险 |\n| 成熟 | 细分、效率、复购、组合与接替 | 只靠促销续命 |\n| 衰退/重构 | 替代、收割、融合、价值链迁移 | 沉没成本拖延退出 |\n| 退出/接替 | 退市、客户迁移、售后与知识转移 | 删除对象而遗留责任 |\n\n## 三、组合调度\n\n1. 把需求、品类、产品线、SKU 和渠道分别放入组合桶。\n2. 每个对象只设一个当前主要组合角色，但可记录辅助角色。\n3. 探索与验证使用可逆、小额、里程碑投入。\n4. 放大只用于需求、单位经济、履约和组织能力均通过的对象。\n5. 成熟对象区分防守与收割；收割不得牺牲承诺、质量和售后。\n6. 退出对象必须有接替、库存、客户、供应、售后和知识处置。\n7. 再生对象必须重新过需求与经济门，不得沿用旧业务的成功结论。\n\n## 四、最小生命周期实验\n\n```yaml\nhypothesis: \"\"\nobject_and_scope: \"\"\ncurrent_stage_assumption: \"\"\nsingle_variable: \"\"\nminimum_action: \"\"\nprimary_signal: \"\"\nguardrail_signals: []\nevidence_upgrade_rule: \"\"\nstop_condition: \"\"\nnext_gate: \"\"\n```\n\n没有真实业务数据时，当前阶段只能标为 `assumption`，结果保持【未观测】。\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01764368,
+      "content": "周期模型\n\n元数据：{id: ECO-LIFE-NEST-001 | knowledge_type: method | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、七阶段\n\n| 阶段 | 核心状态 | 合格证据 | 典型决策 |\n|---|---|---|---|\n| L0 潜伏/萌芽 | 问题或新解法刚出现 | 弱信号、早期技术或场景变化 | 观察、研究、保留期权 |\n| L1 验证 | 需求、解法或交易模型待证明 | 定性访谈、样品、试销、真实行为 | 小规模实验、限制投入 |\n| L2 成长 | 采用扩大、供给跟进 | 多周期增长、重复购买、供给扩张 | 建设能力、扩大有效投入 |\n| L3 规模化 | 标准、渠道和组织开始复制 | 稳定交付、单位经济、可复制流程 | 放大、标准化、风险控制 |\n| L4 成熟 | 增长趋稳、竞争充分、效率重要 | 渗透稳定、价格带清晰、增量变难 | 防守、细分、降本、组合优化 |\n| L5 衰退/重构 | 原解法价值下降或结构迁移 | 需求迁移、替代加速、利润池转移 | 收割、重构、融合、启动接替 |\n| L6 退出/接替 | 原对象停止主导或完成使命 | 退市、停供、客户迁移、替代稳定 | 退出、知识转移、善后与复用 |\n\n阶段不是线性宿命。对象可能停滞、回退、重构后再生，也可能跳过部分阶段。\n\n## 二、异步嵌套规则\n\n1. 产业成熟时，新的子品类仍可处于成长阶段。\n2. 品类增长时，旧产品代际和部分 SKU 可能已经衰退。\n3. 同一产品可在主货架平台成熟，在内容平台或微信生态仍处验证期。\n4. 渠道衰退不代表需求消失，需求可能迁移到其他平台、产品或服务形态。\n5. 产品退出后，品牌信任、供应链能力、数据和知识仍可被继任产品复用。\n6. 上游技术或产能可先于终端销量出现转折，也可能因库存传导产生滞后。\n7. 子对象阶段必须独立判断；父对象阶段只能作为背景信号。\n\n## 三、生命周期记录\n\n```yaml\nlifecycle_assessment:\n assessment_id: \"\"\n object_id: \"\"\n object_type: \"\"\n stage: L0 | L1 | L2 | L3 | L4 | L5 | L6\n scope:\n geography: \"\"\n customer_segment: \"\"\n platform: \"\"\n period: \"\"\n entry_signals: []\n observed_signals: []\n conflicting_signals: []\n evidence_level: E0 | E1 | E2 | E3 | E4\n evidence_refs: []\n confidence: low | medium | high\n decision: explore | validate | build | scale | defend | harvest | exit | regenerate\n next_review_at: \"\"\n owner: \"\"\n```",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02071429,
+      "content": "d: ECO-LIFE-EVIDENCE-001 | knowledge_type: metric-method | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、八维证据\n\n| 维度 | 候选信号 | 不能单独证明 |\n|---|---|---|\n| 需求 | 搜索、咨询、场景、试用、支付、复购 | 搜索热度不能证明经营价值 |\n| 竞争 | 进入退出、价格带、集中、差异化 | 竞品多不必然代表增长 |\n| 技术 | 性能、成本、可靠性、标准、迭代 | 专利或发布会不等于采用 |\n| 规则 | 法规、资质、标准、平台政策 | 征求意见不等于已生效 |\n| 经济 | 毛利、贡献、现金周期、资本占用 | GMV 不等于利润 |\n| 供给 | 产能、库存、交期、良率、依赖 | 扩产不等于终端需求 |\n| 渠道 | 触达、转化、费用、退款、履约 | 曝光不等于渠道成立 |\n| 客户 | 采用、留存、投诉、迁移、流失 | 单次购买不等于关系成熟 |\n\n## 二、阶段判定原则\n\n- 至少包含一个结果信号和一个机制信号。\n- 记录相反证据，不只收集支持结论的材料。\n- 明确时间窗、地区、人群、平台和对象边界。\n- 领先、同步和滞后指标分开。\n- 目标、模拟、预测、观测和核验实际使用独立字段。\n- 没有证据时返回 E0，不用常识补全。\n\n## 三、阶段置信度\n\n```text\nlow：E0-E1，只有假设或单一弱信号\nmedium：至少 E2，多个信号方向一致但仍有冲突\nhigh：E3-E4，口径明确、跨周期或多来源验证\n```\n\n置信度不是阶段。即使判断为成长阶段，证据不足时仍应标记低置信度。\n\n## 四、阶段变化事件\n\n```yaml\nlifecycle_stage_changed:\n event_id: \"\"\n object_id: \"\"\n from_stage: \"\"\n to_stage: \"\"\n effective_at: \"\"\n trigger_signals: []\n evidence_refs: []\n evidence_level: \"\"\n confidence: \"\"\n decision_ref: \"\"\n owner: \"\"\n```\n\n## 五、无真实产品时\n\n可以填写：\n\n- 对象结构；\n- 可能阶段与判断问题；\n- 需要采集的证据；\n- 教学假设、最小实验和停止条件。\n\n不得填写：\n\n- 真实市场阶段；\n- 真实销量、增长、份额、利润或淘汰时间；\n- 已发生的替代、融合或再生结论；\n- PAISHU 已验证的经营结果。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/09-signals-metrics-and-evidence.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01557692,
+      "content": ". 经验门：经验卡写明适用条件和反例，且已由当前业务验证或明确标为待验证。\n12. 证据门：只有 `verified_operational_evidence` 可以支持真实业绩表述。\n13. 生命周期门：阶段判断绑定对象、范围、时间、信号、相反证据与置信度。\n14. 组合门：对象的探索、放大、收割、退出或再生角色有资源、接替和复核规则。\n\n## 七、成熟度\n\n- L0 未建模：商品、流量和售后各自为战。\n- L1 可记录：有产品事实、订单和基础指标，但口径未统一。\n- L2 可诊断：全链路事件和原因分类统一，可以定位瓶颈。\n- L3 可实验：假设、对照、样本和决策形成闭环。\n- L4 可复用：方法、案例、FAQ、SOP和合规记录进入受治理知识库。\n\n## 八、当前适用结论\n\nPAISHU 当前处于“平台地图、生命周期与产业演化、经营方法和经验模式已建；真实业务待接入”状态。可使用本库学习、诊断、做方案和模拟推演；不得声称已经确认真实产业阶段、商品市场匹配、转化效率或商业结果。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/00-knowledge-map.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "产品事实卡模板",
+      "knowledge_id": "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E",
+      "knowledge_file": "10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/schema-basis.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/10-%E6%88%98%E7%95%A5%E5%B1%82/12-%E4%BA%A7%E5%93%81%E4%B8%8E%E5%95%86%E4%B8%9A%E5%8C%96%E4%BD%93%E7%B3%BB/ecommerce-product-intake-template/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/product-intake-template-80e33933466e__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "生命周期与组合经营方法",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-06-LIFECYCLE-AND-PORTFOLIO-METHOD-0BBF2CC81654",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/06-lifecycle-and-portfolio-method-0bbf2cc81654__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/06-lifecycle-and-portfolio-method-0bbf2cc81654__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "异步嵌套生命周期模型",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-01-NESTED-LIFECYCLE-MODEL-D39D8DEF5A0B",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/01-nested-lifecycle-model-d39d8def5a0b__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/01-nested-lifecycle-model-d39d8def5a0b__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "生命周期信号、指标与证据",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-09-SIGNALS-METRICS-AND-EVIDENCE-E069EC5F4CBF",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/09-signals-metrics-and-evidence-e069ec5f4cbf__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/09-signals-metrics-and-evidence-e069ec5f4cbf__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "电商经营知识地图",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-SYSTEM-00-KNOWLEDGE-MAP-61F51670BCD1",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-system/10_知识文档_KB/00-knowledge-map-61f51670bcd1__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/00-knowledge-map-61f51670bcd1__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "635be09c-dd44-4b16-b610-7d0f3b97183d",
+    "response_id": "01a0f05d65b17532b92b6e96faf7ff77",
+    "usage": {
+      "tokens": {
+        "input_tokens": 182014,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 182014,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 12.545,
+    "returned_document_text_retained": false,
+    "request_sha256": "129bc0a2886d8070b98232b609e960793369dbd7832fd6e1c6f48f5d5ad303d2",
+    "evidence_units_sent": 755
+  }
+}

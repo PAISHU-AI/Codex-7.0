@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paihang.local/schemas/skill-distillation/pipeline-state-v1.schema.json",
+  "title": "<UserName> Skill Distillation Pipeline State v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "state_version",
+    "source_fingerprint",
+    "output_root_realpath",
+    "workflow_sha256",
+    "rules_digest",
+    "current_stage",
+    "stage_status",
+    "completed_artifacts",
+    "pending_decisions",
+    "next_action",
+    "transition_seq",
+    "latest_receipt_id",
+    "updated_at",
+    "mutation_authority"
+  ],
+  "properties": {
+    "schema": {"const": "paihang-skill-distillation-state-v1"},
+    "state_version": {"const": 1},
+    "source_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_kind", "source_realpath", "sha256"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "source_kind": {"enum": ["book", "course", "video-transcript", "podcast-transcript", "document-set", "repository"]},
+        "source_realpath": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "output_root_realpath": {"type": "string", "minLength": 1},
+    "workflow_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "rules_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "current_stage": {"enum": ["intake", "overview", "extract", "verify", "construct", "link", "test", "candidate-delivery", "complete"]},
+    "stage_status": {"enum": ["pending", "in_progress", "waiting_input", "blocked", "complete", "invalidated"]},
+    "completed_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "stage", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "stage": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "pending_decisions": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": "string"},
+    "transition_seq": {"type": "integer", "minimum": 0},
+    "latest_receipt_id": {"type": "string", "pattern": "^[0-9]{6}-[a-z-]+$"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "mutation_authority": {"const": false}
+  }
+}

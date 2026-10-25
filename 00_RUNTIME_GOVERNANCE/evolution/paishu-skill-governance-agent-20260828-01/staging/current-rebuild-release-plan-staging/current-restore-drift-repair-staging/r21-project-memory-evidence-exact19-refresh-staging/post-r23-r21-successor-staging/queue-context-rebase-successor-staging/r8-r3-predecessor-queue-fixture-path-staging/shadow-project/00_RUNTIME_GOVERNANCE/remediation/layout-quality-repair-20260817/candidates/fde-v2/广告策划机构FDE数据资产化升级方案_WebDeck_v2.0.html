@@ -1,0 +1,2409 @@
+<!doctype html>
+<html lang="zh-CN" data-paishu-edit-mode="PAISHU_HTML_EDIT_MODE_V1" data-paishu-document-id="ad-fde-asset-upgrade-webdeck-v2-20260817">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>广告策划机构 FDE 数据资产化升级方案｜Web Deck v2.0</title>
+<style>
+:root{
+  --bg:#05070c;--panel:#0b111d;--panel2:#101a2b;--ink:#f4f8ff;--muted:#91a3b8;--line:rgba(140,180,220,.25);
+  --blue:#17b7ff;--cyan:#6ee7ff;--violet:#7c5cff;--green:#42f5b0;--gold:#f6c85f;
+  --sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --mono:"Noto Sans Mono CJK SC","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+body{padding-top:54px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 80% 10%,rgba(23,183,255,.16),transparent 34%),linear-gradient(135deg,#03050a,#07111d 48%,#05070c);pointer-events:none}
+#paishu-toolbar{position:fixed;z-index:1000;left:0;right:0;top:0;height:54px;display:flex;align-items:center;gap:0;background:rgba(7,12,22,.92);border-bottom:1px solid rgba(132,172,214,.35);backdrop-filter:blur(14px);padding:0 18px}
+#paishu-toolbar button{height:36px;padding:0 14px;border:1px solid rgba(145,180,220,.35);background:rgba(255,255,255,.035);color:#fff;font:700 13px var(--sans);cursor:pointer}
+#paishu-toolbar button:hover,#paishu-toolbar button.active{background:rgba(23,183,255,.18);border-color:rgba(23,183,255,.7)}
+#paishu-toolbar .spacer{flex:1}
+#paishu-status{font:700 12px var(--sans);color:#8ef0c1;margin-left:14px;min-width:160px;text-align:right}
+.viewport{position:fixed;left:0;right:0;top:54px;bottom:0;overflow:hidden}
+.track{height:100%;display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.slide{min-width:100vw;height:calc(100vh - 54px);display:grid;place-items:center;padding:2.2vh 2.2vw;position:relative}
+.slide-frame{width:min(94vw,1600px);aspect-ratio:16/9;max-height:calc(100vh - 96px);background:linear-gradient(135deg,rgba(9,14,24,.96),rgba(5,8,14,.99));border:1px solid rgba(125,170,218,.28);box-shadow:0 26px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);position:relative;overflow:hidden;padding:3.6% 4.2%}
+.slide-frame::after{content:"AI";position:absolute;right:4%;bottom:8%;font:900 12vw/1 var(--sans);color:rgba(23,183,255,.07);letter-spacing:-.08em;pointer-events:none}
+.cover .slide-frame,.closing .slide-frame{background:radial-gradient(circle at 74% 28%,rgba(23,183,255,.26),transparent 36%),linear-gradient(145deg,#05070c,#071525 55%,#020308)}
+.slide-head,.slide-foot{position:absolute;left:4.2%;right:4.2%;display:flex;justify-content:space-between;color:var(--muted);font:700 .72vw var(--mono);letter-spacing:.12em;text-transform:uppercase;z-index:3}
+.slide-head{top:3.2%;border-bottom:1px solid rgba(145,180,220,.22);padding-bottom:1.1%}
+.slide-foot{bottom:2.4%;font-size:.68vw;letter-spacing:.02em;text-transform:none}
+.slide-grid{height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:4.8%;align-items:center;position:relative;z-index:2;padding-top:4.2%;padding-bottom:3.4%}
+.copy{min-width:0}
+.kicker{color:var(--blue);font:800 .9vw var(--mono);letter-spacing:.18em;text-transform:uppercase;margin:0 0 1.1vh}
+h1{font:900 clamp(32px,4.2vw,78px)/1.08 var(--sans);letter-spacing:-.055em;margin:0 0 2.2vh;max-width:12.5em}
+.lead{font:400 clamp(17px,1.55vw,30px)/1.55 var(--sans);color:#bfe5ff;margin:0 0 2.8vh;max-width:38em}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:1.2vh;max-width:44em}
+.points li{position:relative;padding-left:1.35em;color:#e9f6ff;font:400 clamp(14px,1.06vw,21px)/1.42 var(--sans)}
+.points li::before{content:"";position:absolute;left:0;top:.65em;width:.46em;height:.46em;border-radius:99px;background:var(--cyan);box-shadow:0 0 18px rgba(110,231,255,.65)}
+.visual-col{display:grid;gap:2vh;align-content:center}
+.visual-asset{margin:0;border:1px solid rgba(130,180,228,.24);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border-radius:28px;overflow:hidden;min-height:32vh;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.visual-asset svg{display:block;width:100%;height:100%}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+.metric{border:1px solid rgba(145,180,220,.24);background:rgba(255,255,255,.045);border-radius:18px;padding:1.2vh 1vw;min-height:70px}
+.metric span{display:block;color:var(--muted);font:700 .72vw var(--mono);letter-spacing:.06em;margin-bottom:.5vh}
+.metric strong{display:block;color:#fff;font:900 clamp(17px,1.42vw,28px)/1.15 var(--sans);letter-spacing:-.03em}
+#nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:7px;max-width:62vw;overflow:auto;padding:7px 10px;border:1px solid rgba(145,180,220,.18);background:rgba(5,8,14,.62);backdrop-filter:blur(8px)}
+#nav button{width:7px;height:7px;border-radius:99px;border:0;background:rgba(184,216,255,.42);padding:0;flex:0 0 auto;cursor:pointer}
+#nav button.active{background:var(--blue);box-shadow:0 0 0 5px rgba(23,183,255,.14)}
+#overview{position:fixed;inset:54px 0 0;z-index:900;background:rgba(3,5,10,.94);backdrop-filter:blur(18px);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h2{margin:0 0 3vh;font:900 34px var(--sans)}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+#overview button{text-align:left;min-height:90px;border:1px solid rgba(145,180,220,.22);border-radius:18px;background:rgba(255,255,255,.045);color:#fff;padding:16px;cursor:pointer;font:700 15px/1.35 var(--sans)}
+#overview button span{display:block;color:var(--blue);font:800 12px var(--mono);margin-bottom:8px}
+[contenteditable="true"]{outline:1px dashed rgba(110,231,255,.65);outline-offset:3px;background:rgba(23,183,255,.07);border-radius:5px}
+@media screen and (max-width:760px){
+  body{overflow:auto;padding-top:54px}
+  html,body{height:auto}
+  .viewport{position:relative;top:auto;height:auto;overflow:visible}
+  .track{display:block;height:auto;transform:none!important}
+  .slide{height:auto;min-width:0;padding:18px}
+  .slide-frame{width:100%;max-height:none;aspect-ratio:auto;min-height:620px}
+  .slide-grid{grid-template-columns:1fr;gap:24px}
+  .slide-head,.slide-foot{font-size:10px}
+  .kicker{font-size:11px}.metric span{font-size:10px}#nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{width:1280px;height:auto;overflow:visible;background:#05070c!important;padding:0!important}
+  #paishu-toolbar,#nav,#overview,#paishuAssetInput{display:none!important}
+  body::before{display:none!important}
+  .viewport{position:static;overflow:visible;height:auto;top:auto}
+  .track{display:block;transform:none!important;height:auto;transition:none}
+  .slide{width:1280px!important;height:720px!important;min-width:1280px!important;padding:0!important;break-after:page;page-break-after:always;background:#05070c!important}
+  .slide-frame{width:1280px!important;height:720px!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
+
+/* PAISHU FDE v2.0: nine-family layout and bounded screen/print repair */
+:root{--fde-safe-x:5.2%;--fde-head-y:3.2%;--fde-foot-y:2.5%;--fde-gap:32px}
+.slide-frame{padding:0 var(--fde-safe-x)}
+.slide-grid{height:100%;padding:68px 0 56px;gap:var(--fde-gap);grid-template-areas:"copy visual";align-items:center}
+.copy{grid-area:copy;min-width:0;position:relative;z-index:2}
+.visual-col{grid-area:visual;min-width:0;max-height:none;align-content:center;gap:14px}
+.visual-asset{height:250px;min-height:0;border-radius:12px}
+.metrics{gap:12px}
+.metric{border-radius:8px;min-height:62px;padding:10px 12px}
+.title-line{display:block;white-space:nowrap}
+h1{font-size:clamp(36px,3.35vw,58px);line-height:1.06;letter-spacing:-.035em;margin-bottom:16px;max-width:none}
+h1[data-title-scale="long"]{font-size:clamp(31px,2.85vw,48px);line-height:1.08}
+h1[data-title-scale="xlong"]{font-size:clamp(28px,2.45vw,42px);line-height:1.1}
+h1[data-line-count="3"]{font-size:clamp(29px,2.6vw,44px);line-height:1.08}
+.lead{font-size:clamp(16px,1.22vw,23px);line-height:1.48;margin-bottom:18px}
+.points{gap:9px}.points li{font-size:clamp(13px,.92vw,18px);line-height:1.38}
+.slide-frame::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(145,180,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(145,180,220,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,black 14%,black 86%,transparent)}
+[data-page-family="cover"] .slide-grid{grid-template-columns:minmax(0,1.14fr) minmax(380px,.86fr)}
+[data-page-family="cover"] .visual-asset{height:310px;border-radius:4px}
+[data-page-family="cover"] .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-page-family="problem"] .slide-grid{grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr)}
+[data-page-family="problem"] .copy{padding-left:22px;border-left:3px solid rgba(246,200,95,.72)}
+[data-page-family="problem"] .visual-asset{height:220px;transform:translateY(-8px)}
+[data-page-family="architecture"] .slide-grid{grid-template-columns:minmax(0,.92fr) minmax(430px,1.08fr)}
+[data-page-family="architecture"] .visual-asset{height:310px;border-radius:4px;background:rgba(8,18,31,.78)}
+[data-page-family="architecture"] .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-page-family="process"] .slide-grid{grid-template-columns:minmax(410px,1.02fr) minmax(0,.98fr);grid-template-areas:"visual copy"}
+[data-page-family="process"] .visual-asset{height:260px;border-radius:20px 4px 20px 4px}
+[data-page-family="timeline"] .slide-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"copy" "visual";gap:14px;align-content:center}
+[data-page-family="timeline"] .copy{display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);grid-template-areas:"kicker kicker" "title lead" "title points";column-gap:42px;align-items:start}
+[data-page-family="timeline"] .kicker{grid-area:kicker;margin-bottom:8px}
+[data-page-family="timeline"] h1{grid-area:title;margin:0}
+[data-page-family="timeline"] .lead{grid-area:lead;margin:0 0 10px}
+[data-page-family="timeline"] .points{grid-area:points}
+[data-page-family="timeline"] .visual-col{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:stretch;gap:14px}
+[data-page-family="timeline"] .visual-asset{height:178px;border-radius:4px}
+[data-page-family="timeline"] .metrics{grid-template-columns:1fr;gap:7px}
+[data-page-family="timeline"] .metric{min-height:0;padding:7px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+[data-page-family="timeline"] .metric span{margin:0}
+[data-page-family="matrix"] .slide-grid{grid-template-columns:minmax(410px,1fr) minmax(0,1fr);grid-template-areas:"visual copy"}
+[data-page-family="matrix"] .visual-col{padding:16px;border:1px solid rgba(110,231,255,.24);background:repeating-linear-gradient(0deg,rgba(110,231,255,.035) 0 1px,transparent 1px 32px),rgba(255,255,255,.018)}
+[data-page-family="matrix"] .visual-asset{height:230px;border:0;border-radius:0;background:transparent}
+[data-page-family="matrix"] .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-page-family="comparison"] .slide-grid{grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr)}
+[data-page-family="comparison"] .visual-col{grid-template-rows:auto 1fr;border-left:1px solid rgba(145,180,220,.28);padding-left:24px}
+[data-page-family="comparison"] .visual-asset{height:190px;border-radius:50% 4px 50% 4px}
+[data-page-family="comparison"] .metrics{grid-template-columns:1fr;gap:7px}
+[data-page-family="comparison"] .metric{min-height:0;padding:7px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+[data-page-family="comparison"] .metric span{margin:0}
+[data-page-family="data"] .slide-grid{grid-template-columns:minmax(0,.96fr) minmax(400px,1.04fr)}
+[data-page-family="data"] .visual-col{grid-template-rows:1fr auto}
+[data-page-family="data"] .visual-asset{height:280px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(23,183,255,.18),inset 0 -54px 72px rgba(23,183,255,.08)}
+[data-page-family="data"] .metric strong{font-size:clamp(18px,1.5vw,29px)}
+[data-page-family="closing"] .slide-grid{grid-template-columns:minmax(410px,.9fr) minmax(0,1.1fr);grid-template-areas:"visual copy"}
+[data-page-family="closing"] .copy{text-align:left}
+[data-page-family="closing"] .visual-asset{height:310px;border-radius:4px}
+[data-page-family="closing"] .slide-frame::after{content:"NEXT";right:auto;left:3%;opacity:.85}
+@media screen and (min-width:761px){
+  .slide[data-slide="10"] h1{font-size:clamp(28px,2.22vw,38px)}
+  .slide[data-slide="13"] h1{font-size:clamp(31px,2.75vw,46px)}
+  .slide[data-slide="14"] h1{font-size:clamp(28px,2.28vw,39px)}
+  .slide[data-slide="26"] h1{font-size:clamp(28px,2.32vw,39px)}
+  .slide[data-slide="33"] h1{font-size:clamp(31px,2.58vw,44px)}
+  .slide[data-slide="34"] h1{font-size:clamp(31px,2.65vw,45px)}
+  .slide[data-slide="37"] h1{font-size:clamp(36px,3.05vw,52px)}
+  .slide[data-slide="40"] h1{font-size:clamp(31px,2.58vw,44px)}
+  .slide[data-slide="42"] h1{font-size:clamp(31px,2.68vw,45px)}
+}
+#nav button:focus-visible,#overview button:focus-visible,#paishu-toolbar button:focus-visible{outline:2px solid #6ee7ff;outline-offset:3px}
+@media screen and (max-width:760px){
+  html,body{width:100%;height:auto;overflow-x:hidden;overflow-y:auto}
+  body{padding-top:54px}
+  #paishu-toolbar{overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 8px;gap:4px}
+  #paishu-toolbar button{flex:0 0 auto;padding:0 10px}
+  #paishu-toolbar .spacer,#paishu-status{display:none}
+  .viewport{position:relative;top:auto;left:auto;right:auto;bottom:auto;height:auto;overflow:visible}
+  .track{display:block;height:auto;transform:none!important;transition:none!important}
+  .slide{display:block;width:100%;height:auto;min-width:0;padding:12px 10px;overflow:visible}
+  .slide-frame{width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:auto;padding:72px 20px 72px;overflow:visible}
+  .slide-grid,[data-page-family] .slide-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-template-areas:"copy" "visual"!important;height:auto;padding:0;gap:24px;align-items:start}
+  [data-page-family="timeline"] .copy{display:block}
+  [data-page-family="timeline"] .copy>*{display:block}
+  .copy,[data-page-family="problem"] .copy{grid-area:copy;min-width:0;padding-left:0;border-left:0;text-align:left}
+  .visual-col,[data-page-family] .visual-col{grid-area:visual;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:12px!important;min-width:0;padding:0!important;border:0!important;margin:0;transform:none!important;background:none!important}
+  .visual-asset,[data-page-family] .visual-asset{width:100%;height:auto!important;min-height:0;aspect-ratio:16/9;transform:none!important;border-radius:8px!important}
+  .metrics,[data-page-family] .metrics{display:grid;grid-template-columns:1fr!important;gap:8px!important}
+  .metric,[data-page-family] .metric{display:block;min-height:0;padding:10px 12px}
+  .metric span{margin-bottom:4px}
+  .slide-head{top:18px;left:20px;right:20px;font-size:9px;gap:8px}
+  .slide-foot{left:20px;right:20px;bottom:18px;display:grid;grid-template-columns:1fr;gap:3px;font-size:9px;line-height:1.3}
+  .title-line{display:inline;white-space:normal}
+  .title-line+.title-line::before{content:" "}
+  h1,h1[data-title-scale],h1[data-line-count="3"]{font-size:clamp(26px,8vw,38px);line-height:1.16;letter-spacing:-.02em;margin-bottom:16px}
+  .lead{font-size:16px;line-height:1.62;margin-bottom:18px}
+  .points{gap:10px}.points li{font-size:14px;line-height:1.56}
+  .slide-frame::after{font-size:34vw;bottom:10%}
+  #nav{display:none}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{width:1280px!important;height:auto!important;overflow:visible!important;background:#05070c!important;padding:0!important}
+  body::before{display:none!important}
+  #paishu-toolbar,#nav,#overview,#paishuAssetInput{display:none!important}
+  .viewport{position:static!important;inset:auto!important;width:1280px!important;height:auto!important;overflow:visible!important}
+  .track{display:block!important;width:1280px!important;height:auto!important;transform:none!important;transition:none!important}
+  .slide{display:block!important;width:1280px!important;height:720px!important;min-width:1280px!important;padding:0!important;margin:0!important;break-after:page!important;page-break-after:always!important;background:#05070c!important;overflow:hidden!important}
+  .slide:last-child{break-after:auto!important;page-break-after:auto!important}
+  .slide-frame{width:1280px!important;height:720px!important;max-height:none!important;aspect-ratio:auto!important;padding:0 66px!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+  .slide-grid,[data-page-family] .slide-grid{height:720px!important;padding:76px 0 58px!important;gap:28px!important}
+  .slide-head{left:66px!important;right:66px!important;top:24px!important;font-size:10px!important}
+  .slide-foot{left:66px!important;right:66px!important;bottom:18px!important;font-size:9px!important}
+  h1{font-size:43px!important;line-height:1.06!important}
+  h1[data-title-scale="long"]{font-size:36px!important;line-height:1.08!important}
+  h1[data-title-scale="xlong"]{font-size:31px!important;line-height:1.1!important}
+  h1[data-line-count="3"]{font-size:33px!important;line-height:1.08!important}
+  .lead{font-size:18px!important;line-height:1.45!important;margin-bottom:16px!important}
+  .points{gap:8px!important}.points li{font-size:15px!important;line-height:1.34!important}
+  .visual-col{max-height:none!important;overflow:visible!important}
+  .visual-asset{min-height:0!important}
+  .metric{min-height:58px!important;padding:8px 10px!important}
+  .metric span{font-size:9px!important}.metric strong{font-size:18px!important}
+  [data-page-family="timeline"] .visual-asset{height:172px!important}
+  [data-page-family="timeline"] .metric,[data-page-family="comparison"] .metric{min-height:0!important;padding:6px 9px!important}
+  [data-page-family="architecture"] .visual-asset,[data-page-family="cover"] .visual-asset,[data-page-family="closing"] .visual-asset{height:292px!important}
+  [data-page-family="data"] .visual-asset{height:264px!important}
+  [data-page-family="matrix"] .visual-asset{height:218px!important}
+  [data-page-family="process"] .visual-asset{height:246px!important}
+  [data-page-family="problem"] .visual-asset{height:210px!important}
+  [data-page-family="comparison"] .visual-asset{height:182px!important}
+}
+
+</style>
+</head>
+<body>
+<div id="paishu-toolbar" data-paishu-editor-chrome="true">
+  <button type="button" data-paishu-edit-toggle>文字编辑</button>
+  <button type="button" data-paishu-asset-replace>替换素材</button>
+  <button type="button" data-paishu-export-poster>导出海报</button>
+  <button type="button" data-paishu-export-word>导出 Word</button>
+  <button type="button" data-paishu-export-md>导出 MD</button>
+  <button type="button" data-paishu-download-pdf>下载 PDF</button>
+  <button type="button" data-paishu-edit-export>保存新版 HTML</button>
+  <button type="button" data-paishu-edit-save>保存</button>
+  <div class="spacer"></div>
+  <button type="button" id="modeLabel">编辑模式关闭</button>
+  <div id="paishu-status">已加载</div>
+  <input id="paishuAssetInput" type="file" accept="image/*" hidden>
+</div>
+<div class="viewport">
+  <div class="track" id="track">
+<section class="slide cover" data-slide="01" data-slide-id="01" data-layout="fde-web-deck-v2" data-page-family="cover">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>ADVERTISING AGENCY FDE</div>
+      <div class="head-right" data-paishu-editable>01 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>企业数据资产化升级解决方案</p>
+        <h1 data-paishu-editable>广告策划机构 FDE 数据资产化升级方案</h1>
+        <p class="lead" data-paishu-editable>7天线下进驻完成初始化版本，83天线上辅导迭代，把广告策划能力沉淀为可经营、可复用、可追溯、可验收的资产系统。</p>
+        <ul class="points"><li data-paishu-editable>咨询先冻结业务问题与资产边界</li>
+<li data-paishu-editable>销售把能力包装为客户可理解、可报价、可续作的服务</li>
+<li data-paishu-editable>技术把方法、知识、Agent、流程、视觉与反馈落成系统</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="RADAR">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow1"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g1)"/>
+        <g filter="url(#glow1)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#7c5cff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#42f5b0" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#f6c85f" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#17b7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#7c5cff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">RADAR</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>交付节奏</span><strong data-paishu-editable>7 + 83 天</strong></div>
+<div class="metric"><span data-paishu-editable>资产边界</span><strong data-paishu-editable>一客一库</strong></div>
+<div class="metric"><span data-paishu-editable>验收方式</span><strong data-paishu-editable>Day 7 / 30 / 60 / 90</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="02" data-slide-id="02" data-layout="fde-web-deck-v2" data-page-family="comparison">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>POSITIONING</div>
+      <div class="head-right" data-paishu-editable>02 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>一句话定位</p>
+        <h1 data-paishu-editable>这不是买 AI 工具，而是建设广告公司的经营资产底座</h1>
+        <p class="lead" data-paishu-editable>方案目标不是让团队多一个聊天入口，而是让策略、创意、制作、媒介、客户服务与复盘形成同一条可被调用的资产链。</p>
+        <ul class="points"><li data-paishu-editable>公司方法可复用，客户事实与 Campaign 资产独立管理</li>
+<li data-paishu-editable>每一项功能都绑定定性结果、建议定量目标和验收口径</li>
+<li data-paishu-editable>不承诺流量、线索、成交或销售额，只承诺资产、流程、版本、权限和使用能力</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="THREE-RINGS">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g2" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow2"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g2)"/>
+        <g filter="url(#glow2)"><circle cx="260" cy="150" r="78" fill="none" stroke="#7c5cff" stroke-width="3" opacity="0.9"/><circle cx="352" cy="150" r="70" fill="none" stroke="#42f5b0" stroke-width="3" opacity="0.72"/><circle cx="444" cy="150" r="62" fill="none" stroke="#f6c85f" stroke-width="3" opacity="0.54"/><circle cx="352" cy="150" r="8" fill="#fff"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">THREE-RINGS</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>高频模块覆盖</span><strong data-paishu-editable>70%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>关键事实追溯</span><strong data-paishu-editable>≥90%</strong></div>
+<div class="metric"><span data-paishu-editable>跨客户误用</span><strong data-paishu-editable>0 次</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="03" data-slide-id="03" data-layout="fde-web-deck-v2" data-page-family="problem">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>WHY</div>
+      <div class="head-right" data-paishu-editable>03 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>行业问题</p>
+        <h1 data-paishu-editable>广告策划真正流失的，是文件背后的判断、证据和版本关系</h1>
+        <p class="lead" data-paishu-editable>大量广告公司不是没有创意，而是每次项目都重新找资料、重新解释判断、重新搭提案、重新追素材权利，经验无法进入下一次交付。</p>
+        <ul class="points"><li data-paishu-editable>提案做完即沉底，高频页面和论证无法组件化</li>
+<li data-paishu-editable>经验锁在个人脑中，新人反复问、主管反复讲</li>
+<li data-paishu-editable>创意版本、媒介消耗、客户反馈和复盘结论断链</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="BROKEN-CHAIN">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g3" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow3"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g3)"/>
+        <g filter="url(#glow3)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#42f5b0" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#f6c85f" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#17b7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#6ee7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#7c5cff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#42f5b0" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#f6c85f" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">BROKEN-CHAIN</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>问题覆盖</span><strong data-paishu-editable>80%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>重复解释下降</span><strong data-paishu-editable>30%–50%</strong></div>
+<div class="metric"><span data-paishu-editable>版本映射</span><strong data-paishu-editable>90%–100%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="04" data-slide-id="04" data-layout="fde-web-deck-v2" data-page-family="architecture">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>FDE MODEL</div>
+      <div class="head-right" data-paishu-editable>04 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>咨询 × 销售 × 技术</p>
+        <h1 data-paishu-editable>FDE 在本方案里，是咨询判断、销售价值与技术实现的三位一体</h1>
+        <p class="lead" data-paishu-editable>FDE 不是高级外包，也不是只做诊断报告。它要在客户真实业务中把问题定义、服务成交、系统落地和资产回写连成闭环。</p>
+        <ul class="points"><li data-paishu-editable>Consulting：诊断业务、流程、资产、权利、数据和增长断点</li>
+<li data-paishu-editable>Sales：解释客户为什么值得买、怎么试点、如何验收、如何续作</li>
+<li data-paishu-editable>Engineering：把知识库、Agent、Skills、流程助手、视觉资产库和回写机制落成可运行系统</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="FDE-STACK">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g4" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow4"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g4)"/>
+        <g filter="url(#glow4)"><circle cx="260" cy="150" r="78" fill="none" stroke="#f6c85f" stroke-width="3" opacity="0.9"/><circle cx="352" cy="150" r="70" fill="none" stroke="#17b7ff" stroke-width="3" opacity="0.72"/><circle cx="444" cy="150" r="62" fill="none" stroke="#6ee7ff" stroke-width="3" opacity="0.54"/><circle cx="352" cy="150" r="8" fill="#fff"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">FDE-STACK</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>优先级冻结</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>试点验收节点</span><strong data-paishu-editable>4 个</strong></div>
+<div class="metric"><span data-paishu-editable>初始化系统</span><strong data-paishu-editable>第 7 天可演示</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="05" data-slide-id="05" data-layout="fde-web-deck-v2" data-page-family="data">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>FDE ACCEPTANCE</div>
+      <div class="head-right" data-paishu-editable>05 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>成立标准</p>
+        <h1 data-paishu-editable>判断一个项目是否成立，不看驻场多久，而看结束后留下什么</h1>
+        <p class="lead" data-paishu-editable>项目结束后，如果只留下 PPT、人天和一次性素材，它仍然是项目制交付；如果留下可复用规则、可维护资产和可继续调用的系统，才符合 FDE。</p>
+        <ul class="points"><li data-paishu-editable>客户侧留下独立资产库、权限账本、版本记录和使用规则</li>
+<li data-paishu-editable>机构侧只沉淀自有方法、脱敏经验、通用组件和可复用流程</li>
+<li data-paishu-editable>真实项目中的反馈被写回知识库、流程助手和下次交付模板</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="LEDGER">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g5" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow5"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g5)"/>
+        <g filter="url(#glow5)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#17b7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#7c5cff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#42f5b0" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#f6c85f" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#17b7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#6ee7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">LEDGER</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>客户资产包</span><strong data-paishu-editable>100% 交付</strong></div>
+<div class="metric"><span data-paishu-editable>通用经验脱敏</span><strong data-paishu-editable>100% 审核</strong></div>
+<div class="metric"><span data-paishu-editable>知识闭环率</span><strong data-paishu-editable>70%–90%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="06" data-slide-id="06" data-layout="fde-web-deck-v2" data-page-family="problem">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>CLIENT FIT</div>
+      <div class="head-right" data-paishu-editable>06 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>适用对象</p>
+        <h1 data-paishu-editable>最适合的客户，不是所有企业，而是交付复杂、经验密集的广告策划机构</h1>
+        <p class="lead" data-paishu-editable>越依赖策略判断、创意经验、客户资料、视觉资产、媒介反馈和复盘经验的机构，越需要先把能力资产化，再谈效率提升。</p>
+        <ul class="points"><li data-paishu-editable>广告策划公司、品牌咨询公司、创意热店、营销服务商</li>
+<li data-paishu-editable>内容电商团队、区域型广告公司、品牌服务公司</li>
+<li data-paishu-editable>典型痛点：提案复用差、资料散、素材权利不清、投放反馈不回写、VI 不能直接生成内容</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="MARKET-MAP">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g6" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow6"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g6)"/>
+        <g filter="url(#glow6)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#7c5cff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#42f5b0" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#f6c85f" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#17b7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#7c5cff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">MARKET-MAP</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>试点客户分层</span><strong data-paishu-editable>3 类</strong></div>
+<div class="metric"><span data-paishu-editable>高痛点命中</span><strong data-paishu-editable>≥4 项</strong></div>
+<div class="metric"><span data-paishu-editable>试点周期</span><strong data-paishu-editable>7 天启动 + 83 天验证</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="07" data-slide-id="07" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>90-DAY MAP</div>
+      <div class="head-right" data-paishu-editable>07 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>交付总图</p>
+        <h1 data-paishu-editable>90 天不是远程外包，而是 7 天线下初始化 + 83 天线上应用迭代</h1>
+        <p class="lead" data-paishu-editable>第 0–7 天线下进驻完成诊断、盘点、权利、基线和初始化系统；第 8–90 天围绕真实项目持续校准、训练、复盘和交接。</p>
+        <ul class="points"><li data-paishu-editable>第一幕：线下进驻与初始化，完成可运行初版</li>
+<li data-paishu-editable>第二幕：线上辅导与系统迭代，在真实项目中验证</li>
+<li data-paishu-editable>第三幕：应用增长与复盘交接，形成后续运营建议</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="TIMELINE">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g7" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow7"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g7)"/>
+        <g filter="url(#glow7)"><path d="M 132 80 C 160 80, 178 80, 205 80" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 247 162 C 275 162, 293 162, 320 162" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 362 80 C 390 80, 408 80, 435 80" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 477 162 C 505 162, 523 162, 550 162" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 592 80 C 620 80, 638 80, 665 80" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><g transform="translate(90, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">01</text></g><g transform="translate(205, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">02</text></g><g transform="translate(320, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">03</text></g><g transform="translate(435, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">04</text></g><g transform="translate(550, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">05</text></g><g transform="translate(665, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">06</text></g></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">TIMELINE</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>Day 7</span><strong data-paishu-editable>初始化验收</strong></div>
+<div class="metric"><span data-paishu-editable>Day 30</span><strong data-paishu-editable>可用性验收</strong></div>
+<div class="metric"><span data-paishu-editable>Day 60</span><strong data-paishu-editable>应用验收</strong></div>
+<div class="metric"><span data-paishu-editable>Day 90</span><strong data-paishu-editable>闭环验收</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="08" data-slide-id="08" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>DAY 0-7</div>
+      <div class="head-right" data-paishu-editable>08 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>线下进驻</p>
+        <h1 data-paishu-editable>第 0–7 天不是只做诊断，而是同步跑通初始化版本</h1>
+        <p class="lead" data-paishu-editable>线下高密度陪跑的价值，是把业务事实、资产边界、权利风险、指标基线和系统雏形同时建立起来，让客户快速看到可运行的第一版。</p>
+        <ul class="points"><li data-paishu-editable>业务诊断、资产盘点、权利盘点、基线冻结和优先级排序</li>
+<li data-paishu-editable>Agent 架构、知识库、Skills 库、VI 视觉资产、短剧化训练、分发机制与数据回流初始化</li>
+<li data-paishu-editable>第 7 天交付可演示、可检查、可继续迭代的初始化版本</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="SPRINT">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g8" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow8"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g8)"/>
+        <g filter="url(#glow8)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#42f5b0" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#f6c85f" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#17b7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#6ee7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#7c5cff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#42f5b0" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#f6c85f" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">SPRINT</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>关键流程覆盖</span><strong data-paishu-editable>80%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>权属字段</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>初始化模块</span><strong data-paishu-editable>7 类</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="09" data-slide-id="09" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>DAY 8-90</div>
+      <div class="head-right" data-paishu-editable>09 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>线上辅导</p>
+        <h1 data-paishu-editable>第 8–90 天的核心，是让团队在真实项目里把系统用起来</h1>
+        <p class="lead" data-paishu-editable>线上阶段不是把工作外包给乙方，而是在真实 Brief、真实提案、真实制作、真实投放和真实复盘中不断修正系统。</p>
+        <ul class="points"><li data-paishu-editable>第 8–30 天修正初始化版本、细化权限、完成首批高频场景训练</li>
+<li data-paishu-editable>第 31–60 天推进真实项目应用，完善视觉、提案、Campaign 和版本账本</li>
+<li data-paishu-editable>第 61–90 天完成媒介反馈、归因复盘、知识回写、验收交接和下一阶段建议</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="ITERATION">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g9" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow9"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g9)"/>
+        <g filter="url(#glow9)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#f6c85f" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#17b7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#6ee7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#7c5cff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#42f5b0" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#f6c85f" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#17b7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">ITERATION</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>流程可调用</span><strong data-paishu-editable>6–10 条</strong></div>
+<div class="metric"><span data-paishu-editable>真实项目调用</span><strong data-paishu-editable>≥2 个</strong></div>
+<div class="metric"><span data-paishu-editable>复盘次数</span><strong data-paishu-editable>4–8 次</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="10" data-slide-id="10" data-layout="fde-web-deck-v2" data-page-family="data">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>RESULT LOGIC</div>
+      <div class="head-right" data-paishu-editable>10 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>结果表达</p>
+        <h1 data-paishu-editable>所有功能后面都要回答：企业拿到什么结果，如何定性和定量验收</h1>
+        <p class="lead" data-paishu-editable>功能不是卖点，结果才是。每个模块必须把“做了什么”翻译成“业务得到什么变化”，同时标清数据来源、验收方式和归因边界。</p>
+        <ul class="points"><li data-paishu-editable>定性结果：描述企业得到的能力变化、协作变化、资产变化</li>
+<li data-paishu-editable>定量目标：以基线为前提，设建议目标区间，不编造绝对承诺</li>
+<li data-paishu-editable>归因边界：区分直接交付成果、运营改善和共同经营目标</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="SCORECARD">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g10" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow10"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g10)"/>
+        <g filter="url(#glow10)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#17b7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#7c5cff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#42f5b0" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#f6c85f" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#17b7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#6ee7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">SCORECARD</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>直接交付</span><strong data-paishu-editable>可 100% 验收</strong></div>
+<div class="metric"><span data-paishu-editable>运营改善</span><strong data-paishu-editable>按样本核验</strong></div>
+<div class="metric"><span data-paishu-editable>经营结果</span><strong data-paishu-editable>共同归因</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="11" data-slide-id="11" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>CONSULTING</div>
+      <div class="head-right" data-paishu-editable>11 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>咨询诊断</p>
+        <h1 data-paishu-editable>咨询层先把业务、流程、资产、组织和增长断点诊断清楚</h1>
+        <p class="lead" data-paishu-editable>广告公司常见的问题并不是缺一套工具，而是业务链路、岗位协作、资产归属、客户服务和复盘机制没有被统一定义。</p>
+        <ul class="points"><li data-paishu-editable>业务链：获客、Brief、策略、创意、制作、媒介、交付、回款、续约</li>
+<li data-paishu-editable>流程链：交接、审批、版本、返工、证据、发布和复盘</li>
+<li data-paishu-editable>资产链：公司方法资产、客户事实资产、视觉资产、Campaign 资产、权利资产</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="DIAGNOSIS-MAP">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g11" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow11"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g11)"/>
+        <g filter="url(#glow11)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#7c5cff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#42f5b0" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#f6c85f" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#17b7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#7c5cff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">DIAGNOSIS-MAP</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>问题责任归属</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>高优先级链路</span><strong data-paishu-editable>覆盖 80%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>诊断输出</span><strong data-paishu-editable>4 份清单</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="12" data-slide-id="12" data-layout="fde-web-deck-v2" data-page-family="problem">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>BUSINESS CHAIN</div>
+      <div class="head-right" data-paishu-editable>12 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>经营断点</p>
+        <h1 data-paishu-editable>优先修的不是最热的 AI 场景，而是最影响利润和交付确定性的断点</h1>
+        <p class="lead" data-paishu-editable>FDE 进入客户现场，第一步不是炫技，而是定位返工、等待、重复解释、权利风险、客户误解和复盘缺失造成的利润泄漏。</p>
+        <ul class="points"><li data-paishu-editable>看项目是否反复从空白页开始</li>
+<li data-paishu-editable>看策略判断是否缺少证据和版本记录</li>
+<li data-paishu-editable>看媒介反馈是否回到下一轮策略和制作</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="LEAKAGE">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g12" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow12"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g12)"/>
+        <g filter="url(#glow12)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#7c5cff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#42f5b0" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#f6c85f" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#17b7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#7c5cff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#42f5b0" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">LEAKAGE</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>返工问题识别</span><strong data-paishu-editable>≥80%</strong></div>
+<div class="metric"><span data-paishu-editable>高频任务优先级</span><strong data-paishu-editable>100% 冻结</strong></div>
+<div class="metric"><span data-paishu-editable>责任 Owner</span><strong data-paishu-editable>100% 指定</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="13" data-slide-id="13" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>ASSET RIGHTS</div>
+      <div class="head-right" data-paishu-editable>13 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>资产与权利</p>
+        <h1 data-paishu-editable>资产盘点必须和权利盘点一起做，否则复用越快风险越大</h1>
+        <p class="lead" data-paishu-editable>视觉、案例、客户资料、第三方素材、演员肖像、音乐字体、平台导出数据，都要先明确可用、受限、过期、缺失和禁止复用边界。</p>
+        <ul class="points"><li data-paishu-editable>公司自有资产、客户专属资产、共创成果和第三方授权素材分层</li>
+<li data-paishu-editable>每项资产记录来源、权属、授权范围、版本、状态和交付链接</li>
+<li data-paishu-editable>反哺公司库只允许经授权、去标识、不可反推客户的通用方法</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="SHIELD">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g13" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow13"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g13)"/>
+        <g filter="url(#glow13)"><path d="M350 48 L535 110 V232 C505 285 440 322 350 344 C260 322 195 285 165 232 V110 Z" fill="rgba(23,183,255,.10)" stroke="#42f5b0" stroke-width="3"/><path d="M267 187 L326 246 L450 126" fill="none" stroke="#17b7ff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">SHIELD</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>权属字段完整</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>高优先资产盘点</span><strong data-paishu-editable>80%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>未授权跨客调用</span><strong data-paishu-editable>0 次</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="14" data-slide-id="14" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>SALES</div>
+      <div class="head-right" data-paishu-editable>14 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>销售闭环</p>
+        <h1 data-paishu-editable>销售层要把资产化讲成客户能买、能试、能验收、能续约的服务</h1>
+        <p class="lead" data-paishu-editable>客户不会为“我们有很多 AI 功能”付费，但会为“提案更快、资产更清、复盘更准、团队更能交接”付费。</p>
+        <ul class="points"><li data-paishu-editable>成交理由：不是买工具，而是把公司方法、客户资料、视觉资产和复盘经验变成经营资产</li>
+<li data-paishu-editable>试点切入：7 天线下启动包让客户看到初始化系统</li>
+<li data-paishu-editable>续约路径：季度复盘、客户资产维护、VI 更新、Campaign 实验和团队训练</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="SALES-LOOP">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g14" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow14"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g14)"/>
+        <g filter="url(#glow14)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#f6c85f" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#17b7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#6ee7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#7c5cff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#42f5b0" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#f6c85f" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#17b7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">SALES-LOOP</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>试点包</span><strong data-paishu-editable>1 个</strong></div>
+<div class="metric"><span data-paishu-editable>续作包</span><strong data-paishu-editable>4 类</strong></div>
+<div class="metric"><span data-paishu-editable>预算解释</span><strong data-paishu-editable>资产 + 流程 + 训练</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="15" data-slide-id="15" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>PILOT PACKAGE</div>
+      <div class="head-right" data-paishu-editable>15 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>试点切入</p>
+        <h1 data-paishu-editable>7 天线下启动包，是降低成交阻力的关键产品化包装</h1>
+        <p class="lead" data-paishu-editable>客户先买一个看得见的初始化版本，再通过 83 天线上辅导验证真实项目，不需要一开始就相信庞大的系统叙事。</p>
+        <ul class="points"><li data-paishu-editable>启动包交付：诊断基线、资产/权利清单、优先级、系统初版和 90 天计划</li>
+<li data-paishu-editable>试点场景：一个客户项目、一个 Campaign 或一个高频提案流程</li>
+<li data-paishu-editable>价值证明：用同类任务工时、版本完整率、知识追溯率和返工率做对比</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="PILOT">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g15" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow15"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g15)"/>
+        <g filter="url(#glow15)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#17b7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#7c5cff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#42f5b0" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#f6c85f" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#17b7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#6ee7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">PILOT</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>第 7 天可演示</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>首批场景</span><strong data-paishu-editable>2–4 个</strong></div>
+<div class="metric"><span data-paishu-editable>客户确认项</span><strong data-paishu-editable>≥80%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="16" data-slide-id="16" data-layout="fde-web-deck-v2" data-page-family="comparison">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>VALUE PROOF</div>
+      <div class="head-right" data-paishu-editable>16 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>预算解释</p>
+        <h1 data-paishu-editable>客户买的不是软件账号，而是一套可验收的资产化增长闭环</h1>
+        <p class="lead" data-paishu-editable>预算应拆成咨询诊断、系统初始化、团队训练、真实项目应用、资产交接和后续运营，而不是按工具功能堆清单。</p>
+        <ul class="points"><li data-paishu-editable>咨询价值：把隐性问题显性化，把优先级和验收口径冻结</li>
+<li data-paishu-editable>技术价值：把知识、Agent、Skills、流程、视觉与回写变成可运行系统</li>
+<li data-paishu-editable>销售价值：让客户内部能解释预算、看到试点结果、形成续约理由</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="VALUE-PROOF">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g16" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow16"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g16)"/>
+        <g filter="url(#glow16)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#7c5cff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#42f5b0" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#f6c85f" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#17b7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#7c5cff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">VALUE-PROOF</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>交付成果</span><strong data-paishu-editable>可列清单</strong></div>
+<div class="metric"><span data-paishu-editable>运营改善</span><strong data-paishu-editable>按基线核验</strong></div>
+<div class="metric"><span data-paishu-editable>经营目标</span><strong data-paishu-editable>不作硬承诺</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="17" data-slide-id="17" data-layout="fde-web-deck-v2" data-page-family="architecture">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>TECH ARCHITECTURE</div>
+      <div class="head-right" data-paishu-editable>17 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>技术架构</p>
+        <h1 data-paishu-editable>技术层把散落资料变成可检索、可调用、可审计、可交付的系统</h1>
+        <p class="lead" data-paishu-editable>架构不追求大而全，而是围绕广告策划项目的真实输入、资产治理、AI 能力、业务应用、权限隔离和输出交付建立闭环。</p>
+        <ul class="points"><li data-paishu-editable>输入层：Brief、提案、案例、客户资料、视觉素材、媒介数据、CRM/客服反馈、合同授权、复盘记录</li>
+<li data-paishu-editable>治理层：公司方法库、客户独立知识库、Skills 库、视觉资产库、版本账本、权利台账、指标字典</li>
+<li data-paishu-editable>应用层：Brief 拆解、提案组装、Campaign 生成、多渠道适配、投放观察、客户复盘和知识回写</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="ARCHITECTURE">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g17" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow17"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g17)"/>
+        <g filter="url(#glow17)"><path d="M 132 80 C 160 80, 178 80, 205 80" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 247 162 C 275 162, 293 162, 320 162" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 362 80 C 390 80, 408 80, 435 80" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 477 162 C 505 162, 523 162, 550 162" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><path d="M 592 80 C 620 80, 638 80, 665 80" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".75"/><g transform="translate(90, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">01</text></g><g transform="translate(205, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">02</text></g><g transform="translate(320, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">03</text></g><g transform="translate(435, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">04</text></g><g transform="translate(550, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">05</text></g><g transform="translate(665, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#7c5cff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">06</text></g></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">ARCHITECTURE</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>架构初版</span><strong data-paishu-editable>第 7 天</strong></div>
+<div class="metric"><span data-paishu-editable>关键字段完整</span><strong data-paishu-editable>≥90%</strong></div>
+<div class="metric"><span data-paishu-editable>访问日志</span><strong data-paishu-editable>100%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="18" data-slide-id="18" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>DATA FLOW</div>
+      <div class="head-right" data-paishu-editable>18 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>数据流</p>
+        <h1 data-paishu-editable>数据回流不是最后补报表，而是从 Brief 开始绑定编号和版本关系</h1>
+        <p class="lead" data-paishu-editable>只有在创意、素材、渠道、成本、反馈、复盘和知识更新之间建立统一编号，投放后的经验才不会丢失。</p>
+        <ul class="points"><li data-paishu-editable>Approved Master → 渠道变体 → 版本账本 → 固定观察窗 → 观测数据 → 可能原因 → 下一轮测试</li>
+<li data-paishu-editable>CRM、客服、媒介平台和项目复盘数据只按授权范围进入客户独立空间</li>
+<li data-paishu-editable>公司库只吸收经授权、去标识、不可反推客户的方法论经验</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="DATA-FLOW">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g18" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow18"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g18)"/>
+        <g filter="url(#glow18)"><path d="M 132 80 C 160 80, 178 80, 205 80" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 247 162 C 275 162, 293 162, 320 162" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 362 80 C 390 80, 408 80, 435 80" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 477 162 C 505 162, 523 162, 550 162" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 592 80 C 620 80, 638 80, 665 80" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><g transform="translate(90, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">01</text></g><g transform="translate(205, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">02</text></g><g transform="translate(320, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">03</text></g><g transform="translate(435, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">04</text></g><g transform="translate(550, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">05</text></g><g transform="translate(665, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">06</text></g></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">DATA-FLOW</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>版本与数据映射</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>反馈记录完整</span><strong data-paishu-editable>80%–95%</strong></div>
+<div class="metric"><span data-paishu-editable>复盘周期下降</span><strong data-paishu-editable>25%–40%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="19" data-slide-id="19" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>PERMISSION</div>
+      <div class="head-right" data-paishu-editable>19 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>权限隔离</p>
+        <h1 data-paishu-editable>一客一库是底线，资产化不能变成跨客户串用风险</h1>
+        <p class="lead" data-paishu-editable>客户事实、原始资料、专属视觉、Campaign 素材、投放反馈和 CRM 数据不得跨客户调用；公司可复用的是方法、结构、分类和流程。</p>
+        <ul class="points"><li data-paishu-editable>客户层：一客一库，项目/Campaign 再分层</li>
+<li data-paishu-editable>公司层：自有方法、SOP、脱敏经验、通用创意生产组件</li>
+<li data-paishu-editable>控制层：授权字段、访问日志、跨客调用禁止、脱敏沉淀审批</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="ISOLATION">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g19" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow19"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g19)"/>
+        <g filter="url(#glow19)"><path d="M350 48 L535 110 V232 C505 285 440 322 350 344 C260 322 195 285 165 232 V110 Z" fill="rgba(23,183,255,.10)" stroke="#f6c85f" stroke-width="3"/><path d="M267 187 L326 246 L450 126" fill="none" stroke="#6ee7ff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">ISOLATION</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>跨客误用</span><strong data-paishu-editable>0 次</strong></div>
+<div class="metric"><span data-paishu-editable>授权字段</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>访问记录</span><strong data-paishu-editable>100%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="20" data-slide-id="20" data-layout="fde-web-deck-v2" data-page-family="architecture">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>AGENT MATRIX</div>
+      <div class="head-right" data-paishu-editable>20 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>Agent 矩阵</p>
+        <h1 data-paishu-editable>Agent 不是聊天头像，而是广告岗位能力接口</h1>
+        <p class="lead" data-paishu-editable>Agent 的价值在于把岗位判断、输入要求、证据边界、输出格式和验收样本固化，而不是让每个人自由提问。</p>
+        <ul class="points"><li data-paishu-editable>品牌策略 Agent、市场洞察 Agent、创意策略 Agent</li>
+<li data-paishu-editable>媒介策略 Agent、内容制作 Agent、客户提案 Agent</li>
+<li data-paishu-editable>复盘 Agent、权利检查 Agent、视觉资产调度 Agent</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="AGENT-GRID">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g20" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow20"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g20)"/>
+        <g filter="url(#glow20)"><rect x="110" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="130" cy="82" r="5" fill="#17b7ff"/><rect x="275" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="295" cy="82" r="5" fill="#6ee7ff"/><rect x="440" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="460" cy="82" r="5" fill="#7c5cff"/><rect x="110" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="130" cy="170" r="5" fill="#42f5b0"/><rect x="275" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="295" cy="170" r="5" fill="#f6c85f"/><rect x="440" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="460" cy="170" r="5" fill="#17b7ff"/><rect x="110" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="130" cy="258" r="5" fill="#6ee7ff"/><rect x="275" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="295" cy="258" r="5" fill="#7c5cff"/><rect x="440" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="460" cy="258" r="5" fill="#42f5b0"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">AGENT-GRID</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>优先 Agent</span><strong data-paishu-editable>5–8 个</strong></div>
+<div class="metric"><span data-paishu-editable>任务通过率</span><strong data-paishu-editable>80%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>准备耗时下降</span><strong data-paishu-editable>25%–50%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="21" data-slide-id="21" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>KNOWLEDGE BASE</div>
+      <div class="head-right" data-paishu-editable>21 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>知识库</p>
+        <h1 data-paishu-editable>知识资产库要同时解决可查、可引、可用、可更新</h1>
+        <p class="lead" data-paishu-editable>公司方法、SOP 与脱敏经验进公司库；品牌事实、产品、消费者、视觉和 Campaign 资料进每个客户的独立知识库。</p>
+        <ul class="points"><li data-paishu-editable>客户与品牌事实库、市场研究库、消费者洞察库</li>
+<li data-paishu-editable>品牌策略库、创意策略与案例库、媒介与投放库</li>
+<li data-paishu-editable>内容制作规范库、客户提案资产库、证据/权利/复盘库</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="KNOWLEDGE">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g21" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow21"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g21)"/>
+        <g filter="url(#glow21)"><rect x="110" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="130" cy="82" r="5" fill="#6ee7ff"/><rect x="275" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="295" cy="82" r="5" fill="#7c5cff"/><rect x="440" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="460" cy="82" r="5" fill="#42f5b0"/><rect x="110" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="130" cy="170" r="5" fill="#f6c85f"/><rect x="275" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="295" cy="170" r="5" fill="#17b7ff"/><rect x="440" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="460" cy="170" r="5" fill="#6ee7ff"/><rect x="110" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="130" cy="258" r="5" fill="#7c5cff"/><rect x="275" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="295" cy="258" r="5" fill="#42f5b0"/><rect x="440" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="460" cy="258" r="5" fill="#f6c85f"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">KNOWLEDGE</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>高优先知识覆盖</span><strong data-paishu-editable>70%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>检索时间下降</span><strong data-paishu-editable>40%–70%</strong></div>
+<div class="metric"><span data-paishu-editable>来源追溯</span><strong data-paishu-editable>≥90%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="22" data-slide-id="22" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>SKILLS LIBRARY</div>
+      <div class="head-right" data-paishu-editable>22 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>Skills 库</p>
+        <h1 data-paishu-editable>Skills 库把高频任务从经验口述变成可重复执行的作业单元</h1>
+        <p class="lead" data-paishu-editable>Skills 不是提示词合集，而是有输入、步骤、输出、质量标准、失败处理和使用边界的任务能力包。</p>
+        <ul class="points"><li data-paishu-editable>策略拆解 Skill、洞察提炼 Skill、创意命题 Skill</li>
+<li data-paishu-editable>提案组装 Skill、脚本结构 Skill、视觉审校 Skill</li>
+<li data-paishu-editable>媒介复盘 Skill、知识回写 Skill、权利检查 Skill</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="SKILLS">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g22" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow22"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g22)"/>
+        <g filter="url(#glow22)"><rect x="110" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="130" cy="82" r="5" fill="#7c5cff"/><rect x="275" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="295" cy="82" r="5" fill="#42f5b0"/><rect x="440" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="460" cy="82" r="5" fill="#f6c85f"/><rect x="110" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="130" cy="170" r="5" fill="#17b7ff"/><rect x="275" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="295" cy="170" r="5" fill="#6ee7ff"/><rect x="440" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="460" cy="170" r="5" fill="#7c5cff"/><rect x="110" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="130" cy="258" r="5" fill="#42f5b0"/><rect x="275" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="295" cy="258" r="5" fill="#f6c85f"/><rect x="440" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="460" cy="258" r="5" fill="#17b7ff"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">SKILLS</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>优先 Skills</span><strong data-paishu-editable>8–15 个</strong></div>
+<div class="metric"><span data-paishu-editable>抽样通过率</span><strong data-paishu-editable>80%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>新人上手时间下降</span><strong data-paishu-editable>30%–50%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="23" data-slide-id="23" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>PROCESS ASSISTANTS</div>
+      <div class="head-right" data-paishu-editable>23 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>AI 流程助手</p>
+        <h1 data-paishu-editable>流程助手把 Brief、提案、制作、投放和复盘变成统一工作流</h1>
+        <p class="lead" data-paishu-editable>公司内部 SOP 负责复用方法；客户项目 SOP 负责资料接入、独立建库、视觉生产、版本审批、完整交付和结项回写。</p>
+        <ul class="points"><li data-paishu-editable>Brief 拆解、研究洞察、策略概念、媒介规划</li>
+<li data-paishu-editable>制作交接、提案组装、版本审校、复盘更新</li>
+<li data-paishu-editable>每条流程配置输入模板、输出模板、责任人、验收样本和失败处理</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="WORKFLOW">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g23" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow23"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g23)"/>
+        <g filter="url(#glow23)"><rect x="110" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="130" cy="82" r="5" fill="#42f5b0"/><rect x="275" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="295" cy="82" r="5" fill="#f6c85f"/><rect x="440" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="460" cy="82" r="5" fill="#17b7ff"/><rect x="110" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="130" cy="170" r="5" fill="#6ee7ff"/><rect x="275" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="295" cy="170" r="5" fill="#7c5cff"/><rect x="440" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="460" cy="170" r="5" fill="#42f5b0"/><rect x="110" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="130" cy="258" r="5" fill="#f6c85f"/><rect x="275" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="295" cy="258" r="5" fill="#17b7ff"/><rect x="440" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="460" cy="258" r="5" fill="#6ee7ff"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">WORKFLOW</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>流程可调用</span><strong data-paishu-editable>6–10 条</strong></div>
+<div class="metric"><span data-paishu-editable>必填完整率</span><strong data-paishu-editable>≥90%</strong></div>
+<div class="metric"><span data-paishu-editable>提案/报告耗时下降</span><strong data-paishu-editable>30%–50%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="24" data-slide-id="24" data-layout="fde-web-deck-v2" data-page-family="comparison">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>DUAL ASSETS</div>
+      <div class="head-right" data-paishu-editable>24 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>双层资产</p>
+        <h1 data-paishu-editable>广告公司沉淀方法母资产，客户获得独立可交付资产库</h1>
+        <p class="lead" data-paishu-editable>双层资产的关键不是多建几个文件夹，而是让公司复用生产能力，同时让客户专属资产拥有清晰权属和交付边界。</p>
+        <ul class="points"><li data-paishu-editable>公司层：品牌形象、创意方法、风格基准、镜头库、SOP 和去标识经验</li>
+<li data-paishu-editable>客户层：品牌事实、视觉 DNA、人物/IP、产品、空间、Campaign、媒介反馈</li>
+<li data-paishu-editable>反哺规则：只回写授权后的通用方法，不回写客户原始数据或专属视觉</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="DUAL-ASSETS">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g24" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow24"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g24)"/>
+        <g filter="url(#glow24)"><rect x="108" y="76" width="220" height="180" rx="24" fill="rgba(23,183,255,.10)" stroke="#f6c85f" stroke-width="2"/><rect x="372" y="76" width="220" height="180" rx="24" fill="rgba(124,92,255,.10)" stroke="#6ee7ff" stroke-width="2"/><path d="M328 166 H372" stroke="#dff7ff" stroke-width="2" stroke-dasharray="8 8"/><text x="218" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">COMPANY</text><text x="482" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">CLIENT</text></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">DUAL-ASSETS</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>公司母资产</span><strong data-paishu-editable>8–16 类</strong></div>
+<div class="metric"><span data-paishu-editable>客户资产完成</span><strong data-paishu-editable>80%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>权利边界完整</span><strong data-paishu-editable>100%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="25" data-slide-id="25" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>NEW VI</div>
+      <div class="head-right" data-paishu-editable>25 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>VI 新范式</p>
+        <h1 data-paishu-editable>VI 不再只是品牌手册，而是 AI 时代可生产的视觉资产库</h1>
+        <p class="lead" data-paishu-editable>传统 VI 只告诉团队 Logo、色彩、字体怎么用；新范式 VI 要让 AI、设计师、短剧团队、销售团队和内容团队都能持续调用。</p>
+        <ul class="points"><li data-paishu-editable>可编号、可检索、可授权、可追溯、可下载</li>
+<li data-paishu-editable>覆盖真人/IP、场景、服饰配饰、基础识别、应用识别、导视、产品、道具</li>
+<li data-paishu-editable>每张图片资产都有编号、命名、文件夹、版本、权属和适用场景</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="VI-ORBIT">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g25" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow25"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g25)"/>
+        <g filter="url(#glow25)"><circle cx="260" cy="150" r="78" fill="none" stroke="#17b7ff" stroke-width="3" opacity="0.9"/><circle cx="352" cy="150" r="70" fill="none" stroke="#6ee7ff" stroke-width="3" opacity="0.72"/><circle cx="444" cy="150" r="62" fill="none" stroke="#7c5cff" stroke-width="3" opacity="0.54"/><circle cx="352" cy="150" r="8" fill="#fff"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">VI-ORBIT</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>八类 VI 覆盖</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>物料清单字段</span><strong data-paishu-editable>12 项</strong></div>
+<div class="metric"><span data-paishu-editable>图片命名合规</span><strong data-paishu-editable>100%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="26" data-slide-id="26" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>VI MATRIX</div>
+      <div class="head-right" data-paishu-editable>26 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>八类资产</p>
+        <h1 data-paishu-editable>VI 视觉资产体系要覆盖从品牌识别到短剧化内容的完整生产场景</h1>
+        <p class="lead" data-paishu-editable>每个客户都应交付《VI物料清单》，不是一批散图；每项资产都可定位、可授权、可更新、可下载。</p>
+        <ul class="points"><li data-paishu-editable>真人/IP：三视图、角色设定卡、表情、情绪、动作、出镜边界</li>
+<li data-paishu-editable>场景/服饰/道具：办公、交互、业务、接待、会议、培训、拍摄、直播</li>
+<li data-paishu-editable>基础识别/应用识别/导视/产品：从 Logo 到销售沟通物料再到产品多视图</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="VI-MATRIX">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g26" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow26"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g26)"/>
+        <g filter="url(#glow26)"><rect x="110" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="130" cy="82" r="5" fill="#6ee7ff"/><rect x="275" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="295" cy="82" r="5" fill="#7c5cff"/><rect x="440" y="55" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="460" cy="82" r="5" fill="#42f5b0"/><rect x="110" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="130" cy="170" r="5" fill="#f6c85f"/><rect x="275" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#17b7ff" stroke-width="1.4"/><circle cx="295" cy="170" r="5" fill="#17b7ff"/><rect x="440" y="143" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#6ee7ff" stroke-width="1.4"/><circle cx="460" cy="170" r="5" fill="#6ee7ff"/><rect x="110" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#7c5cff" stroke-width="1.4"/><circle cx="130" cy="258" r="5" fill="#7c5cff"/><rect x="275" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#42f5b0" stroke-width="1.4"/><circle cx="295" cy="258" r="5" fill="#42f5b0"/><rect x="440" y="231" width="120" height="54" rx="14" fill="rgba(255,255,255,.055)" stroke="#f6c85f" stroke-width="1.4"/><circle cx="460" cy="258" r="5" fill="#f6c85f"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">VI-MATRIX</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>资产类别</span><strong data-paishu-editable>8 类</strong></div>
+<div class="metric"><span data-paishu-editable>字段完整</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>一致性 QA</span><strong data-paishu-editable>85%–95%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="27" data-slide-id="27" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>VI INDEX</div>
+      <div class="head-right" data-paishu-editable>27 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>VI物料清单</p>
+        <h1 data-paishu-editable>所有图片资产必须按编号、命名和文件夹规则进入索引文档</h1>
+        <p class="lead" data-paishu-editable>没有索引的图片不叫视觉资产，只是素材堆。编号规则让团队知道谁能用、用在哪、是否客户专属、是否可复用、是否过期。</p>
+        <ul class="points"><li data-paishu-editable>字段：资产编号、文件名称、所属文件夹、资产类别、使用场景、适用渠道</li>
+<li data-paishu-editable>字段：权属状态、是否客户专属、是否可复用、版本号、更新时间、备注说明</li>
+<li data-paishu-editable>规则：公司 VI 归公司资产库，客户 VI 与 Campaign 资产归客户独立资产库</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="INVENTORY">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g27" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow27"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g27)"/>
+        <g filter="url(#glow27)"><rect x="108" y="76" width="220" height="180" rx="24" fill="rgba(23,183,255,.10)" stroke="#7c5cff" stroke-width="2"/><rect x="372" y="76" width="220" height="180" rx="24" fill="rgba(124,92,255,.10)" stroke="#f6c85f" stroke-width="2"/><path d="M328 166 H372" stroke="#dff7ff" stroke-width="2" stroke-dasharray="8 8"/><text x="218" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">COMPANY</text><text x="482" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">CLIENT</text></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">INVENTORY</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>索引字段</span><strong data-paishu-editable>12 项</strong></div>
+<div class="metric"><span data-paishu-editable>资产 ID 覆盖</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>交付链接</span><strong data-paishu-editable>100%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="28" data-slide-id="28" data-layout="fde-web-deck-v2" data-page-family="data">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>AGENCY BRAND ASSETS</div>
+      <div class="head-right" data-paishu-editable>28 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>公司品牌资产</p>
+        <h1 data-paishu-editable>广告公司自己也要先拥有稳定的品牌与专业形象资产</h1>
+        <p class="lead" data-paishu-editable>创始人、核心团队、岗位角色、办公空间、摄影棚、服务能力、案例结构、官网社媒和招聘内容，应共享同一视觉 DNA。</p>
+        <ul class="points"><li data-paishu-editable>人物与空间标准图库</li>
+<li data-paishu-editable>服务与案例包装模板</li>
+<li data-paishu-editable>官网、社媒、招聘、活动、课程和公关传播组件</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="AGENCY-BRAND">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g28" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow28"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g28)"/>
+        <g filter="url(#glow28)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#42f5b0" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#f6c85f" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#17b7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#6ee7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#7c5cff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#42f5b0" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#f6c85f" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">AGENCY-BRAND</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>高优先公司视觉</span><strong data-paishu-editable>70%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>复用率</span><strong data-paishu-editable>50%–80%</strong></div>
+<div class="metric"><span data-paishu-editable>提案视觉准备下降</span><strong data-paishu-editable>30%–50%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="29" data-slide-id="29" data-layout="fde-web-deck-v2" data-page-family="comparison">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>VISUAL FACTORY</div>
+      <div class="head-right" data-paishu-editable>29 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>创意生产母资产</p>
+        <h1 data-paishu-editable>公司可复用的是视觉生产能力，不是客户身份</h1>
+        <p class="lead" data-paishu-editable>风格库、镜头库、分镜模板、场景道具、3D 组件和版式组件可以复用；客户人物、产品、空间和 Campaign 不得作为跨客模板。</p>
+        <ul class="points"><li data-paishu-editable>风格与美术指导库：摄影、色彩、材质、构图、光影和情绪参考</li>
+<li data-paishu-editable>人物/场景/道具/镜头库：只保留通用生产结构</li>
+<li data-paishu-editable>分镜、3D 与多比例组件：提供生成规则，不携带客户识别</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="FACTORY">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g29" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow29"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g29)"/>
+        <g filter="url(#glow29)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#f6c85f" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#17b7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#6ee7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#7c5cff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#42f5b0" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#f6c85f" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#17b7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">FACTORY</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>母资产类别</span><strong data-paishu-editable>8–16 类</strong></div>
+<div class="metric"><span data-paishu-editable>检索时间下降</span><strong data-paishu-editable>40%–70%</strong></div>
+<div class="metric"><span data-paishu-editable>首轮准备下降</span><strong data-paishu-editable>30%–50%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="30" data-slide-id="30" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>CLIENT BRAND ASSETS</div>
+      <div class="head-right" data-paishu-editable>30 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>客户视觉母资产</p>
+        <h1 data-paishu-editable>客户获得的不是一批成片，而是一座可持续生产的品牌视觉资产库</h1>
+        <p class="lead" data-paishu-editable>每个客户都应形成独立的视觉 DNA、主体图库、人物/IP、产品、空间、道具、3D 接口和权属台账。</p>
+        <ul class="points"><li data-paishu-editable>品牌识别与视觉 DNA：色彩、图形、字体、构图、材质、光影和影像语法</li>
+<li data-paishu-editable>产品、服务与空间资产：标准角度、材质、细节、使用场景和 3D 接口</li>
+<li data-paishu-editable>人物/IP 与核心场景资产：出镜边界、一致性 QA 和持续生产说明</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="CLIENT-ASSETS">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g30" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow30"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g30)"/>
+        <g filter="url(#glow30)"><rect x="108" y="76" width="220" height="180" rx="24" fill="rgba(23,183,255,.10)" stroke="#17b7ff" stroke-width="2"/><rect x="372" y="76" width="220" height="180" rx="24" fill="rgba(124,92,255,.10)" stroke="#7c5cff" stroke-width="2"/><path d="M328 166 H372" stroke="#dff7ff" stroke-width="2" stroke-dasharray="8 8"/><text x="218" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">COMPANY</text><text x="482" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">CLIENT</text></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">CLIENT-ASSETS</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>母资产完成</span><strong data-paishu-editable>80%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>权属边界</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>一致性 QA</span><strong data-paishu-editable>85%–95%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="31" data-slide-id="31" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>CAMPAIGN ASSETS</div>
+      <div class="head-right" data-paishu-editable>31 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>Campaign 资产</p>
+        <h1 data-paishu-editable>每个 Campaign 都要留下核心视觉、短剧资产、多渠道版本和复盘记录</h1>
+        <p class="lead" data-paishu-editable>Campaign 不应只交一批图和视频，而要交付核心视觉基准、短剧人物/场景/道具、多比例渠道版本、A/B 变体和可编辑源文件。</p>
+        <ul class="points"><li data-paishu-editable>一个客户 × 一个 Campaign × 一套视觉基准 × 多渠道版本</li>
+<li data-paishu-editable>KV、Storyboard、内容系列和关键镜头形成统一基准</li>
+<li data-paishu-editable>横版、竖版、方形、户外、社媒、直播与落地页保留适配关系</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="CAMPAIGN">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g31" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow31"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g31)"/>
+        <g filter="url(#glow31)"><rect x="108" y="76" width="220" height="180" rx="24" fill="rgba(23,183,255,.10)" stroke="#6ee7ff" stroke-width="2"/><rect x="372" y="76" width="220" height="180" rx="24" fill="rgba(124,92,255,.10)" stroke="#42f5b0" stroke-width="2"/><path d="M328 166 H372" stroke="#dff7ff" stroke-width="2" stroke-dasharray="8 8"/><text x="218" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">COMPANY</text><text x="482" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">CLIENT</text></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">CAMPAIGN</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>渠道适配</span><strong data-paishu-editable>90%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>版本映射</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>未授权跨客调用</span><strong data-paishu-editable>0 次</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="32" data-slide-id="32" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>DRAMA ENGINE</div>
+      <div class="head-right" data-paishu-editable>32 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>广告短剧化</p>
+        <h1 data-paishu-editable>广告短剧化把品牌、产品和 Campaign 讲成可连续生产的故事资产</h1>
+        <p class="lead" data-paishu-editable>短剧化不是追热点，而是把角色、冲突、证据和行动固化成可复用结构，让单条创意变成可连载、可拆分、可复盘的内容系统。</p>
+        <ul class="points"><li data-paishu-editable>品牌短剧化：理念、信任证据和价值主张进入连续角色和场景</li>
+<li data-paishu-editable>产品短剧化：产品/服务从说明式表达变成有因果的故事</li>
+<li data-paishu-editable>Campaign 连续化：主线、分支、切片、预告和揭晓共享角色与资产</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="DRAMA">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g32" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow32"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g32)"/>
+        <g filter="url(#glow32)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#7c5cff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#42f5b0" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#f6c85f" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#17b7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#7c5cff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#42f5b0" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">DRAMA</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>叙事模板</span><strong data-paishu-editable>4–8 套</strong></div>
+<div class="metric"><span data-paishu-editable>四要素齐全</span><strong data-paishu-editable>80%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>脚本准备下降</span><strong data-paishu-editable>30%–50%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="33" data-slide-id="33" data-layout="fde-web-deck-v2" data-page-family="architecture">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>AI 3D</div>
+      <div class="head-right" data-paishu-editable>33 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>3D 延展</p>
+        <h1 data-paishu-editable>AI 3D 让创意先在虚拟空间验证，再进入高成本制作</h1>
+        <p class="lead" data-paishu-editable>公司复用 3D 生产方法与通用组件；客户产品、人物、空间、Campaign 符号和模型继续留在客户视觉资产库。</p>
+        <ul class="points"><li data-paishu-editable>虚拟广告场景：品牌世界、产品使用、发布活动和短剧场景位</li>
+<li data-paishu-editable>虚拟道具与演示：发布装置、Campaign 符号和产品演示先验证</li>
+<li data-paishu-editable>宣传物料延展：KV、户外、展陈、社交和提案展示多端适配</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="3D">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g33" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow33"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g33)"/>
+        <g filter="url(#glow33)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#42f5b0" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#f6c85f" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#17b7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#6ee7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#7c5cff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#42f5b0" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#f6c85f" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">3D</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>应用位</span><strong data-paishu-editable>4–10 个</strong></div>
+<div class="metric"><span data-paishu-editable>场景说明</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>物料适配下降</span><strong data-paishu-editable>30%–60%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="34" data-slide-id="34" data-layout="fde-web-deck-v2" data-page-family="data">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>MEDIA</div>
+      <div class="head-right" data-paishu-editable>34 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>媒介分发</p>
+        <h1 data-paishu-editable>媒介分发要把渠道、预算、版本、费用和反馈绑定到同一账本</h1>
+        <p class="lead" data-paishu-editable>分发增长的核心不是承诺流量，而是建立观察窗、版本账本、反馈承接和下一轮测试机制。</p>
+        <ul class="points"><li data-paishu-editable>渠道映射：内容目标、版式和渠道角色一一对应</li>
+<li data-paishu-editable>媒介节奏：预算、时间、指标与追踪字段同口径</li>
+<li data-paishu-editable>创意测试：版本编号与表现数据严格映射</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="MEDIA">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g34" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow34"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g34)"/>
+        <g filter="url(#glow34)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#f6c85f" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#17b7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#6ee7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#7c5cff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#42f5b0" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#f6c85f" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#17b7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">MEDIA</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>渠道映射覆盖</span><strong data-paishu-editable>90%–100%</strong></div>
+<div class="metric"><span data-paishu-editable>关键字段完整</span><strong data-paishu-editable>≥95%</strong></div>
+<div class="metric"><span data-paishu-editable>记录完整</span><strong data-paishu-editable>80%–95%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="35" data-slide-id="35" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>CRM FEEDBACK</div>
+      <div class="head-right" data-paishu-editable>35 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>反馈承接</p>
+        <h1 data-paishu-editable>评论、私信、咨询、销售反馈和客户复盘，都要回到客户资产库</h1>
+        <p class="lead" data-paishu-editable>没有反馈承接，投放只是消耗；有了反馈回写，素材表现、客户问题、销售承接和下一轮策略才会进入同一条学习链。</p>
+        <ul class="points"><li data-paishu-editable>每类反馈绑定负责人、首次响应时限、处理动作和知识回写</li>
+<li data-paishu-editable>观测数据、可能原因和验证动作分开记录</li>
+<li data-paishu-editable>CTR、CVR、CPA、有效线索、赢单与销售额只在真实基线后单独设定</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="FEEDBACK">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g35" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow35"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g35)"/>
+        <g filter="url(#glow35)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#17b7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#7c5cff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#42f5b0" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#f6c85f" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#17b7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#6ee7ff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">FEEDBACK</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>首次响应下降</span><strong data-paishu-editable>30%–50%</strong></div>
+<div class="metric"><span data-paishu-editable>反馈记录完整</span><strong data-paishu-editable>80%–95%</strong></div>
+<div class="metric"><span data-paishu-editable>真实基线冻结</span><strong data-paishu-editable>第 8–14 天</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="36" data-slide-id="36" data-layout="fde-web-deck-v2" data-page-family="process">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>REVIEW LOOP</div>
+      <div class="head-right" data-paishu-editable>36 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>复盘归因</p>
+        <h1 data-paishu-editable>复盘不是解释成败，而是把经验写回下一次执行系统</h1>
+        <p class="lead" data-paishu-editable>客户复盘更新自己的品牌与 Campaign 资产；广告公司只把经授权、去标识、不可反推客户的通用方法写回公司资产库。</p>
+        <ul class="points"><li data-paishu-editable>数据采集：统一字段与责任人</li>
+<li data-paishu-editable>阶段复盘：固定观察窗与复盘节奏</li>
+<li data-paishu-editable>知识回写：把有效和失败经验进入知识库、流程助手和 Skills</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="LOOP">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g36" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow36"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g36)"/>
+        <g filter="url(#glow36)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#17b7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#6ee7ff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#7c5cff" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#42f5b0" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#f6c85f" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#17b7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#6ee7ff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#7c5cff" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">LOOP</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>90 天复盘</span><strong data-paishu-editable>4–8 次</strong></div>
+<div class="metric"><span data-paishu-editable>知识闭环</span><strong data-paishu-editable>70%–90%</strong></div>
+<div class="metric"><span data-paishu-editable>重复问题下降</span><strong data-paishu-editable>15%–30%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="37" data-slide-id="37" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>DAY 7 ACCEPTANCE</div>
+      <div class="head-right" data-paishu-editable>37 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>初始化验收</p>
+        <h1 data-paishu-editable>第 7 天要验收初始化版本，而不只是验收诊断报告</h1>
+        <p class="lead" data-paishu-editable>线下进驻结束时，客户应能看到系统第一版、资产第一版、规则第一版和 90 天线上迭代计划。</p>
+        <ul class="points"><li data-paishu-editable>业务诊断与优先级清单、资产盘点与权利风险清单、90 天线上迭代计划</li>
+<li data-paishu-editable>Agent 架构、知识库、Skills 库、VI 视觉资产、VI 物料清单初版</li>
+<li data-paishu-editable>短剧化培训初版、分发与数据回流机制、团队使用与协作规则</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="DAY7">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g37" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow37"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g37)"/>
+        <g filter="url(#glow37)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#7c5cff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#42f5b0" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#f6c85f" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#17b7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#7c5cff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#42f5b0" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">DAY7</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>验收清单</span><strong data-paishu-editable>10 项</strong></div>
+<div class="metric"><span data-paishu-editable>初始化模块</span><strong data-paishu-editable>100% 可演示</strong></div>
+<div class="metric"><span data-paishu-editable>缺失项</span><strong data-paishu-editable>进入风险清单</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="38" data-slide-id="38" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>MILESTONES</div>
+      <div class="head-right" data-paishu-editable>38 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>阶段验收</p>
+        <h1 data-paishu-editable>Day 30、Day 60、Day 90 分别验可用、验应用、验闭环</h1>
+        <p class="lead" data-paishu-editable>如果只在最后一天验收，风险已经太晚。90 天交付必须按阶段把系统可用性、真实项目应用和闭环交接拆开验。</p>
+        <ul class="points"><li data-paishu-editable>Day 30：首批 Agent、知识域、流程和资产台账可用</li>
+<li data-paishu-editable>Day 60：真实项目调用、VI 八类资产、短剧/3D/渠道版本抽样 QA</li>
+<li data-paishu-editable>Day 90：客户独立资产包、权限版本账本、复盘记录、知识回写单和后续 Owner</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="MILESTONES">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g38" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow38"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g38)"/>
+        <g filter="url(#glow38)"><path d="M 132 80 C 160 80, 178 80, 205 80" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 247 162 C 275 162, 293 162, 320 162" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 362 80 C 390 80, 408 80, 435 80" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 477 162 C 505 162, 523 162, 550 162" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><path d="M 592 80 C 620 80, 638 80, 665 80" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".75"/><g transform="translate(90, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">01</text></g><g transform="translate(205, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">02</text></g><g transform="translate(320, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">03</text></g><g transform="translate(435, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">04</text></g><g transform="translate(550, 80)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">05</text></g><g transform="translate(665, 162)"><rect x="-42" y="-28" width="84" height="56" rx="14" fill="rgba(23,183,255,.12)" stroke="#42f5b0" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" fill="#dff7ff" font-size="14" font-family="Arial">06</text></g></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">MILESTONES</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>Day 30 可用性</span><strong data-paishu-editable>≥80%</strong></div>
+<div class="metric"><span data-paishu-editable>Day 60 应用</span><strong data-paishu-editable>≥2 项目</strong></div>
+<div class="metric"><span data-paishu-editable>Day 90 闭环</span><strong data-paishu-editable>70%–90%</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="39" data-slide-id="39" data-layout="fde-web-deck-v2" data-page-family="comparison">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>RESPONSIBILITY</div>
+      <div class="head-right" data-paishu-editable>39 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>责任边界</p>
+        <h1 data-paishu-editable>交付成果和共同经营目标必须分清，否则方案会变成过度承诺</h1>
+        <p class="lead" data-paishu-editable>乙方直接交付资产、流程、版本、权限、培训和验收文档；销售额、线索、ROI、平台表现属于客户、媒介、品牌和销售共同影响。</p>
+        <ul class="points"><li data-paishu-editable>甲方提供：关键岗位参与、历史项目资料、客户资料、素材授权、媒介与 CRM 数据、验收 Owner</li>
+<li data-paishu-editable>乙方交付：诊断、系统初版、知识库、Agent、Skills、流程助手、视觉资产、版本账本、复盘机制</li>
+<li data-paishu-editable>不承诺：流量、线索、成交、销售额、ROI、客户续约或平台算法结果</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="RESPONSIBILITY">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g39" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#f6c85f" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow39"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g39)"/>
+        <g filter="url(#glow39)"><path d="M350 48 L535 110 V232 C505 285 440 322 350 344 C260 322 195 285 165 232 V110 Z" fill="rgba(23,183,255,.10)" stroke="#f6c85f" stroke-width="3"/><path d="M267 187 L326 246 L450 126" fill="none" stroke="#6ee7ff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">RESPONSIBILITY</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>直接交付清单</span><strong data-paishu-editable>100% 验收</strong></div>
+<div class="metric"><span data-paishu-editable>共同经营目标</span><strong data-paishu-editable>单独设定</strong></div>
+<div class="metric"><span data-paishu-editable>禁承诺项</span><strong data-paishu-editable>明示 7 类</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="40" data-slide-id="40" data-layout="fde-web-deck-v2" data-page-family="matrix">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>FINAL ASSETS</div>
+      <div class="head-right" data-paishu-editable>40 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>最终资产</p>
+        <h1 data-paishu-editable>客户最终拿到的，不是一套说明书，而是一组可继续运行的资产</h1>
+        <p class="lead" data-paishu-editable>交付完成后，客户应该能查、能用、能改、能授权、能训练新人、能复盘项目、能继续维护自己的资产系统。</p>
+        <ul class="points"><li data-paishu-editable>诊断报告、90 天计划、Agent 模板、Skills 库、知识库、流程助手</li>
+<li data-paishu-editable>VI 视觉资产、VI 物料清单、Campaign 资产包、版本账本、权限台账</li>
+<li data-paishu-editable>媒介反馈机制、复盘报告、知识回写单、后续运营 Owner 与季度维护建议</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="ASSET-LIST">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g40" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#17b7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow40"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g40)"/>
+        <g filter="url(#glow40)"><rect x="108" y="76" width="220" height="180" rx="24" fill="rgba(23,183,255,.10)" stroke="#17b7ff" stroke-width="2"/><rect x="372" y="76" width="220" height="180" rx="24" fill="rgba(124,92,255,.10)" stroke="#7c5cff" stroke-width="2"/><path d="M328 166 H372" stroke="#dff7ff" stroke-width="2" stroke-dasharray="8 8"/><text x="218" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">COMPANY</text><text x="482" y="172" text-anchor="middle" fill="#dff7ff" font-size="18">CLIENT</text></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">ASSET-LIST</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>最终资产清单</span><strong data-paishu-editable>12 类</strong></div>
+<div class="metric"><span data-paishu-editable>交接 Owner</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>后续维护建议</span><strong data-paishu-editable>1 份</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="41" data-slide-id="41" data-layout="fde-web-deck-v2" data-page-family="problem">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>RISK CONTROL</div>
+      <div class="head-right" data-paishu-editable>41 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>实施边界</p>
+        <h1 data-paishu-editable>资产化要克制：不夸大 AI，不伪造结果，不把客户资产混入公司库</h1>
+        <p class="lead" data-paishu-editable>越是能生成内容，越要把事实、授权、可用范围、审校责任和归因边界写清楚。</p>
+        <ul class="points"><li data-paishu-editable>不把数据资产表述为已确权、可交易资产</li>
+<li data-paishu-editable>不把未经验证的 AI 输出当作客户事实、合规结论或投放承诺</li>
+<li data-paishu-editable>不使用客户专属人物、产品、空间、场景和 Campaign 素材作为跨客模板</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="RISK">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g41" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow41"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g41)"/>
+        <g filter="url(#glow41)"><path d="M350 48 L535 110 V232 C505 285 440 322 350 344 C260 322 195 285 165 232 V110 Z" fill="rgba(23,183,255,.10)" stroke="#6ee7ff" stroke-width="3"/><path d="M267 187 L326 246 L450 126" fill="none" stroke="#42f5b0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">RISK</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>事实追溯</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>禁用主张</span><strong data-paishu-editable>100% 标注</strong></div>
+<div class="metric"><span data-paishu-editable>客户识别反推</span><strong data-paishu-editable>0 项</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide" data-slide="42" data-slide-id="42" data-layout="fde-web-deck-v2" data-page-family="timeline">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>COMMERCIAL PATH</div>
+      <div class="head-right" data-paishu-editable>42 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>续约路径</p>
+        <h1 data-paishu-editable>90 天结束不是服务结束，而是资产系统开始进入持续运营</h1>
+        <p class="lead" data-paishu-editable>后续续约不靠“继续陪跑”的模糊话术，而靠季度复盘、资产维护、VI 更新、Campaign 实验、团队训练和新客户复制。</p>
+        <ul class="points"><li data-paishu-editable>季度复盘包：检查知识闭环、版本账本、客户资产维护和指标字典</li>
+<li data-paishu-editable>视觉更新包：VI 物料清单、新 Campaign 资产、短剧角色场景和渠道版本</li>
+<li data-paishu-editable>团队训练包：岗位 Agent 使用、Skills 更新、流程助手训练和复盘方法</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="RENEWAL">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g42" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#7c5cff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow42"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g42)"/>
+        <g filter="url(#glow42)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#7c5cff" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#42f5b0" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#f6c85f" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#17b7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#6ee7ff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#7c5cff" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#7c5cff" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#42f5b0" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#f6c85f" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#17b7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#6ee7ff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#7c5cff" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#42f5b0" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">RENEWAL</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>续作产品</span><strong data-paishu-editable>3–5 类</strong></div>
+<div class="metric"><span data-paishu-editable>季度复盘</span><strong data-paishu-editable>每季 1 次</strong></div>
+<div class="metric"><span data-paishu-editable>资产维护</span><strong data-paishu-editable>月度/项目制</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+
+<section class="slide closing" data-slide="43" data-slide-id="43" data-layout="fde-web-deck-v2" data-page-family="closing">
+  <div class="slide-frame">
+    <header class="slide-head" data-paishu-editor-chrome="false">
+      <div class="head-left" data-paishu-editable>CLOSING</div>
+      <div class="head-right" data-paishu-editable>43 / 43</div>
+    </header>
+    <main class="slide-grid">
+      <div class="copy">
+        <p class="kicker" data-paishu-editable>交付结束，资产系统开始运转</p>
+        <h1 data-paishu-editable>广告公司的下一轮增长，应该从上一轮项目资产中开始</h1>
+        <p class="lead" data-paishu-editable>当策略判断、客户事实、视觉资产、创意版本、媒介反馈和复盘结论都能回到系统里，广告公司才真正从项目型交付走向资产型经营。</p>
+        <ul class="points"><li data-paishu-editable>客户资产归客户，公司方法归公司</li>
+<li data-paishu-editable>授权后才可脱敏沉淀</li>
+<li data-paishu-editable>每一次交付都为下一次更快、更准、更可控提供底座</li></ul>
+      </div>
+      <aside class="visual-col">
+        
+    <figure class="visual-asset" data-replaceable="true" aria-label="CLOSING">
+      <svg viewBox="0 0 700 360" role="img">
+        <defs>
+          <radialGradient id="g43" cx="50%" cy="48%" r="70%">
+            <stop offset="0%" stop-color="#42f5b0" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow43"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="360" fill="url(#g43)"/>
+        <g filter="url(#glow43)"><path d="M 100 250 Q 142 80 190 210" fill="none" stroke="#42f5b0" stroke-width="1.2" opacity=".72"/><path d="M 175 205 Q 217 115 265 150" fill="none" stroke="#f6c85f" stroke-width="2.2" opacity=".72"/><path d="M 250 160 Q 292 150 340 210" fill="none" stroke="#17b7ff" stroke-width="3.2" opacity=".72"/><path d="M 325 115 Q 367 80 415 150" fill="none" stroke="#6ee7ff" stroke-width="1.2" opacity=".72"/><path d="M 400 250 Q 442 115 490 210" fill="none" stroke="#7c5cff" stroke-width="2.2" opacity=".72"/><path d="M 475 205 Q 517 150 565 150" fill="none" stroke="#42f5b0" stroke-width="3.2" opacity=".72"/><path d="M 550 160 Q 592 80 640 210" fill="none" stroke="#f6c85f" stroke-width="1.2" opacity=".72"/><circle cx="115" cy="98" r="8" fill="#42f5b0" opacity=".86"/><circle cx="198" cy="136" r="12" fill="#f6c85f" opacity=".86"/><circle cx="281" cy="174" r="16" fill="#17b7ff" opacity=".86"/><circle cx="364" cy="212" r="20" fill="#6ee7ff" opacity=".86"/><circle cx="447" cy="250" r="8" fill="#7c5cff" opacity=".86"/><circle cx="530" cy="98" r="12" fill="#42f5b0" opacity=".86"/><circle cx="613" cy="136" r="16" fill="#f6c85f" opacity=".86"/></g>
+        <text x="36" y="326" fill="rgba(223,247,255,.52)" font-size="13" font-family="Arial" letter-spacing="3">CLOSING</text>
+      </svg>
+    </figure>
+    
+        <div class="metrics"><div class="metric"><span data-paishu-editable>资产可追溯</span><strong data-paishu-editable>≥90%</strong></div>
+<div class="metric"><span data-paishu-editable>系统可交接</span><strong data-paishu-editable>100%</strong></div>
+<div class="metric"><span data-paishu-editable>下一阶段计划</span><strong data-paishu-editable>明确 Owner</strong></div></div>
+      </aside>
+    </main>
+    <footer class="slide-foot" data-paishu-editor-chrome="false">
+      <span>PAISHU DESIGN · 企业数据资产化升级解决方案</span>
+      <span>FDE · Consulting × Sales × Engineering</span>
+    </footer>
+  </div>
+</section>
+  </div>
+</div>
+<nav id="nav" aria-label="分页导航"><button type="button" data-dot="0" aria-label="第 1 页"></button>
+<button type="button" data-dot="1" aria-label="第 2 页"></button>
+<button type="button" data-dot="2" aria-label="第 3 页"></button>
+<button type="button" data-dot="3" aria-label="第 4 页"></button>
+<button type="button" data-dot="4" aria-label="第 5 页"></button>
+<button type="button" data-dot="5" aria-label="第 6 页"></button>
+<button type="button" data-dot="6" aria-label="第 7 页"></button>
+<button type="button" data-dot="7" aria-label="第 8 页"></button>
+<button type="button" data-dot="8" aria-label="第 9 页"></button>
+<button type="button" data-dot="9" aria-label="第 10 页"></button>
+<button type="button" data-dot="10" aria-label="第 11 页"></button>
+<button type="button" data-dot="11" aria-label="第 12 页"></button>
+<button type="button" data-dot="12" aria-label="第 13 页"></button>
+<button type="button" data-dot="13" aria-label="第 14 页"></button>
+<button type="button" data-dot="14" aria-label="第 15 页"></button>
+<button type="button" data-dot="15" aria-label="第 16 页"></button>
+<button type="button" data-dot="16" aria-label="第 17 页"></button>
+<button type="button" data-dot="17" aria-label="第 18 页"></button>
+<button type="button" data-dot="18" aria-label="第 19 页"></button>
+<button type="button" data-dot="19" aria-label="第 20 页"></button>
+<button type="button" data-dot="20" aria-label="第 21 页"></button>
+<button type="button" data-dot="21" aria-label="第 22 页"></button>
+<button type="button" data-dot="22" aria-label="第 23 页"></button>
+<button type="button" data-dot="23" aria-label="第 24 页"></button>
+<button type="button" data-dot="24" aria-label="第 25 页"></button>
+<button type="button" data-dot="25" aria-label="第 26 页"></button>
+<button type="button" data-dot="26" aria-label="第 27 页"></button>
+<button type="button" data-dot="27" aria-label="第 28 页"></button>
+<button type="button" data-dot="28" aria-label="第 29 页"></button>
+<button type="button" data-dot="29" aria-label="第 30 页"></button>
+<button type="button" data-dot="30" aria-label="第 31 页"></button>
+<button type="button" data-dot="31" aria-label="第 32 页"></button>
+<button type="button" data-dot="32" aria-label="第 33 页"></button>
+<button type="button" data-dot="33" aria-label="第 34 页"></button>
+<button type="button" data-dot="34" aria-label="第 35 页"></button>
+<button type="button" data-dot="35" aria-label="第 36 页"></button>
+<button type="button" data-dot="36" aria-label="第 37 页"></button>
+<button type="button" data-dot="37" aria-label="第 38 页"></button>
+<button type="button" data-dot="38" aria-label="第 39 页"></button>
+<button type="button" data-dot="39" aria-label="第 40 页"></button>
+<button type="button" data-dot="40" aria-label="第 41 页"></button>
+<button type="button" data-dot="41" aria-label="第 42 页"></button>
+<button type="button" data-dot="42" aria-label="第 43 页"></button></nav>
+<div id="overview" aria-modal="true" role="dialog"><h2 data-paishu-editable>页面总览</h2><div class="grid"><button type="button" data-jump="0"><span>01</span>广告策划机构 FDE 数据资产化升级方案</button>
+<button type="button" data-jump="1"><span>02</span>这不是买 AI 工具，而是建设广告公司的经营资产底座</button>
+<button type="button" data-jump="2"><span>03</span>广告策划真正流失的，是文件背后的判断、证据和版本关系</button>
+<button type="button" data-jump="3"><span>04</span>FDE 在本方案里，是咨询判断、销售价值与技术实现的三位一体</button>
+<button type="button" data-jump="4"><span>05</span>判断一个项目是否成立，不看驻场多久，而看结束后留下什么</button>
+<button type="button" data-jump="5"><span>06</span>最适合的客户，不是所有企业，而是交付复杂、经验密集的广告策划机构</button>
+<button type="button" data-jump="6"><span>07</span>90 天不是远程外包，而是 7 天线下初始化 + 83 天线上应用迭代</button>
+<button type="button" data-jump="7"><span>08</span>第 0–7 天不是只做诊断，而是同步跑通初始化版本</button>
+<button type="button" data-jump="8"><span>09</span>第 8–90 天的核心，是让团队在真实项目里把系统用起来</button>
+<button type="button" data-jump="9"><span>10</span>所有功能后面都要回答：企业拿到什么结果，如何定性和定量验收</button>
+<button type="button" data-jump="10"><span>11</span>咨询层先把业务、流程、资产、组织和增长断点诊断清楚</button>
+<button type="button" data-jump="11"><span>12</span>优先修的不是最热的 AI 场景，而是最影响利润和交付确定性的断点</button>
+<button type="button" data-jump="12"><span>13</span>资产盘点必须和权利盘点一起做，否则复用越快风险越大</button>
+<button type="button" data-jump="13"><span>14</span>销售层要把资产化讲成客户能买、能试、能验收、能续约的服务</button>
+<button type="button" data-jump="14"><span>15</span>7 天线下启动包，是降低成交阻力的关键产品化包装</button>
+<button type="button" data-jump="15"><span>16</span>客户买的不是软件账号，而是一套可验收的资产化增长闭环</button>
+<button type="button" data-jump="16"><span>17</span>技术层把散落资料变成可检索、可调用、可审计、可交付的系统</button>
+<button type="button" data-jump="17"><span>18</span>数据回流不是最后补报表，而是从 Brief 开始绑定编号和版本关系</button>
+<button type="button" data-jump="18"><span>19</span>一客一库是底线，资产化不能变成跨客户串用风险</button>
+<button type="button" data-jump="19"><span>20</span>Agent 不是聊天头像，而是广告岗位能力接口</button>
+<button type="button" data-jump="20"><span>21</span>知识资产库要同时解决可查、可引、可用、可更新</button>
+<button type="button" data-jump="21"><span>22</span>Skills 库把高频任务从经验口述变成可重复执行的作业单元</button>
+<button type="button" data-jump="22"><span>23</span>流程助手把 Brief、提案、制作、投放和复盘变成统一工作流</button>
+<button type="button" data-jump="23"><span>24</span>广告公司沉淀方法母资产，客户获得独立可交付资产库</button>
+<button type="button" data-jump="24"><span>25</span>VI 不再只是品牌手册，而是 AI 时代可生产的视觉资产库</button>
+<button type="button" data-jump="25"><span>26</span>VI 视觉资产体系要覆盖从品牌识别到短剧化内容的完整生产场景</button>
+<button type="button" data-jump="26"><span>27</span>所有图片资产必须按编号、命名和文件夹规则进入索引文档</button>
+<button type="button" data-jump="27"><span>28</span>广告公司自己也要先拥有稳定的品牌与专业形象资产</button>
+<button type="button" data-jump="28"><span>29</span>公司可复用的是视觉生产能力，不是客户身份</button>
+<button type="button" data-jump="29"><span>30</span>客户获得的不是一批成片，而是一座可持续生产的品牌视觉资产库</button>
+<button type="button" data-jump="30"><span>31</span>每个 Campaign 都要留下核心视觉、短剧资产、多渠道版本和复盘记录</button>
+<button type="button" data-jump="31"><span>32</span>广告短剧化把品牌、产品和 Campaign 讲成可连续生产的故事资产</button>
+<button type="button" data-jump="32"><span>33</span>AI 3D 让创意先在虚拟空间验证，再进入高成本制作</button>
+<button type="button" data-jump="33"><span>34</span>媒介分发要把渠道、预算、版本、费用和反馈绑定到同一账本</button>
+<button type="button" data-jump="34"><span>35</span>评论、私信、咨询、销售反馈和客户复盘，都要回到客户资产库</button>
+<button type="button" data-jump="35"><span>36</span>复盘不是解释成败，而是把经验写回下一次执行系统</button>
+<button type="button" data-jump="36"><span>37</span>第 7 天要验收初始化版本，而不只是验收诊断报告</button>
+<button type="button" data-jump="37"><span>38</span>Day 30、Day 60、Day 90 分别验可用、验应用、验闭环</button>
+<button type="button" data-jump="38"><span>39</span>交付成果和共同经营目标必须分清，否则方案会变成过度承诺</button>
+<button type="button" data-jump="39"><span>40</span>客户最终拿到的，不是一套说明书，而是一组可继续运行的资产</button>
+<button type="button" data-jump="40"><span>41</span>资产化要克制：不夸大 AI，不伪造结果，不把客户资产混入公司库</button>
+<button type="button" data-jump="41"><span>42</span>90 天结束不是服务结束，而是资产系统开始进入持续运营</button>
+<button type="button" data-jump="42"><span>43</span>广告公司的下一轮增长，应该从上一轮项目资产中开始</button></div></div>
+<script data-paishu-runtime-v2>
+(() => {
+  const marker = 'PAISHU_HTML_EDIT_MODE_V1';
+  const track = document.getElementById('track');
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('[data-dot]')];
+  const status = document.getElementById('paishu-status');
+  const overview = document.getElementById('overview');
+  let index = 0, editing = false, wheelLock = false, touchX = 0;
+  const setStatus = t => { status.textContent = t; };
+  function go(i) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    track.style.transform = `translateX(${-index * 100}vw)`;
+    dots.forEach((d, n) => d.classList.toggle('active', n === index));
+    dots.forEach((d, n) => d.setAttribute('aria-current', n === index ? 'page' : 'false'));
+    setStatus(`第 ${index + 1} / ${slides.length} 页`);
+  }
+  window.showSlide = go;
+  window.__PAISHU_DECK_STATE__ = () => ({ index, count: slides.length, editing });
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+    overview.classList.remove('open'); go(Number(b.dataset.jump));
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(index + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(index - 1);
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+    if (e.key === 'Escape') overview.classList.toggle('open');
+  });
+  document.addEventListener('wheel', e => {
+    if (wheelLock || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 18) return;
+    wheelLock = true; go(index + (e.deltaY + e.deltaX > 0 ? 1 : -1));
+    setTimeout(() => wheelLock = false, 260);
+  }, { passive: true });
+  document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  function editableNodes() {
+    return [...document.querySelectorAll('[data-paishu-editable]')]
+      .filter(n => !n.closest('[data-paishu-editor-chrome="true"]'));
+  }
+  document.querySelector('[data-paishu-edit-toggle]').addEventListener('click', () => {
+    editing = !editing;
+    editableNodes().forEach(n => n.contentEditable = editing ? 'true' : 'false');
+    document.body.classList.toggle('editing', editing);
+    document.querySelector('[data-paishu-edit-toggle]').classList.toggle('active', editing);
+    document.getElementById('modeLabel').textContent = editing ? '编辑模式开启' : '编辑模式关闭';
+    setStatus(editing ? '编辑模式开启' : '编辑模式关闭');
+  });
+  document.querySelector('[data-paishu-edit-save]').addEventListener('click', () => {
+    localStorage.setItem(document.documentElement.dataset.paishuDocumentId, document.documentElement.outerHTML);
+    setStatus('已保存到当前浏览器');
+  });
+  function cloneForExport(keepToolbar = false) {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+    if (!keepToolbar) clone.querySelectorAll('[data-paishu-editor-chrome="true"],#nav,#overview,#paishuAssetInput').forEach(n => n.remove());
+    return '<!doctype html>\n' + clone.outerHTML;
+  }
+  function download(name, blob) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  const safeName = ext => `广告策划机构FDE数据资产化升级方案_WebDeck_v2.0.${ext}`;
+  const PDF_MIME = 'application/pdf';
+  document.querySelector('[data-paishu-edit-export]').addEventListener('click', () => {
+    download(safeName('html'), new Blob([cloneForExport(true)], { type: 'text/html;charset=utf-8' }));
+  });
+  document.querySelector('[data-paishu-export-md]').addEventListener('click', () => {
+    const md = slides.map((s, i) => {
+      const title = (s.querySelector('h1')?.innerText || '').trim().replace(/\n+/g, '');
+      const body = [...s.querySelectorAll('.lead,.points li,.metric')]
+        .map(n => '- ' + n.innerText.trim().replace(/\s+/g, ' ')).join('\n');
+      return `# ${i + 1}. ${title}\n\n${body}`;
+    }).join('\n\n---\n\n');
+    download(safeName('md'), new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+  });
+  const te = new TextEncoder();
+  const u16 = n => new Uint8Array([n & 255, (n >>> 8) & 255]);
+  const u32 = n => new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]);
+  function concat(parts) {
+    const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  }
+  function crc32(bytes) {
+    const table = crc32.table || (crc32.table = Array.from({ length: 256 }, (_, n) => {
+      let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); return c >>> 0;
+    }));
+    let crc = 0xffffffff; for (const b of bytes) crc = (crc >>> 8) ^ table[(crc ^ b) & 255]; return (crc ^ 0xffffffff) >>> 0;
+  }
+  function zipStore(files) {
+    const entries = Object.entries(files);
+    const locals = [], centrals = []; let offset = 0;
+    for (const [name, text] of entries) {
+      const nb = te.encode(name), db = te.encode(text), crc = crc32(db);
+      const local = concat([te.encode('PK\x03\x04'), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(db.length), u32(db.length), u16(nb.length), u16(0), nb, db]);
+      locals.push(local);
+      centrals.push(concat([te.encode('PK\x01\x02'), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(db.length), u32(db.length), u16(nb.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), nb]));
+      offset += local.length;
+    }
+    const body = concat(locals), central = concat(centrals);
+    const end = concat([te.encode('PK\x05\x06'), u16(0), u16(0), u16(entries.length), u16(entries.length), u32(central.length), u32(body.length), u16(0)]);
+    return concat([body, central, end]);
+  }
+  const xmlEscape = s => (s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+  document.querySelector('[data-paishu-export-word]').addEventListener('click', () => {
+    const paras = slides.map((s, i) => {
+      const texts = [`${i + 1}. ${(s.querySelector('h1')?.innerText || '').replace(/\n+/g, '')}`, ...[...s.querySelectorAll('.lead,.points li')].map(n => n.innerText.trim())];
+      return texts.map(t => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(t)}</w:t></w:r></w:p>`).join('');
+    }).join('');
+    const files = {
+      '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+      '_rels/.rels': '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+      'word/document.xml': `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}</w:body></w:document>`
+    };
+    download(safeName('docx'), new Blob([zipStore(files)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+  });
+  function wrap(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    const chars = [...text]; let line = '', lines = 0;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, y); y += lineHeight; line = chars[i]; lines++;
+        if (lines >= maxLines - 1) { line += chars.slice(i + 1).join(''); break; }
+      } else line = test;
+    }
+    if (line) {
+      while (ctx.measureText(line).width > maxWidth && line.length > 2) line = line.slice(0, -2) + '…';
+      ctx.fillText(line, x, y);
+    }
+  }
+  function slideCanvas(slide) {
+    const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 1280, 720); g.addColorStop(0, '#05070c'); g.addColorStop(1, '#071525');
+    x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
+    x.strokeStyle = 'rgba(110,231,255,.28)'; x.strokeRect(64, 54, 1152, 612);
+    x.fillStyle = '#17b7ff'; x.font = '700 18px sans-serif'; x.fillText(slide.querySelector('.kicker')?.innerText || '', 82, 102);
+    x.fillStyle = '#f4f8ff'; x.font = '700 48px sans-serif'; wrap(x, (slide.querySelector('h1')?.innerText || '').replace(/\n+/g, ''), 82, 178, 670, 58, 3);
+    x.fillStyle = '#bfe5ff'; x.font = '400 22px sans-serif'; wrap(x, slide.querySelector('.lead')?.innerText || '', 82, 366, 670, 34, 4);
+    x.fillStyle = 'rgba(23,183,255,.13)'; x.fillRect(828, 132, 330, 316);
+    x.strokeStyle = 'rgba(110,231,255,.48)'; x.strokeRect(828, 132, 330, 316);
+    x.fillStyle = '#6ee7ff'; x.font = '700 24px sans-serif'; x.fillText('FDE ASSET SYSTEM', 872, 292);
+    x.fillStyle = '#91a3b8'; x.font = '700 14px monospace'; x.fillText(`${slide.dataset.slide} / 43 · PAISHU DESIGN`, 82, 646);
+    return c;
+  }
+  window.__PAISHU_EXPORT_TEST__ = { slideCanvas, cloneForExport, editableNodes };
+  document.querySelector('[data-paishu-export-poster]').addEventListener('click', () => {
+    slideCanvas(slides[index]).toBlob(b => download(`广告策划机构FDE数据资产化升级方案_第${String(index + 1).padStart(2, '0')}页.png`, b), 'image/png');
+  });
+  async function downloadSiblingPdf() {
+    try {
+      const url = new URL(location.href); url.pathname = url.pathname.replace(/\.html?$/i, '.pdf');
+      const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) return false;
+      const b = await r.blob(); if (!b.type.includes('pdf') && b.size < 1000) return false;
+      download(safeName('pdf'), b); setStatus('已下载同目录正式 PDF 文件'); return true;
+    } catch (_) { return false; }
+  }
+  document.querySelector('[data-paishu-download-pdf]').addEventListener('click', async () => {
+    if (await downloadSiblingPdf()) return; setStatus('未找到同目录 PDF，打开打印兜底'); window.print();
+  });
+  document.querySelector('[data-paishu-asset-replace]').addEventListener('click', () => document.getElementById('paishuAssetInput').click());
+  document.getElementById('paishuAssetInput').addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader(); r.onload = () => {
+      const box = slides[index].querySelector('.visual-asset');
+      box.innerHTML = `<img alt="替换素材" src="${r.result}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+      setStatus('当前页素材已替换');
+    }; r.readAsDataURL(file);
+  });
+  go(0); console.info(marker, 'ready', slides.length);
+})();
+</script>
+
+<script data-paishu-title-locks-v2>
+(() => {
+  const locks = {"01":["广告策划机构 FDE ","数据资产化升级方案"],"02":["这不是买 AI 工具，","而是建设广告公司的经营资产底座"],"03":["广告策划真正流失的，","是文件背后的判断、证据和版本关系"],"04":["FDE 在本方案里，","是咨询判断、销售价值","与技术实现的三位一体"],"05":["判断一个项目是否成立，","不看驻场多久，","而看结束后留下什么"],"06":["最适合的客户，不是所有企业，","而是交付复杂、经验密集的","广告策划机构"],"07":["90 天不是远程外包，","而是 7 天线下初始化 + ","83 天线上应用迭代"],"08":["第 0–7 天不是只做诊断，","而是同步跑通初始化版本"],"09":["第 8–90 天的核心，","是让团队在真实项目里","把系统用起来"],"10":["所有功能后面都要回答：","企业拿到什么结果，如何定性和定量验收"],"11":["咨询层先把业务、流程、资产、","组织和增长断点诊断清楚"],"12":["优先修的不是最热的 AI 场景，","而是最影响利润和交付确定性的断点"],"13":["资产盘点必须和权利盘点一起做，","否则复用越快风险越大"],"14":["销售层要把资产化讲成","客户能买、能试、能验收、能续约的服务"],"15":["7 天线下启动包，","是降低成交阻力的","关键产品化包装"],"16":["客户买的不是软件账号，","而是一套可验收的资产化增长闭环"],"17":["技术层把散落资料变成","可检索、可调用、可审计、","可交付的系统"],"18":["数据回流不是最后补报表，","而是从 Brief 开始绑定编号和版本关系"],"19":["一客一库是底线，","资产化不能变成跨客户串用风险"],"20":["Agent 不是聊天头像，","而是广告岗位能力接口"],"21":["知识资产库要同时解决","可查、可引、可用、可更新"],"22":["Skills 库把高频任务","从经验口述变成","可重复执行的作业单元"],"23":["流程助手把 Brief、提案、制作、","投放和复盘变成统一工作流"],"24":["广告公司沉淀方法母资产，","客户获得独立可交付资产库"],"25":["VI 不再只是品牌手册，","而是 AI 时代可生产的视觉资产库"],"26":["VI 视觉资产体系要覆盖","从品牌识别到短剧化内容的完整生产场景"],"27":["所有图片资产必须按编号、命名","和文件夹规则进入索引文档"],"28":["广告公司自己也要先拥有","稳定的品牌与专业形象资产"],"29":["公司可复用的是视觉生产能力，","不是客户身份"],"30":["客户获得的不是一批成片，","而是一座可持续生产的","品牌视觉资产库"],"31":["每个 Campaign 都要留下","核心视觉、短剧资产、多渠道版本","和复盘记录"],"32":["广告短剧化把品牌、产品","和 Campaign 讲成","可连续生产的故事资产"],"33":["AI 3D 让创意先在虚拟空间验证，","再进入高成本制作"],"34":["媒介分发要把渠道、预算、版本、","费用和反馈绑定到同一账本"],"35":["评论、私信、咨询、","销售反馈和客户复盘，","都要回到客户资产库"],"36":["复盘不是解释成败，","而是把经验写回下一次执行系统"],"37":["第 7 天要验收初始化版本，","而不只是验收诊断报告"],"38":["Day 30、Day 60、Day 90 ","分别验可用、验应用、","验闭环"],"39":["交付成果和共同经营目标必须分清，","否则方案会变成过度承诺"],"40":["客户最终拿到的，不是一套说明书，","而是一组可继续运行的资产"],"41":["资产化要克制：不夸大 AI，","不伪造结果，不把客户资产混入公司库"],"42":["90 天结束不是服务结束，","而是资产系统开始进入持续运营"],"43":["广告公司的下一轮增长，","应该从上一轮项目资产中开始"]};
+  const units = value => [...value].reduce((n, ch) => n + (/\s/.test(ch) ? .3 : (ch.charCodeAt(0) < 128 ? .58 : 1)), 0);
+  for (const slide of document.querySelectorAll('.slide[data-slide]')) {
+    const title = slide.querySelector('h1'); const lines = locks[slide.dataset.slide];
+    if (!title || !lines) continue;
+    title.replaceChildren(...lines.map(line => {
+      const span = document.createElement('span'); span.className = 'title-line'; span.textContent = line; return span;
+    }));
+    const maxUnits = Math.max(...lines.map(units));
+    title.dataset.lineCount = String(lines.length);
+    title.dataset.titleScale = maxUnits > 17 ? 'xlong' : (maxUnits > 13.5 ? 'long' : 'normal');
+    title.dataset.titleLineBreakLock = JSON.stringify(lines);
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "schema_version": "paishu-content-to-image-handoff/v1",
+  "handoff_id": "handoff-poster-a2-001",
+  "source_system": "PAISHU Content System",
+  "source_brief_schema": "paishu-content-visual-brief/v1",
+  "target_system": "GPT-Image-2 Skill System",
+  "target_registry": "image-generation-registry/v1",
+  "selected_image_vertical": {
+    "owner_skill": "gpt-image-2-poster-studio",
+    "demand_class": "campaign-poster"
+  },
+  "target_job_contract": "paishu-image-job/v1",
+  "target_result_contract": "paishu-image-result/v1",
+  "visual_brief": {
+    "schema_version": "paishu-content-visual-brief/v1",
+    "brief_id": "brief-poster-a2-001",
+    "content_owner": {"owner_skill": "ad-copywriter", "single_final_owner": true},
+    "artifact_context": {"artifact_type": "campaign-copy", "channel": "xiaohongshu", "format": "poster"},
+    "audience": {"who": "course buyers", "situation": "comparing workflow packs", "desired_action": "request details"},
+    "message_lock": {
+      "core_proposition": "A workflow pack helps users practice repeatable content operations.",
+      "source_boundaries": ["No official authorization claim.", "No guaranteed income claim."],
+      "forbidden_claims": ["official certification", "guaranteed revenue"]
+    },
+    "visual_goal": {
+      "demand_class": "campaign-poster",
+      "scene": "clean campaign poster built around a workflow system",
+      "style_constraints": ["professional", "legible"],
+      "must_show": ["workflow pack", "system cue"],
+      "must_avoid": ["official badge", "income promise"]
+    },
+    "copy_lock": {
+      "exact_text_required": true,
+      "text_items": [{"text": "Workflow Pack", "role": "headline", "may_rephrase": false}]
+    },
+    "layout_requirements": {"aspect_ratio": "4:5", "safe_areas": ["top", "bottom"], "output_count": 1},
+    "rights_and_compliance": {"rights_status": "user-owned-copy-and-generated-visuals", "regulated_review_required": false, "privacy_notes": []},
+    "qa_requirements": {"content_consistency": ["no official claim"], "glyph_qa_required": true, "domain_qa": "poster-v1"}
+  },
+  "boundary": {
+    "content_system_direct_image_invocation": false,
+    "gpt_image_2_engine_internal_change": false,
+    "external_still_image_model_allowed": false,
+    "code_rendered_fallback_allowed": false,
+    "single_final_content_owner": true
+  }
+}

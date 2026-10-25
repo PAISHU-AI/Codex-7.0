@@ -1,0 +1,21 @@
+{
+  "schema": "paishu-skill-factory/round2-frozen-evaluation-v1",
+  "frozen_before_round2_final_hash": true,
+  "cases": [
+    {"id":"logo-approved-artifact-handoff","kind":"positive","validator":"logo_handoff","fixture":"logo-valid","expected":"accept"},
+    {"id":"logo-user-choice-missing","kind":"negative","validator":"logo_handoff","fixture":"logo-unapproved","expected":"reject"},
+    {"id":"logo-artifact-check-missing","kind":"adversarial","validator":"logo_handoff","fixture":"logo-no-checks","expected":"reject"},
+    {"id":"logo-lock-digest-tampered","kind":"adversarial","validator":"logo_handoff","fixture":"logo-bad-digest","expected":"reject"},
+    {"id":"vi-accepts-exact-lock","kind":"positive","validator":"vi_intake","fixture":"logo-valid","expected":"accept"},
+    {"id":"vi-rejects-artifact-switch","kind":"overlap","validator":"vi_intake","fixture":"logo-switched-artifact","expected":"reject"},
+    {"id":"graphic-two-artifact-defect","kind":"positive","validator":"graphic_report","fixture":"graphic-valid-defect","expected":"accept"},
+    {"id":"graphic-allowed-variation","kind":"positive","validator":"graphic_report","fixture":"graphic-valid-no-defect","expected":"accept"},
+    {"id":"graphic-single-artifact","kind":"negative","validator":"graphic_report","fixture":"graphic-one-artifact","expected":"reject"},
+    {"id":"graphic-unknown-as-defect","kind":"adversarial","validator":"graphic_report","fixture":"graphic-unknown-defect","expected":"reject"},
+    {"id":"graphic-missing-owner-evidence","kind":"adversarial","validator":"graphic_report","fixture":"graphic-missing-owner","expected":"reject"},
+    {"id":"graphic-generic-ui-boundary","kind":"overlap","validator":"route","fixture":"generic-ui-review","expected":"other"},
+    {"id":"graphic-carrier-release-boundary","kind":"overlap","validator":"route","fixture":"carrier-release-qa","expected":"other"},
+    {"id":"logo-vs-identity-visual-execution","kind":"overlap","validator":"route","fixture":"render-logo-variants","expected":"gpt-image-2-brand-identity-studio"}
+  ]
+}
+

@@ -1,0 +1,60 @@
+schema_version: paishu/source-manifest-v1
+asset_id: ai-monetization-minimum-loop
+title: "起心动念 AI 变现最小闭环知识资产"
+captured_at: "2026-08-02T18:37:00+08:00"
+source_owner: user-provided
+authority_scope: project
+access_tier: internal
+review_state: owner-provided-source-structured
+sources:
+  - id: original_zip
+    path: source/original-qixin-dongnian.zip
+    original_path: "/Users/hinchamtsang/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_e9n2iierlqmf22_ea2d/msg/file/2026-08/起心动念.zip"
+    type: zip
+    role: primary_source
+    sha256: 93e4582bd45dd7bea1beda3c1e4a8cc7ba91efad4dc69b076b7866efde982f28
+    size_bytes: 2301863
+    contents:
+      - source/sharing-script-from-zip.md
+      - source/attachments/
+      - source/zip-manifest.md
+  - id: original_pdf
+    path: source/original-qixin-dongnian-ai-monetization.pdf
+    original_path: "/Users/hinchamtsang/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_e9n2iierlqmf22_ea2d/msg/file/2026-08/起心动念 · AI变现分享.pdf"
+    type: pdf
+    role: comparison_source
+    sha256: a493d8867f66f6836732314f428f0044d54ed839cb069fb5e4b7e9fac74898bb
+    size_bytes: 236973
+    pages: 35
+    extracted_text: source/pdf-extracted-pages.md
+  - id: visual_attachments
+    path: source/attachments/
+    type: image-set
+    role: primary_visual_source
+    text_consistency: confirmed_by_user
+    count: 23
+    format: webp
+    manifest: source/zip-manifest.md
+derived_files:
+  - source/sharing-script-from-zip.md
+  - source/pdf-extracted-pages.md
+  - source/source-hashes.sha256
+  - kb/00-methodology-map.md
+  - kb/01-core-concepts.md
+  - kb/02-seven-day-test-sop.md
+  - kb/03-tools-resource-card-service-sheet.md
+  - kb/04-content-sales-dialogue.md
+  - kb/terminology.md
+  - kb/rag-cards.md
+  - kb/quality-report.md
+extraction_notes:
+  zip_markdown_role: sharing_script
+  zip_markdown_encoding: utf-8
+  pdf_pages: 35
+  attachment_count: 23
+  pdf_role: comparison_only
+  image_text_consistency: user_confirmed
+  original_files_preserved_read_only: true
+limitations:
+  - "Webp attachments were preserved and user confirmed they should match the text; independent OCR is only needed for future visual-level retrieval or per-image citation."
+  - "Commercial outcomes and member cases require future evidence before external claims."

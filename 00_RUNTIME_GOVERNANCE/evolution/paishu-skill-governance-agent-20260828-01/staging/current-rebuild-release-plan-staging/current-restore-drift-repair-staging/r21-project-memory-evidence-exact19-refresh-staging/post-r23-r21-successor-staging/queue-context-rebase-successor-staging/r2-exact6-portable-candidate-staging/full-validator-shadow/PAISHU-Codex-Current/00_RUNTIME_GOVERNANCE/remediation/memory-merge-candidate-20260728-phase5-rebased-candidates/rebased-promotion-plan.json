@@ -1,0 +1,91 @@
+{
+  "schema": "paishu-ceo/phase5-rebased-promotion-plan-v1",
+  "generated_at": "2026-07-28T22:10:36.647845+08:00",
+  "source_phase3_dir": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates",
+  "source_phase4_dir": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase4-promotion-plan",
+  "status": "rebased_candidates_ready_waiting_a2",
+  "mutation_authority": false,
+  "apply_authorized": false,
+  "runtime_mutation_allowed": false,
+  "portable_write_allowed": false,
+  "live_mirror_allowed": false,
+  "current_rebuild_allowed": false,
+  "scope_policy": "Project-local rebase candidate generation only. No Portable/Live/HOME writes and no Current rebuild.",
+  "items": [
+    {
+      "plan_item_id": "phase5-create-skill-01",
+      "skill": "knowledge-gated-ecommerce-article-delivery",
+      "action_type": "create_exact_file",
+      "exact_directory_target": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery",
+      "exact_file_target": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "target_exists": false,
+      "target_pre_sha256": null,
+      "candidate_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase5-rebased-candidates/candidate/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "candidate_sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "candidate_source_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase3-manual-candidates/candidate/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "candidate_source_sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "apply_ready": false,
+      "status": "create_exact_file_candidate_waiting_a2",
+      "mutation_authority": false,
+      "apply_authorized": false,
+      "next_needed_permission": "A2 exact-target create_exact_file approval plus platform permission; must recheck target is still missing immediately before apply.",
+      "preconditions_for_any_future_apply": [
+        "target file must still be missing immediately before create",
+        "parent directory creation must be exact-target authorized if directory is still missing",
+        "candidate current sha256 must equal candidate_sha256",
+        "platform filesystem permission must be available for exact directory and file targets",
+        "no Live mirror, HOME write, or Current rebuild is included"
+      ]
+    },
+    {
+      "plan_item_id": "phase5-rebase-skill-02",
+      "skill": "paishu-content-file-design",
+      "action_type": "replace_exact_file",
+      "exact_target": "portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md",
+      "target_exists": true,
+      "target_pre_sha256": "sha256:c109a2bf0840033222922b2fa953b1a180e14a7a6bf3e9feac624620e6a0cbfa",
+      "phase3_candidate_sha256": "sha256:0503613218fa2e34b3a3ed1dc0101eff6987b70a837f15636c21e93a920aab71",
+      "rebased_candidate_path": "00_RUNTIME_GOVERNANCE/remediation/memory-merge-candidate-20260728-phase5-rebased-candidates/candidate/skills/paishu-content-file-design/SKILL.md",
+      "rebased_candidate_sha256": "sha256:fb158884c5eecbc5f9044c65be017e5ca891e606bd80977b6fbb8ef00bd79e73",
+      "rebased_candidate_equals_current": false,
+      "current_target_ordered_subsequence_of_candidate": true,
+      "references_inspected": [
+        {
+          "path": "portable-runtime/.codex/skills/paishu-content-file-design/references/final-output-rule.md",
+          "sha256": "sha256:f8b73e3b9db65ba66c3f6f0ce61267dd310b8b097b007821d2ac9c12d1a6a593"
+        },
+        {
+          "path": "portable-runtime/.codex/skills/paishu-content-file-design/references/document-visual-design-contract.md",
+          "sha256": "sha256:ab3c30f2539fbf13245ccce5264b3e65cb71e1a92affc0be6ce7125ea1a1fc2e"
+        }
+      ],
+      "absorbed_missing_rules": [
+        "Explicit pdfinfo/equivalent metadata inspection before raster QA, preserving current Portable final-output-rule and design-contract governance."
+      ],
+      "preserved_current_portable_governance": [
+        "references/final-output-rule.md as single output rule authority",
+        "references/document-visual-design-contract.md mandatory freeze and validation gate",
+        "cross-format conversion contract",
+        "PPTX standard layout specification",
+        "PPTX visual enrichment and GPT-Image-2 pipeline boundary",
+        "script validator references and per-carrier QA gates"
+      ],
+      "apply_ready": false,
+      "status": "rebased_candidate_generated_waiting_a2",
+      "mutation_authority": false,
+      "apply_authorized": false,
+      "next_needed_permission": "A2 exact-target replace approval plus platform permission if owner accepts the rebased candidate; target pre-hash must match immediately before apply.",
+      "preconditions_for_any_future_apply": [
+        "target current sha256 must equal target_pre_sha256 immediately before replace",
+        "rebased candidate sha256 must equal rebased_candidate_sha256",
+        "current_target_ordered_subsequence_of_candidate must remain true for no-loss apply",
+        "platform filesystem permission must be available for exact target",
+        "no Live mirror, HOME write, or Current rebuild is included"
+      ]
+    }
+  ],
+  "candidate_count": 2,
+  "apply_ready_count": 0,
+  "waiting_a2_count": 2,
+  "plan_sha256": "sha256:fa3733366896b54faf2c8b18cd9c558024746d2f4fe29688353fa10653fd36b0"
+}

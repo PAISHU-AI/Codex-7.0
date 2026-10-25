@@ -1,0 +1,59 @@
+{
+  "schema_version": "paishu-skill-health/memory-union-candidate-staging-plan-v1",
+  "plan_id": "skill-runtime-health-memory-union-candidate-staging-20260828-01",
+  "plan_digest": "sha256:77aacc718cd84bd33fa72b7d7c82f2849960ec9520e90a83ebe39f6b4b648e7f",
+  "state": "WAITING_APPROVAL",
+  "action_class": "A1",
+  "mutation_authority": false,
+  "bound_review_evidence": {
+    "review_plan_sha256": "sha256:2879e808a8b93e56d4a22b13789c85a56277b494c5c400898005cc1be5b52f58",
+    "review_plan_digest": "sha256:7a9c57243beddce6eb513a8c4d477ff47779782cc885beada24dfd6c87ab676f",
+    "review_set_digest": "sha256:44c1b9c8a0987d8c3deb55da025cbe60ae3e022ead5d8be2f89e5024d9a57c99",
+    "review_result_sha256": "sha256:5c5ae58ead5732692fe770c4de791883601b4321a6b84953856d71cf64caceac",
+    "reviewer_sha256": "sha256:702b8208dffe91ef36cc16ff0a1b1d3cf22f67ff91eade7eda39c39549f3fa15",
+    "source_binding_digest": "sha256:4e66ae3c9ccf27beb6ac700794db750c1dd48fef4ecfffe9067249da141c025f"
+  },
+  "candidate_scope": {
+    "isolated_output_root": "00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01/s4-memory-union-candidate-staging/",
+    "content_conflicts": 7,
+    "live_only_intake": 1,
+    "portable_only_reviewed_allowlist": 65,
+    "candidate_file_count": 8,
+    "portable_authority_base": true,
+    "union_first": true,
+    "preserve_unique_live_evidence": true,
+    "direct_live_to_portable_copy": false
+  },
+  "allowed_actions": [
+    "Reverify the eight bound Portable/Live input hashes.",
+    "Build candidate files only inside the isolated staging output root.",
+    "For seven conflicts, preserve both sides' unique durable records under Portable-owned ordering and provenance markers.",
+    "For the one Live-only item, compile a Portable-owned candidate with source-hash evidence instead of copying it into Canonical Portable.",
+    "Run UTF-8, size, no-symlink, secret-pattern, no-loss, deterministic-repeat and source-unchanged tests.",
+    "Freeze candidate hashes, evaluation results and a later exact Portable promotion proposal, then stop at waiting_approval."
+  ],
+  "required_gates": {
+    "all_eight_source_hashes_unchanged": true,
+    "raw_secret_values_in_reports": false,
+    "candidate_secret_blocked_count": 0,
+    "seven_conflicts_have_no_loss_evidence": true,
+    "live_only_source_preserved": true,
+    "deterministic_repeat_equal": true,
+    "canonical_portable_writes": 0,
+    "live_writes": 0,
+    "current_writes": 0
+  },
+  "stop_condition": "Freeze the staging candidate and evaluation, then stop before any Canonical Portable, Live or Current mutation.",
+  "strict_exclusions": [
+    "Canonical Portable memory writes",
+    "Live memory writes",
+    "durable-memory union apply",
+    "Current",
+    "Live-to-Portable copy",
+    "delete",
+    "cleanup",
+    "provider",
+    "network",
+    "background"
+  ]
+}

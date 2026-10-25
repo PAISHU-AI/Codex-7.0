@@ -1,0 +1,60 @@
+{
+  "authorization": {
+    "authorization_digest": "129f7b6b71b3fc95d8b68e26b340b014ba47de513537e801b1e83af037628fb3",
+    "decision": null,
+    "plan_digest": "5f8565bd1cf0bc8093042b71390186f5250a58350cb909410c410e10b9173927",
+    "reason": "A3 approval is required only for the minimal Portable generator/tests extension; this bundle does not authorize its application or the subsequent A2 evidence write.",
+    "status": "waiting_approval"
+  },
+  "plan": {
+    "action_class": "A3",
+    "implementation": [
+      "A3 only: extend the Portable queue-bound generator and its focused tests so the current READY VERIFY-POST-AUDIT-GENERATE-ARTIFACTS task can consume the current queue at VERIFY and write exactly the seven evidence artifacts to the bound previously absent post-audit directory.",
+      "A2 only after the A3 extension is separately approved, applied, and independently verified: generate the exact seven evidence files in /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260722-223501.",
+      "No queue mutation, task claim, A2 generation, Live sync, Current build, memory operation, remediation apply, deletion, installation, or external action is authorized by this bundle."
+    ],
+    "operation": "verify-post-audit-artifact-generator-extension-and-a2-evidence-write",
+    "plan_digest": "5f8565bd1cf0bc8093042b71390186f5250a58350cb909410c410e10b9173927",
+    "queue_binding": {
+      "catalog_sha256": "df004b45f62b6d178736e3bc7fa8f41519fefc2639cb4c5736902ab392438208",
+      "phase_slice_bindings_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "queue_id": "queue-682886e27e64e99970107b68",
+      "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260722-223348-fresh-remediate-successor.json",
+      "queue_plan_digest": null,
+      "queue_revision": 127,
+      "queue_sha256": "8607bff68e082de867028e76e61a739f1dfd772b537b95ed4b367eb1f7822ebc",
+      "queue_target_bindings_digest": null
+    },
+    "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+    "scope": {
+      "current": false,
+      "delete": false,
+      "install": false,
+      "live": false,
+      "memory": false,
+      "portable_only": true,
+      "post_audit_generator": false,
+      "queue_mutation": false,
+      "remediation_apply": false,
+      "sync": false
+    },
+    "targets": [
+      {
+        "pre_mode": 420,
+        "pre_sha256": "1c471ad3a92b26bd4c339534e5ceeeaa090065d68a05f41e1be79f7026de24ab",
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py"
+      },
+      {
+        "pre_mode": 420,
+        "pre_sha256": "ed717d42caccaf913de5d0a057f1ebf5ea4f555b13059c0e54e33c47c2a3dada",
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py"
+      }
+    ],
+    "verification": [
+      "Run focused generator tests and an independent generator preflight against the unchanged queue without generating artifacts.",
+      "Independently validate this bundle through task_queue.validate_persisted_plan_bundle: path, mode 0600, SHA-256, queue binding, and both target pre-hashes.",
+      "Before any later A2 generation, require a genuinely persisted and revalidated current bundle; any queue or target drift invalidates this bundle."
+    ]
+  },
+  "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1"
+}

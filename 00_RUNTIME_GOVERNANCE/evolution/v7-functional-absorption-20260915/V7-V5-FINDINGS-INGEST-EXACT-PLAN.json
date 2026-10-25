@@ -1,0 +1,39 @@
+{
+  "schema_version": "paishu/v7-v5-findings-ingest-exact-plan-v1",
+  "created_at": "2026-09-16T00:42:06.860774+08:00",
+  "action_class": "A2",
+  "decision": "pending_user_exact_authorization",
+  "mutation_authority": false,
+  "requested_action": "Run the canonical enqueue-findings operation once for the two bound audit Findings; mutate only the existing Queue ledger and create unbound dynamic Finding task records.",
+  "target_environment": "current project foreground Queue only",
+  "queue_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260915-235926-v7-v5-fresh-audit.json",
+  "queue_id": "queue-0848a977d601af42cc483796",
+  "run_id": "run-20260915-235926-v7-v5-fresh-audit",
+  "queue_expected_revision": 103,
+  "queue_pre_sha256": "sha256:0090292b4287663fcd6dfb6bf2869fd7913b5795586b58edd2c711598538f0f7",
+  "engine_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+  "engine_sha256": "sha256:a5bda84596b762ea33f24d5f0e9802fef2b03b7250fe807544399c823c74995a",
+  "catalog_sha256": "sha256:fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+  "audit_id": "audit-20260915-235926",
+  "audit_artifact_set_sha256": "sha256:f30df6bbba4e2771a95d73db9052cb9260ee229cad0ef366e7f2993e5f1ba0ae",
+  "findings_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260915-235926/FINDINGS.jsonl",
+  "findings_sha256": "sha256:0ed805cb54b8751a6dd6729278d3edbb2fff3fdb3485d6dfd6ec33f6039ba5a8",
+  "finding_ids": [
+    "G08-DURABLE-MEMORY-PARITY",
+    "G15-CURRENT-PACKAGE-FRESHNESS"
+  ],
+  "created_task_ids": [
+    "REMEDIATE-FINDING-G08-DURABLE-MEMORY-PARITY",
+    "REMEDIATE-FINDING-G15-CURRENT-PACKAGE-FRESHNESS"
+  ],
+  "post_audit_directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260916-003342",
+  "post_audit_prestate": "missing",
+  "expected_poststate": "Queue adds exactly two unbound approval-required Finding records and marks REMEDIATE-INGEST-FINDINGS succeeded; no target binding or task approval.",
+  "exclusions": [
+    "no REMEDIATE-PLAN completion",
+    "no per-Finding target bindings or prehash approval",
+    "no Portable, Live, Host-memory, Current or post-audit directory write",
+    "no deletion, permission change, external write"
+  ],
+  "drift_policy": "Queue revision/hash, engine, Findings hash or artifact lineage drift requires new plan and exact approval"
+}

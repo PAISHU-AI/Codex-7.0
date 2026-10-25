@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paihang-content-file-design/carrier-visual-evidence-v2",
+  "title": "<UserName> carrier visual evidence v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "producer_run_id",
+    "reviewer_run_id",
+    "carriers",
+    "bplus_receipts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "paihang-content-file-design/carrier-visual-evidence-v2"
+    },
+    "run_id": {"type": "string", "minLength": 1},
+    "producer_run_id": {"type": "string", "minLength": 1},
+    "reviewer_run_id": {"type": "string", "minLength": 1},
+    "carriers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/carrierEvidence"}
+    },
+    "bplus_receipts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/receiptSet"}
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fileReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "status", "location", "check_id"],
+      "properties": {
+        "severity": {"enum": ["P0", "P1", "P2"]},
+        "status": {"enum": ["open", "closed"]},
+        "location": {"type": "string", "minLength": 1},
+        "check_id": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      }
+    },
+    "pageEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_id",
+        "artifact_sha256",
+        "evidence_path",
+        "evidence_sha256",
+        "width_px",
+        "height_px",
+        "archetype",
+        "layout_family",
+        "observed_title_lines",
+        "checks",
+        "findings",
+        "quality_scores"
+      ],
+      "properties": {
+        "page_id": {"type": "string", "minLength": 1},
+        "artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "evidence_path": {"type": "string", "minLength": 1},
+        "evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "width_px": {"type": "integer", "minimum": 640},
+        "height_px": {"type": "integer", "minimum": 360},
+        "archetype": {"type": "string", "minLength": 1},
+        "layout_family": {"type": "string", "minLength": 1},
+        "observed_title_lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visual_inspection_completed",
+            "no_clipping",
+            "no_overlap",
+            "no_text_overflow",
+            "title_lock_match",
+            "safe_zone_pass",
+            "contrast_pass",
+            "glyphs_pass",
+            "layout_quality_pass",
+            "asset_fit_pass"
+          ],
+          "properties": {
+            "visual_inspection_completed": {"const": true},
+            "no_clipping": {"const": true},
+            "no_overlap": {"const": true},
+            "no_text_overflow": {"const": true},
+            "title_lock_match": {"const": true},
+            "safe_zone_pass": {"const": true},
+            "contrast_pass": {"const": true},
+            "glyphs_pass": {"const": true},
+            "layout_quality_pass": {"const": true},
+            "asset_fit_pass": {"const": true}
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/finding"}
+        },
+        "quality_scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "color",
+            "typography",
+            "spacing_alignment",
+            "hierarchy_flow",
+            "image_quality",
+            "consistency"
+          ],
+          "properties": {
+            "color": {"type": "number", "minimum": 0, "maximum": 20},
+            "typography": {"type": "number", "minimum": 0, "maximum": 20},
+            "spacing_alignment": {"type": "number", "minimum": 0, "maximum": 20},
+            "hierarchy_flow": {"type": "number", "minimum": 0, "maximum": 15},
+            "image_quality": {"type": "number", "minimum": 0, "maximum": 15},
+            "consistency": {"type": "number", "minimum": 0, "maximum": 10}
+          }
+        }
+      }
+    },
+    "carrierEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_path",
+        "artifact_sha256",
+        "actual_page_count",
+        "render_method",
+        "pages"
+      ],
+      "properties": {
+        "artifact_path": {"type": "string", "minLength": 1},
+        "artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "actual_page_count": {"type": "integer", "minimum": 1},
+        "render_method": {
+          "enum": [
+            "browser_screenshot",
+            "pdf_raster",
+            "docx_to_pdf_to_image",
+            "pptx_to_pdf_to_image"
+          ]
+        },
+        "rendered_pdf_path": {"type": "string", "minLength": 1},
+        "rendered_pdf_sha256": {"$ref": "#/$defs/sha256"},
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/pageEvidence"}
+        },
+        "layout_diversity_exception": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approved",
+            "reviewer_run_id",
+            "artifact_sha256",
+            "layout_family",
+            "observed_ratio",
+            "reason"
+          ],
+          "properties": {
+            "approved": {"const": true},
+            "reviewer_run_id": {"type": "string", "minLength": 1},
+            "artifact_sha256": {"$ref": "#/$defs/sha256"},
+            "layout_family": {"type": "string", "minLength": 1},
+            "observed_ratio": {"type": "number", "exclusiveMinimum": 0.4, "maximum": 1},
+            "reason": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "receiptSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "artifact_manifest", "qa_evidence", "delivery_package"],
+      "properties": {
+        "artifact_id": {"type": "string", "minLength": 1},
+        "artifact_manifest": {"$ref": "#/$defs/fileReceipt"},
+        "qa_evidence": {"$ref": "#/$defs/fileReceipt"},
+        "delivery_package": {"$ref": "#/$defs/fileReceipt"}
+      }
+    }
+  }
+}

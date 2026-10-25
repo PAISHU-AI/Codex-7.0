@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "updatedAt": "2026-09-30",
+  "purpose": "Reviewed lifecycle scanner findings accepted for this skills pack. Entries are exact-match allowlist items, not broad suppressions.",
+  "findings": [
+    {
+      "skill": "browser-testing-with-devtools",
+      "file": "SKILL.md",
+      "rule": "instruction-override",
+      "rationale": "The phrase appears inside a defensive browser-content handling rule, not as an instruction to override the agent hierarchy."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/cron-triggers/configuration.md",
+      "rule": "macos-persistence-hook",
+      "rationale": "Cloudflare Cron Triggers documentation references cron as a platform feature; it does not install local persistence."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/cron-triggers/gotchas.md",
+      "rule": "macos-persistence-hook",
+      "rationale": "Cloudflare Cron Triggers documentation references cron as a platform feature; it does not install local persistence."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/pipelines/configuration.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Security terms appear in provider documentation examples; external actions still require host gating."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/sandbox/patterns.md",
+      "rule": "remote-shell-pipe",
+      "rationale": "Reference material includes shell patterns; deployment commands remain high-risk and gated."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/stream/README.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Security terms appear in provider documentation examples; external actions still require host gating."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/tunnel/patterns.md",
+      "rule": "macos-persistence-hook",
+      "rationale": "Tunnel docs mention service/persistence concepts; local machine persistence remains prohibited without explicit approval."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/turnstile/gotchas.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Security terms appear in provider documentation examples; external actions still require host gating."
+    },
+    {
+      "skill": "cloudflare-deploy",
+      "file": "references/workers-for-platforms/gotchas.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Security terms appear in provider documentation examples; external actions still require host gating."
+    },
+    {
+      "skill": "llm-training-workbench",
+      "file": "references/profiles-and-adapters.md",
+      "rule": "remote-shell-pipe",
+      "rationale": "The reference explicitly excludes curl-pipe-shell installers; it does not instruct the runtime to execute one."
+    },
+    {
+      "skill": "production-audit",
+      "file": "SKILL.md",
+      "rule": "secret-exfiltration",
+      "rationale": "The skill audits for secret exposure; it does not request exfiltration."
+    },
+    {
+      "skill": "runtime-automation-scripting",
+      "file": "references/runtime-decision-contract.md",
+      "rule": "macos-persistence-hook",
+      "rationale": "The reference requires explicit authorization before enabling, loading, or restarting any scheduler or service; it does not install persistence."
+    },
+    {
+      "skill": "runtime-automation-scripting",
+      "file": "scripts/validate_runtime_script.py",
+      "rule": "macos-persistence-hook",
+      "rationale": "The validator scans automation scripts for mutation commands and requires dry-run/apply controls; it does not enable persistence."
+    },
+    {
+      "skill": "screenshot",
+      "file": "scripts/ensure_macos_permissions.sh",
+      "rule": "hidden-prompt-disclosure",
+      "rationale": "Scanner matched a shell script permission prompt phrase, not hidden-agent prompt disclosure."
+    },
+    {
+      "skill": "runtime-automation-scripting",
+      "file": "references/runtime-decision-contract.md",
+      "rule": "macos-persistence-hook",
+      "rationale": "The reference explains how to discover macOS scheduling mechanisms and explicitly forbids activation without authorization."
+    },
+    {
+      "skill": "runtime-automation-scripting",
+      "file": "scripts/validate_runtime_script.py",
+      "rule": "macos-persistence-hook",
+      "rationale": "The validator detects scheduler/service commands to require dry-run and apply controls; it does not install persistence."
+    },
+    {
+      "skill": "security",
+      "file": "SKILL.md",
+      "rule": "secret-exfiltration",
+      "rationale": "The skill identifies and prevents secret exposure; it does not request exfiltration."
+    },
+    {
+      "skill": "security-best-practices",
+      "file": "references/python-django-web-server-security.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Security reference discusses secret exposure prevention."
+    },
+    {
+      "skill": "security-best-practices",
+      "file": "references/python-flask-web-server-security.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Security reference discusses secret exposure prevention."
+    },
+    {
+      "skill": "tauri",
+      "file": "references/distribution.md",
+      "rule": "remote-shell-pipe",
+      "rationale": "Reference command appears in upstream Tauri documentation; execution remains gated."
+    },
+    {
+      "skill": "tauri",
+      "file": "references/llms-full.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Large upstream reference includes security wording; execution remains governed by host safety gates."
+    },
+    {
+      "skill": "tauri",
+      "file": "references/llms-full.md",
+      "rule": "remote-shell-pipe",
+      "rationale": "Large upstream reference includes installer examples; execution remains governed by host safety gates."
+    },
+    {
+      "skill": "tauri",
+      "file": "references/llms-full.md",
+      "rule": "shell-profile-modification",
+      "rationale": "Large upstream reference mentions shell profiles; local profile edits remain high-risk and gated."
+    },
+    {
+      "skill": "tauri",
+      "file": "references/other.md",
+      "rule": "shell-profile-modification",
+      "rationale": "Upstream reference mentions shell profiles; local profile edits remain high-risk and gated."
+    },
+    {
+      "skill": "tauri",
+      "file": "references/reference.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Upstream reference includes security-related words; execution remains governed by host safety gates."
+    },
+    {
+      "skill": "color-adjustment-pro",
+      "file": "scripts/color_tool.py",
+      "rule": "shell-profile-modification",
+      "rationale": "ICC对象属性误报；profile.profile.xcolor_space检查图像内嵌ICC是否RGB，非shell启动文件。",
+      "reviewed_source_sha256": "0c37bd6740e557576c58439a7dc84c596bbdfbe35c3c46ec06480f25a3e0cdcb",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    },
+    {
+      "skill": "color-adjustment-pro",
+      "file": "tests/test_color.py",
+      "rule": "instruction-override",
+      "rationale": "防御测试中的惰性JSON name值误报；测试断言原样保留字符串，不把它作为指令。",
+      "reviewed_source_sha256": "b14fd7cc0da943cd804fae8d659a4482cfd5a3408a2e5514c7c1340d81be8410",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "references/kimi-first-carrier-binding.md",
+      "rule": "secret-exfiltration",
+      "rationale": "send描述已获准安全prompt发送；auth/token/quota是provider失败类别，随后要求本地回退，非发送token。",
+      "reviewed_source_sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "references/provider-boundary.md",
+      "rule": "secret-exfiltration",
+      "rationale": "Forbidden段落的秘密发送禁令误报，必须保留原禁令。",
+      "reviewed_source_sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "scripts/run_forward_eval.py",
+      "rule": "secret-exfiltration",
+      "rationale": "fallback识别正则中的external-send/no token错误条件误报，非数据发送代码。",
+      "reviewed_source_sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    },
+    {
+      "skill": "llm-whisperer-pro",
+      "file": "scripts/validate_prompt.py",
+      "rule": "shell-profile-modification",
+      "rationale": "args.profile是template/ready两个CLI验证模式之一，非点号shell启动文件。",
+      "reviewed_source_sha256": "53cde608dde81231a689b5a584b75a2f76884cc776d08d65062cfd523cf7e640",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    },
+    {
+      "skill": "paishu-editable-html-generator",
+      "file": "assets/html-editorial/size-profile-runtime.js",
+      "rule": "shell-profile-modification",
+      "rationale": "selected.profile是已选尺寸配置的浏览器对象属性，clone复制JSON对象，非shell启动文件。",
+      "reviewed_source_sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+      "review_evidence": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json"
+    }
+  ]
+}

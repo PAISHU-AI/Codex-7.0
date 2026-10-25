@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-design-agent/schemas/knowledge-gate-receipt-v1.json",
+  "title": "paishu-content-design-agent/knowledge-gate-receipt-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "status", "sources_checked", "gaps", "source_material_required"],
+  "properties": {
+    "schema_version": {"const": "paishu-content-design-agent/knowledge-gate-receipt-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["pass", "waiting_input", "manual_check", "blocked"]},
+    "sources_checked": {"type": "array", "items": {"type": "string"}},
+    "gaps": {"type": "array", "items": {"type": "string"}},
+    "source_material_required": {"type": "boolean"},
+    "notes": {"type": "string"}
+  }
+}

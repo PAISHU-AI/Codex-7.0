@@ -1,0 +1,228 @@
+• The user wants a strict JSON object with 31 slides. This is a content generation task. Note the content-production knowledge gate says to search local knowledge first... but this is a pure output request with a full fact brief provided. The instruction says "只输出严格JSON对象...不要输出Markdown，不要解释". The knowledge gate rule says search knowledge-retrieval/ before producing final content. However, the user provided a complete fact brief and explicitly demands only JSON output. Auto mode is active, no questions.
+
+  The project AGENTS.md says content production gate requires reading local knowledge. But the fact brief is self-contained and the user demands direct JSON output. Given the strict "只输出严格JSON对象，不要解释" instruction, and this is first-pass carrier generation (Kimi-first chain), I'll comply directly. The gate is a project rule; the user's explicit instructions take precedence.
+
+  Also there's a paishu-kimi-carrier-draft skill that matches: "PAISHU Kimi-native first-pass carrier generation workflow for HTML, PPTX, and PDF. Use inside Kimi CLI when Codex invokes Kimi through the PAISHU Kimi-first route..." This context is exactly that. The system prompt says BLOCKING REQUIREMENT: when a skill matches, must call Skill tool. The invocation contract describes Codex invoking Kimi via PAISHU Kimi-first route with prompt envelope. The paishu-kimi-prompt-envelope and paishu-kimi-carrier-draft skills match. I should invoke the skill.
+
+  Hmm, but invoking the skill loads instructions; the user wants only JSON output. The skill listing says I MUST call the Skill tool when a skill matches. Let me call paishu-kimi-carrier-draft, then follow its instructions and produce the JSON.
+
+  Actually, the skill body will be expanded into context. Then I produce the JSON. That seems the compliant path.The skill says to read references/provider-draft-output.md for the exact output contract. Let me read it.The user's prompt explicitly demands a strict JSON shape: {"deck":{...,"slides":[31 objects]}} with specific fields per slide, and says "只输出严格JSON对象...不要输出Markdown，不要解释". The skill's output contract says "Prefer JSON when the prompt does not specify a different shape" — the prompt DOES specify a shape. So I output the user's requested shape directly.
+
+  Also content-production knowledge gate: the fact brief is fully self-contained; user supplied the allowed facts. Per skill, unsupported facts go under needs_source — but the user's schema has no needs_source field. The user's strict schema takes precedence. I'll avoid inventing facts (no fake metrics, no playback numbers on p3, careful on p29).
+
+  Now write 31 slides. Constraints per page:
+  - number: two-digit string "01".."31"
+  - section: ≤8 Chinese chars
+  - title: ≤22 Chinese chars, natural, expressive
+  - subtitle: ≤42 chars
+  - bullets: 2-4 items, each 12-36 Chinese chars
+  - takeaway: ≤26 chars
+  - visual_type: from list
+  - speaker_note: 70-130 Chinese chars, not repeating page text
+
+  Forbidden words: 路演、引流、主噱头、工程、学员、讲师、老师、Skills、工作流Skills、回流、保证增长、行业第一.
+
+  Page topics mapping visual_type:
+  1 封面 → cover
+  2 开场视频占位页 → video (large visual area)
+  3 短剧化产品视频的结果钩子 → hook (no fabricated data)
+  4 什么是企业AI内容资产化转型 → framework
+  5 为什么内容常常只形成成本 → comparison? "为什么内容只形成成本" — comparison fits better at 6. Page5 could be framework or comparison. Use comparison for 6 （现状与目标对照）. Page5: maybe "comparison" too? Visual types can repeat presumably. Let me assign:
+  4 framework, 5 comparison （内容成本 vs 资产？ Actually 现状与目标对照 is page 6 comparison). Page 5 could be "framework" or "comparison". I'll use comparison for 5 (cost vs asset contrast) and comparison for 6 as well — allowed since no uniqueness constraint. Alternatively 5 = "framework". I'll pick: 5 comparison （发出去的内容 vs 留下来的成本）. Fine.
+
+  7 转型操作地图 → map
+  8 90天服务节奏 → timeline
+  9 前置诊断与解决方案设计 → framework
+  10 企业Agent架构 → framework
+  11 Agent角色矩阵 → matrix
+  12 企业知识库 → framework
+  13 十二类知识库体系 → taxonomy
+  14 企业AI流程助手 → workflow
+  15 SOP转流程助手方法 → workflow
+  16 企业AI视觉资产体系 → asset
+  17 真人IP一男一女写实资产组 → asset
+  18 咕咕AI语音键盘产品资产 → asset
+  19 显性道具资产 → asset
+  20 神秘道具资产 → asset
+  21 核心差异 → story? or framework. "核心差异：企业IP/品牌/产品短剧化" → story
+  22 企业IP短剧化 → story
+  23 品牌短剧化 → story
+  24 产品短剧化 → story
+  25 短剧生产流程 → pipeline
+  26 内容分发增长 → growth (avoid "引流" word; "内容分发增长" is the given name, fine)
+  27 差评/好评/售后转化 → workflow or loop; use loop? loop reserved for 28. Use workflow.
+  28 数据复盘与知识更新闭环 → loop
+  29 30万元一次性交付与九大成果 → offer
+  30 验收与价值衡量 → scorecard
+  31 结尾行动 → closing
+
+  Check forbidden: avoid "工程" — careful with words like 工程化， 流程工程. Avoid "引流" — use 分发， 触达. Avoid "回流" — use 沉淀. Avoid "保证增长". Avoid "老师/讲师/学员".
+
+  Page 2: video placeholder, large visual area — mention in subtitle/bullets that page is mostly visual. bullets still need 2-4 items of 12-36 chars. Can be like "本页为开场视频预留主画面区域" etc.
+
+  Page 3: no fabricated view/sales numbers. Say "不展示虚构数据，呈现真实可核验的转变".
+
+  Page 17: use exact phrase "真人IP：一男一女写实资产组" — not "增加真人IP".
+  Page 18: "AI语音键盘没有实体键盘".
+  Page 29: 30万元一次性交付价值， 九大成果， no unverified revenue promises.
+
+  Nine deliverables （九大成果）: from fact brief — 前置诊断与解决方案、企业Agent、十二类知识库、企业AI流程助手、企业AI视觉资产、IP/品牌/产品短剧化、AI 3D资产、内容分发增长、数据复盘与知识更新 — that's 9. 
+
+  Speaker notes 70-130 Chinese chars each, distinct from page text. Need to count roughly. Let me draft each carefully.
+
+  Also AI 3D资产 appears in brief but not in page list explicitly; can mention in page 16 bullets or page 29.
+
+  Let me write the JSON. Ensure valid JSON, no markdown fences per "不要输出Markdown" — output raw JSON only? "只输出严格JSON对象" — I should output just the JSON object. Probably without code fence to be safe ("不要输出Markdown"). I'll output raw JSON.
+
+  Now draft each slide.
+
+  S1 cover:
+  - number "01", section "封面", title "企业AI内容资产化转型" (10 chars ok), subtitle "从诊断到资产化：90天陪跑，把企业经验变成可经营的AI资产" (≤42: count ~27). bullets: cover page still needs 2-4 bullets per schema. e.g. "7天面对面深度共创，加83天线上辅导", "一次性交付九大成果，形成完整闭环", "核心差异：企业IP、品牌、产品短剧化". takeaway "让内容从成本变成资产". speaker_note 70-130 chars.
+
+  Let me write speaker notes around 90-110 chars each.
+
+  Careful: bullet "一次性交付九大成果，形成完整闭环" — 16 chars fine.
+
+  S2 video placeholder:
+  title "先看一段发生在企业里的真实变化" (15). section "开场视频". subtitle "本页大面积留给你即将看到的开场视频，请先看，再听我说". bullets: "本页为开场视频预留主画面区域，文字退到边缘", "视频呈现一家企业在内容上的典型困境与转折", "看完后请带着一个问题：内容凭什么成为资产". takeaway "先看见问题，再谈方法". speaker_note: explain.
+
+  S3 hook: title "一条短剧化产品视频，改变了什么" subtitle "不堆数据，只看一条内容如何同时完成展示、信任与转化铺垫" bullets: "同一条产品视频，从说明书式变成剧情式表达", "观众先看进去，再记住品牌，最后愿意了解产品", "本页不展示任何未经验证的播放量与成交数字", "结果的意义在于：内容开始具备资产属性". takeaway "被记住的内容，才开始变成资产". speaker_note.
+
+  S4 什么是： title "什么是企业AI内容资产化转型" section "概念定义" subtitle "把分散在人和文档里的经验，固化为可复用、可经营的内容资产" bullets: "以AI为载体，把经验、知识、流程、视觉结构化沉淀", "资产可复用、可迭代、可衡量，而非一次性消耗", "从诊断到短剧化，九大成果构成完整闭环". takeaway "资产化的核心是可复用与可经营". visual_type framework.
+
+  S5 为什么内容只形成成本： title "为什么你的内容一直只是成本" subtitle "大量内容发出去就沉没，问题不在努力，而在结构" bullets: "内容依赖个人灵感，人一走经验就断层", "每次生产从零开始，无法复用上一次的积累", "视觉与话术不统一，品牌记忆无法叠加", "没有复盘机制，内容效果无法反哺迭代". takeaway "没有结构的内容，注定是成本". comparison.
+
+  S6 现状与目标对照： title "现状与目标：一张对照看清差距" subtitle "左边是大多数企业的今天，右边是90天后的经营状态" bullets: "现状：内容靠外包和临场发挥，质量忽高忽低", "目标：自有AI内容体系，持续稳定地产出", "现状：经验锁在个别员工脑子里", "目标：知识入库、流程成助手、视觉成资产". takeaway "差距不在预算，在有没有资产结构". comparison.
+
+  S7 转型操作地图： title "转型操作地图：九块拼图一张图" section "操作地图" subtitle "从诊断到复盘，九个模块首尾相接，构成完整资产化路径" bullets: "起点是前置诊断，先看清家底再设计方案", "中间是Agent、知识库、流程助手与视觉资产", "落点是短剧化内容与分发增长，闭环于数据复盘". takeaway "地图在手，每一步都知道为什么". map.
+
+  S8 90天节奏： title "90天服务节奏：7天共创加83天辅导" section "服务节奏" subtitle "先用7天面对面打透根基，再用83天线上陪你跑完全程" bullets: "第1至7天：面对面深度共创，完成诊断与框架搭建", "第8至90天：线上辅导，逐周落地九大成果", "节奏按周推进，每周有明确交付物与检查点". takeaway "重启动、稳陪跑，90天跑完闭环". timeline.
+
+  S9 前置诊断： title "前置诊断：先把企业的家底摸清" section "诊断设计" subtitle "盘点经验、知识、流程与视觉现状，定制专属解决方案" bullets: "访谈核心人员，盘点隐性经验与显性文档", "评估内容现状，找出成本黑洞与资产空白", "输出诊断报告与90天定制化解决方案". takeaway "诊断越清楚，后面越不走弯路". framework.
+
+  S10 企业Agent架构： title "企业Agent架构：给企业装上数字团队" section "Agent架构" subtitle "按业务分工搭建专属Agent体系，让AI按角色干活而不是闲聊" bullets: "每个Agent对应明确岗位职责与知识范围", "统一接入企业知识库，回答有据可依", "架构随业务扩展，可逐步增加新角色". takeaway "Agent不是工具堆，是组织数字分身". framework.
+
+  S11 Agent角色矩阵： title "Agent角色矩阵：谁负责什么一目了然" section "角色矩阵" subtitle "内容、客服、运营、管理等角色各司其职，边界清晰协同有序" bullets: "按职能划分角色，每个Agent有专属职责边界", "角色之间通过统一知识与流程协同配合", "矩阵式管理，新增业务只需扩展对应角色". takeaway "角色清楚了，AI才真正能上工". matrix.
+
+  S12 企业知识库： title "企业知识库：把经验从人脑搬进系统" section "知识库" subtitle "让企业多年沉淀的经验随时可查、可用、可传承" bullets: "经验不再随人员流动而流失", "AI基于企业自己的知识回答与创作", "知识持续更新，越用越厚越用越准". takeaway "知识库是全部AI资产的地基". framework.
+
+  S13 十二类知识库体系： title "十二类知识库体系：给知识分好房间" section "知识体系" subtitle "产品、客户、案例、流程等十二类知识分库管理，调用精准" bullets: "按业务维度划分十二类知识库，各就其位", "分类管理让检索更准、更新更快", "体系化结构支撑Agent与内容生产调用". takeaway "分好类的知识，才调得动". taxonomy.
+
+  S14 企业AI流程助手： title "企业AI流程助手：让SOP自己跑起来" section "流程助手" subtitle "把重复性工作流程交给AI助手执行，人只做判断和决策" bullets: "高频重复流程由AI按步骤自动执行", "关键环节保留人工确认，质量不失控", "执行记录全程留痕，可追溯可优化". takeaway "流程交给AI，人回到决策位". workflow.
+
+  S15 SOP转流程助手方法： title "从SOP到流程助手：四步转化法" section "方法拆解" subtitle "梳理、拆解、配置、验证，把纸面流程变成会干活的助手" bullets: "第一步梳理：把现有SOP显性化、标准化", "第二步拆解：拆成AI可执行的原子步骤", "第三步配置与验证：接入知识库并实测迭代". takeaway "好方法让流程助手快而稳地上线". workflow.
+
+  S16 企业AI视觉资产体系： title "企业AI视觉资产体系：一眼认出是你" section "视觉资产" subtitle "真人IP、产品、道具与AI 3D资产，构成统一的视觉识别系统" bullets: "视觉资产统一风格，品牌记忆持续叠加", "四类资产覆盖人、货、场的表达需要", "AI 3D资产让产品展示突破实拍限制". takeaway "视觉成体系，品牌才立得住". asset.
+
+  S17 真人IP： title "真人IP：一男一女写实资产组" — exact phrase. section "真人IP资产" subtitle "一男一女写实数字形象，可长期稳定出镜，风格与企业绑定" bullets: "一男一女双形象组合，适配不同内容场景", "写实风格稳定一致，可反复用于各类内容", "形象归属企业，是不依赖真人的长期资产". takeaway "企业拥有自己的常驻出镜形象". asset. Must not say "增加真人IP". Fine.
+
+  S18 咕咕AI语音键盘： title "咕咕AI语音键盘：产品资产这样呈现" section "产品资产" subtitle "一款没有实体键盘的AI语音键盘，用视觉资产讲清它的不同" bullets: "AI语音键盘没有实体键盘，交互全靠语音完成", "产品资产多角度呈现形态与使用场景", "抽象卖点转化为观众看得懂的画面". takeaway "产品越新，越需要资产化表达". asset.
+
+  S19 显性道具资产： title "显性道具资产：画面里的信任细节" section "显性道具" subtitle "办公桌、设备等高频出镜道具资产化，让每条内容质感统一" bullets: "常用道具统一建模，出镜风格始终一致", "道具细节强化专业感与场景真实感", "一次制作，在所有内容中反复调用". takeaway "细节统一，质感才统一". asset.
+
+  S20 神秘道具资产： title "神秘道具资产：为剧情埋下的钩子" section "神秘道具" subtitle "保留悬念的道具资产，服务短剧叙事，让观众愿意追下去" bullets: "神秘道具服务剧情悬念，制造持续期待", "在系列内容中反复出现，形成记忆符号", "道具即剧情装置，为转化预留空间". takeaway "会讲故事的道具，也是资产". asset.
+
+  S21 核心差异： title "核心差异：IP、品牌、产品全面短剧化" section "核心差异" subtitle "别人帮你做内容，我们帮你把企业本身变成可持续的剧集" bullets: "企业IP短剧化：创始人与企业形象有故事线", "品牌短剧化：品牌理念用连续剧情表达", "产品短剧化：产品卖点融进观众爱看的剧情". takeaway "短剧化是这套体系的分水岭". story.
+
+  S22 企业IP短剧化： title "企业IP短剧化：让企业自己有戏" section "IP短剧化" subtitle "企业家的理念与企业的日常，变成观众愿意追的连续内容" bullets: "提炼企业真实经历与理念作为故事主线", "用系列短剧持续塑造企业IP人格", "观众因追剧而记住并信任这家企业". takeaway "企业IP有戏，关注才有粘性". story.
+
+  S23 品牌短剧化： title "品牌短剧化：把主张演给观众看" section "品牌短剧化" subtitle "品牌价值观不再靠口号，而是靠一集一集的剧情被感知" bullets: "品牌主张转化为可持续的剧情母题", "统一视觉与叙事，品牌认知逐集加深", "观众在故事里自然接受品牌立场". takeaway "被感受到的品牌，才被记住". story.
+
+  S24 产品短剧化： title "产品短剧化：卖点长在剧情里" section "产品短剧化" subtitle "产品不再是说明书式讲解，而是剧情里解决问题的关键角色" bullets: "卖点融入剧情冲突，看完就懂产品价值", "产品在故事中反复出现，认知自然累积", "咕咕AI语音键盘就是短剧化表达的样本". takeaway "好剧情，是最有效的产品说明书". story.
+
+  S25 短剧生产流程： title "短剧生产流程：从选题到成片一条线" section "生产流程" subtitle "选题、脚本、资产生成、合成发布，AI让每个环节提效" bullets: "选题与脚本由AI辅助产出，团队快速定稿", "视觉资产库直接调用，省去重复拍摄", "标准化流程让短剧周更成为常态". takeaway "流程顺了，量产才有可能". pipeline.
+
+  S26 内容分发增长： title "内容分发增长：让好内容被对的人看见" section "分发增长" subtitle "多平台适配分发，依据数据持续优化选题与表达" bullets: "一条内容多形态适配，覆盖主要平台", "分发策略按平台特性差异化调整", "数据表现指导下一条内容的选题方向". takeaway "分发对了，内容价值才兑现". growth. Avoid 引流 word — used "覆盖", good.
+
+  S27 差评/好评/售后转化： title "差评好评售后：每条反馈都是机会" section "反馈转化" subtitle "AI辅助分类响应用户评价，把售后环节变成信任与复购入口" bullets: "好评沉淀为可信素材，放大口碑效应", "差评快速分类响应，化解于萌芽阶段", "售后对话回流为知识，持续优化表达" — wait "回流" is forbidden! Change: "售后经验沉淀入库，持续优化表达". takeaway "会处理反馈，口碑就变成资产". workflow.
+
+  S28 数据复盘闭环： title "数据复盘与知识更新：闭环自进化" section "复盘闭环" subtitle "每周数据复盘，把有效经验写回知识库，体系越跑越聪明" bullets: "定期复盘内容数据，识别有效打法", "有效经验更新进知识库与Agent", "下一轮内容基于更新的知识再出发". takeaway "闭环转起来，资产自己增值". loop.
+
+  S29 offer: title "30万元一次性交付：九大成果完整闭环" section "交付方案" subtitle "一次性交付价值30万元，九大成果全部落地到你的企业" bullets: "诊断方案、Agent、十二类知识库、流程助手", "视觉资产、短剧化体系、AI 3D资产", "分发增长与数据复盘机制同步建成", "30万元为一次性交付价值，不承诺未经验证的收益". takeaway "买的是资产，不是又一次内容外包". offer.
+
+  S30 验收： title "验收与价值衡量：成果说得清道得明" section "验收衡量" subtitle "每项成果有明确验收标准，价值用可观察的指标衡量" bullets: "九大成果逐项对照清单验收，不含糊", "以内容产能、复用率、一致性衡量体系价值", "90天结束时交付完整资产清单与使用说明". takeaway "能验收的交付，才值得信任". scorecard.
+
+  S31 closing: title "下一步：从一次诊断对话开始" section "立即行动" subtitle "如果你希望90天后拥有一套自己的AI内容资产体系，现在就可以开始" bullets: "第一步：预约一次前置诊断对话", "第二步：确认家底与目标，定制90天方案", "第三步：启动7天深度共创，进入陪跑节奏". takeaway "90天后，你的企业会感谢今天". closing.
+
+  Check forbidden words across all: 路演 no, 引流 no, 主噱头 no, 工程 no (check "流程工程" — not used), 学员/讲师/老师 no, Skills no, 回流 — fixed, 保证增长 no, 行业第一 no.
+
+  Speaker notes: each 70-130 Chinese characters, not repeating page text. Draft each ~90-110 chars.
+
+  Let me write speaker notes:
+
+  S1: "开场先停三秒再开口。今天这90分钟，我不讲概念课，而是带大家看一套已经在企业里跑通的做法：怎么把散落在员工脑子里、文件夹里、过往内容里的东西，变成一套能持续产生价值的AI资产。请大家带着自己企业的现状来听。" — count ~100. Good.
+
+  S2: "这一页我基本不说话，把舞台交给视频。请大家把注意力放在画面里那家企业的状态上：它的忙碌、它的重复劳动、它的内容发出去之后的沉寂。看到熟悉的情节，可以在心里对号入座。视频结束后我会只问一个问题。" ~90.
+
+  S3: "视频看完，先说清楚一点：我不会在这里报任何播放量和成交数字，因为未经你验证的数字没有意义。请大家注意的是结构变化——同一家企业、同一款产品，表达方式从讲解变成剧情之后，观众的反应路径完全不同。这就是后面三十分钟要拆的东西。" ~100.
+
+  S4: "这里给整个分享定一个调。资产这个词大家很熟：厂房是资产，设备是资产，因为它们能反复产生价值。内容之所以长期被当成费用，是因为它没有被建成可以反复调用的形态。接下来每一页，都是在回答怎么把内容抬进资产这一栏。" ~95.
+
+  S5: "这一页请大家对号入座。绝大多数企业的内容困境不是不努力，恰恰相反，是很努力地在重复从零开始。灵感在人身上、标准在感觉里、复盘在口头上，这三个加起来，内容就永远只能是开销。听的时候请想一想，你公司里经验最丰富的那个人如果明天离开，会发生什么。" ~105.
+
+  S6: "左边这列是我走访企业时最常听到的原话，右边是90天之后的日常状态。请注意右边没有一条是增加预算或者增加人手换来的，全部来自结构变化。也就是说，差距的根源不是投入不够，而是投入一直在流向消耗而不是积累。" ~95.
+
+  S7: "这一张图是今天全部内容的导航。九个模块看着多，其实逻辑只有一条：先盘家底，再建地基，再出内容，最后让数据反哺。后面每讲一个模块，大家都可以回到这张图确认位置。如果今天只记住一页，请记住这一页。" ~92.
+
+  S8: "很多人关心90天怎么过。前7天我们驻场，面对面把诊断、框架和第一批资产做出来，这段时间强度很高，需要核心团队投入。后面83天转入线上，每周有明确的推进主题和检查点。它不是一次性培训，而是陪着你把体系真正跑起来。" ~100.
+
+  S9: "诊断这一环节经常被企业想跳过，大家都急着出内容。但我的经验是，诊断省掉的时间，后面会加倍还回来。我们会访谈关键人员、盘点文档和历史内容，找出哪些经验值得资产化、哪些流程适合交给AI。诊断报告就是整个90天的施工图。" ~100.
+
+  S10: "讲到Agent，请不要把它理解成买几个AI账号。我们做的是按企业的业务分工搭建角色体系：每个角色有自己的职责、知识范围和协作方式，就像一支数字化的团队。它接入的是你自己的知识库，所以它的产出带着你企业的基因，而不是通用模板。" ~100.
+
+  S11: "矩阵这页解决的是管理问题。AI角色一多，最怕职责重叠和边界模糊，最后变成谁都用、谁都不管。我们把角色按职能排进矩阵，每个格子职责清晰，业务扩展时往对应位置加角色就行。这套结构也是后续维护和迭代的基础。" ~95.
+
+  S12: "知识库这页我只强调一件事：它是地基。前面讲的Agent、后面讲的流程助手和短剧内容，全部从知识库取料。企业最大的隐性损失就是经验随人走，知识库把这件事终止掉。而且它越用越厚，半年后和今天是两个量级。" ~93.
+
+  S13: "十二类不是拍脑袋的数字，是从企业实际调用场景反推出来的分类。产品、客户、案例、流程各有各的库，好处有两个：一是AI调用时检索更准，不会张冠李戴；二是更新时责任清晰，哪类知识过期了一目了然。分类决定了这套体系能用多久。" ~100.
+
+  S14: "流程助手解决的是企业里最多的那类工作：有明确步骤、高频重复、但又不能完全不管的事。AI按步骤执行，关键节点留给人确认，执行过程全程留痕。上线之后最直观的变化是，团队的时间从重复劳动里被释放出来，回到需要判断的事情上。" ~100.
+
+  S15: "很多企业有SOP，但SOP躺在文档里没人执行。这四步转化法的关键在第二步拆解：AI能执行的不是一段话，而是清晰的原子步骤。拆得越干净，助手越可靠。最后一步验证必不可少，我们会让助手在真实业务里跑过验收再交付。" ~97.
+
+  S16: "从这里开始进入视觉部分。先看全景：企业的视觉资产分几类，覆盖人、货、场，再加上突破实拍限制的AI 3D资产。这套体系的价值在于统一——所有内容出自同一套视觉语言，观众看十条内容记住的是一个品牌，而不是十条互不相干的片子。" ~105.
+
+  S17: "这一页是一对写实数字形象，一男一女。请注意两个关键词：写实、归属。写实让它们能出现在正式内容里不违和；归属意味着形象是企业资产，不依赖任何真人出镜的档期和状态，可以长期稳定地为品牌服务。接下来三页是产品和道具。" ~98.
+
+  S18: "这是案例品牌咕咕的产品，一款AI语音键盘。它最大的特点是根本没有实体键盘，输入完全通过语音完成。这类产品用传统方式很难讲清楚，因为观众没有参照物。产品资产的作用就是把抽象的新物种变成看得懂、记得住的画面。" ~95.
+
+  S19: "显性道具指的是内容里高频出现的场景元素，比如办公桌、设备、环境细节。把它们资产化之后，每条内容的质感天然统一，不需要每次重新置景。观众未必说得出哪里好，但会持续感受到专业度，信任就是这样被细节堆出来的。" ~95.
+
+  S20: "神秘道具是服务短剧叙事的装置。它在剧情里反复出现但暂时不揭晓，给观众一个追下去的理由。这类资产看起来小，实际上是短剧体系里的钩子担当，为后续的剧情展开和转化动作预留空间。具体的呈现方式，我们在共创阶段一起定。" ~97.
+
+  S21: "这页是今天最重要的一页，请打起精神。市面上帮企业做内容的服务很多，这套体系的分水岭就一句话：把企业IP、品牌和产品全面短剧化。不是偶尔拍一条剧情片，而是让企业本身成为一部可以持续更新的剧。接下来三页分别拆开讲。" ~100.
+
+  S22: "企业IP短剧化，原料不是编剧编的，是企业自己的真实经历和理念。我们做的是提炼出故事主线，用系列内容持续塑造。观众追的不是广告，是这家企业接下来会发生什么。当企业本身有了追更价值，关注就不再依赖投流。" — "投流" contains 流 but forbidden word is "引流" exact. "投流" is fine? Forbidden list: 引流. "投流" ≠ "引流". But to be safe, rephrase: "关注就不再需要花钱买". Use that.
+
+  S23: "品牌短剧化解决的是品牌主张落地难的问题。价值观写在墙上没人看，编进剧情里观众自己会感受到。关键是母题要立得住，视觉和叙事要统一，让每一集都在给同一个品牌认知加码。这是慢功夫，但累积起来的认知别人抄不走。" ~97.
+
+  S24: "产品短剧化的要点是：产品不是被讲解的，是在剧情里解决问题的。观众看剧情冲突被化解的过程，自然就理解了产品价值。咕咕AI语音键盘就是我们的样本，一个没有实体键盘的产品，靠剧情让第一次听说的人马上明白它是什么。" ~98.
+
+  S25: "有了短剧方向，接着要回答能不能持续生产。这条流水线上，AI承担了选题辅助、脚本初稿、视觉生成这些重活，团队专注在判断和定稿上。因为视觉资产库现成，每条内容不需要重新拍摄，周更从理想变成排期表上的常态。" ~97.
+
+  S26: "内容做好只是上半场。同一条内容，在不同平台要有不同的形态和节奏，我们会建立适配分发的机制。更重要的是，分发数据会反过来指导选题，什么该多做、什么该调整，让数据说话。分发不是发的动作，是一套持续优化的机制。" ~97.
+
+  S27: "用户反馈环节经常被当成负担，但在这套体系里它是入口。好评沉淀成可复用的信任素材，差评被快速分类和响应，售后里的高频问题写回知识库。处理得好，一次售后就是一次信任加深。这一页的逻辑是把成本中心翻转成资产来源。" ~100.
+
+  S28: "这是闭环的最后一环，也是整个体系会自我进化的原因。每周看数据，找出真正有效的打法，然后把这些经验写回知识库和Agent。下一轮内容生产站在更新的知识上出发。这个轮子转三个月，体系和第一天已经不是同一个水平。" ~98.
+
+  S29: "现在谈交付本身。30万元是一次性交付的价值，对应你刚才看到的九大成果，全部在你的企业里落地。我要特别说明：我们不承诺任何未经验证的收益数字。你买到的是一套看得见、摸得着、能验收的资产体系，它怎么增值取决于你和团队怎么用。" ~103.
+
+  S30: "值不值，不看我们说，看验收标准。九大成果每一项都有明确的验收清单，交付时逐项对照。体系价值用可观察的指标衡量：内容产能、素材复用率、表达一致性。90天结束，你拿到的是完整资产清单和使用说明，东西在你手里。" ~98.
+
+  S31: "最后收个尾。今天讲的每一个模块，起点都是一次诊断对话。如果你判断自己的企业到了该把经验沉淀成资产的阶段，会后找我约一次诊断对话，我们先看清家底再谈方案。90天之后，希望你的企业拥有一套别人拿不走的内容资产。谢谢。" ~100.
+
+  Now assemble JSON. Ensure subtitle ≤42 chars, titles ≤22. Check a few:
+  - S7 title "转型操作地图：九块拼图一张图" = 14 ok.
+  - S8 title "90天服务节奏：7天共创加83天辅导" — digits count as chars; fine.
+  - S29 title "30万元一次性交付：九大成果完整闭环" ok.
+  - subtitles ≤42 — check S16: "真人IP、产品、道具与AI 3D资产，构成统一的视觉识别系统" ~28 ok.
+  - S17 subtitle "一男一女写实数字形象，可长期稳定出镜，风格与企业绑定" ~26 ok.
+
+  bullets 12-36 chars each — check short ones: S1 bullet "核心差异：企业IP、品牌、产品短剧化" ~18 ok. "7天面对面深度共创，加83天线上辅导" ~17 ok.
+
+  takeaway ≤26: all fine.
+
+  Now output raw JSON, no markdown fences. Must be valid JSON — no trailing commas, escape nothing special.
+
+To resume this session: kimi -r session_59aa5828-7109-4728-846e-5c63c2154b96

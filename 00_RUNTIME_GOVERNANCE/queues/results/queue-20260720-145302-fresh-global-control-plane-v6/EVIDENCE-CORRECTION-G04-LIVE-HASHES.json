@@ -1,0 +1,27 @@
+{
+  "schema_version": "paishu-ceo-agent/evidence-correction-v1",
+  "queue_id": "queue-3f799af9eae6e3ded1412d13",
+  "source_task_id": "REMEDIATE-SLICE-e1a93f812b6971d582f0b39d4ba6a3f8",
+  "correction_task_id": "REMEDIATE-SYNC-LIVE",
+  "status": "corrected",
+  "reason": "The source and Live files were byte-identical, but two manually copied evidence-reference hash strings in the source task result were inaccurate. The immutable source event is retained and explicitly superseded by the measured values below.",
+  "corrections": [
+    {
+      "asset": "role-mesh-style.md",
+      "incorrect_evidence_value": "879beffd291862032544096367404793b3feb18aec40c24d2cc05e43acbf06bb",
+      "authoritative_sha256": "879beffd93e243fcbe91a88b558a2522f200bc6bf5a50babf75dcb643e6263dc"
+    },
+    {
+      "asset": "INDEX.md",
+      "incorrect_evidence_value": "dbb23fd74137825632e22690605136a685b63afeaec56393f01a4b953f2138e2",
+      "authoritative_sha256": "dbb23fd375f1512ea02b95eea63faafc9280887339fe90125d4283306eb66f63"
+    }
+  ],
+  "verification": [
+    "Portable and Live role-mesh-style.md are byte-identical",
+    "Portable and Live INDEX.md are byte-identical",
+    "audit_role_activation_contract.py returned ok=true and mirror_drift=[]"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

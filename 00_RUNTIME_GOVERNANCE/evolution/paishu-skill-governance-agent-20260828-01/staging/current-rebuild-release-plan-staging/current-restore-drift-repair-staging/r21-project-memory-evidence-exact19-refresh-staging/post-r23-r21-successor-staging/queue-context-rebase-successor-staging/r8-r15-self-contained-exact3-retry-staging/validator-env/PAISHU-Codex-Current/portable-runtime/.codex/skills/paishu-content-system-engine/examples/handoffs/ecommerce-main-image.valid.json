@@ -1,0 +1,46 @@
+{
+  "schema_version": "paishu-content-to-image-handoff/v1",
+  "handoff_id": "handoff-ecommerce-a2-001",
+  "source_system": "PAISHU Content System",
+  "source_brief_schema": "paishu-content-visual-brief/v1",
+  "target_system": "GPT-Image-2 Skill System",
+  "target_registry": "image-generation-registry/v1",
+  "selected_image_vertical": {
+    "owner_skill": "gpt-image-2-ecommerce-visual-studio",
+    "demand_class": "ecommerce-main-image"
+  },
+  "target_job_contract": "paishu-image-job/v1",
+  "target_result_contract": "paishu-image-result/v1",
+  "visual_brief": {
+    "schema_version": "paishu-content-visual-brief/v1",
+    "brief_id": "brief-ecommerce-a2-001",
+    "content_owner": {"owner_skill": "ecommerce-content-factory", "single_final_owner": true},
+    "artifact_context": {"artifact_type": "listing-copy", "channel": "marketplace", "format": "main-image"},
+    "audience": {"who": "shopping comparison users", "situation": "judging the product in search results", "desired_action": "open the product detail page"},
+    "message_lock": {
+      "core_proposition": "The product image should clarify the main use scene and visible differentiator.",
+      "source_boundaries": ["Use only provided product facts.", "Do not invent certification."],
+      "forbidden_claims": ["best-selling", "medical effect"]
+    },
+    "visual_goal": {
+      "demand_class": "ecommerce-main-image",
+      "scene": "product main image with clear use context",
+      "style_constraints": ["marketplace-safe", "product-forward"],
+      "must_show": ["product", "use scene"],
+      "must_avoid": ["fake badges", "unsupported claims"]
+    },
+    "copy_lock": {"exact_text_required": false, "text_items": []},
+    "layout_requirements": {"aspect_ratio": "1:1", "safe_areas": ["center product"], "output_count": 1},
+    "rights_and_compliance": {"rights_status": "user-provided-product-reference", "regulated_review_required": false, "privacy_notes": []},
+    "qa_requirements": {"content_consistency": ["product facts only"], "glyph_qa_required": false, "domain_qa": "ecommerce-visual-v1"}
+  },
+  "boundary": {
+    "content_system_direct_image_invocation": false,
+    "gpt_image_2_engine_internal_change": false,
+    "external_still_image_model_allowed": false,
+    "code_rendered_fallback_allowed": false,
+    "model_receives_content_system_reasoning": false,
+    "model_receives_only_vertical_generation_instruction": true,
+    "single_final_content_owner": true
+  }
+}

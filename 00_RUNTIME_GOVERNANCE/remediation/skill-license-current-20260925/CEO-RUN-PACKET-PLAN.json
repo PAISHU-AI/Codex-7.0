@@ -1,0 +1,268 @@
+{
+  "schema_version": "paishu-ceo-agent/run-v2",
+  "agent_name": "paishu-ceo-agent",
+  "run_id": "run-20260925-skill-license-current",
+  "mode": "REMEDIATE",
+  "phase": "PLAN",
+  "phase_history": [
+    "EVIDENCE_ONLY",
+    "PLAN"
+  ],
+  "status": "partial",
+  "active_route": "PAISHU Source Route",
+  "read_only_default": true,
+  "background_execution": false,
+  "runtime_mutation_performed": false,
+  "trigger": {
+    "route_contract": "CEO_SCOPE_V1",
+    "source": "host-semantic-gate",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE",
+    "auto_triggered": true
+  },
+  "authority_map": {},
+  "authorization": {
+    "action_class": "A2",
+    "approved": false,
+    "plan_digest": "",
+    "pre_hash": "",
+    "target_realpaths": [],
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "task_queue": {
+    "schema_version": "paishu-ceo-agent/control-plane-queue-summary-v1",
+    "queue_id": "queue-5934290c3a7fd81bb7cf1a8a",
+    "run_id": "run-20260925-skill-license-current",
+    "target_mode": "REMEDIATE",
+    "stage_order": [
+      "STATUS",
+      "AUDIT",
+      "REMEDIATE",
+      "VERIFY",
+      "CLOSEOUT"
+    ],
+    "stage_history": [
+      "STATUS",
+      "AUDIT",
+      "REMEDIATE"
+    ],
+    "current_stage": "REMEDIATE",
+    "state": "RUNNING",
+    "revision": 90,
+    "catalog_path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+    "catalog_hash": "sha256:fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+    "queue_state_hash": "sha256:f70134480a0765435805fe5e24ae5286309b1faa70b2a4784ccf80372464914b",
+    "phase_slices_digest": null,
+    "status_counts": {
+      "BLOCKED": 0,
+      "CANCELLED": 0,
+      "FAILED": 0,
+      "MANUAL_CHECK": 32,
+      "PENDING": 45,
+      "READY": 1,
+      "RUNNING": 0,
+      "SKIPPED": 0,
+      "SUCCEEDED": 14,
+      "WAITING_APPROVAL": 0
+    },
+    "next_tasks": [
+      "REMEDIATE-INGEST-FINDINGS"
+    ],
+    "audit_lineage": {
+      "audit_id": "audit-20260925-163800",
+      "artifact_hashes": {
+        "EVIDENCE-INDEX.jsonl": "sha256:f5adb6549426db35923563ddba5087284fded672b99849351f607ec5cdb49ca2",
+        "FINDINGS.jsonl": "sha256:9a31fbb901d5f43ff4975ee1c300d40ae43348403db0e2a9ef4f322c80af37d9",
+        "G01-G15-STATUS.json": "sha256:cf76dbdc42ef2a711d55da64e1ee3d3ecc0fc1850848efe3d53e25053e3259fc",
+        "GLOBAL-AUDIT-REPORT.md": "sha256:e8a47fce3ea4efb30ac1ee9adfe6e164736db87f7d8b8bd8a2be852c29f5ae35",
+        "INVENTORY-PARITY.json": "sha256:2f4849ca7593b02e92dbfa29dd0c6d2c45373e342b6de1e092560c3698d1b7b9",
+        "REMEDIATION-PLAN.md": "sha256:8a0b227c661ded7cfa80a23273b0c595550d461f917f93a8dcb11b5c1105c423",
+        "VALIDATION-SUMMARY.md": "sha256:33225ee79a5777054b555667d33da6f0316c7a73b153b516045662fa0dbb5888"
+      },
+      "artifact_set_hash": "sha256:9251a7dbf2fcb9d703155add18847f706a9bb15b19043f5888bea75124f30fcc",
+      "catalog_hash": "sha256:fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+      "finding_ids": [
+        "G01-LIVE-RUNTIME-PARITY-DRIFT",
+        "G08-DURABLE-MEMORY-PARITY",
+        "G15-CURRENT-PACKAGE-FRESHNESS"
+      ],
+      "finding_snapshot_hash": "sha256:9a31fbb901d5f43ff4975ee1c300d40ae43348403db0e2a9ef4f322c80af37d9",
+      "origin": "validated-source"
+    },
+    "finding_authorizations": [
+      {
+        "finding_id": "G01-LIVE-RUNTIME-PARITY-DRIFT",
+        "action_class": "approval_required",
+        "decision": "pending"
+      },
+      {
+        "finding_id": "G08-DURABLE-MEMORY-PARITY",
+        "action_class": "approval_required",
+        "decision": "pending"
+      },
+      {
+        "finding_id": "G15-CURRENT-PACKAGE-FRESHNESS",
+        "action_class": "approval_required",
+        "decision": "pending"
+      }
+    ],
+    "post_remediation_gates": {}
+  },
+  "domain_matrix": {
+    "G01": {
+      "status": "manual_check",
+      "evidence": "Current paths resolve and code surfaces match, but the complete Portable/Live runtime audit remains non-green from memory drift; target state is manual check.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G02": {
+      "status": "manual_check",
+      "evidence": "The active V7 prompt/version check passes; the complete runtime source audit remains non-green, so system prompt deliverability remains a manual check.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G03": {
+      "status": "manual_check",
+      "evidence": "Project AGENTS and governed rules were inspected; current project-rule collector returned a manual check and no rule migration is authorized.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G04": {
+      "status": "pass",
+      "evidence": "Current role and display routing collector succeeded; no route or role changes are in this package-only scope."
+    },
+    "G05": {
+      "status": "manual_check",
+      "evidence": "Skill frontmatter, execution tiers, and source review passed, but complete discovery and package lifecycle acceptance for all 354 Skills is not fully established.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G06": {
+      "status": "manual_check",
+      "evidence": "Role routing passed; Skill route audit and Agent integrity returned manual checks, so full routing acceptance remains pending.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G07": {
+      "status": "manual_check",
+      "evidence": "Current preference source exists, but the memory-system collector returned manual check; preference parity and privacy remain unresolved.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G08": {
+      "status": "manual_check",
+      "evidence": "Portable and Live durable memory have 50 path differences in the current raw audit; Host memory is observe-only and no memory mutation is authorized.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G09": {
+      "status": "manual_check",
+      "evidence": "Project memory collector returned manual check; no cross-project or global memory promotion is authorized.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G10": {
+      "status": "manual_check",
+      "evidence": "Knowledge collector passed, but its relation to the unresolved memory evidence remains manual check for complete governance.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G11": {
+      "status": "manual_check",
+      "evidence": "Capability matrix passed; provider, Plugin, MCP and App visibility, authentication and end-to-end execution remain partly unverified.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G12": {
+      "status": "manual_check",
+      "evidence": "Script inventory and capability matrix have bounded evidence, but all automation write effects and optional dependencies remain manual check.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G13": {
+      "status": "manual_check",
+      "evidence": "The independent privacy boundary was run and returned manual check; source memory differences and historical name hits are review candidates, with no raw secret conclusion.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G14": {
+      "status": "manual_check",
+      "evidence": "Restore dry-run returned manual check against current source; restore readiness for the rebuilt Current remains unproven.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    "G15": {
+      "status": "manual_check",
+      "evidence": "Old Current ZIP is stale, while the 354-Skill internal-only selector is valid. The current Queue v4 settlement admits only the stale public v1 selector, so exact-six build and release are blocked pending separate Agent evolution.",
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    }
+  },
+  "findings": [
+    {
+      "id": "G01-LIVE-RUNTIME-PARITY-DRIFT",
+      "domain": "G01",
+      "severity": "medium",
+      "status": "open",
+      "scope": "global-runtime",
+      "evidence": [
+        "EV-G01-01"
+      ],
+      "risk": "Live runtime parity drift requires a Portable-first exact overlay.",
+      "root_cause": "Current queue-bound audit evidence reports unresolved drift.",
+      "recommended_fix": "Re-audit and bind only the observed Portable/Live parity targets.",
+      "action_class": "approval_required",
+      "owner": "ceo-runtime-asset-governance",
+      "verification": "Portable/Live parity validator passes for every bound target."
+    },
+    {
+      "id": "G08-DURABLE-MEMORY-PARITY",
+      "domain": "G08",
+      "severity": "medium",
+      "status": "open",
+      "scope": "global-runtime",
+      "evidence": [
+        "EV-G08-08"
+      ],
+      "risk": "Durable-memory differences require privacy-scanned Portable promotion and mirror.",
+      "root_cause": "Current queue-bound audit evidence reports unresolved drift.",
+      "recommended_fix": "Bind reviewed memory paths, promote only approved Live-only candidates, then mirror Portable to Live.",
+      "action_class": "approval_required",
+      "owner": "ceo-runtime-asset-governance",
+      "verification": "Privacy scan, candidate provenance, and exact Portable/Live memory parity pass."
+    },
+    {
+      "id": "G15-CURRENT-PACKAGE-FRESHNESS",
+      "domain": "G15",
+      "severity": "medium",
+      "status": "open",
+      "scope": "package",
+      "evidence": [
+        "EV-G15-15"
+      ],
+      "risk": "Current package is stale relative to canonical Portable runtime.",
+      "root_cause": "Current queue-bound audit evidence reports unresolved drift.",
+      "recommended_fix": "After parity and fresh discovery, bind and rebuild only the Current package targets.",
+      "action_class": "approval_required",
+      "owner": "ceo-runtime-asset-governance",
+      "verification": "Rebuilt Current passes checksum, restore, freshness, and final release validation."
+    }
+  ],
+  "capsule": {},
+  "skill_candidates": [],
+  "evolution": {},
+  "governance_master": {},
+  "repetition": {},
+  "validation_results": [
+    {
+      "status": "pass",
+      "evidence": "queue-revision-90; strict seven-artifact validator passed"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260925-163800",
+      "exists": true,
+      "sha256": "sha256:9251a7dbf2fcb9d703155add18847f706a9bb15b19043f5888bea75124f30fcc"
+    }
+  ],
+  "residual_risks": [
+    {
+      "severity": "blocker",
+      "status": "open",
+      "summary": "Current v3 internal rights selector is incompatible with frozen Queue v4/v5 and downstream restore/release checks."
+    },
+    {
+      "severity": "high",
+      "status": "open",
+      "summary": "Portable and Live memories differ by 50 paths; no Host Memory mutation authorized."
+    }
+  ]
+}

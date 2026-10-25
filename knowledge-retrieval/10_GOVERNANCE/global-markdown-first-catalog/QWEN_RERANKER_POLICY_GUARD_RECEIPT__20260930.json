@@ -1,0 +1,44 @@
+{
+  "status": "deployed_verified",
+  "plan_sha256": "sha256:c38f29fbd3ccb746e2f19f4b65af637298ab7620ccc8293819db086fff941b23",
+  "authorization_basis": "Same user-authorized Qwen3 reranker and exact existing local knowledge service; Owner review found a required-policy-field typed fallback defect. This patch validates configuration before Provider use, does not change valid-policy behavior or data permission.",
+  "backup_path": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/qwen-reranker-policy-guard-preimage-20260930.zip",
+  "backup_sha256": "sha256:3f29b524051ce0a85719da930e9df1186e7dd3e394b517a28af8f131bf7c65fc",
+  "changes": [
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/reranking.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/app/app/paishu_kb/reranking.py",
+      "before_sha256": "sha256:98233cdb3a22898077f290f2d4280372efc7a90a62a286f13b4d2ef657994d8b",
+      "after_sha256": "sha256:0a20344c252cdc6c1795acf8898630f602146fd9b258dca2fc18d92f675078c3"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /services/paishu-vector-knowledge-service/app/paishu_kb/reranking.py",
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/venv/lib/python3.12/site-packages/paishu_kb/reranking.py",
+      "before_sha256": "sha256:98233cdb3a22898077f290f2d4280372efc7a90a62a286f13b4d2ef657994d8b",
+      "after_sha256": "sha256:0a20344c252cdc6c1795acf8898630f602146fd9b258dca2fc18d92f675078c3"
+    }
+  ],
+  "restart_exit_code": 0,
+  "completed_at": "2026-09-30T12:09:26.654920+08:00",
+  "health": {
+    "status": "ok",
+    "reranking": {
+      "configured": true,
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "confidential_external_processing": false
+    },
+    "service": "paishu-vector-knowledge-service",
+    "default_collection": "paishu-global-v4-siliconflow-qwen3-text06b",
+    "embedding_provider": "siliconflow",
+    "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+    "embedding_dimensions": 768,
+    "storage": {
+      "collection_count": 1,
+      "document_count": 80,
+      "disabled_document_count": 1323,
+      "chunk_count": 25188
+    }
+  },
+  "provider_calls_for_guard_acceptance": 0,
+  "knowledge_read_audit_writes": 0
+}

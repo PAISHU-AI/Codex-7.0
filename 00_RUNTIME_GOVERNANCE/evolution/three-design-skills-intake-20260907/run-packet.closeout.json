@@ -1,0 +1,59 @@
+{
+  "schema_version": "paishu-ceo-agent/run-v2",
+  "agent_name": "paishu-ceo-agent",
+  "run_id": "three-design-intake-20260907",
+  "mode": "SKILL_FACTORY",
+  "phase": "CLOSEOUT",
+  "phase_history": ["EVIDENCE_ONLY", "PLAN", "VERIFY", "CLOSEOUT"],
+  "status": "blocked",
+  "active_route": "PAISHU Source Route",
+  "read_only_default": true,
+  "background_execution": false,
+  "runtime_mutation_performed": false,
+  "authority_map": {
+    "transaction_local_staging": "complete",
+    "canonical_portable": "not-authorized-and-cqo-blocked",
+    "live_runtime": "out-of-scope",
+    "current_package": "out-of-scope",
+    "provider": "out-of-scope"
+  },
+  "trigger": {
+    "route_contract": "CEO_SCOPE_V1",
+    "source": "host-semantic-gate",
+    "match_reason": "repeated_work_skill_lifecycle_requires_ceo",
+    "scope": "SKILL_EVOLUTION",
+    "auto_triggered": true
+  },
+  "authorization": {
+    "action_class": "A1",
+    "approved": false,
+    "target_realpaths": [],
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "domain_matrix": {},
+  "findings": [],
+  "capsule": {},
+  "skill_candidates": [],
+  "validation_results": [
+    {"status": "pass", "evidence": "three source hashes and three direct requests validated"},
+    {"status": "pass", "evidence": "quick_validate 3/3; Agent folder validation 3/3; focused tests 15/15; lifecycle 0 blocking and 0 warning"},
+    {"status": "fail", "evidence": "fresh independent CQO rejected plan freeze for overlap, functional handoff, and final-tree shadow evidence gaps"}
+  ],
+  "outputs": [
+    {"path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/three-design-skills-intake-20260907/VALIDATION-RECEIPT.json", "exists": true, "sha256": "sha256:3cfc65198327f1fd2f8e8fb2925742e9fc9af1ed36cd71ce10c0de6bdeb49621"}
+  ],
+  "residual_risks": [
+    {"severity": "blocker", "status": "open", "risk": "independent CQO did not approve a Portable plan freeze"},
+    {"severity": "high", "status": "open", "risk": "final-tree-bound shadow evaluation is missing"}
+  ],
+  "repetition": {
+    "substantive_run": true,
+    "fingerprint_redacted": true,
+    "sensitive_data_included": false,
+    "record_status": "unavailable",
+    "database": "$CODEX_HOME/agent-state/paishu-ceo-agent/repetition.sqlite3",
+    "candidate_query_performed": true,
+    "reason": "global repetition-state mutation was outside the authorized target set; read-only candidate query returned zero automatic candidates"
+  }
+}

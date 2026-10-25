@@ -1,0 +1,62 @@
+{
+  "schema_version": "paishu-skill-health/implicit-successor-target-bindings-v1",
+  "mutation_authority": false,
+  "rehash_rule": "Every slice must re-hash after all dependencies and before its own approval. Dynamic manifest and Current post-hashes are not pre-approved.",
+  "slices": [
+    {
+      "id": "S0-CEO-PORTABLE",
+      "action_class": "A1",
+      "targets": [
+        {"path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/portable-skill-tree-promotion.md", "pre_hash": "sha256:edd94191aa350a2ba3a59287eca15447f68fe767168490d452db6fd9a831903d", "expected_post_hash": "sha256:d3c8d49a6ebd7250c457ef7ae60b459a5ae825f9df05dc680d7636376b7301ac"},
+        {"path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/promote_portable_skill_tree.py", "pre_hash": "sha256:0c3c77a0fec7e962aba95a06a0d41b0c9862c474c7f7249b3edfec03b5700fca", "expected_post_hash": "sha256:668df6fa2321567c8041fe40cfbb4f536771fc2025dcbbe3dd36e92ce3918d0c"},
+        {"path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/skill_factory.py", "pre_hash": "sha256:d17ce1607bb07bff9617ffb5758de1c0d5f4f4db77e15d34cd2914d36dc3bdb4", "expected_post_hash": "sha256:173a4192e62d166e7977652e8d460053dbc8aba288d1919e3c1b1a0755ccd3b4"},
+        {"path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_promote_portable_skill_tree.py", "pre_hash": "sha256:25cec26bb17ec785fb114a77d94d2f2a735c2283ff24a3bb0f5d4648361ad4be", "expected_post_hash": "sha256:cf3f8d7ed718667efcea6f92e2aca6875cd9cf62d4fefc0a083c4817353bde09"},
+        {"path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_skill_factory.py", "pre_hash": "sha256:248e90059b13a1b3b2354efe998199ba5f1ad64e6ad1b3d5bc59a9050a3c326c", "expected_post_hash": "sha256:4f5c9bd7bae09475687ee49c5737024a0ec2f1bfdef463b2fc61bce32ace190a"}
+      ]
+    },
+    {
+      "id": "S0B-CEO-GATE-SUCCESSOR",
+      "action_class": "A1",
+      "state": "new-independent-evolution-required",
+      "exact_target": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/skill_factory.py",
+      "pre_hash_after_S0": "sha256:173a4192e62d166e7977652e8d460053dbc8aba288d1919e3c1b1a0755ccd3b4",
+      "expected_post_hash": "must-be-frozen-by-new-eval-before-approval",
+      "purpose": "make candidate-gate validation phase-aware without weakening automatic 3/2 or later Live/fresh gates"
+    },
+    {
+      "id": "S2-PORTABLE-SKILL",
+      "action_class": "A1",
+      "dependencies": ["S0", "S0B"],
+      "targets": [
+        {"path": "portable-runtime/.codex/skills/skill-runtime-health-workbench", "pre_hash": "absent", "expected_post_tree_digest": "sha256:ca1d89cb3ba68a4346737652346af61beeb4d9eb599f74d7a915342e3594f1e6", "expected_openai_yaml_hash": "sha256:94994fc724f2d36a650db352df2421a7f9cc5b0d76db343b62802faeb7baae92"},
+        {"path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md", "pre_hash": "sha256:7c36d6970564ea80e0a5e8724fd2bf81145d4efbf195e91a4ecf43b6cba49f29", "expected_post_hash": "sha256:b2c49e82efbf6f9a56e46b665916250a3942612541190e73ba6069e19b0f9edf"}
+      ],
+      "manifest_outputs": "exact paths remain those in the prior 34-target plan; post-hashes must be generated in a frozen sandbox and rebound before claim"
+    },
+    {
+      "id": "S3-LIVE",
+      "action_class": "A2",
+      "dependencies": ["S2 portable validation pass"],
+      "targets": [
+        {"group": "CEO-five-targets", "pre_hashes": "current Live hashes equal S0 pre-hashes", "expected_post_hashes": "equal approved Portable S0/S0B post-state after rehash"},
+        {"path": "/Users/hinchamtsang/.codex/skills/skill-runtime-health-workbench", "pre_hash": "absent", "expected_post_tree_digest": "sha256:ca1d89cb3ba68a4346737652346af61beeb4d9eb599f74d7a915342e3594f1e6"},
+        {"path": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md", "pre_hash": "sha256:7c36d6970564ea80e0a5e8724fd2bf81145d4efbf195e91a4ecf43b6cba49f29", "expected_post_hash": "sha256:b2c49e82efbf6f9a56e46b665916250a3942612541190e73ba6069e19b0f9edf"}
+      ],
+      "approval": "separate exact A2 after post-S2 rehash and platform permission"
+    },
+    {
+      "id": "S5-CURRENT",
+      "action_class": "A2",
+      "dependencies": ["fresh-session discovery", "implicit smoke", "memory settlement SUCCEEDED"],
+      "targets": [
+        {"path": "输出/资产包工作区/Current/PAISHU-Codex-Current.zip", "pre_hash": "sha256:05d48e18309e06553c1f5ab25a455218d1e343ae27d1fa23107a8ac79ef051bf"},
+        {"path": "输出/资产包工作区/Current/PAISHU-Codex-Current.SHA256.txt", "pre_hash": "sha256:70f0451c81b14de5ae4932c5e443a351b6ac640857530a30752c40a1469a15d8"},
+        {"path": "输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh", "pre_hash": "sha256:7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6"},
+        {"path": "输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh.SHA256.txt", "pre_hash": "sha256:413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767"},
+        {"path": "输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt", "pre_hash": "sha256:7feda192de2ca4e2e81792e08c8036983c33d97be7cc5ae1ddeb0f5fca86524e"},
+        {"path": "输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt", "pre_hash": "sha256:5143153e438b57b3cba30fd22da72c66ef01cd350c8f94f8f461a90d1b5a5870"}
+      ],
+      "expected_post_hashes": "must be derived and bound only after S4 settlement; current request does not pre-approve them"
+    }
+  ]
+}

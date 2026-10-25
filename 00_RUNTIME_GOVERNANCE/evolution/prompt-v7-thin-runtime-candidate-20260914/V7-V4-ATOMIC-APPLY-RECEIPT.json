@@ -1,0 +1,64 @@
+{
+  "schema_version": "paishu-prompt-v7/v4-atomic-apply-receipt-v1",
+  "status": "rolled_back",
+  "error_class": "validation",
+  "error_code": "POST_APPLY_VALIDATION_FAILED",
+  "detail": "validator failed:json",
+  "target_count": 16,
+  "changed_before_compensation": 16,
+  "compensation_performed": true,
+  "final_target_state": "prestate_restored",
+  "validations": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/audit_runtime_version_contract.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5ae898216de2738f13ee7ebfca57aacfb7774027cdf55280e127ebd2aa10fb71",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "{\n  \"ok\": true,\n  \"runtime_version\": \"7.0.0\",\n  \"compatibility_version\": \"6.0\",\n  \"display_version\": \"7.0\",\n  \"errors\": []\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/validate_runtime_manifest.py",
+        "--root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE "
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4070e6490d44c07f0bbc4ccd595b69a08099428b86d3583f76d8ee8480163a15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "{\n  \"schema_version\": \"paishu-runtime-manifest-validation/v7\",\n  \"ok\": true,\n  \"failures\": [],\n  \"runtime_bytes\": 3903,\n  \"fixed_bootstrap_bytes\": 12202,\n  \"hot_dependency_closure_bytes\": 35348,\n  \"registered_dependency_bytes\": 438071,\n  \"context_proxy_units\": 4027,\n  \"dead_reference_count\": 0,\n  \"duplicate_owner_count\": 0,\n  \"gate_policy_count\": 5,\n  \"runtime_lookup_contract_valid\": true,\n  \"mutation_authority\": false\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/validate_prompt_slimming_contract.py",
+        "--root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE "
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "120021467b80daed214264370032ec61d6de680f349576a25d45672bd4468ca4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": " true,\n  \"failures\": [],\n  \"prompt_checks\": [\n    {\n      \"name\": \"runtime\",\n      \"bytes\": 3903,\n      \"limit\": 8000,\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"full\",\n      \"bytes\": 2180,\n      \"limit\": 8000,\n      \"status\": \"PASS\"\n    }\n  ],\n  \"runtime_manifest_validation\": {\n    \"schema_version\": \"paishu-runtime-manifest-validation/v7\",\n    \"ok\": true,\n    \"failures\": [],\n    \"runtime_bytes\": 3903,\n    \"fixed_bootstrap_bytes\": 12202,\n    \"hot_dependency_closure_bytes\": 35348,\n    \"registered_dependency_bytes\": 438071,\n    \"context_proxy_units\": 4027,\n    \"dead_reference_count\": 0,\n    \"duplicate_owner_count\": 0,\n    \"gate_policy_count\": 5,\n    \"runtime_lookup_contract_valid\": true,\n    \"mutation_authority\": false\n  },\n  \"mutation_authority\": false,\n  \"direct_dispatch\": false\n}\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "scripts/validate_runtime_routing_controls.py",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "d655c12f4dd846148efd67ada31e704bdbc658eeb97992438dd20081c60a2201",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "and is not a second operational Primary\",\n    \"host-project-control static marker missing: routing-core: Every multi-Agent phase has Root / Host plus exactly one current operational\",\n    \"host-project-control static marker missing: routing-core: routine child-task derivation and assignment flow through\",\n    \"host-project-control static marker missing: routing-core: Child Agents may not self-assign, claim unowned work, steal or race sibling\",\n    \"host-project-control static marker missing: routing-core: Free slots may remain idle; utilization is not a routing\",\n    \"host-project-control static marker missing: routing-core: and new Primaries cannot overlap as decision owners\",\n    \"host-project-control discipline must remain after Content Design and before Executive Owner dispatch\"\n  ]\n}\n"
+    }
+  ],
+  "runtime_mutation_performed": false
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-runtime-manifest/v7",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "runtime_version",
+    "compatibility_version",
+    "display_version",
+    "active_route",
+    "runtime_root_contract",
+    "canonical_source_path",
+    "project_pointer_path",
+    "routing_gate_order",
+    "gate_policy_entrypoints",
+    "source_evidence_sha256",
+    "fixed_bootstrap_live_relative_paths",
+    "fixed_bootstrap_source_paths",
+    "rule_owners",
+    "hot_source_paths",
+    "required_source_paths",
+    "budgets",
+    "metadata",
+    "mutation_authority",
+    "direct_dispatch"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "paishu-runtime-manifest/v7"
+    },
+    "runtime_version": {
+      "const": "7.0.0"
+    },
+    "compatibility_version": {
+      "const": "6.0"
+    },
+    "display_version": {
+      "const": "7.0"
+    },
+    "active_route": {
+      "const": "PAISHU Source Route"
+    },
+    "runtime_root_contract": {
+      "type": "object"
+    },
+    "canonical_source_path": {
+      "type": "string"
+    },
+    "project_pointer_path": {
+      "type": "string"
+    },
+    "runtime_prompt_source": {
+      "type": "string"
+    },
+    "full_prompt_source": {
+      "type": "string"
+    },
+    "routing_gate_order": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "gate_policy_entrypoints": {
+      "type": "object"
+    },
+    "source_evidence_sha256": {
+      "type": "object",
+      "minProperties": 7,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "fixed_bootstrap_live_relative_paths": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "fixed_bootstrap_source_paths": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "rule_owners": {
+      "type": "object",
+      "minProperties": 25,
+      "maxProperties": 25
+    },
+    "hot_source_paths": {
+      "type": "array"
+    },
+    "required_source_paths": {
+      "type": "array"
+    },
+    "budgets": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "mutation_authority": {
+      "const": false
+    },
+    "direct_dispatch": {
+      "const": false
+    }
+  },
+  "additionalProperties": false
+}

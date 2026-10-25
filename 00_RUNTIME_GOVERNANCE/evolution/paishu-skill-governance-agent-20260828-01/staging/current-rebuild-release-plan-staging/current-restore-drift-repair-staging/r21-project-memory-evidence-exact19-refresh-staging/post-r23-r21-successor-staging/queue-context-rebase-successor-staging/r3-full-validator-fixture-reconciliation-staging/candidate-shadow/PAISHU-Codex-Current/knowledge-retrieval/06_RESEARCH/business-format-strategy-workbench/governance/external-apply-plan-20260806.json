@@ -1,0 +1,49 @@
+{
+  "schema": "paishu-ceo-agent/skill-factory-external-apply-plan-v1",
+  "parent_plan_digest": "sha256:56494dfdb0bbef2ed02fce2a83ce794e8f0764fec234e81515ea32d71b009034",
+  "authorization_statement": "安装、提升、同步、发布向量。",
+  "user_facing_action_class": "A2",
+  "exact_targets": [
+    {
+      "target": "/Users/hinchamtsang/.codex/skills/business-format-strategy-workbench",
+      "pre_hash": "absent",
+      "expected_post_tree_sha256": "sha256:7095fba2d16cdeda3ebfc285869d71c4ff7b6ce3484b4427ba6dbbda7241907a",
+      "operation": "create Live mirror from verified Canonical Portable bytes"
+    },
+    {
+      "target": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups/paishu_knowledge-20260806-001800-business-format-strategy-workbench.dump",
+      "pre_hash": "absent",
+      "expected_post_condition": "regular mode-0600 PostgreSQL custom-format dump accepted by pg_restore --list",
+      "operation": "create required pre-ingest backup without retention cleanup"
+    },
+    {
+      "target": "paishu-global-v2:87_公开证据驱动的业态战略工作台_待审核.md",
+      "pre_hash": "absent",
+      "expected_post_content_hash": "6fb74d97c495364e825f452f1500267da729face046b9dd8cf14c2e705276e33",
+      "operation": "idempotent local database upsert from exact publish root"
+    }
+  ],
+  "forbidden_operations": [
+    "delete_document",
+    "enable_document",
+    "disable_document",
+    "create_collection",
+    "delete_collection",
+    "backup_retention_cleanup",
+    "Current rebuild",
+    "external upload",
+    "provider action",
+    "repair ecommerce-operating-methodology source hash",
+    "repair paishu-business-methodology source hash"
+  ],
+  "source_bindings": {
+    "portable_tree_sha256": "sha256:7095fba2d16cdeda3ebfc285869d71c4ff7b6ce3484b4427ba6dbbda7241907a",
+    "publish_file": "knowledge-retrieval/10_GOVERNANCE/vector-publish/87_公开证据驱动的业态战略工作台_待审核.md",
+    "publish_file_sha256": "sha256:4e7f7b1ff39e1dd6e89a5a5a37173650679cdc38d94b61bdbb805bdac538888f",
+    "publish_manifest_sha256": "sha256:8fb4603fed25dfc83138e00419ff997d47f31be2181790a5575b275be578d9a6",
+    "pre_ingest_governance_evidence_digest": "sha256:e74ca2ca8bb905ccb55e7eefadf547ab8bcc9f363a4ba18ca0669721b2ced3d6",
+    "pre_ingest_missing_documents": 1,
+    "pre_ingest_changed_documents": 0
+  },
+  "rollback_boundary": "No automatic deletion or database rollback is authorized. The service retains revisions; any reversal needs a new exact plan and approval."
+}

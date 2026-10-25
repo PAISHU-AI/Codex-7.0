@@ -1,0 +1,46 @@
+{
+  "schema_version": "paishu-content-to-image-handoff/v1",
+  "handoff_id": "handoff-knowledge-a2-001",
+  "source_system": "PAISHU Content System",
+  "source_brief_schema": "paishu-content-visual-brief/v1",
+  "target_system": "GPT-Image Skill System",
+  "target_registry": "image-generation-registry/v1",
+  "selected_image_vertical": {
+    "owner_skill": "gpt-image-knowledge-visualizer",
+    "demand_class": "knowledge-visualization"
+  },
+  "target_job_contract": "paishu-image-job/v1",
+  "target_result_contract": "paishu-image-result/v1",
+  "visual_brief": {
+    "schema_version": "paishu-content-visual-brief/v1",
+    "brief_id": "brief-knowledge-a2-001",
+    "content_owner": {"owner_skill": "research-whitepaper-writer", "single_final_owner": true},
+    "artifact_context": {"artifact_type": "research-report", "channel": "report", "format": "knowledge-visual"},
+    "audience": {"who": "decision makers", "situation": "scanning a research section", "desired_action": "understand the causal model"},
+    "message_lock": {
+      "core_proposition": "The visual should explain the report's evidence-backed causal model.",
+      "source_boundaries": ["All causal links must come from the claim ledger."],
+      "forbidden_claims": ["unsupported causal certainty"]
+    },
+    "visual_goal": {
+      "demand_class": "knowledge-visualization",
+      "scene": "low-text knowledge visualization of a causal model",
+      "style_constraints": ["low text", "evidence-led"],
+      "must_show": ["causal model", "evidence structure"],
+      "must_avoid": ["decorative chart junk", "unsupported precision"]
+    },
+    "copy_lock": {"exact_text_required": false, "text_items": []},
+    "layout_requirements": {"aspect_ratio": "16:9", "safe_areas": ["caption zone"], "output_count": 1},
+    "rights_and_compliance": {"rights_status": "report-derived-visual", "regulated_review_required": false, "privacy_notes": []},
+    "qa_requirements": {"content_consistency": ["causal links must match evidence"], "glyph_qa_required": false, "domain_qa": "knowledge-visual-v1"}
+  },
+  "boundary": {
+    "content_system_direct_image_invocation": false,
+    "gpt_image_engine_internal_change": false,
+    "external_still_image_model_allowed": false,
+    "code_rendered_fallback_allowed": false,
+    "model_receives_content_system_reasoning": false,
+    "model_receives_only_vertical_generation_instruction": true,
+    "single_final_content_owner": true
+  }
+}

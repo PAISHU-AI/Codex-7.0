@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-ceo-agent/narrow-portable-remediation-bindings-v1",
+  "status": "authorized_apply",
+  "supersedes_binding_sha256": "e2511639e50276b9748b18b57ea2b20e9cedfede00cb534a26fe28aafed91f50",
+  "reason": "validator-required correction within the same user-authorized formal-connection scope",
+  "trigger": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "authorization": {
+    "legacy_action_class": "A3",
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "created_at": "2026-08-07T22:49:24+08:00",
+  "authority_scope": "portable",
+  "freshness_status": "current",
+  "targets": [
+    {"path": "portable-runtime/.codex/skills/short-video-title-lab/SKILL.md", "pre_sha256": "0e9e7c04cfd066ec51f6536738c1c2e50fb05398f17950a28c152fe102cdb580", "action": "preserve-verified-post-state"},
+    {"path": "portable-runtime/.codex/skills/paishu-content-system-engine/SKILL.md", "pre_sha256": "482f5279866dfcb21f7c4eabe897b66afc7c4aa74a889a75f2bbd5ba3db787e3", "action": "preserve-verified-post-state"},
+    {"path": "portable-runtime/.codex/memories/MEMORY.md", "pre_sha256": "2222c365f6f5096434643487386346cc3e6e3d2d71644cade0974d3250455b12", "action": "preserve-verified-post-state"},
+    {"path": "portable-runtime/.codex/skills/yonghu-preferences/references/profile.md", "pre_sha256": "7dc54d45d302b931f64f6e3ba0bc8b4a87885d61f6ad247b15066a5d562ef940", "action": "preserve-verified-post-state"},
+    {"path": "portable-runtime/.codex/skills/paishu-content-system-engine/contracts/content-system-registry.source.json", "pre_sha256": "88adacaabc013c5927b0fca696473fbd57802adf98a38d5e57493f1c36834ad2", "action": "preserve-verified-post-state"},
+    {"path": "portable-runtime/.codex/skills/paishu-content-system-engine/generated/content-system-registry-v1.json", "pre_sha256": "88adacaabc013c5927b0fca696473fbd57802adf98a38d5e57493f1c36834ad2", "action": "preserve-verified-post-state"},
+    {"path": "portable-runtime/.codex/skills/paishu-content-system-engine/contracts/ecosystem-integration-v1.json", "pre_sha256": "faa911fc8b00792ec03293bd442e8005e4cfd51bb4b38d492657673316c591c3", "action": "remove only the two newly added closed_loop entries; retain optional_support_handoffs and activation_contract support boundary"}
+  ],
+  "protected_boundaries": [
+    "no Live synchronization",
+    "no Current rebuild",
+    "no package, deletion, cleanup, or provider action",
+    "short-video-title-lab remains explicit-only and support-only",
+    "closed_loop remains validator-pinned"
+  ],
+  "validation": [
+    "content-system candidate validator",
+    "content-system unit tests",
+    "source/generated registry equality",
+    "focused support-boundary assertions"
+  ]
+}

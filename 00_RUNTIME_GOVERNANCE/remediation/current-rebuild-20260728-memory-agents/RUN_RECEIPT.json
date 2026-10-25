@@ -1,0 +1,142 @@
+{
+  "schema": "paishu-ceo/current-rebuild-memory-agents-run-receipt-v2",
+  "generated_at": "2026-07-28T22:28:27.099128+08:00",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "match_reason": "cross_layer_runtime_governance_requires_ceo",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "mutation_authority": false,
+  "apply_authorized_for_this_agent": "user_authorized_runtime_rebuild_but_final_current_hash_reported_in_final_response_to_avoid_self_staling_evidence",
+  "state": {
+    "portable_kg": {
+      "path": "portable-runtime/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "exists": true,
+      "sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "bytes": 5062
+    },
+    "live_kg": {
+      "path": "/Users/hinchamtsang/.codex/skills/knowledge-gated-ecommerce-article-delivery/SKILL.md",
+      "exists": true,
+      "sha256": "sha256:d2e5554d21ba6eb658b388400394133adf1676e5e3cbf6a456b6e33b27e92a50",
+      "bytes": 5062
+    },
+    "portable_pcfd": {
+      "path": "portable-runtime/.codex/skills/paishu-content-file-design/SKILL.md",
+      "exists": true,
+      "sha256": "sha256:fb158884c5eecbc5f9044c65be017e5ca891e606bd80977b6fbb8ef00bd79e73",
+      "bytes": 13835
+    },
+    "live_pcfd": {
+      "path": "/Users/hinchamtsang/.codex/skills/paishu-content-file-design/SKILL.md",
+      "exists": true,
+      "sha256": "sha256:fb158884c5eecbc5f9044c65be017e5ca891e606bd80977b6fbb8ef00bd79e73",
+      "bytes": 13835
+    },
+    "portable_index": {
+      "path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "exists": true,
+      "sha256": "sha256:72b5856ad08af47b4918b5be8e13ce8ca2ae58b8681d2bb7cea9dc6db6fa4d4f",
+      "bytes": 17353
+    },
+    "live_index": {
+      "path": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "exists": true,
+      "sha256": "sha256:72b5856ad08af47b4918b5be8e13ce8ca2ae58b8681d2bb7cea9dc6db6fa4d4f",
+      "bytes": 17353
+    },
+    "live_agents": {
+      "path": "/Users/hinchamtsang/.codex/AGENTS.md",
+      "exists": true,
+      "sha256": "sha256:c95d783d62d65e5b393d2047ee845cb421d8c7f0bc8fea90a82b7df72b86b507",
+      "bytes": 34499
+    },
+    "runtime_prompt": {
+      "path": "skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+      "exists": true,
+      "sha256": "sha256:c95d783d62d65e5b393d2047ee845cb421d8c7f0bc8fea90a82b7df72b86b507",
+      "bytes": 34499
+    },
+    "current_artifacts_pre_final_rebuild": [
+      {
+        "path": "Asset package ZIP/Current/PAISHU-Codex-Current.zip",
+        "exists": true,
+        "sha256": "sha256:da5cb8b4e86526c64540a38657d8bd35777351e5ca2d8aaa736c19536474e9f0",
+        "bytes": 128683539
+      },
+      {
+        "path": "Asset package ZIP/Current/PAISHU-Codex-Current.SHA256.txt",
+        "exists": true,
+        "sha256": "sha256:e971055ee8a10738288421968120a504b2c83b1e3fe40b3921c8a817a8d920ef",
+        "bytes": 91
+      },
+      {
+        "path": "Asset package ZIP/Current/PAISHU-Codex-Current.install.sh",
+        "exists": true,
+        "sha256": "sha256:7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+        "bytes": 1071
+      },
+      {
+        "path": "Asset package ZIP/Current/PAISHU-Codex-Current.install.sh.SHA256.txt",
+        "exists": true,
+        "sha256": "sha256:413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+        "bytes": 98
+      },
+      {
+        "path": "Asset package ZIP/Current/PAISHU-Codex-Current.system-prompt-runtime.txt",
+        "exists": true,
+        "sha256": "sha256:c95d783d62d65e5b393d2047ee845cb421d8c7f0bc8fea90a82b7df72b86b507",
+        "bytes": 34499
+      },
+      {
+        "path": "Asset package ZIP/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt",
+        "exists": true,
+        "sha256": "sha256:0fb89431fff2097fd56cb8ff6cd85edf204e6c30b4861708ad765e5d36ab9f40",
+        "bytes": 113
+      }
+    ]
+  },
+  "findings": {
+    "memory_drift": {
+      "status": "zero_currently",
+      "evidence": "audit_portable_runtime.py now reports diffs.codex_memories=[] and live/portable memory_files both 187",
+      "policy": "durable-memory-union; no aggregate overwrite; MEMORY.md, memory_summary.md, raw_memories.md remain deferred"
+    },
+    "agents_drift": {
+      "status": "resolved",
+      "live_agents_sha256": "sha256:c95d783d62d65e5b393d2047ee845cb421d8c7f0bc8fea90a82b7df72b86b507",
+      "runtime_prompt_sha256": "sha256:c95d783d62d65e5b393d2047ee845cb421d8c7f0bc8fea90a82b7df72b86b507",
+      "evidence": "hashes match exactly; newline-only drift no longer present"
+    },
+    "portable_live_parity": {
+      "status": "green_before_final_current_rebuild",
+      "kg_live_matches_portable": null,
+      "evidence": "audit_portable_runtime.py returned ok=true after host-side Live mirror"
+    },
+    "current_rebuild": {
+      "status": "ready_to_run_after_this_evidence_snapshot",
+      "note": "Post-build Current hash cannot be embedded in source evidence without making Current stale again; final response records post-build gates."
+    }
+  },
+  "validators_before_final_rebuild": {
+    "audit_portable_runtime": {
+      "exit_code": 0,
+      "ok": true,
+      "diffs_empty": true,
+      "routing_complete": true,
+      "live_global_agents_matches_runtime": true
+    },
+    "validate_paishu_ceo_agent": {
+      "exit_code": 0,
+      "ok": true
+    },
+    "validate_paishu_cleaner_agent": {
+      "exit_code": 0,
+      "ok": true
+    },
+    "audit_asset_pack_freshness": {
+      "exit_code": 1,
+      "ok": false,
+      "reason": "evidence files in this run directory were newer than the already-built Current zip; final rebuild should include them"
+    }
+  }
+}

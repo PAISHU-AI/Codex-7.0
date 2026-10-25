@@ -1,0 +1,90 @@
+{
+  "schema_version": "paishu-ceo-agent/run-v2",
+  "agent_name": "paishu-ceo-agent",
+  "run_id": "646f5583-8794-41c2-a368-f43129fc1962",
+  "mode": "EVOLVE_AGENT",
+  "phase": "CLOSEOUT",
+  "phase_history": [
+    "EVIDENCE_ONLY",
+    "PLAN",
+    "VERIFY",
+    "CLOSEOUT"
+  ],
+  "status": "waiting_approval",
+  "active_route": "PAISHU Source Route",
+  "read_only_default": true,
+  "background_execution": false,
+  "runtime_mutation_performed": false,
+  "authority_map": {
+    "transaction_local_staging": "A2-complete",
+    "canonical_portable": "A3-not-approved",
+    "live_runtime": "A4-not-approved",
+    "current_package": "A4-not-approved",
+    "memory_roots": "independent-boundary-no-authority"
+  },
+  "trigger": {
+    "route_contract": "CEO_SCOPE_V1",
+    "source": "host-semantic-gate",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION",
+    "auto_triggered": true
+  },
+  "authorization": {
+    "action_class": "A3",
+    "approved": false,
+    "plan_digest": "sha256:f72e9085d92dec264517df8e7307c9ba19e3f3728cd8f064cfb2f4a2fe358631",
+    "pre_hash": "sha256:cba44c68a283d901cc2834cca53fc440c368b74ed204e3b740a6f44c94260e11",
+    "target_realpaths": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent.toml",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/single-entry-contract.md",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/skill-evolution-contract.md",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/repetition_store.py"
+    ],
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "domain_matrix": {},
+  "findings": [],
+  "capsule": {},
+  "skill_candidates": [],
+  "evolution": {
+    "candidate_id": "user-sponsored-direct-skill-policy-v1",
+    "state": "WAITING_APPROVAL",
+    "candidate_hash": "sha256:cf4e0a49d1f1add58f6dc77487e2293e8f9bd97a9c846bdfe00b5f555a0212c4",
+    "manifest_hash": "sha256:91d6c63fa6dd760654999c3f16c6310884984e815d96b165916d5f5545a026f7",
+    "baseline_hash": "sha256:14da6257567110cf6b79d8d97f26e5db2956bdb877a7ebc08d201f94be414beb",
+    "evaluator_owner": "rule-governor",
+    "self_promotion": false,
+    "background_execution": false,
+    "shadow_status": "pass",
+    "manifest_unchanged": true,
+    "protected_metric_regressed": false,
+    "critical_failure_added": false,
+    "promotion_actor": "rule-governor",
+    "portable_live_parity": false,
+    "fresh_session_verified": false,
+    "current_only_cleanup": false
+  },
+  "validation_results": [
+    {"status": "pass", "evidence": "frozen evaluator shadow gain 13.333333 points with no protected regression"},
+    {"status": "pass", "evidence": "336 Agent unit tests and capability validation passed"},
+    {"status": "pass", "evidence": "zero canonical Portable Live Current or memory-root mutation"}
+  ],
+  "outputs": [
+    {"path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/user-sponsored-direct-skill-policy-evolution-20260721-012533-cst/approval/WAITING_APPROVAL.json", "exists": true, "sha256": "sha256:24b612bc1fe025f4ccaa95d64dfd2a56cd49d24c03e3ba8ff779cbe7e74d56cd"}
+  ],
+  "residual_risks": [
+    {"severity": "high", "status": "open", "risk": "candidate is not canonical and has no promotion authority"},
+    {"severity": "medium", "status": "manual_check", "risk": "five same-path memory conflicts require owner review; four need a reviewed union hash"}
+  ],
+  "repetition": {
+    "substantive_run": true,
+    "fingerprint_redacted": true,
+    "sensitive_data_included": false,
+    "record_status": "unavailable",
+    "database": "$CODEX_HOME/agent-state/paishu-ceo-agent/repetition.sqlite3",
+    "candidate_query_performed": false,
+    "reason": "transaction-local-isolation-forbids-writing-the-global-repetition-database"
+  }
+}

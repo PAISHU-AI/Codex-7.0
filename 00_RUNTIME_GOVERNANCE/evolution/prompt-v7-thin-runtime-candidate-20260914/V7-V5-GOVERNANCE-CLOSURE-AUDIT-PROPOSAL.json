@@ -1,0 +1,25 @@
+{
+  "schema_version":"paishu-prompt-v7/governance-closure-audit-proposal-v1",
+  "status":"plan_only",
+  "mutation_authority":false,
+  "queue":{"path":"00_RUNTIME_GOVERNANCE/queues/queue-20260914-v7-prompt-migration-v5-successor.json","revision":120,"sha256":"0a64b7b080a67928388224f4f4e2f943e9f5bf8d5ae0f92d365a6d32c60e8d83","state":"RUNNING","stage":"REMEDIATE","ready_task":"REMEDIATE-REFRESH-MANIFESTS"},
+  "observed_state":{
+    "v7_source_posthash":"16/16 PASS",
+    "source_validators":"PASS",
+    "audit_portable_runtime_ok":false,
+    "expected_live_user_skill_drift_count":5,
+    "existing_memory_drift_count":50,
+    "role_activation_false_positive":"Prompt evidence still requires seven legacy long-prompt markers and mixes source evidence with expected Live/package mirror drift.",
+    "prompt_constants_false_positive":"Thirty-two compatibility booleans still inspect long prompt literals instead of canonical runtime-manifest, gate policy, role registry and hash evidence."
+  },
+  "findings":[
+    {"id":"G02-V7-PROMPT-EVIDENCE-SOURCE-MIGRATION","domain":"G02","severity":"high","status":"open","action_class":"approval_required","owner":"rule-governor","root_cause":"Role activation and portable-runtime audits treat the active thin prompt as the storage owner for machine-checkable routing, role, restore, knowledge and lifecycle facts.","fix":"Move prompt evidence to the canonical Portable runtime-manifest, role-mesh, policy/registry entrypoints and hashes while keeping only minimal hot-loader markers in the prompt.","verification":"Thin prompt remains under budget; missing manifest/policy/hash negative cases fail; source-only role evidence passes without hiding expected Live drift."},
+    {"id":"G12-V7-DISPLAY-MANIFEST-GENERATOR-PARITY","domain":"G12","severity":"high","status":"open","action_class":"approval_required","owner":"rule-governor","root_cause":"The exact14 generator and runtime-version tests do not yet carry display_version separately from compatibility_version.","fix":"Generate and validate runtime_version=7.0.0, compatibility_version=6.0 and display_version=7.0 as distinct fields.","verification":"Runtime-version and generated governance-manifest tests cover filename compatibility and display markers independently."},
+    {"id":"G15-V7-EXACT14-GOVERNANCE-MANIFEST-REFRESH","domain":"G15","severity":"high","status":"open","action_class":"approval_required","owner":"ceo-runtime-asset-governance","root_cause":"The fourteen generated governance manifests still describe the pre-V7 source state and the Queue fixed handler is outside the exact16 source authorization.","fix":"After validator-source repair passes, create the Queue-bound exact14 plan/authorization and execute only the canonical manifest transaction.","verification":"All fourteen post-hashes, exact14 receipt, runtime governance tests and source post-audit pass; Live/Current remain excluded."}
+  ],
+  "excluded_findings":[
+    {"class":"expected_live_drift","disposition":"report_only_not_in_this_plan"},
+    {"class":"existing_memory_drift","disposition":"report_only_not_in_this_plan"},
+    {"class":"Live_Current_Host_memory_delete_install_provider","disposition":"out_of_scope"}
+  ]
+}

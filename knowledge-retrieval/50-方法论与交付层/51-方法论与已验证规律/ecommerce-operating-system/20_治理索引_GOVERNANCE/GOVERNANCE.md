@@ -1,0 +1,22 @@
+# Candidate Governance
+
+- legacy_asset: `06_RESEARCH/ecommerce-operating-system`
+- legacy_asset_tree_sha256: `sha256:11bf95bac2286b595297ec38a6d49435c3e45ab5b317e4891cb7e123816d7567`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Knowledge Steward"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `50-59`
+- jd_category_proposal: `51`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-system`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-002-195f1337c340`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/00-knowledge-map.md`; it is not an independent source.
+- `proposed_typed_relationship`: legacy self-reference `kb/01-metrics-dictionary.md`; it is not an independent source.

@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import os
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+OUT = PROJECT / "00_RUNTIME_GOVERNANCE/manifests"
+PORTABLE_SKILLS = PROJECT / "portable-runtime/.codex/skills"
+INDEX = PORTABLE_SKILLS / "yonghu-preferences/user-skills/installed-professional-skills-index.md"
+SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9\u4e00-\u9fff-]+$")
+ACTIVE_SOURCE_ROUTE = "PAISHU Source Route"
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="ignore") if path.exists() else ""
+
+
+def frontmatter(path: Path) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8-sig", errors="ignore")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not text.startswith("---\n"):
+        return {}
+    end = text.find("\n---", 4)
+    if end < 0:
+        return {}
+    data: dict[str, str] = {}
+    for line in text[4:end].splitlines():
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        data[key.strip()] = value.strip().strip("'\"")
+    return data
+
+
+def compatibility_group_map() -> dict[str, str]:
+    text = read_text(INDEX)
+    current = ""
+    groups: dict[str, str] = {}
+    for line in text.splitlines():
+        heading = re.match(r"^## (.+)$", line)
+        if heading:
+            title = heading.group(1)
+            current = title.removeprefix("Legacy Compatibility Group: ") if title.startswith("Legacy Compatibility Group: ") else ""
+            continue
+        if not current:
+            continue
+        for name in re.findall(r"`([^`]+)`", line):
+            if SKILL_NAME_PATTERN.match(name):
+                groups[name] = current
+    return groups
+
+
+def skill_dirs(root: Path) -> list[Path]:
+    if not root.exists():
+        return []
+    return sorted(path for path in root.iterdir() if path.is_dir() and (path / "SKILL.md").exists())
+
+
+def skill_files(root: Path) -> list[Path]:
+    if not root.exists():
+        return []
+    return sorted(path for path in root.rglob("SKILL.md") if path.is_file())
+
+
+def identify_license(text: str) -> str:
+    lowered = text.lower()
+    if "apache license" in lowered and "version 2.0" in lowered:
+        return "Apache-2.0"
+    if "mit license" in lowered:
+        return "MIT"
+    if "mozilla public license" in lowered:
+        return "MPL"
+    if "bsd" in lowered and "redistribution and use" in lowered:
+        return "BSD"
+    return "license-file-present"
+
+
+def license_evidence(skill: Path, frontmatter_license: str) -> tuple[str, str]:
+    if frontmatter_license:
+        return frontmatter_license, str((skill / "SKILL.md").relative_to(PROJECT)) + "#frontmatter"
+    candidates = sorted(
+        path
+        for path in skill.iterdir()
+        if path.is_file() and (path.name.lower().startswith("license") or path.name.lower().startswith("copying"))
+    )
+    if not candidates:
+        return "", ""
+    evidence = candidates[0]
+    return identify_license(read_text(evidence)), str(evidence.relative_to(PROJECT))
+
+
+def attribution_evidence(skill: Path) -> str:
+    references = skill / "references"
+    if not references.is_dir():
+        return ""
+    candidates = sorted(
+        path
+        for path in references.iterdir()
+        if path.is_file() and "source-attribution" in path.name.lower()
+    )
+    return str(candidates[0].relative_to(PROJECT)) if candidates else ""
+
+
+def review_status(license_value: str, license_path: str, attribution_path: str) -> dict[str, str | bool]:
+    if license_value and attribution_path:
+        return {
+            "local_use_ok": True,
+            "redistribution_status": "reviewed-license-and-attribution",
+            "license": license_value,
+            "license_evidence": license_path,
+            "attribution_evidence": attribution_path,
+        }
+    if license_value:
+        return {
+            "local_use_ok": True,
+            "redistribution_status": "license-recorded-review-before-sharing",
+            "license": license_value,
+            "license_evidence": license_path,
+            "attribution_evidence": "",
+        }
+    return {
+        "local_use_ok": True,
+        "redistribution_status": "manual-review-required",
+        "license": "",
+        "license_evidence": "",
+        "attribution_evidence": attribution_path,
+    }
+
+
+def build_records() -> list[dict]:
+    compatibility_groups = compatibility_group_map()
+    records: list[dict] = []
+
+    for skill in skill_dirs(PORTABLE_SKILLS):
+        fm = frontmatter(skill / "SKILL.md")
+        name = fm.get("name", skill.name)
+        license_value, license_path = license_evidence(skill, fm.get("license", ""))
+        attribution_path = attribution_evidence(skill)
+        status = review_status(license_value, license_path, attribution_path)
+        records.append(
+            {
+                "name": name,
+                "kind": "portable-canonical-skill",
+                "path": str(skill.relative_to(PROJECT)),
+                "active_route": ACTIVE_SOURCE_ROUTE,
+                "compatibility_group": compatibility_groups.get(name, compatibility_groups.get(skill.name, "Unassigned")),
+                "origin": "portable-runtime-canonical",
+                "source_review": (
+                    "canonical portable runtime; adjacent license and source attribution recorded"
+                    if attribution_path and license_value
+                    else "canonical portable runtime; upstream license or plugin origin must be checked before redistribution"
+                ),
+                **status,
+            }
+        )
+    return records
+
+
+def manifest_payload(records: list[dict]) -> dict:
+    return {
+        "generated_at": datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
+        "policy": "local use and redistribution are separate decisions",
+        "active_route": ACTIVE_SOURCE_ROUTE,
+        "record_count": len(records),
+        "records": records,
+    }
+
+
+def check_manifest(records: list[dict]) -> dict[str, object]:
+    manifest_path = OUT / "skill-source-review.json"
+    errors: list[str] = []
+    actual: dict = {}
+    if not manifest_path.is_file():
+        errors.append("missing-manifest")
+    else:
+        try:
+            actual = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError) as exc:
+            errors.append(f"invalid-manifest:{exc}")
+
+    expected_by_name = {record["name"]: record for record in records}
+    actual_records = actual.get("records", []) if isinstance(actual, dict) else []
+    actual_by_name = {
+        record.get("name"): record
+        for record in actual_records
+        if isinstance(record, dict) and isinstance(record.get("name"), str)
+    }
+    if actual.get("active_route") != ACTIVE_SOURCE_ROUTE:
+        errors.append("active-route-mismatch")
+    if actual.get("record_count") != len(records):
+        errors.append("record-count-mismatch")
+    if set(actual_by_name) != set(expected_by_name):
+        errors.append("skill-name-set-mismatch")
+
+    compared_fields = (
+        "path",
+        "active_route",
+        "compatibility_group",
+        "redistribution_status",
+        "license",
+        "license_evidence",
+        "attribution_evidence",
+    )
+    for name in sorted(set(actual_by_name) & set(expected_by_name)):
+        expected = expected_by_name[name]
+        observed = actual_by_name[name]
+        for field in compared_fields:
+            if observed.get(field, "") != expected.get(field, ""):
+                errors.append(f"record-mismatch:{name}:{field}")
+
+    attribution_without_license = sorted(
+        record["name"]
+        for record in records
+        if record.get("attribution_evidence") and not record.get("license_evidence")
+    )
+    if attribution_without_license:
+        errors.append("attribution-without-license")
+
+    return {
+        "ok": not errors,
+        "manifest": str(manifest_path),
+        "record_count": len(records),
+        "reviewed_license_attribution_count": sum(
+            record.get("redistribution_status") == "reviewed-license-and-attribution" for record in records
+        ),
+        "attribution_without_license": attribution_without_license,
+        "errors": errors,
+    }
+
+
+def md_table(headers: list[str], rows: list[list[str]]) -> str:
+    out = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
+    out.extend("| " + " | ".join(str(cell).replace("\n", " ") for cell in row) + " |" for row in rows)
+    return "\n".join(out)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Validate the generated manifest without writing files.")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    records = build_records()
+    if args.check:
+        result = check_manifest(records)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        raise SystemExit(0 if result["ok"] else 1)
+
+    data = manifest_payload(records)
+    (OUT / "skill-source-review.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    rows = [
+        [
+            record["name"],
+            record["kind"],
+            record.get("active_route", record.get("compatibility_group", "Unassigned")),
+            record["path"],
+            record["redistribution_status"],
+        ]
+        for record in records
+    ]
+    md = (
+        "# Skill Source Review Manifest\n\n"
+        "Read When: Before installing, adapting, sharing, or packaging skills from the canonical portable runtime.\n"
+        "Owner: Rule Governor.\n"
+        "Update Trigger: Skill source packages, installed runtime mirrors, compatibility groups, or source-review policy changes.\n"
+        "Validation: Re-run `python3 scripts/generate_skill_source_review.py`.\n\n"
+        "Local use and redistribution are separate decisions. A skill can be safe for local runtime use while still needing manual review before commercial or colleague distribution.\n\n"
+        + md_table(["Name", "Kind", "Active Route / Compatibility Group", "Path", "Redistribution"], rows)
+        + "\n"
+    )
+    (OUT / "skill-source-review.md").write_text(md, encoding="utf-8")
+    print(json.dumps({"record_count": len(records), "json": str(OUT / "skill-source-review.json"), "markdown": str(OUT / "skill-source-review.md")}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

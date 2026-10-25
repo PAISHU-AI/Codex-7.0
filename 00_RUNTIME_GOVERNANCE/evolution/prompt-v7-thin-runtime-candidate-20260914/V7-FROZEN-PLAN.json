@@ -1,0 +1,51 @@
+{
+  "schema_version": "paishu-prompt-v7/frozen-plan-v1",
+  "queue_id": "queue-22f09843e55cef72a37e565c",
+  "run_id": "run-20260914-v7-prompt-migration",
+  "audit_id": "audit-20260914-050000",
+  "audit_artifact_directory": "00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260914-050000",
+  "finding_ids": [
+    "G02-V7-HOT-PATH-OVERLOAD",
+    "G03-V7-RULE-OWNERSHIP-DUPLICATION",
+    "G05-V7-MISSING-COLD-PATH-ASSETS",
+    "G06-V7-ROUTE-BYPASS-RISK",
+    "G12-V7-MEASUREMENT-GATE-GAP",
+    "G13-V7-SAFETY-SKILL-ONLY-RISK"
+  ],
+  "target_manifest": "V7-EXACT-TARGET-PREHASH-MANIFEST.json",
+  "target_manifest_sha256": "fa064459ffd3ba631de5fa0f41db9d3d9f9c72ce56ed213bccc1bc512acaf5fe",
+  "target_count": 16,
+  "action_class": "A1",
+  "approved": false,
+  "mutation_authority": false,
+  "execution_status": "not_executed_waiting_apply_authorization",
+  "steps": [
+    "Create V7 Runtime/Full prompt sources without changing the active 6.0.4 pair until the final source transaction.",
+    "Create the canonical runtime manifest, schema, validator, and tests under project companion authority.",
+    "Slim the existing yonghu-preferences bootstrap and role guidance without renaming it to absent zhuluyou assets.",
+    "Extend prompt-slimming validation from line limits to context-size, dependency-closure, dead-reference, and duplicate-owner gates.",
+    "Run all current routing golden cases and the 26-case V7 behavior acceptance matrix in isolated shadow mode.",
+    "Update runtime-version only in the same exact source transaction after every candidate gate passes."
+  ],
+  "verification": [
+    "validate_audit_artifacts.py passes the current seven-artifact set",
+    "validate_runtime_manifest.py and its tests pass",
+    "validate_prompt_slimming_contract.py and its tests pass",
+    "validate_runtime_routing_controls.py and its tests pass",
+    "all 26 behavior acceptance cases are accounted",
+    "active 6.0.4 source hashes stay unchanged until authorized apply",
+    "no Live or Current target is present in this plan"
+  ],
+  "compensation_scope": "No apply has occurred. Any future partial project/Portable source apply must use transaction-local restoration only and cannot create a rollback package or touch Live/Current.",
+  "excluded_actions": [
+    "portable_promotion_in_this_turn",
+    "live_sync",
+    "current_rebuild",
+    "skill_install_or_delete",
+    "memory_write",
+    "permission_change",
+    "provider_action",
+    "cleanup_or_deletion"
+  ],
+  "stop_condition": "Wait for a new exact apply authorization bound to this Queue, current Queue revision, Queue SHA-256, Queue plan digest, target manifest digest, and unchanged per-target pre-hashes."
+}

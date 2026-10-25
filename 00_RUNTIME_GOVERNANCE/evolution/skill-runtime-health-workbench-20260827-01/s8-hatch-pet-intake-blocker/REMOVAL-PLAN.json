@@ -1,0 +1,63 @@
+{
+  "schema_version": "paishu-skill-health/live-only-skill-exact-removal-plan-v1",
+  "plan_id": "skill-runtime-health-hatch-pet-exact-removal-20260828-01",
+  "plan_digest": "sha256:f40e474cc09903738d7566da33b02904677d7bb8ade9ea3cb86c1502cd7b5381",
+  "state": "WAITING_APPROVAL",
+  "action_class": "A2",
+  "mutation_authority": false,
+  "audit_evidence": {
+    "intake_plan_sha256": "sha256:6000051680b3e3162205fc7106d26a43b5e93b211531ce56ba595b52bb735a9a",
+    "intake_evaluation_sha256": "sha256:fa904247ecef929aca057076af093cd57327f7d52e0192c5e93e6c7d71b9d62b",
+    "tree_digest": "sha256:63365aa2c61847edd32d7c23faeb1d6478ba35f9341892ace0a3f8a504473067",
+    "file_count": 29,
+    "directory_count": 4,
+    "symlink_count": 0,
+    "external_references": 0,
+    "current_zip_members": 0
+  },
+  "exact_targets": [
+    {
+      "path": "/Users/hinchamtsang/.codex/skills/hatch-pet",
+      "kind": "directory-tree",
+      "tree_digest": "sha256:63365aa2c61847edd32d7c23faeb1d6478ba35f9341892ace0a3f8a504473067",
+      "file_count": 29,
+      "directory_count": 4,
+      "required_platform_permission": true
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/skill-runtime-health-workbench-20260827-01/s8-hatch-pet-intake-blocker/staging/hatch-pet",
+      "kind": "directory-tree",
+      "tree_digest": "sha256:63365aa2c61847edd32d7c23faeb1d6478ba35f9341892ace0a3f8a504473067",
+      "file_count": 29,
+      "directory_count": 4,
+      "required_platform_permission": false
+    }
+  ],
+  "removal_contract": {
+    "verify_both_tree_digests_immediately_before_removal": true,
+    "reject_symlink_or_special_entry": true,
+    "verify_no_external_references": true,
+    "remove_live_root_first": true,
+    "remove_staging_copy_second": true,
+    "archive_backup_trash_or_quarantine": false,
+    "rollback_available": false,
+    "retain_hash_only_audit_evidence": true
+  },
+  "post_removal_validation": [
+    "bash scripts/restore_on_new_mac.sh --dry-run",
+    "bash scripts/verify_restored_runtime.sh",
+    "python3 -B scripts/validate_asset_package_delivery_surfaces.py",
+    "python3 -B scripts/audit_asset_pack_freshness.py --package 输出/资产包工作区/Current",
+    "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+  ],
+  "strict_exclusions": [
+    "any other Live Skill",
+    "Canonical Portable mutation",
+    "Current rebuild",
+    "Mac/Win mutation",
+    "provider",
+    "network",
+    "background",
+    "broad cleanup"
+  ]
+}

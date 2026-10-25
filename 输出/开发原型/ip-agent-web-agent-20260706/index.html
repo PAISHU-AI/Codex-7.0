@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>光核超级智能 | Web Agent Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#ai-chat" aria-label="光核超级智能首页">
+          <span class="brand-mark">光</span>
+          <span>
+            <strong>光核超级智能</strong>
+            <small>Web Agent Console</small>
+          </span>
+        </a>
+
+        <nav class="nav-list" aria-label="工作区">
+          <a class="nav-item active" href="#ai-chat" data-view="ai-chat">AI对话</a>
+          <a class="nav-item" href="#knowledge" data-view="knowledge">知识库</a>
+          <a class="nav-item" href="#skills" data-view="skills">Skill库</a>
+          <a class="nav-item" href="#assets" data-view="assets">素材库</a>
+        </nav>
+
+        <section class="sidebar-card">
+          <p class="eyebrow">当前工作流</p>
+          <strong>AI对话调用知识库与 Skill</strong>
+          <span>不创建智能体，先把对话、检索、Skill 调用和素材生成打通。</span>
+        </section>
+
+        <div class="sidebar-footer">
+          <button class="icon-text-button" type="button">设置</button>
+          <button class="icon-text-button" type="button">导出记录</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="viewEyebrow">AI CHAT</p>
+            <h1 id="viewTitle">AI对话工作台</h1>
+          </div>
+          <div class="connection-strip" aria-label="连接状态">
+            <span>知识库已连接</span>
+            <span>Skill库已连接</span>
+            <span>素材生成待命</span>
+          </div>
+        </header>
+
+        <section class="chat-console" id="ai-chat">
+          <div class="conversation-panel">
+            <div class="message assistant">
+              <span class="avatar">AI</span>
+              <div>
+                <strong>光核超级智能</strong>
+                <p>
+                  你可以直接输入任务。我会先检索 IP 知识库，再按目标调用
+                  Skill：公众号排版 HTML、洗稿、朋友圈、口播稿、战略和决策、PPT，必要时继续生成图片或视频素材。
+                </p>
+              </div>
+            </div>
+
+            <div class="message user">
+              <span class="avatar">你</span>
+              <div>
+                <strong>示例任务</strong>
+                <p>基于我的 IP 知识库，生成一篇公众号文章、3 条朋友圈和一版视频口播素材。</p>
+              </div>
+            </div>
+
+            <section class="process-board" aria-label="生成过程">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Generation process</p>
+                  <h2>生成过程</h2>
+                </div>
+                <span class="status-pill">已完成</span>
+              </div>
+              <ol class="process-steps" id="processSteps">
+                <li class="done">
+                  <strong>检索知识库</strong>
+                  <span>读取人物观点、产品服务、案例素材和禁用表达。</span>
+                </li>
+                <li class="done">
+                  <strong>调用 Skill</strong>
+                  <span>执行写朋友圈 Skill，拆出短句、故事钩子和轻 CTA。</span>
+                </li>
+                <li class="done">
+                  <strong>生成素材</strong>
+                  <span>补充图片封面方向与视频口播分镜。</span>
+                </li>
+                <li class="done">
+                  <strong>成功展示</strong>
+                  <span>结果进入右侧生成队列，可点击查看任务内容。</span>
+                </li>
+              </ol>
+            </section>
+
+            <div class="callout-grid" aria-label="调用链路">
+              <article>
+                <p class="eyebrow">Knowledge call</p>
+                <strong>读取知识库</strong>
+                <span>人物观点、产品服务、案例素材、禁用表达</span>
+              </article>
+              <article>
+                <p class="eyebrow">Skill call</p>
+                <strong id="selectedSkillName">朋友圈</strong>
+                <span id="selectedSkillDesc">把观点拆成短句、故事、钩子和轻 CTA。</span>
+              </article>
+              <article>
+                <p class="eyebrow">Media call</p>
+                <strong id="selectedMediaName">图片生成</strong>
+                <span id="selectedMediaDesc">生成封面方向、画面描述、海报文案和重绘要求。</span>
+              </article>
+            </div>
+
+            <section class="result-preview" aria-label="结果预览">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Live result</p>
+                  <h2 id="previewTitle">朋友圈内容草案</h2>
+                </div>
+                <span class="status-pill">待人工审核</span>
+              </div>
+              <p id="previewCopy">
+                真正能长期复用的 IP 内容，不是临时写一条朋友圈，而是每次输出都能回到同一套知识库、同一套判断标准和同一组 Skill。
+              </p>
+              <div class="preview-tags" id="previewTags">
+                <span>IP知识库</span>
+                <span>朋友圈</span>
+                <span>可复用</span>
+              </div>
+            </section>
+          </div>
+
+          <form class="composer" id="composer">
+            <label for="promptInput">任务输入</label>
+            <textarea
+              id="promptInput"
+              rows="4"
+              placeholder="输入你的任务，例如：调用知识库，把这套方法论生成公众号 HTML、朋友圈和视频口播素材。"
+            ></textarea>
+            <div class="composer-toolbar">
+              <div>
+                <button class="tool-chip active" type="button" data-attach="knowledge">知识库</button>
+                <button class="tool-chip active" type="button" data-attach="skill">Skill库</button>
+                <button class="tool-chip" type="button" data-attach="image">图片生成</button>
+                <button class="tool-chip" type="button" data-attach="video">视频生成</button>
+              </div>
+              <button class="primary-button" type="submit">发送任务</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="section-block" id="knowledge">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Knowledge categories</p>
+              <h2>知识类目</h2>
+            </div>
+            <button class="ghost-button" type="button">上传资料</button>
+          </div>
+          <section class="detail-panel" aria-label="知识库内容预览">
+            <div>
+              <p class="eyebrow" id="knowledgeDetailLabel">Knowledge preview</p>
+              <h3 id="knowledgeDetailTitle">人物与观点库</h3>
+              <p id="knowledgeDetailCopy">
+                收录 IP 的核心主张、个人经历、表达习惯和禁用词，供所有内容 Skill 调用时统一口径。
+              </p>
+            </div>
+            <dl class="meta-grid" id="knowledgeMeta"></dl>
+          </section>
+          <div class="knowledge-grid" id="knowledgeGrid">
+            <button class="knowledge-card active" type="button" data-knowledge="person">
+              <strong>人物与观点库</strong>
+              <span>主张、经历、表达习惯、禁用词</span>
+            </button>
+            <button class="knowledge-card" type="button" data-knowledge="product">
+              <strong>产品与服务库</strong>
+              <span>交付内容、适合人群、转化边界</span>
+            </button>
+            <button class="knowledge-card" type="button" data-knowledge="case">
+              <strong>案例与素材库</strong>
+              <span>客户故事、证据片段、图片视频原料</span>
+            </button>
+            <button class="knowledge-card" type="button" data-knowledge="research">
+              <strong>行业与研究库</strong>
+              <span>市场背景、竞品口径、趋势资料</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="section-block" id="skills">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Skill categories</p>
+              <h2>Skill类目</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Skill筛选">
+              <button class="segment active" type="button" data-filter="all">全部</button>
+              <button class="segment" type="button" data-filter="content">内容</button>
+              <button class="segment" type="button" data-filter="decision">决策</button>
+            </div>
+          </div>
+          <section class="detail-panel skill-detail" aria-label="Skill内容预览">
+            <div>
+              <p class="eyebrow" id="skillDetailLabel">Skill preview</p>
+              <h3 id="skillDetailTitle">写朋友圈</h3>
+              <p id="skillDetailCopy">把观点拆成短句、故事、钩子和轻 CTA。</p>
+            </div>
+            <dl class="meta-grid" id="skillMeta"></dl>
+          </section>
+          <div class="skill-grid" id="skillGrid"></div>
+        </section>
+
+        <section class="section-block" id="assets">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Asset categories</p>
+              <h2>素材类目</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="素材类型">
+              <button class="segment active" type="button" data-media="image">图片</button>
+              <button class="segment" type="button" data-media="video">视频</button>
+            </div>
+          </div>
+          <section class="asset-stage" aria-label="素材预览">
+            <figure>
+              <img id="assetPreviewImage" src="./assets/knowledge-scene.png" alt="生成素材预览" />
+            </figure>
+            <div>
+              <p class="eyebrow" id="assetTypeLabel">Image generation</p>
+              <h3 id="assetTitle">知识库封面图</h3>
+              <p id="assetDesc">用于公众号封面和长图首屏，表现资料入库、检索和内容生产场景。</p>
+              <div class="asset-actions">
+                <a class="ghost-button" id="assetDownload" href="./assets/knowledge-scene.png" download>下载素材</a>
+                <button class="ghost-button" type="button" id="assetCopy">复制提示词</button>
+              </div>
+            </div>
+          </section>
+          <div class="asset-gallery" id="assetGallery">
+            <button class="asset-thumb active" type="button" data-asset="cover">
+              <img src="./assets/knowledge-scene.png" alt="知识库封面图缩略图" />
+              <span>知识库封面图</span>
+            </button>
+            <button class="asset-thumb" type="button" data-asset="matrix">
+              <img src="./assets/skill-matrix.png" alt="Skill矩阵图缩略图" />
+              <span>Skill矩阵图</span>
+            </button>
+            <button class="asset-thumb" type="button" data-asset="release">
+              <img src="./assets/release-scene.png" alt="交付验证图缩略图" />
+              <span>交付验证图</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="tools-rail" aria-label="智能工具">
+        <section class="tool-panel">
+          <div class="rail-head">
+            <div>
+              <p class="eyebrow">Tools</p>
+              <h2>智能工具</h2>
+            </div>
+            <button class="icon-button" type="button" aria-label="收起工具栏">⌁</button>
+          </div>
+
+          <div class="tool-grid">
+            <button class="tool-card active" type="button" data-tool="knowledge">
+              <strong>知识库</strong>
+              <span>检索与引用</span>
+            </button>
+            <button class="tool-card active" type="button" data-tool="skill">
+              <strong>Skill库</strong>
+              <span>按任务调用</span>
+            </button>
+            <button class="tool-card" type="button" data-tool="image">
+              <strong>图片生成</strong>
+              <span>封面与海报素材</span>
+            </button>
+            <button class="tool-card" type="button" data-tool="video">
+              <strong>视频生成</strong>
+              <span>分镜与口播素材</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="tool-panel">
+          <div class="rail-head">
+            <div>
+              <p class="eyebrow">Selected skill</p>
+              <h2>当前调用</h2>
+            </div>
+            <span class="status-dot">Ready</span>
+          </div>
+          <div class="selected-skill">
+            <strong id="railSkillName">朋友圈</strong>
+            <p id="railSkillCopy">把观点拆成短句、故事、钩子和轻 CTA。</p>
+            <button class="ghost-button" type="button" id="invokeSkill">调用 Skill</button>
+          </div>
+        </section>
+
+        <section class="tool-panel">
+          <div class="rail-head">
+            <div>
+              <p class="eyebrow">Queue</p>
+              <h2>生成队列</h2>
+            </div>
+            <span class="status-dot live">3 running</span>
+          </div>
+          <div class="queue-list" id="queueList"></div>
+          <section class="queue-detail" aria-label="任务详情">
+            <p class="eyebrow">Task detail</p>
+            <h3 id="queueDetailTitle">朋友圈 7 条</h3>
+            <p id="queueDetailCopy">观点、故事、成交承接三种版本，已完成草案。</p>
+            <div class="queue-detail-content" id="queueDetailContent"></div>
+            <button class="ghost-button" type="button" id="queueOpenResult">查看结果</button>
+          </section>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

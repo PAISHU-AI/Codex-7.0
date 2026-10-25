@@ -1,0 +1,252 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "1e70482a-a0be-4da7-a719-905b9920ac91",
+  "compiled_at": "2026-09-30T11:55:05+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "商品加购不少，但付款的人很少，应该优先排查哪些交易阻力？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02274194,
+      "content": "TH-001 | knowledge_type: practitioner_heuristic | owner: PAISHU Commerce Operations Owner | status: active | source: source/pattern-basis.md | tier: internal}\n\n## EXP-001 内容很热，商品不动\n\n- 触发：播放/互动明显增长，商品访问、加购或支付无同步改善。\n- 适用：内容平台或内容触点可区分内容行为与商品行为。\n- 常见误判：认为再发更多同类内容就会成交。\n- 诊断顺序：内容受众 → 需求场景 → 商品关联 → 证据/信任 → 平台内下一步 → 交易摩擦。\n- 最小动作：保留内容主题，只改一个商品承接点并建立内容到商品事件。\n- 主指标：内容到商品访问率。\n- 护栏：退款、负反馈、贡献毛利。\n- 停止：访问提升但加购/支付持续无变化，回到商品与 Offer。\n- 反例：品牌曝光型内容本来就不承担直接交易任务。\n\n## EXP-002 曝光上升，点击率下降\n\n- 常见误判：首图失效。\n- 先查：流量来源或人群是否变宽，再查标题/首图和价格锚点。\n- 最小动作：按来源分组比较，不跨来源看总 CTR。\n- 停止：无法区分流量来源时，不做创意因果结论。\n\n## EXP-003 点击多，加购少\n\n- 先查：入口承诺与商品页是否连续、规格是否容易理解、价格与权益是否清楚、证据是否足够。\n- 禁止：直接增加优惠掩盖商品理解问题。\n- 最小动作：从咨询和页面行为中选择一个最大信息缺口修复。\n- 主指标：同入口商品访问到加购率。\n\n## EXP-004 加购多，支付少\n\n- 先查：优惠条件、运费、时效、支付摩擦、库存、规格确认和售后风险。\n- 常见误判：只用催付或降价。\n- 最小动作：收集未支付原因或按条件分层，验证一个主要阻力。\n- 护栏：客单价、贡献毛利、退款。\n\n## EXP-005 新品冷启动没有结论\n\n- 常见原因：目标人群、内容、价格、页面和流量同时变化。\n- 最小动作：固定商品事实和 Offer，用小规模流量验证一个需求/表达假设。\n- 决策：继续、换表达、换人群、修商品、停止；不能只留“继续观察”。\n- 停止：关键资质/供给不成立，或连续实验均无法解释。\n\n## EXP-006 一开始就全平台铺开\n\n- 常见结果：素材、库存、价格、客服和复盘分散，无法形成一个平台内闭环。\n- 最小动作：保留一个主交易节点、一个增长节点、一个关系/复购节点；其余列为候选。\n- 主指标：每个平台是否能独立解释流量—交易—履约—售后。\n- 反例：已有成熟团队、系统和多平台数据治理能力。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/01-growth-conversion-patterns.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/pattern-basis.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02246032,
+      "content": "tive | source: source/source-register.md | tier: internal}\n\n## 一、流量质量四问\n\n1. 来的人是谁：人群与需求是否匹配？\n2. 为什么进来：搜索词、内容议题、活动或广告承诺是什么？\n3. 进来后看到什么：入口承诺与商品页是否连续？\n4. 后续发生什么：访问、加购、咨询、支付、退款和复购怎样变化？\n\n曝光不是流量质量，点击也不是经营结果。\n\n## 二、漏斗瓶颈诊断树\n\n```text\n无曝光\n -> 先查商品/内容是否可见、类目/资质/库存/状态是否合格\n曝光低点击\n -> 查人群意图、标题/首图、价格锚点、内容承诺\n点击低加购\n -> 查需求匹配、商品理解、规格、信任、价格和风险\n加购低支付\n -> 查优惠条件、运费/时效、支付摩擦、服务承诺和犹豫\n支付高退款\n -> 查预期错配、商品适配、质量、履约、冲动购买和售后\nGMV增长利润下降\n -> 查优惠、投放、平台费、退款、履约和售后可变成本\n```\n\n每次只锁定一个主要断点，不从总 GMV 直接跳到“加大投放”。\n\n## 三、内容任务分型\n\n内容至少承担一种任务：\n\n- 被发现：覆盖真实搜索或兴趣场景；\n- 被理解：解释商品、规格、差异和限制；\n- 被相信：提供证据、演示、评价结构和服务承诺；\n- 被行动：让下一步明确且符合平台规则；\n- 被复用：进入 FAQ、商品页、客服和知识库。\n\n高互动内容如果没有承担商品理解或交易任务，可能只是一条好内容，不一定是好经营资产。\n\n## 四、转化五要素\n\n```text\n需求相关性 × 商品理解 × 信任证据 × 交易条件 × 风险可接受\n```\n\n任何一项明显不足都可能成为主要瓶颈。优化必须写明：\n\n- 当前证据；\n- 主假设；\n- 只改变的变量；\n- 主要指标与护栏指标；\n- 时间窗和样本；\n- 停止条件。\n\n## 五、小步扩量\n\n扩量前至少满足：\n\n- 商品与页面事实无重大缺口；\n- 履约和售后能承接增量；\n- 退款/投诉未显示结构性问题；\n- 单位经济口径已建立；\n- 增量流量来源可归因；\n- 有明确的回撤条件。\n\n目标不是“把预算花完”，而是验证增加一个单位投入是否仍创造可接受贡献。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/02-growth-conversion-methods.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "perations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 方法一：顾客 × 业态 × 商品力\n\n```text\n事业成立度 = 顾客适配 × 业态适配 × 商品力\n```\n\n这是诊断关系，不是数学预测。任一项接近零，其他项再高也难转化。\n\n- 顾客：谁在什么场景有何任务、阻力和替代方案。\n- 业态：通过什么平台、内容、交易、履约和服务方式交付。\n- 商品力：产品事实、体验、信任、价格、供给和售后的综合竞争力。\n\n口径说明：这里的“平台、内容、交易、履约和服务”是电商经营方法中的应用层拆解，不是业态的完整通用定义。通用定义还同时观察市场需求、目标客户、商品或供给结构、经营方式、销售手段与空间/渠道形态；它也不等于产业链上下游。参见 `../../business-format-and-value-chain-boundary/kb/01-definition-and-boundaries.md`。\n\n输出：事业定义卡；不能只写“做女装”“做抖音”。\n\n## 方法二：需求证据阶梯\n\n| 等级 | 证据 | 可以得出的结论 |\n|---|---|---|\n| D0 | 主观猜想 | 只能列假设 |\n| D1 | 少量评论/搜索/客服线索 | 可形成候选问题 |\n| D2 | 多来源重复出现且场景一致 | 可进入小规模商品/内容测试 |\n| D3 | 真实访问、咨询、加购或预订行为 | 可判断需求强弱 |\n| D4 | 重复支付、低退款与可持续贡献 | 才能确认经营价值 |\n\n禁止把热搜、播放量、单条爆款或竞品销量截图直接当成 D4。\n\n## 方法三：评论不是答案，而是诊断入口\n\n评论按五类分流：\n\n1. 产品缺陷：材质、功能、耐用、适配。\n2. 预期错配：页面或内容制造了错误想象。\n3. 选择困难：规格、尺码、版本、场景不清。\n4. 履约问题：包装、时效、破损、漏发。\n5. 服务问题：咨询、退换、响应和争议。\n\n同一句差评可能同时命中多类。先分责任域，再决定改产品、改页面、改供应或改服务。\n\n## 方法四：SKU 角色组合\n\n每个 SKU 只承担清晰角色：\n\n- 引流款：降低初次理解或尝试门槛；\n- 主销款：承担主要销量和价值表达；\n- 利润款：承担更高贡献，但必须有可感知差异；\n- 形象款：建立专业度或品牌上限；\n- 复购款：有真实使用周期和补货理由；\n- 防御款：补齐规格或价格带，避免顾客流失。\n\n没有真实成本、需求和库存时不得强行分配角色。\n\n## 方法五：Offer 完整性\n\nOffer 不只是商品与价格，还包括：\n\n```text\n商品事实 + 适用场景 + 规格选择 + 权益 + 价格条件\n+ 交付时效 + 风险限制 + 售后承诺 + 信任证据\n```\n\n转化低时先查 Offer 是否完整，再决定是否降价。\n\n## Evidence and source mapping",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02117647,
+      "content": "间窗、单位、数据源、去重键、退款/取消处理和时区。目标、预测、观测结果分开存储。\n\n元数据：{id: ECO-METRIC-001 | owner: PAISHU Knowledge Steward | status: active | source: source/source-register.md | tier: internal}\n\n## 流量与商品\n\n| 指标 | 定义/公式 | 必须声明 |\n|---|---|---|\n| 曝光人数 | 时间窗内看见入口的去重用户数 | 去重键、入口、可见阈值 |\n| 商品访问人数（UV） | 时间窗内访问商品页的去重用户数 | 页面范围、去重键 |\n| 点击率（CTR） | 点击次数 ÷ 可比曝光次数 | 点击与曝光必须同入口同窗口 |\n| 加购率 | 加购用户数 ÷ 商品访问用户数 | 去重规则、是否含重复加购 |\n| 收藏率 | 收藏用户数 ÷ 商品访问用户数 | 商品或店铺收藏需分开 |\n\n## 交易与转化\n\n| 指标 | 定义/公式 | 必须声明 |\n|---|---|---|\n| 支付转化率 | 支付买家数 ÷ 商品访问人数 | 归因窗口、取消/风控订单 |\n| 支付订单数 | 成功支付且未被即时风控撤销的订单数 | 订单状态口径 |\n| 支付金额 | 支付成功订单的商品及约定费用合计 | 是否含运费、税费、优惠 |\n| 客单价 | 支付金额 ÷ 支付买家数 | 时间窗、买家去重 |\n| 连带率 | 售出商品件数 ÷ 支付订单数 | 退款是否回冲 |\n\n## 售后与履约\n\n| 指标 | 定义/公式 | 必须声明 |\n|---|---|---|\n| 退款率 | 退款订单数 ÷ 可售后订单数 | 申请或成功口径、时间窗 |\n| 退货率 | 成功退回订单数 ÷ 可退货订单数 | 类目例外、签收窗口 |\n| 按时发货率 | 承诺时限内发货订单数 ÷ 应发货订单数 | 承诺规则、预售排除 |\n| 按时签收率 | 承诺时限内签收订单数 ÷ 可追踪发货订单数 | 偏远/不可抗力排除 |\n| 售后首次响应时长 | 售后创建至首次有效人工/规则响应时间 | 工作时段、自动回复是否算 |\n\n## 财务与关系\n\n| 指标 | 定义/公式 | 必须声明 |\n|---|---|---|\n| 净销售额 | 支付金额－退款金额－取消回冲 | 税费、运费和优惠处理 |\n| 商品毛利 | 净销售额－商品成本 | 成本计价方法 |\n| 贡献毛利 | 净销售额－商品成本－平台/渠道－履约－售后可变成本 | 费用归集范围 |\n| 获客成本（CAC） | 新客获取相关可归因成本 ÷ 新支付买家数 | 新客定义、归因窗口 |\n| 复购率 | 窗口内再次购买客户数 ÷ 到期可复购客户数 | 商品周期、观察窗口 |\n| 客户生命周期价值（LTV） | 约定周期内客户贡献毛利之和 | 周期、折现、退款和流失处理 |\n\n## 生命周期与组合",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01875,
+      "content": "-001 | knowledge_type: practitioner_heuristic | owner: PAISHU Commerce Operations Owner | status: active | source: source/pattern-basis.md | tier: internal}\n\n## EXP-013 GMV 增长，利润变差\n\n- 诊断顺序：退款回冲 → 优惠 → 投放 → 平台/达人费用 → 履约 → 售后 → 商品成本。\n- 最小动作：按商品、平台和活动计算贡献毛利。\n- 主指标：贡献毛利额和率。\n- 停止：新增订单贡献为负且无明确长期价值证据时停止扩量。\n\n## EXP-014 投放 ROI 看起来很好\n\n- 常见误判：只看平台归因支付金额。\n- 先查：归因窗口、自然流量、退款、重复归因、平台费、履约和售后。\n- 最小动作：同时保留平台原生口径和统一贡献口径。\n- 反例：品牌/新品实验可能阶段性不以短期贡献为唯一目标，但必须有预算上限。\n\n## EXP-015 客服问题重复出现\n\n- 判断：重复问题是知识和商品系统的反馈，不只是客服效率问题。\n- 最小动作：高频问题回流 FAQ、商品页、规格选择、包装说明或 SOP。\n- 主指标：同类咨询率、首次解决、退款原因。\n\n## EXP-016 有用户就做私域群发\n\n- 风险：没有授权、复购理由或内容价值时形成打扰。\n- 先查：用户授权、商品周期、服务需求、消息规则和退出机制。\n- 最小动作：只对有明确服务/补货场景且允许触达的人群设计提醒。\n\n## EXP-017 复购率低，先发优惠券\n\n- 先查：商品是否有真实复购周期、首次体验、消耗速度、售后、替代品和触达时点。\n- 最小动作：先修首次价值和使用指导，再测试一个复购理由。\n- 护栏：退订、投诉、优惠依赖和贡献。\n\n## EXP-018 周会只看涨跌\n\n- 常见结果：数字很多，没有下一步责任。\n- 最小动作：每周只确定一个主要瓶颈、一个主要实验、一个 owner、一个截止日、一个知识回流项。\n- 停止：没有基线、证据和口径时，不形成因果结论。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/03-profit-repurchase-patterns.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/pattern-basis.md`",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "流量与转化经验卡",
+      "knowledge_id": "KB-51-ECOMMERCE-PRACTICE-PATTERN-LIBRARY-01-GROWTH-CONVERSION-PATTERNS-6064A5FC6517",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-practice-pattern-library/10_知识文档_KB/01-growth-conversion-patterns-6064a5fc6517__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/pattern-basis.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-practice-pattern-library/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/01-growth-conversion-patterns-6064a5fc6517__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "流量与转化方法",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-02-GROWTH-CONVERSION-METHODS-290CFF1165B9",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/02-growth-conversion-methods-290cff1165b9__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/02-growth-conversion-methods-290cff1165b9__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "市场、需求与商品方法",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-01-MARKET-AND-PRODUCT-METHODS-2CFA903DE693",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/01-market-and-product-methods-2cfa903de693__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/01-market-and-product-methods-2cfa903de693__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "电商指标词典",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-SYSTEM-01-METRICS-DICTIONARY-4939977E543C",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-system/10_知识文档_KB/01-metrics-dictionary-4939977e543c__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/01-metrics-dictionary-4939977e543c__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "利润、服务与复购经验卡",
+      "knowledge_id": "KB-51-ECOMMERCE-PRACTICE-PATTERN-LIBRARY-03-PROFIT-REPURCHASE-PATTERNS-38968C2D44EF",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-practice-pattern-library/10_知识文档_KB/03-profit-repurchase-patterns-38968c2d44ef__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/pattern-basis.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-practice-pattern-library/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/03-profit-repurchase-patterns-38968c2d44ef__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 54,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "17996d36-78e1-4580-8e1a-5c127d95e2ec",
+    "response_id": "01a0f059ad3f7d0fa70299ca6015b60c",
+    "usage": {
+      "tokens": {
+        "input_tokens": 109127,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 109127,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 8.569,
+    "returned_document_text_retained": false,
+    "request_sha256": "34a2d07ef233b8a84a5b41dcf09fcbda2b0d99e5df6b96e79a2faaa01e03031c",
+    "evidence_units_sent": 445
+  }
+}

@@ -1,0 +1,21 @@
+# Candidate Governance
+
+- legacy_asset: `05_CASES/ecommerce-simulation-case-library`
+- legacy_asset_tree_sha256: `sha256:b731b14e0e2d63188ac6dfbcc62772e2611789cce68b434a2e1678ab9d569297`
+- legacy_status_evidence: `active`
+- legacy_owner_evidence: `"PAISHU Knowledge Steward"`
+- legacy_last_verified_at: `null`
+- mapping_status: `accepted_for_landing`
+- jd_area_proposal: `50-59`
+- jd_category_proposal: `52`
+- jd_entry_proposal: `null`
+- target_mapping_proposal: `50-方法论与交付层/52-课程与交付资料/ecommerce-simulation-case-library`
+- source_copy_parity: `frozen_byte_identical`
+- document_source_mapping: `proposed_asset_level; all independent source IDs retained`
+- projection_status: `not_requested`
+- current_selection: `not_authorized`
+- mutation_authority: `false`
+- owner_acceptance: `accepted_by_global-continue-20260917-C-20260917-001-522b66d6b160`
+- candidate_scope: `landed_review_noncurrent`
+- fallback_source_note: `not_used`
+- `proposed_typed_relationship`: legacy self-reference `kb/case-library.md`; it is not an independent source.

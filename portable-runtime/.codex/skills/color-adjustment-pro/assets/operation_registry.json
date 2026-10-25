@@ -1,0 +1,670 @@
+{
+  "schema_version": "2.0",
+  "namespace": "color-adjustment-pro",
+  "version": "2.0.0",
+  "parameter_policy": "Own reference protocol; not native application slider values. No implicit conversion from 1.0.",
+  "operations": {
+    "brightness_contrast": {
+      "label": "亮度与对比度",
+      "parameters": {
+        "brightness": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "unit": "encoded offset",
+          "description": ""
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 4,
+          "unit": "factor",
+          "description": ""
+        },
+        "pivot": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "encoded value",
+          "description": ""
+        },
+        "exposure_ev": {
+          "type": "number",
+          "default": 0,
+          "minimum": -4,
+          "maximum": 4,
+          "unit": "EV",
+          "description": ""
+        }
+      },
+      "neutral": "brightness=0, contrast=1, exposure_ev=0",
+      "working_domain": "linear-sRGB EV, then encoded-sRGB tone"
+    },
+    "color_adjustment": {
+      "label": "色彩调整",
+      "parameters": {
+        "temperature": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "unit": "relative; positive warm",
+          "description": ""
+        },
+        "tint": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "unit": "relative; positive magenta",
+          "description": ""
+        },
+        "vibrance": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        },
+        "saturation": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 3,
+          "unit": "factor",
+          "description": ""
+        }
+      },
+      "neutral": "temperature=tint=vibrance=0, saturation=1",
+      "working_domain": "encoded-sRGB"
+    },
+    "hue_saturation": {
+      "label": "色相与饱和度",
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "master",
+            "reds",
+            "yellows",
+            "greens",
+            "cyans",
+            "blues",
+            "magentas",
+            "colorize"
+          ],
+          "default": "master"
+        },
+        "color_space": {
+          "type": "string",
+          "enum": [
+            "hsl",
+            "hsv"
+          ],
+          "default": "hsl"
+        },
+        "hue_degrees": {
+          "type": "number",
+          "default": 0,
+          "minimum": -180,
+          "maximum": 180,
+          "unit": "degrees",
+          "description": ""
+        },
+        "saturation": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 3,
+          "unit": "factor",
+          "description": ""
+        },
+        "lightness": {
+          "type": "number",
+          "default": 0,
+          "minimum": -1,
+          "maximum": 1,
+          "unit": "HSL L / HSV V relative",
+          "description": ""
+        },
+        "overlap_degrees": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0.01,
+          "maximum": 60,
+          "unit": "degrees",
+          "description": ""
+        },
+        "colorize_saturation": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "absolute",
+          "description": ""
+        }
+      },
+      "neutral": "mode=master, hue_degrees=lightness=0, saturation=1",
+      "working_domain": "encoded-sRGB"
+    },
+    "color_balance": {
+      "label": "色彩平衡",
+      "parameters": {
+        "shadows": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "midtones": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "highlights": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "preserve_lightness": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "neutral": "all offsets=0; preservation means HSL L, not physical luminance",
+      "working_domain": "encoded-sRGB"
+    },
+    "levels": {
+      "label": "色阶",
+      "parameters": {
+        "channel": {
+          "type": "string",
+          "enum": [
+            "rgb",
+            "r",
+            "g",
+            "b"
+          ],
+          "default": "rgb"
+        },
+        "input_black": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        },
+        "input_white": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        },
+        "gamma": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.01,
+          "maximum": 10,
+          "unit": "relative",
+          "description": ""
+        },
+        "output_black": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        },
+        "output_white": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        }
+      },
+      "neutral": "black=0, white=1, gamma=1",
+      "working_domain": "encoded-sRGB"
+    },
+    "curves": {
+      "label": "色彩曲线",
+      "parameters": {
+        "master": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "default": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "description": "x strictly increasing; endpoints x=0,1; y monotone unless explicitly permitted"
+        },
+        "red": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "default": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "description": "x strictly increasing; endpoints x=0,1; y monotone unless explicitly permitted"
+        },
+        "green": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "default": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "description": "x strictly increasing; endpoints x=0,1; y monotone unless explicitly permitted"
+        },
+        "blue": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "default": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "description": "x strictly increasing; endpoints x=0,1; y monotone unless explicitly permitted"
+        },
+        "allow_nonmonotonic": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "neutral": "all point lists [[0,0],[1,1]]; single channels before master; piecewise linear",
+      "working_domain": "encoded-sRGB"
+    },
+    "sharpen": {
+      "label": "锐化",
+      "parameters": {
+        "amount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "unit": "four-neighbor Laplacian factor",
+          "description": ""
+        }
+      },
+      "neutral": "amount=0",
+      "working_domain": "encoded-sRGB"
+    },
+    "unsharp_mask": {
+      "label": "反锐化蒙版",
+      "parameters": {
+        "amount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 3,
+          "unit": "factor",
+          "description": ""
+        },
+        "radius_px": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 64,
+          "unit": "Gaussian sigma pixels",
+          "description": ""
+        },
+        "threshold": {
+          "type": "number",
+          "default": 0.02,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "max absolute encoded RGB difference",
+          "description": ""
+        }
+      },
+      "neutral": "amount=0 or radius_px=0; threshold=0 safely includes every nonzero difference",
+      "working_domain": "encoded-sRGB"
+    },
+    "blur": {
+      "label": "图像模糊",
+      "parameters": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "gaussian",
+            "box",
+            "rotational"
+          ],
+          "default": "gaussian"
+        },
+        "radius_px": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64,
+          "unit": "Gaussian sigma / rounded box half-width pixels",
+          "description": ""
+        },
+        "angle_degrees": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 45,
+          "unit": "total rotation span degrees",
+          "description": ""
+        },
+        "center": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        "samples": {
+          "type": "integer",
+          "default": 17,
+          "minimum": 3,
+          "maximum": 65,
+          "unit": "integer",
+          "description": ""
+        }
+      },
+      "neutral": "radius_px=0; rotational uses angle_degrees=0",
+      "working_domain": "linear-sRGB, alpha/mask normalized"
+    },
+    "edge_preserving_blur": {
+      "label": "保边模糊",
+      "parameters": {
+        "radius_px": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 20,
+          "unit": "pixels",
+          "description": ""
+        },
+        "sigma_color": {
+          "type": "number",
+          "default": 0.1,
+          "minimum": 0.001,
+          "maximum": 1,
+          "unit": "encoded RGB distance",
+          "description": ""
+        },
+        "sigma_space_px": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0.1,
+          "maximum": 32,
+          "unit": "pixels",
+          "description": ""
+        },
+        "step": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 20,
+          "unit": "integer",
+          "description": ""
+        }
+      },
+      "neutral": "radius_px=0; resource budget enforced",
+      "working_domain": "encoded-sRGB"
+    },
+    "glow": {
+      "label": "辉光",
+      "parameters": {
+        "intensity": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "unit": "factor",
+          "description": ""
+        },
+        "radius_px": {
+          "type": "number",
+          "default": 8,
+          "minimum": 0,
+          "maximum": 64,
+          "unit": "Gaussian sigma pixels",
+          "description": ""
+        },
+        "threshold": {
+          "type": "number",
+          "default": 0.75,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "linear relative luminance threshold; positive restricts brighter sources",
+          "description": ""
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffffff"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "add",
+            "screen",
+            "soft_light",
+            "overlay",
+            "lighten"
+          ],
+          "default": "screen"
+        }
+      },
+      "neutral": "intensity=0",
+      "working_domain": "linear-sRGB"
+    },
+    "film_grain": {
+      "label": "胶片颗粒",
+      "parameters": {
+        "amount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 0.25,
+          "unit": "noise amplitude in encoded RGB",
+          "description": ""
+        },
+        "size_px": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 16,
+          "unit": "pixels",
+          "description": ""
+        },
+        "color_amount": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        },
+        "shadow_bias": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "relative",
+          "description": ""
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "smooth",
+            "grainy"
+          ],
+          "default": "smooth"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 4294967295,
+          "unit": "integer",
+          "description": ""
+        }
+      },
+      "neutral": "amount=0; local PCG64 seed, no global RNG mutation",
+      "working_domain": "encoded-sRGB"
+    },
+    "chromatic_aberration": {
+      "label": "镜头色散效果",
+      "parameters": {
+        "amount_px": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 32,
+          "unit": "maximum one-sided channel displacement pixels",
+          "description": ""
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "linear",
+            "radial",
+            "barrel",
+            "swirl",
+            "diagonal"
+          ],
+          "default": "linear"
+        },
+        "center": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "default": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "neutral": "amount_px=0; this ADDS color fringing, not a correction",
+      "working_domain": "encoded-sRGB"
+    },
+    "channels": {
+      "label": "通道诊断",
+      "parameters": {},
+      "neutral": "RGB result unchanged; R/G/B/A diagnostic grayscale outputs",
+      "working_domain": "encoded-sRGB"
+    }
+  }
+}

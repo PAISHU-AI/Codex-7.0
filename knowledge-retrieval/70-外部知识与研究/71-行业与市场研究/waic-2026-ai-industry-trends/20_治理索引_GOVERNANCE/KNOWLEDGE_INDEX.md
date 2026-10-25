@@ -1,0 +1,10 @@
+# Knowledge Index
+
+| knowledge_id | title | scope | current_version | current_file | status | freshness_status | source_ids | last_verified_at | review_due_at | owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-00-INDEX-90DD1B44B31E | 知识库索引 | 70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends | 1.1 | 10_知识文档_KB/00-index-90dd1b44b31e__20260925.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02 | null | 2026-09-17 | PAISHU |
+| KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-01-TREND-MAP-B1BF3C531F67 | 2026 AI 产业趋势地图 | 70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends | 1.0 | 10_知识文档_KB/01-trend-map-b1bf3c531f67__20260917.md | active | current | SRC-20260917-001-01, SRC-20260917-001-02, SRC-20260921-002 | 2026-09-21 | 2026-12-21 | PAISHU |
+| KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-02-INDUSTRY-CARDS-3268091D5A83 | 行业与场景卡片 | 70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends | 1.1 | 10_知识文档_KB/02-industry-cards-3268091d5a83__20260925.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02 | null | 2026-09-17 | PAISHU |
+| KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-03-RAG-QA-525A6DA5970D | 检索问答条目 | 70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends | 1.0 | 10_知识文档_KB/03-rag-qa-525a6da5970d__20260917.md | deprecated | deprecated | SRC-20260917-001-01, SRC-20260917-001-02 | null | 2026-09-17 | PAISHU |
+| KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-04-VERIFICATION-CHECKLIST-4E504FEF7276 | 趋势与选题抽用前核验清单 | 70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends | 1.0 | 10_知识文档_KB/04-verification-checklist-4e504fef7276__20260917.md | active | current | SRC-20260917-001-01, SRC-20260917-001-02 | 2026-09-24 | 2027-03-24 | PAISHU |
+| KB-71-WAIC-2026-AI-INDUSTRY-TRENDS-05-UPDATE-INTAKE-PROTOCOL-99BCA2C01719 | 资料补充与迭代协议 | 70-外部知识与研究/71-行业与市场研究/waic-2026-ai-industry-trends | 1.0 | 10_知识文档_KB/05-update-intake-protocol-99bca2c01719__20260917.md | deprecated | deprecated | SRC-20260917-001-01, SRC-20260917-001-02 | null | 2026-09-17 | PAISHU |

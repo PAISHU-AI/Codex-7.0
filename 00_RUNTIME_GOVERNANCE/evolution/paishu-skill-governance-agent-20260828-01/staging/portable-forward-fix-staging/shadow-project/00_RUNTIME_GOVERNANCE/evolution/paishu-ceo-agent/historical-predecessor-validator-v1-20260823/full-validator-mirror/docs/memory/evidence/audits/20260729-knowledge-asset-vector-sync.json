@@ -1,0 +1,118 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-29T18:37:00+08:00",
+  "source_line": "User asked to execute vector ingestion and check whether anything else had not been ingested.",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "执行向量入库，最好检查还有什么没有做向量入库的一并入库",
+    "action_class": "A2",
+    "mutation_authority": "bounded_vector_publish_rebuild_and_paishu_global_v2_upsert_only"
+  },
+  "missing_assets_discovered": [
+    {
+      "source_asset": "knowledge-retrieval/06_RESEARCH/building-second-brain-methodology",
+      "publish_file": "knowledge-retrieval/10_GOVERNANCE/vector-publish/82_打造第二大脑方法论知识资产_待审核.md",
+      "source_status": "review",
+      "retrieval_policy": "non-retrievable-until-review"
+    },
+    {
+      "source_asset": "knowledge-retrieval/10_GOVERNANCE/knowledge-base-architecture",
+      "publish_file": "knowledge-retrieval/10_GOVERNANCE/vector-publish/83_知识库架构专题资产_待审核.md",
+      "source_status": "review",
+      "retrieval_policy": "non-retrievable-until-review"
+    }
+  ],
+  "preconditions": {
+    "service_health": "ok",
+    "pre_ingest_backup": "created_outside_workspace_under_private_tmp",
+    "backup_path": "/private/tmp/paishu_knowledge-preingest-stripfix-20260729-182538.dump",
+    "backup_sha256": "sha256:e737ccbc8f9711357ef5384882c6cd0b671e72089f0282644d8a61d588a17521",
+    "backup_validation": "pg_restore --list passed",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_root_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_root_aggregate_sha256": "sha256:d243bba1ec39ec82f73434315f66744bef23da2b5c32076830953916fb52d2f8",
+    "pre_ingest_drift": {
+      "changed_documents": 0,
+      "missing_documents": 2,
+      "enabled_extras": 0
+    }
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "builder_sha256": "sha256:372742dbda5419bc85588b461816e77cfd09ef77f3148160da45329a814cc54d",
+    "builder_change": "Added explicit stable publish filenames for building-second-brain-methodology and knowledge-base-architecture so existing IDs do not shift.",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "manifest_file_sha256": "sha256:b6d9e83b4303e221a2b6586e8535a7668072e4c131c7f594d883a341898f28c2",
+    "included": 83,
+    "excluded": 6,
+    "new_stable_external_ids": {
+      "82": "knowledge-retrieval/06_RESEARCH/building-second-brain-methodology",
+      "83": "knowledge-retrieval/10_GOVERNANCE/knowledge-base-architecture"
+    },
+    "new_publish_file_hashes": {
+      "82_打造第二大脑方法论知识资产_待审核.md": "sha256:421020113a18d81f57720ea3f1ca28986a808c5b698fc943e7a83cdb8fe515b6",
+      "83_知识库架构专题资产_待审核.md": "sha256:33112eb100f94beff251021e6d21fc24d585f33ae763a77b569909a0f0cb4f4c"
+    }
+  },
+  "ingest": {
+    "final_ingested": 83,
+    "final_skipped": 0,
+    "final_failed": 0,
+    "delete_document": false,
+    "enable_document": false,
+    "disable_document": false,
+    "status_compatibility_patch": "active_internal mapped to active in process memory for this run",
+    "content_hash_compatibility_patch": "Markdown content was stripped in process memory for this run to match the read-only governance auditor's normalized_content_hash contract",
+    "persistent_importer_changed": false
+  },
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 79,
+    "metadata_complete": 79,
+    "publish_records": 83,
+    "source_documents": 83,
+    "database_documents": 137,
+    "enabled_documents": 49,
+    "disabled_extras": 54,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "chunk_count": 676,
+    "status": "synced_with_disabled_extras"
+  },
+  "smoke_tests": [
+    {
+      "query": "客户素材需求清单 资料采集 验收规则",
+      "top_sources": ["01_客户素材与资料采集_结构与验收规则.md"],
+      "status": "passed"
+    },
+    {
+      "query": "知识库架构 扁平召回 精准回源",
+      "expected_default_retrieval": false,
+      "reason": "The new knowledge-base-architecture publish document is review/staged and non-retrievable-until-review; direct manifest/database presence was verified instead.",
+      "status": "passed"
+    },
+    {
+      "query": "打造第二大脑 PARA CODE 工作流",
+      "expected_default_retrieval": false,
+      "reason": "The new building-second-brain publish document is review/staged and non-retrievable-until-review; direct manifest/database presence was verified instead.",
+      "status": "passed"
+    }
+  ],
+  "stale_check": {
+    "command": "paishu-kb stale --overdue-days 180",
+    "documents": []
+  },
+  "source_authority_preserved": true,
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "notes": [
+    "Canonical source remains knowledge-retrieval/.",
+    "paishu-global-v2 remains a derived vector projection only.",
+    "Review-state documents were ingested for parity but remain excluded from default retrieval.",
+    "No Portable Runtime, Live Runtime, Current package, Skill, Agent, remote provider, collection deletion, source deletion, enable action, or disable action was changed."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paihang-image-job/v1",
+  "title": "<UserName> Image Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "vertical_skill",
+    "operation",
+    "model_execution_path",
+    "direct_invocation_by_vertical",
+    "code_rendered_deliverable",
+    "creative_brief",
+    "generation_instruction",
+    "model_prompt_boundary",
+    "references",
+    "constraints",
+    "transparency",
+    "text_lock",
+    "qa_profile"
+  ],
+  "properties": {
+    "schema_version": {"const": "paihang-image-job/v1"},
+    "job_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$"},
+    "vertical_skill": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "operation": {"enum": ["generate", "edit"]},
+    "model_execution_path": {"const": "system-built-in-gpt-image-2"},
+    "direct_invocation_by_vertical": {"const": false},
+    "code_rendered_deliverable": {"const": false},
+    "creative_brief": {"type": "string", "minLength": 1},
+    "generation_instruction": {"type": "string", "minLength": 1},
+    "model_prompt_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_receives_only_generation_instruction",
+        "allowed_model_payload_fields",
+        "excluded_from_model_payload"
+      ],
+      "properties": {
+        "model_receives_only_generation_instruction": {"const": true},
+        "allowed_model_payload_fields": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "generation_instruction"},
+            {"const": "reference_image_handles"},
+            {"const": "host_generation_options"}
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "excluded_from_model_payload": {
+          "type": "array",
+          "minItems": 6,
+          "contains": {"const": "reasoning_or_analysis"},
+          "items": {
+            "enum": [
+              "reasoning_or_analysis",
+              "content_strategy",
+              "creative_brief",
+              "evidence_ledger",
+              "source_materials",
+              "handoff_packet",
+              "qa_notes"
+            ]
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "role", "required"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "role": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must_preserve", "may_change", "forbidden", "aspect_ratio", "variant_count"],
+      "properties": {
+        "must_preserve": {"type": "array", "items": {"type": "string"}},
+        "may_change": {"type": "array", "items": {"type": "string"}},
+        "forbidden": {"type": "array", "items": {"type": "string"}},
+        "aspect_ratio": {"type": "string", "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"},
+        "variant_count": {"type": "integer", "minimum": 1, "maximum": 16}
+      }
+    },
+    "transparency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested", "user_confirmed", "silent_alpha_postprocessing_allowed"],
+      "properties": {
+        "requested": {"type": "boolean"},
+        "user_confirmed": {"type": "boolean"},
+        "silent_alpha_postprocessing_allowed": {"const": false}
+      }
+    },
+    "text_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exact_glyphs", "extra_controlled_glyphs_allowed"],
+      "properties": {
+        "exact_glyphs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "extra_controlled_glyphs_allowed": {"const": false}
+      }
+    },
+    "qa_profile": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"operation": {"const": "edit"}}, "required": ["operation"]},
+      "then": {"properties": {"references": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"transparency": {"properties": {"requested": {"const": true}}}}},
+      "then": {"properties": {"transparency": {"properties": {"user_confirmed": {"const": true}}}}}
+    }
+  ]
+}

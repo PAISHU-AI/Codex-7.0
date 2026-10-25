@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>获客文案脚本拆解完整方法论｜干净版</title>
+<style>
+@font-face{font-family:"Noto Sans SC";src:url("assets/NotoSansSC-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--paper:#f2eee5;--white:#fffdf8;--ink:#121313;--muted:#6c6a65;--line:#d7d0c2;--wine:#701f2b;--red:#b6403f;--gold:#bd922e;--blue:#244d83;--teal:#2d7163;--sage:#b9c7a7;--yellow:#e0b94d;--violet:#4b3d6e}
+html{scroll-behavior:smooth;background:#191a1b}
+body{margin:0;color:var(--ink);font-family:"Noto Sans SC",sans-serif;background:#191a1b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.viewer{position:sticky;top:0;z-index:20;height:48px;background:rgba(18,19,19,.92);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#fff;font-size:13px;border-bottom:1px solid #383a3a}
+.viewer b{font-weight:750}.viewer span{color:#aaa}.viewer button{border:1px solid #5b5d5d;background:#fff;color:#111;padding:8px 13px;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
+.book{padding:24px 0 64px}
+.page{width:210mm;height:297mm;margin:0 auto 22px;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;box-shadow:0 16px 50px rgba(0,0,0,.28)}
+.page:last-child{page-break-after:auto}
+.safe{position:absolute;inset:18mm 19mm 17mm}
+.folio{position:absolute;left:19mm;right:19mm;bottom:7mm;border-top:1px solid rgba(18,19,19,.18);padding-top:2.2mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--muted)}
+.dark .folio,.photo .folio{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.65)}
+.kicker{font-size:7.5pt;text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:var(--wine)}
+.chapter{font-size:7pt;letter-spacing:.12em;font-weight:800;color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font-size:38pt;line-height:1.05;font-weight:900;letter-spacing:0}
+h2{font-size:25pt;line-height:1.12;font-weight:900;letter-spacing:0}
+h3{font-size:11pt;line-height:1.35;font-weight:850}
+p{font-size:9pt;line-height:1.62;color:#393937}
+.lead{font-size:13pt;line-height:1.5;font-weight:650;color:var(--ink)}
+.small{font-size:7.4pt;line-height:1.52;color:var(--muted)}
+.rule{height:1px;background:var(--line)}
+.accent{color:var(--wine)}.gold{color:var(--gold)}.blue{color:var(--blue)}.teal{color:var(--teal)}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8mm;padding-bottom:3mm;border-bottom:1px solid var(--line)}
+.page-head .label{font-size:8pt;font-weight:800;color:var(--wine)}
+.page-head .index{font-size:7pt;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:1.5mm;border:1px solid currentColor;padding:1.2mm 2.4mm;border-radius:999px;font-size:7pt;font-weight:800}
+.num{font-size:44pt;line-height:.9;font-weight:900;color:var(--wine)}
+.big-num{font-size:90pt;line-height:.8;font-weight:900;letter-spacing:-.06em}
+.cover{background:#101314;color:white}
+.cover-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 82% 22%,#30483f 0,#17211e 24%,#101314 57%),linear-gradient(135deg,#101314,#26332f)}
+.cover-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:16mm 16mm;mask-image:linear-gradient(90deg,#000,transparent 76%)}
+.cover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56mm;z-index:1;background:linear-gradient(180deg,rgba(16,19,20,0),#101314 54%)}
+.cover .safe{display:flex;flex-direction:column;justify-content:space-between;z-index:3}
+.cover .folio{z-index:4}
+.cover h1{max-width:125mm;font-size:41pt}.cover .sub{font-size:12pt;line-height:1.6;color:#dbdedc;max-width:106mm;margin-top:6mm}
+.cover .meta{display:flex;gap:8mm;align-items:flex-end}.cover .meta strong{font-size:20pt}.cover .meta span{font-size:7.5pt;color:#aeb4b1;line-height:1.55}
+.cover-mark{position:absolute;right:18mm;top:16mm;width:24mm;height:24mm;border:4px solid var(--yellow);border-left-color:transparent;transform:rotate(45deg)}
+.toc{display:grid;grid-template-columns:44mm 1fr;gap:12mm;height:220mm;align-items:start}
+.toc-left{height:100%;border-right:1px solid var(--line);padding-right:8mm}.toc-left .big-num{color:var(--wine);margin:14mm 0 5mm}.toc-left p{font-size:8pt}
+.toc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}.toc-item{padding:5.2mm 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:10mm 1fr;gap:3mm}.toc-item b{font-size:9pt}.toc-item span{font-size:7.5pt;color:var(--muted);line-height:1.45}.toc-item i{font-style:normal;font-size:7pt;color:var(--gold);font-weight:900}
+.thesis-grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:10mm}.migration{min-height:76mm;padding:8mm 7mm;position:relative;overflow:hidden;color:white}.migration.cognitive{background:var(--wine)}.migration.action{background:var(--blue)}.migration .ghost{position:absolute;right:-5mm;bottom:-18mm;font-size:86pt;line-height:1;font-weight:900;color:rgba(255,255,255,.09)}.migration h3{font-size:15pt;margin-bottom:4mm}.migration p{color:rgba(255,255,255,.84)}
+.equation{margin-top:7mm;display:grid;grid-template-columns:1fr 10mm 1fr 10mm 1fr 10mm 1fr 10mm 1fr;align-items:center}.eq{height:32mm;border-top:3px solid var(--wine);padding-top:3mm}.eq b{font-size:8.5pt}.eq span{display:block;font-size:7pt;color:var(--muted);margin-top:1mm}.plus{text-align:center;font-size:16pt;color:var(--gold)}
+.layers{margin-top:8mm;border-top:1px solid var(--ink)}.layer{display:grid;grid-template-columns:18mm 42mm 1fr 35mm;gap:5mm;padding:7mm 0;border-bottom:1px solid var(--line);align-items:center}.layer .ln{font-size:22pt;font-weight:900;color:var(--wine)}.layer h3{font-size:13pt}.layer .tags{display:flex;flex-wrap:wrap;gap:1.5mm}.layer .tags span{font-size:7pt;border:1px solid var(--line);padding:1mm 1.7mm}.layer .out{font-size:7.5pt;color:var(--muted);text-align:right}
+.pdf-map{position:relative;background:var(--ink);color:white}.pdf-map .safe{display:grid;grid-template-rows:auto 1fr auto}.pdf-map h2{color:white;max-width:150mm}.pdf-spine{display:grid;grid-template-columns:1fr 18mm 1fr 18mm 1fr;align-items:center;margin-top:10mm}.pdf-block{height:113mm;padding:8mm 7mm;position:relative;overflow:hidden}.pdf-block.p{background:var(--wine)}.pdf-block.d{background:var(--blue)}.pdf-block.f{background:var(--teal)}.pdf-block .letter{font-size:64pt;line-height:.8;font-weight:900;color:rgba(255,255,255,.18)}.pdf-block h3{font-size:18pt;margin:5mm 0 3mm}.pdf-block p{color:rgba(255,255,255,.8)}.pdf-block ul{padding-left:4mm;margin:5mm 0}.pdf-block li{font-size:8pt;line-height:1.6;margin:1.5mm 0}.chev{font-size:30pt;text-align:center;color:var(--yellow)}
+.dark{background:#151818;color:white}.dark h2,.dark h3,.dark p{color:white}.dark .page-head{border-color:#3c4140}.dark .page-head .index{color:#858b89}
+.paradox-quote{font-size:27pt;line-height:1.24;font-weight:850;max-width:160mm;margin:14mm 0 10mm}.paradox-quote em{font-style:normal;color:var(--yellow)}
+.sequence{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #474b4a;border-bottom:1px solid #474b4a}.sequence>div{padding:6mm 3mm;border-right:1px solid #474b4a;min-height:60mm}.sequence>div:last-child{border-right:0}.sequence b{display:block;font-size:16pt;color:var(--yellow);margin-bottom:3mm}.sequence span{font-size:7.5pt;line-height:1.5;color:#c7ccca}
+.diagnosis{background:#e9edf3}.cause{margin-top:9mm;position:relative}.cause:before{content:"";position:absolute;left:14mm;top:10mm;bottom:10mm;width:2px;background:var(--blue)}.cause-row{display:grid;grid-template-columns:28mm 1fr 50mm;gap:6mm;align-items:center;min-height:30mm;border-bottom:1px solid #c5ced9}.cause-row .dot{width:10mm;height:10mm;margin-left:9mm;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center;font-size:7pt;font-weight:900;z-index:1}.cause-row b{font-size:10pt}.cause-row span{font-size:7.5pt;color:#556170}.cause-row strong{text-align:right;font-size:8pt;color:var(--blue)}
+.formula-page{background:#dfe9e3}.orbit{position:relative;height:136mm;margin-top:5mm}.orbit .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54mm;height:54mm;border-radius:50%;background:var(--teal);color:white;display:grid;place-items:center;text-align:center;padding:8mm}.orbit .center b{font-size:15pt}.orbit .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(45,113,99,.34);border-radius:50%}.orbit .r1{width:94mm;height:94mm}.orbit .r2{width:148mm;height:148mm}.orbit .step{position:absolute;width:52mm;padding:4mm;border-top:3px solid var(--teal);background:rgba(255,255,255,.56)}.orbit .step b{display:block;font-size:9.5pt}.orbit .step span{font-size:7pt;color:#48635d}.orbit .s1{left:0;top:12mm}.orbit .s2{right:0;top:12mm}.orbit .s3{left:0;bottom:8mm}.orbit .s4{right:0;bottom:8mm}
+.timeline{margin-top:9mm;display:grid;grid-template-columns:repeat(6,1fr);min-height:158mm;align-items:end}.phase{position:relative;border-left:1px solid var(--line);padding:0 4mm 6mm;height:calc(70mm + var(--h));background:var(--white);display:flex;flex-direction:column;justify-content:space-between}.phase:nth-child(1){--h:0mm}.phase:nth-child(2){--h:14mm}.phase:nth-child(3){--h:28mm}.phase:nth-child(4){--h:42mm}.phase:nth-child(5){--h:56mm}.phase:nth-child(6){--h:70mm;background:var(--wine);color:white}.phase .pn{font-size:26pt;font-weight:900;color:var(--gold)}.phase h3{font-size:11pt}.phase p{font-size:7.3pt}.phase:nth-child(6) p{color:#eadcdf}.phase:after{content:"";position:absolute;left:-2px;top:0;width:4px;height:18mm;background:var(--gold)}
+.beats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:8mm;border-top:1px solid var(--ink);border-left:1px solid var(--line)}.beat{min-height:50mm;padding:5mm;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}.beat .bn{font-size:24pt;font-weight:900;color:var(--wine)}.beat h3{margin:2mm 0}.beat p{font-size:7.7pt}.beat.highlight{background:var(--ink);color:white}.beat.highlight h3,.beat.highlight p{color:white}.beat.highlight .bn{color:var(--yellow)}
+.split{display:grid;grid-template-columns:1fr 1fr;height:235mm}.split-pane{padding:18mm 14mm 14mm 19mm}.split-pane+ .split-pane{padding-left:14mm;padding-right:19mm}.split-pane.evidence{background:#ece7dc}.split-pane.cta{background:var(--blue);color:white}.split-pane.cta p,.split-pane.cta h2,.split-pane.cta h3{color:white}.proof-row{display:grid;grid-template-columns:16mm 1fr;padding:5mm 0;border-bottom:1px solid var(--line)}.proof-row b{font-size:13pt;color:var(--wine)}.proof-row span{font-size:7.4pt;color:var(--muted);line-height:1.45}.funnel{margin-top:9mm}.funnel div{height:24mm;margin:0 auto 3mm;display:flex;align-items:center;justify-content:center;font-size:8pt;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}.funnel div:nth-child(1){width:100%}.funnel div:nth-child(2){width:82%}.funnel div:nth-child(3){width:64%}.funnel div:nth-child(4){width:46%;background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.matrix{margin-top:8mm;border-top:2px solid var(--ink)}.matrix-row{display:grid;grid-template-columns:33mm 47mm 1fr 42mm;border-bottom:1px solid var(--line);min-height:26mm}.matrix-row>div{padding:4mm;border-right:1px solid var(--line);font-size:7.6pt;line-height:1.45}.matrix-row>div:last-child{border-right:0}.matrix-row.head{min-height:auto;background:var(--ink);color:white}.matrix-row.head>div{font-size:7pt;font-weight:800}.channel{font-weight:900;font-size:9pt!important}.c-video{color:var(--red)}.c-note{color:var(--wine)}.c-wechat{color:var(--teal)}.c-live{color:var(--blue)}.c-private{color:var(--violet)}
+.score-layout{display:grid;grid-template-columns:62mm 1fr;gap:11mm;margin-top:8mm}.score-ring{width:58mm;height:58mm;border-radius:50%;background:conic-gradient(var(--wine) 0 75%,var(--gold) 75% 90%,#ddd4c5 90%);display:grid;place-items:center;position:relative}.score-ring:after{content:"";position:absolute;inset:9mm;border-radius:50%;background:var(--paper)}.score-ring strong{z-index:1;font-size:34pt;line-height:1}.score-ring span{z-index:1;position:absolute;top:37mm;font-size:7pt;color:var(--muted)}
+.metrics{border-top:1px solid var(--ink)}.metric{display:grid;grid-template-columns:38mm 1fr 10mm;gap:3mm;align-items:center;padding:3.2mm 0;border-bottom:1px solid var(--line)}.metric b{font-size:7.6pt}.metric i{height:4mm;background:#ddd6c9;display:block;position:relative}.metric i:after{content:"";position:absolute;inset:0;width:var(--w);background:var(--wine)}.metric span{text-align:right;font-size:7pt;color:var(--muted)}
+.grade{margin-top:10mm;display:grid;grid-template-columns:repeat(5,1fr)}.grade div{padding:4mm;border-right:1px solid var(--line);min-height:34mm}.grade div:last-child{border-right:0}.grade b{font-size:11pt}.grade span{display:block;font-size:7pt;color:var(--muted);margin-top:1.5mm}
+.sop{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm;margin-top:8mm}.sop-step{min-height:54mm;padding:4mm 3mm;background:var(--white);border-top:4px solid var(--wine)}.sop-step:nth-child(2n){border-color:var(--gold)}.sop-step b{font-size:16pt;color:var(--wine)}.sop-step h3{font-size:8pt;margin:2mm 0}.sop-step p{font-size:6.8pt;line-height:1.45}
+.workbench{margin-top:9mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm}.field{border-bottom:1px solid var(--ink);padding-bottom:3mm}.field b{font-size:7.4pt;color:var(--wine)}.field span{display:block;margin-top:3mm;height:6mm;border-bottom:1px dotted #b5afa3}
+.source-page{background:#111315;color:white}.source-page h2,.source-page p{color:white}.source-frame{margin-top:7mm;height:164mm;background:#090a0a;border:1px solid #3a3e3d;display:grid;place-items:center;padding:4mm}.source-frame img{width:100%;height:100%;object-fit:contain}.source-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:5mm}.source-notes div{border-top:2px solid var(--yellow);padding-top:2mm}.source-notes b{font-size:7.8pt}.source-notes span{display:block;font-size:6.8pt;color:#b8bfbc;margin-top:1mm;line-height:1.45}
+.closing{background:var(--wine);color:white}.closing .safe{display:flex;flex-direction:column;justify-content:space-between}.closing h2{font-size:36pt;max-width:150mm;color:white}.closing .statement{font-size:14pt;line-height:1.55;max-width:138mm;color:#f0e3df}.closing .lineage{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}.closing .lineage span{height:32mm;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;text-align:center;font-size:7.5pt;padding:3mm}.closing .lineage span:last-child{background:var(--yellow);color:var(--ink);border-color:var(--yellow);font-weight:900}
+.five-map{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:12mm}.five-card{min-height:142mm;padding:7mm 5mm;color:white;display:flex;flex-direction:column}.five-card:nth-child(1){background:var(--wine)}.five-card:nth-child(2){background:var(--blue)}.five-card:nth-child(3){background:var(--teal)}.five-card:nth-child(4){background:var(--violet)}.five-card:nth-child(5){background:var(--gold);color:var(--ink)}.five-card .letter{font-size:38pt;line-height:.9;font-weight:900;color:rgba(255,255,255,.2)}.five-card:nth-child(5) .letter{color:rgba(0,0,0,.15)}.five-card h3{font-size:12pt;margin:6mm 0 1mm}.five-card p{font-size:7pt;color:inherit;opacity:.82}.five-card ul{padding-left:4mm;margin:7mm 0 0}.five-card li{font-size:7pt;line-height:1.55;margin:1.5mm 0}.psych-page{background:#ece7f3}.psych-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:10mm}.psych-card{min-height:72mm;padding:5mm;background:rgba(255,255,255,.7);border-top:4px solid var(--violet)}.psych-card b{font-size:18pt;color:var(--violet)}.psych-card h3{margin:4mm 0 2mm}.psych-card p{font-size:7.4pt}.psych-rule{margin-top:10mm;background:var(--violet);color:white;padding:7mm;display:grid;grid-template-columns:1fr 1fr;gap:8mm}.psych-rule p{color:#ece7f3}.strategy-page{background:#f0ead8}.strategy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:9mm}.strategy-card{min-height:144mm;padding:7mm;background:var(--white);border-top:5px solid var(--c)}.strategy-card:nth-child(1){--c:var(--violet)}.strategy-card:nth-child(2){--c:#b1a925}.strategy-card:nth-child(3){--c:#2ca65c}.strategy-card h3{font-size:14pt;color:var(--c);margin-bottom:7mm}.strategy-card dl{margin:0}.strategy-card dt{font-size:8pt;font-weight:850;margin-top:4mm}.strategy-card dd{font-size:7.3pt;color:var(--muted);line-height:1.5;margin:1mm 0}.strategy-card ol{padding-left:5mm;margin:0}.strategy-card li{font-size:7.3pt;line-height:1.5;margin:2.5mm 0}.timeline.seven{grid-template-columns:repeat(7,1fr)}.timeline.seven .phase:nth-child(7){--h:84mm;background:var(--wine);color:white}.timeline.seven .phase:nth-child(7) p{color:#eadcdf}.beats.twelve{grid-template-columns:repeat(3,1fr)}.beats.twelve .beat{min-height:39mm}.provenance{margin-top:10mm;border-top:2px solid var(--ink)}.prov-row{display:grid;grid-template-columns:35mm 1fr;padding:7mm 0;border-bottom:1px solid var(--line)}.prov-row b{font-size:10pt;color:var(--wine)}.prov-row p{font-size:8pt}
+@media print{.viewer{display:none}.book{padding:0}.page{margin:0;box-shadow:none}}
+@media screen and (max-width:840px){.viewer{position:relative;width:210mm}.book{width:210mm}.page{margin-left:0;margin-right:0}}
+</style>
+</head>
+<body>
+<header class="viewer"><b>获客文案脚本拆解完整方法论 · HTML 母版</b><span>18 页 · A4</span><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
+<main class="book">
+
+<section class="page cover photo" id="p1">
+  <div class="cover-bg"></div><div class="cover-grid"></div><div class="cover-mark"></div>
+  <div class="safe">
+    <div><div class="kicker" style="color:var(--yellow)">Customer Acquisition Copy System · v3.0</div><h1 style="margin-top:7mm">获客文案脚本<br>拆解完整方法论</h1><p class="sub">四层系统、五步说服链、七级心理迁移：把原始内容重构成能够识别客户、改变解释、建立信任并承接线索的完整脚本。</p></div>
+    <div class="meta"><strong>从账号底座<br>到线索承接</strong><span>适用：专家 IP / 咨询 / 培训 / 知识产品<br>B2B 服务 / 私域获客 / 短视频脚本</span></div>
+  </div>
+  <div class="folio"><span></span><span>2026</span></div>
+</section>
+
+<section class="page" id="p2"><div class="safe">
+  <div class="page-head"><span class="label">阅读地图</span><span class="index">OVERVIEW / 02</span></div>
+  <div class="toc">
+    <aside class="toc-left"><div class="kicker">System map</div><div class="big-num mono">18</div><p>这不是文案公式清单，而是一套从商业底座、证据、说服、动机到转化承接的完整操作系统。</p></aside>
+    <div class="toc-list">
+      <div class="toc-item"><i>01</i><div><b>核心判断</b><span>获客文案完成两次迁移</span></div></div>
+      <div class="toc-item"><i>02</i><div><b>四层框架</b><span>底座、证据、结构、策略</span></div></div>
+      <div class="toc-item"><i>03</i><div><b>五步说服链</b><span>悖论、诊断、公式、动机、CTA</span></div></div>
+      <div class="toc-item"><i>04</i><div><b>流量悖论</b><span>制造可解释的认知裂缝</span></div></div>
+      <div class="toc-item"><i>05</i><div><b>深度诊断</b><span>把症状改写成因果链</span></div></div>
+      <div class="toc-item"><i>06</i><div><b>解决公式</b><span>把新解释变成抓手</span></div></div>
+      <div class="toc-item"><i>07</i><div><b>动机与策略</b><span>心理洞察、内容目标与用户障碍</span></div></div>
+      <div class="toc-item"><i>08</i><div><b>心理迁移</b><span>七级推进用户判断</span></div></div>
+      <div class="toc-item"><i>09</i><div><b>十二拍脚本</b><span>完整脚本的节拍结构</span></div></div>
+      <div class="toc-item"><i>10</i><div><b>承接与质检</b><span>CTA、渠道、评分卡与 SOP</span></div></div>
+    </div>
+  </div>
+</div><div class="folio"><span>获客文案脚本拆解方法论</span><span>02</span></div></section>
+
+<section class="page" id="p3"><div class="safe">
+  <div class="page-head"><span class="label">核心判断</span><span class="index">THESIS / 03</span></div>
+  <h2>获客文案的本质，是完成两次迁移</h2><p class="lead" style="margin-top:5mm;max-width:150mm">只有注意力，没有迁移，就不构成获客。用户必须先接受新的问题解释，才会愿意进入新的行动位置。</p>
+  <div class="thesis-grid">
+    <article class="migration cognitive"><span class="pill">01 / COGNITIVE</span><h3>认知迁移</h3><p>从“我的流量不够”迁移到“我的表达没有让客户识别自己”。新解释成立，旧做法才有被替换的可能。</p><div class="ghost">认</div></article>
+    <article class="migration action"><span class="pill">02 / ACTION</span><h3>行动迁移</h3><p>从“看完就走”迁移到“愿意回复、领取、诊断或预约”。下一步必须低摩擦，并与正文承诺同源。</p><div class="ghost">行</div></article>
+  </div>
+  <div class="equation">
+    <div class="eq"><b>认知裂缝</b><span>旧信念被打断</span></div><div class="plus">+</div>
+    <div class="eq"><b>因果诊断</b><span>新解释能说通</span></div><div class="plus">+</div>
+    <div class="eq"><b>执行抓手</b><span>用户知道怎么改</span></div><div class="plus">+</div>
+    <div class="eq"><b>信任证明</b><span>怀疑被逐项回答</span></div><div class="plus">+</div>
+    <div class="eq"><b>行动承接</b><span>意向进入下一环节</span></div>
+  </div>
+</div><div class="folio"><span></span><span>03</span></div></section>
+
+<section class="page" id="p4"><div class="safe">
+  <div class="page-head"><span class="label">全景框架</span><span class="index">FOUR LANES / 04</span></div>
+  <h2>先还原商业系统，再修改文字</h2><p class="lead" style="margin-top:4mm">底座不清，越会写越容易吸错人；证据不清，越笃定越容易失真。</p>
+  <div class="layers">
+    <div class="layer"><div class="ln">01</div><h3>账号底座层</h3><div class="tags"><span>身份</span><span>产品</span><span>目标人群</span><span>购买场景</span><span>内容任务</span></div><div class="out">决定：对谁说<br>凭什么说</div></div>
+    <div class="layer"><div class="ln">02</div><h3>原文与证据层</h3><div class="tags"><span>用户原话</span><span>现象</span><span>事实</span><span>案例</span><span>机制</span><span>边界</span></div><div class="out">决定：什么能<br>支撑判断</div></div>
+    <div class="layer"><div class="ln">03</div><h3>文案结构层</h3><div class="tags"><span>悖论</span><span>诊断</span><span>公式</span><span>动机</span><span>CTA</span></div><div class="out">决定：如何完成<br>说服推进</div></div>
+    <div class="layer"><div class="ln">04</div><h3>内容策略层</h3><div class="tags"><span>筛选</span><span>建信</span><span>教育</span><span>转化</span><span>承接链</span></div><div class="out">决定：内容位于<br>漏斗哪一段</div></div>
+  </div>
+  <p class="small" style="margin-top:5mm">拆解的最小单位不是“金句”，而是：原句 → 结构角色 → 心理任务 → 证据状态 → 下一句。</p>
+</div><div class="folio"><span>获客文案脚本拆解方法论</span><span>04</span></div></section>
+
+<section class="page pdf-map dark" id="p5"><div class="safe">
+  <div><div class="page-head"><span class="label" style="color:var(--yellow)">主说服引擎</span><span class="index">FIVE STEPS / 05</span></div><h2>一条完整说服链，必须跨过五个结构门</h2></div>
+  <div class="five-map">
+    <article class="five-card"><div class="letter">P</div><h3>Paradox</h3><p>流量悖论</p><ul><li>挑战真实旧信念</li><li>制造可解释裂缝</li><li>把阅读推向为什么</li></ul></article>
+    <article class="five-card"><div class="letter">D</div><h3>Diagnosis</h3><p>深度诊断</p><ul><li>连接症状与行为</li><li>解释机制与错误</li><li>指出成本和结局</li></ul></article>
+    <article class="five-card"><div class="letter">F</div><h3>Formula</h3><p>解决公式</p><ul><li>命名核心机制</li><li>给出 A/B 或三步</li><li>说明边界与动作</li></ul></article>
+    <article class="five-card"><div class="letter">Psy</div><h3>Psychology</h3><p>动机洞察</p><ul><li>揭示潜在动机</li><li>纠正旧判断</li><li>克制警告长期代价</li></ul></article>
+    <article class="five-card"><div class="letter">C</div><h3>CTA</h3><p>行动召唤</p><ul><li>收束新判断</li><li>只给一个动作</li><li>承接物与正文同源</li></ul></article>
+  </div>
+  <p class="small" style="color:#aeb6b3">顺序可以因渠道压缩，但不能跳过诊断、动机或承接。打停只是开始，认知迁移与流程入口才构成获客。</p>
+</div><div class="folio"><span></span><span>05</span></div></section>
+
+<section class="page dark" id="p6"><div class="safe">
+  <div class="page-head"><span class="label" style="color:var(--yellow)">P / 流量悖论</span><span class="index">THE PARADOX / 06</span></div>
+  <div class="paradox-quote">反常识不是为了吓人，而是让用户发现：自己一直优化的变量，<em>可能不是决定结果的变量。</em></div>
+  <div class="sequence">
+    <div><b>01</b><span>观点<br>挑战真实旧信念</span></div><div><b>02</b><span>现象<br>让用户对号入座</span></div><div><b>03</b><span>心理<br>说出未明说的想法</span></div><div><b>04</b><span>结果<br>指出继续的代价</span></div><div><b>05</b><span>对比<br>揭示变量错位</span></div><div><b>06</b><span>设问<br>把阅读推向诊断</span></div>
+  </div>
+  <p class="lead" style="margin-top:10mm;color:white">很多人以为【常见努力】会带来【期待结果】，但现实相反：你越【错误动作】，用户越【负面反应】。问题不在【表层】，而在【关键变量】。</p>
+  <p class="small" style="margin-top:4mm;color:#949c99">通过标准：相关、冲突、可证、克制。只有冲突、没有解释，只是标题党。</p>
+</div><div class="folio"><span>获客文案脚本拆解方法论</span><span>06</span></div></section>
+
+<section class="page diagnosis" id="p7"><div class="safe">
+  <div class="page-head"><span class="label" style="color:var(--blue)">D / 深度诊断</span><span class="index">THE DIAGNOSIS / 07</span></div>
+  <h2>把“结果不好”改写成一条可修正的因果链</h2><p class="lead" style="margin-top:4mm;max-width:155mm">好的诊断让用户觉得被理解，而不是被教育。它攻击错误模型，不攻击用户人格。</p>
+  <div class="cause">
+    <div class="cause-row"><div class="dot">1</div><div><b>症状</b><span>用户现在能够看见的结果</span></div><strong>内容没人看</strong></div>
+    <div class="cause-row"><div class="dot">2</div><div><b>行为</b><span>为了改善结果，持续做了什么</span></div><strong>只增加知识密度</strong></div>
+    <div class="cause-row"><div class="dot">3</div><div><b>机制</b><span>这个行为如何影响用户判断</span></div><strong>用户无法识别自己</strong></div>
+    <div class="cause-row"><div class="dot">4</div><div><b>本质错误</b><span>把什么误当成了什么</span></div><strong>把专业当成相关</strong></div>
+    <div class="cause-row"><div class="dot">5</div><div><b>代价</b><span>继续不改会放大什么</span></div><strong>越勤奋越像资料库</strong></div>
+  </div>
+  <p class="small" style="margin-top:5mm">诊断句式：表面看是【症状】；再往下一层，是你一直在【错误行为】。它触发【机制】，导致【结果】。本质上，你把【A】当成了【B】。</p>
+</div><div class="folio"><span></span><span>07</span></div></section>
+
+<section class="page formula-page" id="p8"><div class="safe">
+  <div class="page-head"><span class="label" style="color:var(--teal)">F / 解决公式</span><span class="index">THE FORMULA / 08</span></div>
+  <h2>公式必须缩短执行距离，而不是增加新概念</h2><p class="lead" style="margin-top:4mm;max-width:155mm">一个方法名只承载一个核心机制。每一步都必须包含动作、对象与结果。</p>
+  <div class="orbit">
+    <div class="ring r2"></div><div class="ring r1"></div><div class="center"><b>可执行<br>方法公式</b></div>
+    <div class="step s1"><b>01 命名与定义</b><span>一句话说明解决什么，不制造新玄学。</span></div>
+    <div class="step s2"><b>02 三步路径</b><span>步骤不超过三项，每项都能被复盘。</span></div>
+    <div class="step s3"><b>03 证明与边界</b><span>说明适用条件，也说明不能证明什么。</span></div>
+    <div class="step s4"><b>04 最小动作</b><span>让用户今天就能完成一次低成本尝试。</span></div>
+  </div>
+  <p class="small">强公式 = 问题翻译 + 错位诊断 + 三步修正 + 证明边界 + 行动承接。</p>
+</div><div class="folio"><span>获客文案脚本拆解方法论</span><span>08</span></div></section>
+
+<section class="page psych-page" id="p9"><div class="safe">
+  <div class="page-head"><span class="label" style="color:var(--violet)">Psy / 心理动机洞察</span><span class="index">PSYCHOLOGY / 09</span></div>
+  <h2>从技术层深入到人性层，但不把洞察写成操控</h2><p class="lead" style="margin-top:4mm;max-width:160mm">用户持续旧行为，往往不是“不知道方法”，而是旧方法同时保护了安全感、身份感或省力感。</p>
+  <div class="psych-grid">
+    <article class="psych-card"><b>01</b><h3>潜在动机</h3><p>这套旧行为满足了什么心理收益：安全、身份、掌控、熟悉或避免暴露。</p></article>
+    <article class="psych-card"><b>02</b><h3>外显行为</h3><p>动机如何表现为可观察动作，而不是被写成未经验证的人格结论。</p></article>
+    <article class="psych-card"><b>03</b><h3>自我合理化</h3><p>用户会如何解释自己的选择，例如“更专业”“更稳妥”“先准备充分”。</p></article>
+    <article class="psych-card"><b>04</b><h3>纠正判断</h3><p>把问题从技术动作拉回判断标准：真正需要优化的变量是什么。</p></article>
+    <article class="psych-card"><b>05</b><h3>风险警告</h3><p>克制说明继续使用旧模型会放大的长期代价，不制造恐惧。</p></article>
+  </div>
+  <div class="psych-rule"><div><h3>可以写</h3><p style="margin-top:2mm">“你持续增加专业密度，可能因为它比直接面对客户问题更有安全感。”</p></div><div><h3>禁止写</h3><p style="margin-top:2mm">“你就是自恋、懒惰、害怕失败，所以永远做不好内容。”</p></div></div>
+  <p class="small" style="margin-top:7mm">动机洞察是一个待验证解释，不是读心术。它必须由行为证据支撑，并保留条件词与反例空间。</p>
+</div><div class="folio"><span>获客文案脚本拆解完整方法论</span><span>09</span></div></section>
+
+<section class="page strategy-page" id="p10"><div class="safe">
+  <div class="page-head"><span class="label">LANE 3 / 内容策略</span><span class="index">STRATEGY / 10</span></div>
+  <h2>结构写对之前，先确定这篇内容在漏斗里的位置</h2><p class="lead" style="margin-top:4mm">内容目标决定说服深度，用户障碍决定解释方式，感知价值决定用户为什么愿意继续。</p>
+  <div class="strategy-grid">
+    <article class="strategy-card"><h3>A. 这篇内容目标</h3><dl><dt>内容角色</dt><dd>拉新、筛选、建信、教育、转化或召回，只选一个主任务。</dd><dt>核心任务</dt><dd>让用户接受哪一个新判断，并形成什么专业认知。</dd><dt>目标动作</dt><dd>评论、领取、私信、自测、预约或购买。</dd><dt>转化位置</dt><dd>前端先完成认知与信任，不在信任不足时承担成交。</dd></dl></article>
+    <article class="strategy-card"><h3>B. 用户障碍与感知价值</h3><dl><dt>主题障碍</dt><dd>用户为什么不觉得这件事与自己有关。</dd><dt>次障碍</dt><dd>术语、教学口吻、信息密度与行业逻辑如何挡住理解。</dd><dt>目标感知价值</dt><dd>看完得到一个能解释现状的新判断，以及一个可以立即使用的抓手。</dd><dt>检验句</dt><dd>用户能否说出：“我终于知道问题为什么发生，也知道今天先改哪里。”</dd></dl></article>
+    <article class="strategy-card"><h3>C. 五段推进链</h3><ol><li><b>反常识打停</b><br>从真实旧信念中提出反向判断。</li><li><b>错位诊断</b><br>不是努力不够，而是优化了错误变量。</li><li><b>给出抓手</b><br>用 A vs B 或三步公式提供方法。</li><li><b>扎心重构</b><br>揭示旧方法背后的安全感或身份动机。</li><li><b>收口转化</b><br>用同源资料、诊断或自测承接下一步。</li></ol></article>
+  </div>
+</div><div class="folio"><span></span><span>10</span></div></section>
+
+<section class="page" id="p11"><div class="safe">
+  <div class="page-head"><span class="label">心理迁移</span><span class="index">SEVEN STAGES / 11</span></div>
+  <h2>用户不是被一句话说服，而是逐级改变判断</h2><p class="lead" style="margin-top:4mm">连续三句承担同一任务，通常意味着重复；跳过中间阶段，CTA 就会显得突兀。</p>
+  <div class="timeline seven">
+    <article class="phase"><div class="pn">01</div><div><h3>停留</h3><p>这和我的常识不一样。</p></div></article>
+    <article class="phase"><div class="pn">02</div><div><h3>对号入座</h3><p>它描述的就是我。</p></div></article>
+    <article class="phase"><div class="pn">03</div><div><h3>自我怀疑</h3><p>也许我优化错了。</p></div></article>
+    <article class="phase"><div class="pn">04</div><div><h3>接受诊断</h3><p>这个解释能说通。</p></div></article>
+    <article class="phase"><div class="pn">05</div><div><h3>看见抓手</h3><p>原来可以这样改。</p></div></article>
+    <article class="phase"><div class="pn">06</div><div><h3>承认动机</h3><p>旧方法也在保护我的安全感。</p></div></article>
+    <article class="phase"><div class="pn">07</div><div><h3>愿意行动</h3><p>下一步成本不高，而且相关。</p></div></article>
+  </div>
+</div><div class="folio"><span></span><span>11</span></div></section>
+
+<section class="page" id="p12"><div class="safe">
+  <div class="page-head"><span class="label">完整脚本</span><span class="index">TWELVE BEATS / 12</span></div>
+  <h2>十二个节拍，把注意力推进到行动</h2><p class="lead" style="margin-top:4mm">篇幅可以缩，因果与心理任务不能跳。每一拍只完成一个明确任务。</p>
+  <div class="beats twelve">
+    <article class="beat highlight"><div class="bn">01</div><h3>反常识开场</h3><p>打断旧信念，争取继续阅读。</p></article>
+    <article class="beat"><div class="bn">02</div><h3>现象支撑</h3><p>证明问题不是个别感受。</p></article>
+    <article class="beat"><div class="bn">03</div><h3>用户心理</h3><p>说出真实但未明说的想法。</p></article>
+    <article class="beat"><div class="bn">04</div><h3>结果代价</h3><p>说明继续不改会损失什么。</p></article>
+    <article class="beat highlight"><div class="bn">05</div><h3>对比设问</h3><p>揭示变量错位，推向诊断。</p></article>
+    <article class="beat"><div class="bn">06</div><h3>症状与行为</h3><p>说明用户看见什么、做了什么。</p></article>
+    <article class="beat"><div class="bn">07</div><h3>机制与错误</h3><p>解释因果并指出 A/B 错位。</p></article>
+    <article class="beat"><div class="bn">08</div><h3>必然结局</h3><p>说明继续旧模型的长期成本。</p></article>
+    <article class="beat highlight"><div class="bn">09</div><h3>方法公式</h3><p>给出 A/B 或不超过三步路径。</p></article>
+    <article class="beat"><div class="bn">10</div><h3>示例与边界</h3><p>让方法可理解，也不夸大效果。</p></article>
+    <article class="beat"><div class="bn">11</div><h3>动机纠正</h3><p>揭示旧行为的心理收益与代价。</p></article>
+    <article class="beat highlight"><div class="bn">12</div><h3>行动承接</h3><p>用一个同源动作接住意向。</p></article>
+  </div>
+</div><div class="folio"><span>获客文案脚本拆解完整方法论</span><span>12</span></div></section>
+
+<section class="page" id="p13"><div class="split">
+  <div class="split-pane evidence"><div class="kicker">Proof</div><h2 style="margin-top:5mm">证明要回应<br>具体怀疑</h2><p style="margin-top:5mm">每份证据只回答一个问题：它证明了什么，不能证明什么，边界在哪里。</p>
+    <div style="margin-top:6mm"><div class="proof-row"><b>01</b><span><strong>前后对比</strong><br>证明表达或行为发生变化</span></div><div class="proof-row"><b>02</b><span><strong>过程演示</strong><br>证明方法可执行、可复现</span></div><div class="proof-row"><b>03</b><span><strong>真实案例</strong><br>证明特定条件下能够成立</span></div><div class="proof-row"><b>04</b><span><strong>机制推演</strong><br>证明因果解释能够自洽</span></div></div>
+  </div>
+  <div class="split-pane cta"><div class="kicker" style="color:var(--yellow)">Conversion</div><h2 style="margin-top:5mm">CTA 不是结尾<br>是流程入口</h2><p style="margin-top:5mm">承接强度必须与信任水平匹配。冷流量先完成低成本动作，高意向才进入咨询或成交。</p>
+    <div class="funnel"><div>内容：识别问题</div><div>关键词：明确意向</div><div>承接资产：兑现承诺</div><div>资格问题 → 跟进</div></div>
+    <p class="small" style="color:#cbd7e7;margin-top:5mm">同源原则：正文诊断什么，承接物就继续解决什么。</p>
+  </div>
+</div><div class="folio"><span></span><span>13</span></div></section>
+
+<section class="page" id="p14"><div class="safe">
+  <div class="page-head"><span class="label">渠道适配</span><span class="index">CHANNEL MATRIX / 14</span></div>
+  <h2>结构保持稳定，表达随渠道变形</h2><p class="lead" style="margin-top:4mm">跨平台改编不是删字，而是重新分配每个心理阶段的篇幅、证据和互动动作。</p>
+  <div class="matrix">
+    <div class="matrix-row head"><div>渠道</div><div>开头任务</div><div>主体结构</div><div>承接动作</div></div>
+    <div class="matrix-row"><div class="channel c-video">短视频口播</div><div>前 3 秒只留悖论</div><div>每 8-12 秒推进一次认知；方法不超过三步</div><div>一个关键词或私信动作</div></div>
+    <div class="matrix-row"><div class="channel c-note">小红书图文</div><div>标题悖论 + 首屏对号</div><div>清单、前后对比、可收藏模板</div><div>领取清单或完成自测</div></div>
+    <div class="matrix-row"><div class="channel c-wechat">公众号</div><div>首屏给判断</div><div>增加反面处理、案例和边界条件</div><div>深度资料或诊断入口</div></div>
+    <div class="matrix-row"><div class="channel c-live">直播</div><div>问题筛选成熟度</div><div>按障碍调用诊断，现场演示步骤</div><div>诊断、试听或预约</div></div>
+    <div class="matrix-row"><div class="channel c-private">私域跟进</div><div>从关键词识别意向</div><div>针对异议给证据，不重复群发泛干货</div><div>需求表、方案或沟通</div></div>
+  </div>
+  <p class="small" style="margin-top:6mm">稳定内核：悖论 → 诊断 → 公式 → 动机 → CTA。变化外壳：时长、密度、证据形式、互动动作。</p>
+</div><div class="folio"><span>获客文案脚本拆解完整方法论</span><span>14</span></div></section>
+
+<section class="page" id="p15"><div class="safe">
+  <div class="page-head"><span class="label">质量门</span><span class="index">100-POINT SCORECARD / 15</span></div>
+  <h2>先修结构，再修表达</h2><p class="lead" style="margin-top:4mm">总分可以帮助比较，一票否决决定是否必须退回重写。</p>
+  <div class="score-layout">
+    <div><div class="score-ring"><strong>100</strong><span>POINTS</span></div><p class="small" style="margin-top:5mm">90+ 可发布<br>80+ 修薄弱项<br>70+ 补结构与证据<br>70 以下重构四层系统</p></div>
+    <div class="metrics">
+      <div class="metric"><b>账号/产品/人群</b><i style="--w:86%"></i><span>12</span></div><div class="metric"><b>原文证据边界</b><i style="--w:72%"></i><span>10</span></div><div class="metric"><b>悖论相关性</b><i style="--w:86%"></i><span>12</span></div><div class="metric"><b>诊断因果深度</b><i style="--w:100%"></i><span>14</span></div><div class="metric"><b>公式可执行性</b><i style="--w:86%"></i><span>12</span></div><div class="metric"><b>动机洞察克制</b><i style="--w:72%"></i><span>10</span></div><div class="metric"><b>策略/感知价值</b><i style="--w:72%"></i><span>10</span></div><div class="metric"><b>CTA 与承接链</b><i style="--w:72%"></i><span>10</span></div><div class="metric"><b>渠道与语言</b><i style="--w:36%"></i><span>5</span></div><div class="metric"><b>合规与风险</b><i style="--w:36%"></i><span>5</span></div>
+    </div>
+  </div>
+  <div class="grade"><div><b>90-100</b><span>可发布，做平台微调</span></div><div><b>80-89</b><span>修复 1-2 个薄弱项</span></div><div><b>70-79</b><span>补结构、证据或承接</span></div><div><b>60-69</b><span>尚不能稳定获客</span></div><div><b>&lt;60</b><span>重做底座与说服链</span></div></div>
+  <p class="small" style="margin-top:7mm;color:var(--wine)"><strong>一票否决：</strong>编造数据或案例；保证性承诺；CTA 与正文无关；羞辱或读心用户；只有反常识，没有机制。</p>
+</div><div class="folio"><span></span><span>15</span></div></section>
+
+<section class="page" id="p16"><div class="safe">
+  <div class="page-head"><span class="label">生产闭环</span><span class="index">SOP + WORKBENCH / 16</span></div>
+  <h2>从原稿到成品，只走七步</h2>
+  <div class="sop">
+    <div class="sop-step"><b>1</b><h3>解码底座</h3><p>身份、产品、人群、目标与动作。</p></div><div class="sop-step"><b>2</b><h3>切分原文</h3><p>原句、角色、心理、证据、缺口。</p></div><div class="sop-step"><b>3</b><h3>五步标注</h3><p>P、D、F、Psy、CTA。</p></div><div class="sop-step"><b>4</b><h3>补全因果</h3><p>症状、行为、机制、错误、代价。</p></div><div class="sop-step"><b>5</b><h3>策略校准</h3><p>目标、障碍、感知价值、位置。</p></div><div class="sop-step"><b>6</b><h3>成稿压缩</h3><p>短句、短段、删除重复任务。</p></div><div class="sop-step"><b>7</b><h3>评分承接</h3><p>100 分卡 + CTA 全链验证。</p></div>
+  </div>
+  <h3 style="margin-top:10mm;font-size:13pt">一页工作台</h3>
+  <div class="workbench"><div class="field"><b>身份 / 产品 / 用户 / 场景</b><span></span></div><div class="field"><b>内容目标 / 渠道 / 下一动作</b><span></span></div><div class="field"><b>原话 / 现象 / 事实 / 待核实</b><span></span></div><div class="field"><b>悖论 / 支撑 / 对比 / 设问</b><span></span></div><div class="field"><b>症状 / 机制 / 错误 / 结局</b><span></span></div><div class="field"><b>公式 / 示例 / 效果 / 边界</b><span></span></div><div class="field"><b>动机 / 行为 / 纠正 / 警告</b><span></span></div><div class="field"><b>单一 CTA / 资产 / 资格 / 跟进</b><span></span></div></div>
+  <p class="small" style="margin-top:6mm">修订顺序：先修因果链，再修方法；先修证据，再修表达；最后才修标题和金句。</p>
+</div><div class="folio"><span>获客文案脚本拆解完整方法论</span><span>16</span></div></section>
+
+<section class="page" id="p17"><div class="safe">
+  <div class="page-head"><span class="label">来源与边界</span><span class="index">PROVENANCE / 17</span></div>
+  <h2>方法论保持干净，来源边界保持透明</h2><p class="lead" style="margin-top:4mm">这份成品不嵌入原始编辑器截图，但保留结构来源、可确认部分与方法补全部分。</p>
+  <div class="provenance">
+    <div class="prov-row"><b>原始来源</b><p>用户提供的两张上下衔接完整截图，包含 Lane 0 账号底座、Lane 1 原文、Lane 2 文案结构与 Lane 3 内容策略。</p></div>
+    <div class="prov-row"><b>可确认结构</b><p>五步文案结构为 Paradox、Diagnosis、Formula、Psychology、CTA；策略层包含内容目标、用户障碍与感知价值、说服推进链。</p></div>
+    <div class="prov-row"><b>方法补全</b><p>证据状态、七级心理迁移、十二拍脚本、渠道矩阵、100 分评分卡、工作台与承接链属于为可执行性补充的规则。</p></div>
+    <div class="prov-row"><b>转录边界</b><p>截图中无法可靠辨识的小字号内容没有被当作逐字原文；保留其结构职能，并使用中性、可验证的表达重写。</p></div>
+    <div class="prov-row"><b>使用原则</b><p>把本方法作为诊断与生产框架，而不是宣称所有用户心理或渠道结果都必然如此。事实与案例仍需由实际业务材料支持。</p></div>
+  </div>
+  <p class="small" style="margin-top:9mm">配套完整框架图和 Skill 与本 HTML 使用同一母结构，后续更新应先修订知识正文，再同步三个交付物。</p>
+</div><div class="folio"><span>获客文案脚本拆解完整方法论</span><span>17</span></div></section>
+
+<section class="page closing" id="p18"><div class="safe">
+  <div><div class="kicker" style="color:var(--yellow)">Final Judgment</div><h2 style="margin-top:7mm">先还原系统<br>再重构脚本</h2><p class="statement" style="margin-top:8mm">让用户看见旧解释为什么失效，让新方法成为自然的下一步。获客不是一句 CTA，而是从账号底座、事实证据到认知与行动迁移的完整系统。</p></div>
+  <div class="lineage"><span>流量悖论</span><span>因果诊断</span><span>解决公式</span><span>动机洞察</span><span>行动召唤</span></div>
+  <div style="display:flex;justify-content:flex-end;align-items:end"><div style="font-size:8pt">Customer Acquisition Copy System</div></div>
+</div></section>
+
+</main>
+</body>
+</html>

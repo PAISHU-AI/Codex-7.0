@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "is_synthetic": true,
+  "checked_at": null,
+  "as_of": null,
+  "scope": "仅核对合成测试输入中的算术口径；不代表任何现实指标或外部调查。",
+  "mode": "quick",
+  "risk": "low",
+  "limitations": [
+    "这是静态合成示例，没有执行现实事实检索。",
+    "未验证输入数字来自真实测量。"
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "original_text": "比率从 1% 变为 2%，仅相对增长 1%。",
+      "normalized_claim": "在旧值 1%、新值 2% 的给定条件下，相对增长率为 1%。",
+      "claim_type": "factual",
+      "scope": "给定数字及相对增长率定义。",
+      "materiality": "key",
+      "verdict": "refuted",
+      "confidence": "high",
+      "reason": "按给定值复算，相对增长率为 (2%-1%)/1%=100%，而非 1%。",
+      "evidence_ids": [
+        "E1"
+      ],
+      "subclaim_ids": [],
+      "counterevidence_check": "比较了相对增长率和百分点两种口径；增加 1 个百分点不等于相对增长 1%。",
+      "independence_note": "单一合成输入上的确定性算术，不存在独立现实测量。",
+      "missing_evidence": [],
+      "flags": [
+        "percentage_point_confusion"
+      ],
+      "use_policy": "exclude"
+    },
+    {
+      "id": "C2",
+      "original_text": "现实中某统计指标从 1% 变为 2%。",
+      "normalized_claim": "现实中的该指标确实发生了从 1% 到 2% 的变化。",
+      "claim_type": "factual",
+      "scope": "未指明现实主体、观察期与样本。",
+      "materiality": "key",
+      "verdict": "insufficient",
+      "confidence": "not_assessed",
+      "reason": "仅有合成输入，不能证明现实中的指标变化。",
+      "evidence_ids": [
+        "E2"
+      ],
+      "subclaim_ids": [],
+      "counterevidence_check": "本例未执行外部检索；无法据此确认或否定现实变化。",
+      "independence_note": "无独立的现实观测来源。",
+      "missing_evidence": [
+        "实际数据发布者、原始数据、观察期、分母与采样方法。"
+      ],
+      "flags": [
+        "synthetic_input_only"
+      ],
+      "use_policy": "hold"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "合成测试输入：比率由 1% 变为 2%",
+      "author_or_org": null,
+      "kind": "user_material",
+      "locator": "assets/example-input.txt，第 1–3 行",
+      "published_at": null,
+      "updated_at": null,
+      "data_period": null,
+      "accessed_at": null,
+      "content_status": "full_read",
+      "origin_status": "synthetic",
+      "upstream_source_ids": [],
+      "upstream_note": "这是专为格式示例编写的合成材料，无现实上游数据。",
+      "assessment": "足以作为给定算术条件，不足以证明任何现实测量结果。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "claim_id": "C1",
+      "source_id": "S1",
+      "locator": "assets/example-input.txt，第 2–3 行；据此复算。",
+      "summary": "旧比率 1%，新比率 2%；(0.02-0.01)/0.01=1，即相对增长 100%。",
+      "quote": null,
+      "relation": "refutes",
+      "source_role": "primary",
+      "entailment": "direct",
+      "dependency_group": "G1-synthetic-input",
+      "dependence_note": "计算仅依赖同一合成输入。",
+      "limits": [
+        "只反驳给定条件下的算术说法，不验证数字在现实中是否真实。"
+      ]
+    },
+    {
+      "id": "E2",
+      "claim_id": "C2",
+      "source_id": "S1",
+      "locator": "assets/example-input.txt，第 1 行。",
+      "summary": "输入明确标为合成测试，并未提供现实来源。",
+      "quote": null,
+      "relation": "context",
+      "source_role": "lead",
+      "entailment": "none",
+      "dependency_group": "G1-synthetic-input",
+      "dependence_note": "与 E1 同源，不构成另一份独立观测。",
+      "limits": [
+        "合成测试输入不是现实事件证据。"
+      ]
+    }
+  ],
+  "search_log": [],
+  "unreviewed_claims": [],
+  "safe_wording": "在给定数字真实且口径相同的前提下，比率从 1% 到 2% 是增加 1 个百分点、相对增长 100%；现实中是否发生该变化尚未核实。"
+}

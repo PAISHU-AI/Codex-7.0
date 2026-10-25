@@ -1,0 +1,15 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-PREHASH-CHECK",
+  "outcome": "FAILED",
+  "redacted_summary": "Prehash gate failed closed because the launchd receipt changed after binding. PostgreSQL and all stable launchd identity fields matched; only the process PID changed, proven by reconstructing the frozen state hash with the audit-recorded prior PID.",
+  "evidence_refs": [
+    "launchd-expected-state-sha256:5ec7d01df5f4879ebf1cce6e9239b94a5c4c3df72cb37f565b0b75a150ec1b2e",
+    "launchd-current-state-sha256:ebbc0efa0e53438415d676f02e056e0342749dbf4f336b0e3b415e8ab1e57bc3",
+    "postgresql-current-state-sha256:8224380a5c8da713b9e2c93f9ca3b3c4ebd52ca6761cdd880871c37be3395955",
+    "audit-evidence:EV-GLOBAL-KNOWLEDGE-OS-2-PREHASH"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false
+}

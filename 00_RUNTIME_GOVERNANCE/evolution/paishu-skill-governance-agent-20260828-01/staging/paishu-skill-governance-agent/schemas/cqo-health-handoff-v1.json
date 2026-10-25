@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-skill-governance-agent/cqo-health-handoff-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "batch_id", "from_agent", "to_owner", "skill_candidate", "target_ids", "target_paths", "modes", "authorities"],
+  "properties": {
+    "schema_version": {"const": "paishu-skill-governance-agent/cqo-health-handoff-v1"},
+    "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "batch_id": {"type": "string", "pattern": "^batch-[0-9]{4}$"},
+    "from_agent": {"const": "paishu-skill-governance-agent"},
+    "to_owner": {"const": "paishu-cqo-agent"},
+    "skill_candidate": {"const": "skill-runtime-health-workbench"},
+    "target_ids": {"type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": true, "items": {"type": "string"}},
+    "target_paths": {"type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": true, "items": {"type": "string"}},
+    "modes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["status", "health", "activity", "repair_plan", "verify"]}},
+    "authorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mutation_authority", "skill_dispatch_authority", "portable_promotion_authority", "live_sync_authority", "current_rebuild_authority", "background_authority"],
+      "properties": {
+        "mutation_authority": {"const": false},
+        "skill_dispatch_authority": {"const": false},
+        "portable_promotion_authority": {"const": false},
+        "live_sync_authority": {"const": false},
+        "current_rebuild_authority": {"const": false},
+        "background_authority": {"const": false}
+      }
+    }
+  }
+}

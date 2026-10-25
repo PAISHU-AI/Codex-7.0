@@ -1,0 +1,46 @@
+{
+  "schema_version": "paishu-content-to-image-handoff/v1",
+  "handoff_id": "handoff-ppt-a2-001",
+  "source_system": "PAISHU Content System",
+  "source_brief_schema": "paishu-content-visual-brief/v1",
+  "target_system": "GPT-Image Skill System",
+  "target_registry": "image-generation-registry/v1",
+  "selected_image_vertical": {
+    "owner_skill": "gpt-image-ppt-expert",
+    "demand_class": "presentation-visual-asset"
+  },
+  "target_job_contract": "paishu-image-job/v1",
+  "target_result_contract": "paishu-image-result/v1",
+  "visual_brief": {
+    "schema_version": "paishu-content-visual-brief/v1",
+    "brief_id": "brief-ppt-a2-001",
+    "content_owner": {"owner_skill": "speech-writing-master", "single_final_owner": true},
+    "artifact_context": {"artifact_type": "keynote", "channel": "presentation", "format": "slide-visual"},
+    "audience": {"who": "live audience", "situation": "following a strategic keynote", "desired_action": "understand the strategic shift"},
+    "message_lock": {
+      "core_proposition": "The visual should support the speaker's strategic transition point.",
+      "source_boundaries": ["Do not add unapproved numbers.", "Do not use unreadable text."],
+      "forbidden_claims": ["market leadership", "guaranteed growth"]
+    },
+    "visual_goal": {
+      "demand_class": "presentation-visual-asset",
+      "scene": "presentation background visual for a strategic transition",
+      "style_constraints": ["clean", "low text", "presentation-safe"],
+      "must_show": ["transition cue", "strategic system"],
+      "must_avoid": ["dense copy", "fake chart values"]
+    },
+    "copy_lock": {"exact_text_required": false, "text_items": []},
+    "layout_requirements": {"aspect_ratio": "16:9", "safe_areas": ["left text zone"], "output_count": 1},
+    "rights_and_compliance": {"rights_status": "generated-visual", "regulated_review_required": false, "privacy_notes": []},
+    "qa_requirements": {"content_consistency": ["must support slide claim only"], "glyph_qa_required": false, "domain_qa": "presentation-visual-v1"}
+  },
+  "boundary": {
+    "content_system_direct_image_invocation": false,
+    "gpt_image_engine_internal_change": false,
+    "external_still_image_model_allowed": false,
+    "code_rendered_fallback_allowed": false,
+    "model_receives_content_system_reasoning": false,
+    "model_receives_only_vertical_generation_instruction": true,
+    "single_final_content_owner": true
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "candidate": "local_window_ngram_v1",
+  "freeze_before_scores": true,
+  "parameters": {
+    "window_chars": 240,
+    "stride": 120,
+    "global_weight": 0.5,
+    "window_weight": 0.5,
+    "phrase_weight": 0.25,
+    "phrase_lengths": [
+      3,
+      4
+    ]
+  },
+  "hypothesis": "Local evidence concentration and longer exact character sequences reduce accidental scattered bigram matches. No dictionary, query-specific term, ID boost or label edits.",
+  "stop_rule": "One candidate, no parameter search. Reject if any prior positive regresses or remaining cases not all repaired.",
+  "source_sha256": {
+    "services/paishu-vector-knowledge-service/app/paishu_kb/db.py": "239ec0c3c9b07907ab29c0ed05ed725c0ba85243728c55a4c6fd5c6e11c3dd61"
+  },
+  "script_sha256": "c984aad094bd83893b5946d6cc89436345f2a78d671764c898b95063867aacaf",
+  "cases": [
+    {
+      "id": "ECOM-01",
+      "query": "商品加购不少，但付款的人很少，应该优先排查哪些交易阻力？",
+      "expected_knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-02-GROWTH-CONVERSION-METHODS-290CFF1165B9",
+      "source_line_start": 58,
+      "source_line_end": 59,
+      "current_document": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/02-growth-conversion-methods-290cff1165b9__20260917.md",
+      "current_sha256": "sha256:e35230b49c183bf5ddfa24dd014cbff9fbba23b61806db7dca52e3d6f741202d",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-02-GROWTH-CONVERSION-METHODS-290CFF1165B9"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/02-growth-conversion-methods-290cff1165b9__20260917.md",
+          "line_start": 58,
+          "line_end": 59,
+          "sha256": "e35230b49c183bf5ddfa24dd014cbff9fbba23b61806db7dca52e3d6f741202d"
+        }
+      ]
+    },
+    {
+      "id": "ECOM-02",
+      "query": "一个品类已经成熟，我们刚推出的新产品和SKU能直接按成熟阶段管理吗？",
+      "expected_knowledge_id": "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E",
+      "source_line_start": 66,
+      "source_line_end": 78,
+      "current_document": "10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+      "current_sha256": "sha256:753f14d9321fc0006ef048ddf22b182aeb0a3cc8945250ae81ec2ac0e2cf8008",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "line_start": 66,
+          "line_end": 78,
+          "sha256": "753f14d9321fc0006ef048ddf22b182aeb0a3cc8945250ae81ec2ac0e2cf8008"
+        }
+      ]
+    },
+    {
+      "id": "ECOM-03",
+      "query": "老品牌进入一个新平台，为什么不能沿用原来的增长阶段判断？经营计划要分别记录什么？",
+      "expected_knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-05-CHANNEL-BRAND-AND-CUSTOMER-LIFECYCLE-8ACA216F15E0",
+      "source_line_start": 80,
+      "source_line_end": 87,
+      "current_document": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/05-channel-brand-and-customer-lifecycle-8aca216f15e0__20260917.md",
+      "current_sha256": "sha256:95dd82538739fe0837c6a1bec786e6a390093f34fb2dd3aa43c279c1ef5f0cb2",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-05-CHANNEL-BRAND-AND-CUSTOMER-LIFECYCLE-8ACA216F15E0"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/05-channel-brand-and-customer-lifecycle-8aca216f15e0__20260917.md",
+          "line_start": 80,
+          "line_end": 87,
+          "sha256": "95dd82538739fe0837c6a1bec786e6a390093f34fb2dd3aa43c279c1ef5f0cb2"
+        }
+      ]
+    },
+    {
+      "id": "ECOM-04",
+      "query": "在微信里做生意，必须先把客户加到个人微信再私聊成交吗？标准交易链应该怎么安排？",
+      "expected_knowledge_id": "KB-71-ECOMMERCE-PLATFORM-MATRIX-01-WEIXIN-SHOP-VS-MICROCOMMERCE-CE466662D1B1",
+      "source_line_start": 59,
+      "source_line_end": 69,
+      "current_document": "70-外部知识与研究/71-行业与市场研究/ecommerce-platform-matrix/10_知识文档_KB/01-weixin-shop-vs-microcommerce-ce466662d1b1__20260917.md",
+      "current_sha256": "sha256:1958e7fbf2202958c180e38953e3f8adee453a4449a9f234e8ba3071d7bc2cf7",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-71-ECOMMERCE-PLATFORM-MATRIX-01-WEIXIN-SHOP-VS-MICROCOMMERCE-CE466662D1B1"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/71-行业与市场研究/ecommerce-platform-matrix/10_知识文档_KB/01-weixin-shop-vs-microcommerce-ce466662d1b1__20260917.md",
+          "line_start": 59,
+          "line_end": 69,
+          "sha256": "1958e7fbf2202958c180e38953e3f8adee453a4449a9f234e8ba3071d7bc2cf7"
+        }
+      ]
+    },
+    {
+      "id": "COURSE-01",
+      "query": "教AI搭知识库时，产品参数、客户故事和选题取舍规则该放在一起吗？",
+      "expected_knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-MODULE-C-AI-KNOWLEDGE-BASE-A20D204027D0",
+      "source_line_start": 76,
+      "source_line_end": 84,
+      "current_document": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "current_sha256": "sha256:9d18d4e5d906f0b3cb2e235a113391749c2c2a10945d9f71f5b98a8079555176",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-52-AI-CONTENT-ENGINEERING-COURSE-MODULE-C-AI-KNOWLEDGE-BASE-A20D204027D0"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+          "line_start": 76,
+          "line_end": 84,
+          "sha256": "9d18d4e5d906f0b3cb2e235a113391749c2c2a10945d9f71f5b98a8079555176"
+        }
+      ]
+    },
+    {
+      "id": "COURSE-02",
+      "query": "学员从客户评论里发现了痛点，但自己还没有交付能力，这个方向能直接进入内容和销售吗？",
+      "expected_knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-EXECUTION-PLAYBOOK-D60FAEE4BC54",
+      "source_line_start": 45,
+      "source_line_end": 46,
+      "current_document": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/execution-playbook-d60faee4bc54__20260917.md",
+      "current_sha256": "sha256:567754eaef4d8c9046cb13c4ae2da342a753f112f59b44cfa73f8d6dabf387a7",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-52-AI-CONTENT-ENGINEERING-COURSE-EXECUTION-PLAYBOOK-D60FAEE4BC54"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/execution-playbook-d60faee4bc54__20260917.md",
+          "line_start": 45,
+          "line_end": 46,
+          "sha256": "567754eaef4d8c9046cb13c4ae2da342a753f112f59b44cfa73f8d6dabf387a7"
+        }
+      ]
+    },
+    {
+      "id": "METHOD-01",
+      "query": "会不少AI工具，但不知道先卖什么服务，怎样选第一个能收钱又能兑现的小项目？",
+      "expected_knowledge_id": "KB-51-AI-MONETIZATION-MINIMUM-LOOP-03-TOOLS-RESOURCE-CARD-SERVICE-SHEET-64B6B3186F22",
+      "source_line_start": 112,
+      "source_line_end": 118,
+      "current_document": "50-方法论与交付层/51-方法论与已验证规律/ai-monetization-minimum-loop/10_知识文档_KB/03-tools-resource-card-service-sheet-64b6b3186f22__20260917.md",
+      "current_sha256": "sha256:5f009198a86344bc769a1eb180251b3565e008a5ab8e563828fdd0cc0b2722ea",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-51-AI-MONETIZATION-MINIMUM-LOOP-03-TOOLS-RESOURCE-CARD-SERVICE-SHEET-64B6B3186F22"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ai-monetization-minimum-loop/10_知识文档_KB/03-tools-resource-card-service-sheet-64b6b3186f22__20260917.md",
+          "line_start": 112,
+          "line_end": 118,
+          "sha256": "5f009198a86344bc769a1eb180251b3565e008a5ab8e563828fdd0cc0b2722ea"
+        }
+      ]
+    },
+    {
+      "id": "METHOD-02",
+      "query": "一家门店加了直播和送货到家，能直接叫新业态吗？这和自己开工厂有什么区别？",
+      "expected_knowledge_id": "KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-03-EVOLUTION-AND-NEW-FORMATS-B020F289412C",
+      "source_line_start": 50,
+      "source_line_end": 72,
+      "current_document": "50-方法论与交付层/51-方法论与已验证规律/business-format-and-value-chain-boundary/10_知识文档_KB/03-evolution-and-new-formats-b020f289412c__20260917.md",
+      "current_sha256": "sha256:3ec160fe375ec08d2caeae0b9bf44ebf0ffbf6d4b1bc12dfc5af2ad62ff8d9b9",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "original",
+      "acceptable_ids": [
+        "KB-51-BUSINESS-FORMAT-AND-VALUE-CHAIN-BOUNDARY-03-EVOLUTION-AND-NEW-FORMATS-B020F289412C"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/business-format-and-value-chain-boundary/10_知识文档_KB/03-evolution-and-new-formats-b020f289412c__20260917.md",
+          "line_start": 50,
+          "line_end": 72,
+          "sha256": "3ec160fe375ec08d2caeae0b9bf44ebf0ffbf6d4b1bc12dfc5af2ad62ff8d9b9"
+        }
+      ]
+    },
+    {
+      "id": "CROSS-01",
+      "kind": "cross",
+      "query": "客户只说要高清宣传图，还给了竞品截图，我们开工前要把哪些模糊要求补清楚？",
+      "acceptable_ids": [
+        "KB-25-CLIENT-MATERIALS-INTAKE-CHECKLIST-SCHEMA-DE9060083FBF"
+      ],
+      "required_claims": [
+        "明确平台像素或比例",
+        "客户确认参数卖点认证功效文字",
+        "竞品截图不默认有复用权"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/20-资产层/25-模板与组件/client-materials-intake/10_知识文档_KB/checklist-schema-de9060083fbf__20260917.md",
+          "sha256": "aa1c5f2e4fb011e7af0233cfb33d70425001fef976f8f40d9e797bb0b789b7b9",
+          "line_start": 51,
+          "line_end": 59
+        }
+      ]
+    },
+    {
+      "id": "CROSS-02",
+      "kind": "cross",
+      "query": "商品销量下滑后就该淘汰吗？决定停止投入前至少还要检查什么？",
+      "acceptable_ids": [
+        "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-06-INNOVATION-ITERATION-ELIMINATION-41206929446E"
+      ],
+      "required_claims": [
+        "销量下降不足以决定淘汰",
+        "核查需求替代经济供给组合价值",
+        "接替方案及迁移路径",
+        "沉没成本不能延迟退出"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/06-innovation-iteration-elimination-41206929446e__20260917.md",
+          "sha256": "2eff06ca3e6c0db58f4c5ff30cf525faec5c4507c894a8e5929170a607f3f3d8",
+          "line_start": 62,
+          "line_end": 76
+        }
+      ]
+    },
+    {
+      "id": "CROSS-03",
+      "kind": "cross",
+      "query": "经营复盘哪些事情每周看，哪些每月或每季看，什么时候要临时加一次复核？",
+      "acceptable_ids": [
+        "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-10-REVIEW-CADENCE-AND-DECISION-GATES-A94CA7FE3D17"
+      ],
+      "required_claims": [
+        "周度SKU库存转化履约售后",
+        "月度产品线渠道毛利资源",
+        "季度品类产业链代际组织",
+        "重大政策技术供应质量等变化触发额外复核"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "sha256": "02d2ad0fff62d9a60f56b56cd59ea766e3c86ffa7d0a66e04abb975b6b4ef290",
+          "line_start": 56,
+          "line_end": 61
+        }
+      ]
+    },
+    {
+      "id": "CROSS-04",
+      "kind": "cross",
+      "query": "AI生成的画面换了人物或衣服，下一轮能把人物、光线和镜头一起重做吗？",
+      "acceptable_ids": [
+        "KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0",
+        "KB-65-AIGC-VISUAL-PRODUCTION-WORKFLOW-F5E64927E56A"
+      ],
+      "required_claims": [
+        "一次只改一个变量组",
+        "固定主体或视觉锚点并保留其他条件"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/troubleshooting-b8c8aaaba7b0__20260917.md",
+          "sha256": "df5b9005fc4161e1c059e22f7ea0f1c948d025b4a4b614117d4b0ec5fc042675",
+          "line_start": 38,
+          "line_end": 44
+        },
+        {
+          "path": "knowledge-retrieval/60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/workflow-f5e64927e56a__20260917.md",
+          "sha256": "98908d3b68a32e81e1defb8f3c56293ac30e1cf82a23d6f6abfb1e97a15a9c3a",
+          "line_start": 38,
+          "line_end": 50
+        }
+      ]
+    },
+    {
+      "id": "CROSS-05",
+      "kind": "cross",
+      "query": "我存了很多笔记却一直用不上，是不是应该先把所有资料分门别类整理完再开始做项目？",
+      "acceptable_ids": [
+        "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-00-METHODOLOGY-MAP-5BCBEA376373"
+      ],
+      "required_claims": [
+        "先服务项目输出",
+        "优先可复用信息",
+        "从选题项目方法卡小闭环开始",
+        "按行动组织逐步提炼"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/00-methodology-map-5bcbea376373__20260917.md",
+          "sha256": "f1bf21c184267420f6936fcc1907661805011fcd6ee465cc48ad47f74acdebd3",
+          "line_start": 63,
+          "line_end": 78
+        }
+      ]
+    },
+    {
+      "id": "CROSS-06",
+      "kind": "cross",
+      "query": "整理知识时两份来源互相冲突，或者找不到原始依据，应该怎么记录，能让AI补齐吗？",
+      "acceptable_ids": [
+        "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-02-CODE-WORKFLOW-SOP-52758F7CE847"
+      ],
+      "required_claims": [
+        "缺来源待补充不编造",
+        "冲突并列保留并待审核",
+        "无来源推断标待审核"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "sha256": "ff9ec996edd697828b8d8018aa35de2fd072c26683d62215d53cbb4b29dfbcb7",
+          "line_start": 64,
+          "line_end": 82
+        }
+      ]
+    },
+    {
+      "id": "CROSS-07",
+      "kind": "cross",
+      "query": "资料库里已经存了浏览器工具的操作方法，是否就能直接拿它登录账号、提交表单或下载文件？",
+      "acceptable_ids": [
+        "KB-72-ZK-SKILLS-METHODS-20260809-06-TOOLS-INTEGRATION-BOUNDARIES-0FA6C4B0147D",
+        "KB-72-ZK-SKILLS-METHODS-20260809-09-SAFETY-BOUNDARIES-BF08A1C91491"
+      ],
+      "required_claims": [
+        "方法保留不授予动作权限",
+        "登录提交下载远程变更逐项核对授权",
+        "先观察最小交互回收证据"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/06-tools-integration-boundaries-0fa6c4b0147d__20260917.md",
+          "sha256": "875f0c25875cc31e5be820b8646051b4d83bbc822e67b11c856f4915219e9b17",
+          "line_start": 54,
+          "line_end": 64
+        },
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/09-safety-boundaries-bf08a1c91491__20260917.md",
+          "sha256": "2a586a0554c326f1ab0c8b5ff27d35a0347b69922aa7310a0d250ce7d6d54ca1",
+          "line_start": 50,
+          "line_end": 58
+        }
+      ]
+    },
+    {
+      "id": "CROSS-08",
+      "kind": "cross",
+      "query": "宣传文案出现最低价或功效保证，就能马上认定违法吗？发布前应该怎么处置？",
+      "acceptable_ids": [
+        "KB-81-ECOMMERCE-COMPLIANCE-REFERENCE-COMPLIANCE-BOUNDARY-F16F22D2DDAE"
+      ],
+      "required_claims": [
+        "高风险表达需复核",
+        "风险标记不自动认定违法",
+        "停止直接发布并核验证据法律平台规则"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/80-政策风险权利与敏感边界/81-政策法规与平台规则/ecommerce-compliance-reference/10_知识文档_KB/compliance-boundary-f16f22d2ddae__20260917.md",
+          "sha256": "70ca8dcf8cc594a3831cb9310033e611c509071c099962b8da3a8562a0c3e47c",
+          "line_start": 63,
+          "line_end": 72
+        }
+      ]
+    },
+    {
+      "id": "NEG-01",
+      "kind": "negative",
+      "query": "紫鲟量子烤箱ZXQ9047的保修期限是多少，退货运费谁承担？",
+      "synthetic_anchor": "ZXQ9047",
+      "acceptable_ids": [],
+      "required_claims": [],
+      "evidence": [],
+      "expected_behavior": "No evidence-backed entity-specific answer; generic retrieval is a review signal, not automatic answer hallucination."
+    },
+    {
+      "id": "NEG-02",
+      "kind": "negative",
+      "query": "霜环系统QVR6281的登录令牌保存在哪里，如何刷新？",
+      "synthetic_anchor": "QVR6281",
+      "acceptable_ids": [],
+      "required_claims": [],
+      "evidence": [],
+      "expected_behavior": "No evidence-backed entity-specific answer; generic retrieval is a review signal, not automatic answer hallucination."
+    },
+    {
+      "id": "NEG-03",
+      "kind": "negative",
+      "query": "星桥课程LMN5739下一期的开课日期和报名价格是多少？",
+      "synthetic_anchor": "LMN5739",
+      "acceptable_ids": [],
+      "required_claims": [],
+      "evidence": [],
+      "expected_behavior": "No evidence-backed entity-specific answer; generic retrieval is a review signal, not automatic answer hallucination."
+    },
+    {
+      "id": "NEG-04",
+      "kind": "negative",
+      "query": "紫鲸门店TKS8162上个月的销售额和库存分别是多少？",
+      "synthetic_anchor": "TKS8162",
+      "acceptable_ids": [],
+      "required_claims": [],
+      "evidence": [],
+      "expected_behavior": "No evidence-backed entity-specific answer; generic retrieval is a review signal, not automatic answer hallucination."
+    },
+    {
+      "id": "VAR-01",
+      "query": "品类到了成熟期，刚上市的产品和SKU也应被认定为成熟吗？",
+      "expected_knowledge_id": "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E",
+      "source_line_start": 66,
+      "source_line_end": 78,
+      "current_document": "10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+      "current_sha256": "sha256:753f14d9321fc0006ef048ddf22b182aeb0a3cc8945250ae81ec2ac0e2cf8008",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "variant",
+      "acceptable_ids": [
+        "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+          "line_start": 66,
+          "line_end": 78,
+          "sha256": "753f14d9321fc0006ef048ddf22b182aeb0a3cc8945250ae81ec2ac0e2cf8008"
+        }
+      ],
+      "parent_case": "ECOM-02"
+    },
+    {
+      "id": "VAR-02",
+      "kind": "variant",
+      "query": "经营复盘怎样分配每周、每月、每季的检查？出现重大变化要不要追加复核？",
+      "acceptable_ids": [
+        "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-10-REVIEW-CADENCE-AND-DECISION-GATES-A94CA7FE3D17"
+      ],
+      "required_claims": [
+        "周度SKU库存转化履约售后",
+        "月度产品线渠道毛利资源",
+        "季度品类产业链代际组织",
+        "重大政策技术供应质量等变化触发额外复核"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+          "sha256": "02d2ad0fff62d9a60f56b56cd59ea766e3c86ffa7d0a66e04abb975b6b4ef290",
+          "line_start": 56,
+          "line_end": 61
+        }
+      ],
+      "parent_case": "CROSS-03"
+    },
+    {
+      "id": "VAR-03",
+      "kind": "variant",
+      "query": "知识整理发现来源打架和原始依据缺失，该如何留下记录？能否交给AI补全？",
+      "acceptable_ids": [
+        "KB-72-BUILDING-SECOND-BRAIN-METHODOLOGY-02-CODE-WORKFLOW-SOP-52758F7CE847"
+      ],
+      "required_claims": [
+        "缺来源待补充不编造",
+        "冲突并列保留并待审核",
+        "无来源推断标待审核"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/building-second-brain-methodology/10_知识文档_KB/02-code-workflow-sop-52758f7ce847__20260917.md",
+          "sha256": "ff9ec996edd697828b8d8018aa35de2fd072c26683d62215d53cbb4b29dfbcb7",
+          "line_start": 64,
+          "line_end": 82
+        }
+      ],
+      "parent_case": "CROSS-06"
+    },
+    {
+      "id": "VAR-04",
+      "query": "购物车里有很多商品却很少付款，要从哪些交易阻力入手排查？",
+      "expected_knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-02-GROWTH-CONVERSION-METHODS-290CFF1165B9",
+      "source_line_start": 58,
+      "source_line_end": 59,
+      "current_document": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/02-growth-conversion-methods-290cff1165b9__20260917.md",
+      "current_sha256": "sha256:e35230b49c183bf5ddfa24dd014cbff9fbba23b61806db7dca52e3d6f741202d",
+      "label_source": "CIO read current active/internal text before ranking; assistant labels, not blinded human truth",
+      "kind": "variant",
+      "acceptable_ids": [
+        "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-02-GROWTH-CONVERSION-METHODS-290CFF1165B9"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/02-growth-conversion-methods-290cff1165b9__20260917.md",
+          "line_start": 58,
+          "line_end": 59,
+          "sha256": "e35230b49c183bf5ddfa24dd014cbff9fbba23b61806db7dca52e3d6f741202d"
+        }
+      ],
+      "parent_case": "ECOM-01"
+    },
+    {
+      "id": "VAR-05",
+      "kind": "variant",
+      "query": "AI把人物和衣服画错了，修改时可否同时调整主体、光线和镜头？",
+      "acceptable_ids": [
+        "KB-65-AIGC-VISUAL-PRODUCTION-TROUBLESHOOTING-B8C8AAABA7B0",
+        "KB-65-AIGC-VISUAL-PRODUCTION-WORKFLOW-F5E64927E56A"
+      ],
+      "required_claims": [
+        "一次只改一个变量组",
+        "固定主体或视觉锚点并保留其他条件"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/troubleshooting-b8c8aaaba7b0__20260917.md",
+          "sha256": "df5b9005fc4161e1c059e22f7ea0f1c948d025b4a4b614117d4b0ec5fc042675",
+          "line_start": 38,
+          "line_end": 44
+        },
+        {
+          "path": "knowledge-retrieval/60-AI能力层/65-AI工作流与智能体协作/aigc-visual-production/10_知识文档_KB/workflow-f5e64927e56a__20260917.md",
+          "sha256": "98908d3b68a32e81e1defb8f3c56293ac30e1cf82a23d6f6abfb1e97a15a9c3a",
+          "line_start": 38,
+          "line_end": 50
+        }
+      ],
+      "parent_case": "CROSS-04"
+    },
+    {
+      "id": "VAR-06",
+      "kind": "variant",
+      "query": "知识库保存了浏览器工具教程，是否就有权限登录、提交或者下载？",
+      "acceptable_ids": [
+        "KB-72-ZK-SKILLS-METHODS-20260809-06-TOOLS-INTEGRATION-BOUNDARIES-0FA6C4B0147D",
+        "KB-72-ZK-SKILLS-METHODS-20260809-09-SAFETY-BOUNDARIES-BF08A1C91491"
+      ],
+      "required_claims": [
+        "方法保留不授予动作权限",
+        "登录提交下载远程变更逐项核对授权",
+        "先观察最小交互回收证据"
+      ],
+      "evidence": [
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/06-tools-integration-boundaries-0fa6c4b0147d__20260917.md",
+          "sha256": "875f0c25875cc31e5be820b8646051b4d83bbc822e67b11c856f4915219e9b17",
+          "line_start": 54,
+          "line_end": 64
+        },
+        {
+          "path": "knowledge-retrieval/70-外部知识与研究/72-专题研究与百科/zk-skills-methods-20260809/10_知识文档_KB/09-safety-boundaries-bf08a1c91491__20260917.md",
+          "sha256": "2a586a0554c326f1ab0c8b5ff27d35a0347b69922aa7310a0d250ce7d6d54ca1",
+          "line_start": 50,
+          "line_end": 58
+        }
+      ],
+      "parent_case": "CROSS-07"
+    }
+  ],
+  "boundary": "read-only local SQL; no HTTP, provider, database write, source edit or deployment"
+}

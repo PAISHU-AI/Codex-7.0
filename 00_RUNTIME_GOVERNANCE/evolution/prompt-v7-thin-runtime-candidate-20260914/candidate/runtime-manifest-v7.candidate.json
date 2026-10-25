@@ -1,0 +1,66 @@
+{
+  "schema_version": "paishu-runtime-manifest/v7-candidate",
+  "status": "staged_not_active",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "runtime_version": "7.0-candidate",
+  "baseline_runtime_version": "6.0.4",
+  "active_route_required": "PAISHU Source Route",
+  "candidate_prompt": "candidate/codex-prompt-v7.0-runtime.candidate.md",
+  "canonical_target_if_approved": "00_RUNTIME_GOVERNANCE/state/runtime-manifest.json",
+  "authority_contracts": [
+    "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/authority-hierarchy-registry.json",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json"
+  ],
+  "routing_gate_order": [
+    "CEO_SCOPE_V1",
+    "CLEANER_SCOPE_V1",
+    "GOVERNANCE_MASTER_SCOPE_V1",
+    "CONTENT_DESIGN_SCOPE_V1",
+    "EXECUTIVE_OWNER_DISPATCH_V1"
+  ],
+  "cold_context_families": [
+    "host-orchestration",
+    "skill-selection-and-lifecycle",
+    "rust-engineering",
+    "module-development",
+    "ui-design-and-implementation",
+    "project-memory-and-knowledge",
+    "content-office-creative",
+    "provider-and-release-adapters"
+  ],
+  "selection_limits": {
+    "primary_owner": 1,
+    "primary_cold_capability": 1,
+    "maximum_support_assets": 2,
+    "actual_agent_capacity_source": "host_runtime_discovery"
+  },
+  "zero_regression_rule_ids": [
+    "R01","R02","R03","R04","R05","R06","R07","R15","R22"
+  ],
+  "required_validators": [
+    "scripts/audit_runtime_version_contract.py",
+    "scripts/validate_prompt_slimming_contract.py",
+    "scripts/validate_runtime_routing_controls.py"
+  ],
+  "required_future_gates": [
+    "tokenizer_budget",
+    "dependency_closure",
+    "duplicate_rule_owner",
+    "dead_reference",
+    "fresh_session_shadow",
+    "portable_first_promotion",
+    "live_parity",
+    "current_rebuild_and_release"
+  ],
+  "prohibited_claims": [
+    "active",
+    "approved",
+    "portable_promoted",
+    "live_synced",
+    "current_rebuilt",
+    "released"
+  ]
+}
+

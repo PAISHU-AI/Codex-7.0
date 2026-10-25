@@ -1,0 +1,126 @@
+{
+  "schema_version": "paishu-content-os/validation-report-v3",
+  "validated_at": "2026-07-20T16:29:08Z",
+  "candidate_tree_sha256": "sha256:2302889ac6c4564e2818f9c90ac13aba6fd1e5de0fd5dd096a1ffb81d5af999a",
+  "candidate_file_count": 14,
+  "current_evidence": {
+    "source_review": {
+      "path": "host-independent-source-review-v2.json",
+      "sha256": "sha256:b6717519036e6d34aab9812122dba1eae8b5fada86de361b105d1cfa162ae16b",
+      "status": "pass",
+      "open_findings": []
+    },
+    "secure_integration_evaluation": {
+      "manifest_path": "evaluation/frozen-secure-integration-evaluation-v6.json",
+      "manifest_sha256": "sha256:f236796d09a19246bc39eee748a4b6f5c6eac76444630a1b15de4cdc98db8845",
+      "result_path": "evaluation/comparative-evaluation-v6.json",
+      "result_sha256": "sha256:7b8c6814ae95c62c5f3796efee657041fd422f8af6948a15dc91a8b492976f28",
+      "baseline_score": 35,
+      "candidate_score": 100,
+      "observed_gain": 65,
+      "minimum_effect": 20,
+      "strict_gain_pass": true,
+      "preimport_binding_tamper_test": "pass-fails-before-local-code-import-and-before-output-write"
+    },
+    "integration_stage": {
+      "manifest_path": "integration-readiness/staged-targets-v2/stage-manifest.json",
+      "manifest_sha256": "sha256:76ddd9710dc6aefa36a8649e92fc7f508b44a1da7d983a2f1b27ca860c079b36",
+      "vertical_hooks": 12,
+      "router_hooks": 1,
+      "target_count": 13,
+      "a2_staged_integration_ready": true,
+      "current_runtime_closed_loop": false
+    }
+  },
+  "historical_non_qualifying_evidence": [
+    {
+      "version": "v4",
+      "reason": "validator and renderer were not bound"
+    },
+    {
+      "version": "v5",
+      "reason": "local validator code was imported before its hash was checked"
+    }
+  ],
+  "results": [
+    {
+      "check": "engine-focused-tests",
+      "status": "pass",
+      "evidence": "31 of 31 tests pass, including strict integration-contract validation and owner/dispatch drift rejection."
+    },
+    {
+      "check": "integration-readiness-tests",
+      "status": "pass",
+      "evidence": "12 of 12 tests pass, including exact preview equality, pre-hash drift, approval manufacture, boundary tampering, path escape, immutable stage and runtime fail-closed checks."
+    },
+    {
+      "check": "content-os-static-validator",
+      "status": "pass",
+      "evidence": "12 verticals, 7 support owners and 19 owner resolutions pass; job and result examples pass; source and generated registries are byte-equal; the integration contract exactly matches all 12 registry owners."
+    },
+    {
+      "check": "secure-v6-same-configuration-evaluation",
+      "status": "pass",
+      "evidence": "After pure byte preflight of every local executable dependency, current Portable scores 35 of 100 and immutable A2 staging scores 100 of 100. Gain is 65, strictly greater than the frozen minimum effect of 20, with zero critical failures and zero protected regressions."
+    },
+    {
+      "check": "source-review",
+      "status": "pass-host-independent",
+      "evidence": "The review is bound to the complete 14-file candidate and the A2 evidence code. SR03 through SR07 are resolved and there are no open source-review findings."
+    },
+    {
+      "check": "current-runtime-call-path",
+      "status": "fail-expected-unpromoted",
+      "evidence": "Canonical Portable still lacks all 12 vertical hooks and the one router hook. Registry declaration and transaction-local staging are not counted as runtime invocation evidence."
+    },
+    {
+      "check": "permanent-release-gate",
+      "status": "blocked-future-a3-target",
+      "evidence": "The transaction-local verify-runtime implementation is reviewed, but scripts/validate_paishu_content_os.py and its final_release_check.sh invocation do not yet exist in project authority."
+    },
+    {
+      "check": "repetition-qualification",
+      "status": "fail",
+      "evidence": "The official repetition query returns zero qualified candidates: 0 supported content-production occurrences across 0 independent runs."
+    },
+    {
+      "check": "canonical-portable-audit",
+      "status": "fail-preexisting",
+      "evidence": "Skill, custom-Agent and Agent-Skill parity are clean, but the audit remains overall false because Portable and Live memories have 20 preexisting differences outside this transaction."
+    },
+    {
+      "check": "successor-a3-readiness-draft",
+      "status": "blocked-not-executable",
+      "evidence": "The v3 draft binds the current review, secure v6 evidence, 14-file engine, 13 exact integration targets, compatibility, execution tier, source review, permanent validator and final release gate. It has no plan digest, approval or execution authority."
+    },
+    {
+      "check": "scope-mutation-boundary",
+      "status": "pass",
+      "evidence": "Writes remain inside the evolution transaction. Portable, Live, Current, project authority, memories and package artifacts were not modified."
+    }
+  ],
+  "test_totals": {
+    "engine_unit_tests": 31,
+    "integration_readiness_tests": 12,
+    "secure_v6_baseline_score": 35,
+    "secure_v6_candidate_score": 100,
+    "secure_v6_observed_gain": 65,
+    "draft_2020_12_schema_example_pairs": 2,
+    "portable_active_skills": 290,
+    "portable_live_memory_differences": 20
+  },
+  "overall": "A2_SECURE_STAGED_INTEGRATION_PASSED_PROMOTION_BLOCKED",
+  "blocking_findings": [
+    "A2I01_VERTICAL_ENGINE_CALL_PATH_UNPROVEN_IN_CURRENT_RUNTIME",
+    "B01_REPETITION_THRESHOLD_NOT_MET",
+    "B05_CANONICAL_PORTABLE_AUDIT_FAILS_ON_20_PREEXISTING_MEMORY_DIFFS",
+    "B09_EXACT_A3_TARGETS_AND_CURRENT_APPROVAL_NOT_BOUND",
+    "B10_LIVE_AND_CURRENT_REMAIN_SEPARATE_A4_WORK"
+  ],
+  "portable_modified": false,
+  "live_modified": false,
+  "current_modified": false,
+  "project_authority_targets_modified": false,
+  "memory_modified": false,
+  "successor_a3_plan_executable": false
+}

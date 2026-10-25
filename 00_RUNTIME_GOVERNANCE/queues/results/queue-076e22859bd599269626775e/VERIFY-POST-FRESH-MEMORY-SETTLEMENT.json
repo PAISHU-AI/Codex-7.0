@@ -1,0 +1,38 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "VERIFY-POST-FRESH-MEMORY-SETTLEMENT",
+  "outcome": "MANUAL_CHECK",
+  "redacted_summary": "The post-discovery read-only settlement fails closed. Current evidence proves 18 Portable/Live durable-memory differences and distinct root digests, but no cryptographic root snapshot was frozen before the two host-created fresh threads. Host-side effects therefore cannot be derived without fabrication. No memory was written or authorized, and a fresh successor audit is required.",
+  "evidence_refs": [
+    "fresh-session:019f7fe5-70ef-7793-9382-0920dfae4625:discovery-pass",
+    "fresh-session:019f7fe5-7203-7201-b1a4-5a1edf1a362e:discovery-pass",
+    "memory-audit:post-discovery:difference-count=18",
+    "memory-audit:pre-discovery-root-digests=unavailable",
+    "durable-memory-union:authorized=false"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false,
+  "memory_settlement": {
+    "schema_version": "paishu-ceo-agent/fresh-memory-settlement-v1",
+    "agent_runtime_mutation": false,
+    "host_side_effect_observed": false,
+    "before": {
+      "portable_digest": "unavailable",
+      "live_digest": "unavailable",
+      "difference_count": null
+    },
+    "after": {
+      "portable_digest": "sha256:bd8b0b5fd028571cc6e40db5f5ab61309aed4991d314d2761ac188e12916889d",
+      "live_digest": "sha256:08535895e1cd7f59906831cb85cfb432eaf52aae2a5fd4a4e97721a31ce4d03b",
+      "difference_count": 18
+    },
+    "settlement_status": "evidence_incomplete",
+    "successor_required": true,
+    "durable_memory_union_authorized": false,
+    "audit_evidence_refs": [
+      "memory-audit:before-discovery:unavailable",
+      "memory-audit:after-discovery:durable-memory-union-preview-and-portable-runtime-audit"
+    ]
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "schema_version": "paishu-global-audit/status-v1",
+  "audit_id": "audit-20260720-112239",
+  "generated_at": "2026-07-20T11:31:23+08:00",
+  "timezone": "Asia/Shanghai",
+  "phase": "EVIDENCE_ONLY",
+  "mutation_policy": "AUDITED_ASSETS_READ_ONLY",
+  "audited_assets_modified": false,
+  "state_sync_status": "not_updated_read_only_audit",
+  "artifact_write": "ISOLATED_OUTPUT_ONLY",
+  "overall_verdict": "risky",
+  "coverage": {
+    "g01_g15": {
+      "completed": 15,
+      "total": 15,
+      "coverage_percent": 100
+    },
+    "static_inventory": {
+      "total_assets": 12,
+      "inventoried_assets": 12,
+      "statically_validated_assets": 12,
+      "coverage_percent": 100
+    },
+    "safe_runtime": {
+      "total": 10,
+      "tested": 9,
+      "manual_check": 1,
+      "unavailable": 0,
+      "coverage_percent": 100
+    }
+  },
+  "maturity_dimensions": [
+    {
+      "id": "authority_resolved",
+      "status": "pass",
+      "summary": "Portable remains the sole canonical authority.",
+      "evidence_ids": [
+        "EV-G01-AGENT-INTEGRITY"
+      ]
+    },
+    {
+      "id": "discoverable",
+      "status": "manual_check",
+      "summary": "Fresh-session discovery is scheduled in VERIFY.",
+      "evidence_ids": [
+        "EV-G11-AGENT-DISCOVERY"
+      ],
+      "reason": "The final converged session has not yet been opened."
+    },
+    {
+      "id": "loadable",
+      "status": "pass",
+      "summary": "Both custom Agents load structurally in Portable and Live.",
+      "evidence_ids": [
+        "EV-G01-AGENT-INTEGRITY"
+      ]
+    },
+    {
+      "id": "routable",
+      "status": "fail",
+      "summary": "The blocked status word causes one false route reference.",
+      "evidence_ids": [
+        "EV-G06-RUNTIME-PARITY"
+      ]
+    },
+    {
+      "id": "invocable",
+      "status": "manual_check",
+      "summary": "Invocation is deferred to fresh-session VERIFY.",
+      "evidence_ids": [
+        "EV-G11-AGENT-DISCOVERY"
+      ],
+      "reason": "Fresh-session invocation has not yet been run."
+    },
+    {
+      "id": "executable",
+      "status": "pass",
+      "summary": "Both bounded executors and Agent validators pass.",
+      "evidence_ids": [
+        "EV-G12-EXECUTORS"
+      ]
+    },
+    {
+      "id": "verifiable",
+      "status": "fail",
+      "summary": "Route, memory parity, and Current freshness are not yet all clean.",
+      "evidence_ids": [
+        "EV-G06-RUNTIME-PARITY",
+        "EV-G08-MEMORY-PARITY",
+        "EV-G15-PACKAGE"
+      ]
+    },
+    {
+      "id": "reproducible",
+      "status": "pass",
+      "summary": "The union-first restore dry-run passes.",
+      "evidence_ids": [
+        "EV-G14-RESTORE"
+      ]
+    },
+    {
+      "id": "deliverable",
+      "status": "fail",
+      "summary": "Current remains stale before the final build.",
+      "evidence_ids": [
+        "EV-G15-PACKAGE"
+      ]
+    },
+    {
+      "id": "governed",
+      "status": "pass",
+      "summary": "The unique current-catalog queue, isolated audit, and fail-closed bindings are active.",
+      "evidence_ids": [
+        "EV-GLOBAL-QUEUE"
+      ]
+    }
+  ],
+  "authority_map": [
+    {
+      "layer": "project",
+      "authority": "Workspace rules and project evidence",
+      "location": "AGENTS.md and docs",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G09-PROJECT-EVIDENCE"
+      ]
+    },
+    {
+      "layer": "canonical_portable",
+      "authority": "Portable runtime",
+      "location": "portable-runtime",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G06-RUNTIME-PARITY"
+      ]
+    },
+    {
+      "layer": "live_runtime",
+      "authority": "Execution mirror only",
+      "location": "$HOME/.codex and $HOME/.agents",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G06-RUNTIME-PARITY",
+        "EV-G08-MEMORY-PARITY"
+      ]
+    },
+    {
+      "layer": "system",
+      "authority": "Runtime-version contract",
+      "location": "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G02-RUNTIME-VERSION"
+      ]
+    },
+    {
+      "layer": "plugin",
+      "authority": "Declared plugin surfaces",
+      "location": "Codex plugin registry",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G11-AGENT-DISCOVERY"
+      ]
+    },
+    {
+      "layer": "overlay",
+      "authority": "Governed user preferences and memories",
+      "location": "Live and Portable memory roots",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G08-MEMORY-PARITY"
+      ]
+    },
+    {
+      "layer": "package",
+      "authority": "Current delivery derivative",
+      "location": "PAISHU-Codex-Current",
+      "state": "stale",
+      "evidence_ids": [
+        "EV-G15-PACKAGE"
+      ]
+    },
+    {
+      "layer": "registry",
+      "authority": "Custom-Agent and capability registries",
+      "location": "Portable and Live Agent definitions",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G01-AGENT-INTEGRITY"
+      ]
+    },
+    {
+      "layer": "app",
+      "authority": "Fresh Codex session discovery",
+      "location": "Codex desktop",
+      "state": "ambiguous",
+      "evidence_ids": [
+        "EV-G11-AGENT-DISCOVERY"
+      ]
+    }
+  ],
+  "remediation": "FORBIDDEN_UNTIL_EXPLICITLY_AUTHORIZED",
+  "domains": [
+    {
+      "id": "G01",
+      "status": "pass",
+      "summary": "Canonical and Live custom-Agent definitions and resources validate.",
+      "evidence_ids": [
+        "EV-G01-AGENT-INTEGRITY"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G02",
+      "status": "pass",
+      "summary": "V5.5 prompt contract and Live active prompt parity pass.",
+      "evidence_ids": [
+        "EV-G02-LIVE-PROMPT",
+        "EV-G02-RUNTIME-VERSION"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G03",
+      "status": "pass",
+      "summary": "Project rules and precedence checks pass.",
+      "evidence_ids": [
+        "EV-G03-PROJECT-RULES"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G04",
+      "status": "pass",
+      "summary": "Role activation and display contracts pass.",
+      "evidence_ids": [
+        "EV-G04-ROLE-ROUTING"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G05",
+      "status": "pass",
+      "summary": "Portable and Live lifecycle state is current for 290 Skills.",
+      "evidence_ids": [
+        "EV-G05-SKILL-LIFECYCLE"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G06",
+      "status": "fail",
+      "summary": "One canonical routing status word is misparsed as a user-skill reference.",
+      "evidence_ids": [
+        "EV-G06-RUNTIME-PARITY"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G07",
+      "status": "pass",
+      "summary": "User preferences and bootstrap assets pass; G06 owns the isolated parser error.",
+      "evidence_ids": [
+        "EV-G07-USER-PREFERENCES"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G08",
+      "status": "fail",
+      "summary": "Six Portable-only durable memories require exact A4 Live writeback.",
+      "evidence_ids": [
+        "EV-G08-MEMORY-PARITY"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G09",
+      "status": "pass",
+      "summary": "Project evidence, invalidations, and graph source hashes pass.",
+      "evidence_ids": [
+        "EV-G09-PROJECT-EVIDENCE"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G10",
+      "status": "pass",
+      "summary": "Registered knowledge and vector projection health pass.",
+      "evidence_ids": [
+        "EV-G10-KNOWLEDGE"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G11",
+      "status": "manual_check",
+      "summary": "Declared capability surfaces pass; fresh-session discovery remains pending.",
+      "evidence_ids": [
+        "EV-G11-AGENT-DISCOVERY"
+      ],
+      "critical_runtime": true,
+      "reason": "Fresh-session discovery is a post-remediation VERIFY task."
+    },
+    {
+      "id": "G12",
+      "status": "pass",
+      "summary": "Both bounded executors and automation boundaries validate.",
+      "evidence_ids": [
+        "EV-G12-EXECUTORS"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G13",
+      "status": "pass",
+      "summary": "Privacy, sensitive-content, exact residue, and cleanup gates pass.",
+      "evidence_ids": [
+        "EV-G13-RESIDUE",
+        "EV-G13-CACHE-DIRS",
+        "EV-G13-PRIVACY"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G14",
+      "status": "pass",
+      "summary": "Restore dry-run passes and remains scheduled for post-remediation verification.",
+      "evidence_ids": [
+        "EV-G14-RESTORE"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G15",
+      "status": "fail",
+      "summary": "Current is internally consistent but stale against governed source.",
+      "evidence_ids": [
+        "EV-G15-PACKAGE"
+      ],
+      "critical_runtime": true
+    }
+  ]
+}

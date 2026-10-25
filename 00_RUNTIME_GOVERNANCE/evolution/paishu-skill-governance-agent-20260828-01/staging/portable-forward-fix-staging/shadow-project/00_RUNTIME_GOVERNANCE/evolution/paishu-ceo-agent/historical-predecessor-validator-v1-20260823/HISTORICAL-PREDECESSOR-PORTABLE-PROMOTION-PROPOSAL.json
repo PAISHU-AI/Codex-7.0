@@ -1,0 +1,104 @@
+{
+  "schema_version": "paishu-rule-governor/historical-predecessor-portable-promotion-proposal-v1",
+  "status": "waiting_rule_governor_approval",
+  "mutation_authority": false,
+  "promotion_authorized": false,
+  "source_evidence": {
+    "rebase_receipt": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/historical-predecessor-evidence-rebase-20260823-000001/LIVE-POSTGATE-VERIFICATION-RECEIPT.json",
+      "6b09d346bac29e652bd5894d46e81476335b916337224104b1d542012020621b"
+    ],
+    "rebase_blocked_proposal": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/historical-predecessor-evidence-rebase-20260823-000001/GLOBAL-QUEUE-FRESH-REBIND-BLOCKED-PROPOSAL.json",
+      "4644d8cbf4b3789f1c0c7fca4ab814fb3be549390d9b933576adf646dddb20d7"
+    ]
+  },
+  "targets": [
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_historical_predecessor_validator.py",
+      "candidate_source": "00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/historical-predecessor-validator-v1-20260823/integration-staging/paishu-ceo-agent/tests/test_historical_predecessor_validator.py",
+      "pre_sha256": "missing",
+      "post_sha256": "1f5b583aca10b55644c14acff1d724510efbca8739f67902f134bb204e6c1f5f",
+      "post_mode": 420,
+      "apply_semantics": "no-overwrite-create"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "candidate_source": "00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/historical-predecessor-validator-v1-20260823/integration-staging/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "2ba617e8f921b826bd08bc354b62853cf2b17e1c0b33859235b6649571f88c9f",
+      "post_sha256": "68927167655036e458719a6be2748194c66d5b89056e34b1d3711ad85441d3e6",
+      "post_mode": 384,
+      "apply_semantics": "atomic-replace-with-preimage"
+    }
+  ],
+  "digests": {
+    "target_set_digest": "bb8c12c7a046497a3df62d6ebf13aa534a4d561dbbe4c454f71b137bf15a8184",
+    "apply_digest": "a1140d8b989bb653c3ec8e00c0539ae41436555a36c2b558b0f010108401d599",
+    "closure_digest": "9ed52327f79bb3a37386029373ae9ef2711f4d61c10bd8ab81b89fe590a4f97d",
+    "plan_digest": "2102b4e324f4436be81391cf478e3bfc00bf296c091a22de1587a9d249d55357",
+    "candidate_tree_digest": "a1d5f540762ad33b1a977fb3e6d7ba86b03e72ea0800dc09a3f7dc6f418cd705"
+  },
+  "historical_authority": {
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "revision": 111,
+    "queue_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "catalog_sha256": "021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32",
+    "registry_sha256": "73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71",
+    "engine_sha256": "22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0",
+    "audit_artifact_set_sha256": "de4260d4613bf668e8fade2d71a5b39548ad796046492f853578a9472ad02281",
+    "finding_snapshot_sha256": "25b284efa1b0f2926700886f26f91a5450f8871bfcaf34d0627690471ef4a3da"
+  },
+  "semantics": {
+    "historical_successful_commands": "validated only against exact predecessor-bound catalog, registry, engine, and immutable Audit/Finding/result evidence",
+    "historical_settled_target_receipts": "validated against termination marker preserved_successful_result_hashes without reading current target posthashes",
+    "fresh_successor": "must use current catalog, registry, engine, new Audit, and new Finding snapshot",
+    "current_handler_identity": "never used to invalidate a legitimate historical argv",
+    "historical_authority_can_execute": false
+  },
+  "dependency_order": [
+    "tests/test_historical_predecessor_validator.py",
+    "scripts/task_queue.py"
+  ],
+  "transaction_contract": {
+    "preflight_all_targets_before_write": true,
+    "create_count": 1,
+    "replace_count": 1,
+    "rollback": "restore one exact task_queue.py preimage and remove only the test file created by this transaction",
+    "zero_delete_of_preexisting": true,
+    "live_mutation": false,
+    "current_mutation": false,
+    "queue_mutation": false,
+    "audit_mutation": false,
+    "manifest_mutation": false
+  },
+  "validation": {
+    "focused_negative": "9/9",
+    "legacy_catalog_drift": "6/6",
+    "candidate_full": "780/780",
+    "portable_only_overlay_validator": {
+      "ok": true,
+      "unit_tests": 780,
+      "routing_eval": "35/35",
+      "governance_master_eval": "8/8",
+      "catalog": "1.4.0 / 104 tasks / 15 domain owners",
+      "internal_capabilities": 5,
+      "warnings": 0,
+      "errors": 0
+    },
+    "syntax": "pass",
+    "secret_scan_matches": 0,
+    "candidate_overlay_parity": "2/2"
+  },
+  "excluded_from_promotion": [
+    "full-validator-mirror path normalization",
+    "all historical catalog, registry, engine, Queue, Audit, and Finding source bytes",
+    "all logs, __pycache__, temporary fixtures, and successor artifacts"
+  ],
+  "stop_conditions": [
+    "any proposal, target prehash/absence, source, historical byte, Queue, Audit, Finding, catalog, registry, engine, or digest drift",
+    "any symlink/path substitution or mixed current/historical authority",
+    "any focused, legacy, full, overlay, syntax, secret, or posthash failure",
+    "any request to mutate Live, Current, rev111, Audit originals, real Manifest, create a successor, delete, install, call a provider, publish, change permissions, or restore"
+  ],
+  "recommended_unique_authorization_sentence": "我批准由独立Rule Governor按HISTORICAL-PREDECESSOR-PORTABLE-PROMOTION-PROPOSAL对2个精确Portable targets执行一次原子提升，绑定target-set digest bb8c12c7a046497a3df62d6ebf13aa534a4d561dbbe4c454f71b137bf15a8184、apply digest a1140d8b989bb653c3ec8e00c0539ae41436555a36c2b558b0f010108401d599、closure digest 9ed52327f79bb3a37386029373ae9ef2711f4d61c10bd8ab81b89fe590a4f97d与plan digest 2102b4e324f4436be81391cf478e3bfc00bf296c091a22de1587a9d249d55357；只允许新建test_historical_predecessor_validator.py并preimage-bound替换task_queue.py，任一漂移或postgate失败必须恢复task_queue.py并仅移除本事务新测试文件；本授权不包括Live、Current、rev111、Audit originals、真实Manifest、successor创建、删除、安装、provider、发布、权限变更或restore。"
+}

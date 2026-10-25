@@ -1,0 +1,9 @@
+# Knowledge Index
+
+| knowledge_id | title | scope | current_version | current_file | status | freshness_status | source_ids | last_verified_at | review_due_at | owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KB-72-LIJIGANG-PROMPT-SYSTEM-DOC-5EF663C21DC9 | 李继刚提示词技巧深度剖析 | 70-外部知识与研究/72-专题研究与百科/lijigang-prompt-system | 1.2 | 10_知识文档_KB/提示词技巧深度剖析-5ef663c21dc9__20260930.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02, SRC-20260917-001-03, SRC-20260917-001-04, SRC-20260917-001-05 | null | 2026-09-17 | PAISHU |
+| KB-72-LIJIGANG-PROMPT-SYSTEM-DOC-FD2F4CF6301E | 李继刚提示词知识体系框架 | 70-外部知识与研究/72-专题研究与百科/lijigang-prompt-system | 1.2 | 10_知识文档_KB/提示词知识体系框架-fd2f4cf6301e__20260930.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02, SRC-20260917-001-03, SRC-20260917-001-04, SRC-20260917-001-05 | null | 2026-09-17 | PAISHU |
+| KB-72-LIJIGANG-PROMPT-SYSTEM-DOC-F3948AF2438A | 李继刚提示词逻辑体系剖析 | 70-外部知识与研究/72-专题研究与百科/lijigang-prompt-system | 1.2 | 10_知识文档_KB/提示词逻辑体系剖析-f3948af2438a__20260930.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02, SRC-20260917-001-03, SRC-20260917-001-04, SRC-20260917-001-05 | null | 2026-09-17 | PAISHU |
+| KB-72-LIJIGANG-PROMPT-SYSTEM-DOC-E8A85A941F9D | 李继刚提示词道与术：一个完整的知识体系 | 70-外部知识与研究/72-专题研究与百科/lijigang-prompt-system | 1.2 | 10_知识文档_KB/提示词道与术知识体系-e8a85a941f9d__20260930.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02, SRC-20260917-001-03, SRC-20260917-001-04, SRC-20260917-001-05 | null | 2026-09-17 | PAISHU |
+| KB-72-LIJIGANG-PROMPT-SYSTEM-DOC-7714118C7616 | 李继刚提示词风格分析 | 70-外部知识与研究/72-专题研究与百科/lijigang-prompt-system | 1.2 | 10_知识文档_KB/提示词风格分析-7714118c7616__20260930.md | review | pending_review | SRC-20260917-001-01, SRC-20260917-001-02, SRC-20260917-001-03, SRC-20260917-001-04, SRC-20260917-001-05 | null | 2026-09-17 | PAISHU |

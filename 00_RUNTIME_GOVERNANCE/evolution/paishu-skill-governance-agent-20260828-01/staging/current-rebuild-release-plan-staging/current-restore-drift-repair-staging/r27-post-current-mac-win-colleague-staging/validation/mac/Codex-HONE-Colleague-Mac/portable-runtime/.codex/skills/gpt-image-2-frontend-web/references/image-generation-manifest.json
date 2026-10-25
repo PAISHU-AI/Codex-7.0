@@ -1,0 +1,25 @@
+{
+  "schema_version": "paihang-image-vertical-manifest/v1",
+  "skill_name": "gpt-image-2-frontend-web",
+  "owner": "gpt-image-2-frontend-web",
+  "role": "vertical-job-compiler",
+  "active_route": "<UserName> Source Route",
+  "invocation_policy": "intent-routed",
+  "demand_classes": ["frontend-web-reference", "landing-page-reference", "web-product-reference"],
+  "operations": ["generate", "edit"],
+  "model_policy": {
+    "execution_path": "system-built-in-gpt-image-2",
+    "direct_builtin_invocation_allowed": false,
+    "external_execution_allowed": false,
+    "fallback_allowed": false,
+    "unavailability_status": ["unavailable", "manual_check"]
+  },
+  "engine_dependency": {"skill_name": "gpt-image-2-visual-engine", "required": true},
+  "contracts": {"job": "paihang-image-job/v1", "result": "paihang-image-result/v1"},
+  "exclusions": ["production frontend code", "browser QA", "mobile-only screen system", "exact-layout code page", "direct image execution"],
+  "qa_profile": {
+    "profile_id": "frontend-web-v1",
+    "required_checks": ["viewport fit", "section readability", "component hierarchy", "responsive intent", "implementation clarity", "series consistency"],
+    "exact_glyph_qa": true
+  }
+}

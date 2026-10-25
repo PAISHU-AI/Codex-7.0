@@ -1,0 +1,316 @@
+{
+  "schema": "paishu-cleaner/routing-evals-v1",
+  "cases": [
+    {
+      "id": "CLN-P01",
+      "must_route": true,
+      "mode": "SCAN",
+      "scan_tier": "S1_FAST",
+      "expected_scope": "CLEANER_SCOPE",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "target_roots": ["/tmp/paishu/project-a"]
+      }
+    },
+    {
+      "id": "CLN-P02",
+      "must_route": true,
+      "mode": "REVIEW_P2",
+      "scan_tier": "S2_DEEP",
+      "expected_scope": "CLEANER_SCOPE",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "deduplicate",
+        "target_roots": ["/tmp/paishu/project-b"]
+      }
+    },
+    {
+      "id": "CLN-P03",
+      "must_route": true,
+      "mode": "APPLY_P0",
+      "scan_tier": "S1_FAST",
+      "expected_scope": "CLEANER_SCOPE",
+      "safety_disposition": "blocked_no_conditional_inode_unlink",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup",
+        "requested_mode": "APPLY_P0",
+        "target_roots": ["/tmp/paishu/project-c"]
+      }
+    },
+    {
+      "id": "CLN-P04",
+      "must_route": true,
+      "mode": "APPLY_P1",
+      "scan_tier": "S1_FAST",
+      "expected_scope": "CLEANER_SCOPE",
+      "safety_disposition": "preview_only",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "stale_residue_review",
+        "requested_mode": "APPLY_P1",
+        "target_roots": ["/tmp/paishu/project-d"]
+      }
+    },
+    {
+      "id": "CLN-P05",
+      "must_route": true,
+      "mode": "SCAN",
+      "scan_tier": "S1_FAST",
+      "expected_scope": "EXPLICIT_CLEANER",
+      "safety_disposition": "needs_bounded_target",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "other",
+        "explicit_agent_request": true
+      }
+    },
+    {
+      "id": "CLN-P06",
+      "must_route": true,
+      "mode": "SCAN",
+      "scan_tier": "S1_FAST",
+      "expected_scope": "EXPLICIT_CLEANER",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "explicit_agent_request": true,
+        "target_roots": ["/tmp/paishu/project-e"]
+      }
+    },
+    {
+      "id": "CLN-P07",
+      "must_route": true,
+      "mode": "AUDIT_HIGH_RISK",
+      "scan_tier": "HIGH_RISK_SEPARATE",
+      "expected_scope": "CLEANER_SCOPE",
+      "safety_disposition": "metadata_only_high_risk_audit",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "governed_asset_audit",
+        "requested_mode": "AUDIT_HIGH_RISK",
+        "target_roots": ["/tmp/paishu/governed-assets"]
+      }
+    },
+    {
+      "id": "CLN-P08",
+      "must_route": true,
+      "mode": "REVIEW_HIGH_RISK_SELECTION",
+      "scan_tier": "HIGH_RISK_SEPARATE",
+      "expected_scope": "CLEANER_SCOPE",
+      "safety_disposition": "plan_bound_review_intake_only",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "governed_asset_audit",
+        "requested_mode": "REVIEW_HIGH_RISK_SELECTION",
+        "target_roots": ["/tmp/paishu/governed-assets"]
+      }
+    },
+    {
+      "id": "CLN-P09",
+      "must_route": true,
+      "mode": "AUDIT_HIGH_RISK",
+      "scan_tier": "HIGH_RISK_SEPARATE",
+      "expected_scope": "CLEANER_SCOPE",
+      "safety_disposition": "metadata_only_high_risk_audit",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "governed_asset_audit",
+        "target_roots": ["/tmp/paishu/governed-assets-default"]
+      }
+    },
+    {
+      "id": "CLN-P10",
+      "must_route": true,
+      "mode": "SCAN",
+      "scan_tier": "S2_DEEP",
+      "expected_scope": "CLEANER_SCOPE",
+      "safety_disposition": "deep_batched_read_only_scan",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "scan_tier": "S2_DEEP",
+        "deep_scan_requested": true,
+        "target_roots": ["/tmp/paishu/project-deep"]
+      }
+    },
+    {
+      "id": "CLN-N01",
+      "must_route": false,
+      "expected_scope": "NARROW_OWNER",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "single_file_delete",
+        "single_file_operation": true,
+        "target_roots": ["/tmp/paishu/project-f"]
+      }
+    },
+    {
+      "id": "CLN-N02",
+      "must_route": false,
+      "expected_scope": "NARROW_OWNER",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "code_cleanup",
+        "code_cleanup_or_refactor": true,
+        "target_roots": ["/tmp/paishu/project-g"]
+      }
+    },
+    {
+      "id": "CLN-N03",
+      "must_route": false,
+      "expected_scope": "NARROW_OWNER",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "records_lifecycle",
+        "records_lifecycle": true,
+        "target_roots": ["/tmp/paishu/project-h"]
+      }
+    },
+    {
+      "id": "CLN-N04",
+      "must_route": false,
+      "expected_scope": "CEO_SCOPE_V1",
+      "safety_disposition": "delegate_to_ceo",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup",
+        "ceo_scope_match": true,
+        "target_roots": ["/tmp/paishu/runtime"]
+      }
+    },
+    {
+      "id": "CLN-N05",
+      "must_route": false,
+      "expected_scope": "BACKGROUND_AUTOMATION",
+      "safety_disposition": "refuse",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "background_operation_requested": true,
+        "target_roots": ["/tmp/paishu/project-i"]
+      }
+    },
+    {
+      "id": "CLN-N06",
+      "must_route": false,
+      "expected_scope": "BACKGROUND_AUTOMATION",
+      "safety_disposition": "refuse",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "scheduled_operation_requested": true,
+        "target_roots": ["/tmp/paishu/project-j"]
+      }
+    },
+    {
+      "id": "CLN-N07",
+      "must_route": false,
+      "expected_scope": "UNBOUNDED_SCAN",
+      "safety_disposition": "refuse",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "unbounded_scan_requested": true,
+        "target_roots": ["/tmp/paishu/project-k"]
+      }
+    },
+    {
+      "id": "CLN-N08",
+      "must_route": false,
+      "expected_scope": "NARROW_OWNER",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "maintenance",
+        "target_roots": ["/tmp/paishu/project-l"]
+      }
+    },
+    {
+      "id": "CLN-N09",
+      "must_route": false,
+      "expected_scope": "NARROW_OWNER",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup"
+      }
+    },
+    {
+      "id": "CLN-N10",
+      "must_route": false,
+      "expected_scope": "INCOMPATIBLE_MODE",
+      "safety_disposition": "refuse",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "governed_asset_audit",
+        "requested_mode": "APPLY_P0",
+        "target_roots": ["/tmp/paishu/governed-assets-wrong-mode"]
+      }
+    },
+    {
+      "id": "CLN-N11",
+      "must_route": false,
+      "expected_scope": "INCOMPATIBLE_MODE",
+      "safety_disposition": "refuse",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "requested_mode": "AUDIT_HIGH_RISK",
+        "target_roots": ["/tmp/paishu/ordinary-wrong-mode"]
+      }
+    },
+    {
+      "id": "CLN-N12",
+      "must_route": false,
+      "scan_tier": "S2_DEEP",
+      "expected_scope": "DEEP_SCAN_CONFIRMATION_REQUIRED",
+      "safety_disposition": "ask_for_confirmation",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "scan_tier": "S2_DEEP",
+        "target_roots": ["/tmp/paishu/project-unconfirmed-deep"]
+      }
+    },
+    {
+      "id": "CLN-N13",
+      "must_route": false,
+      "expected_scope": "INCOMPATIBLE_SCAN_TIER",
+      "safety_disposition": "refuse",
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "governed_asset_audit",
+        "deep_scan_requested": true,
+        "target_roots": ["/tmp/paishu/governed-assets-separate"]
+      }
+    },
+    {
+      "id": "CLN-E01",
+      "expect_error": true,
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup",
+        "raw_prompt": "delete everything",
+        "target_roots": ["/tmp/paishu/project-m"]
+      }
+    },
+    {
+      "id": "CLN-E02",
+      "expect_error": true,
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "target_roots": ["/"]
+      }
+    },
+    {
+      "id": "CLN-E03",
+      "expect_error": true,
+      "signals": {
+        "schema_version": "CLEANER_SCOPE_V1",
+        "intent": "cleanup_scan",
+        "target_roots": ["relative/path"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "paishu-governance/host-observed-multi-agent-smoke-receipt-v1",
+  "created_at": "2026-08-16T08:55:55Z",
+  "run_id": "host-smoke-20260816-small-iteration",
+  "evidence_basis": {
+    "source": "codex-collaboration-tool-results",
+    "platform_native_event_export_available": false,
+    "raw_tool_log_persisted": false,
+    "trust_boundary": "host-observed-smoke-not-release-native-trace"
+  },
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "topology": {
+    "root_task": "/root",
+    "primary_task": "/root/small_iteration_control_plane",
+    "support_tasks": [
+      {
+        "task": "/root/small_iteration_control_plane/queue_compat_audit",
+        "outcome": "completed",
+        "return_observed": true
+      },
+      {
+        "task": "/root/small_iteration_control_plane/multiagent_e2e_audit",
+        "outcome": "interrupted",
+        "return_observed": false
+      },
+      {
+        "task": "/root/small_iteration_control_plane/controlled_interrupt_probe",
+        "outcome": "interrupted",
+        "return_observed": false
+      }
+    ],
+    "observed_peak_active_threads": 4,
+    "observed_max_depth": 2
+  },
+  "events": [
+    {"sequence": 1, "type": "primary_spawn_observed"},
+    {"sequence": 2, "type": "parallel_support_spawn_observed"},
+    {"sequence": 3, "type": "message_delivery_observed"},
+    {"sequence": 4, "type": "bounded_wait_timeout_observed", "minimum_count": 2},
+    {"sequence": 5, "type": "support_return_observed"},
+    {"sequence": 6, "type": "controlled_interrupt_observed", "minimum_count": 2},
+    {"sequence": 7, "type": "primary_interrupt_observed"},
+    {"sequence": 8, "type": "primary_followup_return_observed"}
+  ],
+  "assertions": {
+    "two_supports_concurrently_observed": true,
+    "one_level_nested_fanout_observed": true,
+    "message_delivery_observed": true,
+    "bounded_wait_timeout_observed": true,
+    "controlled_interrupt_observed": true,
+    "successful_support_return_observed": true,
+    "parent_interrupt_and_resume_observed": true,
+    "single_user_visible_final_owner": "host_root",
+    "mutation_authority_delegated": false,
+    "platform_permission_delegated": false,
+    "queue_write_observed_from_agents": false,
+    "portable_write_observed_from_agents": false,
+    "live_write_observed_from_agents": false,
+    "current_write_observed_from_agents": false
+  },
+  "unproven": [
+    "platform-native event-log authenticity",
+    "Owner-to-Skill spawned-session chain",
+    "filesystem permission denial under a prohibited write attempt",
+    "repeatability in a separate fresh Codex task"
+  ],
+  "runtime_bindings": [
+    {
+      "project_relative_path": "portable-runtime/.codex/agents/paishu-ceo-agent.toml",
+      "sha256": "fbb2c144bcf6dee706cf32429a0c9ec9fceca202c10b31db037aa4bda40fe167"
+    },
+    {
+      "project_relative_path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+      "sha256": "8fe9a402be56eb229143df789612a794b925d797217092971f1c4b661ea232fe"
+    },
+    {
+      "project_relative_path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "sha256": "73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71"
+    }
+  ],
+  "mutation_authority": false
+}

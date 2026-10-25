@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAISHU 系统全景详解</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    :root {
+      --page: #f5f7fb;
+      --paper: #ffffff;
+      --ink: #111827;
+      --ink-2: #374151;
+      --ink-3: #5b6472;
+      --line: #d9e1ec;
+      --blue: #1d4ed8;
+      --cyan: #0e7490;
+      --green: #047857;
+      --amber: #a16207;
+      --red: #b91c1c;
+      --card: #f9fbff;
+      --panel: #eef4ff;
+      --dark: #172033;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.72;
+    }
+
+    .doc {
+      width: 210mm;
+      margin: 0 auto;
+      background: var(--page);
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 20mm 21mm 18mm;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(29, 78, 216, .06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(29, 78, 216, .05) 1px, transparent 1px),
+        var(--page);
+      background-size: 13mm 13mm;
+      break-after: page;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      break-after: auto;
+    }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,.06) 1px, transparent 1px),
+        var(--dark);
+      background-size: 11mm 11mm;
+      color: #fff;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #b7d8ff;
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+      font-size: 8.5pt;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: #55c2ff;
+      display: inline-block;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.12;
+    }
+
+    h1 {
+      max-width: 128mm;
+      margin-top: 18mm;
+      font-size: 31pt;
+    }
+
+    h2 {
+      font-size: 20pt;
+      color: var(--dark);
+      margin-bottom: 8mm;
+    }
+
+    h3 {
+      font-size: 12.4pt;
+      color: var(--dark);
+      margin-bottom: 2.5mm;
+    }
+
+    p {
+      margin: 0 0 3.3mm;
+      color: var(--ink-2);
+    }
+
+    .cover-subtitle {
+      max-width: 126mm;
+      margin-top: 8mm;
+      color: #dbeafe;
+      font-size: 13pt;
+      line-height: 1.7;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5mm;
+      margin-top: 18mm;
+    }
+
+    .metric {
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      padding: 5mm;
+      min-height: 28mm;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22pt;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 2mm;
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+    }
+
+    .metric span {
+      color: #c7d2fe;
+      font-size: 8.7pt;
+    }
+
+    .footerline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,.22);
+      padding-top: 5mm;
+      color: #cbd5e1;
+      font-size: 8.6pt;
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+      font-size: 8.2pt;
+      font-weight: 500;
+      margin-bottom: 2mm;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 6mm;
+      margin: 7mm 0;
+    }
+
+    .panel, .system, .component, .hook, .note {
+      background: rgba(255,255,255,.88);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5mm;
+      break-inside: avoid;
+    }
+
+    .panel.dark {
+      background: #172033;
+      color: #fff;
+      border-color: #24314a;
+    }
+
+    .panel.dark p, .panel.dark li {
+      color: #dbe6f7;
+    }
+
+    .panel-title {
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 2mm;
+    }
+
+    .panel.dark .panel-title {
+      color: #fff;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      margin-top: 5mm;
+    }
+
+    .legend-item {
+      border-left: 3px solid var(--blue);
+      background: var(--card);
+      padding: 3mm;
+      min-height: 20mm;
+      font-size: 8.5pt;
+    }
+
+    .legend-item:nth-child(2) { border-color: var(--cyan); }
+    .legend-item:nth-child(3) { border-color: var(--green); }
+    .legend-item:nth-child(4) { border-color: var(--amber); }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3mm;
+      margin-top: 4mm;
+    }
+
+    .toc-item {
+      display: grid;
+      grid-template-columns: 11mm 1fr;
+      gap: 3mm;
+      align-items: start;
+      padding: 3.2mm 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .num {
+      color: var(--blue);
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+      font-weight: 700;
+    }
+
+    .toc-item strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .toc-item span {
+      display: block;
+      color: var(--ink-3);
+      font-size: 8.3pt;
+      margin-top: 1mm;
+    }
+
+    .system {
+      margin-bottom: 5mm;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .system-head {
+      display: grid;
+      grid-template-columns: 14mm 1fr auto;
+      gap: 4mm;
+      align-items: center;
+      padding: 4mm 5mm;
+      background: #eef4ff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .system-no {
+      width: 11mm;
+      height: 11mm;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: white;
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+      font-weight: 700;
+      font-size: 8.5pt;
+    }
+
+    .system-title {
+      font-size: 13pt;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.25;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 7mm;
+      padding: 0 2.5mm;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #fff;
+      color: #1d4ed8;
+      font-size: 7.4pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .system-body {
+      padding: 4mm 5mm 5mm;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5mm;
+    }
+
+    .field {
+      border-top: 2px solid #e5edf8;
+      padding-top: 2mm;
+    }
+
+    .field b {
+      display: block;
+      color: var(--dark);
+      font-size: 8.4pt;
+      margin-bottom: .8mm;
+    }
+
+    .field span, .field p {
+      color: var(--ink-2);
+      font-size: 8.7pt;
+      line-height: 1.62;
+    }
+
+    .ref {
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+      font-size: 7.3pt;
+      color: #334155;
+      word-break: break-all;
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4mm;
+    }
+
+    .component {
+      min-height: 45mm;
+    }
+
+    .component h3 {
+      display: grid;
+      grid-template-columns: 9mm 1fr;
+      gap: 2.5mm;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 7mm;
+      min-width: 7mm;
+      padding: 0 2mm;
+      border-radius: 4px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 7.5pt;
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+    }
+
+    .flow {
+      display: grid;
+      gap: 2.5mm;
+      margin-top: 4mm;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 36mm 1fr;
+      gap: 3mm;
+      align-items: start;
+      padding: 2.8mm 3mm;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 5px;
+      break-inside: avoid;
+    }
+
+    .flow-row b {
+      color: var(--blue);
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+      font-size: 8.2pt;
+    }
+
+    .flow-row span {
+      color: var(--ink-2);
+      font-size: 8.7pt;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      margin-top: 4mm;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 2.5mm 3mm;
+      text-align: left;
+      vertical-align: top;
+      font-size: 8.2pt;
+      line-height: 1.5;
+    }
+
+    th {
+      background: #eef4ff;
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    td {
+      color: var(--ink-2);
+    }
+
+    ul {
+      margin: 2mm 0 0;
+      padding-left: 4.5mm;
+      color: var(--ink-2);
+    }
+
+    li {
+      margin-bottom: 1.2mm;
+    }
+
+    .page-footer {
+      position: absolute;
+      left: 21mm;
+      right: 21mm;
+      bottom: 8mm;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 2.5mm;
+      color: var(--ink-3);
+      font-size: 7.6pt;
+      font-family: "Noto Sans Mono CJK SC", "Menlo", monospace;
+    }
+
+    .callout {
+      border-left: 4px solid var(--blue);
+      padding: 3mm 4mm;
+      background: #fff;
+      margin: 4mm 0;
+      color: var(--ink-2);
+      break-inside: avoid;
+    }
+
+    .seal {
+      display: inline-block;
+      border: 1px solid #93c5fd;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 1.2mm 2.2mm;
+      border-radius: 4px;
+      font-size: 7.4pt;
+      font-weight: 800;
+      margin-right: 1.5mm;
+    }
+
+    @media screen {
+      .page {
+        margin: 8mm auto;
+        box-shadow: 0 12px 40px rgba(15, 23, 42, .14);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <section class="page cover">
+      <div>
+        <div class="eyebrow">PAISHU SYSTEM ARCHITECTURE REPORT</div>
+        <h1>PAISHU 系统全景详解</h1>
+        <p class="cover-subtitle">合并后的最新口径：原 20 个系统级对象重新归并为 12 个顶层系统与 8 个下挂组件。本文按当前项目治理文件整理系统定位、职责边界、触发条件、验证路径和交付规则。</p>
+        <div class="cover-meta">
+          <div class="metric"><strong>12</strong><span>顶层系统</span></div>
+          <div class="metric"><strong>8</strong><span>下挂组件 / 钩子 / 执行链</span></div>
+          <div class="metric"><strong>1</strong><span>唯一活动路由：PAISHU Source Route</span></div>
+        </div>
+      </div>
+      <div class="footerline">
+        <span>PAISHU DESIGN</span>
+        <span>2026-07-25 · HTML source + Chrome headless PDF</span>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">00 / 文件设计决策</div>
+      <h2>本次文档方向</h2>
+      <div class="summary-grid">
+        <div class="panel">
+          <div class="panel-title">设计选择</div>
+          <p><span class="seal">主题</span>A14 科技系统。适配 PAISHU Runtime、Agent、Skill、知识治理和交付包这类技术治理主题。</p>
+          <p><span class="seal">场景</span>Runtime 治理架构报告。强调权威层级、触发边界、验证门禁和交付状态。</p>
+          <p><span class="seal">载体</span>HTML 设计源文件 + 本机 Chrome headless print 导出 PDF。</p>
+        </div>
+        <div class="panel dark">
+          <div class="panel-title">合并后总结构</div>
+          <p>原 20 个系统级对象不是被全部删除，而是被重新归类：12 个仍是顶层系统；8 个成为组件、钩子或执行链。</p>
+          <p>其中“写作栈 / 人声润色系统”并入 Content System；“PPT / PDF / HTML 创作钩子系统”不再是顶层系统，但作为 active implementation hook 保留。</p>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><b>Authority</b><br>定义谁是源头，谁只是镜像或衍生物。</div>
+        <div class="legend-item"><b>Control</b><br>定义 CEO、Cleaner、Governance Master 的调度边界。</div>
+        <div class="legend-item"><b>Production</b><br>定义内容、文件、图片、知识、Skill 生产链。</div>
+        <div class="legend-item"><b>Evidence</b><br>定义全局诊断、评分、健康状态与 release gate。</div>
+      </div>
+      <div class="callout">当前发布状态：2026-07-25 已重发 Current、Mac 同事包、Windows 同事包。三面 delivery surface、checksum、package hygiene、restore 和 final release gate 均通过；本文不把 ZIP hash 写入正文，实际校验以各 sidecar 为准。</div>
+      <div class="page-footer"><span>PAISHU SYSTEMS DETAIL</span><span>01</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">01 / 当前目录</div>
+      <h2>12 个顶层系统</h2>
+      <div class="toc">
+        <div class="toc-item"><div class="num">01</div><div><strong>Canonical Portable Runtime Authority</strong><span>Portable / Live / Current 权威关系</span></div></div>
+        <div class="toc-item"><div class="num">02</div><div><strong>PAISHU CEO Control Plane</strong><span>G01-G15 与跨层 Runtime 治理</span></div></div>
+        <div class="toc-item"><div class="num">03</div><div><strong>PAISHU Cleaner Governance</strong><span>P0-P4 清理和高风险资产复核</span></div></div>
+        <div class="toc-item"><div class="num">04</div><div><strong>Governance Master Routing</strong><span>跨 owner 只读路线规划</span></div></div>
+        <div class="toc-item"><div class="num">05</div><div><strong>PAISHU Content System / Content OS</strong><span>内容生态与 content-to-image handoff</span></div></div>
+        <div class="toc-item"><div class="num">06</div><div><strong>GPT-Image-2 Still-Image Skill System</strong><span>静态图片唯一执行路径</span></div></div>
+        <div class="toc-item"><div class="num">07</div><div><strong>PAISHU Content File Design System</strong><span>正式 HTML / PDF / PPT / Word 唯一输出标准</span></div></div>
+        <div class="toc-item"><div class="num">08</div><div><strong>PAISHU Global Review Diagnosis System</strong><span>全局审查诊断入口</span></div></div>
+        <div class="toc-item"><div class="num">09</div><div><strong>PAISHU Score Review System</strong><span>150 分只读评分层</span></div></div>
+        <div class="toc-item"><div class="num">10</div><div><strong>PAISHU Runtime Health Dashboard</strong><span>当前 runtime 健康状态表</span></div></div>
+        <div class="toc-item"><div class="num">11</div><div><strong>Knowledge And Vector Governance</strong><span>本地知识、KG、vector projection</span></div></div>
+        <div class="toc-item"><div class="num">12</div><div><strong>Skill Domain System Framework</strong><span>领域系统 support-only 分类框架</span></div></div>
+      </div>
+      <h2 style="margin-top: 9mm;">8 个下挂组件</h2>
+      <div class="toc">
+        <div class="toc-item"><div class="num">13</div><div><strong>Writing Stack / Human Voice Support</strong><span>并入 Content System</span></div></div>
+        <div class="toc-item"><div class="num">14</div><div><strong>PPT / PDF / HTML Implementation Hook</strong><span>保留 active hook，下挂到 Content + File Design</span></div></div>
+        <div class="toc-item"><div class="num">15</div><div><strong>Content and Office P0/P1/P2 Suites</strong><span>内容办公 Skill 套件</span></div></div>
+        <div class="toc-item"><div class="num">16</div><div><strong>Ecommerce Six-Blades Chain</strong><span>六个独立 Skill 顺序组合</span></div></div>
+        <div class="toc-item"><div class="num">17</div><div><strong>Commercial Content Image Chain</strong><span>策略、文案、图片三段链</span></div></div>
+        <div class="toc-item"><div class="num">18</div><div><strong>A1-A24 Document Theme Adapter</strong><span>文件设计系统的主题模块</span></div></div>
+        <div class="toc-item"><div class="num">19</div><div><strong>PPT Trio Implementation Rule</strong><span>deck 生产链规则</span></div></div>
+        <div class="toc-item"><div class="num">20</div><div><strong>Content Production Knowledge Gate</strong><span>正式内容前的本地知识门禁</span></div></div>
+      </div>
+      <div class="page-footer"><span>目录：12 + 8</span><span>02</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">02 / Authority Systems</div>
+      <h2>权威与控制面系统</h2>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">01</div><div class="system-title">Canonical Portable Runtime Authority</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>PAISHU Runtime 的源头权威。决定 Skills、Custom Agents、memories、runtime rules 的 canonical source。</span></div>
+            <div class="field"><b>职责</b><span>维护 Portable-first 规则、Live execution mirror、Current delivery derivative、迁移/恢复/发包边界。</span></div>
+            <div class="field"><b>边界</b><span>Portable 是唯一 canonical；Live 和 Current 不能反向覆盖 Portable，也不能成为第二权威源。</span></div>
+            <div class="field"><b>验证</b><span>`audit_portable_runtime.py`、restore 验证、package freshness、final release gate。</span></div>
+            <div class="field"><b>关键路径</b><span class="ref">portable-runtime/ · $HOME/.codex · Asset package ZIP/Current</span></div>
+            <div class="field"><b>当前状态</b><span>2026-07-25 验证为 294 Codex Skills、159 memories、2 custom Agents、11 Agent Skills，Portable/Live 匹配。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">02</div><div class="system-title">PAISHU CEO Control Plane</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>最高 bounded execution integrator，处理完整 G01-G15、跨层 Runtime 治理、重复工作 Skill 演进与 CEO Agent 自身演进。</span></div>
+            <div class="field"><b>形态</b><span>Personal Codex Custom Agent。TOML 是身份配置，资源目录承载 contracts、scripts、tests、queue owners。</span></div>
+            <div class="field"><b>触发</b><span>每个实质任务先评估 `CEO_SCOPE_V1`。命中后同类 Skill 候选集为空，由 CEO Agent 唯一承接。</span></div>
+            <div class="field"><b>边界</b><span>不是 Skill、route、approval authority、daemon 或平台权限源。不能制造 A3/A4 批准。</span></div>
+            <div class="field"><b>模式</b><span>`STATUS`、`CAPSULE`、`AUDIT`、`REMEDIATE`、`SKILL_FACTORY`、`EVOLVE_AGENT`、`GOVERNANCE_MASTER`。</span></div>
+            <div class="field"><b>验证</b><span>`validate_paishu_ceo_agent.py`、G01-G15 artifacts、queue catalog 1.4.0、fresh task discovery。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">03</div><div class="system-title">PAISHU Cleaner Governance</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>前台清理治理和高风险治理资产复核系统。</span></div>
+            <div class="field"><b>扫描</b><span>`S1_FAST` 是默认低成本扫描；`S2_DEEP` 只在明确深扫/去重意图或确认升级后运行。</span></div>
+            <div class="field"><b>优先级</b><span>P0-P4 是 cleanup priority，不是安全等级、approval、平台权限或 mutation authority。</span></div>
+            <div class="field"><b>高风险通道</b><span>`AUDIT_HIGH_RISK` / `REVIEW_HIGH_RISK_SELECTION` 覆盖 memory、user-skills、Live、Current、prompts、contracts 等治理资产。</span></div>
+            <div class="field"><b>边界</b><span>默认只读。任何删除都要 Run ID、plan hash、fingerprint、当前证据、授权和平台权限。</span></div>
+            <div class="field"><b>验证</b><span>`validate_paishu_cleaner_agent.py`，并通过 high-risk review-only、负例和零变更测试。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="page-footer"><span>权威与控制面</span><span>03</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">03 / Control And Review</div>
+      <h2>路由、诊断、评分与健康系统</h2>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">04</div><div class="system-title">Governance Master Routing</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>CEO 和 Cleaner 都明确未命中后，才评估的跨 owner、跨治理域只读协调模式。</span></div>
+            <div class="field"><b>输出</b><span>仅输出 `governance-master/route-plan-v1`：分类、路由、计划、dashboard、handoff packet 或 readiness check。</span></div>
+            <div class="field"><b>适用</b><span>至少跨两个 governance domains 和两个 owner boundaries 的有界只读任务。</span></div>
+            <div class="field"><b>边界</b><span>不能创建队列、执行 owner、调用 Skill/Agent、编辑 Portable、同步 Live、重建 Current、删除或安装。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">08</div><div class="system-title">PAISHU Global Review Diagnosis System</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>全局审查诊断入口。面向全局 readiness、G01-G15、whole-system evidence diagnosis。</span></div>
+            <div class="field"><b>组成</b><span>CEO-owned G01-G15 audit、Score Review、Governance Master route-plan request、Cleaner read-only scan/report。</span></div>
+            <div class="field"><b>触发方向</b><span>Global Review 可以触发 Score Review；Score Review 不能反向触发 Global Review 或 G01-G15。</span></div>
+            <div class="field"><b>边界</b><span>不是新 Agent、Skill、route、queue、daemon、permission grant 或 execution control plane。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">09</div><div class="system-title">PAISHU Score Review System</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>150 分只读评分和证据审查层。</span></div>
+            <div class="field"><b>维度</b><span>基础 100 分覆盖 Architecture、Routing、Control Plane、Authority、Security、Maintainability、Runtime Readiness；扩展 50 分覆盖内容洞察、品牌、IP、商业转化、价值关系与风险。</span></div>
+            <div class="field"><b>证据等级</b><span>A 当前运行验证；B 当前文件证据；C 历史证据；D 证据不足；X 冲突或失败证据。</span></div>
+            <div class="field"><b>边界</b><span>只能评分、生成 Findings、建议 owner；不能执行修复、清理、同步、重建、创建队列或制造 approval。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">10</div><div class="system-title">PAISHU Runtime Health Dashboard</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>只读 runtime status surface，用一张紧凑视图显示当前状态。</span></div>
+            <div class="field"><b>看板字段</b><span>runtime version、authority domain、Portable/Live parity、Current ZIP/checksum、latest Queue observation、not-run-by-design validators。</span></div>
+            <div class="field"><b>边界</b><span>`checksum_status=PASS` 只证明 ZIP 与 sidecar 匹配；不证明 freshness、restore、fresh-session discovery 或 full release。</span></div>
+            <div class="field"><b>验证</b><span>`paishu_runtime_health.py --format json` 和 `tests/test_paishu_runtime_health.py`。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="page-footer"><span>路由、诊断、评分与健康</span><span>04</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">04 / Production Systems</div>
+      <h2>内容、图片与文件生产系统</h2>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">05</div><div class="system-title">PAISHU Content System / Content OS</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>内容生产生态系统，吸收原 Content OS 概念并统一内容 owner、写作、人声、办公、电商、商业图像链和 content-to-image handoff。</span></div>
+            <div class="field"><b>架构</b><span>content registry -> support gate -> selected final owner -> visual brief / handoff -> selected GPT-Image-2 vertical。</span></div>
+            <div class="field"><b>保留规则</b><span>始终只有一个最终交付 owner。Content System 是 support-only，不直接生成最终可见答复。</span></div>
+            <div class="field"><b>边界</b><span>不能直接调用 `gpt-image-2-visual-engine`，不能把 code-rendered output 当成 GPT-Image-2 结果。</span></div>
+            <div class="field"><b>已吸收</b><span>Writing stack / human-voice support 和 PPT / PDF / HTML implementation hook 已归入该系统。</span></div>
+            <div class="field"><b>验证</b><span>`paishu-content-system-engine` validator、content/office suite validators、GPT-Image-2 focused validation。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">06</div><div class="system-title">GPT-Image-2 Still-Image Skill System</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>静态图片生成和编辑的唯一执行路径。</span></div>
+            <div class="field"><b>当前结构</b><span>12 个 vertical owners + `gpt-image-2-visual-engine`。Vertical 编译 `paishu-image-job/v1`，engine 唯一调用系统内置 GPT-Image-2。</span></div>
+            <div class="field"><b>模型 payload</b><span>只发送最终 `generation_instruction`、必要 reference handles、host generation options。策略、证据、brief、QA 只作为验证上下文。</span></div>
+            <div class="field"><b>硬边界</b><span>外部图片 API、Gamma 生图、其他模型、SVG、HTML/CSS、Canvas、Python 渲染都不能替代 still-image 任务结果。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">07</div><div class="system-title">PAISHU Content File Design System</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>正式或近正式 HTML、PDF、PPT/PPTX、Word/DOCX 输出的唯一文件设计规范系统。</span></div>
+            <div class="field"><b>规范链</b><span>内容文件设计规范系统 -> 内容文档主题适配器 -> A1-A24 文档主题 -> HTML / PDF / PPT / Word carrier rules。</span></div>
+            <div class="field"><b>PDF 路径</b><span>内容结构 -> HTML 设计源文件 -> 本机 Chrome headless print -> PDF。ReportLab 不是正式成品主路径。</span></div>
+            <div class="field"><b>设计铁律</b><span>思源 / Noto CJK 字体、零缺字、22mm 安全区、页面底色层 / 版心 / 段落缩进三层分离、PAISHU 署名、去内部痕迹。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="page-footer"><span>内容、图片与文件生产</span><span>05</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">05 / Knowledge And Skill Systems</div>
+      <h2>知识治理与领域系统框架</h2>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">11</div><div class="system-title">Knowledge And Vector Governance</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>本地知识根、项目知识图谱、向量投影和 Obsidian 自动写入的治理系统。</span></div>
+            <div class="field"><b>知识根</b><span>`knowledge-retrieval/` 是当前默认知识根；根由 `.paishu-knowledge-root.json` 发现，不硬编码数量。</span></div>
+            <div class="field"><b>向量层</b><span>`paishu-global-v2` 是 PostgreSQL + pgvector 派生投影，必须验证 source/projection/retrieval parity。</span></div>
+            <div class="field"><b>Obsidian</b><span>本地 Obsidian vault 用于个人长期知识 Markdown 写入，不是 runtime authority、RAG 自动 ingest 根或 Live memory mirror。</span></div>
+            <div class="field"><b>边界</b><span>知识 ingest、vector publish、服务部署、凭据配置都需要明确授权；secret 不进入 workspace 证据。</span></div>
+            <div class="field"><b>验证</b><span>`audit_knowledge_governance.py`、G10 evidence readiness、service health、graph hash parity。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="system">
+        <div class="system-head"><div class="system-no">12</div><div class="system-title">Skill Domain System Framework</div><div class="tag">顶层系统</div></div>
+        <div class="system-body">
+          <div class="fields">
+            <div class="field"><b>定位</b><span>把 Skill 群组分类成 explicit-only / support-only domain systems 的框架。</span></div>
+            <div class="field"><b>当前领域</b><span>`paishu-engineering-delivery-system`、`paishu-knowledge-research-system`、`paishu-commerce-growth-system`、`paishu-risk-compliance-system`、`paishu-governance-control-map`。</span></div>
+            <div class="field"><b>原则</b><span>领域系统可以分类、验证 handoff、发现冲突、输出 support packet，但不能抢最终 owner。</span></div>
+            <div class="field"><b>硬边界</b><span>不创建第二 route，不物理合并 Skills，不绕过 CEO、Cleaner、Governance Master、GPT-Image-2、provider、安全、法律、删除、部署或权限边界。</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="callout">唯一活动路由仍是 `PAISHU Source Route`。`Engineering` 与 `Content / Creative` 只能作为兼容查询分组，不是 source route，也不是 provenance。</div>
+      <div class="page-footer"><span>知识治理与领域框架</span><span>06</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">06 / Subordinate Components</div>
+      <h2>8 个下挂组件 / 钩子 / 执行链</h2>
+      <div class="component-grid">
+        <article class="component">
+          <h3><span class="chip">13</span>Writing Stack / Human Voice Support</h3>
+          <p>原“写作栈 / 人声润色系统”已退休为顶层标签，成为 Content System 的吸收组件。</p>
+          <ul>
+            <li>`compact-article-writer`：短中篇中文文章。</li>
+            <li>`master-voice-writer`：长文或深结构写作。</li>
+            <li>`human-voice-polisher`：support-only 人声润色终稿 pass。</li>
+            <li>边界：不能制造第二个用户可见 final owner。</li>
+          </ul>
+        </article>
+
+        <article class="component">
+          <h3><span class="chip">14</span>PPT / PDF / HTML Implementation Hook</h3>
+          <p>原“PPT / PDF / HTML 创作钩子系统”不再是顶层系统，但保留为 active implementation hook。</p>
+          <ul>
+            <li>下挂到 Content System + Content File Design System。</li>
+            <li>触发：创建、重建、美化、导出、交接 deck / designed PDF / presentation HTML。</li>
+            <li>边界：不是第二套文件输出标准。</li>
+          </ul>
+        </article>
+
+        <article class="component">
+          <h3><span class="chip">15</span>Content and Office P0/P1/P2 Suites</h3>
+          <p>内容与办公 Skill 套件，负责不同风险与复杂度的内容/办公生产支撑。</p>
+          <ul>
+            <li>属于 Content System 的 bounded intent owners。</li>
+            <li>保持唯一 final-delivery owner。</li>
+            <li>验证由 focused suite validators 覆盖。</li>
+          </ul>
+        </article>
+
+        <article class="component">
+          <h3><span class="chip">16</span>Ecommerce Six-Blades Chain</h3>
+          <p>电商六刀链是六个独立 Skill 的顺序组合，不是第七个 orchestrator。</p>
+          <ul>
+            <li>痛点提取、细分角度、内容空白、知识库编译、hook 脚本、口播改写。</li>
+            <li>属于 Content System。</li>
+            <li>边界：不能替代 commerce final owner 或 provider/store action。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="page-footer"><span>下挂组件 13-16</span><span>07</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">07 / Subordinate Components</div>
+      <h2>8 个下挂组件 / 钩子 / 执行链</h2>
+      <div class="component-grid">
+        <article class="component">
+          <h3><span class="chip">17</span>Commercial Content Image Chain</h3>
+          <p>商业内容图像链横跨 Content System 与 GPT-Image-2 系统。</p>
+          <ul>
+            <li>顺序：strategy -> copy -> matching GPT-Image-2 vertical -> visual engine。</li>
+            <li>先分析受众、场景、offer、异议、证据和合规风险。</li>
+            <li>图片生成前必须完成文案和视觉需求收束。</li>
+          </ul>
+        </article>
+
+        <article class="component">
+          <h3><span class="chip">18</span>A1-A24 Document Theme Adapter</h3>
+          <p>文档主题适配器是 Content File Design System 的主题模块。</p>
+          <ul>
+            <li>A1-A24 锁定结构、字体气质、信息密度、版式语言、叙事节奏和打印行为。</li>
+            <li>不锁定颜色、背景、主视觉、图表皮肤和行业素材。</li>
+            <li>本报告使用 A14 科技系统。</li>
+          </ul>
+        </article>
+
+        <article class="component">
+          <h3><span class="chip">19</span>PPT Trio Implementation Rule</h3>
+          <p>Deck 生产链规则，属于 Content File Design System + PPT / PDF / HTML hook。</p>
+          <ul>
+            <li>强调 editable skeleton、真实 GPT-Image-2 no-text visual、fusion / QA。</li>
+            <li>不能把整页截图当成可编辑 PPTX。</li>
+            <li>PDF 必须从批准的 editable source 导出并检查。</li>
+          </ul>
+        </article>
+
+        <article class="component">
+          <h3><span class="chip">20</span>Content Production Knowledge Gate</h3>
+          <p>正式或近正式内容输出前的本地知识门禁。</p>
+          <ul>
+            <li>先识别 subject、audience、deliverable type、knowledge categories。</li>
+            <li>优先搜索和读取 `knowledge-retrieval/`。</li>
+            <li>没有相关源材料时停止内容生产并向用户要材料。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout">这 8 个对象仍有实际作用，但不能再按顶层系统汇报。它们分别归属 Content System、Content File Design System、GPT-Image-2 系统和 Knowledge Governance。</div>
+      <div class="page-footer"><span>下挂组件 17-20</span><span>08</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">08 / Production Hooks</div>
+      <h2>固定生产钩子</h2>
+      <div class="flow">
+        <div class="flow-row"><b>Startup user-skill read</b><span>每轮最小读取 user-skills：偏好、路由、沟通风格。它是启动治理钩子，但不是无关 professional Skill 的自动执行许可。</span></div>
+        <div class="flow-row"><b>Content knowledge gate</b><span>最终或近最终 Office / Creative 内容前先查本地知识；没有材料就停下来要源材料。</span></div>
+        <div class="flow-row"><b>PPT / PDF / HTML hook</b><span>用户要 deck、designed PDF、presentation HTML 或跨格式交付时触发。执行 visual planning、editable skeleton、image manifest、QA 和 closeout。</span></div>
+        <div class="flow-row"><b>Post-delivery closeout</b><span>每次项目交付后写 `mutation_authority=false` memory proposal，并输出只读 residue report。它不清理、不同步、不重建。</span></div>
+        <div class="flow-row"><b>Obsidian auto-write</b><span>当用户要求保存/记忆/归档/润色对话知识，或内容生成任务完成时，写入本地 Obsidian Markdown。它不是 runtime authority。</span></div>
+      </div>
+
+      <h2 style="margin-top: 9mm;">已退休或非顶层标签</h2>
+      <table>
+        <thead><tr><th>标签</th><th>当前处置</th></tr></thead>
+        <tbody>
+          <tr><td>`8. Writing stack / human-voice system`</td><td>顶层标签退休；作为 Content System 组件保留。</td></tr>
+          <tr><td>`9. PPT / PDF / HTML creation hook system`</td><td>顶层标签退休；作为 active implementation hook 保留。</td></tr>
+          <tr><td>`PAISHU Content OS` 独立顶层系统</td><td>历史概念；当前生态权威是 PAISHU Content System。</td></tr>
+          <tr><td>`PPT / PDF / HTML Implementation Hook` 作为文件输出标准</td><td>无效。它从属于 Content File Design System。</td></tr>
+          <tr><td>Domain systems 作为 active routes</td><td>无效。它们是 explicit-only/support-only，唯一 active route 仍是 PAISHU Source Route。</td></tr>
+        </tbody>
+      </table>
+      <div class="page-footer"><span>钩子与退休标签</span><span>09</span></div>
+    </section>
+
+    <section class="page">
+      <div class="section-kicker">09 / Boundary Map</div>
+      <h2>系统边界速查表</h2>
+      <table>
+        <thead>
+          <tr><th>问题</th><th>归属系统</th><th>不能越界到</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Portable / Live / Current 谁是权威？</td><td>Canonical Portable Runtime Authority</td><td>不能让 Live 或 Current 反向成为源头。</td></tr>
+          <tr><td>全局 runtime 审查、G01-G15、跨层修复</td><td>PAISHU CEO Control Plane</td><td>不能让普通 Skill 接管同类 CEO scope。</td></tr>
+          <tr><td>清理、残留、高风险治理资产复核</td><td>PAISHU Cleaner Governance</td><td>不能把报告当删除授权。</td></tr>
+          <tr><td>跨 owner 只读路线规划</td><td>Governance Master Routing</td><td>不能直接执行 handoff 或创建队列。</td></tr>
+          <tr><td>文章、文案、办公内容、电商内容链</td><td>PAISHU Content System</td><td>不能绕过知识门禁或抢最终 owner。</td></tr>
+          <tr><td>静态图片生成或编辑</td><td>GPT-Image-2 Still-Image Skill System</td><td>不能用外部模型或代码渲染替代。</td></tr>
+          <tr><td>正式 PDF / HTML / PPT / Word 文件输出</td><td>PAISHU Content File Design System</td><td>不能用 PPT hook 或其他模板替代唯一标准。</td></tr>
+          <tr><td>本地知识、KG、vector projection</td><td>Knowledge And Vector Governance</td><td>不能静默 ingest、publish vector 或存 secrets。</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top: 6mm;">
+        <div class="panel-title">最终口径</div>
+        <p>当前 PAISHU 系统不是 20 个平级系统，而是 12 个顶层系统加 8 个下挂组件。合并动作降低了顶层概念数量，但没有删除有效钩子：写作栈、人声润色、PPT/PDF/HTML 实现链仍然存在，只是归属更清楚。</p>
+        <p>用于解释、审查、改名、合并、删除或提升系统时，应先读 `docs/governance/paishu-system-map.md`，再读具体系统文档。</p>
+      </div>
+      <div class="page-footer"><span>Copyright © 2026 by PAISHU. All rights reserved.</span><span>10</span></div>
+    </section>
+  </main>
+</body>
+</html>

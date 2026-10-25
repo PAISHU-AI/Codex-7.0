@@ -1,0 +1,104 @@
+{
+  "schema_version": "paishu-content-system/a4-current-rebuild-plan-v1",
+  "system": "PAISHU Content System",
+  "stage": "A4_CURRENT_REBUILT_RELEASE_GATE_BLOCKED_BY_PREEXISTING_GLOBAL_AUDIT",
+  "active_route": "PAISHU Source Route",
+  "approval_basis": [
+    "用户已批准继续下一步动作",
+    "A3 Portable promotion completed",
+    "A4 Live sync completed",
+    "post-xattr fresh-session control test completed"
+  ],
+  "mutation_authority": true,
+  "current_rebuild": true,
+  "portable_mutation": false,
+  "live_sync": false,
+  "source_target_tree_sha256": "sha256:76e65cd1f7b9f207714efe050a06c21986afed540f099905a65fe3ff6ab061d3",
+  "available_skills_control_test": {
+    "conclusion": "available-skills-omits-explicit-only-support-engines",
+    "paishu_content_system_engine": {
+      "available_skills_contains": false,
+      "allow_implicit_invocation": false,
+      "files_readable": true
+    },
+    "controls": {
+      "gpt-image-2-visual-engine": {
+        "available_skills_contains": false,
+        "allow_implicit_invocation": false
+      },
+      "structured-output-workbench": {
+        "available_skills_contains": false,
+        "allow_implicit_invocation": false
+      },
+      "vector-retrieval-workbench": {
+        "available_skills_contains": false,
+        "allow_implicit_invocation": false
+      },
+      "llm-training-workbench": {
+        "available_skills_contains": false,
+        "allow_implicit_invocation": false
+      },
+      "gpt-image-2-poster-studio": {
+        "available_skills_contains": true,
+        "allow_implicit_invocation": true
+      },
+      "paishu-content-asset-guidelines": {
+        "available_skills_contains": true,
+        "allow_implicit_invocation": false
+      }
+    },
+    "revised_current_rebuild_gate": [
+      "Live skill files readable",
+      "explicit-only policy valid",
+      "Content System validator pass",
+      "Portable/Live/source tree hash match",
+      "same-class explicit-only support engines also omitted from Available Skills"
+    ]
+  },
+  "exact_targets": [
+    {
+      "target_path": "PAISHU-Codex-Current/",
+      "action": "replace rebuilt directory from current package contract"
+    },
+    {
+      "target_path": "PAISHU-Codex-Current.zip",
+      "action": "replace rebuilt zip archive"
+    },
+    {
+      "target_path": "PAISHU-Codex-Current.SHA256.txt",
+      "action": "replace archive checksum"
+    }
+  ],
+  "protected_boundaries": [
+    "do not modify GPT-Image-2 system files",
+    "do not modify Live runtime",
+    "do not add broad router hooks",
+    "do not alter content vertical owners",
+    "do not preserve rollback package"
+  ],
+  "required_validation": [
+    "python3 scripts/build_current_package.py",
+    "bash scripts/verify_restored_runtime.sh --portable-authority-guard-only",
+    "python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+    "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+  ],
+  "fail_closed_conditions": [
+    "Current package missing paishu-content-system-engine",
+    "package checksum file does not match archive",
+    "GPT-Image-2 package files drift unexpectedly",
+    "restore or release gate reports content-system-specific failure"
+  ],
+  "execution_results": {
+    "build_current_package": "pass",
+    "content_system_present_in_current": true,
+    "checksum": {
+      "status": "pass",
+      "zip_sha256": "bd223cdecc509fa67047b3d80356f2245bae11246b29eb1331d881f4a8d78fcf"
+    },
+    "restore_guard": "pass",
+    "package_freshness": "pass",
+    "release_boundary_regressions": "pass",
+    "final_release_check": "blocked-by-preexisting-audit-portable-runtime-memory-drift-and-sensitive-name-hits",
+    "content_system_specific_blocker": false
+  }
+}

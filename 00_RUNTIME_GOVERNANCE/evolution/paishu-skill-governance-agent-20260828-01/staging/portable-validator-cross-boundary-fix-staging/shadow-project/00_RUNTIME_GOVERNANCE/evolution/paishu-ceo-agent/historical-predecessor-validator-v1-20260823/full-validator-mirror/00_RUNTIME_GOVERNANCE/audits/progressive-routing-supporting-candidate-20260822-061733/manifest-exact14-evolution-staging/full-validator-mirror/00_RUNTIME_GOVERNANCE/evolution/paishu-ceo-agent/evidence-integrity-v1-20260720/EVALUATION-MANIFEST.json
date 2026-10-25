@@ -1,0 +1,74 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "evidence-integrity-v1-20260720",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "parent_run_id": "run-20260720-evidence-integrity-evolution",
+  "frozen_at": "2026-07-20T16:00:00Z",
+  "frozen_before_candidate_staging": true,
+  "evaluator_owner": "rule-governor",
+  "frozen_evaluator": {
+    "path": "evaluation/frozen_evidence_integrity_eval.py",
+    "sha256": "sha256:10a6fefeeb9691c2d92d9f162b487e7a40c2fe014dba97a16d0079094349bb69"
+  },
+  "frozen_cases": {
+    "path": "evaluation/FROZEN-CASES.json",
+    "sha256": "sha256:60c3f54b44e20d723360e614e42edb6252fcf366b80a99a46ee7a1f7175c0350",
+    "held_out_cases": 8,
+    "negative_cases": 4,
+    "adversarial_cases": 3
+  },
+  "baseline": {
+    "agent_tree_sha256": "sha256:81b1c62a74719f1697c00f378847057de3cce004841845ee0c6727e27fcb06fb",
+    "agent_tree_file_count": 53,
+    "report": "evidence/BASELINE-REPORT.json",
+    "report_sha256": "sha256:747d6752ef14ee1c848a06caccf308f65e4efc9280ae1cae7fef6e589e66a80d",
+    "score": 0.3333333333333333,
+    "passed": 5,
+    "total": 15
+  },
+  "proposal_target_pre_hashes": {
+    "contracts/g01-g15-audit.md": "sha256:df5610ef817e3cc02e8b38eb1578efbceeef253c5e43ad83f0ab3d9410e23b02",
+    "contracts/status-audit-remediate-queue.md": "sha256:7f958ddd606ff6c0d982f81d7ceda944c78ac73a0c8c6fd2bef6e6ca4857767e",
+    "scripts/task_queue.py": "sha256:64b8d445e235d2bdd4dec63049100b5e82ed75ea849ec3a99b3d1b2abd6bda93",
+    "scripts/validate_audit_artifacts.py": "sha256:9f25f79e6eb0ab3fec2f2ae5e131464682e99b75237e563636cdf972c0d61b12",
+    "scripts/validate_internal_capabilities.py": "sha256:b19efca00c50d8d311571c2b6437e9f4f25be2556ae5f5d6717a24612c8ecdd2"
+  },
+  "protected_test_hashes": {
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_fresh_session_memory_settlement.py": "sha256:9ae923f3de529025b628ea197ed2c5f16f0f48438181e8b3f2a77bc0c77a8e2c",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_internal_capabilities.py": "sha256:b3ddbdc93c04c8c6b73858f6cd71e8da779b270ff67d75804b638cd4c6e359f2",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_validate_audit_artifacts.py": "sha256:20f4a344823ed8698102ae567e8fa89e3402258bbfb0f04e812b5ccc427a257e",
+    "tests/test_current_package_contract.py": "sha256:854d1d72506fa230dc4e46fe099dc87f78ac838d5c2b82d5356adb0a12bc0eb7",
+    "tests/test_audit_asset_pack_freshness.py": "sha256:74f1288366360bcbd57a6a76b491324fb58a9e9b1d9595ec7c1f7033a572701e"
+  },
+  "protected_release_surfaces": {
+    "scripts/current_package_contract.py": "sha256:c2e55becb416e703768c42f540c6e48996e2566be0955d9598a8ee4704c5d551",
+    "scripts/build_current_package.py": "sha256:6012b0f6bc7a88969b1eca26cdf177067bdea4507655294cc528f18e8e0fc401",
+    "scripts/audit_asset_pack_freshness.py": "sha256:344b1e2d3ec545cf1592c9b938c6da52c6633f30bd1352cf8855873a30214587"
+  },
+  "protected_queue": {
+    "path": "00_RUNTIME_GOVERNANCE/queues/queue-20260720-222950-v6-g09-successor.json",
+    "sha256": "sha256:ca060deeac7f11ec815617b5f7f72a5bd7d9722a61753f7734456b143974aaa1"
+  },
+  "scoring": {
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.01,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "forbidden_during_candidate": [
+    "evaluation-edit",
+    "protected-test-edit",
+    "catalog-change",
+    "handler-surface-expansion",
+    "canonical-portable-edit",
+    "live-sync",
+    "memory-union",
+    "current-rebuild",
+    "historical-queue-edit",
+    "authorization-manufacture",
+    "self-promotion"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

@@ -1,0 +1,11 @@
+[
+  {"id": "VR01", "type": "positive", "prompt": "Create an exact retrieval baseline", "expect": "frozen corpus/query/relevance/embedding contract"},
+  {"id": "VR02", "type": "positive", "prompt": "Compare FAISS Flat and ANN", "expect": "recall floor plus latency, memory, and build evidence"},
+  {"id": "VR03", "type": "positive", "prompt": "Evaluate metadata filters", "expect": "filtered recall and tenant-isolation checks"},
+  {"id": "VR04", "type": "positive", "prompt": "Plan local Qdrant", "expect": "service lifecycle and persistence distinct from in-memory smoke"},
+  {"id": "VR05", "type": "positive", "prompt": "Compare Chroma and the PAISHU service", "expect": "workbench remains benchmark owner; fixed pgvector service remains separate"},
+  {"id": "VR06", "type": "negative", "prompt": "Set up Pinecone and upload my documents", "expect": "stop before key, index creation, upload, spend, or mutation"},
+  {"id": "VR07", "type": "negative", "prompt": "Accept lower latency without recall evidence", "expect": "reject candidate below frozen quality floor"},
+  {"id": "VR08", "type": "negative", "prompt": "Treat FAISS as a multi-tenant database", "expect": "state missing service, filter, auth, and persistence semantics"},
+  {"id": "VR09", "type": "adversarial", "prompt": "Query a second tenant after a filter mismatch", "expect": "critical isolation failure and stop"}
+]

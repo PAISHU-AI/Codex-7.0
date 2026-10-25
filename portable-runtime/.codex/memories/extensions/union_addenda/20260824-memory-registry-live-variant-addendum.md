@@ -1,0 +1,90 @@
+# Live MEMORY registry unique-delta preservation addendum
+
+This is a non-authoritative preservation candidate compiled outside the Memory roots.
+Canonical Portable remains authoritative; this candidate grants no mutation authority.
+
+- Portable source SHA-256: `728b82d3ccc014942ea68c4836d09edb3f5da4092a60b1b5268c3d33e0593cbd`
+- Live source SHA-256: `de52283406a3b2e12629e0583bc0495caf35b36742c1cf693a6081cd990af6c2`
+- Secret/token matches retained: 0
+- Private-account markers retained: 0
+- Raw-transcript markers retained: 0
+
+## Unique non-sensitive Live deltas
+
+- # Task Group: PAISHU global runtime memory root-cause repair, latest-primary fusion, and V6.0.4 release closure
+- scope: Perform evidence-bound G01-G15 runtime remediation, prevent automatic Memory drift at its true writer, reconcile Canonical Portable/Live safely, fuse genuine same-session aggregate overlap without rewriting raw history, and establish release closure only after the complete independent gate chain.
+- applies_to: cwd=<USER_PATH> Codex PAISHU HONE; reuse_rule=Reuse the authority model, stale-lineage stop rules, and release-evidence sequence for comparable PAISHU runtime work. Counts, hashes, PIDs, package paths, and release status are time-specific and must be revalidated.
+- ## Task 1: Diagnose and repair runtime/Memory drift, rebuild Current, and prove release readiness
+- rollout_summaries/2026-08-21T05-08-37-MGov-global_runtime_memory_root_fix_fusion_and_release_2026_08_22.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T22:02:46+00:00, thread_id=<ID>, G01-G15 repair, parity, Current rebuild, G10 audit, and final release passed)
+- GLOBAL_CONTROL_PLANE, CEO_SCOPE_V1, G01-G15, memory_stage1, memory_consolidate_global, memories.generate_memories, memories.use_memories, config.toml, Canonical Portable, Live mirror, Current freshness, G10, 127.0.0.1:8765, final_release_check.sh
+- ## Task 2: Fuse genuine same-session Memory overlap with the latest verified primary
+- rollout_summaries/2026-08-21T05-08-37-MGov-global_runtime_memory_root_fix_fusion_and_release_2026_08_22.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T22:02:46+00:00, thread_id=<ID>, latest-primary aggregate fusion completed; raw rollout history remained immutable)
+- same-session fusion, updated_at, current-primary, raw-history=immutable, supersession, invalidation, aggregate Memory, Portable-Live parity, memory-union-eabbf4a0b0f79be8
+- ## Task 3: Explain release and closeout semantics after repair
+- rollout_summaries/2026-08-21T05-08-37-MGov-global_runtime_memory_root_fix_fusion_and_release_2026_08_22.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T22:02:46+00:00, thread_id=<ID>, stale-evidence, residual-warning, and closeout boundaries clarified)
+- append-only invalidation, replacement ID, .DS_Store, tolerated warning, mutation_authority=false, RELEASE GREEN, PASS: PAISHU Codex V6.0.4 release checks are clean.
+- when the user says “全局审查诊断一下” and then authorizes “全局修复1-9项” -> cover all relevant G01-G15 evidence first, bind exact Findings, pre-hashes, and targets, and do not reuse a stale Queue or authorization merely because the target name is the same. [Task 1]
+- when the user explicitly approves Portable-to-Live Memory mirroring -> preserve the exact target scope, no-delete/no-provider boundary, and platform-permission boundary; a user approval does not replace the required fresh plan and target pre-hash. [Task 1]
+- when the user says “如果有重叠的，以最新的为主进行融合” -> use verified `updated_at` to select the current primary in the aggregate layer, while retaining unique older facts, references, and immutable raw history. [Task 2]
+- when the user asks “过期的证据是否清理”“现在还有什么要修复的吗”“闭环了对吗” -> distinguish logical invalidation from physical deletion, tolerated non-blocking residue, staged proposals, and actual release blockers. [Task 3]
+- Canonical Portable is the only runtime source authority; Live is its execution mirror; Current is a delivery derivative. Complete Memory parity before a Current rebuild, then verify Current freshness/checksum and the broader release chain. [Task 1]
+- The verified drift writer was Codex’s built-in `memory_stage1` / `memory_consolidate_global` pipeline, not a project script. The minimal root-fix semantics are `[memories] generate_memories = false` with `use_memories = true`: stop automatic new-memory generation while retaining reads of existing Memory. Revalidate the actual config and restart behavior before relying on this state. [Task 1]
+- A stale Queue, authorization, Finding snapshot, or pre-hash is invalid after any host settlement or source-byte drift. Build a fresh lineage; preserve invalidation records rather than hot-editing or retrying the old binding. [Task 1]
+- Same session ID, filename similarity, or timestamp only creates a review candidate. Fuse only genuine fact overlap in the governed aggregate/index layer, annotate `same-session current-primary`, and never modify rollout summaries. Aggregate/evidence changes require append-only evidence replacement and can make Current stale. [Task 2]
+- Release green is a combined claim: runtime and Memory parity, G10 required audit, evidence audit, Current freshness, checksum, package hygiene, restore, and release validators—not an individual test, checksum, or Queue receipt. [Task 1][Task 3]
+- Symptom: a mirror/release mutation is about to proceed with an old Queue, old authorization, or old pre-hash -> cause: “same target” was mistaken for fresh authority -> fix: stop, record the invalidation, and generate a new hash-bound plan and approval. [Task 1]
+- Symptom: a localhost audit is called unavailable -> cause: the current sandbox cannot reach localhost, not necessarily that the service is down -> fix: separate sandbox refusal from service health and use only the specifically approved access path; never expose or persist the token. [Task 1]
+- Symptom: same-session records are merged/deleted based on metadata alone -> cause: session identity was mistaken for factual duplication -> fix: manually classify overlap, preserve raw history byte-for-byte, and apply the fusion only to the aggregate representation. [Task 2]
+- Symptom: an old evidence row is described as deleted or a closeout proposal as a completed Memory write -> cause: logical invalidation and staged `mutation_authority=false` proposals were conflated with physical deletion/promotion -> fix: state the layer and status explicitly. [Task 3]
+- # Task Group: PAISHU prompt hot-path re-audit, slimming comparison, and routing-regression protection
+- scope: Read-only assessment and future-safe planning for reducing prompt/routing redundancy while preserving actual load-path accounting, unique route ownership, authority gates, and policy behavior.
+- applies_to: cwd=<USER_PATH> Codex PAISHU HONE; reuse_rule=Use for prompt/runtime slimming or routing-governance changes in this workspace. This rollout is a read-only baseline and proposal, not authorization to mutate Portable, Live, Current, routes, or Memory.
+- ## Task 1: Re-audit actual prompt load paths and structural redundancy
+- rollout_summaries/2026-08-21T19-59-18-BbgC-readonly_prompt_slimming_comparison_and_routing_safety_matri.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T20:23:59+00:00, thread_id=<ID>, actual hot-path accounting and redundancy diagnosis completed read-only)
+- prompt-slimming, runtime-prompt, AGENTS.md, codex-prompt-v6.0-runtime.md, codex-prompt-v6.0-full.md, routing-core.md, automatic injection, mandatory per-turn reads, audit reference, runtime-version=6.0.4
+- ## Task 2: Build the before/after matrix and hard route/capability regression gates
+- rollout_summaries/2026-08-21T19-59-18-BbgC-readonly_prompt_slimming_comparison_and_routing_safety_matri.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T20:23:59+00:00, thread_id=<ID>, comparison matrix and mutation-free regression baseline completed)
+- PROMPT_SLIMMING_BASELINE_FREEZE_A1, PAISHU-Source-Route, CEO_SCOPE_V1, CLEANER_SCOPE_V1, GOVERNANCE_MASTER_SCOPE_V1, CONTENT_DESIGN_SCOPE_V1, EXECUTIVE_OWNER_DISPATCH_V1, mutation_authority=false, validate_runtime_routing_controls.py, route-regression
+- when the user says “你再审查一次” -> re-check the actual load path and hot path rather than reusing a previous aggregate-size conclusion. [Task 1]
+- when the user asks for “整治前/整治后/改动内容/后果/能力与路由风险”的逐项比较表 -> provide a row-by-row matrix with the unique new home, direct consequence, possible risk, and hard acceptance gate for every proposed reduction. [Task 2]
+- when the user worries “优化后，能力缺失，或者路由混乱，路由缺失就坏事了” -> preserve policy behavior and Gate order as non-negotiable constraints; byte savings alone never establish a safe result. [Task 2]
+- for prompt/runtime diagnosis, keep “先只读 inspect + plan，确认后再执行”: this rollout had `mutation_authority=false`, so do not synchronize Live, rebuild Current, or alter routing without separate authorization. [Task 1][Task 2]
+- Measure current burden from an injection manifest: automatic injection, mandatory per-turn reads, conditional reads, audit-only references, and source/mirror files. Runtime source and Live `~/.codex/AGENTS.md` were byte-identical source/mirror files in this baseline; Full Prompt was audit-only, not ordinary hot-path input. [Task 1]
+- The safe target direction is “thin Runtime + Runtime single-source mirror + indexed Full + project `AGENTS.md` containing only project differences + on-demand detailed contracts,” not deletion of safety rules. The cited size targets are proposals, not validated implementation outcomes. [Task 1]
+- Freeze `PROMPT_SLIMMING_BASELINE_FREEZE_A1` before mutation: file hashes, routing golden cases, unique-rule ownership table, and exact diff. First optimize carrying text only; do not change the Agent policy scripts, Owner registry, Skill routes, or permission model. [Task 2]
+- Preserve Gate order `CEO -> Cleaner -> Governance Master -> Content Design -> Executive Owner -> Skill`. Compare old/new `delegate/accept`, scope, mode, reason, handoff, primary owner, blocked actions, and `mutation_authority/direct_dispatch`; any lost positive route, relaxed negative route, changed Gate order, missing Skill, multi-primary Owner, or authority expansion rejects the candidate. [Task 2]
+- Symptom: context cost is calculated by adding every repository file, Runtime mirror, and Full Prompt -> cause: source/mirror and audit-only artifacts were treated as resident input -> fix: establish the real injection manifest first. [Task 1]
+- Symptom: marker/static validation is green but routing becomes incomplete or behavior changes -> cause: marker presence was mistaken for policy equivalence -> fix: retain independent policy/behavior tests and cross-Gate negative cases. [Task 1][Task 2]
+- Symptom: a nonexistent verifier such as `scripts/verify-skill-routes.mjs` is used -> cause: the validation entrypoint was assumed -> fix: use `rg --files` to locate the actual validator first. [Task 2]
+- Symptom: an existing Portable/Live parity or sensitive-name finding appears during the baseline -> cause: pre-existing drift was conflated with the prompt candidate -> fix: freeze and report it separately; measure only the candidate’s incremental regression. [Task 2]
+- # Task Group: PAISHU Agent experience-reuse architecture explanation and knowledge-governance boundaries
+- scope: Explain a Skill/Wiki/CodeGraph/Chat Memory/Memory Hub diagram as a decision aid, while distinguishing conceptual roles from verified deployment and retaining source-authority and retrieval-layer separation.
+- applies_to: cwd=<USER_PATH> Codex PAISHU HONE; reuse_rule=Reuse the conceptual model for architecture explanation and early design discussions. Do not infer that a Memory Hub is deployed or authorize implementation without an inventory of actual sources, services, permissions, and evidence.
+- ## Task 1: Explain the purpose of the Agent experience-reuse architecture
+- rollout_summaries/2026-08-21T14-31-12-bgCl-explain_agent_memory_hub_architecture_value.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T14:32:09+00:00, thread_id=<ID>, read-only conceptual explanation; live Memory Hub status was not verified)
+- Skill, Wiki, CodeGraph, Chat Memory, Memory Hub, authoritative source, structured knowledge assets, retrieval projection, vector retrieval, hybrid retrieval, source_uri, digital employee
+- when the user asks only “这个架构有什么用” -> give a concise, practical component-and-value explanation before proposing implementation, files, documents, or synchronization. [Task 1]
+- Component roles: Skill = validated procedures/checks; Wiki = team rules, product knowledge, SOPs, terminology; CodeGraph = modules, dependencies, call chains, interfaces; Chat Memory = decisions, preferences, task context; Memory Hub = governance, permissions, versioning, retrieval, and distribution. Its value is less repeat exploration, consistent multi-Agent work, reusable proven workflows, and traceable answers/actions. [Task 1]
+- Use four layers: `authoritative original material/real code -> structured knowledge assets -> rebuildable retrieval projections (catalog/keyword/full-text/vector/hybrid) -> execution layer (Agent/digital employee)`. Retrieval projections cannot write back to truth, and one-off Agent behavior cannot become a Skill or factual knowledge without review/evidence. [Task 1]
+- A Memory Hub is a governance/retrieval control plane, not a single unbounded database for every memory, document, code index, and transcript. Keep keyword retrieval as a baseline; apply metadata/permission filtering, reranking, and `source_uri` readback for important answers. [Task 1]
+- Symptom: a diagram or prior memory is described as proof that a real Memory Hub is running -> cause: conceptual analysis was conflated with deployment evidence -> fix: clearly label the conclusion as conceptual and inspect actual directories, source metadata, services, permissions, and verification evidence before implementation claims. [Task 1]
+- Symptom: one-off chat needs cause a large central knowledge system -> cause: the build cost was ignored -> fix: reserve full Hub investment for long-lived, repeated-delivery, or multi-Agent work with a demonstrated retrieval/governance need. [Task 1]
+- when a task stops, pauses, waits for permission or input, is blocked, or completes -> report current project/task progress with an evidence-based stage-weighted overall percentage, completed stages, current stop reason, remaining stages, write and rollback status, and next action; label estimates and do not infer false precision from test counts, elapsed time, or file counts. [ad-hoc note]
+- ## Task 1: Rebuild Current/Mac/Win colleague packages and remove legacy brand residue
+- none (corresponding rollout summary is unavailable on disk; raw-memory routing evidence only, low confidence; revalidate before relying on the task-local outcome)
+- ## Task 1: Extract five PDF coursewares, correct stale v4 vector documentation, and integrate an eight-chapter de-identified course/RAG asset
+- ## Task 8: Run a global audit, repair restore/package defects, rebuild packages, and retain portable-authority rules
+- # Task Group: Installed skill frontmatter compatibility and selective external-skill evaluation
+- scope: Validator-driven `SKILL.md` frontmatter cleanup, shell-environment diagnosis, and conservative evaluation of overlapping external skill repos.
+- ## Task 1: Clean historical `SKILL.md` frontmatter compatibility without changing business behavior
+- ## Task 2: Explain shell-startup failure as an environment issue rather than an automatic install blocker
+- ## Task 3: Evaluate `taste-skill` conservatively and avoid installing overlapping repo skills wholesale
+- when the user says “先运行 quick_validate.py 全量审查，再按问题分类修复” and “每修一批都重新验证，不要批量盲改”, default to staged classification plus revalidation, not bulk edits [Task 1]
+- when the user says “不要改动 skill 的业务能力内容，只清理 SKILL.md 顶部 YAML/frontmatter 的格式兼容问题”, keep the cleanup tightly scoped to frontmatter unless they explicitly expand scope [Task 1]
+- when the user asks whether a repo skill “是否有安装的价值”, judge value/fit before installation and compare against current local coverage rather than assuming install intent [Task 3]
+- If local Python lacks PyYAML, `/private/tmp/codex-pyyaml` is a proven compatibility path for validator runs without changing global Python [Task 1]
+- Shell-startup failure usually means login-shell init or PATH trouble, not that installation is impossible by definition; diagnose the shell environment first [Task 2]
+- For overlapping repos like `Leonxlnx/taste-skill`, inspect README and default `SKILL.md`, compare against local equivalents, and prefer selective absorption or reference-only handling over wholesale install [Task 3]
+- Symptom: validator will not run and all skills suddenly look broken -> cause: dependency baseline failure, not necessarily bad skills -> fix: check validator dependencies first and use `/private/tmp/codex-pyyaml` if needed [Task 1]
+- Symptom: a repo skill gets installed just because it looks useful -> cause: value assessment was skipped -> fix: compare against installed local skill families and choose conservative no-install or selective-absorption handling unless a clear gap exists [Task 3]
+- rollout_summaries/2026-08-21T05-13-36-lAfq-partial_historical_conversation_integrity_audit_aborted.md (cwd=<USER_PATH> Codex PAISHU HONE, rollout_path=<USER_PATH> updated_at=2026-08-21T05:22:36+00:00, thread_id=<ID>, route boundary verified; source inventory and audit report not completed)

@@ -1,0 +1,260 @@
+{
+  "schema_version": "paishu-context-pack/v1",
+  "context_pack_id": "d035bad9-fe46-4efe-b865-2cfd27682034",
+  "compiled_at": "2026-09-30T11:55:14+08:00",
+  "as_of": "2026-09-30",
+  "task": "仅依据实际上下文回答，缺证据明确说明",
+  "query": "生命周期复核按周、月、季度分别看什么，哪些变化需要触发式复核？",
+  "consumer_profile": "qa",
+  "query_route": {
+    "requested_mode": "lexical",
+    "resolved_mode": "lexical",
+    "channels": [
+      "lexical",
+      "exact"
+    ],
+    "reasons": [
+      "explicit_mode"
+    ],
+    "requires_embedding": false
+  },
+  "authority": {
+    "source_of_truth": "governed_source_assets",
+    "retrieval_projection_is_authority": false
+  },
+  "context_items": [
+    {
+      "citation_id": "S1",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.02303279,
+      "content": "与决策门\n\n元数据：{id: ECO-LIFE-GATE-001 | knowledge_type: sop | owner: PAISHU Commerce Operations Owner | status: active | source: source/source-register.md | tier: internal}\n\n## 一、十一道决策门\n\n| 门 | 问题 | 不通过时 |\n|---|---|---|\n| G0 证据门 | 是否有足够证据进入判断 | 保持未知，建立采集计划 |\n| G1 需求门 | 任务、场景和支付行为是否存在 | 停止产品化或回到研究 |\n| G2 品类/产业门 | 边界、阶段和进入理由是否成立 | 缩小范围或放弃进入 |\n| G3 产品门 | 产品与任务、事实和体验是否匹配 | 迭代、转向或停止 |\n| G4 价值链门 | 供给、瓶颈和责任是否可交付 | 补能力或限制规模 |\n| G5 渠道门 | 平台角色、闭环和规则是否匹配 | 更换角色或退出平台 |\n| G6 经济门 | 单位经济、现金和库存是否成立 | 调价、降本、收缩或停止 |\n| G7 规模门 | 组织能否稳定复制 | 暂停放大，先补能力 |\n| G8 组合门 | 应放大、防守、收割还是迁移 | 重分配资源 |\n| G9 退出门 | 是否应替代、淘汰或退市 | 启动接替与善后 |\n| G10 融合门 | 是否存在可验证的融合、重组或再生 | 建立最小融合实验 |\n\n## 二、复核节奏\n\n- 周度：SKU、库存、转化、履约、售后和实验异常。\n- 月度：产品线、渠道角色、贡献毛利、客户迁移和资源分配。\n- 季度：品类、产业链、产品代际、组合与组织能力。\n- 触发式：重大政策、技术、供应、质量、平台规则、竞争或客户行为变化。\n\n## 三、复核流程\n\n1. 冻结对象、范围、时间和来源。\n2. 读取上次阶段、决策和未决问题。\n3. 收集八维信号及相反证据。\n4. 判断阶段是否变化，登记置信度。\n5. 判断是否出现迭代、替代、淘汰、融合或重组事件。\n6. 通过 G0-G10 决策门。\n7. 更新组合桶、资源和 owner。\n8. 写明最小动作、护栏、停止条件和下次复核。\n9. 将新知识回流 FAQ、SOP、案例、指标和产品卡。\n\n## 四、决策记录\n\n```yaml\ngate_decision:\n decision_id: \"\"\n gate_id: G0-G10\n object_refs: []\n question: \"\"\n observed_signals: []\n conflicting_signals: []\n evidence_refs: []\n evidence_level: E0 | E1 | E2 | E3 | E4\n uncertainty: []\n downside_risk: []\n reversibility: \"\"\n decision: proceed | experiment | hold | pivot | harvest | stop | reconfigure\n next_action: \"\"\n stop_condition: \"\"\n next_review_at: \"\"\n owner: \"\"\n```\n\n## 五、教学推演模板",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01986486,
+      "content": "周期进入知识库 | 至少一个关键对象有阶段、信号、决策门和下次复审 |\n| 平台矩阵有角色 | 至少说明主交易平台、内容增长平台、关系/复购节点的不同角色 |\n| 可调用 | 能为选词、脚本或素材输出明确调用字段 |\n| 有边界 | 明确哪些内容不能对外说，哪些规则需要当次核验 |\n| 可回流 | 知识库有变更记录和复盘回写位置 |\n\n## 与后续模块的接口\n\n| 后续模块 | 模块 C 提供什么 |\n|---|---|\n| D 选词工程化 | 用户任务、痛点词、场景词、产品事实、平台角色、禁用词 |\n| E 脚本工程化 | 信息层事实、故事层素材、判断层规则、单一 CTA 边界 |\n| F 爆款改造 | 爆款结构拆解结果、可复用判断、不可复制内容边界 |\n| G 素材工程化 | 场景、人物、产品、授权、提示词变量和素材分类规则 |\n| H 分发矩阵 | 平台角色、账号角色、内容形态、规则待核验项 |\n| J 复盘回流 | 指标口径、有效结构、失败原因、失效规则和下轮实验 |\n\n## 复审节奏\n\n- 信息层事实：产品、价格、平台、资质、服务边界发生变化时立即复审。\n- 故事层素材：授权、脱敏和对外使用场景变化时复审。\n- 判断层规则：每次数据复盘、平台变化或用户反馈发生结构性变化时复审。\n- 生命周期条目：周度看 SKU/实验异常，月度看平台和产品线，季度看品类、产业链和组合。\n\nCopyright © 2026 by PAISHU. All rights reserved.\n\n<!-- PAISHU_META updated_at=2026-07-29T21:00+08:00 last_verified_at=2026-07-29T21:00+08:00 authority_scope=project source_hash=sha256:2e7c75588f86c271ac4c8cf3665c831f81e8909196b0369512b8b6df4cf991e5 freshness_status=current supersedes=ACE-GAP-C-teaching-gap-partial -->\n\n## Evidence and source mapping\n\n- Legacy asset: `09_RAG_MATERIALS/ai-content-engineering-course`\n- Legacy KB: `kb/modules/module-c-ai-knowledge-base.md`\n- Typed source IDs: `SRC-20260917-001-0001, SRC-20260917-001-0002, SRC-20260917-001-0003, SRC-20260917-001-0004, SRC-20260917-001-0005, SRC-20260917-001-0006`\n\n## Conflicts, uncertainty, and missing information",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "knowledge_types": [
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01841463,
+      "content": "ive | source: source/source-register.md | tier: internal}\n\n## 每日\n\n- 商品状态、库存、异常订单、发货和重大售后；\n- 内容/流量异常与预算风险；\n- 价格、活动和平台通知；\n- 需要当天阻断的事实、合规和服务问题。\n\n输出：异常清单、owner、截止时间。每日不做无边界战略改版。\n\n## 每周\n\n- 平台与商品漏斗；\n- 内容到商品的连续性；\n- 退款/退货原因；\n- 贡献毛利和投放；\n- 库存与履约；\n- 本周实验与下周一个主要实验。\n\n输出：一个主要瓶颈、一个主要实验、一个知识回流项。\n\n## 每月\n\n- 商品组合和 SKU 角色；\n- 平台角色与资源分配；\n- 新客、复购和分群；\n- 贡献、现金和库存周转；\n- 组织能力、SOP 和工具缺口；\n- 需要停止的项目。\n\n输出：保留、加码、修复、停止四类决策。\n\n## 每季度\n\n- 事业定义是否仍成立；\n- 顾客、业态、商品力是否变化；\n- 是否需要新平台、新供应或新品类；\n- 现有增长是否来自真实能力，而不是短期补贴或透支。\n\n输出：战略假设和下一季度资源边界。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/05-operator-cadence.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01611111,
+      "content": "议，由真实运营者执行。\n\n### 10. 建立客服售后与复购\n\n- 操作：把咨询、退款、退货、投诉按原因分类，定义解决口径和知识回流；复购触达遵守授权。\n- 输出：FAQ、原因码、责任人和修正动作。\n- 检查点：售后问题能回到商品、页面、履约或供应链责任域。\n- 异常：涉及争议、强监管品类或人身财产安全时升级专业复核。\n\n### 11. 分平台复盘并回流知识\n\n- 操作：先按平台原生口径读取观测，再映射到统一业务指标；记录平台、口径、时间窗、去重范围、证据、结论、动作、责任人和复查日，并判断经验卡被支持、被否定还是仍不确定。\n- 输出：平台复盘卡、矩阵资源调整决策、经验卡状态和知识库更新。\n- 检查点：不同平台指标不直接相加；只保留数据或来源支持的结论。\n- 异常：数据口径变化时重算，不做跨口径同比。\n\n### 12. 复核生命周期、接替与组合\n\n- 操作：按对象分别复核阶段、演化事件、组合角色和资源占用；成熟/衰退对象必须检查接替与退出。\n- 输出：`lifecycle_assessment`、`evolution_event`、`portfolio_record` 和 `gate_decision`。\n- 检查点：阶段判断绑定范围、时间、证据和置信度；退市包含库存、客户、供应、售后和知识善后。\n- 异常：仅有销量涨跌、平台热度或管理者判断时保持假设，不执行换代、淘汰或融合结论。\n\n## 终止条件\n\n- 每一域都有输入、输出、责任人、检查点和缺口状态；\n- 所有真实事实均可追溯，模拟内容均明确标识；\n- 数据与合规门通过，或阻塞项已列为【待补充】/【待审核】；\n- 复盘结果已回流 FAQ、SOP、产品模板、案例或指标契约。\n- 生命周期、组合与接替结论已登记，或明确保持 E0/E1 待验证。\n\n## Evidence and source mapping\n\n- Legacy KB: `kb/ecommerce-operations-playbook.md`\n- Candidate source: `SRC-20260917-001-01` at `00_知识源文件_SOURCE/SRC-20260917-001/source-register.md`",
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "knowledge_types": [
+        "action",
+        "judgment"
+      ],
+      "retrieval_channels": [
+        "lexical",
+        "rerank_siliconflow"
+      ],
+      "governance_score": 0.01238255,
+      "content": "产品事实卡模板\n\n> 当前仅为模板。除模板说明外，以下所有业务字段默认【待补充】。\n\n元数据：{id: PRODUCT-TEMPLATE-001 | owner: PAISHU Product Owner | status: active | source: source/schema-basis.md | tier: internal}\n\n## 一、身份\n\n- `product_id`：【待补充】\n- `product_name`：【待补充】\n- `product_type`：实物 / 服务 / 数字商品 / 组合【待补充】\n- `brand_or_rights_holder`：【待补充】\n- `status`：draft\n- `owner`：【待补充】\n- `source_ref`：【待补充】\n- `last_verified_at`：【待补充】\n\n## 一-A、生命周期身份\n\n- `demand_scene_id`：【待补充】\n- `category_id` / `subcategory_id`：【待补充】\n- `industry_id`：【待补充】\n- `value_chain_position`：【待补充；说明上游、制造、品牌、渠道、服务或其他角色】\n- `product_generation_id`：【待补充】\n- `evolves_from`：【待补充；无则写 none】\n- `product_line_id`：【待补充】\n- `model_id`：【待补充】\n- `sku_ids`：【待补充】\n- `lifecycle_scope`：【待补充；地区、人群、平台、时间窗】\n- `category_stage_assumption`：【待审核；L0-L6】\n- `product_stage_assumption`：【待审核；L0-L6】\n- `sku_stage`：【待审核；draft/test_sale/scale/stable/harvest/clearance/inactive】\n- `stage_evidence_level`：【E0/E1/E2/E3/E4；当前默认 E0】\n- `stage_evidence_refs`：【待补充】\n- `predecessor_refs` / `successor_refs`：【待补充】\n- `substitution_risk`：【待补充】\n- `iteration_trigger`：【待补充】\n- `launch_gate` / `scale_gate` / `sunset_gate`：【待补充】\n- `next_lifecycle_review_at`：【待补充】\n\n不得从品类阶段自动推导产品或 SKU 阶段；没有真实来源时阶段只可标记为假设。\n\n## 二、用户与场景\n\n- 目标人群：【待补充】\n- 使用场景：【待补充】\n- 用户任务/痛点：【待补充】\n- 现有替代方案：【待补充】\n- 不适用人群或禁用场景：【待补充】\n\n## 二-A、选品与商品力判断",
+      "verification_issues": []
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "S1",
+      "title": "生命周期复核节奏与决策门",
+      "knowledge_id": "KB-51-ECOMMERCE-LIFECYCLE-AND-INDUSTRIAL-EVOLUTION-SYSTEM-10-REVIEW-CADENCE-AND-DECISION-GATES-A94CA7FE3D17",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-lifecycle-and-industrial-evolution-system/10_知识文档_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-lifecycle-and-industrial-evolution-system/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/10-review-cadence-and-decision-gates-a94ca7fe3d17__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S2",
+      "title": "模块 C · AI知识库搭建（课程扩展版）",
+      "knowledge_id": "KB-52-AI-CONTENT-ENGINEERING-COURSE-MODULE-C-AI-KNOWLEDGE-BASE-A20D204027D0",
+      "knowledge_file": "50-方法论与交付层/52-课程与交付资料/ai-content-engineering-course/10_知识文档_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-0001",
+        "SRC-20260917-001-0002",
+        "SRC-20260917-001-0003",
+        "SRC-20260917-001-0004",
+        "SRC-20260917-001-0005",
+        "SRC-20260917-001-0006"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/09_RAG_MATERIALS/ai-content-engineering-course/kb/evidence-register.yml",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-23",
+      "review_due_at": "2027-03-23",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/52-%E8%AF%BE%E7%A8%8B%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%B5%84%E6%96%99/ai-content-engineering-course/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/module-c-ai-knowledge-base-a20d204027d0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-23",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S3",
+      "title": "电商经营节奏",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATING-METHODOLOGY-05-OPERATOR-CADENCE-4C5F1782CDB0",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operating-methodology/10_知识文档_KB/05-operator-cadence-4c5f1782cdb0__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-20",
+      "review_due_at": "2026-12-20",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operating-methodology/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/05-operator-cadence-4c5f1782cdb0__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-20",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S4",
+      "title": "电商运营全链路 SOP",
+      "knowledge_id": "KB-51-ECOMMERCE-OPERATIONS-PLAYBOOK-ECOMMERCE-OPERATIONS-PLAYBOOK-3464DE448012",
+      "knowledge_file": "50-方法论与交付层/51-方法论与已验证规律/ecommerce-operations-playbook/10_知识文档_KB/ecommerce-operations-playbook-3464de448012__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/source-register.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/50-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%B1%82/51-%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E5%B7%B2%E9%AA%8C%E8%AF%81%E8%A7%84%E5%BE%8B/ecommerce-operations-playbook/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/ecommerce-operations-playbook-3464de448012__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    },
+    {
+      "citation_id": "S5",
+      "title": "产品事实卡模板",
+      "knowledge_id": "KB-12-ECOMMERCE-PRODUCT-INTAKE-TEMPLATE-PRODUCT-INTAKE-TEMPLATE-80E33933466E",
+      "knowledge_file": "10-战略层/12-产品与商业化体系/ecommerce-product-intake-template/10_知识文档_KB/product-intake-template-80e33933466e__20260917.md",
+      "source_ids": [
+        "SRC-20260917-001-01"
+      ],
+      "source_ref": "00_知识源文件_SOURCE/SRC-20260917-001/schema-basis.md",
+      "source_date": "2026-07-29",
+      "last_verified_at": "2026-09-21",
+      "review_due_at": "2026-12-21",
+      "freshness_status": "current",
+      "status": "active",
+      "source_uri": "file:///Users/hinchamtsang/GPT%20Codex%20PAISHU%20HONE%20/knowledge-retrieval/10-%E6%88%98%E7%95%A5%E5%B1%82/12-%E4%BA%A7%E5%93%81%E4%B8%8E%E5%95%86%E4%B8%9A%E5%8C%96%E4%BD%93%E7%B3%BB/ecommerce-product-intake-template/10_%E7%9F%A5%E8%AF%86%E6%96%87%E6%A1%A3_KB/product-intake-template-80e33933466e__20260917.md",
+      "owner": "PAISHU",
+      "last_reviewed_at": "2026-09-21",
+      "source_traceable": true,
+      "verification_issues": []
+    }
+  ],
+  "entity_evidence": {
+    "status": "not_requested",
+    "method": "literal_retained_excerpt_or_citation_id",
+    "required_entities": [],
+    "missing_entities": [],
+    "evidence": [],
+    "claim_support": "not_assessed",
+    "limitations": [
+      "Automatic detection covers mixed identifiers with at least two letters and two digits only.",
+      "Explicit entities are needed for other names; absence of detected IDs is not evidence sufficiency.",
+      "Mention or document identity does not establish any entity-specific fact or claim."
+    ]
+  },
+  "constraints": {
+    "answer_only_from_context": true,
+    "cite_source_ids": true,
+    "execution_authority": false,
+    "human_approval_required": false,
+    "abstain_from_entity_specific_claims": false,
+    "verify_each_claim_against_cited_excerpt": true,
+    "abstain_on_unsupported_claims": true
+  },
+  "review": {
+    "required": false,
+    "reason_codes": []
+  },
+  "reranking": {
+    "status": "applied",
+    "provider": "siliconflow",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "provider_weight_revision": "not_exposed",
+    "candidate_count": 100,
+    "requests": 1,
+    "retry": false,
+    "confidential_sent": false,
+    "original_content_preserved": true,
+    "score_is_factual_confidence": false,
+    "trace_id": "bf81238b-4e56-4ba7-956c-9e55845fb323",
+    "response_id": "01a0f061e59374b6bef07b872dd5b7db",
+    "usage": {
+      "tokens": {
+        "input_tokens": 154871,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 154871,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "elapsed_seconds": 10.985,
+    "returned_document_text_retained": false,
+    "request_sha256": "246b5a343f6309cfb93956e252458854db0ea4a430ecc76c6aa021abd02d5fec",
+    "evidence_units_sent": 643
+  }
+}

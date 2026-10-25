@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>把资料变成可用的 AI 知识库 - 2页样张</title>
+  <style>
+    :root {
+      --ink: #2A1E13;
+      --ink2: #4B3A28;
+      --mute: #7D6A55;
+      --paper: #F7EFE1;
+      --paper2: #EEDFC7;
+      --gold: #B8894B;
+      --line: #D8C3A4;
+      --card: #FFF9EC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #20170f;
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+    }
+    .deck {
+      display: grid;
+      gap: 24px;
+      padding: 32px;
+      min-height: 100vh;
+      place-items: center;
+    }
+    .slide {
+      position: relative;
+      width: min(1280px, 94vw);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgb(0 0 0 / 34%);
+    }
+    .cover {
+      background-image: linear-gradient(90deg, var(--paper) 0 52%, rgb(247 239 225 / 18%) 72%), url("assets/cover-hero.png");
+      background-size: cover;
+      background-position: center;
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 26px;
+      background: var(--ink);
+    }
+    .rule { width: 24.2%; height: 2px; background: var(--gold); margin-bottom: 16px; }
+    .content { position: absolute; left: 6.6%; top: 10.6%; width: 44%; }
+    .kicker, .route {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(12px, 1.25vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    h1, h2, h3 {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      letter-spacing: 0;
+    }
+    h1 {
+      margin: 58px 0 22px;
+      font-size: clamp(34px, 4.55vw, 58px);
+      line-height: .98;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--ink2);
+      font-size: clamp(16px, 1.9vw, 24px);
+    }
+    .topic {
+      margin-top: 48px;
+      width: 68%;
+      padding: 18px 22px;
+      background: var(--paper2);
+      border: 1px solid var(--line);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .sign {
+      position: absolute;
+      left: 6.9%;
+      bottom: 11%;
+      font-weight: 800;
+    }
+    .method {
+      background-image: url("assets/body-paper-texture.png");
+      background-size: cover;
+      background-position: center;
+    }
+    .method .top {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 12%;
+      background: var(--ink);
+      color: var(--paper2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 6.6%;
+      font-weight: 800;
+      font-size: clamp(11px, 1vw, 13px);
+    }
+    .method h2 {
+      position: absolute;
+      left: 6.6%;
+      top: 16%;
+      margin: 0;
+      font-size: clamp(28px, 3.3vw, 42px);
+      line-height: 1.04;
+    }
+    .method .sub {
+      position: absolute;
+      left: 6.9%;
+      top: 26%;
+      margin: 0;
+      color: var(--mute);
+      font-size: clamp(14px, 1.65vw, 21px);
+    }
+    .principle {
+      position: absolute;
+      right: 11.4%;
+      top: 17%;
+      width: 19.5%;
+      padding: 18px;
+      text-align: center;
+      background: #f1e4cc;
+      border: 1px solid var(--line);
+    }
+    .principle strong { display: block; font-family: "Noto Serif CJK SC", serif; font-size: clamp(16px, 1.75vw, 22px); }
+    .principle span { color: var(--mute); font-size: clamp(11px, 1.15vw, 15px); }
+    .steps {
+      position: absolute;
+      left: 6.6%;
+      right: 6.6%;
+      top: 39%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 49px;
+    }
+    .step {
+      position: relative;
+      min-height: 246px;
+      padding: 31px 24px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .accent {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 9px;
+      background: var(--gold);
+    }
+    .label {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: clamp(11px, 1.17vw, 15px);
+    }
+    .step h3 {
+      margin: 0 0 20px;
+      font-size: clamp(18px, 2.05vw, 26px);
+      line-height: 1.05;
+    }
+    .step h3::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: var(--line);
+      margin-top: 16px;
+    }
+    .step p:last-child {
+      margin: 0;
+      color: var(--ink2);
+      font-size: clamp(12px, 1.18vw, 15px);
+      line-height: 1.36;
+    }
+    .knowledge-gate {
+      position: absolute;
+      left: 6.6%;
+      bottom: 13.8%;
+      width: 68.3%;
+      padding: 15px 22px;
+      background: #f1e4cc;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      color: var(--ink2);
+    }
+    .footer {
+      position: absolute;
+      left: 6.6%;
+      right: 6.6%;
+      bottom: 5%;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--mute);
+      font-size: clamp(11px, 1.1vw, 14px);
+      font-weight: 800;
+    }
+    @keyframes paperEnter {
+      from { transform: translateY(14px); opacity: .72; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .slide { animation: paperEnter 720ms ease-out both; }
+    .slide:nth-child(2) { animation-delay: 120ms; }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide cover" aria-label="封面">
+      <div class="content">
+        <div class="rule"></div>
+        <p class="kicker">知识库创建分享</p>
+        <h1>把资料变成<br />可用的 AI 知识库</h1>
+        <p class="subtitle">从零搭建一个能检索、能复用的本地知识库</p>
+        <div class="topic">2 小时分享样张 · 知识资产化 / 检索投影 / 技能编译</div>
+      </div>
+      <div class="sign">PAI老师 · PAISHU</div>
+    </section>
+    <section class="slide method" aria-label="三步方法页">
+      <div class="top"><span>METHOD MAP</span><span>Kimi K3 内容源 → PAISHU 原生 PPTX</span></div>
+      <h2>三步把资料变成知识资产</h2>
+      <p class="sub">先建资产，再做检索，按需编译——不要过度工程化</p>
+      <div class="principle"><strong>源资产优先</strong><span>向量库只是可重建投影</span></div>
+      <div class="steps">
+        <article class="step">
+          <div class="accent"></div>
+          <p class="label">第一步</p>
+          <h3>建知识资产</h3>
+          <p>原始资料经 knowledge-base-architect 清洗入库，存入 knowledge-retrieval/，并标注类别、来源、状态与校验。</p>
+        </article>
+        <article class="step">
+          <div class="accent"></div>
+          <p class="label">第二步</p>
+          <h3>做检索投影</h3>
+          <p>paishu-global-v2 是知识资产的向量投影，用于语义与关键词检索；可重建，不覆盖源文件。</p>
+        </article>
+        <article class="step">
+          <div class="accent"></div>
+          <p class="label">第三步</p>
+          <h3>按需编译技能</h3>
+          <p>只有需要安装、迁移或同事复用时，才编译成 .skill；不要把每条笔记都编成技能。</p>
+        </article>
+      </div>
+      <div class="knowledge-gate">内容生产前，先检索并阅读本地知识，再写最终文案。</div>
+      <div class="footer"><span>知识库创建分享 · PAI老师</span><span>02</span></div>
+    </section>
+  </main>
+</body>
+</html>

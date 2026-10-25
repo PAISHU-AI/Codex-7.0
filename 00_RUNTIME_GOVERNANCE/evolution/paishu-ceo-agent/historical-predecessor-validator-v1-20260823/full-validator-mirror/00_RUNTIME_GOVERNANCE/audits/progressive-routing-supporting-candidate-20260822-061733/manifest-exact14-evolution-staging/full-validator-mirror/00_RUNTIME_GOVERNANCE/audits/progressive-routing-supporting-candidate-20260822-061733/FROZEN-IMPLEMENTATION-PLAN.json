@@ -1,0 +1,32 @@
+{
+  "schema_version":"paishu-progressive-routing/frozen-implementation-plan-v1",
+  "plan_status":"waiting_A2",
+  "phase":"Phase 1 proposal",
+  "queue_id":"queue-6b1f72a1c5752c433a764046",
+  "catalog_sha256":"021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32",
+  "capability_registry_sha256":"73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71",
+  "action_class":"A2",
+  "authorization_status":"waiting_A2",
+  "platform_permission_status":"required_at_apply",
+  "target_set_digest":"4a7071f4a4c7285cbe4d88261a899d0fa0e3fbd0c4c4b99d4947c58cad5b2df5",
+  "plan_digest_algorithm":"sha256(canonical-json-without-plan-digest-fields)",
+  "plan_digest":"a235c6db7e2c25dee6729acf60861c42165412e3ee336cbb7a714c6a5e432e51",
+  "exact_targets":[
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json","pre_sha256":null,"change":"create machine Registry"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-registry-v1.schema.json","pre_sha256":null,"change":"create Registry schema"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l1-v1.schema.json","pre_sha256":null,"change":"create L1 receipt schema"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l2-v1.schema.json","pre_sha256":null,"change":"create L2 receipt schema"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_progressive_routing.py","pre_sha256":null,"change":"create fail-closed validator"},
+    {"path":"portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py","pre_sha256":null,"change":"create hidden-path and route-edge tests"},
+    {"path":"portable-runtime/.codex/skills/skill-forge/scripts/audit_next_read.py","pre_sha256":"2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19","change":"fix root-relative hidden-path filtering and zero-coverage failure"},
+    {"path":"portable-runtime/.codex/skills/ad-copywriter/scripts/audit_next_read.py","pre_sha256":"2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19","change":"fix root-relative hidden-path filtering and zero-coverage failure"},
+    {"path":"portable-runtime/.codex/skills/master-voice-writer/scripts/audit_next_read.py","pre_sha256":"2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19","change":"fix root-relative hidden-path filtering and zero-coverage failure"},
+    {"path":"portable-runtime/.codex/skills/sdse-strategic-diagnosis/scripts/audit_next_read.py","pre_sha256":"2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19","change":"fix root-relative hidden-path filtering and zero-coverage failure"},
+    {"path":"00_RUNTIME_GOVERNANCE/state/runtime-version.json","pre_sha256":"f18cffb592430ed6452a6868fd9ea38efa949fd3635fb710d28d250d9452243f","change":"only if Registry becomes a direct runtime dependency"}
+  ],
+  "validation":["JSON Schema validation","stable ID uniqueness","gate-order test","forbidden-edge test","hidden .codex positive test","zero-file negative test","projection parity","frozen Shadow comparison"],
+  "exclusions":["Live","Current","deletion","provider","release","permissions change","raw sessions"],
+  "drift_rule":"any target, pre-hash, plan or contract drift invalidates this proposal and requires a fresh plan",
+  "mutation_authority":false,
+  "runtime_mutation_performed":false
+}

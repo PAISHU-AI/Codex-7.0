@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "review_disposition": "scoped_static_acceptance",
+  "blocking": [],
+  "resolved": [
+    "H-ENV-1 exact catalog task names corrected",
+    "AUDIT freshness and restore added with actual shared Current consumers verified"
+  ],
+  "mutation_authority": false,
+  "production_execution_approved": false,
+  "backend_model_verified": false,
+  "worker_sha256": "c5e8743b72c48718bd9ff1bb48c33b3c707172402b5e3da2fb2a848b35bb67d9",
+  "diff_sha256": "f6e72a348a51cacc34eabb409a0c146a962e2715dfa581c0b8d3d2b100cd5b9d",
+  "catalog_sha256": "2d09383454248954a93220c48a7af5ceaf627742e3acbe8ee9bf1c5e0cdfab97",
+  "consumer_catalog_rows": [
+    {
+      "id": "AUDIT-PACKAGE-FRESHNESS",
+      "stage": "AUDIT",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "audit-current-package-freshness"
+    },
+    {
+      "id": "AUDIT-RESTORE-DRY-RUN",
+      "stage": "AUDIT",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "restore-dry-run"
+    },
+    {
+      "id": "STATUS-PACKAGE-FRESHNESS",
+      "stage": "STATUS",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "audit-current-package-freshness"
+    },
+    {
+      "id": "STATUS-RESTORE-READINESS",
+      "stage": "STATUS",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "restore-dry-run"
+    },
+    {
+      "id": "VERIFY-CHECKSUM",
+      "stage": "VERIFY",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "verify-current-checksum"
+    },
+    {
+      "id": "VERIFY-PACKAGE-FRESHNESS",
+      "stage": "VERIFY",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "audit-current-package-freshness"
+    },
+    {
+      "id": "VERIFY-RELEASE",
+      "stage": "VERIFY",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "final-release-check"
+    },
+    {
+      "id": "VERIFY-RESTORE",
+      "stage": "VERIFY",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "verify-restored-runtime"
+    },
+    {
+      "id": "VERIFY-RUNTIME-PARITY",
+      "stage": "VERIFY",
+      "kind": "command",
+      "action_class": "A1",
+      "handler": "audit-portable-runtime"
+    }
+  ],
+  "verified": [
+    "Compared full old and new worker: only current_consumers assignment changes, replacing two misspellings and adding two AUDIT names.",
+    "All 9 task IDs exist and are A1 command tasks in current catalog.",
+    "AUDIT-PACKAGE-FRESHNESS maps via part02 audit-current-package-freshness to audit_asset_pack_freshness.py; lines324-335 accept complete internal selection3, lines370-377 apply selection.",
+    "AUDIT-RESTORE-DRY-RUN maps via part02 restore-dry-run to restore_on_new_mac.sh --dry-run; workspace branch lines121-146 consumes full selection3 and fixed helper identities.",
+    "Non-allowlisted Source-only tasks still remove all three variables before load/execute.",
+    "VERIFY-RELEASE remains allowlisted for full3; previously inspected final_release_check.sh enforces Current internal paired policy/Queue and explicitly cleans listed regression unittest environment.",
+    "Queue absolute environment equality guard and original subprocess arguments/results unchanged."
+  ],
+  "conditions": [
+    "Root must accept exact scoped worker bytes and actual launch context before Current-consumer execution; no runtime task launched by this review.",
+    "Existing observer post-command log assertion/write failure can still interrupt native return. Require unique absent writable output paths; optional before-realrun absence preflight can fail earlier but does not replace error propagation. Never manufacture successful outcome for log IO errors.",
+    "Actual launch/subprocess env evidence remains separate; static source review does not prove running process environment."
+  ],
+  "residuals": [
+    "Separate native Current-build caller not reviewed.",
+    "No suite/CRC/native task or existing STATUS interruption.",
+    "Current checksum implementation not newly traced; this receipt proves its exact catalog mapping, not that checksum necessarily consumes selection3.",
+    "Old worker and intermediate exact_catalog preserved; only scoped candidate accepted here."
+  ],
+  "source_queue_live_current_memory_root_writes": 0,
+  "new_artifact": "env-review-cqo/SCOPED-REVIEW.json"
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "paishu/cio-connected-identity-actual-calls/v1",
+  "observed_at": "2026-10-07 01:57:41 UTC",
+  "status": "complete-for-two-readonly-connector-auth-observations",
+  "authorization": "Root exact two connected read-only methods with params={}; no login, install or token request",
+  "records": [
+    {
+      "schema": "paishu/redacted-connected-account-call/v1",
+      "api": "mcp__codex_apps__github_get_user_login",
+      "params": {},
+      "started_at": "2026-10-07 01:55:08 UTC",
+      "tool_is_error": false,
+      "tool_exception": false,
+      "response_field_shape": {
+        "login": "string",
+        "id": "number"
+      },
+      "content_types": [
+        "text"
+      ],
+      "raw_response_saved": false,
+      "credential_value_saved": false,
+      "provider": "GitHub",
+      "redacted_account_identifier": "a***u",
+      "account_identifier_present": true,
+      "server_reported_id_present": true,
+      "authentication_status": "authenticated-principal-returned-by-current-connector",
+      "explicit_scopes": null,
+      "resource_permissions": "not_reported_not_inferred"
+    },
+    {
+      "schema": "paishu/redacted-connected-account-call/v1",
+      "api": "mcp__codex_apps__hugging_face_hf_whoami",
+      "params": {},
+      "started_at": "2026-10-07 01:55:09 UTC",
+      "tool_is_error": false,
+      "tool_exception": false,
+      "response_field_shape": {
+        "status": "string",
+        "account": {
+          "id": "string",
+          "type": "string",
+          "name": "string",
+          "url": "string",
+          "is_pro": "boolean"
+        },
+        "organizations": {
+          "array_length": 0,
+          "sample": []
+        },
+        "credential": {
+          "type": "string",
+          "expires_at": "string",
+          "scopes": {
+            "array_length": 5,
+            "sample": [
+              "string",
+              "string"
+            ]
+          }
+        }
+      },
+      "content_types": [
+        "text"
+      ],
+      "raw_response_saved": false,
+      "credential_value_saved": false,
+      "provider": "Hugging Face",
+      "redacted_account_identifier": "U***i",
+      "account_identifier_present": true,
+      "server_reported_status": "authenticated",
+      "account_type": "user",
+      "credential_type": "oauth",
+      "explicit_scopes": [
+        "jobs",
+        "openid",
+        "profile",
+        "read-mcp",
+        "read-repos"
+      ],
+      "credential_expiry_present": true,
+      "organization_count": 0,
+      "authentication_status": "server-status-and-account-returned-by-current-connector",
+      "resource_permissions": "not_reported_not_inferred",
+      "plan_permission_not_inferred": true
+    }
+  ],
+  "actual_calls": 2,
+  "call_arguments_sent": {
+    "github": {},
+    "hugging_face": {}
+  },
+  "server_reported_identity_not_self_description": true,
+  "not_claimed": [
+    "expected human account match without an expected-account binding",
+    "all repository permissions",
+    "job execution/spending authority",
+    "OpenAI backend account/model identity",
+    "global privacy"
+  ],
+  "writes": {
+    "host_memory": 0,
+    "host_database": 0,
+    "source": 0,
+    "live": 0,
+    "current": 0,
+    "queue": 0
+  },
+  "raw_account_response_saved": false,
+  "account_identifiers_redacted": true,
+  "credential_values_read_or_saved": false,
+  "next_safe_action": "Root may match a selected expected account to these bounded server-reported principals; no extra service action or permissions inferred."
+}

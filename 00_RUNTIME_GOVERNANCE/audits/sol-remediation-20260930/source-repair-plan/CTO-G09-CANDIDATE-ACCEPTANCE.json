@@ -1,0 +1,190 @@
+{
+  "schema": "paishu/cto-g09-candidate-acceptance/1",
+  "created_at": "2026-09-30T16:16:42.944131+00:00",
+  "scope": "Independent bounded CTO read-only review of exactly ledger2+graph1 candidates",
+  "mutation_authority": false,
+  "acceptance": "pass_for_bounded_candidate_semantics_pending_Primary_Root_apply",
+  "review_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/g14-successor-g09-candidates/G09-EXACT-CANDIDATE-REVIEW.json",
+  "review_sha256": "ddd0032bc62a4220ef56e884fe17c815c75b4ca7eee08a64f9086723a0a21d17",
+  "targets": [
+    {
+      "path": "docs/memory/invalidations.jsonl",
+      "pre_sha256": "8f740abdf5b957d4d14c4575055a43b4411fc185704dca08761c8a8ddc19e3cf",
+      "post_sha256": "1681effcce6263b91281ffce19b177f8569679d1715ed5be9c5abc45c5284cbc",
+      "candidate": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/g14-successor-g09-candidates/invalidations.jsonl",
+      "pre_rows": 1604,
+      "post_rows": 1605,
+      "prefix_preserved": true,
+      "new_rows": 1
+    },
+    {
+      "path": "docs/memory/evidence/index.jsonl",
+      "pre_sha256": "fbeb5a1f5a270bfbf1f1e8a41cfb9afa5c7df32ecd863d067f5e396d894174db",
+      "post_sha256": "a3b453074552aa134235201d0de5441008a175c2d5f6b6534e16e87a3680a130",
+      "candidate": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/g14-successor-g09-candidates/index.jsonl",
+      "pre_rows": 1891,
+      "post_rows": 1892,
+      "prefix_preserved": true,
+      "new_rows": 1
+    },
+    {
+      "path": "docs/knowledge/project-graph.json",
+      "pre_sha256": "5cf79ef7389535da135f9170e0d5a009a2d5c5d43c3b2c895630d1f2ea0f9255",
+      "post_sha256": "6bdac97e62fa00e24663ded04e7e5b5375ac1f0c896e00f5017eb7c2b0d548e5",
+      "candidate": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/g14-successor-g09-candidates/project-graph.json",
+      "active_bindings_updated": 4,
+      "retired_bindings_preserved": true
+    }
+  ],
+  "independent_checks": {
+    "ledger_checks": [
+      {
+        "path": "docs/memory/invalidations.jsonl",
+        "prefix_exact": true,
+        "append_rows": 1,
+        "appended_id": "inv.2026-10-01.validator-inner-budget.001"
+      },
+      {
+        "path": "docs/memory/evidence/index.jsonl",
+        "prefix_exact": true,
+        "append_rows": 1,
+        "appended_id": "ev.2026-10-01.validator-inner-budget.001"
+      }
+    ],
+    "graph_changes": [
+      {
+        "group": "nodes",
+        "index": 17,
+        "identity": "test.paishu-ceo-custom-agent",
+        "fields": [
+          "last_verified",
+          "review_scope",
+          "source_hash"
+        ]
+      },
+      {
+        "group": "edges",
+        "index": 16,
+        "identity": [
+          "module.paishu-ceo-internal-capabilities",
+          "test.paishu-ceo-custom-agent",
+          "validated_by"
+        ],
+        "fields": [
+          "last_verified",
+          "review_scope",
+          "source_hash"
+        ]
+      },
+      {
+        "group": "edges",
+        "index": 17,
+        "identity": [
+          "module.paishu-ceo-custom-agent",
+          "test.paishu-ceo-custom-agent",
+          "validated_by"
+        ],
+        "fields": [
+          "last_verified",
+          "review_scope",
+          "source_hash"
+        ]
+      },
+      {
+        "group": "edges",
+        "index": 19,
+        "identity": [
+          "test.paishu-ceo-custom-agent",
+          "test.paishu-ceo-control-plane",
+          "supersedes"
+        ],
+        "fields": [
+          "last_verified",
+          "review_scope",
+          "source_hash"
+        ]
+      }
+    ],
+    "graph_metadata_change": {
+      "generated_at": [
+        "2026-09-30T05:08:08.254835+00:00",
+        "2026-09-30T16:06:02.575266+00:00"
+      ]
+    },
+    "other_graph_rows_identical": true,
+    "candidate_ledger_audit_findings": []
+  },
+  "receipt_sha_bindings": [
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/ROOT-G14-INNER-BUDGET-SOURCE1-APPROVAL.json",
+      "sha256": "e807930354ab52ef5d798c860dc0eac2bc7190ea859df1da9e35f2090387ba9a",
+      "matches": true
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/G14-INNER-BUDGET-SOURCE1-APPLY-RECEIPT.json",
+      "sha256": "e490089c7bace03a0a7fc1d7be8ac6b443a9e40d214f768499a8e905217cb55c",
+      "matches": true
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/g14-successor-evidence/STATUS-AGENT-INTEGRITY.json",
+      "sha256": "2535a73a3b6ec9b43a4b2a6edfe2a1dbc61fde1ac2e104ce90d7bbc71034b67c",
+      "matches": true
+    }
+  ],
+  "Source_semantics": {
+    "current_sha256": "0fa781a028d8306de064d1cd92c59345df0abfd4dc9bed2031ddd62eb96f3cfd",
+    "old_sha256_reconstructed_exact_one_literal": "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900",
+    "only_difference": "timeout=180 → timeout=600 in developer unittest subprocess; all other bytes unchanged",
+    "validator_duties": "TOML carrier and same-class entry contracts; five internal capabilities; dynamically discovered Queue/tests; primary and Governance Master evals; legacy competing Skill absence; exact Portable/Live resources parity.",
+    "two_validated_by_edges": "Both module.paishu-ceo-internal-capabilities and module.paishu-ceo-custom-agent remain actually inspected by this Source and witnessed by current native STATUS success.",
+    "supersedes_edge": "Current custom-Agent test still supersedes retired Skill structural gate. Graph target remains status=superseded with original historical hash; current validator requires competing legacy Skill absence. Relationship retained; historical restore/package acceptance is not revived.",
+    "graph_changed_row_count": 4,
+    "graph_changed_rows": "1 active test node +2 active validated_by edges +1 active supersedes edge. Changes confined to source_hash,last_verified,review_scope; no relationship endpoint/type/status changes.",
+    "graph_metadata": "generated_at changed to current observation; every other top-level field and all23 other nodes/28 other edges unchanged."
+  },
+  "actual_STATUS_evidence": {
+    "result_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/g14-successor-evidence/STATUS-AGENT-INTEGRITY.json",
+    "sha256": "2535a73a3b6ec9b43a4b2a6edfe2a1dbc61fde1ac2e104ce90d7bbc71034b67c",
+    "stdout_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/g14-successor-evidence/STATUS-AGENT-INTEGRITY.stdout.txt",
+    "stdout_sha256": "82172e113f544e9969c91305903154af447545d28f3b3a80a1125758ff534209",
+    "stdout_hash_matches_native_command_receipt": true,
+    "exit_code": 0,
+    "unit_test_count": 953,
+    "primary_routes": "35/35",
+    "GovernanceMaster": "8/8",
+    "Portable_Live_resources_parity": true,
+    "errors": [],
+    "runtime_public_test_count": 0,
+    "historical_package_restore_reverified": false,
+    "skip_detail_limit": "Native STATUS JSON exposes total953 and success but not per-test skip details; current preserved3 skip statement is not independently recounted here. No repeat fullsuite performed."
+  },
+  "node_graph_candidate_audit": {
+    "command": [
+      "node",
+      "/private/tmp/paishu-cto-g09-graph-jdu2qn4h/owned-graph-audit.mjs",
+      "/private/tmp/paishu-cto-g09-graph-jdu2qn4h"
+    ],
+    "exit_code": 0,
+    "result": {
+      "exists": true,
+      "missing": [],
+      "invalid": []
+    },
+    "method": "Ownedtemp contains candidate graph, required schema/index and26 active evidence files copied byte-for-byte from current Source. Execute exact original inspectKnowledgeGraph+sha256File function export, not original script top-level/init. No predicate edits.",
+    "official_script": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs",
+    "official_script_sha256": "9d0d20de3987bc645580dd400d2fc41fc0fcf18b6dc84acd95a77e89853120ab",
+    "export_body_sha256": "20dc66a37d9c5bf2a08cecbeebf971bd8bafefcc9b6877bc6472a94a575abba6"
+  },
+  "ledger_candidate_validation": {
+    "method": "Import current actual audit_project_memory_evidence.py and invoke read_jsonl/audit_invalidations/audit_evidence on the two candidate files; current physical Source resolves under actual project root. No audit predicate edits.",
+    "script_sha256": "8058c2f47039edad1b023cb4f103415612508fbb0ff915c3ab95428445a972f0",
+    "findings": [],
+    "prefix_byte_exact": true,
+    "each_append_count": 1,
+    "old_invalidation_claim": "Only current Source-byte applicability of historical current-restore closure record is invalidated; original record remains exact in evidence prefix.",
+    "fresh_evidence_claim": "Current Source/native STATUS953/35/8 parity evidence is separate and does not reverify historical restore."
+  },
+  "source_and_candidates_prestate_rechecked_before_report": true,
+  "forbidden_writes_performed": false,
+  "tests_or_Release_rerun": false
+}

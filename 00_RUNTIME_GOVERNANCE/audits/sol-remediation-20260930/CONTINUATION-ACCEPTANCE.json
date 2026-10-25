@@ -1,0 +1,326 @@
+{
+  "schema_version": "paishu/continuation-acceptance-v1",
+  "created_at": "2026-09-30T05:16:41.276217+00:00",
+  "updated_at": "2026-10-01T00:12:09+00:00",
+  "last_verified_at": "2026-10-01T00:12:09+00:00",
+  "authority_scope": "project",
+  "status": "partial",
+  "accepted_scope": "canonical Source repairs, required derived manifest freeze, local macOS Current V8 internal code/Skills/customAgents/AgentSkills/runtime-prompt verification and release",
+  "queue": {
+    "path": "00_RUNTIME_GOVERNANCE/queues/queue-20260930-sol-release-source-env-successor.json",
+    "queue_id": "queue-b4338a1fc282c8e06cd840f1",
+    "run_id": "run-20260930-sol-release-source-env-successor",
+    "revision": 192,
+    "state": "PARTIAL",
+    "stage": "CLOSEOUT",
+    "sha256": "f7f7812bbaaf6d9e6eb7089c08fe3b99a62b0388d7c7be3219b5df56bb83d20e",
+    "ready_running_waiting_failed": []
+  },
+  "Current": {
+    "zip_sha256": "ed9185207e620bc5abda4b612cba43c4f620494448735003b1caef1c337e095d",
+    "selected_skills": 338,
+    "members": 11835,
+    "CRC": true,
+    "duplicate_members": 0,
+    "matching_checksum_sidecars": 3,
+    "surface_files": 6,
+    "profile": "V8 internal only",
+    "Root_envelope_sha256": "0b021db2f75daa775ea519dc81bb15dfbf84b9cfcbe45bfa4f475dde09319770",
+    "policy_sha256": "4e82c049e74af838f23831ba06d7e2ace1657f604f07d26a71b0ef9d2b234ecb",
+    "verification_scope": "code-skills-agents-runtime-prompt",
+    "memory_restored": false
+  },
+  "native_nodes": {
+    "REMEDIATE-REFRESH-MANIFESTS": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/exact_manifest_transaction.py",
+          "apply",
+          "--plan",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/authorizations/queue-b4338a1fc282c8e06cd840f1-REMEDIATE-REFRESH-MANIFESTS-plan.json",
+          "--authorization",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/authorizations/queue-b4338a1fc282c8e06cd840f1-REMEDIATE-REFRESH-MANIFESTS-authorization.json"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "generate-runtime-governance-manifests",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 5262,
+        "stdout_sha256": "019f158e80856237241c7eadc9ae51c69429eea5cee6a8f1c001d5fa941e6b4a"
+      }
+    },
+    "VERIFY-BUILD-CURRENT-PACKAGE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null
+    },
+    "VERIFY-RUNTIME-PARITY": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+          "--current-memory-profile-queue",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260930-sol-release-source-env-successor.json"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-portable-runtime",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 62865,
+        "stdout_sha256": "50fcaeeb0f1f3965f2e4b2b8b8f24121b956d6f094ad6e9065391050a449b5d1"
+      }
+    },
+    "VERIFY-RESTORE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-restored-runtime",
+        "stderr_bytes": 113,
+        "stderr_sha256": "0bfe520772d610b488e917e177d885356306f6941122fbbf796849bef0e19fc0",
+        "stdout_bytes": 739,
+        "stdout_sha256": "9cc1e468eea3e6a12ac18a96c0b8083a4f4c67c2d4632f9fd29d7bf6f5055a65"
+      }
+    },
+    "VERIFY-PACKAGE-FRESHNESS": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+          "--package",
+          "PAISHU-Codex-Current",
+          "--internal-current-selection",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/CTO-FINAL-SELECTION-POLICY.json",
+          "--internal-current-selection-sha256",
+          "4e82c049e74af838f23831ba06d7e2ace1657f604f07d26a71b0ef9d2b234ecb"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-current-package-freshness",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 957,
+        "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30"
+      }
+    },
+    "VERIFY-CHECKSUM": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_colleague_pack_checksum.sh",
+          "PAISHU-Codex-Current.SHA256.txt"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-current-checksum",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 228,
+        "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf"
+      }
+    },
+    "VERIFY-RELEASE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+          "--package",
+          "PAISHU-Codex-Current"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "final-release-check",
+        "stderr_bytes": 753,
+        "stderr_sha256": "abfa9063cfe42b17c1d3f9edc73adfedf9850a8a30e240e457b9e405e42613fa",
+        "stdout_bytes": 32592,
+        "stdout_sha256": "4ddadbf5e6a32911d4890992dbc8f519237b2ab9542fb4edde00b84725e2e548"
+      }
+    },
+    "VERIFY-FINAL-STATUS": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null
+    },
+    "REMEDIATE-CLOSEOUT": {
+      "status": "MANUAL_CHECK",
+      "attempts": 1,
+      "command_evidence": null
+    }
+  },
+  "tests": {
+    "developer_suite_total": 953,
+    "developer_pass": 950,
+    "existing_skips": 3,
+    "routing_evals": 35,
+    "governance_master_evals": 8,
+    "initial_path_boundary": 13,
+    "initial_project_memory_governance": 8,
+    "release_script": "actual full native exit0; source_review_errors0/reviewed_attributions47; no stream replacement"
+  },
+  "post_audit": {
+    "audit_id": "audit-20260930-132711",
+    "seven_artifacts": 7,
+    "domains": 15,
+    "inventory_records": 25371,
+    "evidence_count": 68,
+    "findings": 6,
+    "errors": 0,
+    "overall_verdict": "risky",
+    "scope_note": "Immutable prebuild snapshot; subsequent build/restore/release receipts separate, no retroactive editing"
+  },
+  "manual_boundaries": [
+    {
+      "domain": "G08",
+      "boundary": "Host Memory observe-only:226 raw differences, raw parity false, no byte restore; current==before==after scoped settlement"
+    },
+    {
+      "domain": "G11",
+      "boundary": "Fresh Host schema discovery18custom+3generic; actual fresh invocation not accepted; no substitution by static tests or support Agent runs"
+    },
+    {
+      "domain": "rights",
+      "boundary": "338local-use only, 213manual/78license-recorded/47reviewed; public/MacWin distribution not authorized"
+    },
+    {
+      "domain": "G07",
+      "boundary": "Historical Live snapshot boundary is not rewritten as current raw parity"
+    },
+    {
+      "domain": "automation-tools",
+      "boundary": "External provider/account/automation unknown areas retained manual; no auth or external mutation"
+    },
+    {
+      "domain": "G13",
+      "boundary": "Protected/private data excluded; Quark536 metadata-only and4mode differences retained, raw_disk_parity false"
+    }
+  ],
+  "historical_acceptance": {
+    "observed_at": "2026-09-30T05:16:41.276217+00:00",
+    "status": "historical local repair snapshot, not current mutation authority",
+    "source_changes": [
+      {
+        "path": "scripts/audit_project_memory_evidence.py",
+        "pre_sha256": "8e6fd0324a66fb4ac7ca17db169e8743f30e3d93713bfde38726a660d8e9603e",
+        "post_sha256": "8058c2f47039edad1b023cb4f103415612508fbb0ff915c3ab95428445a972f0"
+      },
+      {
+        "path": "tests/test_project_memory_path_boundary.py",
+        "pre_sha256": "a89c4ddc1ec1188159d53e4ae9eb53208ce1876ad65d486d4a9583791cf48d25",
+        "post_sha256": "eff737aa22cfc0125c1b3679412b3bcc3d8cf2bc18181b39dd801289a535eceb"
+      },
+      {
+        "path": "docs/INDEX.md",
+        "pre_sha256": "a9adfb9bb0a6dd2ea31d60ef078138ed53384d244e1eb72e085743ac466cb612",
+        "post_sha256": "e911f5e6ce7a002c951d0e6ef46b0e0f0d490c8ddcb2302e0b339d29a7b4004a"
+      },
+      {
+        "path": "docs/knowledge/project-graph.json",
+        "pre_sha256": "a8e19341701f88160edd0eecff5246190f83bf2c1d9c44ad081b57bcee1147b5",
+        "post_sha256": "9fd4268456df287fdb543a3419370c543a5938b6881b2660f1c48aa1b510f435"
+      },
+      {
+        "path": "docs/memory/invalidations.jsonl",
+        "pre_sha256": "5d752215bc23e5625cbddbb8b90ace30215ec316aba1b12264805edbaccfbf8c",
+        "post_sha256": "2f224e64a89a7092ff8e4214fba5e1687591f02a3cb55a483780ab8a85fd2b95"
+      }
+    ],
+    "superseded_status": "waiting_approval"
+  },
+  "history_preserved": [
+    "Old RUNNING lineages reconciled through exact native supersede; only sequential compatible successors",
+    "Release195 max1 caller-context failure retained; new178 actualsuccess does not change old failure",
+    "Unauthorized generator --help incident retained; safeCLI fixed, subsequent newexact14 native transaction not backfill",
+    "Timeout/lease/capture/fixture/strict-format failures remain in their immutable receipts; source fixes not relabelled retries"
+  ],
+  "receipts": [
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-FINAL-SOURCE-SELECTION-ACCEPTANCE.json",
+      "sha256": "9bcab4550d6ed45265d67abf0c63b24c4768d822a94ae93bd4650002ab3007a4"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-SOURCE-ENV-V8-ENVELOPE-APPROVED.json",
+      "sha256": "0b021db2f75daa775ea519dc81bb15dfbf84b9cfcbe45bfa4f475dde09319770"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-132710-STRICT-AUDIT-ACCEPTANCE.json",
+      "sha256": "a34dc795757bc9d1007f4127232231c34138a56c2c4b96a971e25f6a8df28703"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-132711-STRICT-AUDIT-ACCEPTANCE.json",
+      "sha256": "135ba52f7b1fc0f5ddedf7ad206e11a0a716f48a9b8684eb8f84f42901788260"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-SOURCE-ENV-NATIVE-EXACT14-POSTSTATE-ACCEPTANCE.json",
+      "sha256": "b5cd2cd7ea7b6ca1210080a1ef40d1666b2257802e314d69fca6578f90e69acd"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-FINAL-ACTUAL-CURRENT-ZIP-ACCEPTANCE.json",
+      "sha256": "15a113f0288c0d34603a748ef4f530bb96b0582e720e2220cb445019a843ec86"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-SOURCE-ENV-NATIVE-RESTORE-ACCEPTANCE-176.json",
+      "sha256": "91e90360fbe23b0259a47bff21fcd88c396ff21cf0b4056c2fb93a438fad27a7"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-SOURCE-ENV-ACTUAL-NATIVE-RELEASE-ACCEPTANCE-178.json",
+      "sha256": "cc87b8be8fa7c475d9d7b9c0a34c1a3ddf2a3726ce735459e479b38714172aa1"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/REMEDIATE-REPETITION-ACTUAL-RECEIPT.json",
+      "sha256": "6f9a5a3dba218f7b3d5f4770dd7c0d3415846f38d29b13bb68bbc761dcf62ab4"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/REMEDIATE-REPETITION-EXACT-EVENT-READBACK.json",
+      "sha256": "c06b4a35d19ffd99338e3d5f821bd3d552a8f185512bf59a38f14ae7308bc018"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/REMEDIATE-CLOSEOUT.json",
+      "sha256": "8cb985dc8ec3cc3bf59a6d2a1ab1debf1e3291d5fee4ec0e046e37a312e9678a"
+    }
+  ],
+  "delivery_closeout": {
+    "native_Closeout": "MANUAL_CHECK scoped boundary recorded",
+    "native_repetition": "one redacted REMEDIATE event; readonly3/2query candidate0;knowledge-only",
+    "generic_project_hook_owner": "Root only, once",
+    "generic_hook_status": "Root executed exactly once; actual exit0; not executed by Primary",
+    "Source_Live_Current_Host_writes_from_report": false,
+    "generic_hook_exit_code": 0,
+    "project_memory_proposal": {
+      "path": "memory_staging/post-delivery/20261001-080627-826051-全局审查与内部Current验收闭环.md",
+      "sha256": "814a740253651fe3e54675e60f5ca0425b08bed52a7c8e7b3220bc58bc6ac1c0",
+      "mode": "0600",
+      "mutation_authority": false,
+      "Canonical_Live_memory_sync": false
+    },
+    "readonly_residue_candidate_count": 50,
+    "residue_deleted_count": 0,
+    "historical_residue_candidate_count": 49
+  },
+  "source_hash": "sha256:f7f7812bbaaf6d9e6eb7089c08fe3b99a62b0388d7c7be3219b5df56bb83d20e",
+  "freshness_status": "current",
+  "supersedes": "CONTINUATION-ACCEPTANCE.json@sha256:490d72d9afaa048c82796eb3bd6d8ff931c32fc337e8dac49da981d833fd93da",
+  "report_hashes": {
+    "SUMMARY.md": "f8777dc85fe701b4901e1d7f0fa1344fd248b63533997fc994542185442e7ca3"
+  }
+}

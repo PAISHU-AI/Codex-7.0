@@ -1,0 +1,20 @@
+--- https://raw.githubusercontent.com/obra/superpowers/8ca22dba9a94f28898bbce59f2537ff4d87c747d/skills/requesting-code-review/code-reviewer.md
++++ portable-runtime/.codex/skills/superpowers-requesting-code-review/code-reviewer.md
+@@ -5,7 +5,7 @@
+ **Purpose:** Review completed work against requirements and code quality standards before it cascades into more work.
+ 
+ ```
+-Subagent (general-purpose):
++Registered quality Owner (explicit identity, REVIEW mode):
+   description: "Review code changes"
+   prompt: |
+     You are a Senior Code Reviewer with expertise in software architecture,
+@@ -49,7 +49,7 @@
+ 
+     ## Read-Only Review
+ 
+-    Your review is read-only on this checkout. Do not mutate the working tree, the index, HEAD, or branch state in any way. Use tools like `git show`, `git diff`, and `git log` to inspect history. If you need a working copy of a different revision, check it out into a separate temporary directory (e.g. `git worktree add /tmp/review-[SHA] [SHA]`) — never move HEAD on this checkout.
++    Your review is read-only on this checkout. Do not mutate the working tree, the index, HEAD, or branch state in any way. Use tools like `git show`, `git diff`, and `git log` to inspect history. If a different revision needs a working copy, request a separately authorized Host-managed copy from the current Primary. Do not create a worktree or temporary checkout yourself, and never move HEAD on this checkout.
+ 
+     ## You Do Not Dispatch Subagents
+ 

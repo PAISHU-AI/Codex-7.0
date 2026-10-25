@@ -1,0 +1,63 @@
+{
+  "schema": "paishu/root-f-audit7-independent-acceptance/v1",
+  "status": "accepted_readonly_audit_artifacts",
+  "actual_validator_command": "python3 -B validate_audit_artifacts.py --directory boundF",
+  "actual_exit_code": 0,
+  "validation": {
+    "artifact_count": 7,
+    "domain_count": 15,
+    "evidence_count": 15,
+    "finding_count": 2,
+    "inventory_asset_count": 9,
+    "maturity_dimension_count": 10,
+    "errors": [],
+    "overall_verdict": "launchable"
+  },
+  "artifact_hashes": {
+    "EVIDENCE-INDEX.jsonl": "db7dec5e488a400626dce877919ffe87ba140d433e6ff67b31ffaa553dd68e90",
+    "FINDINGS.jsonl": "5bdbba78defdb7e2dba2caf0dd8b0d59d1c7a678ff3aa5ea521769e93a23c2d6",
+    "G01-G15-STATUS.json": "0bc0f6fce1bdf843b9f74cce6677e8771ca6aced4d149eeed98c8aa504c5b0e4",
+    "GLOBAL-AUDIT-REPORT.md": "5dae9566d9add3fd32e4d821a73f6c057f5400505d49027edd3ef17f0ae1ef4a",
+    "INVENTORY-PARITY.json": "fb325f351a04727e2f96263afada6ea0a03429b44fa5a79c5d6d09a75a8c7aa2",
+    "REMEDIATION-PLAN.md": "b4788345869bc3d9721ae08836226ac46be81992ba66304edc7890dc24142e5e",
+    "VALIDATION-SUMMARY.md": "62e59e67cdfc41b242c5d071feec6b7a16c2c3f06e2f9ed2394753d0db5b1ad7"
+  },
+  "findings": [
+    {
+      "id": "G08-DURABLE-MEMORY-PARITY",
+      "domain": "G08",
+      "severity": "medium",
+      "status": "manual_check",
+      "scope": "global-runtime",
+      "evidence": [
+        "EV-G08-08"
+      ],
+      "risk": "Current Host-managed raw Memory and Portable evidence remain distinct; exact supported reconciliation/write channel is unproved.",
+      "root_cause": "Current native memory/parity collectors retain manual limits; two metadata policy probes do not prove byte acceptance.",
+      "recommended_fix": "Report-only and no Memory targets; retain manual until supported precise channel evidence exists.",
+      "action_class": "manual_only",
+      "owner": "manual-user-action",
+      "verification": "Current zero-write inventory settlement may establish within-run stability, not raw global byte parity."
+    },
+    {
+      "id": "G15-CURRENT-PACKAGE-FRESHNESS",
+      "domain": "G15",
+      "severity": "medium",
+      "status": "open",
+      "scope": "package",
+      "evidence": [
+        "EV-G15-15"
+      ],
+      "risk": "Historical E Current6cdc does not contain Root-approved F licence/RLS/Source5/snapshot changes.",
+      "root_cause": "Independent Source transactions and exact Live26 mirror occurred after E Current checkpoint.",
+      "recommended_fix": "Only canonical required14 plus exact6 Current rebuild, with ZIP-first target order, fresh Source policy/Root envelope, strict postAudit, registry and zero-write memory settlement; then required7.",
+      "action_class": "approval_required",
+      "owner": "ceo-runtime-asset-governance",
+      "verification": "Root exact target approval and independent platform gate, actual build/parity/restore/freshness/checksum/release; no prior-run approvals or synthetic authority."
+    }
+  ],
+  "scope": "seven formally validated bounded audit artifacts; launchable is not global100",
+  "G08_remediation_target_count": 0,
+  "G15_only_actionable": true,
+  "Source14_Current6_approval_given": false
+}

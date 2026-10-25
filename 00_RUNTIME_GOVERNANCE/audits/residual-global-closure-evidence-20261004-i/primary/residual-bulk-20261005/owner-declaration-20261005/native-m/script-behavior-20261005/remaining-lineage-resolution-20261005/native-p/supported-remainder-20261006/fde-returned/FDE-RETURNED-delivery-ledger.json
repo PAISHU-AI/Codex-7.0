@@ -1,0 +1,173 @@
+{
+  "schema_version": "paishu-fde-agent/delivery-ledger-v1",
+  "run_id": "fde-review-p200-external6-delta-20261006",
+  "engagement_id": "paishu-internal-p200-terminal-and-external6-correction-20261006",
+  "current_state": "CLOSEOUT",
+  "state_history": [
+    {
+      "state": "INTAKE",
+      "status": "passed",
+      "evidence": [
+        "8eaf58 handoff/Root authorization hashes match; Root approved=true"
+      ]
+    },
+    {
+      "state": "FIELD_DISCOVERY",
+      "status": "passed",
+      "evidence": [
+        "9e2e66 exact10 SHA/bytes and runtime6 hashes match; no recursive reads"
+      ]
+    },
+    {
+      "state": "BASELINE_LOCK",
+      "status": "failed",
+      "evidence": [
+        "mechanical comparison attempted; functions.exec JSON.parse failed on Traceback output; no returned matrix; retry0"
+      ]
+    },
+    {
+      "state": "MVP_SLICE",
+      "status": "skipped",
+      "evidence": [
+        "not_run; bounded existing-receipt REVIEW"
+      ]
+    },
+    {
+      "state": "IMPLEMENT",
+      "status": "skipped",
+      "evidence": [
+        "not_run/read_only"
+      ]
+    },
+    {
+      "state": "INTEGRATE",
+      "status": "skipped",
+      "evidence": [
+        "not_run/read_only"
+      ]
+    },
+    {
+      "state": "VERIFY",
+      "status": "failed",
+      "evidence": [
+        "41 fields/6 relationships lack returned actual comparison evidence; schema instance validation not_run"
+      ]
+    },
+    {
+      "state": "OPERATE",
+      "status": "skipped",
+      "evidence": [
+        "not_run; backend/production/adoption excluded"
+      ]
+    },
+    {
+      "state": "DISTILL",
+      "status": "passed",
+      "evidence": [
+        "E0; no reusable hypothesis or asset"
+      ]
+    },
+    {
+      "state": "PRODUCTIZATION_REVIEW",
+      "status": "passed",
+      "evidence": [
+        "retain_customer_specific; promotionfalse; no E1-E3 claim"
+      ]
+    },
+    {
+      "state": "CLOSEOUT",
+      "status": "waiting",
+      "evidence": [
+        "partial returned; Primary notified through collaboration.send_message; no equivalent retry"
+      ]
+    }
+  ],
+  "customer_track": [
+    "actual exact10 hash/byte verification passed",
+    "mechanical field/relationship verification incomplete",
+    "Input8 actual printed receipt preserves original_FDE0/Primary39/Root39",
+    "Input9/Input10 printed receipts state original external6 historical closure and exact7 local absence; no new tmp observation by FDE"
+  ],
+  "product_track": [
+    "E0 customer-specific; no reusable asset, interface or hypothesis"
+  ],
+  "budgets": {
+    "max_turns": 3,
+    "max_runtime_seconds": 600,
+    "max_retries": 0,
+    "max_tool_calls": 8
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "frozen-read-integrity",
+      "state": "FIELD_DISCOVERY",
+      "evidence": [
+        "8eaf58 and 9e2e66 exit0; exact hashes and lengths match"
+      ],
+      "resume_safe": true
+    },
+    {
+      "checkpoint_id": "mechanical-comparison-first-failure",
+      "state": "BASELINE_LOCK",
+      "evidence": [
+        "JSON.parse wrapper failure; underlying Python traceback not emitted or stored"
+      ],
+      "resume_safe": false
+    },
+    {
+      "checkpoint_id": "return-to-primary",
+      "state": "CLOSEOUT",
+      "evidence": [
+        "Primary owns repair; no equivalent FDE retry"
+      ],
+      "resume_safe": false
+    }
+  ],
+  "side_effects": [],
+  "validation": [
+    {
+      "case_id": "handoff-root-plan-binding",
+      "status": "passed",
+      "evidence": [
+        "8eaf58/9e2e66 observed hashes equal expected; Root authorization0600"
+      ]
+    },
+    {
+      "case_id": "frozen10-hash-byte-integrity",
+      "status": "passed",
+      "evidence": [
+        "9e2e66 exit0; exact10 actual SHA-256 and byte lengths all match"
+      ]
+    },
+    {
+      "case_id": "expected41-fields-and6-relationships",
+      "status": "failed",
+      "evidence": [
+        "actual comparison execution attempted; wrapper received Traceback and JSON.parse failed; no matrix returned"
+      ]
+    },
+    {
+      "case_id": "returned-receipt-schema-validation",
+      "status": "not_run",
+      "evidence": [
+        "inline schemas available; returned instances were not mechanically validated; no Draft validation claimed"
+      ]
+    },
+    {
+      "case_id": "full18-backend-production-reuse",
+      "status": "excluded",
+      "evidence": [
+        "full_workflow=false; backend=false; no production/adoption/reuse acceptance"
+      ]
+    },
+    {
+      "case_id": "oldK39-retry-and-renewed-delete",
+      "status": "excluded",
+      "evidence": [
+        "oldK39 not retried; tmp no lstat/scan/delete; no new deletion"
+      ]
+    }
+  ],
+  "mutation_authority": false
+}
+

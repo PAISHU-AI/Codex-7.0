@@ -1,0 +1,15 @@
+--- Source
++++ candidate
+@@ -1,5 +1,12 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
++
++# Reject unsupported arguments before temporary restore/apply guards run.
++if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--portable-authority-guard-only" ) ]]; then
++  echo "unknown_or_extra_argument=1" >&2
++  echo "Usage: scripts/verify_restored_runtime.sh [--portable-authority-guard-only]" >&2
++  exit 2
++fi
+ 
+ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ cd "$PROJECT_ROOT"

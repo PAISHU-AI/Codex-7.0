@@ -1,0 +1,66 @@
+{
+  "task_id": "AUDIT-SKILL-FRONTMATTER",
+  "queue_pre_sha256": "6dfa1524dac86f81e0d607e7647673ef175c7265c5e36fb32b405fbff8b549e0",
+  "queue_post_sha256": "1d119510ef1e5868ae7df86f917efe0931d6230c9acd0f099596e6e96bb2c88e",
+  "revision": 46,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-skill-frontmatter",
+      "exit_code": 0,
+      "stdout_bytes": 127,
+      "stderr_bytes": 0,
+      "stdout_sha256": "d6fb7aff1ab97b9b45afb2855ae7b0ba48cb85d7530190814fdc6acbd6af70c5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_skill_frontmatter_yaml.py"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G05"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-skill-frontmatter",
+      "id": "AUDIT-SKILL-FRONTMATTER",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit Skill frontmatter and duplicate names"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-SKILL-FRONTMATTER",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

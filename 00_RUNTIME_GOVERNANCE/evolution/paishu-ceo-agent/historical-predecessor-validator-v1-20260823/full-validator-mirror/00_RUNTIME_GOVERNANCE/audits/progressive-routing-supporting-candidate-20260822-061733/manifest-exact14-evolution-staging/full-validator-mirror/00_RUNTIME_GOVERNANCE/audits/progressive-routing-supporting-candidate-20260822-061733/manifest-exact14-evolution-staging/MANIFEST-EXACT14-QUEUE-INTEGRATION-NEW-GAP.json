@@ -1,0 +1,131 @@
+{
+  "schema_version": "paishu-ceo-agent/queue-engine-integration-gap-v1",
+  "status": "partial",
+  "mutation_authority": false,
+  "promotion_ready": false,
+  "handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "EVOLVE_AGENT",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION"
+  },
+  "scope": "manifest-exact14-queue-engine-contract",
+  "candidate_target_count": 8,
+  "target_set_digest": "b2d6b7b8e4a13d8fe89d07dfeedfe25cb41f19e3a3d16f2af6000f33f4bf24fb",
+  "evaluation_plan_digest": "18caaa1eba593b53a1b0012cd20a5fb97b717c5b415847aaa28b26f678686470",
+  "candidate_targets": [
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0",
+      "post_sha256": "8e49a0e1e618ab1b9d5db379501fa2c94c4fe5ed52e746e358e507a95f8dcdba"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+      "pre_sha256": "e929f115e06faef82971b399d70ce8504c8f47c178a0284637d7749b2d238441",
+      "post_sha256": "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "pre_sha256": "e9e78877628029f2284db5674465b598aeed2681a9d0064636db5408cabcf240",
+      "post_sha256": "080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+      "pre_sha256": "a05d1348755eeb6f83533c8f105fb447eb6466eb39d2953d450bb50fadc70ada",
+      "post_sha256": "4689c48251b76989d6638a402f345222b921aa3e9404733af8d59f5e0ccfb135"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/exact-manifest-transaction.md",
+      "pre_sha256": "missing",
+      "post_sha256": "5565f590e79d45c034caa97426dcc17affbfc4762ed7ccb6689671e2322c0f9a"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/exact_manifest_transaction.py",
+      "pre_sha256": "missing",
+      "post_sha256": "b41631cfd4dace2b1eb52ff095a0af1857f9617503849ff73543d860e54cac19"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_exact_manifest_transaction.py",
+      "pre_sha256": "missing",
+      "post_sha256": "ea9f8b9e8a4f670183fdb6bba9161ee0ee127e22d422f77c9d0115a48f1b907e"
+    },
+    {
+      "target": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_engine_exact14.py",
+      "pre_sha256": "missing",
+      "post_sha256": "c5c9d62dea095ad885e466d1285ab76b7a571f17e4f24a1836b9f71f24273996"
+    }
+  ],
+  "validated_contract": {
+    "stable_handler_id": "generate-runtime-governance-manifests",
+    "preclaim": [
+      "mode-0600 plan and authorization",
+      "Queue ID/path/revision/SHA-256",
+      "catalog/engine/Audit/task/target-set binding",
+      "plan and authorization identity",
+      "zero Queue write on failure"
+    ],
+    "execution": [
+      "fixed Agent-owned exact14 wrapper argv",
+      "exact fourteen staged outputs",
+      "no legacy path deletion",
+      "preimage rollback after pre- or post-replace failure"
+    ],
+    "settlement": [
+      "strict receipt field set",
+      "exact target path set",
+      "fourteen posthash and mode checks",
+      "lease cleanup on receipt failure and interrupt"
+    ]
+  },
+  "validation": {
+    "staging_focused": {
+      "status": "pass",
+      "passed": 25,
+      "total": 25
+    },
+    "formal_layout_affected": {
+      "status": "pass",
+      "passed": 21,
+      "total": 21
+    },
+    "catalog": {
+      "status": "pass",
+      "catalog_version": "1.4.0",
+      "task_count": 104,
+      "domain_owner_count": 15
+    },
+    "internal_registry": {
+      "status": "pass",
+      "capability_count": 5,
+      "task_binding_count": 17
+    },
+    "progressive_shadow": {
+      "status": "pass",
+      "node_count": 12,
+      "edge_count": 11,
+      "cycle_count": 0,
+      "forbidden_edge_count": 0,
+      "runtime_version_dependency": false
+    },
+    "syntax": "pass",
+    "candidate_secret_scan_matches": 0,
+    "full_portable_ceo_validator": {
+      "status": "inconclusive_bounded_stop",
+      "exit_code": 130,
+      "reason": "The complete validator did not produce a terminal result within the bounded evaluation window. A verbose diagnostic run was also bounded and stopped; its partial failures mixed incomplete overlay fixture dependencies with two candidate compatibility issues that were subsequently fixed. No post-fix complete-suite result exists."
+    }
+  },
+  "blocking_gap": {
+    "code": "FULL_PORTABLE_VALIDATOR_NOT_TERMINAL",
+    "evidence": "No actual post-fix complete Portable-only CEO validator result is available, so the required full Queue regression cannot be claimed green.",
+    "next_safe_action": "Build one complete isolated workspace mirror containing all validator-required governance fixtures, apply only these eight candidate files, run the full Portable-only CEO validator to its own bounded 180-second terminal result, and freeze a promotion proposal only if it returns fully green."
+  },
+  "forbidden_until_new_green_evidence": [
+    "Canonical Portable promotion",
+    "Live synchronization",
+    "Current rebuild",
+    "global Queue mutation",
+    "real fourteen-manifest apply",
+    "deletion or installed-by-route cleanup"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "task_id": "VERIFY-POST-AUDIT-G10",
+  "queue_pre_sha256": "188f2a3b86664bc63702de98140e2d42058463602c713970473af3077c01cf51",
+  "queue_post_sha256": "06df76ead217f4b42e1a49af7331250263b06b012974590505137816c7fdb1bd",
+  "revision": 135,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-knowledge-governance",
+      "exit_code": 0,
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a19af9fbc7db24a193cfe5dd046d22c689c1af23a91478ff3c272d23b8059daf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py",
+        "audit",
+        "--project-root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+        "--service-mode",
+        "auto"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "command_semantics": "collector",
+      "depends_on": [
+        "VERIFY-POST-AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G10"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-knowledge-governance",
+      "id": "VERIFY-POST-AUDIT-G10",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Rerun the Agent-owned G10 local and vector knowledge gate"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-POST-AUDIT-G10",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

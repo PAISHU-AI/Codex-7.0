@@ -1,0 +1,36 @@
+{
+  "schema_version": "paishu/cleaner-approved-pycache-shadow-evaluation-v1",
+  "candidate_id": "approved-pycache-inode-delete-v1-20260822",
+  "evaluation_date": "2026-08-22",
+  "static_result": "pass",
+  "required_functions": [
+    "freeze_approved_pycache_plan",
+    "_validate_pycache_plan",
+    "apply_approved_pycache_v1"
+  ],
+  "required_markers": [
+    "PYCACHE_PLAN_SCHEMA",
+    "content_sha256",
+    "approved_roots",
+    "target_order",
+    "prior_receipt",
+    "compensation_state",
+    "O_NOFOLLOW"
+  ],
+  "forbidden_calls_in_new_public_capability": {
+    "os.rename": 0,
+    "os.replace": 0,
+    "shutil.rmtree": 0,
+    "shutil.move": 0,
+    "subprocess.run": 0,
+    "subprocess.Popen": 0
+  },
+  "mutation_primitive_boundary": "Exact unlink/rmdir dispatch remains inside the pre-existing statically guarded _delete_manifest mutation boundary; the new public capability selects only its direct_pycache_action branch and never its recovery-rename branch.",
+  "runtime_shadow": "109 Cleaner tests passed, including 11 new exact pycache cases and 11 unchanged routing regressions.",
+  "promotion_shadow": "not_run_by_design",
+  "live_shadow": "not_run_by_design",
+  "current_shadow": "not_run_by_design",
+  "approved": false,
+  "mutation_authority": false,
+  "ok": true
+}

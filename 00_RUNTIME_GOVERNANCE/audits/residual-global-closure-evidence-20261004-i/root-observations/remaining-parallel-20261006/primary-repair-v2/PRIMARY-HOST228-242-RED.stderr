@@ -1,0 +1,22 @@
+E
+======================================================================
+ERROR: test_root_bound_host228_to242_stable_pair_and_233_raw_allowed (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_root_bound_host228_to242_stable_pair_and_233_raw_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/paishu-primary-expiry-success-v2-20261006/tests/test_postbuild_resume_expiry_success.py", line 437, in test_root_bound_host228_to242_stable_pair_and_233_raw_allowed
+    rebound = self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
+  File "/private/tmp/paishu-primary-expiry-success-v2-20261006/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 475, in source_upgrade_rebind
+    approval = self._source_upgrade_parent(candidate)
+  File "/private/tmp/paishu-primary-expiry-success-v2-20261006/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 423, in _source_upgrade_parent
+    need(old['settlement']['before'] == old['settlement']['after']
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and old['settlement']['after'] == q[FIELD]['settlement']['after'], 'source_upgrade_memory_drift')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/paishu-primary-expiry-success-v2-20261006/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_source_upgrade_memory_drift
+
+----------------------------------------------------------------------
+Ran 1 test in 3.056s
+
+FAILED (errors=1)

@@ -1,0 +1,370 @@
+{
+  "schema_version": "paishu-global-audit/status-v1",
+  "audit_id": "audit-20260821-132532",
+  "generated_at": "2026-08-21T13:44:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "phase": "EVIDENCE_ONLY",
+  "mutation_policy": "AUDITED_ASSETS_READ_ONLY",
+  "artifact_write": "ISOLATED_OUTPUT_ONLY",
+  "remediation": "FORBIDDEN_UNTIL_EXPLICITLY_AUTHORIZED",
+  "audited_assets_modified": false,
+  "state_sync_status": "not_updated_read_only_audit",
+  "overall_verdict": "blocked",
+  "domains": [
+    {
+      "id": "G01",
+      "name": "Assess G01 Runtime and Paths",
+      "status": "manual_check",
+      "summary": "Runtime 6.0.4, Skills 333/333, Custom Agents 16/16, Agent Skills 11/11, prompts and routes pass, but the aggregate runtime differs at durable memory: Portable 313 versus Live 269 with 50 differences. portable-runtime/MANIFEST.md also has a stale current-version sentence that says Runtime 6.0.3.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ],
+      "critical_runtime": true,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G02",
+      "name": "Assess G02 System Prompts",
+      "status": "pass",
+      "summary": "Active Runtime and Full prompt files both satisfy Prompt Revision 6.0.4 and the schema-3 runtime-version dependency contract; Live global AGENTS matches the active runtime prompt.",
+      "evidence_ids": [
+        "EV-G02-02"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G03",
+      "name": "Assess G03 Rules and AGENTS",
+      "status": "pass",
+      "summary": "Project AGENTS checks pass 12/12; precedence, Canonical Portable, A1/A2, host-platform permission, secret, and Live/Current boundaries are explicit and discoverable.",
+      "evidence_ids": [
+        "EV-G03-03"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G04",
+      "name": "Assess G04 Roles and Display",
+      "status": "pass",
+      "summary": "G04 passes current read-only checks: the 16-role mesh, canonical full displays, dialogue title displays, Prompt Revision 6.0.4 markers, and Portable/Live/Current-package role hashes are aligned.",
+      "evidence_ids": [
+        "EV-G04-04"
+      ],
+      "critical_runtime": false
+    },
+    {
+      "id": "G05",
+      "name": "Assess G05 Skills Lifecycle",
+      "status": "pass",
+      "summary": "All 333 canonical Skills pass frontmatter and static validation; the installed compatibility index is complete, Agent Skill policy passes for 11 adapters, and no duplicate frontmatter names or unassigned Skills are present.",
+      "evidence_ids": [
+        "EV-G05-05"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G06",
+      "name": "Assess G06 Routing",
+      "status": "pass",
+      "summary": "The sole active Skill route is PAISHU Source Route; routing controls for CEO, Cleaner, Governance Master, Content Design, and the 12 single-primary Executive Owners pass their positive and negative cases.",
+      "evidence_ids": [
+        "EV-G06-06"
+      ],
+      "critical_runtime": true
+    },
+    {
+      "id": "G07",
+      "name": "Assess G07 User Preferences",
+      "status": "manual_check",
+      "summary": "Core user-preference authority files are byte-identical between Portable and Live, but the fixed preference collector also imports Skill lifecycle, project-memory, and KG failures. A focused G07 collector is required before automatic pass.",
+      "evidence_ids": [
+        "EV-G07-07"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G08",
+      "name": "Assess G08 Global Memory",
+      "status": "manual_check",
+      "summary": "Durable memory differs between Canonical Portable and Live: 313 versus 269 files, three same-path aggregate conflicts, two Live target-only paths in restore preflight, and Portable-only rollout summaries. Union-first review is required before any mirror.",
+      "evidence_ids": [
+        "EV-G08-08"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G09",
+      "name": "Assess G09 Project Memory",
+      "status": "manual_check",
+      "summary": "Project memory evidence is not current: .ai_project.md, docs/CURRENT_OPERATING_STATE.md, docs/project-structure.md and related indexed sources have current byte hashes that differ from five recorded evidence rows.",
+      "evidence_ids": [
+        "EV-G09-09"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G10",
+      "name": "Assess G10 Evidence, KG, and Knowledge",
+      "status": "manual_check",
+      "summary": "Registered knowledge metadata is complete at 91/91 with 91 publish records, but live vector service and retrieval evidence are unavailable and five durable evidence source hashes are stale. Static metadata cannot prove collection health or source_uri retrieval.",
+      "evidence_ids": [
+        "EV-G10-10"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G11",
+      "name": "Assess G11 Plugins, MCP, Apps, and Tools",
+      "status": "manual_check",
+      "summary": "Plugin, MCP, App, and tool surfaces are statically discoverable, but credential-dependent login and remote connector/provider health were not exercised. Available, installed, authenticated, invocable, executable, and end-to-end states remain separated.",
+      "evidence_ids": [
+        "EV-G11-11"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G12",
+      "name": "Assess G12 Automation and Scripts",
+      "status": "manual_check",
+      "summary": "The fixed queue catalog and core validators pass, but tests.test_asset_pack_restore_contract cannot run independently because build_asset_pack.py imports current_package_contract only after another test mutates sys.path. The current v8 queue is invalid and v9 is partial, so neither is a reusable mutation lineage.",
+      "evidence_ids": [
+        "EV-G12-12"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G13",
+      "name": "Assess G13 Security and Privacy",
+      "status": "manual_check",
+      "summary": "No secret-content hit was detected, but 22 sensitive-name matches require classification and the privacy handler shares whole-runtime memory-drift failure signals. Independent content scan, filename review, and permission-boundary evidence are required.",
+      "evidence_ids": [
+        "EV-G13-13"
+      ],
+      "critical_runtime": true,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G14",
+      "name": "Assess G14 Install, Migration, and Recovery",
+      "status": "manual_check",
+      "summary": "Restore dry-run is not ready and fails closed because the memory surface has two target-only paths and three same-path conflicts. Skills, Agents, Agent Skills, and active prompt preflights otherwise pass.",
+      "evidence_ids": [
+        "EV-G14-14"
+      ],
+      "critical_runtime": false,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    },
+    {
+      "id": "G15",
+      "name": "Assess G15 Sync and Deliverability",
+      "status": "manual_check",
+      "summary": "The Current ZIP checksum and layout pass, but the package is stale: portable_to_package_zip changed MANIFEST.md and source_to_package_zip has five changed and seven missing governed files. Memory parity and restore readiness also block deliverability.",
+      "evidence_ids": [
+        "EV-G15-15"
+      ],
+      "critical_runtime": true,
+      "reason": "Current evidence requires manual follow-up; no remediation was applied."
+    }
+  ],
+  "maturity_dimensions": [
+    {
+      "id": "authority_resolved",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "discoverable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "loadable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "routable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "invocable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "executable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "verifiable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "reproducible",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "deliverable",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "id": "governed",
+      "status": "manual_check",
+      "summary": "Current Queue evidence was assessed without replay.",
+      "reason": "Manual evidence remains in the current audit.",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    }
+  ],
+  "authority_map": [
+    {
+      "layer": "project",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:project",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G03-03"
+      ]
+    },
+    {
+      "layer": "canonical_portable",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:canonical_portable",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G01-01"
+      ]
+    },
+    {
+      "layer": "live_runtime",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:live_runtime",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G13-13"
+      ]
+    },
+    {
+      "layer": "system",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:system",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G02-02"
+      ]
+    },
+    {
+      "layer": "plugin",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:plugin",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G11-11"
+      ]
+    },
+    {
+      "layer": "overlay",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:overlay",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G07-07"
+      ]
+    },
+    {
+      "layer": "package",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:package",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G15-15"
+      ]
+    },
+    {
+      "layer": "registry",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:registry",
+      "state": "current",
+      "evidence_ids": [
+        "EV-G06-06"
+      ]
+    },
+    {
+      "layer": "app",
+      "authority": "current queue-bound evidence",
+      "location": "queue:queue-40baf7a6fb7167cc59b9b7e8:app",
+      "state": "drift",
+      "evidence_ids": [
+        "EV-G11-11"
+      ]
+    }
+  ],
+  "coverage": {
+    "g01_g15": {
+      "completed": 15,
+      "total": 15,
+      "coverage_percent": 100
+    },
+    "static_inventory": {
+      "inventoried_assets": 9,
+      "statically_validated_assets": 9,
+      "total_assets": 9,
+      "coverage_percent": 100
+    },
+    "safe_runtime": {
+      "tested": 5,
+      "manual_check": 10,
+      "unavailable": 0,
+      "total": 15,
+      "coverage_percent": 100
+    }
+  }
+}

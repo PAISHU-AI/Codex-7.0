@@ -1,0 +1,1254 @@
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py
+@@ -9,7 +9,7 @@
+ import json
+ from pathlib import Path
+ import subprocess
+-from current_profile_v8 import read_bound, strict_json
++from current_profile_v8 import read_bound, strict_json, CurrentProfileV8
+ 
+ FIELD = 'postbuild_resume'
+ SCHEMA = 'paishu/postbuild-verify-resume-v1'
+@@ -52,8 +52,10 @@
+     SDK candidate engine SHA. production sampler is the existing SDK current_profile_memory_snapshot.
+     It returns hashes/names/modes/sizes; no bodies are retained or externalized.
+     """
+-    def __init__(self, runtime, context):
++    def __init__(self, runtime, context, *, readonly_inspection=False):
+         self.r = runtime
++        need(type(readonly_inspection) is bool, "readonly_mode")
++        self.readonly_inspection = readonly_inspection
+         self.c = copy.deepcopy(context)
+         self.metadata = runtime.current_profile_memory_snapshot
+         self.project = Path(context['project_root'])
+@@ -99,7 +101,9 @@
+         read_bound(self.project, c['authorization_relative_path'], c['authorization_sha256'], private=True)
+         start = r.parse_time(self.authorization['issued_at'], 'postbuild start')
+         end = r.parse_time(self.authorization['expires_at'], 'postbuild expiry')
+-        need(start <= r.parse_time(r.now(), 'postbuild now') < end, 'expired')
++        now = r.parse_time(r.now(), 'postbuild now')
++        need(start < end and start <= now, 'not_yet_valid')
++        need(self.readonly_inspection or now < end, 'expired')
+         need(r.engine_sha256() == c['engine_sha256'], 'engine_pin')
+         for relative, digest in c['source_code_hashes'].items():
+             read_bound(self.project, relative, digest)
+@@ -111,6 +115,15 @@
+             read_bound(live, relative, binding['sha256'])
+         for target, digest in c['current_post_hashes'].items():
+             read_bound(self.project, Path(target).relative_to(self.project).as_posix(), digest)
++
++    def require_execution(self):
++        need(not self.readonly_inspection, 'readonly_execution_refused')
++        self._pins()
++
++    def authorization_current(self):
++        now = self.r.parse_time(self.r.now(), 'postbuild now')
++        return (self.r.parse_time(self.authorization['issued_at'], 'postbuild start') <= now
++                < self.r.parse_time(self.authorization['expires_at'], 'postbuild expiry'))
+ 
+     def _base(self, queue):
+         need(queue['queue_id'] == self.c['queue_id']
+@@ -127,7 +140,16 @@
+             need(rec['definition']['stage'] == 'VERIFY' and rec['definition']['action_class'] == 'A1'
+                  and rec['definition']['handler'] == handler, 'task_kind')
+         self._pins()
+-        profile = self.r._v8_profile(queue)
++        if self.readonly_inspection:
++            binding = self.c['root_profile_context']
++            need(isinstance(binding, dict) and set(binding) == {'project_root','queue_id',
++                 'envelope_relative_path','envelope_sha256'} and binding['project_root'] == str(self.project)
++                 and binding['queue_id'] == queue['queue_id']
++                 and binding['envelope_sha256'] == self.c['root_profile_sha256'], 'inspection_profile_binding')
++            profile = CurrentProfileV8(self.r, self.project, binding['envelope_relative_path'],
++                                       binding['envelope_sha256'], readonly_inspection=True)
++        else:
++            profile = self.r._v8_profile(queue)
+         need(profile.sha256 == self.c['root_profile_sha256'], 'root_profile')
+         profile.policy()  # existing exact Source selection/code parity guard
+         return profile
+@@ -148,6 +170,7 @@
+ 
+     def rebind(self, queue, raw_queue_sha256):
+         """Pure candidate transformation; SDK transaction supplies exact raw hash."""
++        self.require_execution()
+         need(FIELD not in queue, 'already_rebound')
+         need(queue['revision'] == self.c['revision']
+              and raw_queue_sha256 == self.c['queue_pre_sha256'], 'revision_prestate')
+@@ -221,8 +244,32 @@
+                 need(e['handler'] == HANDLERS[i] and row.get('post_command_guard', 'matched') in {'matched', 'metadata_drift'}
+                      and row['status'] == ('SUCCEEDED' if e['exit_code'] == 0 and row.get('post_command_guard', 'matched') == 'matched' else 'FAILED'),
+                      'command_outcome')
+-                need(e['argv'] == self.r.handler_argv(self.view_for_validation(queue, i), row['task_id'], self.path), 'command_argv')
++                need(e['argv'] == self.validation_argv(self.view_for_validation(queue, i), row['task_id']), 'command_argv')
+         return queue
++
++    def validation_argv(self, view, task_id):
++        if not self.readonly_inspection:
++            return self.r.handler_argv(view, task_id, self.path)
++        # Inspect only: compare fixed recorded argv without installing a Root
++        # context or calling the executable SDK profile projection. Full pins,
++        # source policy and settlement validation precede this comparison.
++        need(task_id in TASKS[:-1], 'inspection_fixed_command')
++        handler = HANDLERS[TASKS.index(task_id)]
++        need(view['tasks'][task_id]['definition']['handler'] == handler, 'inspection_handler')
++        argv = self.r.HANDLER_BUILDERS[handler](self.project, view)
++        if task_id == TASKS[0]:
++            argv.extend(['--current-memory-profile-queue', str(self.path.absolute())])
++        if task_id == 'VERIFY-PACKAGE-FRESHNESS':
++            source = view['tasks'][SETTLEMENT]['result']['memory_settlement']['source_selection']
++            argv.extend(['--internal-current-selection', source['path'],
++                         '--internal-current-selection-sha256', source['sha256']])
++        return argv
++
++    def clear_inherited_fixed_results(self, view):
++        if self.c.get('source_upgrade_parent_sha256') is not None:
++            for task in TASKS:
++                view['tasks'][task].update(status='PENDING', result=None,
++                                          command_evidence=None, lease=None)
+ 
+     def view_for_validation(self, queue, count):
+         result = copy.deepcopy(queue)
+@@ -230,12 +277,14 @@
+         result['tasks'][SETTLEMENT]['result']['memory_settlement'] = copy.deepcopy(f['settlement'])
+         if self.c.get('new_build_evidence') is not None:
+             result['tasks'][BUILD]['result'] = copy.deepcopy(self.c['new_build_evidence']['result'])
++        self.clear_inherited_fixed_results(result)
+         for row in f['attempts'][:count]:
+             result['tasks'][row['task_id']].update(status=row['status'], result=row['result'],
+                 command_evidence=row['command_evidence'], attempts=row['attempt'], lease=None)
+         return result
+ 
+     def view(self, queue, active_task=None, *, check_metadata=True):
++        self.require_execution()
+         if FIELD not in queue:
+             return copy.deepcopy(queue)
+         self.validate(queue,check_metadata=check_metadata)
+@@ -244,6 +293,7 @@
+         result['tasks'][SETTLEMENT]['result']['memory_settlement'] = copy.deepcopy(f['settlement'])
+         if self.c.get('new_build_evidence') is not None:
+             result['tasks'][BUILD]['result'] = copy.deepcopy(self.c['new_build_evidence']['result'])
++        self.clear_inherited_fixed_results(result)
+         for row in f['attempts']:
+             result['tasks'][row['task_id']].update(status=row['status'], result=row['result'],
+                 command_evidence=row['command_evidence'], attempts=row['attempt'], lease=None)
+@@ -260,6 +310,7 @@
+         raw stdout/stderr are returned to the caller for exact private evidence.
+         The SDK's canonical handler and preflight are used without custom argv.
+         """
++        self.require_execution()
+         self.validate(queue)
+         f = queue[FIELD]
+         need(len(f['attempts']) < len(TASKS) and task_id == TASKS[len(f['attempts'])], 'task_order')
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
+@@ -6,7 +6,7 @@
+ """
+ import copy,hashlib,json,os,subprocess,secrets
+ from pathlib import Path
+-from postbuild_resume import FIELD,PostbuildResume,TASKS,sha,need
++from postbuild_resume import FIELD,PostbuildResume,TASKS,sha,need,delta
+ from current_profile_v8 import read_bound,strict_json
+ 
+ HISTORICAL_SCHEMA='root/r180-scoped-partial-delivery-acceptance-v1'
+@@ -15,9 +15,9 @@
+     return runtime.sha256_bytes(runtime.canonical_json(value))
+ 
+ class NativeBridge:
+-    def __init__(self,runtime,context):
++    def __init__(self,runtime,context,*,readonly_inspection=False):
+         self.r=runtime;self.c=copy.deepcopy(context)
+-        self.ctl=PostbuildResume(runtime,context)
++        self.ctl=PostbuildResume(runtime,context,readonly_inspection=readonly_inspection)
+         proof=strict_json(read_bound(self.ctl.project,context['historical_acceptance_relative_path'],context['historical_acceptance_sha256'],private=True))
+         need(proof['schema']==HISTORICAL_SCHEMA and proof['queue_sha256']==context['queue_pre_sha256']
+              and proof['queue_revision']==context['revision'] and proof['leases']==0
+@@ -65,6 +65,7 @@
+             need(canonical(self.r,q)==self.c['original_queue_canonical_sha256'],'initial_whole_queue_changed')
+             return q
+         base=self.base(q);f=q[FIELD]
++        self._source_upgrade_parent(q)
+         need(all(q[k] == f['native_frame']['original_header'][k] for k in ('state','current_stage','counts')), 'original_native_status_changed')
+         frame=f['native_frame'];need(set(frame)=={'original_header','original_event_count','original_canonical_sha256','original_failure_summary','original_failure_summary_present','active_attempt','epoch_history'},'native_frame_shape')
+         need(isinstance(frame['epoch_history'],list) and len(frame['epoch_history']) <= 2
+@@ -76,6 +77,7 @@
+         # semantics separately; neither historical FAILED record nor old pair is
+         # replaced with the upgraded profile's apparent success.
+         protected=copy.deepcopy(q);protected[FIELD].pop('native_frame')
++        protected[FIELD].pop('source_upgrade_parent',None)
+         self.ctl.validate(protected,check_metadata=check_metadata)
+         active=frame['active_attempt']
+         if active is not None:
+@@ -92,6 +94,7 @@
+         self.validate(q,check_metadata=check_metadata)
+         if FIELD not in q:return copy.deepcopy(q)
+         f=q[FIELD];frame=f['native_frame'];plain=copy.deepcopy(q);plain[FIELD].pop('native_frame')
++        plain[FIELD].pop('source_upgrade_parent',None)
+         task=frame['active_attempt']['task_id'] if active and frame['active_attempt'] else None
+         view=self.ctl.view(plain,task,check_metadata=check_metadata)
+         if task:
+@@ -118,6 +121,7 @@
+         return value
+ 
+     def install(self, *, consumer_active=False):
++        self.ctl.require_execution()
+         bridge=self
+         if consumer_active:
+             def deny_write(*args, **kwargs):
+@@ -157,12 +161,14 @@
+         return self
+ 
+     def publish(self,q,revision,pre_sha,*,check_metadata=True):
++        self.ctl.require_execution()
+         need(self.r.sha256_file(self.ctl.path)==pre_sha and q['revision']==revision,'atomic_revision_prestate')
+         self.validate(q,check_metadata=check_metadata);q['revision']+=1;q['updated_at']=self.r.now()
+         self.validate(q,check_metadata=check_metadata);self.r.atomic_write(self.ctl.path,q)
+         return q
+ 
+     def rebind(self,revision,pre_sha):
++        self.ctl.require_execution()
+         with self.r.locked(self.ctl.path):
+             q=self.r.read_json(self.ctl.path)
+             self.validate(q);need(q['revision']==revision and pre_sha==self.c['queue_pre_sha256'],'rebind_revision')
+@@ -321,6 +327,7 @@
+         This operation never retries an attempt or edits its old result. Root's
+         fresh context binds the current Queue SHA and every archived epoch.
+         """
++        self.ctl.require_execution()
+         with self.r.locked(self.ctl.path):
+             q=self.r.read_json(self.ctl.path)
+             need(FIELD in q and q['revision']==revision
+@@ -328,6 +335,7 @@
+                  and pre_sha==self.r.sha256_file(self.ctl.path)
+                  and pre_sha==self.c.get('renewal_queue_sha256'), 'renewal_prestate')
+             old=copy.deepcopy(q[FIELD]);frame=old['native_frame']
++            need('source_upgrade_parent' not in old, 'renewal_source_upgrade_parent_preserved')
+             need(frame['active_attempt'] is None and sha(old)==self.c.get('previous_epoch_sha256'), 'renewal_previous_epoch')
+             need(old['attempts'] and old['attempts'][-1]['status']=='FAILED', 'renewal_failed_epoch_required')
+             history=copy.deepcopy(frame['epoch_history'])
+@@ -351,7 +359,222 @@
+                 'complete previous failed epoch preserved; independent Root fresh pair')
+             return self.publish(candidate,revision,pre_sha)
+ 
++    def _source_upgrade_parent(self, q):
++        parent = q[FIELD].get('source_upgrade_parent')
++        if parent is None:
++            need(self.c.get('source_upgrade_parent_sha256') is None, 'source_upgrade_parent_required')
++            return
++        need(isinstance(parent, dict) and set(parent) == {'schema_version','epoch',
++             'previous_context_relative_path','previous_context_sha256','approval_relative_path','approval_sha256'}
++             and parent['schema_version'] == 'paishu/postbuild-source-upgrade-parent-v1'
++             and sha(parent) == self.c.get('source_upgrade_parent_sha256'), 'source_upgrade_parent_binding')
++        binding = self.c.get('source_upgrade_rebind')
++        need(isinstance(binding, dict) and set(binding) == {'previous_context_relative_path',
++             'previous_context_sha256','approval_relative_path','approval_sha256'}
++             and all(parent[key] == binding[key] for key in binding), 'source_upgrade_binding')
++        for key in ('previous_context_relative_path','approval_relative_path'):
++            need(binding[key].startswith('00_RUNTIME_GOVERNANCE/audits/')
++                 and '/root-observations/' in binding[key], 'source_upgrade_Root_path')
++        previous = strict_json(read_bound(self.ctl.project, binding['previous_context_relative_path'],
++                                         binding['previous_context_sha256'], private=True))
++        old = parent['epoch']
++        need(isinstance(old, dict) and set(old) == {'schema_version','context_sha256','authorization_sha256',
++             'original_tasks_sha256','original_events','original_failure','old_settlement_sha256',
++             'settlement','old_new_delta','actor_attribution','attempts','native_frame'},
++             'source_upgrade_single_parent')
++        need(old['context_sha256'] == sha(previous)
++             and old['authorization_sha256'] == previous['authorization_sha256'], 'source_upgrade_previous_context')
++        old_auth = strict_json(read_bound(self.ctl.project, previous['authorization_relative_path'],
++                                         previous['authorization_sha256'], private=True))
++        expected_auth = {'schema_version':'paishu/root-postbuild-verify-resume-v1','decision':'approved',
++             'scope':'postbuild-fixed-verify-only','context_sha256':sha({k:v for k,v in previous.items()
++                                                                    if k != 'authorization_sha256'}),
++             'host_memory_write_authorized':False,'source_current_write_authorized':False,
++             'public_distribution_authorized':False,'issued_at':old_auth.get('issued_at'),
++             'expires_at':old_auth.get('expires_at')}
++        need(old_auth == expected_auth, 'source_upgrade_historical_authority')
++        start=self.r.parse_time(old_auth['issued_at'],'historical issued')
++        end=self.r.parse_time(old_auth['expires_at'],'historical expires')
++        need(start < end and start <= self.r.parse_time(self.r.now(),'now'), 'source_upgrade_historical_period')
++        need(old['native_frame']['active_attempt'] is None and len(old['attempts']) == len(TASKS)
++             and all(row['task_id'] == task and row['status'] == 'SUCCEEDED'
++                     and row['binding_sha256'] == sha(old['settlement'])
++                     for row,task in zip(old['attempts'],TASKS)), 'source_upgrade_complete_unleased')
++        history = old['native_frame']['epoch_history']
++        need(isinstance(history,list) and len(history) <= 2
++             and sha(history) == previous.get('epoch_history_sha256',sha([]))
++             and history == q[FIELD]['native_frame']['epoch_history'], 'source_upgrade_failed_history_binding')
++        base = self.base(q)
++        need(old['original_tasks_sha256'] == sha(base['tasks'])
++             and old['original_failure'] == base['tasks'][TASKS[0]]
++             and old['original_events'] == base['events']
++             and old['native_frame']['original_canonical_sha256'] == canonical(self.r,base)
++             and old['actor_attribution'] == 'unknown', 'source_upgrade_historical_native_binding')
++        need(previous['project_root'] == self.c['project_root'] and previous['queue_id'] == self.c['queue_id']
++             and previous['queue_path'] == self.c['queue_path']
++             and previous['definition_sha256'] == self.c['definition_sha256']
++             and previous['original_queue_canonical_sha256'] == self.c['original_queue_canonical_sha256'],
++             'source_upgrade_identity')
++        for row in old['attempts']:
++            self.r.validate_result(row['result'],row['task_id'],base['tasks'][row['task_id']],base)
++            need(row['result']['outcome'] == 'SUCCEEDED', 'source_upgrade_old_result')
++        self.r.validate_profile_snapshot(old['settlement']['before'])
++        self.r.validate_profile_snapshot(old['settlement']['after'])
++        active_pair = q[FIELD]['settlement']
++        need(old['settlement']['before'] == old['settlement']['after']
++             and active_pair['before'] == active_pair['after'], 'source_upgrade_unstable_memory_pair')
++        need(old['settlement']['after']['portable_entries'] == active_pair['after']['portable_entries'],
++             'source_upgrade_canonical_memory_drift')
++        need(self.c['evidence_directory'] != previous['evidence_directory'],
++             'source_upgrade_new_evidence_directory_required')
++        need(self.current_upgrade is not None and self.c['source_epoch_changed'] is True
++             and self.c['source_code_hashes'] != previous['source_code_hashes']
++             and self.c['current_post_hashes'] != previous['current_post_hashes'], 'source_upgrade_new_source_build_required')
++        approval = strict_json(read_bound(self.ctl.project,binding['approval_relative_path'],
++                                         binding['approval_sha256'],private=True))
++        memory_binding = approval.get('memory_snapshot_rebind')
++        need(isinstance(memory_binding, dict), 'source_upgrade_memory_delta_approval_required')
++        pair_refs = memory_binding.get('fresh_pair_evidence')
++        need(isinstance(pair_refs, dict) and set(pair_refs) == {'before','after'},
++             'source_upgrade_fresh_pair_binding')
++        expected_refs = []
++        for side in ('before','after'):
++            ref = pair_refs[side]
++            need(isinstance(ref, dict) and set(ref) == {'relative_path','sha256'}
++                 and ref['relative_path'].startswith('00_RUNTIME_GOVERNANCE/audits/')
++                 and '/root-observations/' in ref['relative_path'], 'source_upgrade_fresh_pair_path')
++            raw = read_bound(self.ctl.project, ref['relative_path'], ref['sha256'], private=True)
++            recorded = self.r.validate_profile_snapshot(strict_json(raw))
++            need(recorded == active_pair[side], 'source_upgrade_fresh_pair_snapshot_drift')
++            expected_refs.append(side + ':' + ref['relative_path'] + '#sha256:' + ref['sha256'])
++        need(self.c['new_pair_evidence_refs'] == expected_refs
++             and active_pair['audit_evidence_refs'] == expected_refs, 'source_upgrade_fresh_pair_refs')
++        change = delta(old['settlement']['after'], active_pair['after'])
++        expected_memory = {'old_snapshot_sha256':sha(old['settlement']['after']),
++             'new_snapshot_sha256':sha(active_pair['after']),
++             'stable_pair_sha256':sha({'before':active_pair['before'],'after':active_pair['after']}),
++             'metadata_delta_sha256':sha(change),
++             'observed_metadata_changes':bool(change['portable_entries'] or change['live_entries']),
++             'actor_attribution':'unknown','portable_memory_unchanged':True,
++             'host_memory_write_authorized':False,'canonical_memory_write_authorized':False,
++             'fresh_pair_evidence':pair_refs}
++        need(memory_binding == expected_memory, 'source_upgrade_memory_delta_approval')
++        expected = {'schema_version':'paishu/root-postbuild-source-upgrade-rebind-v2','decision':'approved',
++             'scope':'one-source-upgrade-new-fixed-six','queue_id':self.c['queue_id'],
++             'issued_at':approval.get('issued_at'),'expires_at':approval.get('expires_at'),
++             'queue_sha256':approval.get('queue_sha256'),'queue_revision':approval.get('queue_revision'),
++             'previous_epoch_sha256':sha(old),'previous_context_sha256':binding['previous_context_sha256'],
++             'successful_attempts_sha256':sha(old['attempts']),'failed_history_sha256':sha(history),
++             'new_source_code_hashes':self.c['source_code_hashes'],'new_live_code_hashes':self.c['live_code_hashes'],
++             'new_engine_sha256':self.c['engine_sha256'],'new_root_profile_sha256':self.c['root_profile_sha256'],
++             'new_caller_environment_sha256':sha(self.c.get('caller_environment_bindings',{})),
++             'memory_snapshot_rebind':expected_memory,'new_evidence_directory':self.c['evidence_directory'],
++             'new_current_post_hashes':self.c['current_post_hashes'],
++             'new_current_acceptance_sha256':self.c['new_current_acceptance_sha256'],
++             'historical_success_only':True,'new_fixed_six_success_inherited':False,
++             'host_memory_write_authorized':False,'source_current_write_authorized':False,
++             'public_distribution_authorized':False}
++        need(approval == expected and type(approval['queue_revision']) is int
++             and approval['queue_revision'] >= 0, 'source_upgrade_independent_approval')
++        self.r._sha_or_none(approval['queue_sha256'],'source upgrade Queue SHA')
++        issued=self.r.parse_time(approval['issued_at'],'source upgrade issued')
++        expires=self.r.parse_time(approval['expires_at'],'source upgrade expires')
++        need(issued < expires and issued <= self.r.parse_time(self.r.now(),'now'), 'source_upgrade_proof_period')
++        return approval
++
++    def source_upgrade_rebind(self, revision, pre_sha):
++        """Seal one successful parent; run all fixed checks under new Source."""
++        self.ctl.require_execution()
++        need(not {'caller_dependency_repair','release_source_applicability_repair',
++                  'previous_epoch_sha256','renewal_revision','renewal_queue_sha256'} & set(self.c),
++             'source_upgrade_active_historical_repair_refused')
++        need(self.current_upgrade is not None, 'source_upgrade_new_build_acceptance_required')
++        self.fixed_environment()
++        binding = self.c.get('source_upgrade_rebind')
++        need(isinstance(binding,dict) and set(binding) == {'previous_context_relative_path',
++             'previous_context_sha256','approval_relative_path','approval_sha256'}, 'source_upgrade_binding')
++        with self.r.locked(self.ctl.path):
++            q = self.r.read_json(self.ctl.path)
++            need(q['revision'] == revision and pre_sha == self.r.sha256_file(self.ctl.path),
++                 'source_upgrade_prestate')
++            need(FIELD in q and 'source_upgrade_parent' not in q[FIELD], 'source_upgrade_single_parent')
++            old = copy.deepcopy(q[FIELD])
++            need(old['native_frame']['active_attempt'] is None
++                 and all(t.get('lease') is None for t in q['tasks'].values()), 'source_upgrade_lease')
++            parent = {'schema_version':'paishu/postbuild-source-upgrade-parent-v1','epoch':old,**binding}
++            base = self.base(q)
++            transformed = self.ctl.rebind(base,self.c['queue_pre_sha256'])
++            new = transformed[FIELD]
++            new['native_frame'] = copy.deepcopy(old['native_frame'])
++            new['source_upgrade_parent'] = parent
++            candidate = copy.deepcopy(q);candidate[FIELD] = new
++            approval = self._source_upgrade_parent(candidate)
++            need(approval['queue_sha256'] == pre_sha and approval['queue_revision'] == revision,
++                 'source_upgrade_approval_prestate')
++            need(self.r.parse_time(self.r.now(),'now') < self.r.parse_time(approval['expires_at'],'source upgrade expires'),
++                 'source_upgrade_expired_approval')
++            self.validate(candidate)
++            need(new['attempts'] == [], 'source_upgrade_no_success_inheritance')
++            self.r.append_event(candidate,'POSTBUILD_SOURCE_UPGRADE_PARENT_SEALED',None,
++                                'historical success preserved; new Source requires all fixed checks')
++            return self.publish(candidate,revision,pre_sha)
++
++    def success_rebind(self, revision, pre_sha):
++        """Renew exact Root authority without repeating completed commands.
++
++        Source, Live, Current, metadata and profile pins remain identical. This
++        cannot carry old success forward across a changed execution environment.
++        """
++        self.ctl.require_execution()
++        binding = self.c.get('successful_epoch_rebind')
++        need(isinstance(binding, dict) and set(binding) == {'approval_relative_path',
++             'approval_sha256','previous_context_relative_path','previous_context_sha256'},
++             'success_rebind_binding')
++        for key in ('approval_relative_path','previous_context_relative_path'):
++            need(binding[key].startswith('00_RUNTIME_GOVERNANCE/audits/')
++                 and '/root-observations/' in binding[key], 'success_rebind_Root_path')
++        previous = strict_json(read_bound(self.ctl.project, binding['previous_context_relative_path'],
++                                         binding['previous_context_sha256'], private=True))
++        approval = strict_json(read_bound(self.ctl.project, binding['approval_relative_path'],
++                                         binding['approval_sha256'], private=True))
++        with self.r.locked(self.ctl.path):
++            q = self.r.read_json(self.ctl.path)
++            need(q['revision'] == revision and pre_sha == self.r.sha256_file(self.ctl.path)
++                 and approval.get('queue_revision') == revision and approval.get('queue_sha256') == pre_sha,
++                 'success_rebind_prestate')
++            need(FIELD in q, 'success_rebind_extension_required')
++            old = q[FIELD]
++            need(old['native_frame']['active_attempt'] is None and len(old['attempts']) == len(TASKS)
++                 and all(row['task_id'] == task and row['status'] == 'SUCCEEDED'
++                         for row, task in zip(old['attempts'], TASKS)), 'success_rebind_complete_unleased')
++            need(old['context_sha256'] == sha(previous)
++                 and old['authorization_sha256'] == previous['authorization_sha256'],
++                 'success_rebind_previous_context')
++            ignored = {'authorization_relative_path','authorization_sha256','successful_epoch_rebind'}
++            need({k:v for k,v in previous.items() if k not in ignored}
++                 == {k:v for k,v in self.c.items() if k not in ignored}
++                 and self.c['authorization_sha256'] != previous['authorization_sha256'],
++                 'success_rebind_context_delta')
++            expected = {'schema_version':'paishu/root-postbuild-success-rebind-v1',
++                'decision':'approved','scope':'completed-fixed-six-authorization-only',
++                'queue_id':self.c['queue_id'],'queue_sha256':pre_sha,'queue_revision':revision,
++                'previous_epoch_sha256':sha(old),
++                'previous_context_sha256':binding['previous_context_sha256'],
++                'successful_attempts_sha256':sha(old['attempts']),
++                'historical_success_preserved':True,'host_memory_write_authorized':False,
++                'source_current_write_authorized':False,'public_distribution_authorized':False}
++            need(approval == expected, 'success_rebind_independent_approval')
++            historical = NativeBridge(self.r, previous, readonly_inspection=True)
++            historical.validate(q, check_metadata=True)
++            candidate = copy.deepcopy(q)
++            candidate[FIELD]['context_sha256'] = sha(self.c)
++            candidate[FIELD]['authorization_sha256'] = self.c['authorization_sha256']
++            self.r.append_event(candidate, 'POSTBUILD_SUCCESS_AUTHORITY_REBOUND', None,
++                                'completed fixed attempts and failed epoch history preserved')
++            return self.publish(candidate, revision, pre_sha)
++
+     def start(self,task,revision,pre_sha):
++        self.ctl.require_execution()
+         with self.r.locked(self.ctl.path):
+             q=self.load(self.ctl.path);f=q[FIELD];frame=f['native_frame'];need(frame['active_attempt'] is None,'active_attempt_exists')
+             i=len(f['attempts']);need(i<len(TASKS) and task==TASKS[i],'fixed_task_order')
+@@ -365,6 +588,7 @@
+             return self.publish(q,revision,pre_sha)
+ 
+     def _finish(self,task,revision,pre_sha,stdout,stderr,exit_code,producer,token,final_result=None):
++        self.ctl.require_execution()
+         with self.r.locked(self.ctl.path):
+             q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+             f=q[FIELD];active=f['native_frame']['active_attempt']
+@@ -401,13 +625,17 @@
+ 
+     def inspect(self):
+         q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
++        if FIELD not in q:self.ctl._base(q)
+         matched = q[FIELD]['settlement']['after'] == self.ctl.snapshot(q) if FIELD in q else None
+-        return {'revision':q['revision'],'historical_state':q['state'],
++        current = self.ctl.authorization_current()
++        return {'revision':q['revision'],'historical_state':q['state'],'authorization_current':current,
+                 'metadata_matches_epoch':matched,'active_attempt':q.get(FIELD,{}).get('native_frame',{}).get('active_attempt'),
+-                'next_action':'continue-fixed-attempt' if matched else 'Root-exact-new-epoch-required',
++                'next_action':('Root-exact-new-authorization-required' if not current else
++                               ('continue-fixed-attempt' if matched else 'Root-exact-new-epoch-required')),
+                 'mutation_authority':False}
+ 
+     def aggregate(self,q):
++        self.ctl.require_execution()
+         view=self.effective(q)
+         ids=('VERIFY-REGISTRY-DISCOVERY','VERIFY-BUILD-CURRENT-PACKAGE','VERIFY-RUNTIME-PARITY','VERIFY-RESTORE','VERIFY-PACKAGE-FRESHNESS','VERIFY-CHECKSUM','VERIFY-RELEASE')
+         statuses={t:view['tasks'].get(t,{}).get('status') for t in ids}
+@@ -418,6 +646,7 @@
+ 
+ 
+     def execute(self,task,revision,pre_sha,child_environment=None):
++        self.ctl.require_execution()
+         # Validate independent child authority before publishing an active lease.
+         need(isinstance(child_environment, dict), 'child_context_required')
+         context_path = child_environment.get('PAISHU_POSTBUILD_ROOT_CONTEXT')
+@@ -433,6 +662,8 @@
+              and strict_json(raw) == self.c, 'child_context_binding')
+         fixed_environment=self.fixed_environment()
+         started=self.start(task,revision,pre_sha)
++        started_sha=self.r.sha256_bytes(self.r.canonical_json(started))
++        need(self.r.sha256_file(self.ctl.path)==started_sha,'started_queue_prestate')
+         active=started[FIELD]['native_frame']['active_attempt']
+         view=self.effective(started,active=True)
+         if task==TASKS[-1]:
+@@ -472,5 +703,4 @@
+         receipt=self.ctl.evidence/(label+'.COMMAND.json')
+         with receipt.open('x') as stream:json.dump(producer,stream,sort_keys=True)
+         receipt.chmod(0o600)
+-        current_sha=self.r.sha256_file(self.ctl.path)
+-        return self._finish(task,started['revision'],current_sha,out,err,code,producer,active['token'],result)
++        return self._finish(task,started['revision'],started_sha,out,err,code,producer,active['token'],result)
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
+@@ -9,7 +9,7 @@
+ HASH_ENV='PAISHU_POSTBUILD_ROOT_CONTEXT_SHA256'
+ CONSUMER_ENV='PAISHU_POSTBUILD_CONSUMER_VIEW'
+ 
+-def configure_from_file(runtime,path,expected_sha256,*,consumer_active=False):
++def configure_from_file(runtime,path,expected_sha256,*,consumer_active=False,readonly_inspection=False):
+     p=Path(path)
+     need(p.is_absolute() and p.resolve()==p and not p.is_symlink() and p.is_file(),'context_path')
+     need(p.stat().st_mode & 0o777 == 0o600,'context_private')
+@@ -21,6 +21,9 @@
+     need(isinstance(binding,dict) and set(binding)=={'project_root','queue_id','envelope_relative_path','envelope_sha256'}, 'root_v8_context_shape')
+     need(binding['project_root']==c['project_root'] and binding['queue_id']==c['queue_id']
+          and binding['envelope_sha256']==c['root_profile_sha256'], 'root_v8_context_binding')
++    need(not (consumer_active and readonly_inspection),'inspection_consumer_refused')
++    if readonly_inspection:
++        return NativeBridge(runtime,c,readonly_inspection=True)
+     runtime.V8_ROOT_PROFILE_CONTEXT=dict(binding)
+     return NativeBridge(runtime,c).install(consumer_active=consumer_active)
+ 
+@@ -45,7 +48,7 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument('operation',choices=['rebind','renew','attempt','inspect'])
++    parser.add_argument('operation',choices=['rebind','renew','success-rebind','source-upgrade-rebind','attempt','inspect'])
+     parser.add_argument('--root-context',required=True)
+     parser.add_argument('--root-context-sha256',required=True)
+     parser.add_argument('--expected-revision',type=int,required=True)
+@@ -55,14 +58,20 @@
+     # Clear bootstrap inheritance before import: CLI independently binds context.
+     os.environ.pop(CONTEXT_ENV,None);os.environ.pop(HASH_ENV,None);os.environ.pop(CONSUMER_ENV,None)
+     import task_queue as runtime
+-    bridge=configure_from_file(runtime,args.root_context,args.root_context_sha256)
++    bridge=configure_from_file(runtime,args.root_context,args.root_context_sha256,readonly_inspection=args.operation=='inspect')
+     need(runtime.sha256_file(bridge.ctl.path)==args.expected_queue_sha256,'cli_queue_prestate')
+     q=runtime.read_json(bridge.ctl.path);need(q['revision']==args.expected_revision,'cli_revision')
+-    if args.operation not in {'inspect','renew'}:bridge.validate(q)
++    if args.operation not in {'inspect','renew','success-rebind','source-upgrade-rebind'}:bridge.validate(q)
+     if args.operation=='rebind':
+         need(args.task_id is None,'rebind_no_arbitrary_task');q=bridge.rebind(args.expected_revision,args.expected_queue_sha256)
+     elif args.operation=='renew':
+         need(args.task_id is None,'renew_no_arbitrary_task');q=bridge.renew(args.expected_revision,args.expected_queue_sha256)
++    elif args.operation=='success-rebind':
++        need(args.task_id is None,'success_rebind_no_arbitrary_task')
++        q=bridge.success_rebind(args.expected_revision,args.expected_queue_sha256)
++    elif args.operation=='source-upgrade-rebind':
++        need(args.task_id is None,'source_upgrade_no_arbitrary_task')
++        q=bridge.source_upgrade_rebind(args.expected_revision,args.expected_queue_sha256)
+     elif args.operation=='attempt':
+         need(args.task_id in bridge.c['tasks'],'cli_fixed_task')
+         env=dict(os.environ);env[CONTEXT_ENV]=args.root_context;env[HASH_ENV]=args.root_context_sha256
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py
+@@ -79,10 +79,12 @@
+ 
+ 
+ class CurrentProfileV8:
+-    def __init__(self, runtime, project, envelope_relative_path, trusted_envelope_sha256):
++    def __init__(self, runtime, project, envelope_relative_path, trusted_envelope_sha256, *, readonly_inspection=False):
+         # This digest must come from Root's approved exact task context; never
+         # copy it from value[source_selection] or an old Queue approval.
+         self.runtime = runtime
++        need(type(readonly_inspection) is bool, "readonly mode invalid")
++        self.readonly_inspection = readonly_inspection
+         self.project = Path(project)
+         need(self.project.is_absolute() and self.project.resolve() == self.project, "project path invalid")
+         self.relative = envelope_relative_path
+@@ -98,16 +100,25 @@
+                  ("policy_sha256", "selected_inventory_sha256", "approval_evidence_sha256")), "Root envelope digest invalid")
+         start = runtime.parse_time(e["issued_at"], "envelope issued_at")
+         end = runtime.parse_time(e["expires_at"], "envelope expires_at")
+-        need(start <= runtime.parse_time(runtime.now(), "now") < end, "Root envelope expired/not yet valid")
++        self._time(start, end)
+         need(isinstance(e["implementation_hashes"], dict)
+              and set(e["implementation_hashes"]) == set(IMPLEMENTATIONS), "implementation binding set invalid")
++        self.recheck()
++
++    def _time(self, start, end):
++        now = self.runtime.parse_time(self.runtime.now(), "now")
++        need(start < end and start <= now, "Root envelope not yet valid/invalid period")
++        need(self.readonly_inspection or now < end, "Root envelope expired/not yet valid")
++
++    def _execution_authority(self):
++        need(not self.readonly_inspection, "readonly profile execution refused")
+         self.recheck()
+ 
+     def recheck(self):
+         read_bound(self.project, self.relative, self.sha256, private=True)
+         start = self.runtime.parse_time(self.envelope["issued_at"], "envelope issued_at")
+         end = self.runtime.parse_time(self.envelope["expires_at"], "envelope expires_at")
+-        need(start <= self.runtime.parse_time(self.runtime.now(), "now") < end, "Root envelope expired/not yet valid")
++        self._time(start, end)
+         for relative, sha256 in self.envelope["implementation_hashes"].items():
+             read_bound(self.project, relative, sha256)
+         read_bound(self.project, self.envelope["policy_relative_path"], self.envelope["policy_sha256"])
+@@ -180,6 +191,7 @@
+                     sys.modules[name] = saved[name]
+ 
+     def live_binding(self, queue, value):
++        self._execution_authority()
+         self.validate_settlement(value, "SUCCEEDED")
+         need(queue["project_root"] == str(self.project), "v8 project drift")
+         need(set(value["current_pre_hashes"]) == set(self.runtime._current_exact_six(queue)), "v8 exact-six targets drift")
+@@ -197,6 +209,7 @@
+         return policy
+ 
+     def prestate(self, queue, value, fresh_approved_prehashes):
++        self._execution_authority()
+         self.validate_settlement(value, "SUCCEEDED")
+         targets = self.runtime._current_exact_six(queue)
+         need(isinstance(fresh_approved_prehashes, dict) and set(fresh_approved_prehashes) == set(targets)
+@@ -207,11 +220,13 @@
+         return dict(fresh_approved_prehashes)
+ 
+     def build_arguments(self, value):
++        self._execution_authority()
+         self.validate_settlement(value, "SUCCEEDED")
+         b = value["source_selection"]
+         return ["--source-selection", b["path"], "--source-selection-sha256", b["sha256"], "--source-selection-v3"]
+ 
+     def zip_validation(self, queue, value):
++        self._execution_authority()
+         policy = self.live_binding(queue, value)
+         from audit_asset_pack_freshness import source_contract_inventory
+         from current_package_contract import validate_current_archive, scrub_package_brand_bytes
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py
+@@ -9,7 +9,7 @@
+ def _v8_profile(queue=None):
+     import sys
+     profile_module = Path(__file__).with_name("current_profile_v8.py")
+-    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "40fb7b3831effb6f6a4f0e34791e4b4e8b8cb939f52d2f3292fe84c566dd08a7":
++    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "78281929928d921df0e4487133e29d65502e889433277d25ee0b8753e18a4b00":
+         raise QueueError("V8 profile module hash drift")
+     from current_profile_v8 import CurrentProfileV8
+     binding = V8_ROOT_PROFILE_CONTEXT
+@@ -80,7 +80,7 @@
+ def _v8_scope_module():
+     import importlib.util
+     profile_module = Path(__file__).with_name("current_profile_v8.py")
+-    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "40fb7b3831effb6f6a4f0e34791e4b4e8b8cb939f52d2f3292fe84c566dd08a7":
++    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "78281929928d921df0e4487133e29d65502e889433277d25ee0b8753e18a4b00":
+         raise QueueError("V8 profile module hash drift before scope import")
+     module_path = Path(__file__).with_name("scope_engine_handover.py")
+     # Filled from exact staged bytes by the candidate freezer.
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -14,7 +14,7 @@
+ # Contract marker: enqueue-findings
+ # Contract marker: expected-revision
+ _PARTS_ROOT = _PartsPath(__file__).with_name("task_queue_parts")
+-_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '855e779bad515d82b48e8550c49c881917df607ac4c625bbedae9d90dd4aae14', 'part_09.py': 'e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130', 'part_10.py': 'df5bd14cedc45e518b1fa2f03e15cd5de848c6001396cb29b6c0f7e13835ed08', 'part_11.py': '3b8fb53e6da6ff643b4ce401fbfff2c207ac8a09a4d973332f1b4735d057f798', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
++_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '855e779bad515d82b48e8550c49c881917df607ac4c625bbedae9d90dd4aae14', 'part_09.py': 'e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130', 'part_10.py': 'df5bd14cedc45e518b1fa2f03e15cd5de848c6001396cb29b6c0f7e13835ed08', 'part_11.py': '3b8fb53e6da6ff643b4ce401fbfff2c207ac8a09a4d973332f1b4735d057f798', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '7c8ef81368459ba20f49a25d0b3289c1d535680821d6d0b8d69eec5bd4b25a6d'}
+ for _part_name, _expected_sha256 in _PART_SHA256.items():
+     _part_path = _PARTS_ROOT / _part_name
+     if not _part_path.is_file() or _part_path.is_symlink():
+@@ -32,7 +32,7 @@
+             exec(_part_code, globals(), globals())
+         finally:
+             globals()['__name__'] = _postbuild_original_name
+-        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '6ef87aa866014b1311b0fc2168a01517ecc0574e631847edd150883d4fed3cb9', 'postbuild_resume_bridge.py': '2b7d835152b957aaee1eca6375560bc88884272a0297ed86e988b0795ba2b9ab', 'postbuild_resume_cli.py': 'e4780ba73a41074112bcbee55816395d844d1de5bb228fd4b05e2591b1e62e79'}
++        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '7707161c62344cb10006e611c70b142ab832995a13bcd32e5e962767926b8cf5', 'postbuild_resume_bridge.py': '463fc446cf8328a21be58c9e8027d1dbc2372120df3e93eab397158897d692bd', 'postbuild_resume_cli.py': '6ff6f7aa112381ddeebdde8d4eb5df4d8241b8780624b373d9d5c0a5f4a7b407'}
+         import sys as _postbuild_sys
+         for _postbuild_module_name, _postbuild_expected in _POSTBUILD_MODULE_SHA256.items():
+             _postbuild_path = _PartsPath(__file__).with_name(_postbuild_module_name)
+--- tests/test_postbuild_resume_expiry_success.py
++++ tests/test_postbuild_resume_expiry_success.py
+@@ -0,0 +1,582 @@
++"""Synthetic metadata transports; actual pinned SDK and transaction paths."""
++import copy, hashlib, json, sys, unittest
++from pathlib import Path
++from unittest.mock import patch
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import test_postbuild_resume_native as n
++import postbuild_resume as pb
++import postbuild_resume_cli as cli
++from postbuild_resume_bridge import NativeBridge
++from current_profile_v8 import CurrentProfileV8, ENVELOPE_SCHEMA, IMPLEMENTATIONS
++r = n.r
++
++class ExpirySuccessTests(n.NativeTests):
++    def setUp(self):
++        # Bind synthetic producer and isolated consumer to the same real Python
++        # executable path. Production argv comparison remains byte-exact.
++        self.original_executable = sys.executable
++        sys.executable = str(Path(sys.executable).resolve())
++        super().setUp()
++
++    def tearDown(self):
++        try:super().tearDown()
++        finally:sys.executable = self.original_executable
++
++    def complete(self):
++        q = self.bind()
++        for task in pb.TASKS:q = self.run_task(q, task)
++        return q
++
++    def expire(self):
++        auth = json.loads(self.auth.read_bytes())
++        auth['expires_at'] = '2026-01-02T00:00:00+00:00'
++        self.auth.write_bytes(pb.packed(auth)); self.auth.chmod(0o600)
++        self.context['authorization_sha256'] = hashlib.sha256(self.auth.read_bytes()).hexdigest()
++        self.context_path.write_bytes(pb.packed(self.context))
++
++    def inspection(self):
++        # Only the profile's synthetic source/metadata transport is replaced.
++        # The readonly bridge, pins, time and all persistence guards are real.
++        with patch('postbuild_resume.CurrentProfileV8', return_value=self.profile):
++            bridge = NativeBridge(r, self.context, readonly_inspection=True)
++            return bridge, bridge.inspect()
++
++    def test_expired_inspect_has_no_hooks_and_refuses_all_writes(self):
++        self.expire(); hooks = {key:getattr(r,key) for key in self.original_hooks}
++        before = self.qpath.read_bytes()
++        bridge, report = self.inspection()
++        self.assertFalse(report['authorization_current']);self.assertFalse(report['mutation_authority'])
++        self.assertEqual(report['next_action'], 'Root-exact-new-authorization-required')
++        for key, value in hooks.items():self.assertIs(getattr(r,key),value)
++        calls = [lambda:bridge.install(),lambda:bridge.publish(self.q,180,r.sha256_file(self.qpath)),
++                 lambda:bridge.start(pb.TASKS[0],180,r.sha256_file(self.qpath)),
++                 lambda:bridge.execute(pb.TASKS[0],180,r.sha256_file(self.qpath),self.env),
++                 lambda:bridge.renew(180,r.sha256_file(self.qpath)),
++                 lambda:bridge.success_rebind(180,r.sha256_file(self.qpath)),
++                 lambda:bridge._finish(pb.TASKS[0],180,'x',b'',b'',0,{},'x'),
++                 lambda:bridge.ctl.rebind(self.q,'x'), lambda:bridge.ctl.attempt(self.q,pb.TASKS[0])]
++        for call in calls:
++            with self.assertRaisesRegex(ValueError,'readonly'):call()
++        self.assertEqual(before,self.qpath.read_bytes())
++        with self.assertRaisesRegex(ValueError,'expired'):NativeBridge(r,self.context)
++
++    def test_expired_inspect_source_current_auth_context_history_drift_refused(self):
++        q=self.bind();self.expire()
++        # Expire the already bound context in a pinned, non-production fixture.
++        q[pb.FIELD]['context_sha256']=pb.sha(self.context)
++        q[pb.FIELD]['authorization_sha256']=self.context['authorization_sha256']
++        self.qpath.write_bytes(r.canonical_json(q));before=self.qpath.read_bytes()
++        for target in [self.code,self.livecode,Path(next(iter(self.currents))),self.auth]:
++            raw=target.read_bytes();target.write_bytes(raw+b'drift')
++            with self.assertRaises(Exception):self.inspection()
++            target.write_bytes(raw)
++        bad=copy.deepcopy(q);bad[pb.FIELD]['native_frame']['epoch_history']=[{'forged':True}]
++        self.qpath.write_bytes(r.canonical_json(bad))
++        with self.assertRaisesRegex(ValueError,'epoch_history'):self.inspection()
++        self.qpath.write_bytes(before)
++        badsha='f'*64
++        with self.assertRaisesRegex(ValueError,'independent_context_sha'):
++            cli.configure_from_file(r,self.context_path,badsha,readonly_inspection=True)
++        self.assertEqual(self.qpath.read_bytes(),before)
++
++    def prepare_success(self):
++        q=self.complete();old=copy.deepcopy(q[pb.FIELD]);prior=self.auth.with_name('previous-success-context.json')
++        prior.write_bytes(pb.packed(self.context));prior.chmod(0o600)
++        proof=self.auth.with_name('success-proof.json')
++        self.success_proof={'schema_version':'paishu/root-postbuild-success-rebind-v1','decision':'approved',
++            'scope':'completed-fixed-six-authorization-only','queue_id':self.context['queue_id'],
++            'queue_sha256':r.sha256_file(self.qpath),'queue_revision':q['revision'],
++            'previous_epoch_sha256':pb.sha(old),'previous_context_sha256':hashlib.sha256(prior.read_bytes()).hexdigest(),
++            'successful_attempts_sha256':pb.sha(old['attempts']),
++            'historical_success_preserved':True,'host_memory_write_authorized':False,
++            'source_current_write_authorized':False,'public_distribution_authorized':False}
++        self.context['successful_epoch_rebind']={'approval_relative_path':str(proof.relative_to(self.root)),
++            'approval_sha256':'pending','previous_context_relative_path':str(prior.relative_to(self.root)),
++            'previous_context_sha256':self.success_proof['previous_context_sha256']}
++        self.proof_path=proof;self.freeze_success();return q,old
++
++    def freeze_success(self):
++        self.proof_path.write_bytes(pb.packed(self.success_proof));self.proof_path.chmod(0o600)
++        self.context['successful_epoch_rebind']['approval_sha256']=hashlib.sha256(self.proof_path.read_bytes()).hexdigest()
++        self.auth=self.auth.with_name('fresh-success-auth.json')
++        self.context['authorization_relative_path']=str(self.auth.relative_to(self.root))
++        self.reauthorize();self.bridge=NativeBridge(r,self.context)
++
++    def test_expired_completed_inspect_never_uses_global_profile_or_installs_hooks(self):
++        q=self.complete();self.expire()
++        q[pb.FIELD]['context_sha256']=pb.sha(self.context)
++        q[pb.FIELD]['authorization_sha256']=self.context['authorization_sha256']
++        self.qpath.write_bytes(r.canonical_json(q));before=self.qpath.read_bytes()
++        globals_before={key:getattr(r,key,None) for key in ('V8_ROOT_PROFILE_CONTEXT','POSTBUILD_NATIVE_BRIDGE')}
++        hooks={key:getattr(r,key) for key in self.original_hooks}
++        with patch.object(r,'_v8_profile',side_effect=AssertionError('global executable profile must not run')):
++            bridge,report=self.inspection()
++        self.assertFalse(report['authorization_current']);self.assertTrue(report['metadata_matches_epoch'])
++        for key,value in globals_before.items():self.assertIs(getattr(r,key,None),value)
++        for key,value in hooks.items():self.assertIs(getattr(r,key),value)
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_success_rebind_preserves_attempts_history_native_and_replay_refused(self):
++        q,old=self.prepare_success();native=copy.deepcopy(q['tasks']);events=copy.deepcopy(q['events'])
++        with patch('postbuild_resume.CurrentProfileV8', return_value=self.profile), patch('postbuild_resume_bridge.subprocess.run',side_effect=AssertionError('must not rerun')):
++            rebound=self.bridge.success_rebind(q['revision'],r.sha256_file(self.qpath))
++        expected=copy.deepcopy(old);expected['context_sha256']=pb.sha(self.context)
++        expected['authorization_sha256']=self.context['authorization_sha256']
++        self.assertEqual(rebound[pb.FIELD],expected);self.assertEqual(rebound['tasks'],native)
++        self.assertEqual(rebound['events'][:len(events)],events)
++        self.assertEqual(rebound[pb.FIELD]['native_frame']['epoch_history'],old['native_frame']['epoch_history'])
++        self.assertEqual(self.bridge.aggregate(rebound)['view_next_stage'],'CLOSEOUT')
++        self.assertFalse(self.bridge.aggregate(rebound)['raw_memory_parity'])
++        with self.assertRaisesRegex(ValueError,'success_rebind_prestate'):
++            self.bridge.success_rebind(rebound['revision'],r.sha256_file(self.qpath))
++        with self.assertRaisesRegex(ValueError,'fixed_task_order'):
++            self.bridge.start(pb.TASKS[0],rebound['revision'],r.sha256_file(self.qpath))
++
++    def test_success_rebind_wrong_proof_extra_authority_source_and_queue_rejected(self):
++        q,old=self.prepare_success();before=self.qpath.read_bytes()
++        for key,value in [('queue_sha256','f'*64),('source_current_write_authorized',True),('arbitrary_task','X')]:
++            original=copy.deepcopy(self.success_proof);self.success_proof[key]=value;self.freeze_success()
++            with self.assertRaisesRegex(ValueError,'independent_approval|prestate'):
++                self.bridge.success_rebind(q['revision'],r.sha256_file(self.qpath))
++            self.assertEqual(before,self.qpath.read_bytes());self.success_proof=original
++        self.freeze_success();raw=self.code.read_bytes();self.code.write_bytes(raw+b'drift')
++        with self.assertRaisesRegex(ValueError,'hash drift'):self.bridge.success_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.code.write_bytes(raw)
++        with self.assertRaisesRegex(ValueError,'prestate'):self.bridge.success_rebind(q['revision']+1,r.sha256_file(self.qpath))
++        self.context['tasks'].append('ARBITRARY')
++        with self.assertRaisesRegex(ValueError,'task_family'):self.freeze_success()
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_success_rebind_lease_incomplete_and_context_expansion_rejected(self):
++        q,old=self.prepare_success();before=self.qpath.read_bytes()
++        bad=copy.deepcopy(q);bad[pb.FIELD]['native_frame']['active_attempt']={'forged':True}
++        # Pin the changed queue/epoch to ensure the lease guard owns rejection.
++        self.success_proof.update(queue_sha256=hashlib.sha256(r.canonical_json(bad)).hexdigest(),previous_epoch_sha256=pb.sha(bad[pb.FIELD]))
++        self.qpath.write_bytes(r.canonical_json(bad));self.freeze_success()
++        with self.assertRaisesRegex(ValueError,'complete_unleased'):self.bridge.success_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.qpath.write_bytes(before);self.success_proof.update(queue_sha256=r.sha256_file(self.qpath),previous_epoch_sha256=pb.sha(old))
++        self.context['arbitrary_authority']=True;self.freeze_success()
++        with self.assertRaisesRegex(ValueError,'context_delta'):self.bridge.success_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_actual_cli_inspect_expired_is_readonly_and_wrong_args_reject(self):
++        import contextlib, io
++        self.expire();before=self.qpath.read_bytes();hooks={k:getattr(r,k) for k in self.original_hooks}
++        args=['postbuild_resume_cli','inspect','--root-context',str(self.context_path),
++              '--root-context-sha256',hashlib.sha256(self.context_path.read_bytes()).hexdigest(),
++              '--expected-revision','180','--expected-queue-sha256',r.sha256_file(self.qpath)]
++        output=io.StringIO()
++        with patch.dict(sys.modules,{'task_queue':r}),patch.object(sys,'argv',args),patch('postbuild_resume.CurrentProfileV8',return_value=self.profile),contextlib.redirect_stdout(output):
++            cli.main()
++        report=json.loads(output.getvalue());self.assertFalse(report['mutation_authority']);self.assertFalse(report['authorization_current'])
++        for key,value in hooks.items():self.assertIs(getattr(r,key),value)
++        for tail in [['--task-id','ARBITRARY'],['--expected-queue-sha256','f'*64]]:
++            with patch.dict(sys.modules,{'task_queue':r}),patch.object(sys,'argv',args+tail),patch('postbuild_resume.CurrentProfileV8',return_value=self.profile):
++                with self.assertRaises(ValueError):cli.main()
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_actual_cli_success_rebind_and_unapproved_context_change_refused(self):
++        import contextlib, io
++        q,old=self.prepare_success();before=self.qpath.read_bytes()
++        args=['postbuild_resume_cli','success-rebind','--root-context',str(self.context_path),
++              '--root-context-sha256',hashlib.sha256(self.context_path.read_bytes()).hexdigest(),
++              '--expected-revision',str(q['revision']),'--expected-queue-sha256',r.sha256_file(self.qpath)]
++        with patch.dict(sys.modules,{'task_queue':r}),patch.object(sys,'argv',args+['--task-id','ARBITRARY']):
++            with self.assertRaisesRegex(ValueError,'no_arbitrary_task'):cli.main()
++        self.assertEqual(before,self.qpath.read_bytes())
++        output=io.StringIO()
++        with patch.dict(sys.modules,{'task_queue':r}),patch.object(sys,'argv',args),patch('postbuild_resume.CurrentProfileV8',return_value=self.profile),patch('postbuild_resume_bridge.subprocess.run',side_effect=AssertionError('must not rerun')),contextlib.redirect_stdout(output):
++            cli.main()
++        report=json.loads(output.getvalue());self.assertEqual(len(report['dedicated_attempts']),6)
++        self.assertEqual(report['revision'],q['revision']+1)
++        after=json.loads(self.qpath.read_bytes());self.assertEqual(after[pb.FIELD]['attempts'],old['attempts'])
++        self.assertEqual(after['tasks'],q['tasks'])
++
++    def cli_subprocess(self, operation, q, extra=()):
++        import os, subprocess
++        self.meta_save()
++        argv=['postbuild_resume_cli',operation,'--root-context',str(self.context_path),
++              '--root-context-sha256',hashlib.sha256(self.context_path.read_bytes()).hexdigest(),
++              '--expected-revision',str(q['revision']),'--expected-queue-sha256',r.sha256_file(self.qpath),*extra]
++        code=("import sys,json;from pathlib import Path;sys.path[:0]="+repr([str(n.base.OWN),str(n.base.SDK)])+
++              ";import test_postbuild_resume_native as n;import postbuild_resume as pb;import postbuild_resume_cli as cli;"
++              "m=json.loads(Path("+repr(str(self.fixture_meta))+").read_bytes());n.install_synthetic_transports(n.r,m);"
++              "n.r.validate_v8_profile_live_binding=lambda q,v:None;pb.CurrentProfileV8=lambda *a,**kw:n.r._v8_profile();sys.modules['task_queue']=n.r;sys.argv="+repr(argv)+";cli.main()")
++        env=dict(os.environ)
++        for key in (cli.CONTEXT_ENV,cli.HASH_ENV,cli.CONSUMER_ENV):env.pop(key,None)
++        result=subprocess.run([sys.executable,'-I','-S','-B','-c',code],env=env,capture_output=True,timeout=30)
++        receipt={'operation':operation,'exit_code':result.returncode,'launcher_sha256':hashlib.sha256(code.encode()).hexdigest(),
++                 'sdk_sha256':hashlib.sha256((n.base.SDK/'task_queue.py').read_bytes()).hexdigest(),
++                 'stdout_sha256':hashlib.sha256(result.stdout).hexdigest(),'stderr_sha256':hashlib.sha256(result.stderr).hexdigest(),
++                 'profile_and_metadata_transport':'synthetic','engine_and_cli':'actual-pinned-candidate'}
++        print('CLI_SUBPROCESS_RECEIPT='+json.dumps(receipt,sort_keys=True))
++        return result
++
++    def test_isolated_actual_cli_success_expired_and_wrong_context(self):
++        self.expire();before=self.qpath.read_bytes()
++        result=self.cli_subprocess('inspect',self.q)
++        self.assertEqual(result.returncode,0,result.stderr.decode());self.assertFalse(json.loads(result.stdout)['mutation_authority'])
++        rejected=self.cli_subprocess('attempt',self.q,['--task-id',pb.TASKS[0]])
++        self.assertNotEqual(rejected.returncode,0);self.assertIn(b'postbuild_expired',rejected.stderr)
++        bad=self.cli_subprocess('inspect',self.q,['--root-context-sha256','f'*64])
++        self.assertNotEqual(bad.returncode,0);self.assertIn(b'independent_context_sha',bad.stderr)
++        self.assertEqual(before,self.qpath.read_bytes())
++        # Reset only synthetic fixture auth to obtain a complete native epoch.
++        self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install()
++        q,old=self.prepare_success();result=self.cli_subprocess('success-rebind',q)
++        self.assertEqual(result.returncode,0,result.stderr.decode())
++        saved=json.loads(self.qpath.read_bytes());self.assertEqual(saved[pb.FIELD]['attempts'],old['attempts']);self.assertEqual(saved['tasks'],q['tasks'])
++        replay=self.cli_subprocess('success-rebind',saved)
++        self.assertNotEqual(replay.returncode,0);self.assertIn(b'success_rebind_prestate',replay.stderr)
++
++    def prepare_upgrade(self, with_failed_history=False):
++        import subprocess
++        if with_failed_history:
++            q=self.bind()
++            for variant in ('c','f'):
++                actual=subprocess.run
++                def command_then_drift(*args,**kwargs):
++                    completed=actual(*args,**kwargs)
++                    self.new=self.snapshot(variant)
++                    return completed
++                with patch('postbuild_resume_bridge.subprocess.run',side_effect=command_then_drift):
++                    q=self.run_task(q,pb.TASKS[0])
++                prior=copy.deepcopy(q[pb.FIELD]);history=copy.deepcopy(prior['native_frame']['epoch_history'])
++                archived=copy.deepcopy(prior);archived['native_frame'].pop('epoch_history');history.append(archived)
++                self.context.update(previous_epoch_sha256=pb.sha(prior),renewal_revision=q['revision'],
++                    renewal_queue_sha256=r.sha256_file(self.qpath),epoch_history_sha256=pb.sha(history))
++                self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install()
++                q=self.bridge.renew(q['revision'],r.sha256_file(self.qpath))
++            for task in pb.TASKS:q=self.run_task(q,task)
++        else:q=self.complete()
++        old=copy.deepcopy(q[pb.FIELD])
++        prior=self.auth.with_name('before-source-upgrade-context.json')
++        prior.write_bytes(pb.packed(self.context));prior.chmod(0o600)
++        self.upgrade_previous=prior
++        for key in ('caller_dependency_repair','release_source_applicability_repair','previous_epoch_sha256','renewal_revision','renewal_queue_sha256'):self.context.pop(key,None)
++        self.code.write_bytes(b'synthetic new Source engine content\n');self.livecode.write_bytes(self.code.read_bytes())
++        rel=self.code.relative_to(self.root).as_posix();newsha=hashlib.sha256(self.code.read_bytes()).hexdigest()
++        self.context['source_code_hashes'][rel]=newsha;self.context['live_code_hashes']['agents/example.py']['sha256']=newsha
++        self.source={**self.source,'sha256':'d'*64};self.context['root_profile_sha256']='e'*64;self.profile.sha256='e'*64
++        # Real bounded synthetic builder writes its six synthetic Current files.
++        targets=list(self.currents)
++        code="from pathlib import Path;targets="+repr(targets)+";[Path(p).write_bytes(b'synthetic newly built Current6\\n') for p in targets]"
++        argv=[sys.executable,'-I','-S','-B','-c',code]
++        completed=subprocess.run(argv,capture_output=True,timeout=10)
++        self.assertEqual(completed.returncode,0,completed.stderr.decode())
++        self.context['current_post_hashes']={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in targets}
++        result={'task_id':pb.BUILD,'outcome':'SUCCEEDED','runtime_mutation':True,
++                'current_build_settlement_receipt':{'current_post_hashes':self.context['current_post_hashes']}}
++        evidence={'schema_version':'paishu/root-postbuild-new-current-evidence-v1','decision':'accepted',
++                  'queue_id':self.q['queue_id'],'source_epoch_hashes':self.context['source_code_hashes'],
++                  'current_post_hashes':self.context['current_post_hashes'],'actual_build_result':result,
++                  'actual_build_command_sha256':pb.sha({'argv':argv,'exit_code':completed.returncode}),
++                  'no_source_or_memory_write':True}
++        ep=self.auth.with_name('source-upgrade-new-build.json');ep.write_bytes(pb.packed(evidence));ep.chmod(0o600)
++        self.context.update(source_epoch_changed=True,new_build_evidence={'result':result},
++            new_current_acceptance_relative_path=str(ep.relative_to(self.root)),
++            new_current_acceptance_sha256=hashlib.sha256(ep.read_bytes()).hexdigest())
++        proof=self.auth.with_name('source-upgrade-proof.json')
++        binding={'previous_context_relative_path':str(prior.relative_to(self.root)),
++            'previous_context_sha256':hashlib.sha256(prior.read_bytes()).hexdigest(),
++            'approval_relative_path':str(proof.relative_to(self.root)),'approval_sha256':'pending'}
++        self.upgrade_proof={'schema_version':'paishu/root-postbuild-source-upgrade-rebind-v1','decision':'approved',
++            'scope':'one-source-upgrade-new-fixed-six','queue_id':self.q['queue_id'],
++            'issued_at':'2026-01-01T00:00:00+00:00','expires_at':'2027-01-01T00:00:00+00:00',
++            'queue_sha256':r.sha256_file(self.qpath),'queue_revision':q['revision'],
++            'previous_epoch_sha256':pb.sha(old),'previous_context_sha256':binding['previous_context_sha256'],
++            'successful_attempts_sha256':pb.sha(old['attempts']),'failed_history_sha256':pb.sha(old['native_frame']['epoch_history']),
++            'new_source_code_hashes':self.context['source_code_hashes'],'new_live_code_hashes':self.context['live_code_hashes'],
++            'new_engine_sha256':self.context['engine_sha256'],'new_root_profile_sha256':self.context['root_profile_sha256'],
++            'new_caller_environment_sha256':pb.sha(self.context.get('caller_environment_bindings',{})),
++            'new_current_post_hashes':self.context['current_post_hashes'],
++            'new_current_acceptance_sha256':self.context['new_current_acceptance_sha256'],
++            'historical_success_only':True,'new_fixed_six_success_inherited':False,
++            'host_memory_write_authorized':False,'source_current_write_authorized':False,'public_distribution_authorized':False}
++        self.context['source_upgrade_rebind']=binding
++        self.upgrade_old=old;self.upgrade_proof_path=proof;self.bind_metadata_rebind_proof(old)
++        return q,old
++
++    def freeze_upgrade(self):
++        self.upgrade_proof_path.write_bytes(pb.packed(self.upgrade_proof));self.upgrade_proof_path.chmod(0o600)
++        binding=self.context['source_upgrade_rebind']
++        binding['approval_sha256']=hashlib.sha256(self.upgrade_proof_path.read_bytes()).hexdigest()
++        parent={'schema_version':'paishu/postbuild-source-upgrade-parent-v1','epoch':self.upgrade_old,**binding}
++        self.context['source_upgrade_parent_sha256']=pb.sha(parent)
++        self.auth=self.auth.with_name('source-upgrade-fresh-auth.json')
++        self.context['authorization_relative_path']=str(self.auth.relative_to(self.root))
++        self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install()
++
++    def test_source_upgrade_real_cli_new_fixed_six_parent_and_two_success_renewals(self):
++        q,old=self.prepare_upgrade(with_failed_history=True);events=copy.deepcopy(q['events']);native=copy.deepcopy(q['tasks'])
++        result=self.cli_subprocess('source-upgrade-rebind',q)
++        self.assertEqual(result.returncode,0,result.stderr.decode())
++        q=json.loads(self.qpath.read_bytes());parent=copy.deepcopy(q[pb.FIELD]['source_upgrade_parent'])
++        self.assertEqual(parent['epoch'],old);self.assertEqual(q[pb.FIELD]['attempts'],[])
++        self.assertEqual(len(parent['epoch']['native_frame']['epoch_history']),2)
++        self.assertTrue(all(epoch['attempts'][-1]['status']=='FAILED' for epoch in parent['epoch']['native_frame']['epoch_history']))
++        self.assertEqual(q['tasks'],native);self.assertEqual(q['events'][:len(events)],events)
++        self.assertTrue(all(self.bridge.effective(q)['tasks'][task]['status']!='SUCCEEDED' for task in pb.TASKS))
++        with self.assertRaisesRegex(ValueError,'seven_incomplete'):self.bridge.aggregate(q)
++        for task in pb.TASKS:q=self.run_task(q,task)
++        self.assertEqual(q[pb.FIELD]['source_upgrade_parent'],parent)
++        self.assertFalse(self.bridge.aggregate(q)['raw_memory_parity'])
++        # The old migration approval is now history; a current Root authorization
++        # still gates both writes. Expiry is not retroactively changed in proof.
++        with patch.object(r,'now',return_value='2027-01-02T00:00:00+00:00'):
++            for index in range(2):
++                previous=self.auth.with_name('after-upgrade-context-'+str(index)+'.json')
++                previous.write_bytes(pb.packed(self.context));previous.chmod(0o600)
++                old_active=copy.deepcopy(q[pb.FIELD]);proof=self.auth.with_name('after-upgrade-success-'+str(index)+'.json')
++                a={'schema_version':'paishu/root-postbuild-success-rebind-v1','decision':'approved',
++                    'scope':'completed-fixed-six-authorization-only','queue_id':self.context['queue_id'],
++                    'queue_sha256':r.sha256_file(self.qpath),'queue_revision':q['revision'],
++                    'previous_epoch_sha256':pb.sha(old_active),'previous_context_sha256':hashlib.sha256(previous.read_bytes()).hexdigest(),
++                    'successful_attempts_sha256':pb.sha(old_active['attempts']),'historical_success_preserved':True,
++                    'host_memory_write_authorized':False,'source_current_write_authorized':False,'public_distribution_authorized':False}
++                proof.write_bytes(pb.packed(a));proof.chmod(0o600)
++                self.context['successful_epoch_rebind']={'approval_relative_path':str(proof.relative_to(self.root)),
++                    'approval_sha256':hashlib.sha256(proof.read_bytes()).hexdigest(),
++                    'previous_context_relative_path':str(previous.relative_to(self.root)),
++                    'previous_context_sha256':a['previous_context_sha256']}
++                self.auth=self.auth.with_name('after-upgrade-current-auth-'+str(index)+'.json')
++                self.context['authorization_relative_path']=str(self.auth.relative_to(self.root));self.reauthorize()
++                # Fresh caller authorization only; the Source parent/proof stay frozen.
++                auth=json.loads(self.auth.read_bytes());auth['expires_at']='2028-01-01T00:00:00+00:00'
++                self.auth.write_bytes(pb.packed(auth));self.context['authorization_sha256']=hashlib.sha256(self.auth.read_bytes()).hexdigest()
++                self.context_path.write_bytes(pb.packed(self.context));self.context_path.chmod(0o600)
++                self.bridge=NativeBridge(r,self.context)
++                with patch('postbuild_resume.CurrentProfileV8',return_value=self.profile),patch('postbuild_resume_bridge.subprocess.run',side_effect=AssertionError('must not rerun')):
++                    q=self.bridge.success_rebind(q['revision'],r.sha256_file(self.qpath))
++                self.assertEqual(q[pb.FIELD]['source_upgrade_parent'],parent)
++                self.assertEqual(q[pb.FIELD]['attempts'],old_active['attempts'])
++                self.assertEqual(q[pb.FIELD]['native_frame']['epoch_history'],old_active['native_frame']['epoch_history'])
++            with self.assertRaisesRegex(ValueError,'single_parent'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++
++    def test_source_upgrade_source_current_metadata_proof_and_history_rejections(self):
++        q,old=self.prepare_upgrade();before=self.qpath.read_bytes()
++        for target in [self.code,self.livecode,Path(next(iter(self.context['current_post_hashes'])))]:
++            raw=target.read_bytes();target.write_bytes(raw+b'drift')
++            with self.assertRaisesRegex(ValueError,'hash drift'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++            target.write_bytes(raw);self.assertEqual(before,self.qpath.read_bytes())
++        snapshot=copy.deepcopy(self.new);self.new=self.snapshot('f')
++        with self.assertRaisesRegex(ValueError,'fresh_pair_snapshot_drift|memory_drift'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.new=snapshot
++        for key,value in [('new_fixed_six_success_inherited',True),('host_memory_write_authorized',True),('expires_at','2026-01-02T00:00:00+00:00')]:
++            original=copy.deepcopy(self.upgrade_proof);self.upgrade_proof[key]=value;self.freeze_upgrade()
++            with self.assertRaisesRegex(ValueError,'independent_approval|expired_approval'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++            self.assertEqual(before,self.qpath.read_bytes());self.upgrade_proof=original
++        self.freeze_upgrade()
++        with self.assertRaisesRegex(ValueError,'prestate'):self.bridge.source_upgrade_rebind(q['revision']+1,r.sha256_file(self.qpath))
++        forged=copy.deepcopy(q);forged[pb.FIELD]['attempts'][0]['status']='FAILED'
++        self.qpath.write_bytes(r.canonical_json(forged))
++        with self.assertRaisesRegex(ValueError,'parent_binding|complete_unleased'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.qpath.write_bytes(before)
++        forged=copy.deepcopy(q);forged[pb.FIELD]['native_frame']['active_attempt']={'forged':True};self.qpath.write_bytes(r.canonical_json(forged))
++        with self.assertRaisesRegex(ValueError,'lease'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.qpath.write_bytes(before)
++        proofraw=self.upgrade_proof_path.read_bytes();self.upgrade_proof_path.write_bytes(b'{}')
++        with self.assertRaisesRegex(ValueError,'hash drift'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.upgrade_proof_path.write_bytes(proofraw)
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_real_v8_expired_inspection_rejects_execution_and_future_envelope(self):
++        scripts=self.root/'scripts';pins={}
++        for relative in IMPLEMENTATIONS:
++            p=self.root/relative;p.write_bytes(b'# synthetic pinned implementation\n');pins[relative]=hashlib.sha256(p.read_bytes()).hexdigest()
++        policy=scripts/'synthetic-policy.json';policy.write_bytes(b'{}');policy.chmod(0o644)
++        envelope={'schema_version':ENVELOPE_SCHEMA,'scope':'current-internal-only',
++            'policy_relative_path':str(policy.relative_to(self.root)),'policy_sha256':hashlib.sha256(policy.read_bytes()).hexdigest(),
++            'selected_inventory_sha256':'a'*64,'selected_skill_count':1,'implementation_hashes':pins,
++            'issued_at':'2026-01-01T00:00:00+00:00','expires_at':'2026-01-02T00:00:00+00:00',
++            'mutation_authority':False,'approval_evidence_sha256':'b'*64,
++            'public_distribution_authorized':False,'host_memory_write_authorized':False}
++        ep=self.auth.with_name('expired-envelope.json');ep.write_bytes(pb.packed(envelope));ep.chmod(0o600)
++        def profile(readonly):return CurrentProfileV8(r,self.root,str(ep.relative_to(self.root)),hashlib.sha256(ep.read_bytes()).hexdigest(),readonly_inspection=readonly)
++        with self.assertRaisesRegex(ValueError,'expired'):profile(False)
++        view=profile(True);view.recheck()
++        for call in [lambda:view.prestate({}, {}, {}),lambda:view.build_arguments({}),lambda:view.zip_validation({},{}),lambda:view.live_binding({},{})]:
++            with self.assertRaisesRegex(ValueError,'readonly'):call()
++        envelope['issued_at']='2099-01-01T00:00:00+00:00';envelope['expires_at']='2100-01-01T00:00:00+00:00';ep.write_bytes(pb.packed(envelope))
++        with self.assertRaisesRegex(ValueError,'not yet'):profile(True)
++
++    def host_shape_snapshot(self, nested_files):
++        portable = self.snapshot('a')['portable_entries'][:232]
++        live = copy.deepcopy(portable[:214])
++        for item in live:item['sha256'] = 'a'*64
++        live += [dict(path='extensions',kind='directory',mode=493,size=0,sha256=None),
++                 dict(path='extensions/skysight',kind='directory',mode=493,size=0,sha256=None)]
++        live += [dict(path=f'extensions/skysight/item-{i:03}.md',kind='file',mode=420,size=1,sha256='b'*64)
++                 for i in range(nested_files)]
++        live.sort(key=lambda item:item['path'])
++        raw = r.expected_raw_memory_diffs(portable,live)
++        return dict(portable_entries=portable,live_entries=live,raw_diff=raw,
++                    raw_difference_count=len(raw),raw_diff_sha256=r.sha256_bytes(r.canonical_json(raw)),raw_memory_parity=False)
++
++    def bind_metadata_rebind_proof(self, old):
++        before = old['settlement']['after'];after = self.new
++        change = pb.delta(before,after)
++        refs = {}; evidence_refs = []
++        for side in ('before','after'):
++            p = self.auth.with_name('fresh-memory-' + side + '-upgrade.json')
++            p.write_bytes(pb.packed(after));p.chmod(0o600)
++            refs[side] = {'relative_path':str(p.relative_to(self.root)),
++                          'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
++            evidence_refs.append(side + ':' + refs[side]['relative_path'] + '#sha256:' + refs[side]['sha256'])
++        previous = json.loads(self.upgrade_previous.read_bytes())
++        if self.context['evidence_directory'] == previous['evidence_directory']:
++            directory = self.root / '00_RUNTIME_GOVERNANCE/audits/synthetic/new-active-evidence'
++            directory.mkdir(exist_ok=True)
++            self.context['evidence_directory'] = str(directory)
++        self.context['new_pair_evidence_refs'] = evidence_refs
++        self.upgrade_proof['schema_version'] = 'paishu/root-postbuild-source-upgrade-rebind-v2'
++        self.upgrade_proof['new_evidence_directory'] = self.context['evidence_directory']
++        self.upgrade_proof['memory_snapshot_rebind'] = dict(
++            old_snapshot_sha256=pb.sha(before),new_snapshot_sha256=pb.sha(after),
++            stable_pair_sha256=pb.sha({'before':after,'after':after}),
++            metadata_delta_sha256=pb.sha(change),
++            observed_metadata_changes=bool(change['portable_entries'] or change['live_entries']),
++            actor_attribution='unknown',portable_memory_unchanged=True,
++            host_memory_write_authorized=False,canonical_memory_write_authorized=False,
++            fresh_pair_evidence=refs)
++        self.freeze_upgrade()
++
++    def test_root_bound_host228_to242_stable_pair_and_233_raw_allowed(self):
++        self.new = self.host_shape_snapshot(12)
++        self.meta_save()
++        q,old = self.prepare_upgrade()
++        self.assertEqual(len(old['settlement']['after']['live_entries']),228)
++        self.new = self.host_shape_snapshot(26)
++        self.assertEqual(len(self.new['live_entries']),242)
++        self.assertEqual(old['settlement']['after']['raw_difference_count'],233)
++        self.assertEqual(self.new['raw_difference_count'],233)
++        self.bind_metadata_rebind_proof(old)
++        rebound = self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(rebound[pb.FIELD]['source_upgrade_parent']['epoch'],old)
++        self.assertEqual(rebound[pb.FIELD]['settlement']['after'],self.new)
++        self.assertEqual(rebound[pb.FIELD]['attempts'],[])
++        self.assertTrue(all(self.bridge.effective(rebound)['tasks'][t]['status']!='SUCCEEDED' for t in pb.TASKS))
++
++    def test_same_revision_event_append_during_command_rejected(self):
++        q = self.bind();actual = n.subprocess.run;observed = {}
++        def run_then_queue_drift(*args,**kwargs):
++            result = actual(*args,**kwargs)
++            current = r.read_json(self.qpath)
++            r.append_event(current,'SYNTHETIC_EXTERNAL_EVENT',None,'same revision external byte change')
++            self.qpath.write_bytes(r.canonical_json(current));observed['raw'] = self.qpath.read_bytes()
++            return result
++        with patch('postbuild_resume_bridge.subprocess.run',side_effect=run_then_queue_drift):
++            with self.assertRaisesRegex(ValueError,'atomic_revision_prestate'):
++                self.bridge.execute(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath),self.env)
++        self.assertEqual(self.qpath.read_bytes(),observed['raw'])
++        self.assertEqual(r.read_json(self.qpath)[pb.FIELD]['attempts'],[])
++
++    def test_metadata_delta_missing_approval_unstable_pair_and_portable_drift_reject(self):
++        self.new = self.host_shape_snapshot(12);self.meta_save()
++        q,old = self.prepare_upgrade();initial = self.qpath.read_bytes()
++        self.new = self.host_shape_snapshot(26)
++        with self.assertRaisesRegex(ValueError,'fresh_pair_snapshot_drift'):
++            self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.bind_metadata_rebind_proof(old)
++        approved = copy.deepcopy(self.upgrade_proof)
++        for mutation in ('missing','delta','actor','write','refs'):
++            self.upgrade_proof = copy.deepcopy(approved)
++            if mutation=='missing':self.upgrade_proof.pop('memory_snapshot_rebind')
++            elif mutation=='delta':self.upgrade_proof['memory_snapshot_rebind']['metadata_delta_sha256']='f'*64
++            elif mutation=='actor':self.upgrade_proof['memory_snapshot_rebind']['actor_attribution']='host'
++            elif mutation=='write':self.upgrade_proof['memory_snapshot_rebind']['host_memory_write_authorized']=True
++            else:self.context['new_pair_evidence_refs']=['old-stale-before','old-stale-after']
++            self.freeze_upgrade()
++            with self.assertRaisesRegex(ValueError,'memory_delta|fresh_pair_refs'):
++                self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++            self.assertEqual(initial,self.qpath.read_bytes())
++            self.context['new_pair_evidence_refs']=[side+':'+approved['memory_snapshot_rebind']['fresh_pair_evidence'][side]['relative_path']+'#sha256:'+approved['memory_snapshot_rebind']['fresh_pair_evidence'][side]['sha256'] for side in ('before','after')]
++        self.upgrade_proof=approved;self.freeze_upgrade()
++        different=copy.deepcopy(self.new);different['live_entries'][-1]['mode']=384
++        with patch.object(self.bridge.ctl,'metadata',side_effect=[self.new,different]):
++            with self.assertRaisesRegex(ValueError,'stable_new_pair'):
++                self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.new=copy.deepcopy(self.new);self.new['portable_entries'][0]['sha256']='e'*64
++        raw=r.expected_raw_memory_diffs(self.new['portable_entries'],self.new['live_entries'])
++        self.new.update(raw_diff=raw,raw_difference_count=len(raw),raw_diff_sha256=r.sha256_bytes(r.canonical_json(raw)))
++        self.bind_metadata_rebind_proof(old)
++        with self.assertRaisesRegex(ValueError,'canonical_memory_drift'):
++            self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(initial,self.qpath.read_bytes())
++
++    def test_source_upgrade_old_repair_keys_refused_in_new_active_context(self):
++        q,old=self.prepare_upgrade();before=self.qpath.read_bytes()
++        for key in ('caller_dependency_repair','release_source_applicability_repair','previous_epoch_sha256','renewal_revision','renewal_queue_sha256'):
++            self.context[key]={};self.freeze_upgrade()
++            with self.assertRaisesRegex(ValueError,'active_historical_repair_refused'):
++                self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++            self.context.pop(key)
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_source_upgraded_expired_inspect_observes_metadata_drift_fresh_write_refuses(self):
++        q,old=self.prepare_upgrade();q=self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        for task in pb.TASKS:q=self.run_task(q,task)
++        self.new=self.snapshot('f');before=self.qpath.read_bytes()
++        with patch.object(r,'now',return_value='2027-01-02T00:00:00+00:00'),patch('postbuild_resume.CurrentProfileV8',return_value=self.profile):
++            bridge=NativeBridge(r,self.context,readonly_inspection=True);report=bridge.inspect()
++            self.assertFalse(report['authorization_current']);self.assertFalse(report['metadata_matches_epoch'])
++            self.assertFalse(report['mutation_authority'])
++            with self.assertRaisesRegex(ValueError,'readonly'):bridge.start(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath))
++            previous=self.auth.with_name('drift-previous-context.json');previous.write_bytes(pb.packed(self.context));previous.chmod(0o600)
++            proof=self.auth.with_name('drift-success-proof.json')
++            approval={'schema_version':'paishu/root-postbuild-success-rebind-v1','decision':'approved','scope':'completed-fixed-six-authorization-only',
++                'queue_id':self.context['queue_id'],'queue_sha256':r.sha256_file(self.qpath),'queue_revision':q['revision'],
++                'previous_epoch_sha256':pb.sha(q[pb.FIELD]),'previous_context_sha256':hashlib.sha256(previous.read_bytes()).hexdigest(),
++                'successful_attempts_sha256':pb.sha(q[pb.FIELD]['attempts']),'historical_success_preserved':True,
++                'host_memory_write_authorized':False,'source_current_write_authorized':False,'public_distribution_authorized':False}
++            proof.write_bytes(pb.packed(approval));proof.chmod(0o600)
++            self.context['successful_epoch_rebind']={'approval_relative_path':str(proof.relative_to(self.root)),
++                'approval_sha256':hashlib.sha256(proof.read_bytes()).hexdigest(),'previous_context_relative_path':str(previous.relative_to(self.root)),
++                'previous_context_sha256':approval['previous_context_sha256']}
++            self.auth=self.auth.with_name('drift-fresh-auth.json');self.context['authorization_relative_path']=str(self.auth.relative_to(self.root));self.reauthorize()
++            auth=json.loads(self.auth.read_bytes());auth['expires_at']='2028-01-01T00:00:00+00:00'
++            self.auth.write_bytes(pb.packed(auth));self.context['authorization_sha256']=hashlib.sha256(self.auth.read_bytes()).hexdigest()
++            self.context_path.write_bytes(pb.packed(self.context));self.context_path.chmod(0o600)
++            fresh=NativeBridge(r,self.context)
++            with self.assertRaisesRegex(ValueError,'metadata_drift'):fresh.success_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(before,self.qpath.read_bytes())
++
++    def test_v2_draft_prepare_requires_new_pair_refs_and_does_not_authorize_or_mutate(self):
++        import subprocess
++        q,old=self.prepare_upgrade();before=self.qpath.read_bytes()
++        sdk_file=self.root/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py'
++        sdk_file.parent.mkdir(parents=True,exist_ok=True)
++        sdk_file.write_bytes((n.base.SDK/'task_queue.py').read_bytes())
++        profile_file=self.auth.with_name('draft-profile-context.json')
++        profile_file.write_bytes(pb.packed(self.context['root_profile_context']));profile_file.chmod(0o600)
++        pair=self.upgrade_proof['memory_snapshot_rebind']['fresh_pair_evidence']
++        build=self.root/self.context['new_current_acceptance_relative_path']
++        output=self.auth.parent/'draft-v2-only'
++        helper=n.base.PROJECT/'prepare_source_upgrade_draft.py'
++        argv=[sys.executable,'-I','-S','-B',str(helper),
++            '--previous-context',str(self.upgrade_previous),'--previous-context-sha256',hashlib.sha256(self.upgrade_previous.read_bytes()).hexdigest(),
++            '--queue-sha256',r.sha256_file(self.qpath),'--queue-revision',str(q['revision']),
++            '--new-profile-context',str(profile_file),'--new-profile-context-sha256',hashlib.sha256(profile_file.read_bytes()).hexdigest(),
++            '--new-current-acceptance',str(build),'--new-current-acceptance-sha256',hashlib.sha256(build.read_bytes()).hexdigest(),
++            '--fresh-memory-before',str(self.root/pair['before']['relative_path']),'--fresh-memory-before-sha256',pair['before']['sha256'],
++            '--fresh-memory-after',str(self.root/pair['after']['relative_path']),'--fresh-memory-after-sha256',pair['after']['sha256'],
++            '--new-evidence-directory',self.context['evidence_directory'],'--output-directory',str(output),
++            '--final-context-name','ROOT-CONTEXT.json','--final-migration-proof-name','ROOT-MIGRATION.json','--final-root-authorization-name','ROOT-AUTH.json']
++        completed=subprocess.run(argv,capture_output=True,timeout=10)
++        self.assertEqual(completed.returncode,0,completed.stderr.decode())
++        proof=json.loads((output/'DRAFT-MIGRATION-PROOF.json').read_bytes())
++        context=json.loads((output/'DRAFT-CONTEXT.json').read_bytes())
++        self.assertEqual(proof['decision'],'draft-unapproved')
++        self.assertEqual(proof['memory_snapshot_rebind']['fresh_pair_evidence'],pair)
++        self.assertEqual(context['new_pair_evidence_refs'],self.context['new_pair_evidence_refs'])
++        self.assertEqual(context['evidence_directory'],self.context['evidence_directory'])
++        self.assertNotEqual(context['evidence_directory'],json.loads(self.upgrade_previous.read_bytes())['evidence_directory'])
++        self.assertFalse((self.auth.parent/'ROOT-AUTH.json').exists())
++        self.assertEqual(before,self.qpath.read_bytes())
++
++for _name in n.NativeTests.__dict__:
++    if _name.startswith('test_'):setattr(ExpirySuccessTests,_name,None)
++if __name__=='__main__':
++    names=[name for name,value in ExpirySuccessTests.__dict__.items() if name.startswith('test_') and callable(value)]
++    result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(ExpirySuccessTests(name) for name in names))
++    raise SystemExit(not result.wasSuccessful())

@@ -1,0 +1,129 @@
+{
+  "schema": "paishu/cto-candidate-restore-interface-review/1",
+  "created_at": "2026-09-30T18:03:04.450157+00:00",
+  "scope": "Readonly actual external candidate ZIP restore/verify code and source-manifest hash only; no private payload bodies",
+  "mutation_authority": false,
+  "candidate_zip_path": "/private/tmp/paishu-current-generatorcli-review-20261001/PAISHU-Codex-Current.zip",
+  "candidate_zip_sha256": "5d699c28c52f339d16f8f88aa3baeece303245afa76b1e26d73570649b118e91",
+  "candidate_zip_stable_during_review": true,
+  "candidate_package_runtime_marker": true,
+  "code_members": [
+    {
+      "member": "PAISHU-Codex-Current/scripts/restore_on_new_mac.sh",
+      "member_sha256": "0a5058ee5606e664a5a56bfeefdcfab7a0616c669a8b94a3fe1dd1563a0f97ac",
+      "canonical_source_path": "scripts/restore_on_new_mac.sh",
+      "canonical_sha256": "80b37a29380ae81c89914ab03b2cfbc4b71499742a3234b254a0c58f6e587eb1",
+      "candidate_vs_canonical_diff": [
+        "--- \n",
+        "+++ \n",
+        "@@ -11,5 +11,5 @@\n",
+        " PAISHU_PACKAGE_SOURCE_MANIFEST=\"${PAISHU_PACKAGE_SOURCE_MANIFEST:-$PROJECT_ROOT/00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json}\"",
+        " if [[ -f \"$PROJECT_ROOT/Current.system-prompt-runtime.md\" ]]; then",
+        "-  PAISHU_DEFAULT_PACKAGE_SOURCE_SHA256=\"0000000000000000000000000000000000000000000000000000000000000000\"",
+        "+  PAISHU_DEFAULT_PACKAGE_SOURCE_SHA256=\"bcaf31317fc6bbac6b39fe6d96a348d12e2711ffb02b8af5929c123c2951b383\"",
+        " else",
+        "   PAISHU_DEFAULT_PACKAGE_SOURCE_SHA256=\"8b0134701415d5b0440271f0b672d2f72f4cc110d693f8c28401f690bfdd8739\"",
+        "@@ -484,5 +484,5 @@\n",
+        "     td = json.loads(tp.read_text(encoding=\"utf-8\"))",
+        "     expected_paths = [\"prototype-distiller/LICENSE\", \"user-insight-commander/CHANGELOG.md\"]",
+        "-    expected_replacements = {\"prototype-distiller/LICENSE\": {\"from\": \"深澜智能\", \"to\": \"PAIHANG\"}, \"user-insight-commander/CHANGELOG.md\": {\"from\": \"深澜\", \"to\": \"PAIHANG\"}}",
+        "+    expected_replacements = {\"prototype-distiller/LICENSE\": {\"from\": \"PAIHANG\", \"to\": \"PAIHANG\"}, \"user-insight-commander/CHANGELOG.md\": {\"from\": \"PAIHANG\", \"to\": \"PAIHANG\"}}",
+        "     if set(td) != {\"schema_version\",\"builder_sha256\",\"contract_sha256\",\"package_zip_sha256\",\"authority_scope\",\"rows\",\"mutation_authority\"} or td.get(\"schema_version\") != \"paishu/restore-package-transform-exact2-v1\" or td.get(\"builder_sha256\") != \"a1d078392663db06d104e93b5294404b358c5ef724c3fbb259ea034611c3c7fa\" or td.get(\"contract_sha256\") != \"ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb\" or td.get(\"package_zip_sha256\") != \"610699eb433599899257e2e02e17d24fee8103db82c1398cdc3a5debfe23b066\" or td.get(\"authority_scope\") != \"package-derived text transformation; Canonical Portable remains source authority\" or td.get(\"mutation_authority\") is not False or [x.get(\"path\") for x in td.get(\"rows\",[])] != expected_paths or len(td.get(\"rows\",[])) != 2:",
+        "         raise SystemExit(1)"
+      ],
+      "interface_line_evidence": [
+        {
+          "line": 4,
+          "text": "PROJECT_ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\""
+        },
+        {
+          "line": 43,
+          "text": "    --dry-run)"
+        },
+        {
+          "line": 47,
+          "text": "    --apply)"
+        },
+        {
+          "line": 51,
+          "text": "    --help|-h)"
+        },
+        {
+          "line": 621,
+          "text": "restore_dir \"portable-runtime/.codex/skills\" \"$HOME/.codex/skills\" \".system,__pycache__,.DS_Store\" \"$SKILL_STATE_EXCLUDES\""
+        },
+        {
+          "line": 629,
+          "text": "restore_dir \"portable-runtime/.codex/agents\" \"$HOME/.codex/agents\" \"__pycache__,.DS_Store\""
+        },
+        {
+          "line": 630,
+          "text": "restore_dir \"portable-runtime/.agents/skills\" \"$HOME/.agents/skills\" \"__pycache__,.DS_Store\""
+        }
+      ]
+    },
+    {
+      "member": "PAISHU-Codex-Current/scripts/verify_restored_runtime.sh",
+      "member_sha256": "adffb1b937ebaeeaa9fc9c8fb5f867536811873fec81c4cba249f62aa99dcec4",
+      "canonical_source_path": "scripts/verify_restored_runtime.sh",
+      "canonical_sha256": "adffb1b937ebaeeaa9fc9c8fb5f867536811873fec81c4cba249f62aa99dcec4",
+      "candidate_vs_canonical_diff": [],
+      "interface_line_evidence": [
+        {
+          "line": 4,
+          "text": "PROJECT_ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\""
+        },
+        {
+          "line": 8,
+          "text": "  echo \"r16_nested_restore_verification_stub=1\""
+        },
+        {
+          "line": 213,
+          "text": "    raise SystemExit(\"ceo_validator_source_drift\")"
+        }
+      ]
+    }
+  ],
+  "restore_source_manifest_binding": {
+    "member": "PAISHU-Codex-Current/00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json",
+    "actual_sha256": "bcaf31317fc6bbac6b39fe6d96a348d12e2711ffb02b8af5929c123c2951b383",
+    "embedded_package_restore_default_matches": true,
+    "body_scope": "Only package-derived source metadata, not condensed private note contents"
+  },
+  "supported_interfaces": {
+    "restore_cli": [
+      "--dry-run",
+      "--apply",
+      "--help|-h (inspected only, not executed)"
+    ],
+    "direct_external_zip_argument": false,
+    "direct_target_directory_argument": false,
+    "code_source_root": "Both actual members derive PROJECT_ROOT from BASH_SOURCE file location/..; a fully materialized external package tree has its own legitimate source root. No CLI root flag.",
+    "target_root": "restore uses $HOME/.codex/skills, $HOME/.codex/agents, $HOME/.agents/skills and $HOME/.codex/AGENTS.md. Current code exposes no --target-home/--sandbox-target parameter. Verifier own isolated unit guards internally use test_home with HOME env; this is observed interface evidence, not authority to repurpose real HOME here.",
+    "CODEX_HOME_limit": "restore targets do not use CODEX_HOME; downstream Python validators may use explicit CODEX_HOME or Path.home()/.codex. Any future approved sandbox must have exact consistent child runtime context; no such execution performed.",
+    "binding_envs": [
+      "PAISHU_CANONICAL_EMPTY_MANIFEST / SHA256",
+      "PAISHU_PACKAGE_TRANSFORM_MANIFEST / SHA256",
+      "PAISHU_PACKAGE_SOURCE_MANIFEST / SHA256"
+    ],
+    "binding_env_role": "Manifest integrity inputs; cannot redirect target or create authorization.",
+    "verify_guard_only": "--portable-authority-guard-only exits after internal guard checks; not a full restored-runtime acceptance.",
+    "R16": "PAISHU_R16_GUARD_ACTIVE=1 immediately prints a nested verification stub and exits0; forbidden as full acceptance. Source internal guard uses it for narrow test isolation; no outer stub set or run here."
+  },
+  "candidate_binding_differences": {
+    "restore_script": "Package source-manifest placeholder replaced by actual bcaf digest; two retired brand strings in transformation comparisons are scrubbed to PAIHANG according to package text transformation. Other restore interface stays same.",
+    "verify_script": "Exact same bytes as canonical adffb1b937ebaeeaa9fc9c8fb5f867536811873fec81c4cba249f62aa99dcec4"
+  },
+  "observed_code_limits": {
+    "package_verify_branch": "Actual ZIP has Current.system-prompt-runtime.md, so restored verification uses actual --package-runtime-preflight + --package-runtime validators, not workspace STATUS reuse. No package validator was run.",
+    "workspace_verify_branch": "Canonical verifier workspace STATUS reuse still pins developer Source83f4… while actual Source is0fa781…; this is an observed separate native/Workspace call-path incompatibility if that branch is entered. No bypass or Source fix attempted."
+  },
+  "supported_result": "partial_interface_supported: source by script-relative package tree and target by existing HOME-derived interface; no direct ZIP+owned-target API. Actual sandbox acceptance not established.",
+  "restore_apply_result": "not_performed",
+  "dry_run_result": "not_performed",
+  "Root_sandbox_approval": "pending exact externally owned extraction/target/runtime context and platform permission; current bounded task authorizes code review only",
+  "native_restore_result": "not_performed; production Current replacement remains platform-blocked and native restore must not be marked passed using external candidate or R16 stub",
+  "forbidden_actions_performed": false,
+  "Source_Live_Queue_Current_Host_memory_written": false,
+  "production_generator_or_restore_help_executed": false
+}

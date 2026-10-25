@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py", line 104, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py", line 93, in main
+    q=bridge.execute(args.task_id,args.expected_revision,args.expected_queue_sha256,env)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 879, in execute
+    return self._finish(task,started['revision'],started_sha,out,err,code,producer,active['token'],result)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 761, in _finish
+    view=self.effective(q,active=True,check_metadata=False);rec=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 122, in effective
+    self.validate(q,check_metadata=check_metadata)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 118, in validate
+    need(self.r.parse_time(self.r.now(),'now') < expiry,'expired_active_attempt')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_expired_active_attempt

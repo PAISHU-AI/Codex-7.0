@@ -1,0 +1,110 @@
+{
+  "status": "Release pending independent execution context review",
+  "queue_revision": 194,
+  "native_tasks": {
+    "VERIFY-RESTORE": {
+      "revision": 194,
+      "task_id": "VERIFY-RESTORE",
+      "status": "SUCCEEDED",
+      "result": {
+        "schema_version": "paishu-ceo-agent/task-result-v1",
+        "task_id": "VERIFY-RESTORE",
+        "outcome": "SUCCEEDED",
+        "redacted_summary": "Allowlisted handler exited with code 0.",
+        "evidence_refs": [],
+        "sensitive_data_included": false,
+        "raw_session_content_included": false,
+        "runtime_mutation": false
+      },
+      "command_evidence": {
+        "handler": "verify-restored-runtime",
+        "exit_code": 0,
+        "stdout_bytes": 739,
+        "stderr_bytes": 113,
+        "stdout_sha256": "9cc1e468eea3e6a12ac18a96c0b8083a4f4c67c2d4632f9fd29d7bf6f5055a65",
+        "stderr_sha256": "004071ba4bb7431a4e9b3b1b0193c9b768b0cc1b60801af7fa374bb3aa3de4e6",
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh"
+        ],
+        "finding_signal": false
+      }
+    },
+    "VERIFY-PACKAGE-FRESHNESS": {
+      "revision": 189,
+      "task_id": "VERIFY-PACKAGE-FRESHNESS",
+      "status": "SUCCEEDED",
+      "result": {
+        "schema_version": "paishu-ceo-agent/task-result-v1",
+        "task_id": "VERIFY-PACKAGE-FRESHNESS",
+        "outcome": "SUCCEEDED",
+        "redacted_summary": "Allowlisted handler exited with code 0.",
+        "evidence_refs": [],
+        "sensitive_data_included": false,
+        "raw_session_content_included": false,
+        "runtime_mutation": false
+      },
+      "command_evidence": {
+        "handler": "audit-current-package-freshness",
+        "exit_code": 0,
+        "stdout_bytes": 957,
+        "stderr_bytes": 0,
+        "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+          "--package",
+          "PAISHU-Codex-Current",
+          "--internal-current-selection",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/current-source-selection/GENERATOR-FINAL-SOURCE-SELECTION.json",
+          "--internal-current-selection-sha256",
+          "99b2bdd93f9edb3a308c7e6876ecd7e5d22e8b72d9812bc61ede798a583074f3"
+        ],
+        "finding_signal": false
+      }
+    },
+    "VERIFY-CHECKSUM": {
+      "revision": 191,
+      "task_id": "VERIFY-CHECKSUM",
+      "status": "SUCCEEDED",
+      "result": {
+        "schema_version": "paishu-ceo-agent/task-result-v1",
+        "task_id": "VERIFY-CHECKSUM",
+        "outcome": "SUCCEEDED",
+        "redacted_summary": "Allowlisted handler exited with code 0.",
+        "evidence_refs": [],
+        "sensitive_data_included": false,
+        "raw_session_content_included": false,
+        "runtime_mutation": false
+      },
+      "command_evidence": {
+        "handler": "verify-current-checksum",
+        "exit_code": 0,
+        "stdout_bytes": 228,
+        "stderr_bytes": 0,
+        "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_colleague_pack_checksum.sh",
+          "PAISHU-Codex-Current.SHA256.txt"
+        ],
+        "finding_signal": false
+      }
+    }
+  },
+  "current_builder": "CURRENT-BUILDER-AFTER-PLATFORM-RECEIPT.json",
+  "Root_actual_zip": "ROOT-ACTUAL-CURRENT-ZIP-ACCEPTANCE.json",
+  "stdout_provenance": {
+    "VERIFY-RESTORE": "direct exact native second-attempt output",
+    "VERIFY-PACKAGE-FRESHNESS": "new independent read-only stdout; initial miscaptured stream preserved separately",
+    "VERIFY-CHECKSUM": "new independent read-only stdout; initial miscaptured stream preserved separately"
+  },
+  "capture_repair": "CURRENT-FRESHNESS-CHECKSUM-CAPTURE-REPAIR.json",
+  "first_restore_failed_preserved": "VERIFY-RESTORE-ATTEMPT1-FAILED.json",
+  "historical_post_audit_G15_not_rewritten": true,
+  "raw_HostMemory_parity": false,
+  "mutation_authority": false
+}

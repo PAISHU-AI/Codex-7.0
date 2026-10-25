@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paishu.local/schemas/live-skill-sync-authorization-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "user_approved", "platform_permission_confirmed", "apply", "plan_id", "plan_file_sha256", "plan_sha256", "target_set_sha256", "handler_sha256", "live_root", "authorization_flag"],
+  "properties": {
+    "schema": {"const": "paishu-live-skill-sync-authorization/v1"},
+    "user_approved": {"const": true},
+    "platform_permission_confirmed": {"const": true},
+    "apply": {"const": true},
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "handler_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "live_root": {"const": "/Users/hinchamtsang/.codex/skills"},
+    "authorization_flag": {"type": "string", "pattern": "^APPLY_EXACT_PLAN_[0-9A-F]{64}$"}
+  }
+}

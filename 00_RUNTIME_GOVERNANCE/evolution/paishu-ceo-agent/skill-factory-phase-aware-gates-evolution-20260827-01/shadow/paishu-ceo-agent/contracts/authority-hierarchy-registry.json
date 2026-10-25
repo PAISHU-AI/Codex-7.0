@@ -1,0 +1,585 @@
+{
+  "schema_version": "paishu-ceo-agent/authority-hierarchy-registry-v1",
+  "registry_version": "1.4.0",
+  "active_routes": [
+    "PAISHU Source Route"
+  ],
+    "canonical_source": {
+        "authority_domain": "canonical-portable",
+        "authority_identity_and_precedence_invariant": true,
+        "id": "canonical-portable",
+        "role": "sole-runtime-source-authority",
+        "primary_root": "portable-runtime",
+    "governed_companion_sources": [
+      "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+            "skill_system/codex-v5"
+        ],
+        "governed_companion_sources_share_authority_domain": true,
+        "migration_source_includes_governed_companions": true,
+        "governed_contents_evolvable_only_via": "A3",
+        "change_action_class": "A3",
+    "portable_first": true,
+    "required_gates": [
+      "current-audit",
+      "exact-target-prehashes",
+      "frozen-plan-digest",
+      "plan-bound-user-approval",
+      "host-platform-permission",
+      "portable-first-apply",
+      "focused-verification",
+      "post-audit"
+    ]
+  },
+  "derived_surfaces": {
+    "live": {
+      "role": "execution-mirror",
+      "derives_from": "canonical-portable",
+      "action_class": "A4",
+      "can_override_source": false
+    },
+    "current": {
+      "role": "delivery-derivative",
+      "derives_from": "canonical-portable",
+      "action_class": "A4",
+      "can_override_source": false,
+      "stale_predecessor_blocks_authorized_replacement": false
+    }
+  },
+  "execution_hierarchy": {
+    "scope": "ceo-owned-cross-layer-management",
+    "direction": [
+      "paishu-ceo-agent",
+      "domain-owner",
+      "skill"
+    ],
+    "nodes": {
+      "paishu-ceo-agent": {
+        "role": "highest-bounded-execution-integrator",
+        "source_authority": false,
+        "approval_authority": false,
+        "platform_authority": false,
+        "global_router": false,
+        "dispatch_targets": [
+          "domain-owner"
+        ]
+      },
+      "domain-owner": {
+        "role": "domain-director",
+        "registered_domain_required": true,
+        "cross_owner_authority": false,
+        "dispatch_targets": [
+          "skill"
+        ]
+      },
+      "skill": {
+        "role": "subordinate-capability",
+        "active_dispatch_owner_cardinality": 1,
+        "source_authority": false,
+        "approval_authority": false,
+        "platform_authority": false,
+        "may_escalate_privilege": false,
+        "dispatch_targets": []
+      }
+    },
+    "allowed_edges": [
+      [
+        "paishu-ceo-agent",
+        "domain-owner"
+      ],
+      [
+        "domain-owner",
+        "skill"
+      ]
+    ],
+    "forbidden_edges": [
+      [
+        "domain-owner",
+        "paishu-ceo-agent"
+      ],
+      [
+        "skill",
+        "domain-owner"
+      ],
+      [
+        "skill",
+        "paishu-ceo-agent"
+      ],
+      [
+        "paishu-ceo-agent",
+        "skill"
+      ],
+      [
+        "host",
+        "skill"
+      ],
+      [
+        "domain-owner",
+        "host"
+      ],
+      [
+        "skill",
+        "host"
+      ]
+    ]
+  },
+  "coordination_routing_edges": [
+    [
+      "host",
+      "domain-owner"
+    ]
+  ],
+  "entry_conditions": {
+    "host-to-domain-owner": {
+      "ceo_scope_outcome": "NARROW_OWNER",
+      "remaining_host_gates": "resolved",
+      "registered_domain_owner_required": true
+    },
+    "paishu-ceo-agent-to-domain-owner": {
+      "ceo_scope_outcome": "DELEGATE",
+      "bounded_ceo_owned_scope_required": true
+    }
+  },
+  "host_boundary": {
+    "role": "coordination-routing-entry",
+    "domain_owner": false,
+    "source_authority": false,
+    "approval_authority": false,
+    "platform_authority": false,
+    "direct_skill_dispatch": false
+  },
+  "cleanup_governance_owner": "paishu-cleaner-agent",
+  "cleanup_governance_boundary": {
+    "scope": "ordinary-cleanup-triage-and-continuation",
+    "priority_labels": [
+      "P0",
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "mutation_authority": false,
+    "priority_labels_grant_mutation_authority": false,
+    "mutation_requires": [
+      "applicable-a3-a4",
+      "exact-plan",
+      "platform-permission",
+      "engine-capability"
+    ],
+    "prohibited_cleanup_executors": [
+      "paishu-ceo-agent",
+      "domain-owner",
+      "skill"
+    ]
+  },
+  "domain_directors": [
+    {
+      "id": "architect",
+      "role_mesh_role": "Architect",
+      "display": "系统架构专家马丁·福勒"
+    },
+    {
+      "id": "coder",
+      "role_mesh_role": "Coder",
+      "display": "软件实现专家林纳斯·托瓦兹"
+    },
+    {
+      "id": "debugger",
+      "role_mesh_role": "Debugger",
+      "display": "故障诊断专家布兰登·格雷格"
+    },
+    {
+      "id": "project-assistant",
+      "role_mesh_role": "Project Assistant",
+      "display": "项目知识与状态专家蒂亚戈·福特"
+    },
+    {
+      "id": "rule-governor",
+      "role_mesh_role": "Rule Governor",
+      "display": "运行时治理专家吉恩·金"
+    },
+    {
+      "id": "information-expert",
+      "role_mesh_role": "Information Expert",
+      "display": "研究与事实核验专家卡尔·萨根"
+    },
+    {
+      "id": "content-expert",
+      "role_mesh_role": "Content Expert",
+      "display": "内容策略与文案专家大卫·奥格威"
+    },
+    {
+      "id": "office-expert",
+      "role_mesh_role": "Office Expert",
+      "display": "文档与办公交付专家爱德华·塔夫特"
+    },
+    {
+      "id": "product-expert",
+      "role_mesh_role": "Product Expert",
+      "display": "产品与需求专家马蒂·卡根"
+    },
+    {
+      "id": "design-expert",
+      "role_mesh_role": "Design Expert",
+      "display": "UI/UX 与视觉设计专家唐·诺曼"
+    },
+    {
+      "id": "security-expert",
+      "role_mesh_role": "Security Expert",
+      "display": "安全与权限专家布鲁斯·施奈尔"
+    },
+    {
+      "id": "automation-expert",
+      "role_mesh_role": "Automation Expert",
+      "display": "自动化与发布专家杰兹·亨布尔"
+    },
+    {
+      "id": "runtime-agent-expert",
+      "role_mesh_role": "Runtime Agent Expert",
+      "display": "Agent 与工具集成专家安德烈·卡帕西"
+    },
+    {
+      "id": "multimedia-expert",
+      "role_mesh_role": "Multimedia Expert",
+      "display": "多媒体与生成媒体专家雷菲克·阿纳多尔"
+    }
+  ],
+  "executive_domain_agents": [
+    {
+      "id": "cto",
+      "agent_name": "paishu-cto-agent",
+      "display": "CTO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "technology-strategy",
+        "engineering-architecture",
+        "product-technical-delivery",
+        "technical-risk"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cto-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cfo",
+      "agent_name": "paishu-cfo-agent",
+      "display": "CFO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "finance-strategy",
+        "budget-cost",
+        "capital-planning",
+        "financial-risk"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cfo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cio",
+      "agent_name": "paishu-cio-agent",
+      "display": "CIO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "information-systems",
+        "data-governance",
+        "digital-transformation",
+        "enterprise-it-security-coordination"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cio-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "coo",
+      "agent_name": "paishu-coo-agent",
+      "display": "COO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "operations-strategy",
+        "operating-cadence",
+        "process-execution",
+        "cross-functional-coordination"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-coo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cro",
+      "agent_name": "paishu-cro-agent",
+      "display": "CRO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "enterprise-risk",
+        "market-risk",
+        "financial-risk-coordination",
+        "operational-risk"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cro-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cmo",
+      "agent_name": "paishu-cmo-agent",
+      "display": "CMO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "marketing-strategy",
+        "market-insight",
+        "campaign-growth",
+        "customer-acquisition"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cmo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cdo",
+      "agent_name": "paishu-cdo-agent",
+      "display": "CDO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "data-strategy",
+        "analytics",
+        "metrics-decisioning",
+        "data-governance-coordination",
+        "data-asset-management",
+        "data-value-realization",
+        "enterprise-digital-transformation",
+        "digital-business-coordination",
+        "data-culture"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cdo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cco",
+      "agent_name": "paishu-cco-agent",
+      "display": "CCO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "compliance-strategy",
+        "regulatory-controls",
+        "policy-governance",
+        "compliance-risk"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cco-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cbo",
+      "agent_name": "paishu-cbo-agent",
+      "display": "CBO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "brand-strategy",
+        "brand-identity",
+        "brand-voice",
+        "brand-communications"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cbo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cno",
+      "agent_name": "paishu-cno-agent",
+      "display": "CNO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "negotiation-strategy",
+        "deal-structure",
+        "partnership-negotiation",
+        "stakeholder-alignment"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cno-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cqo",
+      "agent_name": "paishu-cqo-agent",
+      "display": "CQO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "quality-strategy",
+        "quality-management",
+        "standards-assurance",
+        "service-quality"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cqo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    },
+    {
+      "id": "cgo",
+      "agent_name": "paishu-cgo-agent",
+      "display": "CGO",
+      "domain_owner": true,
+      "reports_to": "paishu-ceo-agent",
+      "owned_domains": [
+        "growth-strategy",
+        "funnel-optimization",
+        "user-growth",
+        "revenue-growth"
+      ],
+      "can_dispatch_skills": true,
+      "dispatch_path": [
+        "paishu-ceo-agent",
+        "paishu-cgo-agent",
+        "skill"
+      ],
+      "source_authority": false,
+      "approval_authority": false,
+      "platform_authority": false,
+      "global_router": false,
+      "live_sync_authority": false,
+      "current_rebuild_authority": false,
+      "same_named_skill_allowed": false
+    }
+  ],
+  "coordination_roles_not_domain_directors": [
+    "Visible Assistant",
+    "Host"
+  ],
+  "enforcement": {
+    "reverse_privilege": "deny",
+    "direct_skill_escalation": "deny",
+    "unregistered_cross_owner_interference": "deny",
+    "canonical_source_override": "deny",
+    "approval_manufacture": "deny",
+    "platform_permission_manufacture": "deny",
+    "third_active_route": "deny",
+    "global_router_expansion": "deny"
+  },
+  "external_constraints": {
+    "system_developer_user_project_precedence": "preserved",
+    "host_platform_permission_required": true,
+    "approval_does_not_create_platform_permission": true,
+    "platform_permission_does_not_create_approval": true
+  }
+}

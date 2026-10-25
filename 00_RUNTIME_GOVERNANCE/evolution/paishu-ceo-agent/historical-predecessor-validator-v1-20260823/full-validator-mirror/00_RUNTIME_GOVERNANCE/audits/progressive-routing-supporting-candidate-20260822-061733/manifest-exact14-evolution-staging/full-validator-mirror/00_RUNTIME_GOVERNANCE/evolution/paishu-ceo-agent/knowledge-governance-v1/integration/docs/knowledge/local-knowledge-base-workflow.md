@@ -1,0 +1,134 @@
+# Local Knowledge Base Workflow
+
+## Read When
+
+Before ingesting FAQ, SOP, people, product, case, research, policy, technical interface, RAG material, or knowledge-governance content.
+
+## Owner
+
+Project assistant + Knowledge Base Architect + Rule Governor.
+
+## Update Trigger
+
+Local knowledge roots, category folders, routing policy, skill compilation rules,
+or migration package behavior changes.
+
+## Validation
+
+Every registered root has a valid `.paishu-knowledge-root.json`,
+`python3 scripts/audit_knowledge_governance.py` discovers and validates all roots,
+and `bash scripts/final_release_check.sh` passes.
+
+## Decision
+
+The user wants future fed knowledge content compiled into local knowledge bases using installed professional skills.
+
+This decision is correct with one boundary:
+
+- Build a local knowledge base first with `knowledge-base-architect`.
+- Compile to installable `.skill` only when the knowledge base needs to be portable, installable, reusable by colleagues, or directly invoked by Codex.
+
+This avoids turning every small note into an over-engineered skill while preserving a clean upgrade path.
+
+## Default Root And Dynamic Registration
+
+The default local knowledge retrieval area is:
+
+```text
+knowledge-retrieval/
+```
+
+It is a project-root directory and is included in the colleague pack. It is not
+the only possible knowledge root.
+
+Any number of additional project-local knowledge roots may be registered by
+placing `.paishu-knowledge-root.json` at that root. The marker defines a stable
+root ID, metadata globs, exclusions, and optional vector projections. The PAISHU
+CEO G10 gate discovers markers dynamically; it does not hardcode a root count,
+folder inventory, metadata count, publish count, or vector-document count.
+
+New files under a registered root are included automatically on the next
+foreground audit. Metadata-bearing assets outside registered roots are reported
+as candidates for owner review; they are not silently registered or ingested.
+
+## Category Folders
+
+| Category | Folder |
+|---|---|
+| Intake | `knowledge-retrieval/00_INBOX/` |
+| FAQ | `knowledge-retrieval/01_FAQ/` |
+| SOP | `knowledge-retrieval/02_SOP/` |
+| People | `knowledge-retrieval/03_PEOPLE/` |
+| Products | `knowledge-retrieval/04_PRODUCTS/` |
+| Cases | `knowledge-retrieval/05_CASES/` |
+| Research | `knowledge-retrieval/06_RESEARCH/` |
+| Policies | `knowledge-retrieval/07_POLICIES/` |
+| Technical interfaces | `knowledge-retrieval/08_TECH_INTERFACES/` |
+| RAG materials | `knowledge-retrieval/09_RAG_MATERIALS/` |
+| Governance | `knowledge-retrieval/10_GOVERNANCE/` |
+| Compiled skills | `knowledge-retrieval/99_COMPILED_SKILLS/` |
+
+## Skill Workflow
+
+```text
+messy input
+-> optional knowledge-alchemist extraction
+-> knowledge-base-architect local KB asset
+-> optional paishu-knowledge-pipeline orchestration for cleaning, publishing, and validation
+-> optional paishu-vector-knowledge-service derived retrieval projection
+-> optional knowledge-graph-skill-builder .skill compilation
+```
+
+## Routing Rule
+
+This workflow is passive. It activates when the user feeds knowledge material, asks to create/search/reuse a knowledge base, or the current task clearly needs stored knowledge. The existence of `knowledge-retrieval/` or a broad keyword is not enough to trigger ingestion or `.skill` compilation.
+
+When the user feeds FAQ, SOP, people, product, case, research, policy, technical interface, RAG source, or knowledge-governance material:
+
+1. Route to `knowledge-base-architect` first.
+2. Store the knowledge under the task-selected registered root; use
+   `knowledge-retrieval/<category>/` when no other registered owner is selected.
+3. Add metadata and review state.
+4. Only when the user requests global retrieval, vector synchronization, RAG publication, or the task acceptance requires it, hand the reviewed asset to `paishu-vector-knowledge-service` for a derived incremental projection.
+5. Use `knowledge-graph-skill-builder` only when `.skill` packaging is needed.
+6. Store generated `.skill` packages under the selected root's governed compiled
+   output; the default is `knowledge-retrieval/99_COMPILED_SKILLS/`.
+
+## Anti-Overengineering Rule
+
+Do not compile into `.skill` by default for:
+
+- one-off notes;
+- temporary drafts;
+- tiny source fragments;
+- content not expected to be reused;
+- content with unresolved sensitive data or permissions.
+
+Instead, keep the material as a local knowledge entry and mark gaps as `待补充` or `待审核`.
+
+## Active Hook Boundary
+
+Registered knowledge roots are storage and retrieval areas, not automatic
+ingestion daemons. Discovery and read-only audit run only in the current
+foreground governance task. Do not ingest, normalize, compile, or mutate a root
+unless the user asks for it, a task needs it, or a higher-priority project rule
+explicitly requires it.
+
+The global vector database is also a passive derived projection. It accelerates discovery after an explicit publication/synchronization trigger, but never replaces the source files, source review, or the content-production knowledge gate.
+
+## Content Production Knowledge Gate
+
+Before producing final or near-final Office / Creative content, the assistant must search and read related local knowledge first.
+
+Covered production includes articles, copy, speeches, scripts, social posts, cards, posters, PPT/deck/courseware text, reports, proposals, strategy memos, business analysis, legal/policy/tender drafts, FAQ, SOP, and customer-facing materials.
+
+Gate sequence:
+
+1. Identify subject, audience, deliverable type, and required categories.
+2. Search the matching folders across registered roots, beginning with
+   `knowledge-retrieval/` when it owns the subject.
+3. Read relevant files before writing final content.
+4. If relevant knowledge exists but is incomplete, ask for the missing source.
+5. If no relevant knowledge exists, stop content production and ask the user to submit source material.
+
+The assistant may provide an intake checklist, but must not produce final content from unsupported assumptions.

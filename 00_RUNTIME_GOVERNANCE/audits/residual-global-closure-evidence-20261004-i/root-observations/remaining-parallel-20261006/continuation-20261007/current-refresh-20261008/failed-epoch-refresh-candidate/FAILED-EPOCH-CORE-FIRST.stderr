@@ -1,0 +1,33 @@
+test_failed_epoch_actual_CLI_prepare_replace_fixed_six (test_current_refresh_resume.FailedEpochTests.test_failed_epoch_actual_CLI_prepare_replace_fixed_six) ... ERROR
+
+======================================================================
+ERROR: test_failed_epoch_actual_CLI_prepare_replace_fixed_six (test_current_refresh_resume.FailedEpochTests.test_failed_epoch_actual_CLI_prepare_replace_fixed_six)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_current_refresh_resume.py", line 778, in test_failed_epoch_actual_CLI_prepare_replace_fixed_six
+    self.prepare_refresh();f=self.f;n=self.n
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_current_refresh_resume.py", line 702, in prepare_refresh
+    self.normal_failed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_current_refresh_resume.py", line 697, in normal_failed
+    self.t.validate_archive(self.r,f.root,pred)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py", line 225, in validate_archive
+    if failed:readonly=validate_recovered_failed_archive(runtime,project,prior,previous,binding,history)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py", line 174, in validate_recovered_failed_archive
+    return validate_normal_failed_attempt(runtime,project,prior,previous,binding,history,actual)
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py", line 127, in validate_normal_failed_attempt
+    command=reference(project,actual['command']);command_path=project/actual['command']['relative_path']
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py", line 24, in reference
+    need(path.startswith('00_RUNTIME_GOVERNANCE/audits/') and '/root-observations/' in path,'lifecycle_Root_path')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/failed-epoch-overlay-7rlpjj51/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_lifecycle_Root_path
+
+----------------------------------------------------------------------
+Ran 1 test in 1.093s
+
+FAILED (errors=1)

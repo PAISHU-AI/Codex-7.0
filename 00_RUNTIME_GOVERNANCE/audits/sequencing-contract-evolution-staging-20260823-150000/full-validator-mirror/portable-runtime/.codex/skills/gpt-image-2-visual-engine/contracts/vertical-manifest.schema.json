@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-image-vertical-manifest/v1",
+  "title": "PAISHU Image Vertical Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_name",
+    "owner",
+    "role",
+    "active_route",
+    "invocation_policy",
+    "demand_classes",
+    "operations",
+    "model_policy",
+    "engine_dependency",
+    "contracts",
+    "exclusions",
+    "qa_profile"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu-image-vertical-manifest/v1"},
+    "skill_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "owner": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "role": {"const": "vertical-job-compiler"},
+    "active_route": {"const": "PAISHU Source Route"},
+    "invocation_policy": {"enum": ["intent-routed", "explicit-only"]},
+    "demand_classes": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"}},
+    "operations": {"type": "array", "minItems": 1, "items": {"enum": ["generate", "edit"]}},
+    "model_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_path", "direct_builtin_invocation_allowed", "external_execution_allowed", "fallback_allowed", "unavailability_status"],
+      "properties": {
+        "execution_path": {"const": "system-built-in-gpt-image-2"},
+        "direct_builtin_invocation_allowed": {"const": false},
+        "external_execution_allowed": {"const": false},
+        "fallback_allowed": {"const": false},
+        "unavailability_status": {"const": ["unavailable", "manual_check"]}
+      }
+    },
+    "engine_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill_name", "required"],
+      "properties": {
+        "skill_name": {"const": "gpt-image-2-visual-engine"},
+        "required": {"const": true}
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["job", "result"],
+      "properties": {
+        "job": {"const": "paishu-image-job/v1"},
+        "result": {"const": "paishu-image-result/v1"}
+      }
+    },
+    "exclusions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "qa_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile_id", "required_checks", "exact_glyph_qa"],
+      "properties": {
+        "profile_id": {"type": "string", "minLength": 1},
+        "required_checks": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "exact_glyph_qa": {"type": "boolean"}
+      }
+    }
+  }
+}

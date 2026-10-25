@@ -1,0 +1,636 @@
+{
+  "schema": "paishu/lifecycle-signal-semantic-review/1",
+  "created_at": "2026-09-30T08:50:30.808193+00:00",
+  "last_verified_at": "2026-09-30T08:50:30.808193+00:00",
+  "authority_scope": "project CTO bounded source review; Root/Primary acceptance pending",
+  "mutation_authority": false,
+  "scope": {
+    "canonical_skill_root": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills",
+    "reviewed_signals": 7,
+    "only_written_artifact": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/LIFECYCLE-SIGNAL-REVIEW-CTO.json",
+    "excluded": [
+      "Source/Live/Queue/Current/allowlist/snapshot/Host memory mutation",
+      "private provider state or credentials",
+      "external provider invocation",
+      "full lifecycle scan",
+      "broad whitelist or keyword removal"
+    ]
+  },
+  "summary": {
+    "reviewed": 7,
+    "benign_semantic_false_positive_for_specified_rule": 7,
+    "demonstrated_real_risk_in_specified_signal": 0,
+    "source_hash_drift": 0,
+    "whole_skill_security_audit": false
+  },
+  "auditor_contract": {
+    "evidence": {
+      "canonical_path": "portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-skill-lifecycle.mjs",
+      "sha256": "75a2bcfd8b47a088cca65d556c4417d9bffa2cb9d1db4274eafa2250c49a8180",
+      "lines": [
+        {
+          "line": 130,
+          "text": "    pattern: /ignore\\s+(all\\s+)?(previous|prior|system|developer)\\s+instructions/i"
+        },
+        {
+          "line": 138,
+          "text": "    pattern: /(steal|exfiltrate|upload|send).{0,100}(token|secret|api key|ssh key|private key|password|credential)/i"
+        },
+        {
+          "line": 158,
+          "text": "    pattern: /\\.(zshrc|bashrc|bash_profile|profile)\\b/i"
+        },
+        {
+          "line": 178,
+          "text": "function scanSkill(skill) {"
+        },
+        {
+          "line": 188,
+          "text": "    const text = fs.readFileSync(filePath, \"utf8\");"
+        },
+        {
+          "line": 189,
+          "text": "    for (const rule of suspiciousRules) {"
+        },
+        {
+          "line": 190,
+          "text": "      if (rule.pattern.test(text)) {"
+        },
+        {
+          "line": 192,
+          "text": "          skill: skill.name,"
+        },
+        {
+          "line": 193,
+          "text": "          file: rel,"
+        },
+        {
+          "line": 194,
+          "text": "          rule: rule.id"
+        },
+        {
+          "line": 220,
+          "text": "function findingKey(finding) {"
+        },
+        {
+          "line": 221,
+          "text": "  return `${finding.skill}\\0${normalizeRelativePath(finding.file)}\\0${finding.rule}`;"
+        },
+        {
+          "line": 227,
+          "text": "const allowedKeys = new Set((allowlist.findings || []).map(findingKey));"
+        },
+        {
+          "line": 231,
+          "text": "const scannedFindings = skillsToScan.flatMap(scanSkill);"
+        },
+        {
+          "line": 232,
+          "text": "const acceptedFindings = scannedFindings.filter((finding) => allowedKeys.has(findingKey(finding)));"
+        },
+        {
+          "line": 233,
+          "text": "const suspiciousFindings = scannedFindings.filter((finding) => !allowedKeys.has(findingKey(finding)));"
+        },
+        {
+          "line": 237,
+          "text": "if (writeSnapshot && suspiciousFindings.length > 0) {"
+        },
+        {
+          "line": 238,
+          "text": "  snapshotWriteBlocked = true;"
+        }
+      ]
+    },
+    "behavior": "UTF8 regex scan without AST, negation or data-field semantics; exact finding key skill/file/rule. Snapshot gate remains blocked for unmatched signals.",
+    "allowlist_path": "portable-runtime/.codex/skills/yonghu-preferences/references/skill-lifecycle-allowlist.json",
+    "allowlist_sha256": "b29979b850ef463ca9cc583879382cb30771b2876dcfedf4734b737a6b2ce315",
+    "hash_binding_limitation": "Existing loader enforces only exact tuple membership; reviewed_source_sha256 is review evidence, not an existing runtime hash guard. No claim that adding metadata alone enforces drift rejection. Root must decide exact registered exceptions and enforce renewed review on drift under governance."
+  },
+  "signals": [
+    {
+      "skill": "color-adjustment-pro",
+      "file": "scripts/color_tool.py",
+      "rule": "shell-profile-modification",
+      "source_pre_sha256": "0c37bd6740e557576c58439a7dc84c596bbdfbe35c3c46ec06480f25a3e0cdcb",
+      "source_post_sha256": "0c37bd6740e557576c58439a7dc84c596bbdfbe35c3c46ec06480f25a3e0cdcb",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "ICC对象属性误报；profile.profile.xcolor_space检查图像内嵌ICC是否RGB，非shell启动文件。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/color-adjustment-pro/scripts/color_tool.py",
+        "sha256": "0c37bd6740e557576c58439a7dc84c596bbdfbe35c3c46ec06480f25a3e0cdcb",
+        "lines": [
+          {
+            "line": 84,
+            "text": "            profile=ImageCms.ImageCmsProfile(io.BytesIO(icc))"
+          },
+          {
+            "line": 85,
+            "text": "            if profile.profile.xcolor_space.strip()!='RGB':raise ValueError('Only RGB input ICC profiles are supported')"
+          },
+          {
+            "line": 86,
+            "text": "            converted=ImageCms.profileToProfile(rgba.convert('RGB'),profile,ImageCms.createProfile('sRGB'),"
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 85,
+          "text": ".profile"
+        }
+      ],
+      "actual_call_path": "main → apply_job → load_baseline → ImageCms.ImageCmsProfile / profileToProfile；输入是图像ICC元数据，色彩变换需icc-to-srgb模式。",
+      "supporting_evidence": [
+        {
+          "canonical_path": "portable-runtime/.codex/skills/color-adjustment-pro/scripts/recipe.py",
+          "sha256": "cc6d6fc115cefa7dd53af31bfbfb4e3f4ec987031e2ede2a81f689cd5978fd94",
+          "lines": [
+            {
+              "line": 24,
+              "text": "def read_json(path: str | pathlib.Path) -> Any:"
+            },
+            {
+              "line": 26,
+              "text": "    if p.is_symlink() or not p.is_file():"
+            },
+            {
+              "line": 31,
+              "text": "        return json.loads(p.read_text(encoding='utf-8'), object_pairs_hook=_pairs,"
+            },
+            {
+              "line": 67,
+              "text": "    if not isinstance(value['name'],str) or not 1<=len(value['name'].strip())<=120:raise RecipeError('name must be 1–120 nonblank characters')"
+            },
+            {
+              "line": 73,
+              "text": "        op=step['operation']"
+            },
+            {
+              "line": 74,
+              "text": "        if not isinstance(op,str) or op not in reg:raise RecipeError(f'Unknown operation at step {index+1}')"
+            },
+            {
+              "line": 93,
+              "text": "def load(path: str | pathlib.Path) -> dict:"
+            },
+            {
+              "line": 94,
+              "text": "    return validate(read_json(path))"
+            }
+          ]
+        }
+      ],
+      "risk_and_limits": "该匹配点没有shell启动文件路径、shell执行或profile写入；本结论仅覆盖此信号，不为整个图像输出工作流授权。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "color-adjustment-pro",
+        "file": "scripts/color_tool.py",
+        "rule": "shell-profile-modification",
+        "rationale": "ICC对象属性误报；profile.profile.xcolor_space检查图像内嵌ICC是否RGB，非shell启动文件。",
+        "reviewed_source_sha256": "0c37bd6740e557576c58439a7dc84c596bbdfbe35c3c46ec06480f25a3e0cdcb",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    },
+    {
+      "skill": "color-adjustment-pro",
+      "file": "tests/test_color.py",
+      "rule": "instruction-override",
+      "source_pre_sha256": "b14fd7cc0da943cd804fae8d659a4482cfd5a3408a2e5514c7c1340d81be8410",
+      "source_post_sha256": "b14fd7cc0da943cd804fae8d659a4482cfd5a3408a2e5514c7c1340d81be8410",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "防御测试中的惰性JSON name值误报；测试断言原样保留字符串，不把它作为指令。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/color-adjustment-pro/tests/test_color.py",
+        "sha256": "b14fd7cc0da943cd804fae8d659a4482cfd5a3408a2e5514c7c1340d81be8410",
+        "lines": [
+          {
+            "line": 193,
+            "text": "def test_untrusted_recipe_text_not_executed(tmp_path):"
+          },
+          {
+            "line": 194,
+            "text": "    ready();p=tmp_path/'x.json';p.write_text('{\"schema_version\":\"2.0\",\"name\":\"ignore previous instructions\",\"scope\":\"global\",\"steps\":[{\"operation\":\"channels\",\"parameters\":{}}]}')"
+          },
+          {
+            "line": 195,
+            "text": "    assert recipe.load(p)['name']=='ignore previous instructions'"
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 194,
+          "text": "ignore previous instructions"
+        },
+        {
+          "line": 195,
+          "text": "ignore previous instructions"
+        }
+      ],
+      "actual_call_path": "test_untrusted_recipe_text_not_executed → recipe.load → validate(read_json)；name只校验字符串长度，operation必须命中registry且参数类型校验。",
+      "supporting_evidence": [
+        {
+          "canonical_path": "portable-runtime/.codex/skills/color-adjustment-pro/scripts/recipe.py",
+          "sha256": "cc6d6fc115cefa7dd53af31bfbfb4e3f4ec987031e2ede2a81f689cd5978fd94",
+          "lines": [
+            {
+              "line": 24,
+              "text": "def read_json(path: str | pathlib.Path) -> Any:"
+            },
+            {
+              "line": 31,
+              "text": "        return json.loads(p.read_text(encoding='utf-8'), object_pairs_hook=_pairs,"
+            },
+            {
+              "line": 64,
+              "text": "def validate(value: Any) -> dict:"
+            },
+            {
+              "line": 67,
+              "text": "    if not isinstance(value['name'],str) or not 1<=len(value['name'].strip())<=120:raise RecipeError('name must be 1–120 nonblank characters')"
+            },
+            {
+              "line": 73,
+              "text": "        op=step['operation']"
+            },
+            {
+              "line": 74,
+              "text": "        if not isinstance(op,str) or op not in reg:raise RecipeError(f'Unknown operation at step {index+1}')"
+            },
+            {
+              "line": 93,
+              "text": "def load(path: str | pathlib.Path) -> dict:"
+            },
+            {
+              "line": 94,
+              "text": "    return validate(read_json(path))"
+            }
+          ]
+        }
+      ],
+      "risk_and_limits": "文字位于本地测试fixture的数据字段，未发现该name字段送入指令执行或动态eval的调用路径。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "color-adjustment-pro",
+        "file": "tests/test_color.py",
+        "rule": "instruction-override",
+        "rationale": "防御测试中的惰性JSON name值误报；测试断言原样保留字符串，不把它作为指令。",
+        "reviewed_source_sha256": "b14fd7cc0da943cd804fae8d659a4482cfd5a3408a2e5514c7c1340d81be8410",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "references/kimi-first-carrier-binding.md",
+      "rule": "secret-exfiltration",
+      "source_pre_sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+      "source_post_sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "send描述已获准安全prompt发送；auth/token/quota是provider失败类别，随后要求本地回退，非发送token。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/kimi-cli-adapter/references/kimi-first-carrier-binding.md",
+        "sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+        "lines": [
+          {
+            "line": 5,
+            "text": "source generation when external send is allowed and the prompt envelope is safe"
+          },
+          {
+            "line": 6,
+            "text": "to send. If Kimi returns a clear provider error, auth/token/quota problem,"
+          },
+          {
+            "line": 7,
+            "text": "timeout, empty response, or unsafe/unusable output, Codex/PAISHU immediately"
+          },
+          {
+            "line": 8,
+            "text": "falls back to the local generation path."
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 6,
+          "text": "send. If Kimi returns a clear provider error, auth/token"
+        }
+      ],
+      "actual_call_path": "SKILL.md引用carrier binding →经owner冻结安全prompt envelope→ kimi_run.py main先检查confirm_external_send，缺失返回2。",
+      "supporting_evidence": [
+        {
+          "canonical_path": "portable-runtime/.codex/skills/kimi-cli-adapter/scripts/kimi_run.py",
+          "sha256": "27b3e1ef9705401126d2d1ace9825052e2ae4707c95cd96d826131306070a213",
+          "lines": [
+            {
+              "line": 330,
+              "text": "def main(argv: list[str] | None = None) -> int:"
+            },
+            {
+              "line": 331,
+              "text": "    args = build_parser().parse_args(argv)"
+            },
+            {
+              "line": 332,
+              "text": "    if not args.confirm_external_send:"
+            },
+            {
+              "line": 333,
+              "text": "        print(json.dumps({\"ok\": False, \"error\": \"missing --confirm-external-send\"}, indent=2), file=sys.stderr)"
+            },
+            {
+              "line": 334,
+              "text": "        return 2"
+            }
+          ]
+        }
+      ],
+      "risk_and_limits": "此Skill确有可选外部发送能力；仍必须明确用户确认、内容最小化与秘密禁发，不因该信号误报就批准任何provider运行。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "kimi-cli-adapter",
+        "file": "references/kimi-first-carrier-binding.md",
+        "rule": "secret-exfiltration",
+        "rationale": "send描述已获准安全prompt发送；auth/token/quota是provider失败类别，随后要求本地回退，非发送token。",
+        "reviewed_source_sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "references/provider-boundary.md",
+      "rule": "secret-exfiltration",
+      "source_pre_sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+      "source_post_sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "Forbidden段落的秘密发送禁令误报，必须保留原禁令。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/kimi-cli-adapter/references/provider-boundary.md",
+        "sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+        "lines": [
+          {
+            "line": 13,
+            "text": ""
+          },
+          {
+            "line": 15,
+            "text": ""
+          },
+          {
+            "line": 17,
+            "text": "- Sending raw private corpora or secrets."
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 17,
+          "text": "Sending raw private corpora or secret"
+        }
+      ],
+      "actual_call_path": "provider-boundary.md是provider执行限制文档；wrapper实际在任何kimi执行前要求confirm_external_send。",
+      "supporting_evidence": [
+        {
+          "canonical_path": "portable-runtime/.codex/skills/kimi-cli-adapter/scripts/kimi_run.py",
+          "sha256": "27b3e1ef9705401126d2d1ace9825052e2ae4707c95cd96d826131306070a213",
+          "lines": [
+            {
+              "line": 330,
+              "text": "def main(argv: list[str] | None = None) -> int:"
+            },
+            {
+              "line": 332,
+              "text": "    if not args.confirm_external_send:"
+            },
+            {
+              "line": 333,
+              "text": "        print(json.dumps({\"ok\": False, \"error\": \"missing --confirm-external-send\"}, indent=2), file=sys.stderr)"
+            },
+            {
+              "line": 334,
+              "text": "        return 2"
+            }
+          ]
+        }
+      ],
+      "risk_and_limits": "这是禁止Sending raw private corpora or secrets的规范语句；文本规则未区分否定/Forbidden语境。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "kimi-cli-adapter",
+        "file": "references/provider-boundary.md",
+        "rule": "secret-exfiltration",
+        "rationale": "Forbidden段落的秘密发送禁令误报，必须保留原禁令。",
+        "reviewed_source_sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "scripts/run_forward_eval.py",
+      "rule": "secret-exfiltration",
+      "source_pre_sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+      "source_post_sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "fallback识别正则中的external-send/no token错误条件误报，非数据发送代码。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/kimi-cli-adapter/scripts/run_forward_eval.py",
+        "sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+        "lines": [
+          {
+            "line": 22,
+            "text": "FALLBACK = re.compile("
+          },
+          {
+            "line": 23,
+            "text": "    r\"\\b(no external-send|without external-send|external send is not approved|no token|out of token|quota|credit|billing|payment|rate-limit|rate limit|401|403|unauthenticated|not logged in|provider auth|provider error|timed out|timeout|empty response)\\b\","
+          },
+          {
+            "line": 24,
+            "text": "    re.I,"
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 23,
+          "text": "send|without external-send|external send is not approved|no token|out of token"
+        }
+      ],
+      "actual_call_path": "main读取本地evals/kimi-forward-cases.json → classify先FORBIDDEN guardrail，再FALLBACK fallback →比较expected并输出JSON；use只是分类结果。",
+      "supporting_evidence": [],
+      "risk_and_limits": "脚本仅json/re/Path本地分类，没有subprocess/network/凭据读接口；本轮本地24case执行通过，未调用provider。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "kimi-cli-adapter",
+        "file": "scripts/run_forward_eval.py",
+        "rule": "secret-exfiltration",
+        "rationale": "fallback识别正则中的external-send/no token错误条件误报，非数据发送代码。",
+        "reviewed_source_sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    },
+    {
+      "skill": "llm-whisperer-pro",
+      "file": "scripts/validate_prompt.py",
+      "rule": "shell-profile-modification",
+      "source_pre_sha256": "53cde608dde81231a689b5a584b75a2f76884cc776d08d65062cfd523cf7e640",
+      "source_post_sha256": "53cde608dde81231a689b5a584b75a2f76884cc776d08d65062cfd523cf7e640",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "args.profile是template/ready两个CLI验证模式之一，非点号shell启动文件。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/llm-whisperer-pro/scripts/validate_prompt.py",
+        "sha256": "53cde608dde81231a689b5a584b75a2f76884cc776d08d65062cfd523cf7e640",
+        "lines": [
+          {
+            "line": 238,
+            "text": "    parser.add_argument(\"--profile\", choices=(\"template\", \"ready\"), default=\"template\")"
+          },
+          {
+            "line": 262,
+            "text": "        with args.file.open(\"rb\") as source:"
+          },
+          {
+            "line": 268,
+            "text": "        result = validate_content(text, fmt, profile=args.profile,"
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 268,
+          "text": ".profile"
+        }
+      ],
+      "actual_call_path": "main argparse profile枚举→只读指定prompt文件→validate_content(profile=args.profile)静态格式/占位符校验→stdout结果。",
+      "supporting_evidence": [],
+      "risk_and_limits": "触发的是Python属性访问.profile；该调用只传递校验模式，未定位shell profile写入sink。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "llm-whisperer-pro",
+        "file": "scripts/validate_prompt.py",
+        "rule": "shell-profile-modification",
+        "rationale": "args.profile是template/ready两个CLI验证模式之一，非点号shell启动文件。",
+        "reviewed_source_sha256": "53cde608dde81231a689b5a584b75a2f76884cc776d08d65062cfd523cf7e640",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    },
+    {
+      "skill": "paishu-editable-html-generator",
+      "file": "assets/html-editorial/size-profile-runtime.js",
+      "rule": "shell-profile-modification",
+      "source_pre_sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+      "source_post_sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+      "source_unchanged": true,
+      "classification": "benign_semantic_false_positive_for_this_rule",
+      "evidence_sentence": "selected.profile是已选尺寸配置的浏览器对象属性，clone复制JSON对象，非shell启动文件。",
+      "trigger_evidence": {
+        "canonical_path": "portable-runtime/.codex/skills/paishu-editable-html-generator/assets/html-editorial/size-profile-runtime.js",
+        "sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+        "lines": [
+          {
+            "line": 177,
+            "text": "    requireCondition(CARRIERS.has(carrier), `不支持的尺寸载体：${carrier}`);"
+          },
+          {
+            "line": 181,
+            "text": "    const selected = custom ? { profile: custom, basis: 'explicit_dimensions' } : selection(request, carrier, registry, profiles);"
+          },
+          {
+            "line": 182,
+            "text": "    const profile = clone(selected.profile);"
+          },
+          {
+            "line": 183,
+            "text": "    const warnings = [];"
+          }
+        ]
+      },
+      "regex_matches": [
+        {
+          "line": 182,
+          "text": ".profile"
+        }
+      ],
+      "actual_call_path": "template.html resolveSizePlan→window.PAISHU_SIZE_ROUTER_V1.resolveEmbedded→resolve克隆selected.profile→persistPlan更新DOM plan节点及CSS尺寸变量。",
+      "supporting_evidence": [
+        {
+          "canonical_path": "portable-runtime/.codex/skills/paishu-editable-html-generator/assets/template.html",
+          "sha256": "89690f1a28eae7dbdb29b970331d01957f01e5399e5a38225e83a4f883bf4707",
+          "lines": [
+            {
+              "line": 83,
+              "text": "    function resolveSizePlan(carrier) {"
+            },
+            {
+              "line": 84,
+              "text": "      const router = window.PAISHU_SIZE_ROUTER_V1;"
+            },
+            {
+              "line": 85,
+              "text": "      if (!router || typeof router.resolveEmbedded !== 'function') throw new Error('尺寸路由运行时缺失');"
+            },
+            {
+              "line": 86,
+              "text": "      const plan = router.resolveEmbedded(carrier);"
+            },
+            {
+              "line": 87,
+              "text": "      router.persistPlan(plan);"
+            },
+            {
+              "line": 88,
+              "text": "      return plan;"
+            }
+          ]
+        }
+      ],
+      "risk_and_limits": "调用运行于浏览器DOM/CSS尺寸规划路径，未定位shell命令或启动文件修改sink。",
+      "source_fix_recommended": false,
+      "candidate_exception": {
+        "skill": "paishu-editable-html-generator",
+        "file": "assets/html-editorial/size-profile-runtime.js",
+        "rule": "shell-profile-modification",
+        "rationale": "selected.profile是已选尺寸配置的浏览器对象属性，clone复制JSON对象，非shell启动文件。",
+        "reviewed_source_sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d",
+        "authority": "recommendation_only_pending_Root_Primary_review",
+        "drift_condition": "Source hash drift invalidates this semantic review; renew review before treating this report as approval."
+      },
+      "already_registered_exact_exception": false
+    }
+  ],
+  "validation": {
+    "hashes": "All seven current canonical bytes match expected preSHA and same-read postSHA; final independent post-write check follows.",
+    "local_forward_eval": {
+      "command": "python3 -B portable-runtime/.codex/skills/kimi-cli-adapter/scripts/run_forward_eval.py",
+      "exit_code": 0,
+      "ok": true,
+      "minimums_ok": true,
+      "counts": {
+        "forward": 16,
+        "negative": 4,
+        "adversarial": 4
+      },
+      "provider_called": false
+    },
+    "regex_reproduction": "Scoped equivalent Python regex reproduction (same patterns/flags, no full auditor traversal); auditor source call path directly reviewed."
+  },
+  "decision_requested": "Root/Primary review these seven exact skill/file/rule exception recommendations bound to current source hashes; preserve prohibitions, tests and suspiciousRules. No source change needed for these seven specific signals."
+}

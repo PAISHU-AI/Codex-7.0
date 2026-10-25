@@ -1,0 +1,23 @@
+{
+  "schema_version": "paishu-ceo-agent/tree-handler-eval-report-v1",
+  "mutation_authority": false,
+  "candidate_status": "partial_blocked_on_catalog_registry_hash_binding",
+  "focused_tests": {"total": 16, "passed": 16, "failed": 0, "positive": 3, "negative": 6, "adversarial": 5, "held_out": 2},
+  "syntax": "pass",
+  "secret_scan_hits": 0,
+  "candidate_posthashes": {
+    "contracts/internal-capability-registry.json": "e9e78877628029f2284db5674465b598aeed2681a9d0064636db5408cabcf240",
+    "contracts/portable-skill-tree-promotion.md": "edd94191aa350a2ba3a59287eca15447f68fe767168490d452db6fd9a831903d",
+    "scripts/promote_portable_skill_tree.py": "0c3c77a0fec7e962aba95a06a0d41b0c9862c474c7f7249b3edfec03b5700fca",
+    "tests/test_promote_portable_skill_tree.py": "25cec26bb17ec785fb114a77d94d2f2a735c2283ff24a3bb0f5d4648361ad4be"
+  },
+  "integration_validator": {
+    "result": "fail_closed",
+    "error": "catalog registry hash mismatch",
+    "root_cause": "executable-task-catalog.json pins capability_registry.sha256 to the current registry bytes",
+    "required_additional_target": "contracts/executable-task-catalog.json",
+    "catalog_pre_sha256": "021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32",
+    "catalog_expected_post_sha256_for_single_hash_replacement": "e929f115e06faef82971b399d70ce8504c8f47c178a0284637d7749b2d238441"
+  },
+  "protected_state": {"task_queue_unchanged": true, "catalog_unchanged": true, "runtime_version_unchanged": true, "global_queue_unchanged": true}
+}

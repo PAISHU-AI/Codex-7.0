@@ -1,0 +1,12 @@
+{
+  "skill": "whole-source-method-map",
+  "version": "pilot-1",
+  "test_cases": [
+    {"id": "map-positive-01", "type": "should_trigger", "prompt": "把这门十二讲课程做成多个 Skills，先帮我读懂整体结构和作者假设。", "expected": "whole-source-method-map"},
+    {"id": "map-positive-02", "type": "should_trigger", "prompt": "Before extracting methods from this repository, map its thesis, terminology, evidence, and limits.", "expected": "whole-source-method-map"},
+    {"id": "map-negative-01", "type": "should_not_trigger", "prompt": "用三句话总结这本书。", "expected": "none"},
+    {"id": "map-negative-02", "type": "should_not_trigger", "prompt": "把这段播客转写稿去掉口头禅。", "expected": "none"},
+    {"id": "map-sibling-01", "type": "sibling_decoy", "prompt": "五条候选方法已经提取完，帮我判定哪些值得成为独立 Skill。", "expected": "triple-verified-method-unit"},
+    {"id": "map-boundary-01", "type": "boundary", "prompt": "我只想把已明确的一个检查清单写成 Skill。", "expected": "none"}
+  ]
+}

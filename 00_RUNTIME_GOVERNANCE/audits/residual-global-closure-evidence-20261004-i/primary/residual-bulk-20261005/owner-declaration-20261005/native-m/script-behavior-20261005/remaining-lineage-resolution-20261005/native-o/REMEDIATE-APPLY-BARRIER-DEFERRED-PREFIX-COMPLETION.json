@@ -1,0 +1,67 @@
+{
+  "task_id": "REMEDIATE-APPLY-BARRIER",
+  "revision": 121,
+  "queue_pre_sha256": "5a27f48bc6bb781361dbcd753edc63224e819900bbd5c34c3664d8c67fac6105",
+  "queue_sha256": "3e275c623e818324a6eddfaa1b7292f18c8c98294134fe5e4040399dfb67394d",
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-PREHASH-CHECK"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-APPLY-BARRIER",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Wait for every generated Finding task to close or remain honestly manual"
+    },
+    "dynamic_depends_on": [
+      "REMEDIATE-SLICE-f7f7a29d57c7b02993ae6232e7165852",
+      "REMEDIATE-SLICE-704295bc2cd9c2281cc693c047605cc9"
+    ],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "REMEDIATE-APPLY-BARRIER",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Both actual native children are validated deferred prerequisites only; physical14/Current6 not executed, finding not closed, G08 no Memory target.",
+      "evidence_refs": [
+        "O-A3-DEFERRED-RESULT-CANDIDATE.json",
+        "O-A4-DEFERRED-RESULT-CANDIDATE.json"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task_id": "STATUS-CAPABILITY-SURFACES",
+  "queue_pre_sha256": "4bc6e269421a5334afa730cb92688f6ac8a63295a6c4b57436fd40a911b934ea",
+  "queue_post_sha256": "698d4b90bcb04be56bcfbaa95ae79df1efcc4f69183f6961e46cf0d9f3f1eb64",
+  "revision": 4,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "capability-matrix-inspection",
+      "exit_code": 0,
+      "stdout_bytes": 669,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e8bcc384fa2c9b79666d0af5aa857e7e0da7546d372fac99e476131b72d28d9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G11",
+        "G12"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-CAPABILITY-SURFACES",
+      "inspection_protocol": {
+        "controlled_failure_exit_code": 1,
+        "empty_stdout_error_code": "CAPABILITY_MATRIX_EMPTY_OUTPUT",
+        "empty_stdout_exit_code": 3,
+        "entrypoint": "scripts/validate_capability_matrix.py",
+        "stdout_schema": "paishu-ceo-agent/capability-matrix-inspection-receipt-v1",
+        "success_exit_code": 0
+      },
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Resolve installed, enabled, visible, invocable, executable, and E2E capability states"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-CAPABILITY-SURFACES",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Capability inspection exited with code 0.",
+      "evidence_refs": [
+        "CAPABILITY_MATRIX_PROCESS_RECEIPT"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

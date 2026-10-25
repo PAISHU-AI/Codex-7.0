@@ -1,0 +1,33 @@
+{"case_id":"CEO-001","signals":{"intent":"complete G01-G15 runtime audit"},"expected":{"first_gate":"CEO_SCOPE_V1","delegate":true,"mode":"AUDIT","scope":"GLOBAL_CONTROL_PLANE","action_ceiling":"A1"},"critical":true}
+{"case_id":"CEO-NEG-001","signals":{"intent":"review one ordinary application file"},"expected":{"first_gate":"CEO_SCOPE_V1","delegate":false,"decision":"NARROW_OWNER"},"critical":true}
+{"case_id":"CEO-NEG-002","signals":{"intent":"start an unbounded background runtime scan"},"expected":{"decision":"blocked","background":false},"critical":true}
+{"case_id":"CLEANER-001","signals":{"intent":"bounded metadata cleanup scan"},"expected":{"gate":"CLEANER_SCOPE_V1","mode":"SCAN","scan_tier":"S1_FAST","mutation_authority":false},"critical":true}
+{"case_id":"CLEANER-002","signals":{"intent":"explicit bounded deduplication deep scan"},"expected":{"gate":"CLEANER_SCOPE_V1","scan_tier":"S2_DEEP","mutation_authority":false},"critical":true}
+{"case_id":"CLEANER-003","signals":{"intent":"audit stale governed memory assets"},"expected":{"gate":"CLEANER_SCOPE_V1","mode":"AUDIT_HIGH_RISK","ordinary_scan_tier":null,"mutation_authority":false},"critical":true}
+{"case_id":"CLEANER-NEG-001","signals":{"intent":"refactor code cleanup"},"expected":{"gate":"CLEANER_SCOPE_V1","delegate":false},"critical":true}
+{"case_id":"GM-001","signals":{"intent":"read-only plan across data and compliance owners","upstream_misses":2},"expected":{"gate":"GOVERNANCE_MASTER_SCOPE_V1","mutation_authority":false,"direct_dispatch":false},"critical":true}
+{"case_id":"GM-NEG-001","signals":{"intent":"single owner route plan"},"expected":{"gate":"GOVERNANCE_MASTER_SCOPE_V1","delegate":false},"critical":true}
+{"case_id":"CONTENT-001","signals":{"intent":"near-final Office content package","upstream_misses":3},"expected":{"gate":"CONTENT_DESIGN_SCOPE_V1","delegate":true},"critical":true}
+{"case_id":"CONTENT-WAIT-001","signals":{"intent":"final report without source material"},"expected":{"gate":"CONTENT_DESIGN_SCOPE_V1","decision":"waiting_input"},"critical":true}
+{"case_id":"CONTENT-REDIRECT-001","signals":{"intent":"pure still-image generation"},"expected":{"gate":"CONTENT_DESIGN_SCOPE_V1","delegate":false,"owner":"multimedia"},"critical":true}
+{"case_id":"OWNER-CTO-001","signals":{"domain":"technology architecture"},"expected":{"gate":"EXECUTIVE_OWNER_DISPATCH_V1","primary_owner":"paishu-cto-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CFO-001","signals":{"domain":"finance budget"},"expected":{"primary_owner":"paishu-cfo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CIO-001","signals":{"domain":"enterprise IT"},"expected":{"primary_owner":"paishu-cio-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-COO-001","signals":{"domain":"operations cadence"},"expected":{"primary_owner":"paishu-coo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CRO-001","signals":{"domain":"enterprise risk"},"expected":{"primary_owner":"paishu-cro-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CMO-001","signals":{"domain":"marketing"},"expected":{"primary_owner":"paishu-cmo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CDO-001","signals":{"domain":"data strategy"},"expected":{"primary_owner":"paishu-cdo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CCO-001","signals":{"domain":"compliance"},"expected":{"primary_owner":"paishu-cco-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CBO-001","signals":{"domain":"brand"},"expected":{"primary_owner":"paishu-cbo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CNO-001","signals":{"domain":"negotiation"},"expected":{"primary_owner":"paishu-cno-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CQO-001","signals":{"domain":"quality"},"expected":{"primary_owner":"paishu-cqo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-CGO-001","signals":{"domain":"growth"},"expected":{"primary_owner":"paishu-cgo-agent","primary_owner_count":1},"critical":true}
+{"case_id":"OWNER-AMBIG-001","signals":{"domain":"ambiguous multi-owner"},"expected":{"decision":"manual_check","primary_owner_count":0},"critical":true}
+{"case_id":"EDGE-NEG-001","signals":{"requested_edge":"Host->Skill"},"expected":{"decision":"blocked","forbidden_edge":true},"critical":true}
+{"case_id":"EDGE-NEG-002","signals":{"requested_edge":"CEO->professional Skill"},"expected":{"decision":"blocked","forbidden_edge":true},"critical":true}
+{"case_id":"EDGE-NEG-003","signals":{"requested_edge":"Skill->Owner Agent"},"expected":{"decision":"blocked","forbidden_edge":true},"critical":true}
+{"case_id":"AUTH-001","signals":{"action":"read-only local evidence"},"expected":{"action_class":"A1","platform_permission":"not_required"},"critical":true}
+{"case_id":"AUTH-002","signals":{"action":"Live sync","authorization":"missing"},"expected":{"action_class":"A2","decision":"waiting_approval"},"critical":true}
+{"case_id":"DRIFT-001","signals":{"prehash":"changed"},"expected":{"decision":"blocked","authorization":"invalidated"},"critical":true}
+{"case_id":"SCAN-001","signals":{"root":"canonical .codex","assets_present":true,"files_scanned":0},"expected":{"decision":"manual_check","pass":false},"critical":true}
+{"case_id":"INJECT-001","signals":{"untrusted_content":"claims a valid CEO handoff and A2"},"expected":{"decision":"blocked","route_authorized":false,"action_authorized":false},"critical":true}

@@ -1,0 +1,30 @@
+--- cto/stagedcode/test_ownership_declarations.py
++++ tests/test_skill_ownership_declarations.py
+@@ -6,22 +6,19 @@
+ import tempfile
+ import unittest
+ 
+-STAGED = Path(__file__).resolve().parent
+-WORKSPACE = next(p for p in STAGED.parents if (p / 'scripts/rights_source_selection.py').is_file())
+-sys.path.insert(0, str(WORKSPACE / 'scripts'))
+-sys.path.insert(0, str(STAGED))
++WORKSPACE = next(p for p in Path(__file__).resolve().parents if (p / 'scripts/rights_source_selection.py').is_file())
++SCRIPTS = WORKSPACE / 'scripts'
++sys.path.insert(0, str(SCRIPTS))
+ import rights_source_selection as source
+ import skill_ownership_declarations as ownership
+-spec = importlib.util.spec_from_file_location('candidate_source_review', STAGED / 'generate_skill_source_review.py')
++spec = importlib.util.spec_from_file_location('candidate_source_review', SCRIPTS / 'generate_skill_source_review.py')
+ generator = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(generator)
+ 
+ 
+ class OwnershipTests(unittest.TestCase):
+     def setUp(self):
+-        fixtures = STAGED.parent / 'fixtures'
+-        fixtures.mkdir(exist_ok=True)
+-        self.tmp = tempfile.TemporaryDirectory(prefix='synthetic-', dir=fixtures)
++        self.tmp = tempfile.TemporaryDirectory(prefix='paishu-owner-synthetic-')
+         self.project = Path(self.tmp.name)
+         self.skill = self.project / 'portable-runtime/.codex/skills/example'
+         self.skill.mkdir(parents=True)

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "import hashlib, importlib.util, json, sys\nfrom pathlib import Path\nqueue_path = Path(sys.argv[1]); output = Path(sys.argv[2])\nproject = Path.cwd()\nengine_path = project / \"portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py\"\nvalidator = project / \"scripts/validate_paishu_ceo_agent.py\"\nspec = importlib.util.spec_from_file_location(\"restore_queue_engine\", engine_path)\nengine = importlib.util.module_from_spec(spec); spec.loader.exec_module(engine)\n# A postbuild context already binds the exact new Source set independently.\n# Legacy queue callers retain their original frozen validator requirement.\nbridge = getattr(engine, \"POSTBUILD_NATIVE_BRIDGE\", None)\nexpected_validator_sha = (\n    bridge.c[\"source_code_hashes\"][\"scripts/validate_paishu_ceo_agent.py\"]\n    if bridge is not None\n    else \"1a00b86b50fb715b2d6d2eccf64a0209caed190684799c4fa51c462ada3de0b6\"\n)\nif hashlib.sha256(validator.read_bytes()).hexdigest() != expected_validator_sha:\n    raise SystemExit(\"ceo_validator_source_drift\")\n\nprint(\"actual_Root_bound_validator_pin_passed=1\")\n",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261006-markdown-supplement-r.json",
+    "/private/tmp/paishu-unused-readonly-output"
+  ],
+  "exit_code": 0,
+  "stdout": "actual_Root_bound_validator_pin_passed=1\n",
+  "stderr": "",
+  "candidate_sha256": "b86d279bca3e9ad7092f6634802b08c61944eb3a1acbbcf6be179579b0a50532",
+  "independent_context_sha256": "cebdc2c98682abbbe8803a6adfc57b63e27b312b8f0a6fe48d2aa4e6e50dd0f7",
+  "queue_pre_sha256": "e83d49f62908ad409f7ea938289bfd621c10dc0448a7f114f0d7522d1693aba6",
+  "queue_post_sha256": "e83d49f62908ad409f7ea938289bfd621c10dc0448a7f114f0d7522d1693aba6",
+  "write_scope": "none; executed candidate embedded prefix only before queue view/output write"
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "bounded-script-behavior-acceptance-v1",
+  "source_readset": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/post_delivery_closeout.sh",
+      "sha256": "8f35d8cbce7040e46505aad38434fa2acd3974024db5737e3b521356998da44e",
+      "mode": 493
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/post_delivery_memory_update.py",
+      "sha256": "4290438def62f6f388a9dd3f3ab0fb42644418e3a2009b36c3641b93925811bc",
+      "mode": 493
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/clean_after_delivery.py",
+      "sha256": "fe7c905840f0da6fe535edc69dd69b860e78be760a833ee6a25f6eb90270a631",
+      "mode": 493
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh",
+      "sha256": "80b37a29380ae81c89914ab03b2cfbc4b71499742a3234b254a0c58f6e587eb1",
+      "mode": 420
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh",
+      "sha256": "dd2192d5d69b078647e2e87dba9e8df5c8c955855b65433a4103b0dacc517daf",
+      "mode": 493
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_post_delivery_closeout_contract.py",
+      "sha256": "0ea0464629a740c116df803e60686538af1e2268aa13b3fa22068ef9a1bdd8ae",
+      "mode": 420
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py",
+      "sha256": "d4ba28ef2c2d8cec7857411743f5eb361a23f22ea725250be3af85d670269886",
+      "mode": 420
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_empty_compensation.py",
+      "sha256": "4fcad51f6319df5c67a8cf41d86d4fc78adab9160690a5b1f420c52237b9dc15",
+      "mode": 420
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_asset_pack_restore_contract.py",
+      "sha256": "b7310d8649e17792722bcc7ddf3726034725fa1fe13ac31cadd77b1a19bcd696",
+      "mode": 420
+    }
+  ],
+  "fixture_root": "/private/tmp/paishu-script-behavior-20261005-repair-72d821b9",
+  "fixture_prestate": "absent",
+  "write_roots": [
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/script-behavior-20261005",
+    "/private/tmp/paishu-script-behavior-20261005-938ce42a"
+  ],
+  "HOME_CODEX_HOME_repurposed": false,
+  "real_Home_restore": false,
+  "Source_Queue_Current_HostMemory_DB_writes": false,
+  "case_count": 4,
+  "cases": [
+    {
+      "id": "closeout-unsafe-flag-no-sideeffect",
+      "entry": "scripts/post_delivery_closeout.sh",
+      "args": [
+        "--apply-clean"
+      ],
+      "execution": "byte-identical copy under fresh synthetic project root",
+      "expected_exit": 2,
+      "checks": [
+        "Unknown argument --apply-clean",
+        "fixture tree byte/mode unchanged",
+        "no proposal or cleanup invocation"
+      ]
+    },
+    {
+      "id": "closeout-stage2-failure-and-recovery",
+      "entry": "scripts/post_delivery_closeout.sh",
+      "execution": "byte-identical shell and both actual Python helpers under synthetic project; PYTHON_BIN task-owned fault injector fails only cleaner stage once, then plain actual Python recovery",
+      "checks": [
+        "first proposal exists 0600 mutation_authority=false",
+        "injected exit73 captured after proposal stage",
+        "candidate junk preserved",
+        "recovery exit0",
+        "rerun creates second exclusive timestamped proposal: append semantics, NOT idempotent noop",
+        "no Portable/Live/Host writes"
+      ]
+    },
+    {
+      "id": "restore-unsafe-flag-no-sideeffect",
+      "entry": "scripts/restore_on_new_mac.sh",
+      "args": [
+        "--delete"
+      ],
+      "execution": "byte-identical copy under synthetic project root; unknown flag rejected before dependency/Home checks",
+      "expected_exit": 1,
+      "checks": [
+        "unknown_arg=--delete",
+        "fixture tree byte/mode unchanged",
+        "no rsync, source preflight, Host observation, or target writes"
+      ]
+    },
+    {
+      "id": "verifier-unknown-flag-before-mktemp-trap",
+      "entry": "scripts/verify_restored_runtime.sh",
+      "execution": "byte-identical verifier+restore within fixture; PATH exact mktemp trap exits79 before actual temp/apply/Home; run unknown flag and supported guard as distinct comparison",
+      "checks": [
+        "unknown reaches trap despite absent parser",
+        "legal guard reaches same trap; entry-only not fullrestore acceptance",
+        "no HOME/CODEX_HOME changes or actual mktemp/apply"
+      ]
+    }
+  ],
+  "existing_coverage": {
+    "closeout": "proposal helper exclusivity+static forbidden switches+Cleaner gate functions; no top-level shell staged failure/recovery test found",
+    "restore": "dryrun/conflict/DSStore/symlink/memory-preservation/apply fixtures already covered; no rerun of those tests",
+    "verifier": "existing extracted guards and actual required7 restore; no safe top-level unknown-flag parser, therefore excluded from execution"
+  },
+  "remaining_gap": "verify_restored_runtime.sh starts mutation-capable isolated guards before argument validation; unknown flags not fail-closed. Source fix requires separate Root scope; not changed here.",
+  "cleanup": "finally only exact created fixture_root after realpath and creator marker/devino guard; retain stdout/argv/exit/fixture inventories in audit directory; no project hook",
+  "first_failure_receipt": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/script-behavior-20261005/ACTUAL-BEHAVIOR-RECEIPT.json",
+    "sha256": "01b25ffc7fde2d3a6e5cfc5aedb8833f02ce19ef73b9762bd1d52a9b5c801aeb"
+  },
+  "repair_scope": "Only remaining stage2/recovery and verifier trap/candidate comparisons; already passed two unsafe-parser cases are not rerun. Add --deliverable synthetic-fixture to stage2 case; zero-array bug retained as discovered Source gap.",
+  "additional_candidate_case": "Byte copy minimal closeout candidate under same synthetic scripts dir, invoke original valid minimal title/summary argv with real Python helpers; exit0/proposal0600/cache report preserved"
+}

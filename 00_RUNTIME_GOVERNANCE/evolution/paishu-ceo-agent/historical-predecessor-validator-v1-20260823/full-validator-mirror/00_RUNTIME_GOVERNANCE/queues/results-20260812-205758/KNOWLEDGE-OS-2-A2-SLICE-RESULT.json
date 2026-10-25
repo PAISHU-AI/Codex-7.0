@@ -1,0 +1,101 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-372856b720b06e2f71d4a5de1210fb1e",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Activated PAISHU Knowledge OS 2.0 in Live: mirrored three governed Skills, installed service package 2.0.0, applied migration 003, and restarted the bounded launchd service. Current, provider reindex, external embedding, legacy auto-reclassification, and cleanup were not performed.",
+  "evidence_refs": [
+    "service-version:2.0.0",
+    "health-status:ok",
+    "migration:003_knowledge_os_2.sql",
+    "live-unittest:17/17",
+    "queue-slice:slice-ef3cac771cfc20ff352dbd859d842425"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true,
+  "verification_evidence": [
+    "Three Portable-to-Live Skill tree hashes matched.",
+    "Installed package reported version 2.0.0.",
+    "Health endpoint returned status ok with 91 enabled documents, 1232 disabled documents, and 24577 active chunks.",
+    "PostgreSQL retained 1323 documents, 91 enabled documents, and 24577 active chunks while recording migration 003 and both Knowledge OS 2.0 indexes.",
+    "Live venv unittest discovery passed 17 of 17 tests."
+  ],
+  "resource_postconditions": [
+    {
+      "schema_version": "paishu-ceo-agent/typed-resource-state-v1",
+      "resource_id": "knowledge-launchd-service",
+      "resource_type": "launchd_service",
+      "identity_sha256": "8be28c7b45165c40f267c448d2d44b6463c4295c63d00026cc4585e0780d0e46",
+      "state_hash": "071375e1553bf57303be8a38e2f67045a00da8cd3dd5a7e2343ef901079a6cbf",
+      "state_summary": {
+        "domain": "gui/501",
+        "label": "com.paishu.vector-knowledge-service",
+        "state": "running",
+        "pid": 10891,
+        "plist_sha256": "d0a6f0c82cdf97026e3e19662e6032b369f980045474990a654f29baa118c8f9",
+        "program_arguments_sha256": "f1092d62772019359864865411b69539c624e50f8d19e460337f34fef164d848",
+        "launchctl_path_sha256": "e6bc0c06f6760e41ee2f4aa7e48982741213e65e896aa47db43366f98c503a63",
+        "launchctl_program_sha256": "d5376eea0a1be93c2c26c1a6aa28dfb3f265fce55566e9834910827ad90ab47e"
+      },
+      "sensitive_data_included": false,
+      "raw_output_included": false
+    },
+    {
+      "schema_version": "paishu-ceo-agent/typed-resource-state-v1",
+      "resource_id": "knowledge-postgresql-schema",
+      "resource_type": "postgresql_schema",
+      "identity_sha256": "4434efefc63b959c3ac1731d0ec0285d4c9bdc12d8f4e6626bf37fe641cab651",
+      "state_hash": "d5815b16cc968330c2f4d947c301d1f75b1eae18f52c4537b9d46f33fff51ab5",
+      "state_summary": {
+        "active_chunk_count": 24577,
+        "columns": [
+          {"column_name": "id", "data_type": "uuid", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "document_id", "data_type": "uuid", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "revision_id", "data_type": "uuid", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "chunk_index", "data_type": "integer", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "content", "data_type": "text", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "approximate_tokens", "data_type": "integer", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "embedding", "data_type": "USER-DEFINED", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "embedding_model", "data_type": "text", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "metadata", "data_type": "jsonb", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "active", "data_type": "boolean", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "superseded_at", "data_type": "timestamp with time zone", "is_nullable": "YES", "table_name": "kb_chunks"},
+          {"column_name": "created_at", "data_type": "timestamp with time zone", "is_nullable": "NO", "table_name": "kb_chunks"},
+          {"column_name": "id", "data_type": "uuid", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "collection_id", "data_type": "uuid", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "external_id", "data_type": "text", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "title", "data_type": "text", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "source_uri", "data_type": "text", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "metadata", "data_type": "jsonb", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "owner", "data_type": "text", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "status", "data_type": "USER-DEFINED", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "access_tier", "data_type": "USER-DEFINED", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "language", "data_type": "text", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "content_hash", "data_type": "text", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "current_revision", "data_type": "integer", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "last_reviewed_at", "data_type": "date", "is_nullable": "YES", "table_name": "kb_documents"},
+          {"column_name": "created_at", "data_type": "timestamp with time zone", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "updated_at", "data_type": "timestamp with time zone", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "enabled", "data_type": "boolean", "is_nullable": "NO", "table_name": "kb_documents"},
+          {"column_name": "version", "data_type": "text", "is_nullable": "NO", "table_name": "schema_migrations"},
+          {"column_name": "applied_at", "data_type": "timestamp with time zone", "is_nullable": "NO", "table_name": "schema_migrations"}
+        ],
+        "database_name": "paishu_knowledge",
+        "document_count": 1323,
+        "enabled_document_count": 91,
+        "indexes": [
+          {"definition_sha256": "eacaf92046be95bb9e8babb569ab817bd95f0e38835914208bb4db59ba3bfdd0", "name": "kb_documents_external_id_idx"},
+          {"definition_sha256": "39000d5c02c1b9f4220f74b563b3cddab0c65a6863f957a7aa21414e77f5754b", "name": "kb_documents_metadata_relationship_idx"}
+        ],
+        "migrations": [
+          "001_initial.sql",
+          "002_dashboard_and_document_state.sql",
+          "003_knowledge_os_2.sql"
+        ],
+        "schema_name": "public"
+      },
+      "sensitive_data_included": false,
+      "raw_output_included": false
+    }
+  ]
+}

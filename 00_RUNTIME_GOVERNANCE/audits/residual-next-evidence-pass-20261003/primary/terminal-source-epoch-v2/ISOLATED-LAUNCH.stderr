@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/ISOLATED-NATIVE-LIFECYCLE-RUNNER.py", line 31, in <module>
+    m.validate_queue_termination_source(q,clone)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_05.py", line 146, in validate_queue_termination_source
+    validate_queue_data(
+    ~~~~~~~~~~~~~~~~~~~^
+        queue,
+        ^^^^^^
+    ...<6 lines>...
+        _terminal_v8_argv_context=_terminal_v8_argv_replay_context(queue, path),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_08.py", line 616, in validate_queue_data
+    validate_result(stored_result, task_id, record, queue)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_10.py", line 517, in validate_result
+    validate_delegated_fixed_task_prerequisite(delegated, queue, task_id, record)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_10.py", line 285, in validate_delegated_fixed_task_prerequisite
+    or value.get("poststate_digest") != exact14_poststate_digest(queue)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_10.py", line 220, in exact14_poststate_digest
+    "sha256": sha256_file(path),
+              ~~~~~~~~~~~^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_02.py", line 512, in sha256_file
+    with path.open("rb") as handle:
+         ~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/ISOLATED-NATIVE-LIFECYCLE-RUNNER.py", line 28, in reject_mutable_manifest_read
+    if event=='open' and isinstance(args[0],str) and args[0] in protected:raise RuntimeError('historical validator attempted mutable current manifest read')
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: historical validator attempted mutable current manifest read

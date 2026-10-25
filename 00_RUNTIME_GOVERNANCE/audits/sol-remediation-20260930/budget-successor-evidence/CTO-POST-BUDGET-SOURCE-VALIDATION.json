@@ -1,0 +1,98 @@
+{
+  "schema": "paishu/cto-post-budget-source-validation/1",
+  "command": "python3 -B scripts/validate_paishu_ceo_agent.py",
+  "invocation": "actual current script __main__ via runpy; observation wrapper only captures original unittest summary/skip, no test or predicate change",
+  "exit_code": 1,
+  "elapsed_seconds": 165.905,
+  "cleared_child_environment_fields": [
+    "PAISHU_CURRENT_PROFILE_PROJECT",
+    "PAISHU_CURRENT_PROFILE_QUEUE_ID",
+    "PAISHU_CURRENT_PROFILE_ENVELOPE",
+    "PAISHU_CURRENT_PROFILE_ENVELOPE_SHA256"
+  ],
+  "validator_result": {
+    "ok": false,
+    "scope": "project-release",
+    "developer_regressions_run": true,
+    "runtime_public_test_count": 0,
+    "package_runtime_evidence": null,
+    "agent": "paishu-ceo-agent",
+    "carrier": "codex-custom-agent",
+    "canonical_config": "portable-runtime/.codex/agents/paishu-ceo-agent.toml",
+    "live_config": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent.toml",
+    "live_parity": true,
+    "live_resource_parity": false,
+    "validation_scope": "portable+live",
+    "legacy_skill_absent": true,
+    "legacy_skill_policy": "forbidden",
+    "g_domain_count": 15,
+    "queue_task_count": 104,
+    "queue_domain_owner_count": 15,
+    "queue_catalog_validator": "canonical-task_queue.py/validate-catalog",
+    "queue_catalog_sha256": "2d09383454248954a93220c48a7af5ceaf627742e3acbe8ee9bf1c5e0cdfab97",
+    "internal_capability_registry_sha256": "sha256:080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3",
+    "internal_capability_count": 5,
+    "unit_test_count": 950,
+    "eval_case_count": 35,
+    "positive_eval_count": 19,
+    "negative_eval_count": 16,
+    "unnamed_positive_eval_count": 5,
+    "near_miss_negative_eval_count": 8,
+    "executed_eval_count": 35,
+    "executed_eval_pass_count": 35,
+    "governance_master_eval_case_count": 8,
+    "governance_master_eval_pass_count": 8,
+    "warnings": [],
+    "errors": [
+      "Portable/Live Agent resource inventory mismatch; missing=['tests/_historical_catalog_fixture.py', 'tests/fixtures/catalog-fc769a2166a2.json'], extra=[]"
+    ]
+  },
+  "unit_test_observations": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summaries": [
+        "Ran 950 tests in 163.284s",
+        "OK (skipped=3)"
+      ],
+      "skips": [
+        "test_partial_successor_claimed_cleanup_completes_into_verify (test_queue_e2e.UnifiedQueueE2E.test_partial_successor_claimed_cleanup_completes_into_verify) ... skipped 'claimed cleanup recovery fixture is not rev20 RUNNING'",
+        "test_post_exact14_recovery_settles_raw_running_queue_without_rerun (test_queue_engine_exact14.QueueEngineExact14Tests.test_post_exact14_recovery_settles_raw_running_queue_without_rerun) ... skipped 'post-exact14 recovery fixture is not at rev17 RUNNING'",
+        "test_partial_successor_fake_predecessor_blocks_cleanup_completion_zero_write (test_queue_persistence_safety.QueuePersistenceSafetyTests.test_partial_successor_fake_predecessor_blocks_cleanup_completion_zero_write) ... skipped 'claimed cleanup fixture is not revision 20'"
+      ],
+      "failures": []
+    }
+  ],
+  "pre_hashes": {
+    "scripts/validate_paishu_ceo_agent.py": "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json": "2d09383454248954a93220c48a7af5ceaf627742e3acbe8ee9bf1c5e0cdfab97"
+  },
+  "post_hashes": {
+    "scripts/validate_paishu_ceo_agent.py": "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json": "2d09383454248954a93220c48a7af5ceaf627742e3acbe8ee9bf1c5e0cdfab97"
+  },
+  "observed_source_bytes_unchanged": true,
+  "mutation_authority": false,
+  "reports": {
+    "stdout": {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/budget-successor-evidence/CTO-POST-BUDGET-SOURCE-VALIDATION.stdout.txt",
+      "sha256": "2829a34ffa19dad00854bed30b95b14f69c4a4ec2c1947e9221a4287294e7d11"
+    },
+    "stderr": {
+      "path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/budget-successor-evidence/CTO-POST-BUDGET-SOURCE-VALIDATION.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "acceptance": "pending_Primary_review"
+}

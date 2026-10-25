@@ -1,0 +1,70 @@
+{
+  "schema": "paishu/blocker-evidence-review/v1",
+  "created_at": "2026-10-08T10:43:39.223400+05:30",
+  "last_verified_at": "2026-10-08T10:43:39.223400+05:30",
+  "authority_scope": "project/current-remediation",
+  "queries": [
+    {
+      "query": "Codex memories backup restore snapshot",
+      "domains": [
+        "developers.openai.com"
+      ]
+    },
+    {
+      "query": "Codex memory generated files settings",
+      "domains": [
+        "developers.openai.com"
+      ]
+    },
+    {
+      "query": "Codex memory backup restore",
+      "domains": [
+        "learn.chatgpt.com"
+      ]
+    }
+  ],
+  "local_evidence_sha256": {
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/technical-g08-resume-20261008/ROOT-TECHNICAL-PREFLIGHT-ACCEPTANCE.json": "af45ef4988277e9f71d33f9431572663fde7429da11fe1167439298fceb7e7ad",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/technical-g08-resume-20261008/RESULT.json": "90fe5505c6ddde5af1a9f1f5b3d4e44d2e4340e48da737ace8f31c6bd619863e",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/technical-g08-resume-20261008/INTAKE-READINESS.json": "63e1664ccd7af3844abef0a25ae2ef920d4de5ab1d3980b572f75f625dcd2e53",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/technical-g08-resume-20261008/CANDIDATE29-REVIEW.json": "448a167d847abbc5905ae768cc7fbd4ab4d5642ba88eff5cab4a873c944510a1",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/technical-g08-resume-20261008/ROOT-SESSION-PATH-PROVENANCE.json": "4f306445133a44cdf3408de1a1bceaa597e2b946fe145d609167cb2c6b89e2c1",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/technical-g08-resume-20261008/ROOT-SUPPORT-READONLY-STATUS.json": "9a0d7973ed6a8b09cf4aacacf2a1ccf6c7f2db1a06fba34ae2df8616e91e0631",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/MEMORY-BACKUP-ACCEPTANCE-20261008.json": "77d12751736a729fdfd0e033d9222922f6b7840e32e56a991af868cda2aeb1ef",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/ROOT-REMAINDER-INDEPENDENT-ACCEPTANCE-20261008.json": "63a4f351730abff1cb504d7f9ca655c4737cce39f87e6db64f03968c556caf37",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/G08-TECHNICAL-REQUIREMENT-RESUMED-20261008.json": "38e08f2660104e54439728594a744be75644ce3bc87b0d9d7a9ac52297a42a18"
+  },
+  "official_sources": [
+    {
+      "id": "official-memories",
+      "url": "https://learn.chatgpt.com/docs/customization/memories?translationFallback=es-419",
+      "opened": true,
+      "observation": "Local memories are generated state updated in the background. Required guidance belongs in AGENTS.md or checked-in documentation. Hand editing is not the primary control surface.",
+      "scope": "local Codex; reviewed page did not establish a per-file exact-history restore workflow"
+    },
+    {
+      "id": "official-config",
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "opened": true,
+      "observation": "generate_memories controls new threads as generation inputs; use_memories controls injection.",
+      "scope": "Neither setting by itself proves current writers have stopped or bytes are immutable."
+    },
+    {
+      "id": "official-computer-history",
+      "url": "https://learn.chatgpt.com/docs/customization/computer-history",
+      "opened": true,
+      "observation": "An in-flight summary may continue after collection is paused; clearing history is irreversible.",
+      "scope": "No pause/reset/delete was performed."
+    },
+    {
+      "id": "official-sandbox-agents",
+      "url": "https://developers.openai.com/api/docs/guides/agents/sandboxes",
+      "opened": true,
+      "observation": "SDK sandbox runs have their own memory layouts and workspace snapshots.",
+      "scope": "Not evidence of an installed Desktop Host exact-memory restore interface."
+    }
+  ],
+  "capability_conclusion": "No supported exact-byte Desktop Host recovery/mirror procedure was established in the reviewed official pages or current callable tools. This is a bounded finding, not proof of universal or permanent impossibility.",
+  "external_data_sent": "Public topic queries only; no local memory bodies, account details or files uploaded.",
+  "no_new_restore_or_deletion": true
+}

@@ -1,0 +1,11 @@
+--- tests/test_skill_ownership_declarations.py
++++ candidate/test_skill_ownership_declarations_v2.py
+@@ -19,7 +19,7 @@
+ class OwnershipTests(unittest.TestCase):
+     def setUp(self):
+         self.tmp = tempfile.TemporaryDirectory(prefix='paishu-owner-synthetic-')
+-        self.project = Path(self.tmp.name)
++        self.project = Path(self.tmp.name).resolve()
+         self.skill = self.project / 'portable-runtime/.codex/skills/example'
+         self.skill.mkdir(parents=True)
+         (self.skill / 'SKILL.md').write_text('---\nname: example\nlicense: PAISHU-Proprietary\n---\nSynthetic user-supplied method.\n')

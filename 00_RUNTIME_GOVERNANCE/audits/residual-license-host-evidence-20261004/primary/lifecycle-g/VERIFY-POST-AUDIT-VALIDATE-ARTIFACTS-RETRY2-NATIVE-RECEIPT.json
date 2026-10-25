@@ -1,0 +1,80 @@
+{
+  "task_id": "VERIFY-POST-AUDIT-VALIDATE-ARTIFACTS",
+  "queue_pre_sha256": "653219e81f8358907221af7e470b92eb4f92de33f668c3e3b65e0557bab1a0ce",
+  "queue_post_sha256": "85e3f8f51d6c79b16537e19d3c2b0d8171ede1b8daab11e11b3cf3428d1c5b0f",
+  "revision": 171,
+  "record": {
+    "approval": null,
+    "attempts": 2,
+    "command_evidence": {
+      "handler": "validate-post-audit-artifacts",
+      "exit_code": 0,
+      "stdout_bytes": 409,
+      "stderr_bytes": 0,
+      "stdout_sha256": "53a8c52a46fdc044299201e1e9fe487309843e30e85d058d32cbfc4237cd75bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_audit_artifacts.py",
+        "--directory",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20261004-040000"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-POST-AUDIT-GENERATE-ARTIFACTS"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "validate-post-audit-artifacts",
+      "id": "VERIFY-POST-AUDIT-VALIDATE-ARTIFACTS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Strictly validate the distinct post-remediation seven-artifact set"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-POST-AUDIT-VALIDATE-ARTIFACTS",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

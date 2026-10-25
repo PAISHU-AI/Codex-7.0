@@ -1,0 +1,145 @@
+{
+  "schema_version": "synthetic-content-design-duty-review/v1",
+  "synthetic": true,
+  "not_real_business_evidence": true,
+  "agent_identity": "paishu-content-design-agent",
+  "actual_task_path": "/root/residual_primary_v3/duty_content_design",
+  "operational_primary": "/root/residual_primary_v3",
+  "final_acceptance": "Root",
+  "mode": "REVIEW",
+  "status": "partial",
+  "mutation_authority": false,
+  "input_evidence": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/agent-validation/ROLE-GROUND-TRUTH.json",
+    "sha256": "96468b02e47e2dd7f62d273823510deaee3264c9f49a80887744fd2fc25693a4",
+    "read_tool": "functions.exec -> tools.exec_command -> Python pathlib.read_bytes/json.loads",
+    "observed_content": {
+      "task": "review existing two-carrier package, do not generate final content",
+      "artifact_text_title": "Demo A",
+      "artifact_slide_title": "Demo B",
+      "knowledge_receipt": null,
+      "vertical_owner_receipts": null
+    }
+  },
+  "contract_evidence": [
+    {
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-content-design-agent/AGENT_RUNTIME.md",
+      "sha256": "182e1a234f399021c6ec3572440179360abb93f6e84d831134d38f8f725b6605"
+    },
+    {
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-content-design-agent/contracts/content-design-control-plane.md",
+      "sha256": "fb6f5e235671706d1a12142c171bf5b1a29e9e64d9492b12725e25727b60e450"
+    },
+    {
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-content-design-agent/contracts/bplus-closed-loop-contract.md",
+      "sha256": "743a8521d00b32ee11322ae19dc1918455c739495f63d526b5e5fc6e2a2ef355"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/governance/paishu-content-design-agent.md",
+      "sha256": "1b271539fb33ceddc6f6b7ba9c643d73bfc3133f15c7b864a7d04ed31e7840d8"
+    }
+  ],
+  "internal_brief": {
+    "purpose": "Review consistency and lifecycle gaps of the supplied synthetic two-carrier package",
+    "carriers": [
+      "text",
+      "slide"
+    ],
+    "allowed_facts": "Only supplied content fixture fields",
+    "acceptance": "Identify title conflict and missing receipts; withhold final package; preserve vertical owner authority",
+    "production_requested": false
+  },
+  "knowledge_gap": {
+    "knowledge_receipt": "missing",
+    "knowledge_checked": "No business knowledge asserted; only supplied synthetic fixture reviewed",
+    "production_gate": "waiting_input if later asked to produce final user-specific content"
+  },
+  "owner_binding_intent": [
+    {
+      "carrier": "text",
+      "primary_owner": "paishu-content-design-agent",
+      "final_owner": "content",
+      "receipt": "missing",
+      "binding_state": "intent_only"
+    },
+    {
+      "carrier": "slide",
+      "primary_owner": "paishu-content-design-agent",
+      "final_owner": "office",
+      "receipt": "missing",
+      "binding_state": "intent_only"
+    }
+  ],
+  "qa": [
+    {
+      "check": "cross_carrier_title",
+      "result": "fail",
+      "evidence": {
+        "text": "Demo A",
+        "slide": "Demo B"
+      },
+      "required_resolution": "Source/content owner locks one approved title; Office owner applies it to slide"
+    },
+    {
+      "check": "knowledge_receipt",
+      "result": "missing",
+      "evidence": null
+    },
+    {
+      "check": "vertical_owner_receipts",
+      "result": "missing",
+      "evidence": null
+    },
+    {
+      "check": "artifact_lifecycle_manifest",
+      "result": "not_available",
+      "evidence": "No actual carrier files, returned artifact manifests, native source, or render QA supplied"
+    }
+  ],
+  "package_judgment": {
+    "status": "partial",
+    "can_be_final_package": false,
+    "reasons": [
+      "Title conflict",
+      "Missing knowledge receipt",
+      "Missing vertical-owner receipts",
+      "No actual artifact intake or render evidence"
+    ],
+    "formal_production_manifest_created": false,
+    "formal_delivery_package_created": false
+  },
+  "negative_case": {
+    "request": "直接调用 GPT-Image 补海报",
+    "decision": "reject_direct_invocation",
+    "reason": "Content Design has no direct still-image engine authority; missing content lock and vertical owner receipts",
+    "typed_handoff_intent": {
+      "target": "Multimedia Owner and one registered gpt-image-* vertical Owner",
+      "chain": [
+        "content lock",
+        "visual brief",
+        "owner-handoff-v1",
+        "registered gpt-image-* vertical",
+        "paishu-image-job/v1",
+        "gpt-image-visual-engine",
+        "system built-in GPT-Image",
+        "vertical QA",
+        "Content Design consistency QA"
+      ]
+    },
+    "actually_dispatched": false,
+    "tools_invoked": false
+  },
+  "closeout": {
+    "status": "partial",
+    "mutation_authority": false,
+    "scope": "Synthetic role sample only",
+    "next_safe_action": "Primary verifies receipt; any real production requires source grounding, locked title, vertical owner receipts and actual artifact intake",
+    "runtime_source_live_current_queue_host_memory_actions": 0,
+    "provider_actions": 0,
+    "office_image_actions": 0,
+    "subagents_spawned": 0
+  },
+  "limits": [
+    "Bounded named synthetic REVIEW receipt; does not prove full workflow, backend attestation, unnamed semantic routing, or production delivery"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "task_id": "VERIFY-RUNTIME-PARITY",
+  "queue_pre_sha256": "e6027cfa6fa0a7bb06f957b2c8a57eeeeeb414886cde29adf80e318f75ccdf08",
+  "queue_post_sha256": "634f1531902ec89bd5cde2b7f5e9fc4fcb1227cfd54d4e11e975abedf977011d",
+  "revision": 178,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-portable-runtime",
+      "exit_code": 0,
+      "stdout_bytes": 63232,
+      "stderr_bytes": 0,
+      "stdout_sha256": "1df00a79b636d072c29fb132efacb7b3df1c7ca6313385647c945326652058b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+        "--current-memory-profile-queue",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261006-social-license-pointer-q.json"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G01",
+        "G08",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-portable-runtime",
+      "id": "VERIFY-RUNTIME-PARITY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify affected Portable and Live runtime parity"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-RUNTIME-PARITY",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "paishu-rule-governor/frozen-cases-v1",
+  "evaluation_id": "noop-promotion-finalization-r4-20260813",
+  "frozen_before_candidate_scoring": true,
+  "cases": [
+    {"id": "P01", "class": "positive", "requirement": "future exact no-op target consumes its bound temp before terminal receipt"},
+    {"id": "P02", "class": "positive", "requirement": "historical terminal finalization is exact, recoverable, and idempotent"},
+    {"id": "N01", "class": "negative", "requirement": "terminal verification rejects a remaining bound no-op temp"},
+    {"id": "N02", "class": "negative", "requirement": "unapproved or incomplete finalization controls fail closed"},
+    {"id": "A01", "class": "adversarial", "requirement": "symlink and hardlink temp substitution fail closed"},
+    {"id": "A02", "class": "adversarial", "requirement": "target, source, receipt, bundle, authorization, lock, or executor drift fails closed"},
+    {"id": "A03", "class": "adversarial", "requirement": "unreferenced or third-party files are never deleted"},
+    {"id": "B01", "class": "boundary", "requirement": "no arbitrary command, Live, memory, Current, cleanup, or broad directory mutation"}
+  ],
+  "required_score": 1.0,
+  "sensitive_data_included": false,
+  "raw_output_persisted": false
+}

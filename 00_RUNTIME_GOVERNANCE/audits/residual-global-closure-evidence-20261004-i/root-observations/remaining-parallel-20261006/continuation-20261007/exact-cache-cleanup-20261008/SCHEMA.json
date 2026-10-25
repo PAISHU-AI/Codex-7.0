@@ -1,0 +1,70 @@
+{
+  "plan_schema": "paishu/exact-cache-plan-v1",
+  "authority_schema": "paishu/exact-cache-authority-v1",
+  "scope": "one-time-exact-project-pycache",
+  "authority_fields": [
+    "schema",
+    "role",
+    "decision",
+    "scope",
+    "project_root",
+    "plan_sha256",
+    "target_order",
+    "source_bindings_sha256",
+    "source_pins_sha256",
+    "regeneration_proof_sha256",
+    "receipt_id",
+    "issued_at",
+    "expires_at",
+    "risk_acceptance",
+    "atomic_guarantee_required",
+    "host_memory_write_authorized",
+    "runtime_write_authorized"
+  ],
+  "roles": [
+    "Root-user",
+    "platform"
+  ],
+  "Root_risk_acceptance": {
+    "accepted": true,
+    "threat_model": "non-malicious-same-user",
+    "stat_to_unlink_race_accepted": true,
+    "not_an_atomic_lock": true
+  },
+  "platform_risk_acceptance": null,
+  "authority_requirements": {
+    "independent_documents": true,
+    "mode": "0600",
+    "raw_SHA_supplied_by_Root": true,
+    "decision": "approved",
+    "matching_exact_plan_target_and_source_binding": true,
+    "matching_receipt_id": true,
+    "issued_at_expires_at": "fresh timezone-aware ISO UTC",
+    "atomic_guarantee_required": false,
+    "host_memory_write_authorized": false,
+    "runtime_write_authorized": false
+  },
+  "per_mutation_checks": [
+    "all authority rawhashes plus expiry",
+    "exact plan rawhash digest",
+    "tool and canonical dependency Source hashes",
+    "regeneration proof rawSHA and complete target mapping",
+    "direct Source inode/type/single-link/contentSHA",
+    "all remaining plus held cache directory membership/device/inode/mode",
+    "all file type/inode/content/single-link",
+    "fresh lsof open check with no retained target ancestor descriptors",
+    "whole set plus Root authority repeated after nofollow target open",
+    "only exact dirfd basename unlink or frozen empty __pycache__ rmdir"
+  ],
+  "no_mutation_capabilities": [
+    "no rename",
+    "no recovery/quarantine",
+    "no recursive remove",
+    "no general deletion",
+    "no Source/Live/Current/Queue/Memory write"
+  ],
+  "environment_observation": "fresh actual lsof exit/status/stdioSHA/path/time per boundary; never isolation proof",
+  "failure": "stop suffix, retain exact completed prefix; no rollback; no inferred success/resume",
+  "protection": "Root performs physical protected Queue/backup pre-post outside tool; tool validates unchanged bound protection metadata only",
+  "status": "schema candidate; Primary currently owns first-acceptance repair; no production authorization emitted"
+}

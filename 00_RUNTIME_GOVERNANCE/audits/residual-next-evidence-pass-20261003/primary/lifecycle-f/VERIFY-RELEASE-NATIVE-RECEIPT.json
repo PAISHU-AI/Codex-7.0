@@ -1,0 +1,83 @@
+{
+  "task_id": "VERIFY-RELEASE",
+  "queue_pre_sha256": "4be7324684068c3bfa2b54a190c8e42aa8dcbeeb561d82ba732bec81e2b0a276",
+  "queue_post_sha256": "c8962767034ec827bfbf4684df782a20216cf3119d5125f7516bb6c54b4e6db1",
+  "revision": 185,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "final-release-check",
+      "exit_code": 0,
+      "stdout_bytes": 32949,
+      "stderr_bytes": 753,
+      "stdout_sha256": "bcb934a54033dffacda144e7e87572195062f070c59f657fc3415d2082a3f541",
+      "stderr_sha256": "9b8bd2ba81fff041d9ffa94d69ab6c3856c7a16389cdf31eed7a19e9ef167183",
+      "argv": [
+        "bash",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+        "--package",
+        "PAISHU-Codex-Current"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-RUNTIME-PARITY",
+        "VERIFY-REGISTRY-DISCOVERY",
+        "VERIFY-RESTORE",
+        "VERIFY-PACKAGE-FRESHNESS",
+        "VERIFY-CHECKSUM"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "final-release-check",
+      "id": "VERIFY-RELEASE",
+      "kind": "command",
+      "max_attempts": 1,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 600,
+      "title": "Run the complete active-runtime and Current-contract release gate after remediation"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-RELEASE",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

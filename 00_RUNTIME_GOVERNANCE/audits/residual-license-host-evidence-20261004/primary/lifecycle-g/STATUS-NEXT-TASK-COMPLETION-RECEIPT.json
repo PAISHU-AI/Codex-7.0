@@ -1,0 +1,48 @@
+{
+  "revision": 24,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AUTHORITY-DRIFT-FRESHNESS"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-NEXT-TASK",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Publish the exact next READY, WAITING_APPROVAL, manual, or terminal task"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-NEXT-TASK",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Continue same-ID G to fresh full G01-G15 AUDIT and Root-bound exact14/Current6 replacement. Actual G953 passes; Source9 and Live9 scoped evidence does not prove global Memory/backend/privacy. Current72b is prior F checkpoint, no current G asset authority inferred.",
+      "evidence_refs": [
+        "Root-G-Live9:8a4177343cb3cf9ad012f10f89b8307c736d0c41f9165e15c3b73a7c85587086",
+        "G-953:fc78b5b2601216f14a0e9e65dabcf0cde5301774f452b406504523d611fb9330"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "2efe9091d30f97cf96567a57968743866ce234fcc2818c80bd2eb755ee3fb1bd"
+}

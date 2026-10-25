@@ -1,0 +1,41 @@
+{
+  "schema_version": "paishu-sol/platform-current-build-rejection-v1",
+  "observed_at": "2026-09-30T17:53:53+00:00",
+  "provenance": "Actual exec_command tool-return CreateProcess rejection, copied from returned message; no process/stdout was created.",
+  "request_cmd": "python3 /private/tmp/paishu-generator-build-current.py",
+  "request_sandbox_permissions": "require_escalated",
+  "caller_script_sha256": "missing",
+  "planned_process_argv": [
+    "python3",
+    "-B",
+    "scripts/build_current_package.py",
+    "--expected-prestate",
+    "generator-successor-evidence/CURRENT-EXPECTED-PRESTATE-APPROVED-180.json",
+    "--source-selection",
+    "current-source-selection/GENERATOR-FINAL-SOURCE-SELECTION.json",
+    "--source-selection-sha256",
+    "99b2bdd93f9edb3a308c7e6876ecd7e5d22e8b72d9812bc61ede798a583074f3",
+    "--source-selection-v3"
+  ],
+  "process_started": false,
+  "process_exit_code": null,
+  "stdout": null,
+  "stderr": null,
+  "auto_review_rejected": true,
+  "tool_return_reason": "该命令会实际重建并替换 Current 交付面六个文件、按流程移除旧包，属于高风险且难以逆转的交付变更；虽然用户授权了整体闭环，但未在可信用户内容中明确授权这一具体 Current 目标、环境及替换副作用，不能仅以不受信任的 Root 审批记录补足授权。",
+  "tool_return_instruction": "Do not bypass this rejection through a workaround or indirect execution. Continue with a safer alternative, or carry out checks to prove that the action is authorized or low risk before trying again.",
+  "native_queue_revision": 181,
+  "native_build_status": "READY",
+  "native_build_lease": null,
+  "native_build_attempts": 0,
+  "Current_six_prestate_unchanged": true,
+  "actual_current6": {
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.SHA256.txt": "e042762202b84d3b1e9db405bc59ce1566fa36607066e72b2be5e769e2176f36",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh": "7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh.SHA256.txt": "413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt": "7a2d7d0a650b9edeb4e47321ec382995f7f8911ba689caaed59e681c1f261fb8",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt": "76dd10da0f5cf48817b008fc668a0468d1b2f654004ec15eecf1a3e0ecbc8e56",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip": "9f4d76c79d3af3544338f1bd2e1efe98ef44bf6953590e5452ccf3dcf6c3a599"
+  },
+  "safer_alternative": "Root reviewed and chose official --stage-only-output branch to externalowned/tmp, no Current publish/native build claim."
+}

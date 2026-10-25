@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN" data-paishu-edit-mode="PAISHU_HTML_EDIT_MODE_V1" data-paishu-runtime-revision="2" data-paishu-document-id="replace-with-stable-document-id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAISHU HTML Editorial Runtime</title>
+  <!-- The builder replaces these exact markers with hash-verified vendor bytes. -->
+  <!-- PAISHU_VENDOR_HTML2CANVAS -->
+  <!-- PAISHU_VENDOR_JSPDF -->
+  <!-- PAISHU_VENDOR_JSZIP -->
+  <style id="paishu-html-edit-mode-style">
+    [data-paishu-editor-chrome] { position: sticky; top: 0; z-index: 2147483647; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.96); color: #fff; font: 13px/1.25 system-ui,sans-serif; backdrop-filter: blur(12px); }
+    [data-paishu-editor-actions] { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid rgba(148,163,184,.45); border-radius: 8px; overflow: hidden; }
+    [data-paishu-editor-chrome] button, [data-paishu-editor-chrome] select { min-height: 36px; border: 0; border-right: 1px solid rgba(148,163,184,.45); padding: 0 12px; background: transparent; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+    [data-paishu-editor-chrome] button:hover, [data-paishu-editor-chrome] button[aria-pressed="true"] { background: #2563eb; }
+    [data-paishu-editor-chrome] button:focus-visible, [data-paishu-editor-chrome] select:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    [data-paishu-status] { max-width: 420px; border: 0 !important; color: #bbf7d0 !important; text-align: left; font-weight: 500 !important; }
+    [data-paishu-status][data-error="true"] { color: #fecaca !important; }
+    [data-paishu-asset-panel] { position: fixed; top: 64px; right: 16px; z-index: 2147483646; width: min(420px, calc(100vw - 32px)); padding: 16px; border: 1px solid #475569; border-radius: 12px; background: #0f172a; color: #fff; box-shadow: 0 18px 55px rgba(0,0,0,.35); font: 14px/1.5 system-ui,sans-serif; }
+    [data-paishu-asset-panel][hidden] { display: none; }
+    [data-paishu-asset-panel] select, [data-paishu-asset-panel] button { width: 100%; margin-top: 8px; min-height: 38px; }
+    html[data-paishu-editing="true"] [data-paishu-editable] { outline: 1px dashed rgba(34,197,94,.85); outline-offset: 3px; cursor: text; }
+    @media print { [data-paishu-editor-chrome], [data-paishu-export-exclude] { display: none !important; } }
+  </style>
+</head>
+<body>
+  <aside data-paishu-editor-chrome data-paishu-export-exclude aria-label="HTML 顶部功能工具栏">
+    <nav data-paishu-editor-actions aria-label="导出与保存动作">
+      <button type="button" data-paishu-asset-replace>替换素材</button>
+      <button type="button" data-paishu-export-poster>导出海报</button>
+      <button type="button" data-paishu-export-word>导出 Word</button>
+      <button type="button" data-paishu-export-md>导出 MD</button>
+      <button type="button" data-paishu-download-pdf>下载 PDF</button>
+      <button type="button" data-paishu-edit-save>保存新版 HTML</button>
+    </nav>
+    <button type="button" data-paishu-edit-switch aria-pressed="false">编辑模式</button>
+    <button type="button" data-paishu-status data-error="false" disabled aria-live="polite">编辑模式关闭</button>
+  </aside>
+  <section data-paishu-asset-panel data-paishu-editor-chrome data-paishu-export-exclude hidden aria-label="素材替换面板">
+    <strong>替换或恢复素材</strong>
+    <select data-paishu-asset-target aria-label="选择素材"></select>
+    <button type="button" data-paishu-asset-choose>选择本地素材</button>
+    <button type="button" data-paishu-asset-restore>恢复原素材</button>
+    <button type="button" data-paishu-asset-close>关闭</button>
+    <input type="file" accept="image/*,video/*" hidden data-paishu-asset-input>
+  </section>
+  <main data-paishu-export-root>
+    <h1 data-paishu-editable data-paishu-field-id="title">可编辑标题</h1>
+    <p data-paishu-editable data-paishu-field-id="intro">开启右上角编辑模式后，可直接修改正式内容。</p>
+    <img data-paishu-replaceable-asset alt="示例素材" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='675'%3E%3Crect width='1200' height='675' fill='%23e2e8f0'/%3E%3Ctext x='600' y='350' text-anchor='middle' font-size='48' fill='%23334155'%3EReplaceable media%3C/text%3E%3C/svg%3E">
+  </main>
+  <script id="paishu-html-edit-mode-v2">
+  (() => {
+    'use strict';
+    const MARKER = 'PAISHU_HTML_EDIT_MODE_V1';
+    const REVISION = '2';
+    const IMAGE_LIMIT = 5 * 1024 * 1024;
+    const VIDEO_LIMIT = 15 * 1024 * 1024;
+    const TOTAL_MEDIA_LIMIT = 25 * 1024 * 1024;
+    const MAX_IMAGE_PIXELS = 40_000_000;
+    const MAX_CANVAS_PIXELS = 24_000_000;
+    const MAX_CANVAS_SIDE = 16_000;
+    const root = document.documentElement;
+    const statusNode = document.querySelector('[data-paishu-status]');
+    const panel = document.querySelector('[data-paishu-asset-panel]');
+    const assetInput = document.querySelector('[data-paishu-asset-input]');
+    const assetTarget = document.querySelector('[data-paishu-asset-target]');
+    const storageKey = `paishu-html:${MARKER}:${root.dataset.paishuDocumentId || location.pathname}`;
+    let retryAction = null;
+    const qs = (selector, scope = document) => scope.querySelector(selector);
+    const qsa = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+    const exportRoot = () => qs('[data-paishu-export-root]') || document.body;
+    const editableTargets = () => qsa('[data-paishu-editable]').filter((node) => !node.closest('[data-paishu-editor-chrome]'));
+    const mediaTargets = () => qsa('[data-paishu-replaceable-asset]').filter((node) => node.matches('img,video'));
+
+    function setStatus(message, isError = false, retry = null) {
+      if (!statusNode) return;
+      statusNode.textContent = retry ? `${message}（点击重试）` : message;
+      statusNode.dataset.error = String(isError);
+      statusNode.disabled = !retry;
+      retryAction = retry;
+    }
+    async function runAction(label, action) {
+      setStatus(`${label}处理中…`);
+      try { await action(); }
+      catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        setStatus(`${label}失败：${reason}`, true, () => runAction(label, action));
+      }
+    }
+    function setEditing(enabled) {
+      root.dataset.paishuEditing = String(enabled);
+      qs('[data-paishu-edit-switch]')?.setAttribute('aria-pressed', String(enabled));
+      editableTargets().forEach((node) => { node.contentEditable = String(enabled); node.spellcheck = enabled; });
+      setStatus(enabled ? '编辑模式开启' : '编辑模式关闭');
+    }
+    function enforcePlainTextPaste(event) {
+      event.preventDefault();
+      document.execCommand('insertText', false, event.clipboardData?.getData('text/plain') || '');
+    }
+    function persistDraft() {
+      const fields = editableTargets().map((node, index) => ({ id: node.dataset.paishuFieldId || `field-${String(index + 1).padStart(3, '0')}`, text: node.textContent || '' }));
+      editableTargets().forEach((node, index) => { if (!node.dataset.paishuFieldId) node.dataset.paishuFieldId = fields[index].id; });
+      localStorage.setItem(storageKey, JSON.stringify(fields));
+    }
+    function restoreDraft() {
+      try {
+        const fields = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        const byId = new Map(editableTargets().map((node) => [node.dataset.paishuFieldId, node]));
+        fields.forEach((field) => { const node = byId.get(field.id); if (node && typeof field.text === 'string') node.textContent = field.text; });
+      } catch (_) { setStatus('本地草稿不可读，已使用文件内容', true); }
+    }
+    function safeTitle() { return (document.title || 'paishu-html').replace(/[\\/:*?"<>|]/g, '-').trim() || 'paishu-html'; }
+    function timestamp() {
+      const date = new Date(); const pad = (value) => String(value).padStart(2, '0');
+      return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+    }
+    function fileName(suffix, extension) { return `${safeTitle()}-${suffix}-${timestamp()}.${extension}`; }
+    function downloadFileBlob(blob, filename) {
+      if (!(blob instanceof Blob) || blob.size === 0) throw new Error('生成文件为空');
+      const url = URL.createObjectURL(blob); const link = document.createElement('a');
+      link.href = url; link.download = filename; link.style.display = 'none'; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    }
+    function cleanContentClone() {
+      const clone = exportRoot().cloneNode(true);
+      qsa('[data-paishu-export-exclude], [data-paishu-editor-chrome], script, input, button, select', clone).forEach((node) => node.remove());
+      qsa('[contenteditable], [spellcheck]', clone).forEach((node) => { node.removeAttribute('contenteditable'); node.removeAttribute('spellcheck'); });
+      return clone;
+    }
+    async function exportEditableHtml() {
+      persistDraft();
+      const clone = document.documentElement.cloneNode(true); clone.dataset.paishuEditing = 'false';
+      qsa('[contenteditable], [spellcheck]', clone).forEach((node) => { node.removeAttribute('contenteditable'); node.removeAttribute('spellcheck'); });
+      qs('[data-paishu-asset-panel]', clone)?.setAttribute('hidden', '');
+      const cloneStatus = qs('[data-paishu-status]', clone);
+      if (cloneStatus) { cloneStatus.textContent = '编辑模式关闭'; cloneStatus.dataset.error = 'false'; cloneStatus.setAttribute('disabled', ''); }
+      downloadFileBlob(new Blob(['<!doctype html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' }), fileName('可编辑新版', 'html'));
+      setStatus('已保存可编辑新版 HTML');
+    }
+    function markdownFor(node, depth = 0) {
+      if (node.nodeType === Node.TEXT_NODE) return (node.textContent || '').replace(/\s+/g, ' ');
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      const tag = node.tagName.toLowerCase(); const children = () => Array.from(node.childNodes).map((child) => markdownFor(child, depth + 1)).join(''); const text = () => (node.textContent || '').trim();
+      if (/^h[1-6]$/.test(tag)) return `${'#'.repeat(Number(tag[1]))} ${text()}\n\n`;
+      if (tag === 'p') return `${children() || text()}\n\n`; if (tag === 'br') return '  \n';
+      if (tag === 'strong' || tag === 'b') return `**${children() || text()}**`; if (tag === 'em' || tag === 'i') return `*${children() || text()}*`;
+      if (tag === 'a') return `[${text()}](${node.getAttribute('href') || ''})`;
+      if (tag === 'li') return `${'  '.repeat(Math.max(depth - 1, 0))}- ${children() || text()}\n`;
+      if (tag === 'ul' || tag === 'ol') return `${children()}\n`;
+      if (tag === 'blockquote') return `${text().split('\n').map((line) => `> ${line}`).join('\n')}\n\n`;
+      if (tag === 'img') return `![${node.getAttribute('alt') || '图片'}](${node.getAttribute('src')?.startsWith('data:') ? 'embedded-image' : node.getAttribute('src') || ''})\n\n`;
+      if (tag === 'video') return `![视频缩略图](${node.getAttribute('poster') || 'no-poster'})\n\n[视频：${node.dataset.paishuFilename || 'embedded-video'}]\n\n`;
+      if (tag === 'tr') return `| ${qsa('th,td', node).map((cell) => (cell.textContent || '').trim()).join(' | ')} |\n`;
+      if (tag === 'table') return `${qsa('tr', node).map((row) => markdownFor(row, depth + 1)).join('')}\n`;
+      return children() || text();
+    }
+    async function exportMarkdown() {
+      const markdown = markdownFor(cleanContentClone()).replace(/\n{3,}/g, '\n\n').trim() + '\n';
+      downloadFileBlob(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }), fileName('正文', 'md')); setStatus('已导出 Markdown');
+    }
+    function escapeXml(value) { return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;'); }
+    function wordBlocks(scope) {
+      const blocks = [];
+      qsa('h1,h2,h3,h4,h5,h6,p,li,blockquote,tr,img,video', scope).forEach((node) => {
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'img') blocks.push({ style: 'Normal', text: `[图片] ${node.getAttribute('alt') || '图片'}` });
+        else if (tag === 'video') blocks.push({ style: 'Normal', text: `[视频] ${node.dataset.paishuFilename || 'embedded-video'}；缩略图：${node.getAttribute('poster') || '无'}` });
+        else if (tag === 'tr') blocks.push({ style: 'Normal', text: qsa('th,td', node).map((cell) => (cell.textContent || '').trim()).join(' | ') });
+        else blocks.push({ style: tag === 'h1' ? 'Heading1' : /^h[2-6]$/.test(tag) ? 'Heading2' : 'Normal', text: `${tag === 'li' ? '• ' : ''}${(node.textContent || '').trim()}` });
+      });
+      return blocks.filter((block) => block.text);
+    }
+    async function exportWord() {
+      if (typeof window.JSZip !== 'function') throw new Error('JSZip 离线依赖缺失');
+      const zip = new window.JSZip();
+      const paragraphs = wordBlocks(cleanContentClone()).map((block) => `<w:p><w:pPr><w:pStyle w:val="${block.style}"/></w:pPr><w:r><w:t xml:space="preserve">${escapeXml(block.text)}</w:t></w:r></w:p>`).join('');
+      zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`);
+      zip.folder('_rels').file('.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+      zip.folder('word').file('document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`);
+      zip.folder('word').file('styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:eastAsia="Noto Sans CJK SC"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style></w:styles>`);
+      const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
+      const signature = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
+      if (signature[0] !== 0x50 || signature[1] !== 0x4b) throw new Error('DOCX ZIP 签名无效');
+      downloadFileBlob(blob, fileName('Word', 'docx')); setStatus('已导出真实 DOCX');
+    }
+    async function waitForVisuals() {
+      if (document.fonts?.ready) await document.fonts.ready;
+      await Promise.all(qsa('img').map((image) => image.complete ? undefined : new Promise((resolve) => { image.addEventListener('load', resolve, { once: true }); image.addEventListener('error', resolve, { once: true }); })));
+    }
+    function fitCanvas(width, height, requestedScale = 2) {
+      let scale = Math.min(requestedScale, MAX_CANVAS_SIDE / Math.max(width, 1), MAX_CANVAS_SIDE / Math.max(height, 1));
+      const pixels = width * height * scale * scale; if (pixels > MAX_CANVAS_PIXELS) scale *= Math.sqrt(MAX_CANVAS_PIXELS / pixels);
+      if (!Number.isFinite(scale) || scale <= 0) throw new Error('页面尺寸无法转换为 Canvas'); return Math.max(scale, 0.1);
+    }
+    async function structuredCanvasFallback(reason) {
+      const canvas = document.createElement('canvas'); const width = 1200; const text = wordBlocks(cleanContentClone()).map((block) => block.text).join('\n');
+      const height = Math.min(8000, Math.max(1600, Math.max(12, Math.ceil(text.length / 32)) * 42 + 240)); canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('Canvas 2D 上下文不可用'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); ctx.fillStyle = '#0f172a';
+      drawTextBox(ctx, text, 96, 96, width - 192, height - 192, 28, 15); canvas.dataset.paishuFallbackReason = reason; return canvas;
+    }
+    function drawTextBox(ctx, text, x, y, width, height, startSize, minSize) {
+      const content = String(text || '').replace(/\r/g, '');
+      for (let size = startSize; size >= minSize; size -= 1) {
+        ctx.font = `${size}px system-ui, sans-serif`; const lineHeight = Math.round(size * 1.45); const maxLines = Math.max(1, Math.floor(height / lineHeight)); const lines = []; let line = ''; let overflow = false;
+        for (const char of Array.from(content)) {
+          if (char === '\n' || (ctx.measureText(line + char).width > width && line)) { lines.push(line); line = char === '\n' ? '' : char; if (lines.length >= maxLines) { overflow = true; break; } }
+          else line += char;
+        }
+        if (line && lines.length < maxLines) lines.push(line);
+        if (!overflow || size === minSize) {
+          if (overflow && lines.length) lines[lines.length - 1] = `${lines[lines.length - 1].replace(/…?$/, '')}…`;
+          ctx.save(); ctx.beginPath(); ctx.rect(x, y, width, height); ctx.clip(); lines.forEach((value, index) => ctx.fillText(value, x, y + index * lineHeight)); ctx.restore(); return;
+        }
+      }
+    }
+    async function createVisualCanvas() {
+      await waitForVisuals(); const scope = exportRoot(); const width = Math.ceil(scope.scrollWidth || scope.getBoundingClientRect().width); const height = Math.ceil(scope.scrollHeight || scope.getBoundingClientRect().height); const scale = fitCanvas(width, height);
+      if (typeof window.html2canvas !== 'function') return structuredCanvasFallback('html2canvas dependency missing');
+      try {
+        return await window.html2canvas(scope, { scale, useCORS: true, allowTaint: false, backgroundColor: null, logging: false, imageTimeout: 15_000,
+          onclone: (cloneDocument) => { cloneDocument.querySelectorAll('[data-paishu-export-exclude], [data-paishu-editor-chrome]').forEach((node) => node.remove()); cloneDocument.documentElement.dataset.paishuEditing = 'false'; }
+        });
+      } catch (error) { return structuredCanvasFallback(error instanceof Error ? error.message : String(error)); }
+    }
+    function canvasToPngBlob(canvas) { return new Promise((resolve, reject) => { try { canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Canvas 返回空 PNG')), 'image/png'); } catch (error) { reject(error); } }); }
+    async function validatePng(blob) { const bytes = new Uint8Array(await blob.slice(0, 8).arrayBuffer()); const magic = [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]; if (!magic.every((value, index) => bytes[index] === value)) throw new Error('PNG 文件签名无效'); }
+    async function exportPoster() {
+      const canvas = await createVisualCanvas(); const blob = await canvasToPngBlob(canvas); await validatePng(blob); downloadFileBlob(blob, fileName('海报', 'png'));
+      setStatus(canvas.dataset.paishuFallbackReason ? `已用结构化 Canvas 兜底导出 PNG：${canvas.dataset.paishuFallbackReason}` : '已导出 PNG 海报');
+    }
+    async function validatePdf(blob) { const bytes = new Uint8Array(await blob.arrayBuffer()); const start = new TextDecoder('latin1').decode(bytes.slice(0, 5)); const end = new TextDecoder('latin1').decode(bytes.slice(Math.max(0, bytes.length - 64))); if (start !== '%PDF-' || !end.includes('%%EOF')) throw new Error('PDF 结构签名无效'); }
+    async function exportPdf() {
+      const JsPdf = window.jspdf?.jsPDF; if (typeof JsPdf !== 'function') throw new Error('jsPDF 离线依赖缺失');
+      const canvas = await createVisualCanvas(); await validatePng(await canvasToPngBlob(canvas));
+      const pdf = new JsPdf({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true }); const pageWidth = 190; const pageHeight = 277; const pixelsPerMm = canvas.width / pageWidth; const sliceHeight = Math.max(1, Math.floor(pageHeight * pixelsPerMm)); let offset = 0; let page = 0;
+      while (offset < canvas.height) {
+        const height = Math.min(sliceHeight, canvas.height - offset); const slice = document.createElement('canvas'); slice.width = canvas.width; slice.height = height; const context = slice.getContext('2d'); if (!context) throw new Error('PDF 分页 Canvas 不可用');
+        context.drawImage(canvas, 0, offset, canvas.width, height, 0, 0, canvas.width, height); if (page > 0) pdf.addPage('a4', 'portrait'); pdf.addImage(slice, 'PNG', 10, 10, pageWidth, height / pixelsPerMm, undefined, 'FAST'); offset += height; page += 1;
+      }
+      const blob = pdf.output('blob'); await validatePdf(blob); downloadFileBlob(blob, fileName('PDF', 'pdf'));
+      setStatus(canvas.dataset.paishuFallbackReason ? `已用结构化 Canvas 兜底导出 PDF：${canvas.dataset.paishuFallbackReason}` : '已导出 PDF');
+    }
+    function populateAssetTargets() {
+      if (!assetTarget) return; assetTarget.replaceChildren();
+      mediaTargets().forEach((node, index) => {
+        if (!node.dataset.paishuAssetId) node.dataset.paishuAssetId = `asset-${String(index + 1).padStart(3, '0')}`;
+        if (!node.dataset.paishuOriginalSrc) node.dataset.paishuOriginalSrc = node.getAttribute('src') || '';
+        if (node.matches('video') && !node.dataset.paishuOriginalPoster) node.dataset.paishuOriginalPoster = node.getAttribute('poster') || '';
+        const option = document.createElement('option'); option.value = node.dataset.paishuAssetId; option.textContent = `${index + 1}. ${node.getAttribute('alt') || node.dataset.paishuLabel || node.tagName.toLowerCase()}`; assetTarget.appendChild(option);
+      });
+    }
+    function selectedAsset() { return mediaTargets().find((node) => node.dataset.paishuAssetId === assetTarget?.value) || mediaTargets()[0]; }
+    function totalReplacementBytes(excluding = null) { return mediaTargets().reduce((total, node) => total + (node === excluding ? 0 : Number(node.dataset.paishuReplacementBytes || 0)), 0); }
+    async function validateImagePixels(file) { if (!file.type.startsWith('image/') || typeof createImageBitmap !== 'function') return; const bitmap = await createImageBitmap(file); const pixels = bitmap.width * bitmap.height; bitmap.close(); if (pixels > MAX_IMAGE_PIXELS) throw new Error(`图片像素面积 ${pixels} 超过 ${MAX_IMAGE_PIXELS}`); }
+    function readAsDataUrl(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(reader.error || new Error('读取素材失败')); reader.readAsDataURL(file); }); }
+    async function applyAssetFile() {
+      const file = assetInput?.files?.[0]; const target = selectedAsset(); if (!file || !target) throw new Error('未选择素材或目标');
+      const isImage = file.type.startsWith('image/'); const isVideo = file.type.startsWith('video/'); if (!isImage && !isVideo) throw new Error('只支持图片或视频');
+      if (target.matches('img') && !isImage) throw new Error('图片槽位只能替换为图片'); if (target.matches('video') && !isVideo) throw new Error('视频槽位只能替换为视频');
+      const limit = isImage ? IMAGE_LIMIT : VIDEO_LIMIT; if (file.size > limit) throw new Error(`${isImage ? '图片' : '视频'} ${file.size} 字节超过单文件上限 ${limit}`);
+      if (totalReplacementBytes(target) + file.size > TOTAL_MEDIA_LIMIT) throw new Error(`累计替换素材超过 ${TOTAL_MEDIA_LIMIT} 字节`);
+      await validateImagePixels(file); const dataUrl = await readAsDataUrl(file); target.setAttribute('src', String(dataUrl)); target.dataset.paishuReplacementBytes = String(file.size); target.dataset.paishuFilename = file.name; if (target.matches('video')) target.setAttribute('controls', ''); setStatus('素材已替换；保存新版 HTML 后可离线重开');
+    }
+    function restoreSelectedAsset() {
+      const target = selectedAsset(); if (!target) throw new Error('未选择素材目标'); target.setAttribute('src', target.dataset.paishuOriginalSrc || '');
+      if (target.matches('video')) target.setAttribute('poster', target.dataset.paishuOriginalPoster || ''); delete target.dataset.paishuReplacementBytes; delete target.dataset.paishuFilename; setStatus('已恢复原素材');
+    }
+    function openAssetPanel() { populateAssetTargets(); if (!mediaTargets().length) throw new Error('页面没有可替换素材标记'); panel?.removeAttribute('hidden'); }
+    function boot() {
+      if (root.dataset.paishuEditMode !== MARKER || root.dataset.paishuRuntimeRevision !== REVISION) return;
+      restoreDraft(); populateAssetTargets(); editableTargets().forEach((node) => { node.addEventListener('paste', enforcePlainTextPaste); node.addEventListener('input', persistDraft); });
+      qs('[data-paishu-edit-switch]')?.addEventListener('click', () => setEditing(root.dataset.paishuEditing !== 'true'));
+      qs('[data-paishu-asset-replace]')?.addEventListener('click', () => runAction('素材面板', openAssetPanel)); qs('[data-paishu-asset-choose]')?.addEventListener('click', () => assetInput?.click());
+      qs('[data-paishu-asset-restore]')?.addEventListener('click', () => runAction('恢复素材', restoreSelectedAsset)); qs('[data-paishu-asset-close]')?.addEventListener('click', () => panel?.setAttribute('hidden', '')); assetInput?.addEventListener('change', () => runAction('替换素材', applyAssetFile));
+      qs('[data-paishu-export-poster]')?.addEventListener('click', () => runAction('导出海报', exportPoster)); qs('[data-paishu-export-word]')?.addEventListener('click', () => runAction('导出 Word', exportWord)); qs('[data-paishu-export-md]')?.addEventListener('click', () => runAction('导出 MD', exportMarkdown)); qs('[data-paishu-download-pdf]')?.addEventListener('click', () => runAction('下载 PDF', exportPdf)); qs('[data-paishu-edit-save]')?.addEventListener('click', () => runAction('保存新版 HTML', exportEditableHtml));
+      statusNode?.addEventListener('click', () => retryAction?.()); setEditing(false);
+    }
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot, { once: true }) : boot();
+  })();
+  </script>
+</body>
+</html>
+
+<!-- PAISHU_META updated_at=2026-08-30T00:49+08:00 last_verified_at=2026-08-30T00:49+08:00 authority_scope=isolated-candidate source_hash=unknown freshness_status=intake-candidate supersedes=html-edit-mode-module-runtime-revision-1 -->

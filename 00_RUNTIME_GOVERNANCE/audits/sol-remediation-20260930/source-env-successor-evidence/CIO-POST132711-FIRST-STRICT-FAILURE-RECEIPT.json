@@ -1,0 +1,56 @@
+{
+  "schema_version": "paishu-cio/post-strict-failure-receipt-v1",
+  "observed_at": "2026-10-01T07:23:32.678913+08:00",
+  "writer_stopped": true,
+  "repair_owner": "Primary after first acceptance failure",
+  "strict_command": [
+    "python3",
+    "-B",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_audit_artifacts.py",
+    "--directory",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260930-132711"
+  ],
+  "strict_exit_code": 1,
+  "strict_actual_result": {
+    "artifact_count": 7,
+    "directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260930-132711",
+    "domain_count": 15,
+    "errors": [
+      "status.domains[13].evidence_ids must contain unique ids"
+    ],
+    "evidence_count": 68,
+    "finding_count": 6,
+    "inventory_asset_count": 25371,
+    "maturity_dimension_count": 10,
+    "ok": false,
+    "overall_verdict": "risky",
+    "state_sync_status": "not_updated_read_only_audit"
+  },
+  "duplicate_G14_ids": [
+    "EV-SOURCEENV-DE69438B54F084B0D6CF",
+    "EV-SOURCEENV-15A63541BC53D6A43D02"
+  ],
+  "additional_semantic_repair": {
+    "mutation_receipt_readonly_misclassification": [],
+    "required_change": "Review-only receipt must not be classified as read_only executed mutation. Set command_class not_run_manual/command not_run/exitnull/reason actual native Source14 receipt read, not replay. Recompute argv scoped counters/report23 to22 as appropriate; no Sourcewrite denies."
+  },
+  "file_pre_repair_hashes": {
+    "GLOBAL-AUDIT-REPORT.md": "486a8112678e43ba70b3c7fcc30dddafacb83efd17691560074ab4507b108094",
+    "G01-G15-STATUS.json": "c3ee44c4c014cd4199378c15775e0995a1044b8549801e2d862e2d050b5400e9",
+    "FINDINGS.jsonl": "7e67ec1c042c853cd5714f2a6c72e3325b64aef4054c3edbc10027523e3e9d4b",
+    "EVIDENCE-INDEX.jsonl": "6536844ddc396c083d480611e782871fc59028c82e569215b2b57713293c4f8b",
+    "INVENTORY-PARITY.json": "55aa2cb1462e9602ffddf056ee295f1131e5f23b43afbed3ff7dcb583150ecdc",
+    "REMEDIATION-PLAN.md": "faca24f0d3e08910d768d0372e29fa61649166dc9d103f78b8bf18ffb0481b50",
+    "VALIDATION-SUMMARY.md": "6f6b8f27660afafae4d63c7704eaa4b121ec81b0e5c3c94b6c6af7e7bf1818f4"
+  },
+  "file_bytes": {
+    "GLOBAL-AUDIT-REPORT.md": 7311,
+    "G01-G15-STATUS.json": 16643,
+    "FINDINGS.jsonl": 4697,
+    "EVIDENCE-INDEX.jsonl": 52360,
+    "INVENTORY-PARITY.json": 14627947,
+    "REMEDIATION-PLAN.md": 1703,
+    "VALIDATION-SUMMARY.md": 716
+  },
+  "production_mutations_by_auditor": 0
+}

@@ -1,0 +1,11 @@
+--- l_native_successor_caller.py
++++ l_native_successor_caller_v2.py
+@@ -24,7 +24,7 @@
+  assert str(a.control)==p['control_expected_path'];root_credential(a.control,a.control_sha256);root_credential(a.authorization,a.authorization_sha256);watches(p)
+  sys.path[:0]=[str(E.parent),str(P/'scripts')];spec=importlib.util.spec_from_file_location('l_exact_native_successor',E);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
+  m.V8_ROOT_PROFILE_CONTEXT=p['Root_profile_context'];m.TERMINAL_V8_HISTORICAL_CONTROL_CONTEXT={'receipt_path':str(a.control),'receipt_sha256':a.control_sha256}
+- q=m.load_queue(Q);m.validate_queue_termination_source(q,Q);assert q['revision']==200 and not any(r.get('lease')for r in q['tasks'].values())
++ q=m.read_json(Q);m.validate_queue_termination_source(q,Q);assert q['revision']==200 and not any(r.get('lease')for r in q['tasks'].values())
+  m.validate_supersede_authorization(m.read_private_json(a.authorization),q,Q)
+  required=['VERIFY-BUILD-CURRENT-PACKAGE','VERIFY-RUNTIME-PARITY','VERIFY-REGISTRY-DISCOVERY','VERIFY-RESTORE','VERIFY-PACKAGE-FRESHNESS','VERIFY-CHECKSUM','VERIFY-RELEASE'];assert all(q['tasks'][k]['status']=='SUCCEEDED' for k in required)
+  if not a.apply:

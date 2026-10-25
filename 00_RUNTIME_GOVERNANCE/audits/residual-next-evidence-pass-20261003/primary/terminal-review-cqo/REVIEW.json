@@ -1,0 +1,103 @@
+{
+  "status": "partial",
+  "review_disposition": "not_ready_for_promotion",
+  "mode": "REVIEW",
+  "owner": "paishu-cqo-agent",
+  "role": "bounded support owner",
+  "mutation_authority": false,
+  "promotion_approved": false,
+  "model_evidence": {
+    "requested_by_parent": "Astra medium independent review",
+    "backend_model_verified": false
+  },
+  "candidate_hashes_verified": {
+    "task_queue.py": "ebe0c3f5f4b5658be1fbaa536f1472b796988ccb1214aba0f55b20ebf82e6547",
+    "task_queue_parts/part_09.py": "e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130",
+    "task_queue_parts/part_11.py": "500a8c7957f402a8683473c0f8949ef15c84bfb0aa1de182293c3dbc8bb7660d",
+    "MINIMAL.patch": "7d36e9cd4f5fe54108a4202651a831f5039d4971c010a96ac5b0a3749ba7e11d",
+    "FOCUSED-READONLY-OUTPUT.json": "26db6fa5ff553901a6c3a54d276bbbf950d0f5cbdf6a605eec6f21d5502ae544",
+    "probe_terminal_f.py": "9378112fd1271ece6451b6b3677326ef22c8eefaaf015ea73a16ab698e481f96",
+    "EVALUATION-FREEZE.json": "6fc78f35c782ed49c0d08131b6f0daec6e8b4ef910d36369f5bb27435e1b36ce"
+  },
+  "source_pre_hashes_match": true,
+  "actual_reads": {
+    "candidate_content": [
+      "REVIEW-PACKET.json",
+      "EVALUATION-FREEZE.json",
+      "MINIMAL.patch",
+      "FOCUSED-READONLY-OUTPUT.json",
+      "probe_terminal_f.py"
+    ],
+    "candidate_hash_only": [
+      "task_queue.py",
+      "task_queue_parts/part_09.py",
+      "task_queue_parts/part_11.py"
+    ],
+    "source_content_slices": [
+      "task_queue_parts/part_05.py:66-155",
+      "task_queue_parts/part_09.py:265-390",
+      "task_queue_parts/part_11.py:580-760",
+      "task_queue_parts/part_16.py:105-138",
+      "task_queue_parts/part_17.py",
+      "current_profile_v8.py:1-255",
+      "scripts/current_package_contract.py:303-355",
+      "scripts/rights_source_selection.py:145-182"
+    ],
+    "scope_note": "Bounded slices plus hash reads; bootstrap/owner contracts separately loaded. No broad repo scan. No Queue content independently opened."
+  },
+  "accepted_static_observations": [
+    "part05 context binds path, queue/run/revision, canonical queue and settlement result digest; permits only terminal lease-free CLOSEOUT PARTIAL or tightly shaped approved-supersede CANCELLED.",
+    "part11 keeps _v8_profile / validate_settlement / exact-six target binding and profile.recheck; old Root envelope and implementation/policy hashes remain checked.",
+    "No-exclusion historical projection is reasonable only with exact bound historical manifest bytes; currently changes active source inventory semantics solely for eligible historical argv.",
+    "Ordinary handler_argv retains validate_v8_profile_live_binding. Active claim/build/profile wrappers unchanged in reviewed diff.",
+    "part09 cancelled fast path still calls full termination validator before subsequent successor marker conditions; it does not itself create inherited approval."
+  ],
+  "findings": [
+    {
+      "id": "CQO-F1",
+      "priority": "high",
+      "status": "conditional_execution_blocker",
+      "location": "task_queue_parts/part_17.py:main root-profile CLI flags branch",
+      "finding": "CLI root-profile flags unconditionally call _v8_profile().policy() before dispatch. Probe instead injects V8_ROOT_PROFILE_CONTEXT and calls internal function. Therefore the four-flag CLI path still rejects historical Source drift before supersede/successor reaches new projection. The parent-environment path may differ; exact intended production invocation is not frozen in reviewed packet.",
+      "minimum_action": "Freeze actual invocation and perform read-only entry-path preflight using same old trusted Root bindings. If four flags are intended, repair only eligible terminal dispatch with full identity checks; keep active CLI rejection."
+    },
+    {
+      "id": "CQO-F2",
+      "priority": "high",
+      "status": "evidence_gap",
+      "location": "part09 successor_from_cancelled and probe_terminal_f.py",
+      "finding": "Changed cancelled successor branch has no executed coverage. terminal_actual only validates current PARTIAL source; no approved-supersede marker validation and successor lifecycle result proven.",
+      "minimum_action": "Before promotion require isolated exact-fidelity clone of approved supersede -> CANCELLED -> successor flow; verify fresh STATUS/AUDIT and no approval/task/lease carryover. This review does not authorize or execute that mutation."
+    },
+    {
+      "id": "CQO-F3",
+      "priority": "medium",
+      "status": "evidence_gap",
+      "location": "probe_terminal_f.py lease/noncloseout/active_task cases",
+      "finding": "Cases return None from _terminal_v8_argv_replay_context; this correctly demonstrates context ineligibility, not full validate_queue_termination_source rejection. Only note digest was tampered; no wrong Root/envelope/queue binding or manifest drift case executed.",
+      "minimum_action": "Read-only in-memory tests through complete validator for lease/noncloseout/nonterminal and wrong trusted Root/settlement; reject fabricated terminal context on active handler. Frozen manifest digest mismatch and excluded policy fail-closed tests needed using bounded fixture."
+    }
+  ],
+  "provided_evidence_interpretation": {
+    "terminal_actual": "reported success; not rerun independently",
+    "active_handler": "reported ValueError rights_selected_source_drift; retained active Source guard",
+    "tamper_note": "reported QueueError terminal V8 projection drifted",
+    "lease_noncloseout_active_task": "reported None: context denied only",
+    "queue_pre_post": "provided hashes equal 12635bc6b158413e9fafac55fdb79c8cd29320f3595b4a4118509655b5cc59fa; not independent Queue hash audit",
+    "mutation_clone": "not run",
+    "real_supersede_successor": "not run"
+  },
+  "validation_performed": [
+    "Read-only source and candidate-diff review",
+    "Independently hashed 7 packet-bound candidate artifacts and 3 source-prehash files"
+  ],
+  "writes": {
+    "report_only": "00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-review-cqo/REVIEW.json",
+    "source": false,
+    "queue": false,
+    "live": false,
+    "current": false,
+    "memory": false
+  },
+  "next_safe_action": "Primary resolves actual entrypoint and minimum missing tests; return fresh evidence to Root. No promotion, Queue mutation, or policy broadening approved."
+}

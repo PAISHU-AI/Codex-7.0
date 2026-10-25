@@ -1,0 +1,67 @@
+{
+  "task_id": "STATUS-USER-PREFERENCES",
+  "queue_pre_sha256": "55ad7b14b470867f7d76c6549e914963058c6e2e3daa1ec4b0a63e8d34bce38a",
+  "queue_post_sha256": "1541535f1e765d9d9f022d9874726a5107970dc718ae169da14c3b834c51fb9e",
+  "revision": 8,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-memory-system",
+      "exit_code": 1,
+      "stdout_bytes": 1672713,
+      "stderr_bytes": 0,
+      "stdout_sha256": "b2563f27cb0f7fb415d00059e5f8c728c342fa24aa1d77f6d78eae5d8da09510",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "node",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs"
+      ],
+      "finding_signal": true
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G07",
+        "G08"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-memory-system",
+      "id": "STATUS-USER-PREFERENCES",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot governed user preferences and global memory bootstrap"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-USER-PREFERENCES",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "paishu/cqo-terminal-source-epoch-review-v4",
+  "status": "complete",
+  "review_disposition": "scoped_code_and_isolated_lifecycle_accepted_with_explicit_limits",
+  "owner": "paishu-cqo-agent",
+  "role": "bounded support owner",
+  "mutation_authority": false,
+  "promotion_approved": false,
+  "production_execution_approved": false,
+  "backend_model_verified": false,
+  "requested_configuration": "Astra medium per parent authorization; backend not independently established",
+  "reviewed_hashes": {
+    "MINIMAL.patch": "8a3efb32e813559fa9adf1671885e797820fdf9128a1fb26a84a6c9ac2fbe740",
+    "task_queue.py": "46e9f6ac920f5ddeddc3b5c933503fa6ea89c168c335d7721d5d5ebafd48a507",
+    "task_queue_parts/part_08.py": "855e779bad515d82b48e8550c49c881917df607ac4c625bbedae9d90dd4aae14",
+    "task_queue_parts/part_09.py": "e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130",
+    "task_queue_parts/part_10.py": "df5bd14cedc45e518b1fa2f03e15cd5de848c6001396cb29b6c0f7e13835ed08",
+    "task_queue_parts/part_11.py": "3b8fb53e6da6ff643b4ce401fbfff2c207ac8a09a4d973332f1b4735d057f798",
+    "ISOLATED-NATIVE-LIFECYCLE-RUNNER.py": "4fad1828485a53102c1f58d94847d919d341aacdc4aa5a17d54d673d7938ead1",
+    "ISOLATED-NATIVE-LIFECYCLE-OUTPUT.json": "a73a3b12940e66bbeaf59b9e87b96129e191637507c597217727bda637c577ec",
+    "ISOLATED-LAUNCH-RECEIPT.json": "f8a64b6c244f68ecbf15ceac4a8c6ede07cb73a0b30cea99eb791083db945eb6",
+    "ISOLATED-STEP-JOURNAL.jsonl": "f1a80e492f2ddd2f8e80260ffe63a2af978fd0cee8d9d8b40b7afaf24e792642",
+    "ISOLATED-LIFECYCLE-FREEZE.json": "f68ecbbd8d754fe426c78143d12bfe0821971c759fb3329dcc80b2d667fa1f97",
+    "Root historical control": "c528bf0f3669269fab878b27e575fc5776acf2ed691f5224c7da2b685a1ece89"
+  },
+  "read_scope": {
+    "new_files": 12,
+    "full_content": [
+      "MINIMAL.patch",
+      "task_queue.py",
+      "ISOLATED-NATIVE-LIFECYCLE-RUNNER.py",
+      "ISOLATED-NATIVE-LIFECYCLE-OUTPUT.json",
+      "ISOLATED-LAUNCH-RECEIPT.json",
+      "ISOLATED-STEP-JOURNAL.jsonl",
+      "ISOLATED-LIFECYCLE-FREEZE.json",
+      "Root historical control"
+    ],
+    "bounded_source_slices": [
+      "part08 signatures/context checks/handler forwarding",
+      "part09 successor_from_terminated",
+      "part10 delegated and Current settlement validators"
+    ],
+    "part11": "new implementation read in complete MINIMAL.patch; candidate file hash independently checked",
+    "reused_unchanged_context": [
+      "prior part05 terminal context and termination validator",
+      "prior current_profile_v8 and part17 Root/live checks"
+    ],
+    "bytes_budget_note": "Content review limited to slices; full-byte hashing of selected larger source files does not imply full-text review."
+  },
+  "calling_path_review": [
+    "API import sets separately trusted V8_ROOT_PROFILE_CONTEXT and TERMINAL_V8_HISTORICAL_CONTROL_CONTEXT",
+    "supersede -> validate_queue_termination_source -> validate_queue_data",
+    "part08 validates terminal tuple and forwards to part10 result validation; freshness forwarding remains restricted to exact task",
+    "part10 only skips mutable exact14/Current poststate reads after full historical Root-control validation; context=None uses original live checks",
+    "part11 requires trusted receipt digest, exact project/queue/run, original full canonical queue SHA, full task records, event/stage prefixes, original termination-key presence, independent acceptance and settlement/source binding",
+    "CANCELLED reconstructs original queue with exact termination-key absence/presence then verifies full digest",
+    "part09 native successor reloads CANCELLED through historical validator and original successor marker gates; runner creates fresh same-ID revision0 STATUS/AUDIT with no approval/result/lease/attempt carryover"
+  ],
+  "accepted_evidence": [
+    "All supplied V4 candidate/output/launch/journal/Root hashes match independently computed values.",
+    "Runner contains real m.supersede and m.successor_from_terminated and m.load_queue calls; no replacement validators or Source guard monkeypatch.",
+    "Launch receipt exit0 plus native output/journal support successful isolated revision199->200 and fresh revision0 lifecycle.",
+    "Tasks and pre-existing events preserved in isolated lifecycle; five cancelled tamper cases rejected.",
+    "Active Current validator still attempted protected file open, and active Source handler rejected rights_selected_source_drift.",
+    "New source-control commitment prevents successful and MANUAL task records or Current settlement from being accepted with changed original queue bytes."
+  ],
+  "previous_findings_resolution": {
+    "CQO-F1": "Retained API-only restriction: CLI remains unsupported for historical old policy. No part17 repair claimed.",
+    "CQO-F2": "Isolated native lifecycle gap closed by V4 real temporary clone run; real Queue execution remains unperformed.",
+    "CQO-F3": "Five cancelled mutation negatives added plus partial updated_at tamper. Prior helper-only lease/noncloseout/nonterminal evidence not relabelled full-validator execution; static terminal gate unchanged."
+  },
+  "residual_limits": [
+    {
+      "id": "V4-L1",
+      "severity": "execution_precondition",
+      "text": "Historical replay still calls _v8_profile/validate_settlement/recheck. Old Root envelope must remain within issued/expires interval; policy bytes and four implementation files must still match. Receipt itself is not a permanent exemption from those checks. Recheck immediately before native production transition; expiry is fail-closed, not permission to suppress guards."
+    },
+    {
+      "id": "V4-L2",
+      "severity": "supported_entrypoint_limit",
+      "text": "Use only Root-frozen API caller with both trusted contexts. Four Root CLI flags still invoke policy() before dispatch and reject Source drift."
+    },
+    {
+      "id": "V4-L3",
+      "severity": "evidence_precision",
+      "text": "Audit hook protected exactly two named manifest files plus exact-six Current files, not all fourteen exact14 targets. Temporary runtime-metadata-epoch file is not an input to validators; changing it twice is not an actual source-epoch substitution test. Strong evidence is no protected opens during successful native lifecycle."
+    },
+    {
+      "id": "V4-L4",
+      "severity": "test_coverage_limit",
+      "text": "active_exact14 probe directly calls exact14_poststate_digest, not changed validate_delegated_fixed_task_prerequisite(context=None). Static diff retains None path; a future focused integration assertion through that changed validator would strengthen regression coverage. Does not invalidate demonstrated historical lifecycle."
+    },
+    {
+      "id": "V4-L5",
+      "severity": "production_boundary",
+      "text": "Clone relocates two exact path fields and uses separately marked synthetic test-only control/acceptance/authorization. Root production control hash is verified, but no native execution using that production receipt is claimed. Source/Queue promotion and execution need their own exact authorization and preflight."
+    }
+  ],
+  "independent_test_execution": "none; reviewed actual runner and recorded execution, independently hashed selected artifacts",
+  "writes": {
+    "only": "primary/terminal-review-cqo/V4-REVIEW.json",
+    "Source": false,
+    "Queue": false,
+    "Live": false,
+    "Current": false,
+    "Memory": false,
+    "Root": false
+  },
+  "next_safe_action": "Root/Primary freeze API caller and both trusted bindings, verify envelope lifetime and exact prehashes, then decide separate promotion/execution gates. No discovered active-guard weakening in reviewed V4 diff; do not generalize scoped acceptance to permanent replay or CLI support."
+}

@@ -1,0 +1,56 @@
+{
+  "revision": 76,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-CAPABILITY-SURFACES",
+        "AUDIT-TOOLS-APPS",
+        "STATUS-RUNTIME-PARITY"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G11"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G11",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G11 Plugins, MCP, Apps, and Tools"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G11",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Bounded canonical script/caller actual cases are evidenced; exhaustive automation recovery/idempotency and external flag checks remain unproved. No new automation scheduled.",
+      "evidence_refs": [
+        "native:STATUS-CAPABILITY-SURFACES:e8bcc384fa2c9b79666d0af5aa857e7e0da7546d372fac99e476131b72d28d9a",
+        "native:AUDIT-TOOLS-APPS:355d94e044b45d003e19c1c9d18830ab6e6851ac804919136f64bfe5b1a21523",
+        "native:STATUS-RUNTIME-PARITY:113a3b631e0ebb00f943c096d8ba9c27a4c8acb2f1c05b6d922467f2da7c6d76",
+        "Root-Live26:5ff4511489d8d7ed72de7450ac6124fb7effd8a843f56c3b4c8328e5637da3e2",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-Host-metadata:aed47f05e378ff6471b372e2a55750299850693905277ab79196052b7fc8c119"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "ac359dc9054a332c82432cfaa196ed77e289030c45120f0c9179ea0f55a053a1"
+}

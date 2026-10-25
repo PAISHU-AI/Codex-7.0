@@ -1,0 +1,15 @@
+# NewAPI 唯一官方软件目标许可核验
+
+结果：software_license_verified_local_skill_rights_unknown；有界工作完成，Source候选0。
+
+官方仓库QuantumNous/new-api固定commit 1a4166d8e8ba9802d2ca56fe8ecf0ed5404e80d5，完整tree2977条未截断。完整LICENSE34523 bytes、NOTICE2026 bytes、其引用THIRD-PARTY-LICENSES.md33787 bytes均已捕获并验证Git blob。VERSION文件实际0bytes，不据此编造发布版本。
+
+主项目明示AGPLv3；项目版权为QuantumNous and contributors。NOTICE列出Section7署名、原项目可见链接及修改来源条件。LICENSE的FSF2007版权属于许可证文档，不替换软件版权人。第三方文件仅直接依赖摘要，未宣称全套transitive审计或软件可无条件分发。
+
+本地newapi/SKILL.md只有授权的整体hash计算与已有frontmatter绑定，无教程正文展开。固定官方tree中的三个Skill为i18n-translate、shadcn-ui、vercel-react-best-practices；没有本地整个Skill的Git blob精确对应，本地许可/NOTICE路径也均不存在。公开软件目标链接不自动授本地Skill许可，反过来也不声称已经证明没有历史改编。
+
+新的官方实证支持软件许可verified、本地Skill权利unknown。不得把软件AGPL复制为Skill许可、改写未知PAISHU历史版权、自动升SourceReview或形成整包公开授权。
+
+旧public-source-heads RESULT/REPORT与SourceReview64f原hash保持。仅一个明确repo取证，README里的其他repo/前身/badge链接未跟进；无上传本地正文、安装/登录/新知识资产，Source/Live/Current/Queue/Memory/Root/UI/hook写0。
+
+Root终审此新独立证据后，本批停止，不追索其它仓库或扩大本地body。

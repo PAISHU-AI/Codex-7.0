@@ -1,0 +1,41 @@
+{
+  "revision": 192,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "verify-restored-runtime",
+      "id": "VERIFY-RESTORE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 600,
+      "title": "Verify the restore dry-run against the remediated Current state"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": null,
+    "status": "READY"
+  }
+}

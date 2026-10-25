@@ -1,0 +1,48 @@
+{
+  "schema_version": "cco-public-heads-allowread-v1",
+  "purpose": "New directory header/explicit-origin URL field scope; old9 metadata results unchanged",
+  "limits": {
+    "frontmatter_max_bytes": 8192,
+    "frontmatter_max_lines": 80,
+    "README_prefix_max_bytes": 2048,
+    "README_prefix_max_lines": 24,
+    "source_attribution_prefix_max_bytes": 4096,
+    "source_attribution_prefix_max_lines": 48,
+    "license_prefix_max_bytes": 2048,
+    "license_prefix_max_lines": 32,
+    "URL_matcher_max_file_bytes": 131072,
+    "URL_matcher_max_matches_per_file": 12,
+    "new_official_asset_candidates_max": 12
+  },
+  "allowed_filenames": [
+    "SKILL.md",
+    "README.md",
+    "references/source-attribution.md",
+    "LICENSE",
+    "LICENSE.txt",
+    "LICENSE.TXT",
+    "NOTICE.md",
+    "NOTICE.txt"
+  ],
+  "non_content_prerequisites": [
+    "record local_use_ok must be true",
+    "record exact path below canonical skills",
+    "no symlink component in root or file",
+    "no declared safety/private/secret hold in source-review metadata",
+    "no paths under KB/SOURCE/archive/Home/account/session/codex dynamic state"
+  ],
+  "frontmatter_fields": [
+    "name",
+    "description",
+    "license",
+    "metadata author/version/source/upstream/repository/source_url",
+    "any explicit top-level source/upstream/repository/source_url"
+  ],
+  "URL_only_matching": "Bounded local matching may inspect allowed public-file lines, but records only URL, line number, provenance-label enum and match hash. No tutorial/code/body is emitted or forwarded. Functional docs/examples/library URLs alone are not upstream provenance.",
+  "source_scope_rule": "Only explicit source/upstream/repository/original statements may nominate an official repo; folder/name/function similarity is never used.",
+  "private_hold_rule": "If confidential/private/safety_hold metadata appears, stop that asset and do not read README/NOTICE/source/body.",
+  "network_payload": "Only public project/repository/version/license information for explicit upstream candidate",
+  "all_source_live_current_queue_memory_root_ui_hook_writes": 0,
+  "no_full_tutorial_body_output_or_read_to_assistant": true,
+  "mutation_authority": false
+}

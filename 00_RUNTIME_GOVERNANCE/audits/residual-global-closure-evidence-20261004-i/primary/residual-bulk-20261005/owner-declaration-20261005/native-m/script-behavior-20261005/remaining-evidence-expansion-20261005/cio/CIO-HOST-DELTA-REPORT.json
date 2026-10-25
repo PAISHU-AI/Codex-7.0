@@ -1,0 +1,247 @@
+{
+  "schema": "paishu-cio/remaining-host-evidence-delta-v1",
+  "created_at_utc": "2026-10-05T13:06:46.076Z",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "match_reason": "cross_layer_runtime_governance_requires_ceo",
+  "scope": "GLOBAL_CONTROL_PLANE / remaining-evidence-expansion-20261005/cio",
+  "owner": "paishu-cio-agent",
+  "status": "partial",
+  "parent_plan_sha256": "cf192a93fd7f08c5b7b15f6844fd1fd1d668e36f0b4b53ffa0d8b9c403c065af",
+  "runtime_mutation_authority": false,
+  "accepted_by_primary": false,
+  "readset": [
+    {
+      "path": "autonomous-remainder/supported-host/SUPPORTED-HOST-RECEIPT.json",
+      "sha256": "d440daab67d0a8f2a0885d00a208cd63a9eb2adb74e5b1e0fe55fc1980a0b60d",
+      "use": "4 prior redacted probes, not rerun"
+    },
+    {
+      "path": "autonomous-remainder/supported-host/PROFILE-PROBES-AUGMENTATION.json",
+      "sha256": "a64fca6896c1ce0639c9ce4486e806639701a4e13a9c928a5767510e267de4a6",
+      "use": "5 prior redacted probes and permissions description, not rerun"
+    },
+    {
+      "path": "primary/residual-next-action-20261004/matrix-field-repair-v2/CURRENT-CHANNEL-MATRIX-v2.json",
+      "sha256": "577b5eafa0e86a2427c6fdd235513e2f80dd908a97e9f0e098d065ce2f669944",
+      "use": "25 static rows compared; no source schema reopened or extracted"
+    },
+    {
+      "path": "primary/residual-next-action-20261004/host-capabilities/static-embedded-matrix/CURRENT-METHOD-CATALOG.json",
+      "sha256": "35ba6cc17fb2a5dd6c21eb3fb81eff116812ca78331dcb82977d8bfd22665a06",
+      "use": "prior static catalog evidence only; not current tool availability"
+    }
+  ],
+  "delta": {
+    "protocol_candidates": [
+      {
+        "protocol_name": "memory/status",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "memory/reset",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "thread/memoryMode/set",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "attestation/generate",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "server/diagnostics",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "userVerification/status",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "modelProvider/capabilities/read",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "account/gatewayOAuth/read",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "configRequirements/read",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "permissionProfile/list",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      },
+      {
+        "protocol_name": "model/list",
+        "exact_name_callable": false,
+        "normalized_name_candidates": []
+      }
+    ],
+    "memory_attestation_named_tools": [],
+    "novel_scope_matching_callable_channel_established": false,
+    "existing_callable_read_contract_mapping": [
+      {
+        "name": "mcp__codex_app__read_thread",
+        "callable": true,
+        "description": "Tools provided by the Codex app.\n\nRead recent status and turn summaries for one thread or chat without opening it. Use page cursors from earlier responses to read older turns. This tool is part of plugin `codex-app-tools`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_app__read_thread(args: {\n  // Optional cursor for older turns.\n  cursor?: string;\n  // Optional host id returned by create_thread or list_threads.\n  hostId?: string;\n  // Whether to include truncated tool or command outputs.\n  includeOutputs?: boolean;\n  // Maximum characters to keep for each included Codex output or chat message.\n  maxOutputCharsPerItem?: number;\n  // Thread id to inspect.\n  threadId: string;\n  // Maximum number of turns to return.\n  turnLimit?: number;\n}): Promise<CallToolResult>; };\n```",
+        "contract": {
+          "required": [
+            "threadId"
+          ],
+          "optional": [
+            "cursor",
+            "hostId",
+            "includeOutputs",
+            "maxOutputCharsPerItem",
+            "turnLimit"
+          ],
+          "scope": "One already-authorized known thread's recent status and turn summaries; outputs may contain private data; not backend identity or Memory raw comparison"
+        },
+        "source": "current runtime ALL_TOOLS exact matching metadata",
+        "actually_called": false,
+        "response_observed": false,
+        "scope_gap_closure": false
+      },
+      {
+        "name": "mcp__codex_app__read_thread_terminal",
+        "callable": true,
+        "description": "Tools provided by the Codex app.\n\nRead the current app terminal output for this desktop thread. Use it when you need shell output or the current prompt before deciding the next step. This tool takes no arguments. This tool is part of plugin `codex-app-tools`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_app__read_thread_terminal(args: {}): Promise<CallToolResult>; };\n```",
+        "contract": {
+          "required": [],
+          "scope": "Calling desktop thread terminal output; may contain private data; no account, Memory or backend attestation"
+        },
+        "source": "current runtime ALL_TOOLS exact matching metadata",
+        "actually_called": false,
+        "response_observed": false,
+        "scope_gap_closure": false
+      },
+      {
+        "name": "mcp__codex_app__list_artifacts",
+        "callable": true,
+        "description": "Tools provided by the Codex app.\n\nList this chat's attached pull requests, active worktrees, archived worktrees, and other saved attachments. Returns each supported attachment's type, identity, payload, and creation time; older hosts may only return pull requests. Items merely mentioned in messages or attached to unrelated chats are not included. This tool is part of plugin `codex-app-tools`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_app__list_artifacts(args: {}): Promise<CallToolResult>; };\n```",
+        "contract": {
+          "required": [],
+          "scope": "Calling chat attached artifact metadata; not unrelated chat inventory or Memory"
+        },
+        "source": "current runtime ALL_TOOLS exact matching metadata",
+        "actually_called": false,
+        "response_observed": false,
+        "scope_gap_closure": false
+      },
+      {
+        "name": "mcp__codex_app__get_handoff_status",
+        "callable": true,
+        "description": "Tools provided by the Codex app.\n\nRead status for a handoff_thread operation. The user-facing UI already updates in the original handoff item, so avoid frequent polling. Prefer afterRevision with a 30000-60000 waitMs so the call returns only when progress changes or the timeout expires. Poll once after dispatch, then wait longer/back off; do not repeatedly poll unchanged state or narrate unchanged polls. This tool is part of plugin `codex-app-tools`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_app__get_handoff_status(args: {\n  // Optional last revision already seen. When provided with waitMs, wait until the operation revision is greater than this value or the timeout expires.\n  afterRevision?: number;\n  // operationId returned by handoff_thread.\n  operationId: string;\n  // Optional maximum milliseconds to wait for a status change, from 0 to 60000.\n  waitMs?: number;\n}): Promise<CallToolResult>; };\n```",
+        "contract": {
+          "required": [
+            "operationId"
+          ],
+          "optional": [
+            "afterRevision",
+            "waitMs"
+          ],
+          "scope": "Status of a known authorized handoff operation; no account/backend attestation; no polling begun"
+        },
+        "source": "current runtime ALL_TOOLS exact matching metadata",
+        "actually_called": false,
+        "response_observed": false,
+        "scope_gap_closure": false
+      },
+      {
+        "name": "mcp__codex_app__get_worktree_creation_status",
+        "callable": true,
+        "description": "Tools provided by the Codex app.\n\nCheck a pending create_worktree or attach_worktree operation: preparing validates the request, creating builds the checkout, and registering attaches it to the chat, followed by completed or failed. During creation, returns named Git phases such as receiving objects or updating files, with a phase percentage when available. Use these to explain what is happening; they do not provide an overall percentage or reliable ETA. Returns immediately. Continue independent work between checks and space checks farther apart when progress is unchanged. Status is retained for one hour after completion, while this app session remains open. This tool is part of plugin `codex-app-tools`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_app__get_worktree_creation_status(args: { operationId: string; }): Promise<CallToolResult>; };\n```",
+        "contract": {
+          "required": [
+            "operationId"
+          ],
+          "scope": "Status of known create/attach worktree operation; no account/backend attestation"
+        },
+        "source": "current runtime ALL_TOOLS exact matching metadata",
+        "actually_called": false,
+        "response_observed": false,
+        "scope_gap_closure": false
+      }
+    ],
+    "capabilities_newly_available_claim": false,
+    "new_evidence_kind": "Current exact ALL_TOOLS descriptions mapped against 11 protocol candidates and prior 25-row matrix; five wrappers already used elsewhere in Root task"
+  },
+  "no_op": [
+    {
+      "method": "mcp__codex_app__get_usage_limits",
+      "reason": "already in old 25 row matrix with actual execution; no rerun"
+    },
+    {
+      "method": "mcp__codex_apps__plugin_management_get_app_permissions",
+      "reason": "already in profile augmentation description-only proof; no rerun or permission call; single-plugin UI/default permission observation is present and distinct from OAuth/admin scopes"
+    },
+    {
+      "target": "9 prior account/profile methods",
+      "reason": "already successful redacted metadata results; unchanged evidence not progress"
+    }
+  ],
+  "bounded_unsupported": {
+    "targets": [
+      "exact Host Memory raw read/export/compare/import/write",
+      "independent executed-backend attestation",
+      "OAuth/admin scope completeness",
+      "privacy/DLP/egress completeness"
+    ],
+    "reason": "Current bounded discovery establishes no scope-matching exact callable tool; prior static protocol entries and unrelated Host read wrappers do not supply this capability",
+    "universal_absence_claim": false
+  },
+  "validation": {
+    "bootstrap_and_Owner_contract_read": true,
+    "old_probe_count": 9,
+    "static_matrix_count": 25,
+    "parent_plan_hash_verified": true,
+    "new_provider_or_host_probe_calls": 0,
+    "permissions_calls": 0,
+    "CLI_launch": 0,
+    "schema_extraction": 0,
+    "account_or_Memory_body_reads": 0,
+    "docs_requests": {
+      "search_calls": 1,
+      "open_calls": 1,
+      "find_calls": 1,
+      "unique_pages_opened": 2,
+      "earlier_pages_reopened": 0
+    },
+    "write_set": "only this CIO output directory"
+  },
+  "next_safe_action": "Primary/Root accept current description-to-candidate mapping and two newly fetched official-page scope distinctions. Retain exact raw Memory/backend/OAuth/privacy gaps; do not start documented import or memory settings changes without a separately bounded authorized plan.",
+  "official_docs_delta": [
+    {
+      "url": "https://learn.chatgpt.com/docs/customization/memories",
+      "fetched_this_pass": true,
+      "support": "Separate local Codex memory store; /memories controls current-chat use/generation; settings/config govern feature and generation; local files are generated state and manual edits are not primary control surface",
+      "exact_raw_parity_contract": false
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/import",
+      "fetched_this_pass": true,
+      "support": "A documented import route includes project memories from Claude Code; desktop Settings > Import and local CLI /import are concrete supported UI paths",
+      "exact_raw_parity_contract": false,
+      "restriction": "External-agent migration is scoped to supported items; no arbitrary Portable-to-Host exact-byte reconciliation, completeness/export/compare receipt or backend attestation established",
+      "executed": false
+    }
+  ],
+  "skills": [
+    "openai-docs reused",
+    "paishu-prompt-trace-guard read for existing report correction; audit evidence preserved; cleanup no-op"
+  ],
+  "wording_correction": "Five Host wrappers are existing Root-used capabilities, not new capabilities; the new evidence is exact current descriptions and mapping. No generic claim that all Memory import channels are absent."
+}

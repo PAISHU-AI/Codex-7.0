@@ -1,0 +1,69 @@
+{
+  "task_id": "STATUS-AGENT-INTEGRITY",
+  "queue_pre_sha256": "0aa3397bb625915f709e19d9868e4316dd0d26644285ed1ac0be26ff1571d1b1",
+  "queue_post_sha256": "b3bbeae06ac15d1772826516489ff7b4d789906435bc87ceb984cd3c221d5222",
+  "revision": 2,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "validate-ceo-agent",
+      "exit_code": 0,
+      "stdout_bytes": 1303,
+      "stderr_bytes": 0,
+      "stdout_sha256": "82172e113f544e9969c91305903154af447545d28f3b3a80a1125758ff534209",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/validate_paishu_ceo_agent.py"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G01",
+        "G06",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "validate-ceo-agent",
+      "id": "STATUS-AGENT-INTEGRITY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 600,
+      "title": "Validate Agent carrier, resources, tests, evals, and Live parity"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-AGENT-INTEGRITY",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

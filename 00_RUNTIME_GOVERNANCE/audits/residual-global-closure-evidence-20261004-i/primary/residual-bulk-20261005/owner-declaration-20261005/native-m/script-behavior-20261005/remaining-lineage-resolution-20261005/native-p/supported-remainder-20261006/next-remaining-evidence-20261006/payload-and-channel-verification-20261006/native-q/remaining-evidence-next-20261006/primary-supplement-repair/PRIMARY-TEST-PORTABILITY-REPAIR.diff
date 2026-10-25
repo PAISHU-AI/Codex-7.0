@@ -1,0 +1,21 @@
+--- 
++++ 
+@@ -20,7 +20,7 @@
+ spec = importlib.util.spec_from_file_location('supplement_generator', CANDIDATE / 'scripts/generate_skill_source_review.py')
+ generator = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(generator)
+-SOURCE_ROOT = Path(os.environ['SUPPLEMENT_SOURCE_ROOT'])
++SOURCE_ROOT = Path(os.environ.get('SUPPLEMENT_SOURCE_ROOT', str(CANDIDATE)))
+ 
+ class SupplementTests(unittest.TestCase):
+     def setUp(self):
+@@ -183,7 +183,8 @@
+         argv = [sys.executable, '-B', '-c', 'import json; from pathlib import Path; from skill_material_ownership_supplement import verify_natural_current; print(json.dumps(verify_natural_current(Path.cwd())))']
+         env = dict(os.environ, PYTHONPATH=str(projected / 'scripts'))
+         process = subprocess.run(argv, cwd=projected, env=env, capture_output=True)
+-        logroot = CANDIDATE.parent / 'logs'
++        logroot = Path(os.environ.get('SUPPLEMENT_TEST_LOG_ROOT', str(self.project / 'logs')))
++        logroot.mkdir(parents=True, exist_ok=True)
+         (logroot / 'current-relocated.stdout.txt').write_bytes(process.stdout)
+         (logroot / 'current-relocated.stderr.txt').write_bytes(process.stderr)
+         (logroot / 'current-relocated.process.json').write_text(json.dumps({'argv': argv, 'cwd': str(projected), 'exit_code': process.returncode, 'PYTHONPATH': env['PYTHONPATH']}))

@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "catalog_sha256": "2d09383454248954a93220c48a7af5ceaf627742e3acbe8ee9bf1c5e0cdfab97",
+  "structural_count": 104,
+  "semantic_diff": [
+    {
+      "path": "/tasks/1/timeout_seconds",
+      "pre": null,
+      "post": 600
+    },
+    {
+      "path": "/tasks/91/timeout_seconds",
+      "pre": null,
+      "post": 600
+    },
+    {
+      "path": "/tasks/96/timeout_seconds",
+      "pre": 300,
+      "post": 600
+    }
+  ],
+  "negative_checks": [
+    {
+      "case": "restore_nonzero_exit_accepted",
+      "rejected": true,
+      "error": "VERIFY-RESTORE gate must accept only Exit Code 0"
+    },
+    {
+      "case": "zero_retry_budget",
+      "rejected": true,
+      "error": "VERIFY-RESTORE.max_attempts must be an integer in 1..20"
+    },
+    {
+      "case": "removed_task",
+      "rejected": true,
+      "error": "canonical queue catalog must be version 1.4.0 with exactly 104 fixed tasks"
+    },
+    {
+      "case": "zero_timeout",
+      "rejected": true,
+      "error": "VERIFY-RESTORE.timeout_seconds must be an integer in 1..86400"
+    }
+  ],
+  "retry_bounds_changed": false,
+  "permission_or_predicate_changed": false
+}

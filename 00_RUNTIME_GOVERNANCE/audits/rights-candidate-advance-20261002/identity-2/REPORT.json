@@ -1,0 +1,54 @@
+{
+  "schema": "paishu/identity-only-report-v1",
+  "owner": "paishu-cio-agent",
+  "primary": "/root/sol_remediate",
+  "status": "complete",
+  "recorded_at_utc": "2026-10-02 13:42:49 UTC",
+  "mutation_authority": false,
+  "scope": "identity-only interfaces; local redacted evidence in identity-2",
+  "requested_model": "Sol6.1",
+  "requested_reasoning": "medium",
+  "model_backend": "unknown",
+  "services": [
+    {
+      "service": "figma",
+      "tool": "mcp__codex_apps__figma_whoami",
+      "calls": 0,
+      "status": "excluded",
+      "reason": "fixed_return_includes_plan_ids_and_seats_outside_identity_minimum"
+    },
+    {
+      "service": "hugging_face",
+      "tool": "mcp__codex_apps__hugging_face_hf_whoami",
+      "calls": 1,
+      "success": true,
+      "failure": null,
+      "identity_hash": "9287a07c344678247e19d2dc3a00a1de5db828c093e52eb8a65db8bf5f9608a4",
+      "hash_algorithm": "sha256",
+      "salt_saved": false,
+      "excluded_leaf_count": 16,
+      "schema_checked": true,
+      "identity_field_detected": true
+    }
+  ],
+  "validation": {
+    "sha256_known_answer_test": true,
+    "no_raw_result_output": true,
+    "no_salt_persisted": true,
+    "old_evidence_modified": false,
+    "whoami_retries": 0
+  },
+  "writes": {
+    "audit_artifacts": 3,
+    "source": 0,
+    "live": 0,
+    "current": 0,
+    "queue": 0,
+    "memory": 0,
+    "external": 0
+  },
+  "limits": [
+    "Success proves only authenticated self-identity interface at invocation time.",
+    "No global privacy, billing, OAuth scope, model backend, project or member access claim."
+  ]
+}

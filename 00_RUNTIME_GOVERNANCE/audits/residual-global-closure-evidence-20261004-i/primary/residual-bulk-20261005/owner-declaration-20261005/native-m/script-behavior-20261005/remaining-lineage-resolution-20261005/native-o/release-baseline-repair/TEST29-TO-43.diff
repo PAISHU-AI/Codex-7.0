@@ -1,0 +1,116 @@
+--- 
++++ 
+@@ -209,4 +209,113 @@
+         with self.assertRaisesRegex(ValueError, 'direct_origin_review_missing'): self.load()
+ 
+ 
++
++
++class LicenseSuccessorTests(unittest.TestCase):
++    """Synthetic bounded license transitions; never real ownership grants."""
++    load = OwnershipTests.load
++
++    def setUp(self):
++        OwnershipTests.setUp(self)
++        self.original_skills, self.original_index = generator.PORTABLE_SKILLS, generator.INDEX
++        generator.PORTABLE_SKILLS = self.skill.parent
++        generator.INDEX = self.project / 'synthetic-missing-index.md'
++        self.before = [copy.deepcopy(self.record)]
++        self.transitions = []
++        terms = (WORKSPACE / 'portable-runtime/.codex/skills/doubt-driven-development/LICENSE').read_bytes()
++        for name in sorted(ownership.LICENSE_SUCCESSOR_NAMES):
++            root = self.skill.parent / name
++            root.mkdir()
++            (root / 'SKILL.md').write_text('---\nname: ' + name + '\n---\nSynthetic third-party fixture, exclusively testing metadata.\n')
++            (root / 'LICENSE').write_bytes(terms)
++            before = {'name': name, 'path': str(root.relative_to(self.project)), 'license': '', 'license_evidence': '', 'redistribution_status': 'manual-review-required', 'source_review': 'synthetic-only'}
++            after = dict(before, license='MIT', license_evidence=before['path'] + '/LICENSE', redistribution_status='license-recorded-review-before-sharing')
++            self.before.append(before)
++            self.transitions.append({'name': name, 'before': copy.deepcopy(before), 'after': after, 'license_file': {'path': after['license_evidence'], 'sha256': source.sha(terms)}})
++        self.current = [copy.deepcopy(self.record)] + [copy.deepcopy(t['after']) for t in self.transitions]
++        self.packet.update(schema_version='paishu/skill-ownership-declarations-v2', baseline_records_sha256=source.sha(source.packed(self.before)))
++        self.packet['license_review_successor'] = {'schema_version': 'paishu/ownership-license-review-successor-v1', 'current_records_sha256': source.sha(source.packed(self.current)), 'record_transitions': self.transitions, 'source_review_authority_sha256': 'a196d1b547c8dc972e471144675cda65961ee1b63c6d8f59c7f290629b657113', 'scope': 'Addy3-license-metadata-only', 'ownership_reviews_changed': False, 'third_party_rights_granted': False}
++        self.sync_review()
++
++    def tearDown(self):
++        generator.PORTABLE_SKILLS, generator.INDEX = self.original_skills, self.original_index
++        OwnershipTests.tearDown(self)
++
++    def sync_review(self):
++        self.review_path.write_text(json.dumps({'records': self.current}))
++        self.packet['license_review_successor']['current_records_sha256'] = source.sha(source.packed(self.current))
++
++    def test_v2_preserves_owner_and_historical_baseline(self):
++        frozen = self.packet['baseline_records_sha256']
++        result = self.load()
++        self.assertEqual(set(result), {'example'})
++        self.assertEqual(result['example']['rights_holder'], 'PAISHU')
++        self.assertNotIn('license', result['example'])
++        self.assertEqual(self.packet['baseline_records_sha256'], frozen)
++        self.assertEqual(self.row['retained_license']['declaration'], 'PAISHU-Proprietary')
++
++    def test_v2_actual_generator_path_keeps_thirdparty_unowned(self):
++        self.load()
++        rows = {r['name']: r for r in generator.build_records()}
++        self.assertEqual(rows['example']['ownership_review_status'], 'reviewed_user_declaration')
++        for name in ownership.LICENSE_SUCCESSOR_NAMES:
++            self.assertEqual(rows[name]['license'], 'MIT')
++            self.assertEqual(rows[name]['redistribution_status'], 'license-recorded-review-before-sharing')
++            self.assertNotIn('rights_holder', rows[name])
++
++    def test_v1_still_rejects_current_license_drift(self):
++        self.packet['schema_version'] = 'paishu/skill-ownership-declarations-v1'
++        del self.packet['license_review_successor']
++        with self.assertRaisesRegex(ValueError, 'baseline_records_drift'): self.load()
++
++    def test_missing_transition_rejected(self):
++        self.transitions.pop()
++        with self.assertRaisesRegex(ValueError, 'transition_count'): self.load()
++
++    def test_duplicate_transition_rejected(self):
++        self.transitions[1] = copy.deepcopy(self.transitions[0])
++        with self.assertRaisesRegex(ValueError, 'name_or_owner'): self.load()
++
++    def test_thirdparty_cannot_enter_owner_set(self):
++        extra = copy.deepcopy(self.row)
++        extra['name'] = self.transitions[0]['name']
++        self.packet['ownership_reviews'].append(extra)
++        with self.assertRaisesRegex(ValueError, 'name_or_owner'): self.load()
++
++    def test_unrelated_record_drift_cannot_hide_in_current_digest(self):
++        self.current[0]['active_route'] = 'different route'
++        self.sync_review()
++        with self.assertRaisesRegex(ValueError, 'historical_drift'): self.load()
++
++    def test_extra_changed_column_rejected(self):
++        self.transitions[0]['after']['source_review'] = 'wrong scope'
++        self.current[1]['source_review'] = 'wrong scope'
++        self.sync_review()
++        with self.assertRaisesRegex(ValueError, 'successor_columns'): self.load()
++
++    def test_declared_owner_license_conversion_rejected(self):
++        self.row['retained_license']['declaration'] = 'MIT'
++        with self.assertRaisesRegex(ValueError, 'license_conversion'): self.load()
++
++    def test_whole_grant_rejected(self):
++        self.packet['license_review_successor']['third_party_rights_granted'] = True
++        with self.assertRaisesRegex(ValueError, 'successor_scope'): self.load()
++
++    def test_authority_binding_mismatch_rejected(self):
++        self.packet['license_review_successor']['source_review_authority_sha256'] = '0' * 64
++        with self.assertRaisesRegex(ValueError, 'authority_binding'): self.load()
++
++    def test_actual_license_byte_drift_rejected(self):
++        (self.project / self.transitions[0]['license_file']['path']).write_text('different bytes')
++        with self.assertRaisesRegex(ValueError, 'license_bytes'): self.load()
++
++    def test_unsafe_license_path_rejected_before_read(self):
++        self.transitions[0]['license_file']['path'] = '../outside/LICENSE'
++        with self.assertRaisesRegex(ValueError, 'license_binding'): self.load()
++
++    def test_current_digest_mismatch_rejected(self):
++        self.packet['license_review_successor']['current_records_sha256'] = '0' * 64
++        with self.assertRaisesRegex(ValueError, 'current_drift'): self.load()
++
++
+ if __name__ == '__main__': unittest.main()

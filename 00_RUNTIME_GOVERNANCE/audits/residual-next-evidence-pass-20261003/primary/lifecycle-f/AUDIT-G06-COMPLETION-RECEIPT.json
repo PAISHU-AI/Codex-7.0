@@ -1,0 +1,56 @@
+{
+  "revision": 66,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AGENT-INTEGRITY",
+        "STATUS-ROLE-ROUTING",
+        "AUDIT-SKILL-ROUTES"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G06",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G06 Routing"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G06",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Actual953 suite,35/35eval and8/8governance pass with18 registered identities accepted as17 bounded duties plus1 boundary. No full18 workflows, fresh unnamed or backend attestation.",
+      "evidence_refs": [
+        "native:STATUS-AGENT-INTEGRITY:82172e113f544e9969c91305903154af447545d28f3b3a80a1125758ff534209",
+        "native:STATUS-ROLE-ROUTING:bd763edc1fd1aeca79e97a3520316f1f00d14e6c9a0f29bca751d595a469e46c",
+        "native:AUDIT-SKILL-ROUTES:35c3094a300fad61a91f3a36c29b8cb9980459e11f52a079e4470b6839e99853",
+        "Root-Live26:5ff4511489d8d7ed72de7450ac6124fb7effd8a843f56c3b4c8328e5637da3e2",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-Host-metadata:aed47f05e378ff6471b372e2a55750299850693905277ab79196052b7fc8c119"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "bf89df6d208702d55af8114d05eb5ff4cfc997f521442417ff37bfec7c9ba688"
+}

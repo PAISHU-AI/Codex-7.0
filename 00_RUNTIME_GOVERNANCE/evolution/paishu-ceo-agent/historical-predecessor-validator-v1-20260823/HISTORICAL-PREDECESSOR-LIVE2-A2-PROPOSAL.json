@@ -1,0 +1,77 @@
+{
+  "schema_version": "paishu-rule-governor/historical-predecessor-live-sync-proposal-v1",
+  "status": "waiting_user_a2_and_home_platform_permission",
+  "mutation_authority": false,
+  "live_sync_authorized": false,
+  "portable_promotion_evidence": {
+    "proposal_sha256": "49be5920fabd2908e65b282cc445f003a5defc4f08f6dff82d88b29b3e1aaea6",
+    "target_set_digest": "bb8c12c7a046497a3df62d6ebf13aa534a4d561dbbe4c454f71b137bf15a8184",
+    "apply_digest": "a1140d8b989bb653c3ec8e00c0539ae41436555a36c2b558b0f010108401d599",
+    "posthash_parity": "2/2",
+    "rollback_used": false,
+    "portable_only_full": "780/780",
+    "eligibility_probe": "pass"
+  },
+  "targets": [
+    {
+      "relative_target": "tests/test_historical_predecessor_validator.py",
+      "portable_source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_historical_predecessor_validator.py",
+      "portable_sha256": "1f5b583aca10b55644c14acff1d724510efbca8739f67902f134bb204e6c1f5f",
+      "portable_mode": 420,
+      "live_target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_historical_predecessor_validator.py",
+      "live_pre_sha256": "missing",
+      "live_pre_mode": null,
+      "apply_semantics": "no-overwrite-create"
+    },
+    {
+      "relative_target": "scripts/task_queue.py",
+      "portable_source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "portable_sha256": "68927167655036e458719a6be2748194c66d5b89056e34b1d3711ad85441d3e6",
+      "portable_mode": 384,
+      "live_target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "live_pre_sha256": "2ba617e8f921b826bd08bc354b62853cf2b17e1c0b33859235b6649571f88c9f",
+      "live_pre_mode": 384,
+      "apply_semantics": "atomic-replace-with-preimage"
+    }
+  ],
+  "digests": {
+    "target_set_digest": "dd429fee330d01c8f2c7b1cae05d1e0ce505cc126c5040b39aea8c7eff638374",
+    "apply_digest": "eb0467fa177944abc2f1b55fd57d72be543278380b5535a47df3f42b374f3ae8",
+    "closure_digest": "1e286019c1351db36308fc6e0c8d55209138da95308c7d7ce39b0bb7958beb38",
+    "plan_digest": "6092e5fd9760b6f469506b52ca1537ea7d4ab340798297238ac374a9581ed454"
+  },
+  "dependency_order": [
+    "tests/test_historical_predecessor_validator.py",
+    "scripts/task_queue.py"
+  ],
+  "rollback": {
+    "restore_replacements": 1,
+    "remove_transaction_creates": 1,
+    "zero_delete_of_preexisting": true
+  },
+  "protected_state": {
+    "queue_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "audit_artifact_set_sha256": "de4260d4613bf668e8fade2d71a5b39548ad796046492f853578a9472ad02281",
+    "finding_snapshot_sha256": "25b284efa1b0f2926700886f26f91a5450f8871bfcaf34d0627690471ef4a3da",
+    "runtime_version_sha256": "f18cffb592430ed6452a6868fd9ea38efa949fd3635fb710d28d250d9452243f",
+    "real14_manifest_digest": "850859315e46e14fc5dd6968c83a4fa28a23e4f7aef9530e9753307aa1885908",
+    "current_tree_digest": "21c0362a8ca6d6d99a98df932d6e178f082fe32cc3c26baeb8222676f496aca6",
+    "live_tree_pre_digest": "351cd7fdb82f4b2a4b27eb799bf305f671596faff57d97a75e5b0ff84c3b152d"
+  },
+  "postgates": [
+    "two-target Portable-to-Live byte and mode parity",
+    "default Live+Portable CEO validator with resource parity",
+    "focused9/9 and legacy6/6",
+    "full780/780 and routing35/35",
+    "read-only rev111 eligibility remains pass",
+    "Queue, Audit, Finding, runtime-version, real Manifest, Current, and all other Live hashes unchanged"
+  ],
+  "stop_conditions": [
+    "any proposal, Portable source, Live prehash/absence/mode, parent, symlink, digest, or protected-state drift",
+    "any HOME platform permission denial",
+    "any write outside the two exact Live targets and a new workspace receipt",
+    "any posthash, validator, eligibility, routing, or protected-hash failure",
+    "any request to mutate Canonical, Current, rev111, Audit originals, real Manifest, create a successor, delete, install, call a provider, publish, change permissions, or restore"
+  ],
+  "recommended_unique_authorization_sentence": "我批准按HISTORICAL-PREDECESSOR-LIVE2-A2-PROPOSAL对`$HOME/.codex/agents/paishu-ceo-agent`下2个精确Live targets执行一次A2同步，绑定target-set digest dd429fee330d01c8f2c7b1cae05d1e0ce505cc126c5040b39aea8c7eff638374、apply digest eb0467fa177944abc2f1b55fd57d72be543278380b5535a47df3f42b374f3ae8、closure digest 1e286019c1351db36308fc6e0c8d55209138da95308c7d7ce39b0bb7958beb38及plan digest 6092e5fd9760b6f469506b52ca1537ea7d4ab340798297238ac374a9581ed454；仅允许新建test_historical_predecessor_validator.py并preimage-bound替换task_queue.py，失败恢复1份preimage并只移除本事务新测试文件；我同时请求本次对上述2个HOME精确路径的独立平台写入许可。本授权不包括其他HOME文件、Canonical、Current、rev111、Audit originals、真实Manifest、successor创建、删除、安装、provider、发布、权限变更或restore。"
+}

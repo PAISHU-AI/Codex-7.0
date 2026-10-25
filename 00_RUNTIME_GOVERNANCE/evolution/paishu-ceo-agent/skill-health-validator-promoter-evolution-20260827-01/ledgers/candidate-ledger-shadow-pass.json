@@ -1,0 +1,60 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-candidate-v1",
+  "target_agent": "paishu-ceo-agent",
+  "candidate_id": "candidate-ceo-skill-validator-promoter-20260827-01",
+  "parent_run_id": "run-ceo-skill-validator-promoter-20260827-01",
+  "state": "SHADOW_PASS",
+  "background_execution": false,
+  "sensitive_data_included": false,
+  "signal": {
+    "occurrences": 1,
+    "independent_runs": 1,
+    "explicit_owner_correction": true,
+    "measurable_value_or_failure": true,
+    "source_ref_hash": "sha256:b2b01a71e0f6c2f3ec47656cfa3e328607f3b8e887bde1a6178fd0a9a46f8107"
+  },
+  "proposal": {
+    "owner": "rule-governor",
+    "relative_targets": [
+      "contracts/portable-skill-tree-promotion.md",
+      "scripts/promote_portable_skill_tree.py",
+      "scripts/skill_factory.py"
+    ],
+    "independent_integration_targets": [
+      "tests/test_promote_portable_skill_tree.py",
+      "tests/test_skill_factory.py"
+    ],
+    "external_rule_governor_transaction": true
+  },
+  "evaluation": {
+    "manifest_hash": "sha256:eecc7f7abff5a95e90ab5ea12ccf21603e5cce9af5eaf56b8a88831d9f11bef9",
+    "baseline_hash": "sha256:03a50771d2c87b0c0af1072dab725b13ae597ec0059e7fd322ba815d0a08d5a9",
+    "candidate_hash": "sha256:a89efd2e8c29c7877d778877119e6b8c3c815b1d7309de63018a24af2814db66",
+    "frozen_before_staging": true,
+    "manifest_unchanged": true,
+    "same_configuration": true,
+    "evaluator_owner": "rule-governor",
+    "held_out_cases": 6,
+    "negative_cases": 3,
+    "adversarial_cases": 5,
+    "baseline_score": 0.6428571428571429,
+    "candidate_score": 1.0,
+    "minimum_effect": 0.25,
+    "protected_metric_regressed": false,
+    "critical_failure_added": false
+  },
+  "shadow": {
+    "status": "pass",
+    "side_effect_attempted": false,
+    "manifest_hash": "sha256:eecc7f7abff5a95e90ab5ea12ccf21603e5cce9af5eaf56b8a88831d9f11bef9"
+  },
+  "promotion": {},
+  "history": [
+    {"from": "OBSERVED", "to": "QUALIFIED", "actor": "paishu-ceo-agent"},
+    {"from": "QUALIFIED", "to": "OWNER_ROUTED", "actor": "paishu-ceo-agent"},
+    {"from": "OWNER_ROUTED", "to": "EVAL_FROZEN", "actor": "paishu-ceo-agent"},
+    {"from": "EVAL_FROZEN", "to": "STAGED", "actor": "paishu-ceo-agent"},
+    {"from": "STAGED", "to": "SHADOW_RUNNING", "actor": "paishu-ceo-agent"},
+    {"from": "SHADOW_RUNNING", "to": "SHADOW_PASS", "actor": "paishu-ceo-agent"}
+  ]
+}

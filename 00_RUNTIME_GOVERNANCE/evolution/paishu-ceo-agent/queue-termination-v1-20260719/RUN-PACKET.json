@@ -1,0 +1,126 @@
+{
+  "schema_version": "paishu-ceo-agent/run-v2",
+  "agent_name": "paishu-ceo-agent",
+  "run_id": "run-20260719-queue-termination-v1-evolution",
+  "mode": "EVOLVE_AGENT",
+  "phase": "CLOSEOUT",
+  "phase_history": [
+    "EVIDENCE_ONLY",
+    "PLAN",
+    "VERIFY",
+    "CLOSEOUT"
+  ],
+  "status": "waiting_approval",
+  "active_route": "PAISHU Source Route",
+  "read_only_default": true,
+  "background_execution": false,
+  "runtime_mutation_performed": false,
+  "trigger": {
+    "route_contract": "CEO_SCOPE_V1",
+    "source": "host-semantic-gate",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION",
+    "auto_triggered": true
+  },
+  "authority_map": {
+    "canonical_portable": "read-only candidate source; not modified",
+    "isolated_staging": "A2 candidate and evaluation artifacts only",
+    "live_runtime": "not authorized and not modified",
+    "current_package": "not authorized and not modified",
+    "historical_queue": "read-only signature validation; rev113 not modified",
+    "promotion": "separate Rule Governor transaction only"
+  },
+  "authorization": {
+    "action_class": "A2",
+    "approved": true,
+    "plan_digest": "",
+    "pre_hash": "",
+    "target_realpaths": [],
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "domain_matrix": {},
+  "findings": [],
+  "capsule": {},
+  "skill_candidates": [],
+  "evolution": {
+    "candidate_id": "queue-termination-v1-20260719",
+    "state": "WAITING_APPROVAL",
+    "candidate_hash": "sha256:b757a455396001495493367ba7fd29a696db382084350606b4f50643dcd32351",
+    "manifest_hash": "sha256:5b5f51651ef63a30f4eeddc922faf018401684f77253233382655b1fd5ab9016",
+    "baseline_hash": "sha256:6a39ecc9ea8834c62b91050a6fcb891eb14a5f67eab8b7915e4a7fdf66d056e3",
+    "evaluator_owner": "rule-governor",
+    "self_promotion": false,
+    "background_execution": false,
+    "shadow_status": "pass",
+    "manifest_unchanged": true,
+    "protected_metric_regressed": false,
+    "critical_failure_added": false,
+    "promotion_actor": "rule-governor",
+    "portable_live_parity": false,
+    "fresh_session_verified": false,
+    "current_only_cleanup": false
+  },
+  "repetition": {
+    "substantive_run": true,
+    "fingerprint_redacted": true,
+    "sensitive_data_included": false,
+    "record_status": "unavailable",
+    "database": "$CODEX_HOME/agent-state/paishu-ceo-agent/repetition.sqlite3",
+    "candidate_query_performed": false,
+    "reason": "This independent self-evolution transaction stops at the hash-bound approval packet and performs no external agent-state write."
+  },
+  "validation_results": [
+    {
+      "status": "pass",
+      "evidence": "Frozen evaluator passed 19/19 with score gain 0.8421052631578947 above minimum 0.25."
+    },
+    {
+      "status": "pass",
+      "evidence": "Isolated Agent suite and portable-only project validator passed 279/279."
+    },
+    {
+      "status": "pass",
+      "evidence": "Catalog 103/15, capability registry, CEO routing 35/35, Governance Master 8/8, and Runtime V5.5 gates passed."
+    },
+    {
+      "status": "pass",
+      "evidence": "Exact rev113 signature validated read-only with two successful slices preserved and zero write."
+    },
+    {
+      "status": "pass",
+      "evidence": "Canonical evolution engine validated the WAITING_APPROVAL ledger."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/queue-termination-v1-20260719/candidate-ledger.json",
+      "exists": true,
+      "sha256": "sha256:1f05167b3797e54182702151f9508b99423b423e7aa1bcf4306933203c3b8ff4"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/queue-termination-v1-20260719/APPROVAL-REQUEST.json",
+      "exists": true,
+      "sha256": "sha256:d9c15cba078004dc8209abdef5d10d36a3ef5ae64478d31b23053bfa3e3d82b2"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/queue-termination-v1-20260719/VALIDATION-SUMMARY.json",
+      "exists": true,
+      "sha256": "sha256:326cf62a76e6c7621167a55f20d06d8e964c23ec4b308c9d0d210f87738aa833"
+    }
+  ],
+  "residual_risks": [
+    {
+      "id": "EVOLVE-QUEUE-TERMINATION-A3-NOT-APPROVED",
+      "severity": "high",
+      "status": "open",
+      "next_safe_action": "A separate Rule Governor reviews the hash-bound packet and, only with current A3 approval, promotes exact Portable targets first."
+    },
+    {
+      "id": "EVOLVE-QUEUE-TERMINATION-A4-NOT-AUTHORIZED",
+      "severity": "high",
+      "status": "open",
+      "next_safe_action": "After Portable verification, separately authorize Live sync, fresh-session validation, Current rebuild, and release gates."
+    }
+  ]
+}

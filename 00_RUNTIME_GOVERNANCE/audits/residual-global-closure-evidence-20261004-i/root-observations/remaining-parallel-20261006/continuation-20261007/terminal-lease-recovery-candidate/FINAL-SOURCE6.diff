@@ -1,0 +1,677 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/stage/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
+@@ -4,7 +4,7 @@
+ both historical-native and upgraded-Current acceptances. No generic retry,
+ new queue, Source write or Host Memory write is implemented here.
+ """
+-import copy,hashlib,json,os,subprocess,secrets
++import copy,hashlib,json,os,subprocess,secrets,contextvars
+ from pathlib import Path
+ from postbuild_resume import FIELD,PostbuildResume,TASKS,sha,need,delta,PACKAGE_OBSERVATION_POLICY
+ from current_profile_v8 import read_bound,strict_json
+@@ -23,6 +23,8 @@
+     indexes=[i for i,e in enumerate(q['events']) if e.get('event') in boundaries]
+     need(indexes and not any(e.get('event') in {'POSTBUILD_VERIFY_ATTEMPT_STARTED','POSTBUILD_VERIFY_ATTEMPT_SETTLED'}
+                             for e in q['events'][indexes[-1]+1:]), 'idle_started_history_refused')
++
++_EXPIRED_FAILED_SETTLEMENT=contextvars.ContextVar('postbuild_expired_failed_settlement',default=None)
+ 
+ class NativeBridge:
+     def __init__(self,runtime,context,*,readonly_inspection=False, _archive=False, _seen=()):
+@@ -115,7 +117,10 @@
+             need(isinstance(active['token'],str) and len(active['token'])==32 and active['worker']=='ceo-primary-postbuild','active_token')
+             need(self.r.parse_time(active['claimed_at'],'active_claimed') <= self.r.parse_time(self.r.now(),'now'),'future_active_claim')
+             expiry=self.r.parse_time(active['expires_at'],'active_expiry')
+-            need(self.r.parse_time(self.r.now(),'now') < expiry,'expired_active_attempt')
++            need(self.r.parse_time(active['claimed_at'],'active_claimed') < expiry,'active_time_order')
++            failed_scope=_EXPIRED_FAILED_SETTLEMENT.get()
++            failed_settlement=(failed_scope=={'queue_id':q['queue_id'],'active_sha256':sha(active)})
++            need(self.ctl.readonly_inspection or failed_settlement or self.r.parse_time(self.r.now(),'now') < expiry,'expired_active_attempt')
+         return q
+ 
+     def effective(self,q,active=False,*,check_metadata=True):
+@@ -745,47 +750,66 @@
+     def _finish(self,task,revision,pre_sha,stdout,stderr,exit_code,producer,token,final_result=None):
+         self.ctl.require_execution()
+         with self.r.locked(self.ctl.path):
+-            q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+-            f=q[FIELD];active=f['native_frame']['active_attempt']
+-            observation = self.ctl.observe(q,f['settlement']['after'])
+-            metadata_matched = observation['package_guard_permitted']
++            q=self.r.read_json(self.ctl.path)
++            need(q['revision']==revision and self.r.sha256_file(self.ctl.path)==pre_sha,'finish_exact_CAS')
++            active=q[FIELD]['native_frame']['active_attempt']
+             need(active is not None and active['task_id']==task and active['token']==token,'active_finish_scope')
+-            need(self.r.parse_time(self.r.now(),'finish_now') < self.r.parse_time(active['expires_at'],'active_expiry'), 'expired_active_attempt')
+-            need(type(exit_code) is int and 0 <= exit_code <= 255, 'exit_code')
+-            expected_argv=self.r.handler_argv(self.effective(q,active=True,check_metadata=False),task,self.ctl.path) if task != TASKS[-1] else []
+-            need(producer['argv']==expected_argv and producer['exit_code']==exit_code, 'producer_invocation')
+-            for key,data in [('stdout',stdout),('stderr',stderr)]:
+-                target=Path(producer[key+'_path'])
+-                need(target.parent==self.ctl.evidence and target.is_file() and not target.is_symlink(), 'stdio_target')
+-                need(target.read_bytes()==data and producer[key+'_sha256']==hashlib.sha256(data).hexdigest(), 'stdio_hash')
+-            view=self.effective(q,active=True,check_metadata=False);rec=view['tasks'][task]
+-            outcome='SUCCEEDED' if exit_code==0 and metadata_matched else 'FAILED'
+-            if task==TASKS[-1]:
+-                need(isinstance(final_result,dict),'final_result')
+-                result=copy.deepcopy(final_result)
+-                if metadata_matched:
+-                    self.aggregate(q);need(result['outcome']=='SUCCEEDED','final_outcome')
+-                else:
+-                    result['outcome']='FAILED';result['redacted_summary']='Final status metadata guard failed; historical results preserved'
+-                result=self.r.validate_result(result,task,rec,view);evidence=None
++            expired=self.r.parse_time(self.r.now(),'finish_now') >= self.r.parse_time(active['expires_at'],'active_expiry')
++            if expired:need(type(exit_code) is int and 1<=exit_code<=255,'expired_success_refused')
++            permit=None
++            if type(exit_code) is int and 1<=exit_code<=255:
++                receipt=self.ctl.evidence/(task+'-'+token+'.COMMAND.json')
++                need(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_mode & 0o777==0o600
++                     and strict_json(receipt.read_bytes())==producer,'expired_actual_COMMAND_required')
++                permit=_EXPIRED_FAILED_SETTLEMENT.set({'queue_id':q['queue_id'],'active_sha256':sha(active)})
++            try:return self._finish_record(task,revision,pre_sha,stdout,stderr,exit_code,producer,token,final_result)
++            finally:
++                if permit is not None:_EXPIRED_FAILED_SETTLEMENT.reset(permit)
++
++    def _finish_record(self,task,revision,pre_sha,stdout,stderr,exit_code,producer,token,final_result=None):
++        self.ctl.require_execution()
++        q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
++        f=q[FIELD];active=f['native_frame']['active_attempt']
++        observation = self.ctl.observe(q,f['settlement']['after'])
++        metadata_matched = observation['package_guard_permitted']
++        need(active is not None and active['task_id']==task and active['token']==token,'active_finish_scope')
++        permitted_failure=(type(exit_code) is int and 1<=exit_code<=255 and _EXPIRED_FAILED_SETTLEMENT.get()=={'queue_id':q['queue_id'],'active_sha256':sha(active)})
++        need(permitted_failure or self.r.parse_time(self.r.now(),'finish_now') < self.r.parse_time(active['expires_at'],'active_expiry'), 'expired_active_attempt')
++        need(type(exit_code) is int and 0 <= exit_code <= 255, 'exit_code')
++        expected_argv=self.r.handler_argv(self.effective(q,active=True,check_metadata=False),task,self.ctl.path) if task != TASKS[-1] else []
++        need(producer['argv']==expected_argv and producer['exit_code']==exit_code, 'producer_invocation')
++        for key,data in [('stdout',stdout),('stderr',stderr)]:
++            target=Path(producer[key+'_path'])
++            need(target.parent==self.ctl.evidence and target.is_file() and not target.is_symlink(), 'stdio_target')
++            need(target.read_bytes()==data and producer[key+'_sha256']==hashlib.sha256(data).hexdigest(), 'stdio_hash')
++        view=self.effective(q,active=True,check_metadata=False);rec=view['tasks'][task]
++        outcome='SUCCEEDED' if exit_code==0 and metadata_matched else 'FAILED'
++        if task==TASKS[-1]:
++            need(isinstance(final_result,dict),'final_result')
++            result=copy.deepcopy(final_result)
++            if metadata_matched:
++                self.aggregate(q);need(result['outcome']=='SUCCEEDED','final_outcome')
+             else:
+-                # Actual caller saves raw stdio before this validation/publication.
+-                argv=self.r.handler_argv(view,task,self.ctl.path)
+-                evidence={'handler':rec['definition']['handler'],'argv':argv,'exit_code':exit_code,
+-                    'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),'stdout_sha256':hashlib.sha256(stdout).hexdigest(),'stderr_sha256':hashlib.sha256(stderr).hexdigest()}
+-                result={'schema_version':self.r.RESULT_SCHEMA,'task_id':task,'outcome':outcome,'redacted_summary':('Dedicated postbuild attempt finished' if metadata_matched else 'Post-command Host metadata drift; new Root epoch required'),
+-                    'evidence_refs':['stdout-sha256:'+evidence['stdout_sha256'],'stderr-sha256:'+evidence['stderr_sha256']],
+-                    'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False}
+-                self.r.validate_result(result,task,rec,view)
+-            f['attempts'].append({'task_id':task,'attempt':active['attempt'],'binding_sha256':sha(f['settlement']),
+-                'status':outcome,'result':result,'command_evidence':evidence,
+-                'post_command_guard':('package_append_observed' if metadata_matched and (observation['observed_drift'] or active.get('metadata_checkpoint_observation',{}).get('observed_drift')) else ('matched' if metadata_matched else 'metadata_drift')),
+-                'metadata_observation':observation,
+-                'pre_command_snapshot':copy.deepcopy(active.get('metadata_checkpoint',f['settlement']['after'])),
+-                'pre_command_observation':copy.deepcopy(active.get('metadata_checkpoint_observation'))})
+-            f['native_frame']['active_attempt']=None
+-            self.r.append_event(q,'POSTBUILD_VERIFY_ATTEMPT_SETTLED',task,'effective '+outcome+'; original native record preserved')
+-            return self.publish(q,revision,pre_sha,check_metadata=False)
++                result['outcome']='FAILED';result['redacted_summary']='Final status metadata guard failed; historical results preserved'
++            result=self.r.validate_result(result,task,rec,view);evidence=None
++        else:
++            # Actual caller saves raw stdio before this validation/publication.
++            argv=self.r.handler_argv(view,task,self.ctl.path)
++            evidence={'handler':rec['definition']['handler'],'argv':argv,'exit_code':exit_code,
++                'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),'stdout_sha256':hashlib.sha256(stdout).hexdigest(),'stderr_sha256':hashlib.sha256(stderr).hexdigest()}
++            result={'schema_version':self.r.RESULT_SCHEMA,'task_id':task,'outcome':outcome,'redacted_summary':('Dedicated postbuild attempt finished' if metadata_matched else 'Post-command Host metadata drift; new Root epoch required'),
++                'evidence_refs':['stdout-sha256:'+evidence['stdout_sha256'],'stderr-sha256:'+evidence['stderr_sha256']],
++                'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False}
++            self.r.validate_result(result,task,rec,view)
++        f['attempts'].append({'task_id':task,'attempt':active['attempt'],'binding_sha256':sha(f['settlement']),
++            'status':outcome,'result':result,'command_evidence':evidence,
++            'post_command_guard':('package_append_observed' if metadata_matched and (observation['observed_drift'] or active.get('metadata_checkpoint_observation',{}).get('observed_drift')) else ('matched' if metadata_matched else 'metadata_drift')),
++            'metadata_observation':observation,
++            'pre_command_snapshot':copy.deepcopy(active.get('metadata_checkpoint',f['settlement']['after'])),
++            'pre_command_observation':copy.deepcopy(active.get('metadata_checkpoint_observation'))})
++        f['native_frame']['active_attempt']=None
++        self.r.append_event(q,'POSTBUILD_VERIFY_ATTEMPT_SETTLED',task,'effective '+outcome+'; original native record preserved')
++        return self.publish(q,revision,pre_sha,check_metadata=False)
+ 
+     def inspect(self):
+         q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+@@ -801,9 +825,11 @@
+         allowed = observation['package_guard_permitted'] if observation else None
+         current = self.ctl.authorization_current()
+         return {'revision':q['revision'],'historical_state':q['state'],'authorization_current':current,
++                'historical_archive':self._archive,'physical_source_live_current_verified':not self._archive,
+                 'metadata_matches_epoch':matched,'package_guard_permitted':allowed,'host_memory_observation':observation,'active_attempt':q.get(FIELD,{}).get('native_frame',{}).get('active_attempt'),
+-                'next_action':('Root-exact-new-authorization-required' if not current else
+-                               ('continue-fixed-attempt' if allowed else 'Root-exact-new-epoch-required')),
++                'active_attempt_expired':bool(q.get(FIELD,{}).get('native_frame',{}).get('active_attempt') and self.r.parse_time(self.r.now(),'now') >= self.r.parse_time(q[FIELD]['native_frame']['active_attempt']['expires_at'],'expiry')),
++                'next_action':('Root-new-Source-Current-epoch-required' if self._archive else ('Root-exact-recover-expired-attempt-required' if q.get(FIELD,{}).get('native_frame',{}).get('active_attempt') and self.r.parse_time(self.r.now(),'now') >= self.r.parse_time(q[FIELD]['native_frame']['active_attempt']['expires_at'],'expiry') else ('Root-exact-new-authorization-required' if not current else
++                               ('continue-fixed-attempt' if allowed else 'Root-exact-new-epoch-required')))),
+                 'mutation_authority':False}
+ 
+     def aggregate(self,q):
+@@ -877,3 +903,118 @@
+         with receipt.open('x') as stream:json.dump(producer,stream,sort_keys=True)
+         receipt.chmod(0o600)
+         return self._finish(task,started['revision'],started_sha,out,err,code,producer,active['token'],result)
++
++
++RECOVERY_SCHEMA='paishu/root-expired-postbuild-attempt-recovery-v1'
++RECOVERY_FIELDS={'schema_version','decision','scope','issued_at','expires_at','project_root',
++ 'queue_id','queue_path','queue_revision','queue_sha256','queue_archive','previous_context',
++ 'command','active_attempt_sha256','source_code_hashes','live_code_hashes','engine_sha256',
++ 'current_post_hashes','fresh_pair','host_memory_write_authorized','source_current_write_authorized',
++ 'public_distribution_authorized','raw_memory_parity','global_accepted'}
++
++def recover_expired_from_file(runtime,path,digest):
++    """Fresh exact Root authority closes only a persisted nonzero failed command.
++
++    Old expired credentials are historical evidence. Current Source/Live patches
++    and unchanged old Current bytes are independently pinned by this operation;
++    this produces no package acceptance and grants no retry authority.
++    """
++    from postbuild_terminal_partial import reference,read_pair
++    p=Path(path)
++    need(p.is_absolute() and p.resolve()==p and p.parent.name=='root-observations'
++         and not p.is_symlink() and p.stat().st_mode & 0o777==0o600,'recovery_context_path')
++    raw=p.read_bytes();need(hashlib.sha256(raw).hexdigest()==digest,'recovery_context_sha')
++    c=strict_json(raw);need(set(c)==RECOVERY_FIELDS and c['schema_version']==RECOVERY_SCHEMA
++         and c['decision']=='approved' and c['scope']=='recover-expired-attempt','recovery_context_shape')
++    project=Path(c['project_root']);qpath=Path(c['queue_path'])
++    need(p.is_relative_to(project/'00_RUNTIME_GOVERNANCE/audits') and qpath.parent==project/'00_RUNTIME_GOVERNANCE/queues',
++         'recovery_exact_paths')
++    need(all(c[k] is False for k in ('host_memory_write_authorized','source_current_write_authorized',
++         'public_distribution_authorized','raw_memory_parity','global_accepted')),'recovery_authority_boundary')
++    def current_authority():
++        start=runtime.parse_time(c['issued_at'],'recovery issued');end=runtime.parse_time(c['expires_at'],'recovery expiry')
++        need(start.microsecond==end.microsecond==0 and start<=runtime.parse_time(runtime.now(),'now')<end,'recovery_expired_authority')
++        need(hashlib.sha256(p.read_bytes()).hexdigest()==digest,'recovery_context_drift')
++    previous=reference(project,c['previous_context'])
++    need(previous['queue_id']==c['queue_id'] and previous['queue_path']==str(qpath),'recovery_previous_identity')
++    original=reference(project,c['queue_archive'])
++    need(c['queue_archive']['sha256']==c['queue_sha256'],'recovery_raw_archive')
++    bridge=NativeBridge(runtime,previous,readonly_inspection=True,_archive=True)
++    # Source changes are strictly the installed recovery patch, never arbitrary
++    # transitive parts or handler/source-policy changes.
++    permitted={'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/'+n for n in
++         ('postbuild_resume_bridge.py','postbuild_resume_cli.py','postbuild_terminal_partial.py','task_queue.py')}
++    permitted.update({'portable-runtime/.codex/agents/paishu-ceo-agent/'+n for n in
++          ('tests/test_postbuild_terminal_partial.py','contracts/status-audit-remediate-queue.md')})
++    need(set(c['source_code_hashes'])==set(previous['source_code_hashes'])
++         and set(c['live_code_hashes'])==set(previous['live_code_hashes'])
++         and c['current_post_hashes']==previous['current_post_hashes'],'recovery_exact_pin_sets')
++    need({rel for rel,v in c['source_code_hashes'].items() if v!=previous['source_code_hashes'][rel]}<=permitted,
++         'recovery_unapproved_source_delta')
++    def physical_pins():
++        current_authority();need(runtime.engine_sha256()==c['engine_sha256'],'recovery_engine_pin')
++        for rel,value in c['source_code_hashes'].items():read_bound(project,rel,value)
++        for rel,value in c['live_code_hashes'].items():
++            need(set(value)=={'source_relative','sha256'} and value['source_relative']==previous['live_code_hashes'][rel]['source_relative']
++                 and value['sha256']==c['source_code_hashes'][value['source_relative']],'recovery_live_binding')
++            read_bound(Path(previous['live_projection_root']),rel,value['sha256'])
++        for target,value in c['current_post_hashes'].items():read_bound(project,Path(target).relative_to(project).as_posix(),value)
++    with runtime.locked(qpath):
++        physical_pins();q=runtime.read_json(qpath)
++        need(q==original and q['revision']==c['queue_revision'] and q['queue_id']==c['queue_id']
++             and runtime.sha256_file(qpath)==c['queue_sha256'],'recovery_exact_CAS')
++        bridge.validate(q,check_metadata=False)
++        f=q[FIELD];active=f['native_frame']['active_attempt']
++        need(active is not None and sha(active)==c['active_attempt_sha256'],'recovery_exact_active')
++        need(runtime.parse_time(runtime.now(),'now')>=runtime.parse_time(active['expires_at'],'expiry'), 'recovery_live_lease_refused')
++        task=active['task_id'];need(task in TASKS[:-1],'recovery_nonaggregate_failed_command')
++        command_path=project/c['command']['relative_path']
++        need(command_path.parent==bridge.ctl.evidence and command_path.name==task+'-'+active['token']+'.COMMAND.json',
++             'recovery_COMMAND_token_path')
++        producer=reference(project,c['command']);code=producer['exit_code']
++        need(type(code) is int and 1<=code<=255,'recovery_success_receipt_refused')
++        # Historical argv/result shape only; never install expired authority or call execution view.
++        view=bridge.ctl.view_for_validation(q,len(f['attempts']))
++        argv=bridge.ctl.validation_argv(view,task)
++        need(producer['argv']==argv,'recovery_actual_argv')
++        streams={}
++        for key in ('stdout','stderr'):
++            target=Path(producer[key+'_path'])
++            need(target.parent==bridge.ctl.evidence and target.name==task+'-'+active['token']+'.'+key
++                 and target.is_file() and not target.is_symlink() and target.stat().st_mode & 0o777==0o600,'recovery_stdio_scope')
++            streams[key]=target.read_bytes();need(hashlib.sha256(streams[key]).hexdigest()==producer[key+'_sha256'],'recovery_stdio_hash')
++        pair=read_pair(runtime,project,c['fresh_pair'])
++        need(bridge.ctl.snapshot(q)==pair,'recovery_fresh_snapshot_drift')
++        observation=bridge.ctl.observe(q,f['settlement']['after'])
++        rec=view['tasks'][task]
++        evidence={'handler':rec['definition']['handler'],'argv':argv,'exit_code':code,
++            'stdout_bytes':len(streams['stdout']),'stderr_bytes':len(streams['stderr']),
++            'stdout_sha256':producer['stdout_sha256'],'stderr_sha256':producer['stderr_sha256']}
++        result={'schema_version':runtime.RESULT_SCHEMA,'task_id':task,'outcome':'FAILED',
++            'redacted_summary':'Expired active attempt settled FAILED from immutable actual nonzero COMMAND; Root recovery grants no retry',
++            'evidence_refs':['recovery-context-sha256:'+digest,'actual-command-sha256:'+c['command']['sha256'],
++                 'stdout-sha256:'+producer['stdout_sha256'],'stderr-sha256:'+producer['stderr_sha256']],
++            'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False}
++        runtime.validate_result(result,task,rec,view)
++        candidate=copy.deepcopy(q);cf=candidate[FIELD]
++        cf['attempts'].append({'task_id':task,'attempt':active['attempt'],'binding_sha256':sha(f['settlement']),
++             'status':'FAILED','result':result,'command_evidence':evidence,
++             'post_command_guard':('package_append_observed' if observation['package_guard_permitted'] and
++                 (observation['observed_drift'] or active.get('metadata_checkpoint_observation',{}).get('observed_drift'))
++                 else ('matched' if observation['package_guard_permitted'] else 'metadata_drift')),
++             'metadata_observation':observation,'pre_command_snapshot':copy.deepcopy(active.get('metadata_checkpoint',f['settlement']['after'])),
++             'pre_command_observation':copy.deepcopy(active.get('metadata_checkpoint_observation'))})
++        cf['native_frame']['active_attempt']=None
++        runtime.append_event(candidate,'POSTBUILD_EXPIRED_ATTEMPT_RECOVERED',task,'FAILED only; immutable actual receipt; Root exact CAS')
++        candidate['revision']+=1;candidate['updated_at']=runtime.now()
++        bridge.validate(candidate,check_metadata=False)
++        need(candidate['tasks']==q['tasks'] and candidate['counts']==q['counts']
++             and candidate['events'][:len(q['events'])]==q['events'],'recovery_native_history_preserved')
++        physical_pins();need(runtime.sha256_file(qpath)==c['queue_sha256'] and bridge.ctl.snapshot(q)==pair,'recovery_publication_drift')
++        current_authority();need(runtime.sha256_file(qpath)==c['queue_sha256'],'recovery_final_CAS')
++        runtime.atomic_write(qpath,candidate)
++        return candidate,{'queue_id':q['queue_id'],'revision':candidate['revision'],'queue_sha256':runtime.sha256_file(qpath),
++            'active_attempt':None,'settled_task_id':task,'settled_status':'FAILED','actual_exit_code':code,
++            'previous_context_raw_sha256':c['previous_context']['sha256'],'recovery_context_sha256':digest,
++            'actual_command_ref':c['command'],'source_changed_old_Current_stale':c['source_code_hashes']!=previous['source_code_hashes'],
++            'package_accepted':False,'mutation_authority':False,'global_accepted':False,'raw_memory_parity':False}
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/stage/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
+@@ -3,14 +3,14 @@
+ from pathlib import Path
+ from current_profile_v8 import strict_json,read_bound
+ from postbuild_resume import FIELD,need
+-from postbuild_resume_bridge import NativeBridge
++from postbuild_resume_bridge import NativeBridge,recover_expired_from_file
+ from postbuild_terminal_partial import LifecycleSession,OPERATIONS
+ 
+ CONTEXT_ENV='PAISHU_POSTBUILD_ROOT_CONTEXT'
+ HASH_ENV='PAISHU_POSTBUILD_ROOT_CONTEXT_SHA256'
+ CONSUMER_ENV='PAISHU_POSTBUILD_CONSUMER_VIEW'
+ 
+-def configure_from_file(runtime,path,expected_sha256,*,consumer_active=False,readonly_inspection=False):
++def configure_from_file(runtime,path,expected_sha256,*,consumer_active=False,readonly_inspection=False,historical_archive=False):
+     p=Path(path)
+     need(p.is_absolute() and p.resolve()==p and not p.is_symlink() and p.is_file(),'context_path')
+     need(p.stat().st_mode & 0o777 == 0o600,'context_private')
+@@ -23,8 +23,9 @@
+     need(binding['project_root']==c['project_root'] and binding['queue_id']==c['queue_id']
+          and binding['envelope_sha256']==c['root_profile_sha256'], 'root_v8_context_binding')
+     need(not (consumer_active and readonly_inspection),'inspection_consumer_refused')
++    need(not historical_archive or readonly_inspection,'archive_readonly_only')
+     if readonly_inspection:
+-        return NativeBridge(runtime,c,readonly_inspection=True)
++        return NativeBridge(runtime,c,readonly_inspection=True,_archive=historical_archive)
+     runtime.V8_ROOT_PROFILE_CONTEXT=dict(binding)
+     return NativeBridge(runtime,c).install(consumer_active=consumer_active)
+ 
+@@ -49,16 +50,25 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument('operation',choices=['rebind','renew','success-rebind','source-upgrade-rebind','idle-replace','attempt','inspect',*OPERATIONS])
++    parser.add_argument('operation',choices=['recover-expired-attempt','rebind','renew','success-rebind','source-upgrade-rebind','idle-replace','attempt','inspect',*OPERATIONS])
+     parser.add_argument('--root-context',required=True)
+     parser.add_argument('--root-context-sha256',required=True)
+     parser.add_argument('--expected-revision',type=int,required=True)
+     parser.add_argument('--expected-queue-sha256',required=True)
+     parser.add_argument('--task-id')
++    parser.add_argument('--historical-archive',action='store_true')
+     args=parser.parse_args()
++    need(not args.historical_archive or args.operation=='inspect','historical_archive_inspect_only')
+     # Clear bootstrap inheritance before import: CLI independently binds context.
+     os.environ.pop(CONTEXT_ENV,None);os.environ.pop(HASH_ENV,None);os.environ.pop(CONSUMER_ENV,None)
+     import task_queue as runtime
++    if args.operation=='recover-expired-attempt':
++        need(args.task_id is None,'recovery_no_arbitrary_task')
++        from current_profile_v8 import strict_json
++        packet=strict_json(Path(args.root_context).read_bytes())
++        need(packet['queue_revision']==args.expected_revision and packet['queue_sha256']==args.expected_queue_sha256,'recovery_cli_CAS')
++        q,report=recover_expired_from_file(runtime,args.root_context,args.root_context_sha256)
++        print(json.dumps(report,sort_keys=True));return
+     if args.operation in OPERATIONS:
+         need(args.task_id is None,'lifecycle_no_arbitrary_task')
+         session=LifecycleSession(runtime,args.root_context,args.root_context_sha256,args.operation)
+@@ -70,7 +80,7 @@
+             'native_stage':q['current_stage'],'dedicated_attempts':len(q[FIELD]['attempts']),
+             'global_accepted':False,'raw_memory_parity':False,'memory_settlement_accepted':False},sort_keys=True))
+         return
+-    bridge=configure_from_file(runtime,args.root_context,args.root_context_sha256,readonly_inspection=args.operation=='inspect')
++    bridge=configure_from_file(runtime,args.root_context,args.root_context_sha256,readonly_inspection=args.operation=='inspect',historical_archive=args.historical_archive)
+     need(runtime.sha256_file(bridge.ctl.path)==args.expected_queue_sha256,'cli_queue_prestate')
+     q=runtime.read_json(bridge.ctl.path);need(q['revision']==args.expected_revision,'cli_revision')
+     if args.operation not in {'inspect','renew','success-rebind','source-upgrade-rebind','idle-replace'}:bridge.validate(q)
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/stage/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -32,7 +32,7 @@
+             exec(_part_code, globals(), globals())
+         finally:
+             globals()['__name__'] = _postbuild_original_name
+-        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': '4551dd99a8bb71b9d3b0bbcda7549e291ce7c9f08cce9875d159a3a7ac6216a4', 'postbuild_resume_cli.py': '808db497037a0f2049fa685716715306c78f8a69b916dd8973fbcd42e59773b0', 'postbuild_terminal_partial.py': 'ed485a3ced9389be19929a051cbe2cb7f2e4a891040f26be9aa1b92e6aff9378'}
++        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': 'e833c95ed31436b876354e3ec70568c161ec7c5c15b686871bcdfca46261d8a6', 'postbuild_resume_cli.py': '49b77ec94816841f5cafc21cd811de9221ec96ec9d5c2101a8cecebec3d749b4', 'postbuild_terminal_partial.py': '094697933eff2f12016c70affa475b1254d471bf96e089b435c06313eb809e0e'}
+         import sys as _postbuild_sys
+         for _postbuild_module_name, _postbuild_expected in _POSTBUILD_MODULE_SHA256.items():
+             _postbuild_path = _PartsPath(__file__).with_name(_postbuild_module_name)
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/stage/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py
+@@ -104,6 +104,56 @@
+     from postbuild_resume_bridge import NativeBridge
+     return NativeBridge(runtime,context,readonly_inspection=True,_archive=True,_seen=seen)
+ 
++def validate_recovered_failed_archive(runtime,project,prior,previous,binding,history):
++    """Only a fully settled FAILED tail from an actual exact recovery is replaceable."""
++    rows=prior[FIELD]['attempts'];need(rows and len(rows)<=len(TASKS)
++         and all(row['task_id']==task and row['status']=='SUCCEEDED' for row,task in zip(rows[:-1],TASKS))
++         and rows[-1]['task_id']==TASKS[len(rows)-1] and rows[-1]['status']=='FAILED'
++         and prior[FIELD]['native_frame']['active_attempt'] is None
++         and all(row.get('lease') is None for row in prior['tasks'].values()),'lifecycle_recovered_failed_tail')
++    actual=reference(project,binding['readonly_receipt'])
++    need(actual.get('exit_code')==0 and actual.get('queue_post_sha256')==binding['queue_archive']['sha256'],
++         'lifecycle_recovery_actual_poststate')
++    report=strict_json(actual['stdout'].encode());argv=actual['argv']
++    need('recover-expired-attempt' in argv and '--root-context' in argv and '--root-context-sha256' in argv,
++         'lifecycle_recovery_actual_invocation')
++    packet_path=Path(argv[argv.index('--root-context')+1]);packet_sha=argv[argv.index('--root-context-sha256')+1]
++    packet=reference(project,{'relative_path':packet_path.relative_to(project).as_posix(),'sha256':packet_sha})
++    from postbuild_resume_bridge import RECOVERY_SCHEMA,RECOVERY_FIELDS
++    need(set(packet)==RECOVERY_FIELDS and packet['schema_version']==RECOVERY_SCHEMA and packet['decision']=='approved'
++         and packet['scope']=='recover-expired-attempt' and packet['previous_context']==binding['previous_context']
++         and packet['queue_sha256']==actual['queue_pre_sha256']
++         and report['recovery_context_sha256']==packet_sha and report['queue_sha256']==actual['queue_post_sha256']
++         and report['revision']==prior['revision'] and report['active_attempt'] is None
++         and report['settled_status']=='FAILED' and report['mutation_authority'] is False,
++         'lifecycle_recovery_actual_binding')
++    original=reference(project,packet['queue_archive']);active=original[FIELD]['native_frame']['active_attempt']
++    need(active is not None and sha(active)==packet['active_attempt_sha256']
++         and original[FIELD]['context_sha256']==sha(previous) and original[FIELD]['authorization_sha256']==previous['authorization_sha256'],
++         'lifecycle_recovery_original_active')
++    history.validate(original,check_metadata=False)
++    command=reference(project,packet['command'])
++    row=rows[-1];need(type(command['exit_code']) is int and 1<=command['exit_code']<=255
++         and row['command_evidence']['exit_code']==command['exit_code']==report['actual_exit_code']
++         and report['actual_command_ref']==packet['command'] and row['task_id']==active['task_id']
++         and row['attempt']==active['attempt'] and row['command_evidence']['argv']==command['argv'],
++         'lifecycle_recovery_original_COMMAND')
++    for key in ('stdout','stderr'):
++        path=Path(command[key+'_path']);need(path.parent==history.ctl.evidence
++             and path.name==active['task_id']+'-'+active['token']+'.'+key
++             and hashlib.sha256(path.read_bytes()).hexdigest()==command[key+'_sha256']==row['command_evidence'][key+'_sha256'],
++             'lifecycle_recovery_original_stdio')
++    need(prior['revision']==original['revision']+1 and prior['tasks']==original['tasks'] and prior['counts']==original['counts']
++         and prior['events'][:-1]==original['events'] and prior['events'][-1]['event']=='POSTBUILD_EXPIRED_ATTEMPT_RECOVERED'
++         and rows[:-1]==original[FIELD]['attempts'],'lifecycle_recovery_prefix_preserved')
++    before=copy.deepcopy(original[FIELD]);after=copy.deepcopy(prior[FIELD])
++    before['attempts']=after['attempts'];before['native_frame']['active_attempt']=None
++    need(before==after,'lifecycle_recovery_exact_epoch_delta')
++    completed=runtime.parse_time(prior['updated_at'],'recovery completed')
++    need(runtime.parse_time(packet['issued_at'],'issued')<=completed<runtime.parse_time(packet['expires_at'],'expiry')
++         and completed>=runtime.parse_time(active['expires_at'],'expired lease'),'lifecycle_recovery_time_evidence')
++    return actual
++
+ def validate_archive(runtime,project,binding,seen=()):
+     need(set(binding)==BIND_KEYS,'lifecycle_archive_binding')
+     digest=binding['queue_archive']['sha256']
+@@ -113,17 +163,21 @@
+          and prior[FIELD]['authorization_sha256']==previous['authorization_sha256'],'lifecycle_archive_context')
+     history=archived_bridge(runtime,previous,(*seen,digest))
+     history.validate(prior,check_metadata=False)
+-    complete(prior)
+-    readonly=reference(project,binding['readonly_receipt'])
+-    need(readonly.get('exit_code')==0 and readonly.get('queue_pre_sha256')==readonly.get('queue_post_sha256')==digest,
+-         'lifecycle_actual_readonly_required')
+-    report=strict_json(readonly['stdout'].encode())
+-    need(report.get('mutation_authority') is False and report.get('revision')==prior['revision']
+-         and report.get('active_attempt') is None,'lifecycle_readonly_report')
+-    tail=['inspect','--root-context',str(project/binding['previous_context']['relative_path']),
+-          '--root-context-sha256',binding['previous_context']['sha256'],
+-          '--expected-revision',str(prior['revision']),'--expected-queue-sha256',digest]
+-    need(readonly['argv'][-len(tail):]==tail,'lifecycle_readonly_invocation')
++    failed=bool(prior[FIELD]['attempts'] and prior[FIELD]['attempts'][-1]['status']=='FAILED')
++    if failed:readonly=validate_recovered_failed_archive(runtime,project,prior,previous,binding,history)
++    else:
++        complete(prior)
++        readonly=reference(project,binding['readonly_receipt'])
++    if not failed:
++        need(readonly.get('exit_code')==0 and readonly.get('queue_pre_sha256')==readonly.get('queue_post_sha256')==digest,
++             'lifecycle_actual_readonly_required')
++        report=strict_json(readonly['stdout'].encode())
++        need(report.get('mutation_authority') is False and report.get('revision')==prior['revision']
++             and report.get('active_attempt') is None,'lifecycle_readonly_report')
++        tail=['inspect','--root-context',str(project/binding['previous_context']['relative_path']),
++              '--root-context-sha256',binding['previous_context']['sha256'],
++              '--expected-revision',str(prior['revision']),'--expected-queue-sha256',digest]
++        need(readonly['argv'][-len(tail):]==tail,'lifecycle_readonly_invocation')
+     acceptance=reference(project,binding['history_acceptance'])
+     expected={'schema_version':'paishu/root-postbuild-completed-history-acceptance-v1','decision':'accepted',
+         'queue_id':prior['queue_id'],'queue_revision':prior['revision'],'queue_raw_sha256':digest,
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/stage/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py
+@@ -101,8 +101,8 @@
+     def tearDown(self):
+             for name,value in self.originals.items(): setattr(r,name,value)
+             self.task_temp.cleanup()
+-    def snapshot(self, variant):
+-            portable=[dict(path=f'memory-{i:03}.md',kind='file',sha256='0'*64,mode=420,size=1) for i in range(233)]
++    def snapshot(self, variant, count=8):
++            portable=[dict(path=f'memory-{i:03}.md',kind='file',sha256='0'*64,mode=420,size=1) for i in range(count)]
+             live=copy.deepcopy(portable)
+             for row in live:row['sha256']='a'*64
+             live[0]['sha256']=variant*64
+@@ -419,7 +419,7 @@
+ 
+ e=SimpleNamespace(r=r,ExpirySuccessTests=ExpiryFixture)
+ 
+-class Tests(e.ExpirySuccessTests):
++class LifecycleFixture(e.ExpirySuccessTests):
+     def tearDown(self):
+         pb.CurrentProfileV8 = self.saved_readonly_profile
+         super().tearDown()
+@@ -502,7 +502,7 @@
+             self.build_ref=self.put(tag+'-build.json',build)
+             self.context.update(new_current_acceptance_relative_path=self.build_ref['relative_path'],
+                 new_current_acceptance_sha256=self.build_ref['sha256'],new_build_evidence={'result':result})
+-            evidence=Path(self.context['evidence_directory']).with_name(tag+'-evidence');evidence.mkdir(exist_ok=True)
++            evidence=self.auth.parent/(tag+'-evidence');evidence.mkdir(exist_ok=True)
+             if op!='terminal-partial':self.context['evidence_directory']=str(evidence)
+         pair=copy.deepcopy(self.new)
+         self.pair_refs={x:self.put(tag+'-'+x+'.json',pair) for x in ('before','after')}
+@@ -591,6 +591,7 @@
+             'fixed_six':fixed,'scope':'Current-internal-build-plus-fixed-six','global_accepted':False,'raw_memory_parity':False})
+         return {'build':self.build_ref,'build_command':self.build_command,'fixed_six':fixed,
+                 'independent_acceptance':independent,'closeout':close}
++class Tests(LifecycleFixture):
+     def test_terminal_continue_actual_CLI_and_marker_negatives(self):
+         q=self.fixture();self.setup_action(q,'completed-epoch-replace',tag='replace')
+         q=self.lifecycle_cli(q)
+@@ -689,7 +690,144 @@
+         with self.assertRaisesRegex(ValueError,'expired'):self.action()
+         self.assertEqual(before,self.qpath.read_bytes())
+ 
++class ExpiredRecoveryTests(LifecycleFixture):
++    def make_active_failure(self):
++        q=self.fixture();self.setup_action(q,'completed-epoch-replace',tag='recover-source')
++        q=self.lifecycle_cli(q);self.bridge=NativeBridge(r,self.context).install()
++        for task in pb.TASKS[:4]:q=self.run_task(q,task)
++        q=self.bridge.start(pb.TASKS[4],q['revision'],r.sha256_file(self.qpath))
++        active=q[pb.FIELD]['native_frame']['active_attempt'];task=active['task_id']
++        view=self.bridge.effective(q,active=True,check_metadata=False)
++        argv=self.bridge.ctl.validation_argv(view,task)
++        producer={'argv':argv,'exit_code':124,'redacted_exception_class':'TimeoutExpired'}
++        for key,data in [('stdout',b'actual timeout partial output'),('stderr',b'synthetic TimeoutExpired')]:
++            path=Path(self.context['evidence_directory'])/(task+'-'+active['token']+'.'+key)
++            path.write_bytes(data);path.chmod(0o600);producer[key+'_path']=str(path);producer[key+'_sha256']=hashlib.sha256(data).hexdigest()
++        command=Path(self.context['evidence_directory'])/(task+'-'+active['token']+'.COMMAND.json')
++        command.write_bytes(pb.packed(producer));command.chmod(0o600)
++        when=(r.parse_time(active['expires_at'],'expiry')+dt.timedelta(seconds=60)).replace(microsecond=0)
++        return q,active,producer,command,when
++    def test_expired_failed_normal_finish_and_readonly(self):
++        q,active,producer,command,when=self.make_active_failure();before=self.qpath.read_bytes()
++        with patch.object(r,'now',return_value=when.isoformat()):
++            readonly=NativeBridge(r,self.context,readonly_inspection=True)
++            report=readonly.inspect();self.assertTrue(report['active_attempt_expired']);self.assertFalse(report['mutation_authority'])
++            with self.assertRaisesRegex(ValueError,'expired_active_attempt'):self.bridge.validate(q)
++            with self.assertRaises(ValueError):self.bridge.start(pb.TASKS[4],q['revision'],r.sha256_file(self.qpath))
++            with self.assertRaisesRegex(ValueError,'expired_success_refused'):
++                self.bridge._finish(pb.TASKS[4],q['revision'],r.sha256_file(self.qpath),b'',b'',0,producer,active['token'])
++            self.assertEqual(before,self.qpath.read_bytes())
++            value=self.bridge._finish(pb.TASKS[4],q['revision'],r.sha256_file(self.qpath),
++                Path(producer['stdout_path']).read_bytes(),Path(producer['stderr_path']).read_bytes(),124,producer,active['token'])
++        self.assertIsNone(value[pb.FIELD]['native_frame']['active_attempt']);self.assertEqual(value[pb.FIELD]['attempts'][-1]['status'],'FAILED')
++        self.assertEqual(value[pb.FIELD]['attempts'][-1]['command_evidence']['exit_code'],124)
++        self.assertEqual(value['tasks'],q['tasks']);self.assertEqual(value[pb.FIELD]['attempts'][:-1],q[pb.FIELD]['attempts'])
++    def test_exact_recovery_Source_selfdeployment_failed_archive_and_negatives(self):
++        import postbuild_resume_bridge as rb
++        q,active,producer,command,when=self.make_active_failure();before=self.qpath.read_bytes()
++        previous=self.put('recovery-old-context.json',self.context)
++        raw_archive=self.auth.parent/'recovery-original-queue.json';raw_archive.write_bytes(before);raw_archive.chmod(0o600)
++        archive={'relative_path':raw_archive.relative_to(self.root).as_posix(),'sha256':r.sha256_file(raw_archive)}
++        self.assertEqual(archive['sha256'],r.sha256_file(self.qpath))
++        newsource=copy.deepcopy(self.context['source_code_hashes']);newlive=copy.deepcopy(self.context['live_code_hashes'])
++        prefix='portable-runtime/.codex/agents/paishu-ceo-agent/scripts/'
++        path=self.root/(prefix+'postbuild_resume_bridge.py');path.write_bytes(path.read_bytes()+b'\n# synthetic approved recovery deployment\n')
++        livepath=self.live/'agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py';livepath.write_bytes(path.read_bytes())
++        newsource[prefix+'postbuild_resume_bridge.py']=r.sha256_file(path)
++        newlive['agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py']['sha256']=r.sha256_file(path)
++        packet={'schema_version':rb.RECOVERY_SCHEMA,'decision':'approved','scope':'recover-expired-attempt',
++            'issued_at':when.isoformat(),'expires_at':(when+dt.timedelta(hours=1)).isoformat(),
++            'project_root':str(self.root),'queue_id':q['queue_id'],'queue_path':str(self.qpath),
++            'queue_revision':q['revision'],'queue_sha256':r.sha256_file(self.qpath),'queue_archive':archive,
++            'previous_context':previous,'command':{'relative_path':command.relative_to(self.root).as_posix(),'sha256':r.sha256_file(command)},
++            'active_attempt_sha256':pb.sha(active),'source_code_hashes':newsource,'live_code_hashes':newlive,
++            'engine_sha256':r.engine_sha256(),'current_post_hashes':self.context['current_post_hashes'],
++            'fresh_pair':{key:self.put('recovery-fresh-'+key+'.json',self.new) for key in ('before','after')},
++            'host_memory_write_authorized':False,'source_current_write_authorized':False,
++            'public_distribution_authorized':False,'raw_memory_parity':False,'global_accepted':False}
++        def call(value):
++            ref=self.put('recovery-packet.json',value)
++            return rb.recover_expired_from_file(r,self.root/ref['relative_path'],ref['sha256'])
++        with patch.object(r,'now',return_value=when.isoformat()):
++            for key,value in [('decision','unapproved'),('queue_revision',q['revision']+1),('queue_sha256','f'*64),
++                    ('active_attempt_sha256','f'*64),('engine_sha256','f'*64),('expires_at',when.isoformat())]:
++                bad=copy.deepcopy(packet);bad[key]=value
++                with self.assertRaises(ValueError):call(bad)
++                self.assertEqual(before,self.qpath.read_bytes())
++            changed=copy.deepcopy(packet);changed['source_code_hashes']['scripts/final_release_check.sh']='f'*64
++            with self.assertRaisesRegex(ValueError,'source_delta'):call(changed)
++            bad=copy.deepcopy(packet);bad['command']['sha256']='f'*64
++            with self.assertRaises(ValueError):call(bad)
++            wrong=copy.deepcopy(producer);wrong['exit_code']=0;command.write_bytes(pb.packed(wrong))
++            bad=copy.deepcopy(packet);bad['command']['sha256']=r.sha256_file(command)
++            with self.assertRaisesRegex(ValueError,'success_receipt_refused'):call(bad)
++            command.write_bytes(pb.packed(producer));self.assertEqual(before,self.qpath.read_bytes())
++            # Authority may expire during final physical reads; no commit is allowed.
++            original_bound=rb.read_bound;current_reads=[0];clock=[when.isoformat()]
++            def slow_bound(project,relative,digest,**kwargs):
++                value=original_bound(project,relative,digest,**kwargs)
++                if str(relative).startswith('输出/'):
++                    current_reads[0]+=1
++                    if current_reads[0]>6:clock[0]=packet['expires_at']
++                return value
++            with patch.object(rb,'read_bound',side_effect=slow_bound),patch.object(r,'now',side_effect=lambda:clock[0]):
++                with self.assertRaisesRegex(ValueError,'expired_authority'):call(packet)
++            self.assertEqual(before,self.qpath.read_bytes());self.assertGreater(current_reads[0],6)
++            ref=self.put('recovery-packet.json',packet)
++            argv=['postbuild_resume_cli','recover-expired-attempt','--root-context',str(self.root/ref['relative_path']),
++                '--root-context-sha256',ref['sha256'],'--expected-revision',str(q['revision']),
++                '--expected-queue-sha256',packet['queue_sha256']]
++            self.meta_save()
++            code=("import sys,json;from pathlib import Path;sys.path[:0]="+repr([str(OWN),str(SDK)])+
++              ";import test_postbuild_terminal_partial as n;import postbuild_resume as pb;import postbuild_resume_cli as cli;"
++              "m=json.loads(Path("+repr(str(self.fixture_meta))+").read_bytes());n.install_synthetic_transports(n.r,m);"
++              "n.r.validate_v8_profile_live_binding=lambda q,v:None;pb.CurrentProfileV8=lambda *a,**kw:n.r._v8_profile();"
++              "n.r.now=lambda:"+repr(when.isoformat())+";sys.modules['task_queue']=n.r;sys.argv="+repr(argv)+";cli.main()")
++            actual=subprocess.run([sys.executable,'-I','-S','-B','-c',code],capture_output=True,timeout=60)
++            self.assertEqual(actual.returncode,0,actual.stderr.decode());report=json.loads(actual.stdout)
++        inspect_argv=['postbuild_resume_cli','inspect','--historical-archive','--root-context',str(self.root/previous['relative_path']),
++            '--root-context-sha256',previous['sha256'],'--expected-revision',str(r.read_json(self.qpath)['revision']),
++            '--expected-queue-sha256',r.sha256_file(self.qpath)]
++        inspect_code=code.replace('sys.argv='+repr(argv),'sys.argv='+repr(inspect_argv))
++        inspected=subprocess.run([sys.executable,'-I','-S','-B','-c',inspect_code],capture_output=True,timeout=60)
++        self.assertEqual(inspected.returncode,0,inspected.stderr.decode());read_report=json.loads(inspected.stdout)
++        self.assertTrue(read_report['historical_archive']);self.assertFalse(read_report['physical_source_live_current_verified'])
++        self.assertFalse(read_report['mutation_authority']);self.assertIsNone(read_report['active_attempt'])
++        value=r.read_json(self.qpath);self.assertIsNone(value[pb.FIELD]['native_frame']['active_attempt'])
++        self.assertEqual(value[pb.FIELD]['attempts'][-1]['status'],'FAILED');self.assertTrue(report['source_changed_old_Current_stale'])
++        self.assertEqual(value['tasks'],q['tasks']);self.assertEqual((self.root/archive['relative_path']).read_bytes(),before)
++        receipt=self.put('recovery-actual.json',{'argv':[sys.executable,'-B',str(AGENT/'scripts/postbuild_resume_cli.py'),*argv[1:]],
++            'exit_code':0,'queue_pre_sha256':packet['queue_sha256'],'queue_post_sha256':r.sha256_file(self.qpath),'stdout':actual.stdout.decode()})
++        def failed_history(old,tag):
++            archive_path=self.auth.parent/(tag+'-failed-archive.json');archive_path.write_bytes(self.qpath.read_bytes());archive_path.chmod(0o600)
++            archived={'relative_path':archive_path.relative_to(self.root).as_posix(),'sha256':r.sha256_file(archive_path)}
++            h={'schema_version':'paishu/root-postbuild-completed-history-acceptance-v1','decision':'accepted',
++                'queue_id':old['queue_id'],'queue_revision':old['revision'],'queue_raw_sha256':archived['sha256'],
++                'context_raw_sha256':previous['sha256'],'epoch_sha256':pb.sha(old[pb.FIELD]),
++                'native_base_sha256':canonical(r,self.bridge.base(old)),'readonly_receipt':receipt,
++                'source_code_hashes':copy.deepcopy(self.context['source_code_hashes']),
++                'live_code_hashes':copy.deepcopy(self.context['live_code_hashes']),
++                'current_post_hashes':copy.deepcopy(self.context['current_post_hashes']),'mutation_authority':False}
++            return {'queue_archive':archived,'previous_context':previous,'readonly_receipt':receipt,'history_acceptance':self.put(tag+'-history.json',h)}
++        with patch.object(self,'historical',side_effect=failed_history):
++            self.setup_action(value,'completed-epoch-replace',tag='after-recovered-failure')
++        value=self.lifecycle_cli(value)
++        self.assertEqual(value[pb.FIELD]['attempts'],[]);self.assertEqual(value[pb.FIELD]['native_frame']['epoch_history'],[])
++        self.assertEqual((self.root/archive['relative_path']).read_bytes(),before)
++
+ class PublicationGuards(unittest.TestCase):
++    def test_full_233_234_snapshot_raw_and_delta_semantics(self):
++        fixture=BaseFixture()
++        baseline=fixture.snapshot('a',count=233);r.validate_profile_snapshot(baseline)
++        self.assertEqual(baseline['raw_difference_count'],233)
++        current=copy.deepcopy(baseline)
++        current['live_entries'].append({'path':'z-host-only.md','kind':'file','sha256':'f'*64,'mode':420,'size':8})
++        current['raw_diff']=r.expected_raw_memory_diffs(current['portable_entries'],current['live_entries'])
++        current['raw_difference_count']=len(current['raw_diff']);current['raw_diff_sha256']=r.sha256_bytes(r.canonical_json(current['raw_diff']))
++        r.validate_profile_snapshot(current);self.assertEqual(current['raw_difference_count'],234)
++        change=pb.delta(baseline,current)
++        self.assertEqual(change['portable_entries'],[]);self.assertEqual(len(change['live_entries']),1)
++        self.assertIsNone(change['live_entries'][0]['before']);self.assertFalse(current['raw_memory_parity'])
+     def test_unregistered_importlib_terminal_write_barrier(self):
+         name='terminal_unregistered_runtime'
+         self.assertNotIn(name,sys.modules)
+@@ -736,10 +874,5 @@
+                 session.execute()
+         self.assertEqual(writes,[])
+ 
+-# Only the new cases belong to this module; inherited suites are not repeated.
+-for name in e.ExpirySuccessTests.__dict__:
+-    if name.startswith('test_'):setattr(Tests,name,None)
+ if __name__=='__main__':
+-    names=[k for k,v in Tests.__dict__.items() if k.startswith('test_') and callable(v)]
+-    result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(Tests(k) for k in names))
+-    raise SystemExit(not result.wasSuccessful())
++    unittest.main(verbosity=2)
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/stage/portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md
+@@ -841,4 +841,38 @@
+ are governance records, not rollback packages or alternate source authority.
+ The draft helper emits only unsigned metadata; Root finalizes each exact approval.
+ 
++## Expired postbuild failed-attempt recovery
++
++`recover-expired-attempt` is a narrow failed-command settlement. A fresh,
++private, independently hash-bound Root recovery packet binds exact Queue CAS,
++active token/checkpoint, the original private Queue bytes and verification
++context, current Source/Live pins, unchanged old Current six bytes, and the
++persisted COMMAND/stdout/stderr. The old context is historical evidence only.
++Only an actual nonzero exit may settle FAILED; this operation never extends
++lease times, manufactures a success, retries, or grants Host memory authority.
++The installed Source delta is restricted to the exact six recovery targets.
++Until the new Source has an independently built and accepted Current, the old
++Current is explicitly stale and receives no package acceptance.
++
++Normal in-process `_finish` can settle an expired nonzero command only after
++its already persisted private COMMAND and exact stdio/token/CAS validate under
++current execution authority. Expired successful settlement remains refused.
++Readonly inspect may describe an expired active lease. `--historical-archive`
++is permitted only with inspect and never installs an old Root context or
++validates historical Source/Live/Current as present execution authority.
++
++The existing `completed-epoch-replace` also supports a strictly
++`settled_failed` predecessor: fixed-order preceding attempts all SUCCEEDED,
++exactly its final settled attempt FAILED, no lease, immutable original history,
++and independently verified actual recovery receipt plus original nonzero
++COMMAND and stdio. This is not a completed/successful-six predecessor. It is
++sealed in full; a new actual Current and fresh Root pair are required, and new
++fixed attempts start empty. Terminal PARTIAL still requires all six successful
++new attempts and the actual new build. Every original G08 requirement remains.
++
++Synthetic lifecycle tests use a small representative metadata inventory to
++exercise complete history, CLI and CAS behavior. A separate full 233/234
++snapshot/raw-delta test preserves cardinality semantics. All test methods remain
++executed; neither production raw difference counts nor timeout budgets change.
++
+ <!-- PAISHU_META updated_at=2026-10-07T12:23:51.670953+00:00 last_verified_at=2026-10-07T12:23:51.670953+00:00 authority_scope=portable source_hash=sha256:bfe373c63e66d829fcd7c60b637cac79f26cb71eeab7b541f1aa9be5c91319e6 freshness_status=current supersedes=sha256:bfe373c63e66d829fcd7c60b637cac79f26cb71eeab7b541f1aa9be5c91319e6 superseded_by=none -->

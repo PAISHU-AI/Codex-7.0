@@ -1,0 +1,67 @@
+{
+  "task_id": "AUDIT-PRIVACY",
+  "queue_pre_sha256": "9953c90ea7725c1146ebfb7126e481013e6b408795735db8fd7af6f1a2156291",
+  "queue_post_sha256": "8c661d69656e92afb8aa9c918c4ab24db9f381cc450a85c91b7700746fac4712",
+  "revision": 44,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-portable-runtime",
+      "exit_code": 1,
+      "stdout_bytes": 30838,
+      "stderr_bytes": 0,
+      "stdout_sha256": "6557fe642c3398644b92bbedee4da652a0c94396b8ea66734b7727a86d842769",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py"
+      ],
+      "finding_signal": true
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT",
+        "STATUS-RUNTIME-PARITY"
+      ],
+      "domains": [
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-portable-runtime",
+      "id": "AUDIT-PRIVACY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "security-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit secret, sensitive-content, permission, and privacy boundaries"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-PRIVACY",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

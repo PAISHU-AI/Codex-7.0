@@ -1,0 +1,54 @@
+{
+  "revision": 113,
+  "queue_pre_sha256": "448fca82429f057c235bf8d0a10407cc8d8b57e1b2affe00af2bbc2e2b389c4b",
+  "queue_sha256": "96b05715e344d94e7a1f1812cd789c9bae7ee3990d162a397dcd7f413308ed90",
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-APPROVAL-GATE"
+      ],
+      "domains": [
+        "G01",
+        "G13",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-PREHASH-CHECK",
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Revalidate target realpaths, pre-hashes, plan digest, and approval binding"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "REMEDIATE-PREHASH-CHECK",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Actual O20 target prehashes match frozen selected G15 parent; canonical14 modes match exact Gate bundle. Current6 is catalog ZIP-first. G08 report-only has no targets; no asset mutation.",
+      "evidence_refs": [
+        "Root-bundle:1fbd07e98f3ea777fbbc65e884c2abe4ccf0939e3815c0360c82541868be350a",
+        "native-prebinding:84f5afe682e25dbaed495af064fbb80d712ab9af2a8ef514230d6b474bf037a6"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  },
+  "actual_hash_checks": 20,
+  "actual_mode_checks": 14,
+  "prior_K_dispatcher_failure_remains_historical_not_M_retry": true
+}

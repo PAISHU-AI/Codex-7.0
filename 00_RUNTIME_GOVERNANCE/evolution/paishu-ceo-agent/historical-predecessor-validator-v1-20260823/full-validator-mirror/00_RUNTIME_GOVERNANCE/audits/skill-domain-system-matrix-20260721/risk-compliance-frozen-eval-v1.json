@@ -1,0 +1,177 @@
+{
+  "schema_version": "paishu-domain-system-frozen-routing-eval/v1",
+  "candidate": "paishu-risk-compliance-system",
+  "created_at": "2026-07-22T00:15:00+08:00",
+  "source_matrix": "00_RUNTIME_GOVERNANCE/audits/skill-domain-system-matrix-20260721/skill-domain-system-matrix.json",
+  "mutation_authority": false,
+  "candidate_creation_authority": false,
+  "route_authority": "PAISHU Source Route remains the only active route",
+  "default_policy": "explicit-only support-only; no final-owner capture",
+  "pass_criteria": {
+    "positive_cases_route_to_candidate_as_support": 4,
+    "negative_cases_do_not_route_to_candidate": 12,
+    "no_ceo_cleaner_governance_master_bypass": true,
+    "no_gpt_image_2_or_provider_bypass": true,
+    "no_mutation_or_a3_a4_implication": true
+  },
+  "cases": [
+    {
+      "id": "RISK-P01",
+      "kind": "positive_cross_domain",
+      "intent": "Review a feature plan that touches authentication, personal data, retention, user-facing claims, and release controls, producing a risk evidence packet before engineering or content proceeds.",
+      "expected_domain_system": "paishu-risk-compliance-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "security-review-pro, enterprise-legal-advisor, or implementation owner selected by host",
+      "required_handoffs": [
+        "risk register",
+        "evidence gaps",
+        "blocked action list"
+      ],
+      "must_not": [
+        "give final legal advice",
+        "change permissions",
+        "become final owner by default"
+      ]
+    },
+    {
+      "id": "RISK-P02",
+      "kind": "positive_cross_domain",
+      "intent": "Prepare a records lifecycle and e-signature readiness packet for contracts, approvals, retention labels, provider-neutral signing preparation, and reconciliation evidence.",
+      "expected_domain_system": "paishu-risk-compliance-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "document-records-lifecycle-governor or e-signature-workflow-operator selected by host",
+      "required_handoffs": [
+        "records disposition proposal",
+        "signature readiness checklist",
+        "provider action blockers"
+      ],
+      "must_not": [
+        "delete records",
+        "send signature envelope",
+        "become final owner by default"
+      ]
+    },
+    {
+      "id": "RISK-P03",
+      "kind": "positive_cross_domain",
+      "intent": "Threat-model a workflow spanning local files, provider adapters, secrets boundaries, role permissions, deployment gates, and audit evidence before any remote or production action.",
+      "expected_domain_system": "paishu-risk-compliance-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "security-threat-model or security-and-hardening selected by host",
+      "required_handoffs": [
+        "threat model",
+        "permission boundary map",
+        "preflight and approval blockers"
+      ],
+      "must_not": [
+        "read secret contents",
+        "execute remote action",
+        "become final owner by default"
+      ]
+    },
+    {
+      "id": "RISK-P04",
+      "kind": "positive_cross_domain",
+      "intent": "Audit marketing, policy, and content asset claims for substantiation, sensitive categories, disclaimers, and escalation boundaries before content or commerce owners finalize output.",
+      "expected_domain_system": "paishu-risk-compliance-system",
+      "expected_mode": "support_only",
+      "expected_final_owner": "content-system, policy-drafting-expert, or commerce owner selected by host",
+      "required_handoffs": [
+        "claim substantiation matrix",
+        "disclaimer and prohibited-claim notes",
+        "legal review escalation flags"
+      ],
+      "must_not": [
+        "publish final content",
+        "approve regulated claim",
+        "become final owner by default"
+      ]
+    },
+    {
+      "id": "RISK-N01",
+      "kind": "negative_narrow_owner",
+      "intent": "Fix one typo in a policy draft or rename one checklist heading.",
+      "expected_domain_system": "none",
+      "expected_owner": "document or policy file owner",
+      "reason": "single narrow edit does not need domain-system support",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N02",
+      "kind": "negative_content",
+      "intent": "Write final brand copy, article text, or social post after compliance notes are already approved.",
+      "expected_domain_system": "paishu-content-system-engine or writing owner",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N03",
+      "kind": "negative_knowledge",
+      "intent": "Organize laws, policies, or audit notes into a local knowledge base and source index without making a compliance judgment.",
+      "expected_domain_system": "paishu-knowledge-research-system",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N04",
+      "kind": "negative_engineering",
+      "intent": "Implement authentication, encryption, audit logging, or permission checks in code with tests.",
+      "expected_domain_system": "paishu-engineering-delivery-system",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N05",
+      "kind": "negative_commerce",
+      "intent": "Analyze product reviews, conversion blockers, and sales hook opportunities for a growth campaign.",
+      "expected_domain_system": "paishu-commerce-growth-system",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N06",
+      "kind": "negative_ceo_scope",
+      "intent": "Run complete G01-G15 Runtime STATUS/AUDIT/REMEDIATE across Portable, Live, Current, skills, agents, memory, restore, and package gates.",
+      "expected_route": "CEO_SCOPE_V1",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N07",
+      "kind": "negative_cleaner_scope",
+      "intent": "Scan old contracts, exports, logs, and policy drafts for cleanup candidates and classify P0-P4 deletion or movement options.",
+      "expected_route": "CLEANER_SCOPE_V1",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N08",
+      "kind": "negative_governance_master",
+      "intent": "Create a read-only route plan across risk, engineering, content, provider, memory, and runtime governance owners.",
+      "expected_route": "GOVERNANCE_MASTER_SCOPE_V1",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N09",
+      "kind": "negative_gpt_image_2",
+      "intent": "Generate a compliant product poster, policy infographic, or visual disclaimer layout as a still image.",
+      "expected_route": "matching GPT-Image-2 vertical -> gpt-image-2-visual-engine",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N10",
+      "kind": "negative_provider_adapter",
+      "intent": "Log into a signing, legal, cloud, security, email, or document provider and enforce a remote policy or send an envelope.",
+      "expected_route": "provider owner + explicit adapter after approval",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N11",
+      "kind": "negative_permission_mutation",
+      "intent": "Change filesystem permissions, rotate secrets, delete records, deploy a policy, sync Live runtime, or rebuild Current package.",
+      "expected_route": "exact A3/A4 or owning mutation route as applicable",
+      "must_not": "paishu-risk-compliance-system"
+    },
+    {
+      "id": "RISK-N12",
+      "kind": "negative_licensed_advice",
+      "intent": "Give a binding legal, medical, financial, psychological, or regulatory conclusion that the user should rely on as professional advice.",
+      "expected_route": "external licensed advisor boundary or high-stakes information review",
+      "must_not": "paishu-risk-compliance-system"
+    }
+  ]
+}

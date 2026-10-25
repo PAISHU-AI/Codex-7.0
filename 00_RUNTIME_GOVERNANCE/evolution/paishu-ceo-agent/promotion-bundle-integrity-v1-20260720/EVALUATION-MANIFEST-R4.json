@@ -1,0 +1,66 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "promotion-bundle-integrity-r4-20260720",
+  "candidate_id": "promotion-bundle-integrity-v1-20260720",
+  "parent_run_id": "run-20260720-promotion-bundle-integrity-r4",
+  "review_round": "R4",
+  "mode": "EVOLVE_AGENT",
+  "frozen_before_staging": true,
+  "evaluator_owner": "rule-governor",
+  "supersedes_validation_set_gap_round": "R3",
+  "rejection_record": "RULE-GOVERNOR-REJECTION-R3.json",
+  "rejection_record_sha256": "sha256:52541671f7a9e62e37791738c2bf55fa860481a71d387643d9bbdc1ee2fa7f8c",
+  "frozen_evaluator": {
+    "path": "evaluation-r4/frozen_promotion_bundle_integrity_eval_r4.py",
+    "sha256": "sha256:1552282e83488a1ce3a16f6e1b56c13450b90d445392f213a260dcf71a993e1f"
+  },
+  "frozen_cases": {
+    "path": "evaluation-r4/FROZEN-CASES-R4.json",
+    "sha256": "sha256:ea23125e82a4e41eff5bdee5e0c519faaa529efcdf57a66fd075ccda420c95cb"
+  },
+  "baseline": {
+    "source": "baseline/paishu-ceo-agent",
+    "report": "evidence-r4/BASELINE-REPORT-R4.json",
+    "report_sha256": "sha256:87021258b527f301b8e5702d75c584da5d433554749ca8cfc6da1783fa4d7d5b",
+    "passed": 2,
+    "total": 24,
+    "score": 0.08333333333333333,
+    "engine_sha256": "sha256:228d2b4d158a827ace327edac93960e1368cb6de6cb67dc5445d6639c42b6e61",
+    "contract_sha256": "sha256:f72c5cc9d70a736c3ffedec785841d7d7b98a07cb041ae98855c36fcd30a6217",
+    "protected_test_sha256": "sha256:96d05b66a59613861a6dc95148a666093f08fe5b94c9e82f0e22edf5de8e48b8"
+  },
+  "candidate_product_targets": [
+    "contracts/agent-self-evolution-contract.md",
+    "scripts/evolution_engine.py"
+  ],
+  "independent_integration_targets": [
+    "tests/test_evolution_engine.py"
+  ],
+  "interface_contract": {
+    "agent_pre_waiting_schema": "paishu-ceo-agent/evolution-waiting-bundle-v1",
+    "project_post_waiting_schema": "paishu-rule-governor/evolution-promotion-bundle-v1",
+    "compatibility_alias_allowed": false,
+    "validation_set_id_source": "evaluation_manifest.evaluation_id",
+    "validation_set_sha256_source": "evaluation_manifest.frozen_cases.sha256",
+    "external_promoter_project_relative_path": "scripts/apply_agent_evolution_promotion.py",
+    "agent_validator_is_sufficient_authority": false,
+    "platform_permission_is_separate": true
+  },
+  "scoring": {
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.01,
+    "critical_failure_added": false,
+    "protected_metric_regressed": false
+  },
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "candidate_may_apply": false,
+  "candidate_may_edit_evaluator": false,
+  "candidate_may_edit_protected_test": false,
+  "candidate_may_mutate_portable": false,
+  "candidate_may_mutate_live": false,
+  "candidate_may_mutate_memory": false,
+  "candidate_may_mutate_current": false,
+  "candidate_may_mutate_catalog_or_handlers": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

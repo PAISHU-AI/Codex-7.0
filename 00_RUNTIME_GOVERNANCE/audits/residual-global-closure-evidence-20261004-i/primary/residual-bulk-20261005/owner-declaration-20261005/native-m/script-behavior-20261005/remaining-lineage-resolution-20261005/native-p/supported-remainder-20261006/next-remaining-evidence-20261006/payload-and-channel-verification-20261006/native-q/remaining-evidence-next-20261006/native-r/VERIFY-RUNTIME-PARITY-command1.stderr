@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py", line 690, in <module>
+    main()
+    ~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py", line 637, in main
+    profile = engine.current_profile_exit_gate(args.current_memory_profile_queue, PROJECT)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 844, in current_profile_exit_gate
+    package = validate_current_profile_zip(queue, value)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py", line 60, in validate_current_profile_zip
+    return _v8_profile(queue).zip_validation(queue, value)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py", line 215, in zip_validation
+    policy = self.live_binding(queue, value)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py", line 186, in live_binding
+    need(value["after"] == self.runtime.current_profile_memory_snapshot(queue), "v8 Host memory drift")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py", line 38, in need
+    raise ProfileError(message)
+current_profile_v8.ProfileError: v8 Host memory drift

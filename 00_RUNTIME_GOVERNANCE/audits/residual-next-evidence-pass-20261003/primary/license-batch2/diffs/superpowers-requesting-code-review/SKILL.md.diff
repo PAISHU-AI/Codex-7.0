@@ -1,0 +1,65 @@
+--- https://raw.githubusercontent.com/obra/superpowers/8ca22dba9a94f28898bbce59f2537ff4d87c747d/skills/requesting-code-review/SKILL.md
++++ portable-runtime/.codex/skills/superpowers-requesting-code-review/SKILL.md
+@@ -1,7 +1,41 @@
+ ---
+-name: requesting-code-review
+-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
++name: "superpowers-requesting-code-review"
++description: "Use when completing tasks, implementing major features, or before merging to verify work meets requirements"
+ ---
++
++<!-- PAISHU_ADAPTER_START -->
++## PAISHU Host execution adapter
++
++Invocation follows the unchanged Host gates, the selected Owner and the current
++execution tier under PAISHU Source Route. This Skill creates no authorization,
++platform permission, provider access, installation, cleanup or release authority.
++A REVIEW/read-only handoff remains read-only: command examples are proposals,
++not instructions to execute. Commit, push, merge, external replies, installation,
++deployment and deletion require exact target/environment authorization and
++platform permission. Reuse valid existing authorization; never infer it from a
++passing test, reviewer feedback, a menu choice covering another action or a path.
++
++`general-purpose` in the official template is a role label, not a guaranteed
++Host agent type or a Task tool. Only the current Primary may authorize and
++dispatch a bounded reviewer using discovered Host collaboration tools. Use an
++explicit registered quality Owner, such as `paishu-cqo-agent`, with a legal
++REVIEW/domain-quality handoff, `fork_turns="none"` and actual slot availability.
++Before candidate reads, require confirmation of the received Owner identity and
++its mandatory contract. A builtin `default` or `worker` and a fresh history do
++not prove developer-role isolation. If identity differs or admission is refused,
++stop without reviewing and report manual_check; do not change role/name/model
++or interface to bypass the refusal. The reviewer does not spawn children.
++Keep code-reviewer.md beside this entrypoint. Map caller placeholders
++{DESCRIPTION}, {PLAN_OR_REQUIREMENTS}, {BASE_SHA}, {HEAD_SHA} to the template's
++[DESCRIPTION], [PLAN_OR_REQUIREMENTS], [BASE_SHA], [HEAD_SHA] respectively before
++dispatch. Preserve the official read-only and no-subagents sections. A reviewer
++needing another revision requests a separately authorized Host working copy;
++the illustrative git-worktree example does not grant creation permission.
++
++
++Active route: PAISHU Source Route. Execution tier: intent-routed.
++<!-- PAISHU_ADAPTER_END -->
++
+ 
+ # Requesting Code Review
+ 
+@@ -31,7 +65,10 @@
+ 
+ **2. Dispatch code reviewer subagent:**
+ 
+-Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
++The current Primary dispatches an explicitly registered quality Owner in
++REVIEW mode after identity/contract/capacity checks, filling
++[code-reviewer.md](code-reviewer.md). `general-purpose` is only the upstream
++conceptual label, not a role-isolation guarantee.
+ 
+ **Placeholders:**
+ - `{DESCRIPTION}` - Brief summary of what you built
+@@ -93,3 +130,6 @@
+ - Request clarification
+ 
+ See template at: [code-reviewer.md](code-reviewer.md)
++
++<!-- PAISHU_META created_at=2026-10-02T13:52:10.455899+00:00 updated_at=2026-10-02T15:27:15.095853+00:00 last_verified_at=2026-10-02T15:27:15.095853+00:00 authority_scope=portable source_hash=sha256:bc7de8fc464a9fa9bf4b5195c3b8d4553f3f0dd8e1567a6e58442b7c06d565c9 freshness_status=current supersedes=none superseded_by=none -->
++<!-- PAISHU_REVIEW_SCOPE source-and-applicability=accepted-scoped; paper-review=qualified; helper-contracts=bounded; full-skill-production=not-verified; Host-discovery=not-verified; promotion=requires-exact-approval -->

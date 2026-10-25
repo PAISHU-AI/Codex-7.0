@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py", line 424, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py", line 328, in main
+    selection = Selection(root, args.internal_current_selection, args.internal_current_selection_sha256)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 94, in __init__
+    pathcheck(self.project,self.project,True);self.path=pathcheck(policy_path,self.project);self.digest=expected_sha
+                                                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 40, in pathcheck
+    p=Path(path);need(p.is_absolute() and (p==root or root in p.parents) and '..' not in p.parts and str(p)==str(path),'path')
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 25, in need
+    if not ok:raise ValueError('rights_'+code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: rights_path

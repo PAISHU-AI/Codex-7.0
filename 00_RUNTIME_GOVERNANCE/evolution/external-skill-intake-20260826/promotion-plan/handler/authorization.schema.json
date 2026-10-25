@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paishu.local/schemas/skill-promotion-authorization-v1.json",
+  "title": "PAISHU exact promotion authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "approved", "apply", "plan_id", "plan_file_sha256", "plan_sha256", "target_set_sha256", "handler_sha256", "project_root", "authorization_flag"],
+  "properties": {
+    "schema": {"const": "paishu-skill-promotion-authorization/v1"},
+    "approved": {"const": true},
+    "apply": {"const": true},
+    "plan_id": {"type": "string", "minLength": 1},
+    "plan_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "handler_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "project_root": {"type": "string", "minLength": 1},
+    "authorization_flag": {"type": "string", "pattern": "^APPLY_EXACT_PLAN_[0-9A-F]{64}$"}
+  }
+}

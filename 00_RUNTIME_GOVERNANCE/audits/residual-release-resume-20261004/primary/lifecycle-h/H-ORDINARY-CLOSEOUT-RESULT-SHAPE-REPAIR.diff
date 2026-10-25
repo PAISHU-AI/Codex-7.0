@@ -1,0 +1,16 @@
+--- finish_h_remediate_closeout.py
++++ finish_h_ordinary_remediate_closeout.py
+@@ -13,7 +13,12 @@
+ assert all(q['tasks'][k]['status']=='SUCCEEDED' for k in required)
+ assert q['tasks']['VERIFY-FINAL-STATUS']['status']=='READY'
+ assert hashlib.sha256(e.read_bytes()).hexdigest()=='46e9f6ac920f5ddeddc3b5c933503fa6ea89c168c335d7721d5d5ebafd48a507'
+-post=q['tasks']['VERIFY-BUILD-CURRENT-PACKAGE']['result']['current_build_settlement_receipt']['current_post_hashes']
++physical_path=d/'H-CURRENT6-ORDINARY-PHYSICAL-POSTSTATE-EVIDENCE.json'
++assert hashlib.sha256(physical_path.read_bytes()).hexdigest()=='48e1aa2a3520a243e5b07f027cf61b0e7eace921a2302eba1aa49dc6d5c25dbf'
++assert str(physical_path) in q['tasks']['VERIFY-BUILD-CURRENT-PACKAGE']['result']['evidence_refs']
++assert 'current_build_settlement_receipt' not in q['tasks']['VERIFY-BUILD-CURRENT-PACKAGE']['result']
++post=json.loads(physical_path.read_text())['current_post_hashes']
++assert set(post)==set(q['tasks']['VERIFY-BUILD-CURRENT-PACKAGE']['approval']['target_realpaths'])
+ assert all(hashlib.sha256(Path(t).read_bytes()).hexdigest()==h for t,h in post.items())
+ s=importlib.util.spec_from_file_location('h_remediate_readonly_repetition',e.parent/'repetition_store.py')
+ rep=importlib.util.module_from_spec(s);s.loader.exec_module(rep)

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py", line 386, in <module>
+    main(expected_prestate=json.loads(args.expected_prestate.read_text(encoding="utf-8")),source_selection=selection,stage_only_output=args.stage_only_output)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py", line 302, in main
+    validate_staged_delivery(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        artifacts, forbidden_payload_hashes=private_hashes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expected_runtime_manifest=manifest, expected_prompt=expected_prompt,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py", line 223, in validate_staged_delivery
+    return validate_current_archive(
+        stage / f"{PACKAGE_NAME}.zip", forbidden_payload_hashes=forbidden_payload_hashes,
+        expected_runtime_manifest=expected_runtime_manifest, expected_runtime_prompt=expected_prompt,
+    )
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/current_package_contract.py", line 440, in validate_current_archive
+    raise ValueError("current_archive_host_history")
+ValueError: current_archive_host_history

@@ -1,0 +1,79 @@
+{
+  "schema_version": "paishu-content-system/source-security-lifecycle-review-v1",
+  "system": "PAISHU Content System",
+  "stage": "A4",
+  "review_status": "pass-a4-live-sync-discovery-pending",
+  "reviewed_at": "2026-07-21T00:00:00Z",
+  "candidate_root": "00_RUNTIME_GOVERNANCE/evolution/paishu-content-system-v1-20260721",
+  "reviewed_payload_tree": {
+    "file_count": 25,
+    "tree_sha256": "sha256:364c33843295001a37075fb0df471a5b912b16033dec0f1911f7dd54b567c3ba",
+    "algorithm": "sha256 over path-sorted per-file sha256 records excluding this source-security-lifecycle-review.json"
+  },
+  "key_hashes": {
+    "paishu-content-system-engine/SKILL.md": "sha256:f74ff8f04b0cd6d959e6a9d065680285f9f8350ef814a2d5281773a918497eb7",
+    "paishu-content-system-engine/agents/openai.yaml": "sha256:c807f5442aec18dad0eb81f79f0a951f55f12402419e14863a1ec012f18c2b84",
+    "paishu-content-system-engine/generated/content-system-registry-v1.json": "sha256:11ae1d84043f03cd2bd11ec6809a5f41fbbd94547c9389d25f81ac98a1c5bce3",
+    "paishu-content-system-engine/contracts/ecosystem-integration-v1.json": "sha256:a204b37692bc6337d12f928e8244e9a89b39678f4e347736ed78f5431d9c3f2c",
+    "paishu-content-system-engine/reports/A2-readiness-report.json": "sha256:3116f8ae6458598750f9a62e129a402967a0ef0996f09c3387d16e5eebeee436",
+    "paishu-content-system-engine/scripts/validate_content_system.py": "sha256:a5a9b0e00961061388da52216fd86bf26fc07b25dc19ef9201ae172d73be52e7",
+    "candidate-status.json": "sha256:6a82de0b786187967b8135049c2d7aa3fc124fa65c8d15fe48e7536b184f45fe",
+    "plans/A3-request-draft.json": "sha256:71d58b6ed521358092efcd09a8f1d1cf4c1123277c2c820f9b3c5d38e5740f52",
+    "plans/A3-portable-promotion-plan.json": "sha256:fa85b6ff49a66cc120fe6477ce7b1d97873bccd0a6d58140101da1e2a3182512",
+    "plans/A3-approval-record.json": "sha256:012e075c7ea631cea72dffebf0cc910be7e75b9dafe657c2e1d9ae2ca24ce817",
+    "plans/A4-live-sync-plan.json": "sha256:4ddf3de67886deecb38e2e90af69d507e6d495f71bd89531294dec4d838f13d8"
+  },
+  "source_review": {
+    "external_dependencies": [],
+    "network_required": false,
+    "standard_library_only_validator": true,
+    "candidate_is_isolated": false,
+    "portable_target_created": true,
+    "live_target_created": true,
+    "current_package_changed": false
+  },
+  "security_review": {
+    "direct_gpt_image_2_engine_invocation": false,
+    "gpt_image_2_engine_internal_change": false,
+    "external_still_image_model_allowed": false,
+    "code_rendered_fallback_allowed": false,
+    "secret_or_token_handling": false,
+    "remote_provider_action": false,
+    "filesystem_mutation_outside_candidate_root": false
+  },
+  "lifecycle_review": {
+    "active_route": "PAISHU Source Route",
+    "activation": "explicit-only",
+    "role": "support-only",
+    "single_final_owner_required": true,
+    "no_global_router": true,
+    "no_runtime_skill_dispatch": true,
+    "no_seventh_ecommerce_orchestrator_skill": true,
+    "a3_approval_bound": true,
+    "a4_live_current_bound": false
+  },
+  "validation_evidence": {
+    "content_system_validator": "pass",
+    "content_system_unit_tests": "pass-15",
+    "gpt_image_2_validator": "pass-unchanged-system",
+    "content_office_p0_validator": "pass-24-tests",
+    "content_office_p1_validator": "pass-16-tests",
+    "content_office_p2_validator": "pass-12-tests",
+    "ecommerce_six_blades_validator": "pass-95-tests"
+  },
+  "blocking_before_a4": [
+        "fresh-session discovery failed twice because the runtime registry did not expose the new skill",
+    "Current package checksum and restore gates not run"
+  ],
+  "a4_live_sync_review": {
+    "status": "pass-live-sync-discovery-pending",
+    "source_portable_live_tree_match": true,
+    "tree_sha256": "sha256:8ed5c6f60164262addeaeec714f1f8d3969e3cebbcb0d693556924c11eb19499",
+    "live_skill_created": true,
+    "live_index_synced": true,
+    "fresh_session_discovery": "failed_runtime_registry_not_refreshed",
+        "fresh_session_thread_id": "019f84f1-d8af-7c52-8eb3-fa004a1d1053",
+        "previous_fresh_session_thread_id": "019f84e3-7f4c-7093-9a89-b44e2551aaa1",
+    "current_rebuild": false
+  }
+}

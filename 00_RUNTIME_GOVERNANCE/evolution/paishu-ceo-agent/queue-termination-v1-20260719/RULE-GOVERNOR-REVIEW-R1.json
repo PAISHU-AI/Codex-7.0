@@ -1,0 +1,32 @@
+{
+  "schema_version": "paishu-ceo-agent/rule-governor-candidate-review-v1",
+  "candidate_id": "queue-termination-v1-20260719",
+  "decision": "reject_and_refreeze",
+  "actor": "rule-governor",
+  "reviewed_candidate_hash": "sha256:b757a455396001495493367ba7fd29a696db382084350606b4f50643dcd32351",
+  "reviewed_ledger_sha256": "sha256:1f05167b3797e54182702151f9508b99423b423e7aa1bcf4306933203c3b8ff4",
+  "superseded_evaluation_manifest_hash": "sha256:5b5f51651ef63a30f4eeddc922faf018401684f77253233382655b1fd5ab9016",
+  "refrozen_evaluator_sha256": "sha256:7d20d5fd3a8394b94dfbd99b7d676f811a6bf05408c2c4361957dce766de6c74",
+  "gap_check": {
+    "passed": 19,
+    "total": 22,
+    "failed_cases": [
+      "wrong-legacy-source-prehash-zero-write",
+      "wrong-legacy-source-state-zero-write",
+      "wrong-legacy-result-hash-rejected"
+    ]
+  },
+  "required_candidate_corrections": [
+    "Reconstruct the exact authorized pre-cancel Queue and compare its canonical SHA-256 with old_queue_pre_sha256.",
+    "Require reconstructed pre-cancel state to equal expected_state.",
+    "Compare every legacy completed-slice result_sha256 with the current stored successful result hash.",
+    "Revalidate the reconstructed legacy source from the durable termination marker without treating CANCELLED as COMPLETE."
+  ],
+  "promotion_authority": false,
+  "portable_mutation_authority": false,
+  "live_mutation_authority": false,
+  "current_mutation_authority": false,
+  "historical_queue_mutation_authority": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

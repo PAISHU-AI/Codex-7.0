@@ -1,0 +1,56 @@
+{
+  "revision": 70,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "AUDIT-GLOBAL-MEMORY",
+        "STATUS-RUNTIME-PARITY",
+        "STATUS-MEMORY-EVIDENCE"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G08"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G08",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G08 Global Memory"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G08",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Current global-memory/parity evidence remains manual; exact supported Host byte reconciliation/write channel is unproved. No Host Memory target or write authority.",
+      "evidence_refs": [
+        "native:AUDIT-GLOBAL-MEMORY:16c1d03ef415b5d6888345328a5e7894bfa429193137d01e6fc3a8d2e61599b0",
+        "native:STATUS-RUNTIME-PARITY:113a3b631e0ebb00f943c096d8ba9c27a4c8acb2f1c05b6d922467f2da7c6d76",
+        "native:STATUS-MEMORY-EVIDENCE:d8b5f74d4322a966e92e23775f33e8fbf41f0d771fd5e5f84af3346c545cb391",
+        "Root-G-Live9:8a4177343cb3cf9ad012f10f89b8307c736d0c41f9165e15c3b73a7c85587086",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-G-Host-schema:a38e0325f579baebce36d66adc35f0cdf67bc0cd36373cc90a0a9b174c32ade3"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "127803ec4e6cd6982235316e196dad9a6cb7fc177692febdf45c18935a8cf34a"
+}

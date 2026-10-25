@@ -1,0 +1,59 @@
+{
+  "revision": 84,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "depends_on": [
+        "STATUS-RUNTIME-PARITY",
+        "AUDIT-RESTORE-DRY-RUN",
+        "AUDIT-PACKAGE-FRESHNESS",
+        "AUDIT-COMMERCIAL-CONTENT"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G15",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G15 Sync and Deliverability"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G15",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Current package freshness collector reports actual Source changes not incorporated in historical F Current. Need exact14 metadata and Root/platform exact6 build after fresh strict gates; no old approval reuse.",
+      "evidence_refs": [
+        "native:STATUS-RUNTIME-PARITY:113a3b631e0ebb00f943c096d8ba9c27a4c8acb2f1c05b6d922467f2da7c6d76",
+        "native:AUDIT-RESTORE-DRY-RUN:6b31b23d000235c97ca6da627630c9ac1fa9fb081ec3b7857b6a6aed43aa1fac",
+        "native:AUDIT-PACKAGE-FRESHNESS:8f0ff7987ceffc61a7c42a180204fb40ab42fa015df70dbbe7543fb17ad77261",
+        "native:AUDIT-COMMERCIAL-CONTENT:5b5a6146248aab7b5f81b4939ecd13a1a7789a3eefe0b464cbd4cea20f04528d",
+        "Root-G-Live9:8a4177343cb3cf9ad012f10f89b8307c736d0c41f9165e15c3b73a7c85587086",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-G-Host-schema:a38e0325f579baebce36d66adc35f0cdf67bc0cd36373cc90a0a9b174c32ade3"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "ef37951a958b2df49c7f3d82f3d8e7d781d1a288c2f69e747997d52e88d02e33"
+}

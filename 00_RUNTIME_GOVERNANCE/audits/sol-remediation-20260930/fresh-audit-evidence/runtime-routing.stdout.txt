@@ -1,0 +1,362 @@
+{
+  "schema": "paishu-runtime-routing-controls/v1",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "ok": true,
+  "sections": [
+    {
+      "route_contract": "CEO_SCOPE_V1",
+      "case_count": 3,
+      "positive_count": 1,
+      "negative_count": 2,
+      "results": [
+        {
+          "id": "ceo-global-control-positive",
+          "delegate": true,
+          "scope": "GLOBAL_CONTROL_PLANE",
+          "mode": "AUDIT",
+          "reason": "cross_layer_runtime_governance_requires_ceo"
+        },
+        {
+          "id": "ceo-narrow-owner-negative",
+          "delegate": false,
+          "scope": "NARROW_OWNER",
+          "mode": "NONE",
+          "reason": "structured_scope_evidence_is_insufficient_prefer_narrow_owner"
+        },
+        {
+          "id": "ceo-background-negative",
+          "delegate": false,
+          "scope": "BACKGROUND_AUTOMATION",
+          "mode": "NONE",
+          "reason": "background_or_persistent_monitoring_is_not_a_ceo_agent_run"
+        }
+      ]
+    },
+    {
+      "route_contract": "CLEANER_SCOPE_V1",
+      "case_count": 3,
+      "positive_count": 1,
+      "negative_count": 2,
+      "results": [
+        {
+          "id": "cleaner-scan-positive",
+          "delegate": true,
+          "scope": "CLEANER_SCOPE",
+          "mode": "SCAN",
+          "reason": "clear_cleanup_intent_with_bounded_target"
+        },
+        {
+          "id": "cleaner-code-cleanup-negative",
+          "delegate": false,
+          "scope": "NARROW_OWNER",
+          "mode": "NONE",
+          "reason": "code_cleanup_or_refactor_is_not_filesystem_cleanup"
+        },
+        {
+          "id": "cleaner-ceo-precedence-negative",
+          "delegate": false,
+          "scope": "CEO_SCOPE_V1",
+          "mode": "NONE",
+          "reason": "ceo_scope_has_precedence"
+        }
+      ]
+    },
+    {
+      "route_contract": "GOVERNANCE_MASTER_SCOPE_V1",
+      "case_count": 3,
+      "positive_count": 1,
+      "negative_count": 2,
+      "results": [
+        {
+          "id": "governance-master-positive",
+          "delegate": true,
+          "scope": "GOVERNANCE_MASTER_COORDINATION",
+          "mode": "GOVERNANCE_MASTER",
+          "reason": "bounded_multi_owner_governance_coordination_requires_one_read_only_route_plan"
+        },
+        {
+          "id": "governance-master-single-owner-negative",
+          "delegate": false,
+          "scope": "NARROW_OWNER",
+          "mode": "NONE",
+          "reason": "single_domain_or_single_owner_governance_stays_with_the_narrow_owner"
+        },
+        {
+          "id": "governance-master-upstream-ceo-negative",
+          "delegate": false,
+          "scope": "CEO_REEVALUATION_REQUIRED",
+          "mode": "NONE",
+          "reason": "governance_master_requires_a_conclusive_ceo_narrow_owner_miss"
+        }
+      ]
+    },
+    {
+      "route_contract": "CONTENT_DESIGN_SCOPE_V1",
+      "case_count": 4,
+      "positive_count": 2,
+      "negative_count": 2,
+      "results": [
+        {
+          "id": "content-design-transform-positive",
+          "accept": true,
+          "status": "accepted",
+          "mode": "TRANSFORM",
+          "reason": "content_asset_package_requires_content_design_control_plane"
+        },
+        {
+          "id": "content-design-waiting-input-positive",
+          "accept": true,
+          "status": "waiting_input",
+          "mode": "PLAN",
+          "reason": "final_content_requires_source_or_local_knowledge"
+        },
+        {
+          "id": "content-design-runtime-governance-negative",
+          "accept": false,
+          "status": "redirect",
+          "mode": "NONE",
+          "reason": "runtime_governance_belongs_to_paishu_ceo_agent"
+        },
+        {
+          "id": "content-design-pure-image-negative",
+          "accept": false,
+          "status": "redirect",
+          "mode": "NONE",
+          "reason": "pure_still_image_generation_belongs_to_multimedia_owner"
+        }
+      ]
+    },
+    {
+      "route_contract": "EXECUTIVE_OWNER_DISPATCH_V1",
+      "case_count": 17,
+      "positive_count": 12,
+      "negative_count": 5,
+      "results": [
+        {
+          "id": "executive-owner-cto-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "registered_single_primary_owner_selected",
+          "owner": "paishu-cto-agent"
+        },
+        {
+          "id": "executive-owner-finance-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cfo-agent"
+        },
+        {
+          "id": "executive-owner-cio-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cio-agent"
+        },
+        {
+          "id": "executive-owner-coo-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-coo-agent"
+        },
+        {
+          "id": "executive-owner-cmo-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cmo-agent"
+        },
+        {
+          "id": "executive-owner-cdo-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cdo-agent"
+        },
+        {
+          "id": "executive-owner-compliance-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:decision_domain",
+          "owner": "paishu-cco-agent"
+        },
+        {
+          "id": "executive-owner-cbo-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cbo-agent"
+        },
+        {
+          "id": "executive-owner-cno-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cno-agent"
+        },
+        {
+          "id": "executive-owner-cqo-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cqo-agent"
+        },
+        {
+          "id": "executive-owner-cgo-semantic-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cgo-agent"
+        },
+        {
+          "id": "executive-owner-final-artifact-precedence-positive",
+          "delegate": true,
+          "scope": "EXECUTIVE_OWNER",
+          "mode": "OWNER_DISPATCH",
+          "reason": "semantic_primary_owner_selected:final_artifact_domain",
+          "owner": "paishu-cro-agent"
+        },
+        {
+          "id": "executive-owner-upstream-ceo-negative",
+          "delegate": false,
+          "scope": "CEO_SCOPE_V1",
+          "mode": "NONE",
+          "reason": "upstream_control_plane_retains_task",
+          "owner": null
+        },
+        {
+          "id": "executive-owner-multiple-primary-negative",
+          "delegate": false,
+          "scope": "MANUAL_CHECK",
+          "mode": "NONE",
+          "reason": "exactly_one_primary_owner_required",
+          "owner": null
+        },
+        {
+          "id": "executive-owner-semantic-ambiguous-negative",
+          "delegate": false,
+          "scope": "MANUAL_CHECK",
+          "mode": "NONE",
+          "reason": "semantic_owner_ambiguous_or_missing",
+          "owner": null
+        },
+        {
+          "id": "executive-owner-no-coordination-negative",
+          "delegate": false,
+          "scope": "NARROW_OWNER",
+          "mode": "NONE",
+          "reason": "executive_owner_semantic_match_not_required",
+          "owner": null
+        },
+        {
+          "id": "executive-owner-undiscovered-negative",
+          "delegate": false,
+          "scope": "MANUAL_CHECK",
+          "mode": "NONE",
+          "reason": "registered_discovered_owner_required",
+          "owner": null
+        }
+      ]
+    }
+  ],
+  "host_project_control_discipline": {
+    "kind": "static_host_coordination_discipline",
+    "is_active_route": false,
+    "new_dispatch_authority": false,
+    "case_count": 5,
+    "positive_count": 3,
+    "negative_count": 2,
+    "results": [
+      {
+        "id": "host-project-control-dependent-work-positive",
+        "kind": "static_host_coordination_discipline",
+        "is_active_route": false,
+        "new_dispatch_authority": false,
+        "final_acceptance_status": "not_performed",
+        "applies": true,
+        "qualifying_evidence": [
+          "multiple_independent_tasks_with_dependencies"
+        ],
+        "next_pre_dispatch_step": "create_concise_brief_before_new_dispatch",
+        "reuse_status": "no_compatible_record",
+        "brief_status": "required",
+        "ledger_status": "durable_record_required",
+        "independent_review_status": "not_required"
+      },
+      {
+        "id": "host-project-control-reuse-before-dispatch-positive",
+        "kind": "static_host_coordination_discipline",
+        "is_active_route": false,
+        "new_dispatch_authority": false,
+        "final_acceptance_status": "not_performed",
+        "applies": true,
+        "qualifying_evidence": [
+          "multiple_executors_owners_or_agents"
+        ],
+        "next_pre_dispatch_step": "reuse_compatible_record",
+        "reuse_status": "reused_before_new_dispatch",
+        "brief_status": "existing_record_reused",
+        "ledger_status": "existing_durable_record_reused",
+        "independent_review_status": "not_required"
+      },
+      {
+        "id": "host-project-control-retained-agent-reuse-positive",
+        "kind": "static_host_coordination_discipline",
+        "is_active_route": false,
+        "new_dispatch_authority": false,
+        "final_acceptance_status": "not_performed",
+        "applies": false,
+        "next_pre_dispatch_step": "reuse_compatible_record",
+        "reuse_status": "reused_before_new_dispatch",
+        "brief_status": "existing_record_reused",
+        "ledger_status": "existing_durable_record_reused",
+        "independent_review_status": "not_required"
+      },
+      {
+        "id": "host-project-control-simple-single-owner-negative",
+        "kind": "static_host_coordination_discipline",
+        "is_active_route": false,
+        "new_dispatch_authority": false,
+        "final_acceptance_status": "not_performed",
+        "applies": false,
+        "qualifying_evidence": [],
+        "next_pre_dispatch_step": "normal_single_owner_path",
+        "reuse_status": "not_required",
+        "brief_status": "not_required",
+        "ledger_status": "none",
+        "independent_review_status": "not_required"
+      },
+      {
+        "id": "host-project-control-honest-independent-review-negative",
+        "kind": "static_host_coordination_discipline",
+        "is_active_route": false,
+        "new_dispatch_authority": false,
+        "final_acceptance_status": "not_performed",
+        "applies": true,
+        "qualifying_evidence": [
+          "materially_high_risk"
+        ],
+        "next_pre_dispatch_step": "create_concise_brief_before_new_dispatch",
+        "reuse_status": "no_compatible_record",
+        "brief_status": "required",
+        "ledger_status": "not_required",
+        "independent_review_status": "not_performed"
+      }
+    ],
+    "static_failures": []
+  },
+  "failures": []
+}

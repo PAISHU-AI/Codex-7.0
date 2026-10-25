@@ -1,0 +1,187 @@
+{
+  "schema": "root/r-postbuild-exact-five-native-gates-a1-v1",
+  "approved": true,
+  "issued_at": "2026-10-06T06:33:11.241065+00:00",
+  "queue_revision": 176,
+  "queue_sha256": "c753dd0da1647e1575255217bcc6f4640656ff0ae57b70213fec5c1e41e80ea4",
+  "Root_physical_acceptance_sha256": "d5107f5b359e9e996adc30758da81dec937ac591b14737a2917d63fc86f6cae9",
+  "ZIP_sha256": "01ecf17309e1c2a77c27da03628b82ff4482a42a3d7fa62dc2abf7cebab3d97a",
+  "worker_sha256": "b3671ba3bea5fab75fc1edc11a5743210a03236eee5a4647d429b719091cb53d",
+  "launcher_sha256": "40996cc3df5e92ffbc2aed03082f3c1d1d8697784914e4a7650e4692a5feb004",
+  "task_ids_in_native_dependency_order": [
+    "VERIFY-RUNTIME-PARITY",
+    "VERIFY-RESTORE",
+    "VERIFY-PACKAGE-FRESHNESS",
+    "VERIFY-CHECKSUM",
+    "VERIFY-RELEASE"
+  ],
+  "native_definitions": {
+    "VERIFY-RUNTIME-PARITY": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G01",
+        "G08",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-portable-runtime",
+      "id": "VERIFY-RUNTIME-PARITY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify affected Portable and Live runtime parity"
+    },
+    "VERIFY-RESTORE": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "verify-restored-runtime",
+      "id": "VERIFY-RESTORE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 600,
+      "title": "Verify the restore dry-run against the remediated Current state"
+    },
+    "VERIFY-PACKAGE-FRESHNESS": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-current-package-freshness",
+      "id": "VERIFY-PACKAGE-FRESHNESS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify Current directory and ZIP freshness"
+    },
+    "VERIFY-CHECKSUM": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-PACKAGE-FRESHNESS"
+      ],
+      "domains": [
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "verify-current-checksum",
+      "id": "VERIFY-CHECKSUM",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify the Current ZIP checksum"
+    },
+    "VERIFY-RELEASE": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-RUNTIME-PARITY",
+        "VERIFY-REGISTRY-DISCOVERY",
+        "VERIFY-RESTORE",
+        "VERIFY-PACKAGE-FRESHNESS",
+        "VERIFY-CHECKSUM"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "final-release-check",
+      "id": "VERIFY-RELEASE",
+      "kind": "command",
+      "max_attempts": 1,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 600,
+      "title": "Run the complete active-runtime and Current-contract release gate after remediation"
+    }
+  },
+  "profile_sha256": "4569d83ee999c39d047f4c7fc2d2e8fd253cd8f1638779e41356f7b3ea4fbfa3",
+  "scope": "current-internal-only; actual each gate once under frozen source window; required Release internal953/35 allowed and separately attributed",
+  "writes": "OwnR captured actual stdio/receipts plus supported SDK Queue transitions only; real handlers existing governed metadata outputs only",
+  "Source_Live_Current_HostMemory_mutation_authority": false,
+  "public_distribution_authorized": false,
+  "extra_manual_test_or_CRC_runs": false,
+  "stop_on_actual_failure_and_preserve_original": true
+}

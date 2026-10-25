@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/ISOLATED-NATIVE-LIFECYCLE-RUNNER.py", line 53, in <module>
+    ended=m.supersede(clone,ap,199,hashlib.sha256(clone.read_bytes()).hexdigest())
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_12.py", line 813, in supersede
+    return _write_terminated_queue(path, queue)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_12.py", line 750, in _write_terminated_queue
+    validate_queue_termination_source(queue, path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_05.py", line 146, in validate_queue_termination_source
+    validate_queue_data(
+    ~~~~~~~~~~~~~~~~~~~^
+        queue,
+        ^^^^^^
+    ...<6 lines>...
+        _terminal_v8_argv_context=_terminal_v8_argv_replay_context(queue, path),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_08.py", line 616, in validate_queue_data
+    validate_result(stored_result, task_id, record, queue, _terminal_v8_argv_context=_terminal_v8_argv_context)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_10.py", line 524, in validate_result
+    validate_delegated_fixed_task_prerequisite(delegated, queue, task_id, record, _terminal_v8_argv_context=_terminal_v8_argv_context)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_10.py", line 286, in validate_delegated_fixed_task_prerequisite
+    or (not _validate_terminal_v8_historical_control(queue, _terminal_v8_argv_context)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_11.py", line 722, in _validate_terminal_v8_historical_control
+    _terminal_v8_frozen_projection(queue, profile, settlement)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v3/task_queue_parts/part_11.py", line 691, in _terminal_v8_frozen_projection
+    raise QueueError("terminal V8 historical Root source queue bytes drifted")
+terminal_f_candidate.QueueError: terminal V8 historical Root source queue bytes drifted

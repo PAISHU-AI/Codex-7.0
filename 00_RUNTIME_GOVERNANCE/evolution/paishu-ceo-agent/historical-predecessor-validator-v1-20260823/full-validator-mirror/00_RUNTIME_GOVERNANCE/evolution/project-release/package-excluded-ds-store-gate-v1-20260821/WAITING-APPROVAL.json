@@ -1,0 +1,68 @@
+{
+  "schema": "paishu-project-release/package-excluded-ds-store-gate-waiting-v1",
+  "candidate_id": "package-excluded-ds-store-gate-v1-20260821",
+  "status": "WAITING_APPROVAL",
+  "approved": false,
+  "mutation_authority": false,
+  "apply_available": false,
+  "candidate_scope": "project release classification only",
+  "frozen_manifest": {
+    "path": "FROZEN-MANIFEST.json",
+    "sha256": "1f3e5b38082888034a242e7d5038048594f2ed2d91da8d287ed0c3d76cd24904"
+  },
+  "promotion_plan": {
+    "path": "PROMOTION-PLAN.json",
+    "sha256": "41db1cac6121f32814a69811e95cf61479d033f92654c0cb614c8a108dcf683a"
+  },
+  "candidate_assets": [
+    {
+      "path": "staging/scripts/package_excluded_ds_store_gate.py",
+      "sha256": "a7fa3d5740722caabc1d152520f970a51700c425757ad4b8b7cf968772fcfc6e"
+    },
+    {
+      "path": "staging/contracts/package-excluded-ds-store-release-policy.md",
+      "sha256": "5201cb656fa04afe9d8689101fe096f92d004d70c7eb26e766310d0316347bf6"
+    },
+    {
+      "path": "staging/tests/test_package_excluded_ds_store_gate.py",
+      "sha256": "eb69e8c22292d9c2fb5312152cface1ab4be273246efcaa397658a8568c840a1"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "ACTUAL-READONLY-EVALUATION.json",
+      "sha256": "3cb15f83d7e72c9789fc6a7713e5d214f43cc6c3d13ee75e5b228aa87d4f2f62"
+    },
+    {
+      "path": "TEST-REPORT.json",
+      "sha256": "3fb82afb2daa29d7f1ebd3b00fd88e4d1c68dfd08aeca38b09d7ae8b1b22813e"
+    }
+  ],
+  "verification": {
+    "candidate_tests": "9/9 PASS",
+    "actual_regressions": "48/48 PASS",
+    "actual_residue_evaluation": "4 regular non-symlink .DS_Store; tolerated-warning",
+    "current_zip_members": 6821,
+    "current_zip_contains_ds_store": false,
+    "package_contract_hash_bound": true,
+    "no_mutation": true
+  },
+  "frozen_actual_pre_hashes": {
+    "scripts/final_release_check.sh": "e8886bac77a89c4db91d40de64d8e846dc4a72c3b1037ff10280dcf141084b79",
+    "scripts/clean_after_delivery.py": "905405ebcbed2928accd0bc31ca0fe56fb9fa91cb12ab1da4eb1d5995b8e1915",
+    "scripts/current_package_contract.py": "ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb",
+    "tests/test_post_delivery_closeout_contract.py": "089ba26eb0264242dc6b268861f20976fb6c09b573f6ea5070a1fc769f7b7cdd",
+    "tests/test_current_package_contract.py": "6ba50ce12d665d9241e92e693dbbc00c862968ba0d6c58b72e422e2255442066",
+    "tests/test_current_only_asset_policy.py": "caea7584e58061a3d370de786a564fe46c54f816461583672edb96c4b9ec81b9",
+    "tests/test_active_consumer_docs_contract.py": "21f378af43b6467e426ce9d6be276bd52cf9fb86059ee8497f542d752beccd13"
+  },
+  "preserved_boundaries": {
+    "cleaner_report_contract": true,
+    "p0_receipt_contract": true,
+    "cleanup_authority": false,
+    "actual_targets_modified": false,
+    "current_modified": false,
+    "residue_deleted_or_moved": false
+  },
+  "next_authorized_action_if_approved": "Create fresh hash-bound actual integration candidate and rerun release regressions; do not rebuild Current in the same action."
+}

@@ -1,0 +1,62 @@
+{
+  "revision": 20,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G11",
+        "G12"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-CAPABILITY-SURFACES",
+      "inspection_protocol": {
+        "controlled_failure_exit_code": 1,
+        "empty_stdout_error_code": "CAPABILITY_MATRIX_EMPTY_OUTPUT",
+        "empty_stdout_exit_code": 3,
+        "entrypoint": "scripts/validate_capability_matrix.py",
+        "stdout_schema": "paishu-ceo-agent/capability-matrix-inspection-receipt-v1",
+        "success_exit_code": 0
+      },
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Resolve installed, enabled, visible, invocable, executable, and E2E capability states"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-CAPABILITY-SURFACES",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Root coverage18 accepts16 bounded local workflows (4 fresh and12 historical) plus2 positive gaps. No M full18 workflow, backend identity, anonymous selection or global privacy proof. Public MemoryStatus fields v2Ready boolean and v2ConsolidatedThreads uint32 do not expose raw Memory byte reconciliation.",
+      "evidence_refs": [
+        "Root-NavSource6:2a4f2f6b100f819610f415aa3531023c1dcb50d83447f724b8bab465594d7f56",
+        "Root-Source237:0aec362738baeba3804b9cdfa4533e4622a1a02c67d2a755455ffe2fc5d7f206",
+        "Root-Live-nav7:890c2db9a32adf74fc6cf5530d22f7fef16602c7d0f8c774eb5132217a2c8a27",
+        "Root-M-profile:dcbec8f3b370fbabbbc4ad9ec13269ca98a3b13631175860f5713c4162e81a8f",
+        "native:QUEUE-INIT:38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "6b2a0c605ff90f81eeab9c9cf96998791cc14d1416e468b10d3f4f2c57f49333"
+}

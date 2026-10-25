@@ -1,0 +1,13 @@
+--- 
++++ 
+@@ -86,7 +86,9 @@
+   "--title" "$TITLE"
+   "--summary" "$SUMMARY"
+ )
+-MEMORY_CMD+=("${MEMORY_ARGS[@]}")
++if [[ ${#MEMORY_ARGS[@]} -gt 0 ]]; then
++  MEMORY_CMD+=("${MEMORY_ARGS[@]}")
++fi
+ if [[ -n "$MEMORY" ]]; then
+   MEMORY_CMD+=("--memory" "$MEMORY")
+ fi

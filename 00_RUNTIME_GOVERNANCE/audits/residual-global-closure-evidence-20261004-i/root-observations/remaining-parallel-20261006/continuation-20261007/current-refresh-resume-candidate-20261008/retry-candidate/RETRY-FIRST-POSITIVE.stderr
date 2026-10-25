@@ -1,0 +1,27 @@
+test_retry_actual_failed_CLI_repaired_contract_success_keeps_parent (__main__.Tests.test_retry_actual_failed_CLI_repaired_contract_success_keeps_parent) ... FAIL
+
+======================================================================
+FAIL: test_retry_actual_failed_CLI_repaired_contract_success_keeps_parent (__main__.Tests.test_retry_actual_failed_CLI_repaired_contract_success_keeps_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-retry-positive-nd0pkday/agent/tests/test_current_refresh_resume.py", line 414, in test_retry_actual_failed_CLI_repaired_contract_success_keeps_parent
+    a=self.cli('current-refresh-retry-bind');self.assertEqual(a.returncode,0,a.stderr.decode())
+                                             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;sys.path[:0]=['/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-9p34x_kp/portable-runtime/.codex/agents/paishu-ceo-agent/scripts', '/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-retry-positive-nd0pkday/agent/tests'];import task_queue as r,postbuild_terminal_partial as t;from test_current_refresh_resume import archive_transport;t.validate_archive=archive_transport;import postbuild_resume_cli as cli;sys.argv=['cli', 'current-refresh-retry-bind', '--root-context', '/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-9p34x_kp/00_RUNTIME_GOVERNANCE/audits/synthetic/root-observations/retry-refresh-context.json', '--root-context-sha256', '11791abd881d7e251cb48e6a74d40368f9883774a454b9c3a7d3361c44740e36', '--expected-revision', '257', '--expected-queue-sha256', '7854b1309c29f0cecd5d4f5313426eac5f6af7476826f54d1ba2464edd99b4c2'];cli.main()
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^^
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-9p34x_kp/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py", line 67, in main
+    session=CurrentRefreshSession(runtime,args.root_context,args.root_context_sha256)
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-9p34x_kp/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py", line 823, in __init__
+    need(c['predecessor']['queue_archive']['sha256']==c['expected_queue_sha256'],'refresh_predecessor_SHA')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/cd/cmbzq29x3lz8thv3n5s3k0r40000gn/T/paishu-refresh-9p34x_kp/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_refresh_predecessor_SHA
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.128s
+
+FAILED (failures=1)

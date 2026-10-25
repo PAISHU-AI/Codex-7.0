@@ -1,0 +1,51 @@
+{
+  "revision": 116,
+  "queue_sha256": "8f236ca9a90fe664beb97e4ff646e2fbf91b16962ecd10adbc758f5223fe28d2",
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-APPLY-BARRIER"
+      ],
+      "domains": [
+        "G09",
+        "G10",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-PROJECT-RECORD",
+      "kind": "queue-operation",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Update the governed project evolution and evidence-invalidation record"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "REMEDIATE-PROJECT-RECORD",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "H successor preserves G failed release; new STATUS953 and strictAudit7 pass. G08 omitted report-only/noG15. Current9b05 remains accepted physical checkpoint; mandatory14 Root authority pending actual READY, and healthy-vs-new6 depends on post14 evidence.",
+      "evidence_refs": [
+        "H-SOURCE14-PREPARED-READSET.json",
+        "H-GATE-INDEPENDENT14-NONEMPTY-BUNDLE-CANDIDATE109.json",
+        "native-prebinding:c5ea12e57168a105a4d1b0ff09baea9f5e3aa1c7940e72aaf8f3f5030d7eaf9c"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

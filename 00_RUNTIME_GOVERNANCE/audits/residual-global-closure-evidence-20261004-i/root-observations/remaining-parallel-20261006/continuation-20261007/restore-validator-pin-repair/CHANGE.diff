@@ -1,0 +1,23 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/restore-validator-pin-repair/verify_restored_runtime.sh
+@@ -216,10 +216,18 @@
+ project = Path.cwd()
+ engine_path = project / "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py"
+ validator = project / "scripts/validate_paishu_ceo_agent.py"
+-if hashlib.sha256(validator.read_bytes()).hexdigest() != "1a00b86b50fb715b2d6d2eccf64a0209caed190684799c4fa51c462ada3de0b6":
+-    raise SystemExit("ceo_validator_source_drift")
+ spec = importlib.util.spec_from_file_location("restore_queue_engine", engine_path)
+ engine = importlib.util.module_from_spec(spec); spec.loader.exec_module(engine)
++# A postbuild context already binds the exact new Source set independently.
++# Legacy queue callers retain their original frozen validator requirement.
++bridge = getattr(engine, "POSTBUILD_NATIVE_BRIDGE", None)
++expected_validator_sha = (
++    bridge.c["source_code_hashes"]["scripts/validate_paishu_ceo_agent.py"]
++    if bridge is not None
++    else "1a00b86b50fb715b2d6d2eccf64a0209caed190684799c4fa51c462ada3de0b6"
++)
++if hashlib.sha256(validator.read_bytes()).hexdigest() != expected_validator_sha:
++    raise SystemExit("ceo_validator_source_drift")
+ queue = engine.load_queue(queue_path)
+ status = queue["tasks"]["STATUS-AGENT-INTEGRITY"]
+ restore = queue["tasks"]["VERIFY-RESTORE"]

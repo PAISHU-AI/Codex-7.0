@@ -1,0 +1,40 @@
+{
+  "schema_version": "paishu/g01-live-agent-mirror-preplan-v2",
+  "supersedes_preplan": "00_RUNTIME_GOVERNANCE/remediation/g10-g01-closure-preplans-20260810/G01-LIVE-AGENT-MIRROR-A4-PREPLAN.json",
+  "status": "planning_only_requires_fresh_audit_and_platform_permission",
+  "reason_for_revision": "The bounded G10 canonical alignment added one Portable contract delta; the prior two-target preplan remains historical evidence and is not modified.",
+  "targets": [
+    {
+      "relative_path": "contracts/knowledge-governance-contract.md",
+      "portable_path": "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/knowledge-governance-contract.md",
+      "portable_sha256": "e4d35aadba8edf64a356e0725ff841f84ba3dc3a8e29837c6892cad88f109df5",
+      "live_path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/knowledge-governance-contract.md",
+      "live_pre_sha256": "0b1140027d8d61e7ffc397432a9f3c2ea5dcc058e0413d53e7b988ec5bca80e4"
+    },
+    {
+      "relative_path": "scripts/generate_audit_artifacts.py",
+      "portable_path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "portable_sha256": "24e27a69ef84a5f72187929a3b6cdb115d96c7a6d6155395ad50af634f25de2b",
+      "live_path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "live_pre_sha256": "b6dc450043051b0806964e92e5164443e247d7b76aadcba873f4c81e21fd5e3f"
+    },
+    {
+      "relative_path": "tests/test_generate_audit_artifacts.py",
+      "portable_path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+      "portable_sha256": "123dbbd3a50269863ea26820b9ad5cf66ab24a571b4dc6d5896bfe0252dddb12",
+      "live_path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+      "live_pre_sha256": "78930cc7bc5b68333dd4278c569afa84c28b46276595b0f87ea082e98fe45b83"
+    }
+  ],
+  "required_gates_before_apply": [
+    "new formal AUDIT successor with a fresh G01 approval_required Finding bound to all three paths",
+    "new exact REMEDIATE plan, bindings, immutable A4 slice, and approval receipt",
+    "source and all three Live prehashes rechecked immediately before mutation",
+    "independent platform permission limited to the three exact Home files"
+  ],
+  "transaction": {
+    "semantics": "all-or-nothing: verify all six hashes before any copy; same-directory temporary file plus atomic rename for each target only after every precheck passes; verify all three posthashes",
+    "rollback": "no automatic rollback; any postwrite validation failure stops and preserves evidence for an explicit recovery plan",
+    "forbidden": ["other Home paths", "memory", "Current", "service", "network", "provider", "delete"]
+  }
+}

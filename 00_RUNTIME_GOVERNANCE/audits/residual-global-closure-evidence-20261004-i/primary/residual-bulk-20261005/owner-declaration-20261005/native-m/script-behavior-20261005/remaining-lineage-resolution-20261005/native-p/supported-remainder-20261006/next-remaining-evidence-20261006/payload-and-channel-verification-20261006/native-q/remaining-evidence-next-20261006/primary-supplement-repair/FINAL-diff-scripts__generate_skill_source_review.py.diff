@@ -1,0 +1,25 @@
+--- a/scripts/generate_skill_source_review.py
++++ b/scripts/generate_skill_source_review.py
+@@ -186,7 +186,10 @@
+ 
+ 
+ def manifest_payload(records: list[dict]) -> dict:
++    from skill_material_ownership_supplement import load_supplement, metadata
++    supplement = metadata(load_supplement(PROJECT))
+     return {
++        **({"material_ownership_supplement": supplement} if supplement is not None else {}),
+         "generated_at": datetime.now().isoformat(timespec="seconds"),
+         "policy": "local use and redistribution are separate decisions",
+         "active_route": ACTIVE_SOURCE_ROUTE,
+@@ -256,6 +259,11 @@
+         for field in compared_fields:
+             if observed.get(field, "") != expected.get(field, ""):
+                 errors.append(f"record-mismatch:{name}:{field}")
++
++    from skill_material_ownership_supplement import load_supplement, metadata
++    expected_supplement = metadata(load_supplement(PROJECT))
++    if actual.get("material_ownership_supplement") != expected_supplement:
++        errors.append("material-ownership-supplement-mismatch")
+ 
+     attribution_without_license = sorted(
+         record["name"]

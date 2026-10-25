@@ -1,0 +1,23 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-authorization-v1",
+  "transaction_id": "portable-audit-cleaner-priority-marker-v1-20260720",
+  "decision": "approved",
+  "action_class": "A3",
+  "approver": "user-global-authorization-20260720",
+  "plan_sha256": "acc4f3eea7cc93a8e7c5e59a7126da7e23371a7495b1ac71400643189bf4d996",
+  "queue_context": "queue-d987e28837ec529a4ffd2540",
+  "target_pre_hashes": {
+    "scripts/audit_portable_runtime.py": "38d1be7b6a562ed3798c6d2259cd432325fbded564800cbf170fc150e9f83a95",
+    "tests/test_current_only_asset_policy.py": "4cc01de1d7914d423067bf8695eae94ca49fc96e3d310a285b3bbd596353a05b"
+  },
+  "authorized_operation": "Refresh only the stale Portable cleaner-priority validator marker and its bounded regression test.",
+  "forbidden_scope": [
+    "Live runtime",
+    "Current package artifacts",
+    "durable queue revision",
+    "post-audit artifacts"
+  ],
+  "rationale": "The user explicitly authorized the independent EVOLVE_AGENT transaction and continuation through VERIFY and CLOSEOUT; this exact A3 validator correction removes the evidenced false Portable audit blocker without broadening mutation authority.",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

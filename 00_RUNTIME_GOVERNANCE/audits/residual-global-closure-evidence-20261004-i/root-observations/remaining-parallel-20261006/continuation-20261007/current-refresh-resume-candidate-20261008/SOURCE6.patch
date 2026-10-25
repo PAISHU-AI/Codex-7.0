@@ -1,0 +1,811 @@
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py
+@@ -63,6 +63,7 @@
+ 
+ def execution_view(q):
+     result=copy.deepcopy(q)
++    result.pop('postbuild_current_refresh',None)
+     marker=result.pop(TERMINAL,None)
+     result.pop(PARENT,None)
+     if marker is not None:
+@@ -223,7 +224,10 @@
+         tail=['inspect','--root-context',str(project/binding['previous_context']['relative_path']),
+               '--root-context-sha256',binding['previous_context']['sha256'],
+               '--expected-revision',str(prior['revision']),'--expected-queue-sha256',digest]
+-        need(readonly['argv'][-len(tail):]==tail,'lifecycle_readonly_invocation')
++        variants=(tail,[tail[0],'--historical-archive',*tail[1:]],
++                  [*tail,'--historical-archive'])
++        need(any(readonly['argv'][-len(choice):]==choice for choice in variants),
++             'lifecycle_readonly_invocation')
+     acceptance=reference(project,binding['history_acceptance'])
+     expected={'schema_version':'paishu/root-postbuild-completed-history-acceptance-v1','decision':'accepted',
+         'queue_id':prior['queue_id'],'queue_revision':prior['revision'],'queue_raw_sha256':digest,
+@@ -481,6 +485,7 @@
+                     need(TERMINAL in q and q['state']=='PARTIAL' and q['current_stage']=='CLOSEOUT'
+                          and self.proof['continuation_of']==sha(q[TERMINAL])
+                          and self.proof['residual_findings']==q[TERMINAL]['residual_findings'],'lifecycle_continuation_relation')
++                    validate_refresh_acceptance(self.bridge,q)
+                 else:need(TERMINAL not in q and self.proof['continuation_of'] is None,'lifecycle_completed_epoch_relation')
+                 need(set(previous['source_code_hashes'])<=set(self.verify['source_code_hashes'])
+                      and set(previous['live_code_hashes'])<=set(self.verify['live_code_hashes']), 'lifecycle_existing_pins_preserved')
+@@ -492,7 +497,7 @@
+                 need(self.verify.get('lifecycle_parent')==parent,'lifecycle_new_context_parent')
+                 base=history.base(q)
+                 candidate=self.bridge.ctl.rebind(base,self.verify['queue_pre_sha256'])
+-                result=copy.deepcopy(q);result.pop(TERMINAL,None);result[FIELD]=candidate[FIELD]
++                result=copy.deepcopy(q);result.pop(TERMINAL,None);result.pop(REFRESH,None);result[FIELD]=candidate[FIELD]
+                 result[FIELD]['native_frame']=copy.deepcopy(q[FIELD]['native_frame'])
+                 result[FIELD]['native_frame']['epoch_history']=[]
+                 need(self.verify.get('epoch_history_sha256',sha([]))==sha([]), 'lifecycle_new_local_history_empty')
+@@ -657,3 +662,245 @@
+         target=out/name;target.write_bytes(json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2).encode());target.chmod(0o600)
+     need(hashlib.sha256(qp.read_bytes()).hexdigest()==proof['queue_sha256'],'lifecycle_draft_Queue_drift')
+     print(json.dumps({'status':'draft-unapproved','directory':str(out),'production_writes':False,'Root_signature_created':False}))
++
++
++# A build-first transaction carries fresh authority independently of the old
++# verification context. Its factual receipt never grants seven-gate acceptance.
++REFRESH='postbuild_current_refresh'
++REFRESH_OPERATIONS=('current-refresh-bind','current-refresh-build')
++REFRESH_CONTEXT_SCHEMA='paishu/current-refresh-context-v1'
++REFRESH_AUTH_SCHEMA='paishu/root-current-refresh-authority-v1'
++REFRESH_PLATFORM_SCHEMA='paishu/current-refresh-platform-evidence-v1'
++REFRESH_FIELDS={'schema_version','project_root','queue_id','queue_path','expected_revision',
++    'expected_queue_sha256','predecessor','current_pre_hashes','source_code_hashes',
++    'live_code_hashes','engine_sha256','root_profile_context','interpreter','receipt_directory',
++    'authorization','platform_evidence'}
++
++def refresh_context(project,ref):
++    value=reference(project,ref)
++    need(set(value)==REFRESH_FIELDS and value['schema_version']==REFRESH_CONTEXT_SCHEMA,
++         'refresh_context_shape')
++    need(value['project_root']==str(project),'refresh_project')
++    return value
++
++def refresh_period(runtime,value,instant=None):
++    start=runtime.parse_time(value['issued_at'],'refresh issued')
++    end=runtime.parse_time(value['expires_at'],'refresh expiry')
++    now=runtime.parse_time(instant or runtime.now(),'refresh now')
++    need(start.microsecond==end.microsecond==0 and start<=now<end,'refresh_expired')
++
++def refresh_authority(project,c,ref,runtime,instant=None):
++    auth=reference(project,c['authorization'])
++    expected={'schema_version':REFRESH_AUTH_SCHEMA,'decision':'approved',
++        'scope':'Current-internal-exact-six-refresh','context_sha256':sha({k:v for k,v in c.items() if k!='authorization'}),
++        'issued_at':auth.get('issued_at'),'expires_at':auth.get('expires_at'),
++        'current_build_authorized':True,'queue_refresh_authorized':True,
++        'public_distribution_authorized':False,'host_memory_write_authorized':False,
++        'canonical_memory_write_authorized':False,'raw_memory_parity':False,'global_accepted':False}
++    need(auth==expected,'refresh_independent_Root_authority')
++    refresh_period(runtime,auth,instant)
++    return auth
++
++def refresh_record(bridge,q):
++    record=q.get(REFRESH)
++    if record is None:return
++    project=bridge.ctl.project
++    need(set(record)=={'schema_version','context','predecessor','current_pre_hashes','transitions'}
++         and record['schema_version']=='paishu/current-refresh-transaction-v1','refresh_record_shape')
++    c=refresh_context(project,record['context'])
++    need(record['predecessor']==c['predecessor'] and record['current_pre_hashes']==c['current_pre_hashes']
++         and c['queue_id']==q['queue_id'],'refresh_record_binding')
++    original=reference(project,c['predecessor']['queue_archive'])
++    need(REFRESH not in original and original['revision']==c['expected_revision']
++         and c['predecessor']['queue_archive']['sha256']==c['expected_queue_sha256']
++         and original['tasks']==q['tasks'] and original['counts']==q['counts'], 'refresh_original_records')
++    unchanged=copy.deepcopy(q);unchanged.pop(REFRESH)
++    for key in ('revision','updated_at','events'):unchanged[key]=copy.deepcopy(original[key])
++    need(unchanged==original,'refresh_original_full_records')
++    rows=record['transitions']
++    need(isinstance(rows,list) and 1<=len(rows)<=3,'refresh_transition_count')
++    need(q['revision']==original['revision']+len(rows)
++         and q['events'][:len(original['events'])]==original['events']
++         and len(q['events'])==len(original['events'])+len(rows),'refresh_append_only_events')
++    for index,row in enumerate(rows):
++        need(set(row)=={'state','at','previous_sha256','receipt'} and row['previous_sha256']==sha(rows[:index]),
++             'refresh_transition_chain')
++        need(row['state']==('AUTHORIZED' if index==0 else 'RUNNING' if index==1 else row['state'])
++             and (index!=2 or row['state'] in {'SUCCEEDED','FAILED'}),'refresh_transition_state')
++        refresh_authority(project,c,record['context'],bridge.r,row['at'])
++        if index<2:need(row['receipt'] is None,'refresh_premature_receipt')
++        else:
++            receipt=reference(project,row['receipt'])
++            need(receipt['schema_version']=='paishu/current-refresh-command-receipt-v1'
++                 and receipt['context']==record['context'] and receipt['current_pre_hashes']==c['current_pre_hashes']
++                 and receipt['outcome']==row['state'] and type(receipt['exit_code']) is int
++                 and (receipt['exit_code']==0)==(row['state']=='SUCCEEDED')
++                 and receipt['raw_memory_parity'] is False and receipt['global_accepted'] is False,
++                 'refresh_actual_receipt')
++            expected_argv=[c['interpreter'],'-B',str(project/'scripts/build_current_package.py'),
++                '--expected-prestate',str(project/c['receipt_directory']/'current-prestate.json'),
++                '--source-selection',str(project/reference(project,
++                    {'relative_path':c['root_profile_context']['envelope_relative_path'],
++                     'sha256':c['root_profile_context']['envelope_sha256']})['policy_relative_path']),
++                '--source-selection-sha256',reference(project,
++                    {'relative_path':c['root_profile_context']['envelope_relative_path'],
++                     'sha256':c['root_profile_context']['envelope_sha256']})['policy_sha256'],
++                '--source-selection-v3']
++            need(receipt['argv']==expected_argv and set(receipt['current_post_hashes'])==set(c['current_pre_hashes'])
++                 and receipt['independent_acceptance_required'] is True,'refresh_actual_receipt_binding')
++            for name in ('stdout','stderr'):
++                need(receipt[name+'_path']==str(project/c['receipt_directory']/name),'refresh_stdio_path')
++                read_bound(project,str(Path(receipt[name+'_path']).relative_to(project)),receipt[name+'_sha256'],private=True)
++            for digest in receipt['current_post_hashes'].values():bridge.r._sha_or_none(digest,'refresh Current post SHA')
++
++def validate_refresh_acceptance(bridge,q):
++    if REFRESH not in q:return
++    refresh_record(bridge,q)
++    rows=q[REFRESH]['transitions']
++    need(len(rows)==3 and rows[-1]['state']=='SUCCEEDED','refresh_actual_success_before_continue')
++    receipt=reference(bridge.ctl.project,rows[-1]['receipt'])
++    acceptance=bridge.current_upgrade
++    need(acceptance is not None
++         and acceptance['actual_build_command_sha256']==rows[-1]['receipt']['sha256']
++         and acceptance['current_post_hashes']==receipt['current_post_hashes']
++         and acceptance['actual_build_result']['outcome']=='SUCCEEDED','refresh_independent_acceptance_binding')
++
++class CurrentRefreshSession:
++    def __init__(self,runtime,path,digest):
++        self.r=runtime;self.path=Path(path)
++        need(self.path.is_absolute() and self.path.parent.name=='root-observations','refresh_context_path')
++        raw=self.path.read_bytes();self.project=Path(strict_json(raw)['project_root'])
++        self.ref={'relative_path':str(self.path.relative_to(self.project)),'sha256':digest}
++        self.c=refresh_context(self.project,self.ref);c=self.c
++        self.qpath=Path(c['queue_path'])
++        need(self.qpath.parent==self.project/'00_RUNTIME_GOVERNANCE/queues','refresh_queue_path')
++        need(c['predecessor']['queue_archive']['sha256']==c['expected_queue_sha256'],'refresh_predecessor_SHA')
++        self.auth=refresh_authority(self.project,c,self.ref,runtime)
++        self.prior,self.previous,self.history=validate_archive(runtime,self.project,c['predecessor'])
++        need(self.prior['revision']==c['expected_revision'] and self.prior['queue_id']==c['queue_id']
++             and self.prior['state']=='PARTIAL' and self.prior['current_stage']=='CLOSEOUT'
++             and TERMINAL in self.prior and REFRESH not in self.prior,'refresh_terminal_predecessor')
++        complete(self.prior)
++        need(set(self.previous['source_code_hashes'])<=set(c['source_code_hashes'])
++             and set(self.previous['live_code_hashes'])<=set(c['live_code_hashes']),'refresh_old_pins_preserved')
++        need(set(c['current_pre_hashes'])==set(runtime._current_exact_six(self.prior)),'refresh_exact_six')
++        self.profile_binding=c['root_profile_context']
++        need(set(self.profile_binding)=={'project_root','queue_id','envelope_relative_path','envelope_sha256'}
++             and self.profile_binding['project_root']==str(self.project)
++             and self.profile_binding['queue_id']==c['queue_id'],'refresh_profile_binding')
++        from current_profile_v8 import CurrentProfileV8
++        self.profile=CurrentProfileV8(runtime,self.project,self.profile_binding['envelope_relative_path'],
++                                     self.profile_binding['envelope_sha256'])
++        self.directory=self.project/c['receipt_directory']
++        need(not Path(c['receipt_directory']).is_absolute() and '..' not in Path(c['receipt_directory']).parts
++             and self.directory.is_relative_to(self.project/'00_RUNTIME_GOVERNANCE/audits')
++             and '/root-observations/' in str(self.directory) and self.directory.is_dir()
++             and self.directory.resolve()==self.directory,'refresh_receipt_directory')
++        self.prestate_path=self.directory/'current-prestate.json'
++        self.receipt_path=self.directory/'COMMAND.json'
++        self.argv=[c['interpreter'],'-B',str(self.project/'scripts/build_current_package.py'),
++            '--expected-prestate',str(self.prestate_path),'--source-selection',
++            str(self.project/self.profile.envelope['policy_relative_path']),
++            '--source-selection-sha256',self.profile.envelope['policy_sha256'],'--source-selection-v3']
++        need(Path(c['interpreter']).is_absolute(),'refresh_interpreter')
++        self.recheck()
++    def recheck(self,*,current=True):
++        c=self.c
++        refresh_authority(self.project,c,self.ref,self.r)
++        refresh_context(self.project,self.ref)
++        need(c['engine_sha256']==self.r.engine_sha256(),'refresh_engine_drift')
++        prefix='portable-runtime/.codex/agents/paishu-ceo-agent/scripts/'
++        required={prefix+name for name in ('task_queue.py','postbuild_resume_bridge.py',
++            'postbuild_resume_cli.py','postbuild_terminal_partial.py','current_profile_v8.py')}
++        required|={'scripts/build_current_package.py',*self.profile.envelope['implementation_hashes']}
++        need(required<=set(c['source_code_hashes']),'refresh_required_Source_pins')
++        for relative,digest in c['source_code_hashes'].items():read_bound(self.project,relative,digest)
++        live=Path(self.previous['live_projection_root'])
++        need(isinstance(c['live_code_hashes'],dict),'refresh_Live_shape')
++        for relative,row in c['live_code_hashes'].items():
++            need(set(row)=={'source_relative','sha256'} and row['source_relative'] in c['source_code_hashes']
++                 and row['sha256']==c['source_code_hashes'][row['source_relative']], 'refresh_Live_binding')
++            read_bound(live,relative,row['sha256'])
++        need(all(any(row['source_relative']==relative for row in c['live_code_hashes'].values())
++             for relative in required if relative.startswith(prefix)), 'refresh_required_Live_pins')
++        self.profile._execution_authority();self.profile.policy()
++        platform=reference(self.project,c['platform_evidence'])
++        expected={'schema_version':REFRESH_PLATFORM_SCHEMA,'decision':'granted',
++            'scope':'Current-internal-exact-six-refresh','queue_path':str(self.qpath),
++            'context_sha256':sha({k:v for k,v in c.items() if k!='platform_evidence' and k!='authorization'}),
++            'current_targets':sorted(c['current_pre_hashes']), 'argv':self.argv,
++            'issued_at':platform.get('issued_at'),'expires_at':platform.get('expires_at'),
++            'host_memory_write_authorized':False,'public_distribution_authorized':False}
++        need(platform==expected,'refresh_independent_platform_evidence');refresh_period(self.r,platform)
++        if current:
++            for path,digest in c['current_pre_hashes'].items():
++                read_bound(self.project,str(Path(path).relative_to(self.project)),digest)
++    def write_queue(self,q,pre):
++        refresh_record(self.history,q)
++        # Recheck fresh authority and exact CAS after potentially slow reads.
++        platform=reference(self.project,self.c['platform_evidence'])
++        refresh_period(self.r,platform)
++        refresh_authority(self.project,self.c,self.ref,self.r)
++        self.profile._execution_authority()
++        need(self.r.sha256_file(self.qpath)==pre,'refresh_final_CAS')
++        token=_ALLOWED_WRITE.set({'path':str(self.qpath),'pre_sha256':pre,'candidate_sha256':sha(q)})
++        try:self.r.atomic_write(self.qpath,q)
++        finally:_ALLOWED_WRITE.reset(token)
++    def transition(self,q,state,receipt=None):
++        rows=q[REFRESH]['transitions'];rows.append({'state':state,'at':self.r.now(),
++            'previous_sha256':sha(rows),'receipt':receipt})
++        q['revision']+=1;q['updated_at']=self.r.now()
++        self.r.append_event(q,'POSTBUILD_CURRENT_REFRESH_'+state,None,'exact Current refresh transaction')
++    def execute(self,operation,expected_revision,expected_sha):
++        import os,subprocess
++        need(operation in REFRESH_OPERATIONS,'refresh_operation')
++        with self.r.locked(self.qpath):
++            self.recheck()
++            raw=read_bound(self.project,str(self.qpath.relative_to(self.project)),expected_sha,private=True)
++            q=strict_json(raw)
++            need(q['revision']==expected_revision,'refresh_CAS')
++            need(q['tasks']==self.prior['tasks'] and q['counts']==self.prior['counts']
++                 and q[FIELD]==self.prior[FIELD] and q[TERMINAL]==self.prior[TERMINAL]
++                 and q.get(PARENT)==self.prior.get(PARENT)
++                 and all(t.get('lease') is None for t in q['tasks'].values()),'refresh_original_or_lease_drift')
++            if operation=='current-refresh-bind':
++                need(REFRESH not in q and raw==read_bound(self.project,
++                    self.c['predecessor']['queue_archive']['relative_path'],self.c['expected_queue_sha256'],private=True),
++                    'refresh_duplicate_or_original_drift')
++                q[REFRESH]={'schema_version':'paishu/current-refresh-transaction-v1','context':self.ref,
++                    'predecessor':self.c['predecessor'],'current_pre_hashes':copy.deepcopy(self.c['current_pre_hashes']),
++                    'transitions':[]}
++                self.transition(q,'AUTHORIZED');self.recheck();self.write_queue(q,expected_sha);return q
++            need(q.get(REFRESH,{}).get('context')==self.ref,'refresh_bound_context_required')
++            refresh_record(self.history,q)
++            need(len(q[REFRESH]['transitions'])==1,'refresh_replay_or_recovery_refused')
++            need(not any((self.directory/name).exists() for name in ('COMMAND.json','current-prestate.json','stdout','stderr')),
++                 'refresh_receipt_collision')
++            self.transition(q,'RUNNING');self.write_queue(q,expected_sha)
++            running_sha=self.r.sha256_file(self.qpath)
++            # A failure after this durable boundary stays RUNNING. It must never
++            # be relabelled as success or silently retried by a fresh caller.
++            self.recheck()
++            def private_write(path,data):
++                fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
++                with os.fdopen(fd,'wb') as f:f.write(data)
++            private_write(self.prestate_path,json.dumps(self.c['current_pre_hashes'],sort_keys=True).encode())
++            result=subprocess.run(self.argv,cwd=self.project,capture_output=True,check=False)
++            for name,data in [('stdout',result.stdout),('stderr',result.stderr)]:private_write(self.directory/name,data)
++            self.recheck(current=False)
++            post={}
++            for path in self.c['current_pre_hashes']:
++                target=Path(path);data=read_bound(self.project,str(target.relative_to(self.project)),self.r.sha256_file(target))
++                post[path]=hashlib.sha256(data).hexdigest()
++            receipt={'schema_version':'paishu/current-refresh-command-receipt-v1','context':self.ref,
++                'argv':self.argv,'exit_code':result.returncode,'outcome':'SUCCEEDED' if result.returncode==0 else 'FAILED',
++                'current_pre_hashes':self.c['current_pre_hashes'],'current_post_hashes':post,
++                'stdout_path':str(self.directory/'stdout'),'stdout_sha256':hashlib.sha256(result.stdout).hexdigest(),
++                'stderr_path':str(self.directory/'stderr'),'stderr_sha256':hashlib.sha256(result.stderr).hexdigest(),
++                'raw_memory_parity':False,'global_accepted':False,'independent_acceptance_required':True}
++            private_write(self.receipt_path,json.dumps(receipt,sort_keys=True).encode())
++            need(self.r.sha256_file(self.qpath)==running_sha and self.r.read_json(self.qpath)==q,
++                 'refresh_running_CAS_drift')
++            self.transition(q,receipt['outcome'],{'relative_path':str(self.receipt_path.relative_to(self.project)),
++                'sha256':self.r.sha256_file(self.receipt_path)})
++            refresh_record(self.history,q);self.write_queue(q,running_sha);return q
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
+@@ -4,7 +4,7 @@
+ from current_profile_v8 import strict_json,read_bound
+ from postbuild_resume import FIELD,need
+ from postbuild_resume_bridge import NativeBridge,recover_expired_from_file
+-from postbuild_terminal_partial import LifecycleSession,OPERATIONS
++from postbuild_terminal_partial import LifecycleSession,OPERATIONS,CurrentRefreshSession,REFRESH_OPERATIONS
+ 
+ CONTEXT_ENV='PAISHU_POSTBUILD_ROOT_CONTEXT'
+ HASH_ENV='PAISHU_POSTBUILD_ROOT_CONTEXT_SHA256'
+@@ -50,7 +50,7 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument('operation',choices=['recover-expired-attempt','rebind','renew','success-rebind','source-upgrade-rebind','idle-replace','attempt','inspect',*OPERATIONS])
++    parser.add_argument('operation',choices=['recover-expired-attempt','rebind','renew','success-rebind','source-upgrade-rebind','idle-replace','attempt','inspect',*OPERATIONS,*REFRESH_OPERATIONS])
+     parser.add_argument('--root-context',required=True)
+     parser.add_argument('--root-context-sha256',required=True)
+     parser.add_argument('--expected-revision',type=int,required=True)
+@@ -62,6 +62,14 @@
+     # Clear bootstrap inheritance before import: CLI independently binds context.
+     os.environ.pop(CONTEXT_ENV,None);os.environ.pop(HASH_ENV,None);os.environ.pop(CONSUMER_ENV,None)
+     import task_queue as runtime
++    if args.operation in REFRESH_OPERATIONS:
++        need(args.task_id is None,'refresh_no_arbitrary_task')
++        session=CurrentRefreshSession(runtime,args.root_context,args.root_context_sha256)
++        q=session.execute(args.operation,args.expected_revision,args.expected_queue_sha256)
++        print(json.dumps({'queue_id':q['queue_id'],'revision':q['revision'],
++            'queue_sha256':runtime.sha256_file(session.qpath),
++            'current_refresh_state':q['postbuild_current_refresh']['transitions'][-1]['state'],
++            'global_accepted':False,'raw_memory_parity':False},sort_keys=True));return
+     if args.operation=='recover-expired-attempt':
+         need(args.task_id is None,'recovery_no_arbitrary_task')
+         from current_profile_v8 import strict_json
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
+@@ -77,7 +77,8 @@
+         return base
+ 
+     def validate(self,q,*,check_metadata=True):
+-        from postbuild_terminal_partial import validate_parent,validate_marker,execution_view
++        from postbuild_terminal_partial import validate_parent,validate_marker,execution_view,refresh_record
++        refresh_record(self,q)
+         validate_marker(self,q)
+         validate_parent(self,q) if FIELD in q else None
+         q=execution_view(q)
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -32,7 +32,7 @@
+             exec(_part_code, globals(), globals())
+         finally:
+             globals()['__name__'] = _postbuild_original_name
+-        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': 'e833c95ed31436b876354e3ec70568c161ec7c5c15b686871bcdfca46261d8a6', 'postbuild_resume_cli.py': '49b77ec94816841f5cafc21cd811de9221ec96ec9d5c2101a8cecebec3d749b4', 'postbuild_terminal_partial.py': 'cbb7d2a572cb5af39753834cb673b69bc2d2c9ba6e3914e24ff3b9bcafa02672'}
++        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': 'a4bb6a0a90fcca6f4c95753b113fb7c555f147ebfe6b1dc3ee20ade3e40e7361', 'postbuild_resume_cli.py': 'd3dbb24108b3ab208936714a0e78257de98d5db8bfe7fb96acbeab14d6b9159e', 'postbuild_terminal_partial.py': '9d0be6e49ac1860c242e377c67460631bcbf274553210e334decd3924b47b398'}
+         import sys as _postbuild_sys
+         for _postbuild_module_name, _postbuild_expected in _POSTBUILD_MODULE_SHA256.items():
+             _postbuild_path = _PartsPath(__file__).with_name(_postbuild_module_name)
+--- /dev/null
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_current_refresh_resume.py
+@@ -0,0 +1,326 @@
++"""Isolated real SDK/CLI tests; historical transport is a synthetic boundary.
++
++No production Queue, Current, memory, or session payload is read.
++"""
++import copy,datetime as dt,hashlib,importlib,json,os,shutil,subprocess,sys,tempfile,unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++AGENT=Path(__file__).resolve().parents[1]
++
++def sha(raw):return hashlib.sha256(raw).hexdigest()
++def packed(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
++def objsha(value):return sha(packed(value))
++
++def archive_transport(runtime,project,binding,seen=()):
++    import postbuild_terminal_partial as t
++    prior=t.reference(project,binding['queue_archive'])
++    previous=t.reference(project,binding['previous_context'])
++    accepted=t.reference(project,binding['history_acceptance'])
++    if accepted!={'synthetic_archive_sha256':binding['queue_archive']['sha256']}:raise ValueError('synthetic archive drift')
++    # This boundary substitutes only the existing complete historical validator,
++    # not current authority, SDK transactions, pins, selection, or CLI.
++    return prior,previous,SimpleNamespace(ctl=SimpleNamespace(project=project),r=runtime)
++
++class Fixture(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory(prefix='paishu-refresh-')
++        self.root=Path(self.temp.name).resolve();self.addCleanup(self.temp.cleanup)
++        self.sdk=self.root/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts'
++        shutil.copytree(AGENT/'scripts',self.sdk,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
++        # Unmodified imports/parts are sourced from the installed-layout test
++        # overlay prepared by the test runner, never a top-level test import.
++        self.project_source=Path(os.environ['PAISHU_REFRESH_PROJECT_SOURCE'])
++        scripts=self.root/'scripts';scripts.mkdir()
++        for name in ('rights_source_selection.py','rights_source_selection_v2.py','rights_source_selection_v3.py','current_package_contract.py'):
++            shutil.copyfile(self.project_source/'scripts'/name,scripts/name)
++        self.live=self.root/'live';(self.live/'agents/paishu-ceo-agent/scripts').mkdir(parents=True)
++        skill=self.root/'portable-runtime/.codex/skills/example';skill.mkdir(parents=True)
++        (skill/'SKILL.md').write_text('---\nname: example\ndescription: synthetic only\n---\n')
++        index=self.root/'portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md'
++        index.parent.mkdir(parents=True);index.write_text('synthetic index\n')
++        shutil.copytree(self.root/'portable-runtime/.codex/skills',self.live/'skills')
++        self.obs=self.root/'00_RUNTIME_GOVERNANCE/audits/synthetic/root-observations';self.obs.mkdir(parents=True)
++        self.receipts=self.obs/'refresh-execution';self.receipts.mkdir()
++        self.qpath=self.root/'00_RUNTIME_GOVERNANCE/queues/queue.json';self.qpath.parent.mkdir(parents=True)
++        self.oldenv=os.environ.get('CODEX_HOME');os.environ['CODEX_HOME']=str(self.live)
++        self.addCleanup(self.restore_env)
++        for key in list(sys.modules):
++            if key in {'task_queue','postbuild_terminal_partial','postbuild_resume','postbuild_resume_bridge','postbuild_resume_cli','current_profile_v8','rights_source_selection','rights_source_selection_v2','rights_source_selection_v3','current_package_contract'}:sys.modules.pop(key,None)
++        sys.path.insert(0,str(self.sdk));sys.path.insert(0,str(scripts));self.addCleanup(lambda:sys.path.remove(str(self.sdk)));self.addCleanup(lambda:sys.path.remove(str(scripts)))
++        import task_queue as r,postbuild_terminal_partial as t,rights_source_selection as rights,current_profile_v8 as v8
++        self.r,self.t=r,t
++        self.current={}
++        for target in r._current_exact_six({'project_root':str(self.root)}):
++            path=Path(target);path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'old Current fixture');self.current[target]=sha(path.read_bytes())
++        builder=scripts/'build_current_package.py'
++        builder.write_text("import json,sys\nfrom pathlib import Path\na=sys.argv\nv=json.loads(Path(a[a.index('--expected-prestate')+1]).read_text())\nimport importlib.util,os\nspec=importlib.util.spec_from_file_location('actual_builder_contract',Path(os.environ['PAISHU_REFRESH_PROJECT_SOURCE'])/'scripts/build_current_package.py')\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nm.require_expected_prestate(Path(next(iter(v))).parent,v)\nfor p,h in v.items():\n import hashlib\n assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h\nfor p in v:Path(p).write_bytes(b'new Current fixture')\nprint(json.dumps({'fixture_build':True}))\n")
++        self.q={'schema_version':'synthetic-production-shaped','project_root':str(self.root),'queue_id':'queue-synthetic-r254',
++            'revision':254,'updated_at':'2026-10-07T00:00:00+00:00','state':'PARTIAL','current_stage':'CLOSEOUT',
++            'counts':{'historical':True},'events':[{'seq':1,'event':'original-native-failure'}],
++            'tasks':{task:{'status':'SUCCEEDED','attempts':1,'lease':None,'result':{'old':'accepted'},
++                 'command_evidence':{'old':'immutable'}} for task in (*t.TASKS,'VERIFY-BUILD-CURRENT-PACKAGE')},
++            t.FIELD:{'attempts':[{'task_id':task,'status':'SUCCEEDED'} for task in t.TASKS],
++                'native_frame':{'active_attempt':None,'epoch_history':[{'failed':1},{'failed':2}]},
++                'source_upgrade_parent':{'old':'sealed'}},
++            t.PARENT:{'old':'immutable lifecycle chain'},t.TERMINAL:{'old':'immutable terminal marker','raw_memory_parity':False,'global_accepted':False}}
++        self.write(self.qpath,self.q);self.original=self.qpath.read_bytes()
++        self.previous={'source_code_hashes':{'scripts/build_current_package.py':'0'*64},
++            'live_code_hashes':{},'live_projection_root':str(self.live),'authorization_sha256':'expired historical auth'}
++        predecessor={k:self.save(k+'.json',v) for k,v in [('queue_archive',self.q),('previous_context',self.previous),('readonly_receipt',{'synthetic':True})]}
++        predecessor['history_acceptance']=self.save('history_acceptance.json',{'synthetic_archive_sha256':predecessor['queue_archive']['sha256']})
++        freeze=rights.FREEZE_PATH;dst=self.root/freeze;dst.parent.mkdir(parents=True);shutil.copyfile(self.project_source/freeze,dst)
++        review=self.root/rights.REVIEW;review.parent.mkdir(parents=True,exist_ok=True);review.write_bytes(b'{}')
++        issued=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(minutes=1)).replace(microsecond=0).isoformat()
++        expires=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=1)).replace(microsecond=0).isoformat()
++        self.period={'issued_at':issued,'expires_at':expires}
++        rows=rights.selected_inventory(self.root)
++        policy={'schema_version':'paishu/rights-source-selection-v1','project_root':str(self.root),
++            'canonical_skill_root':str(self.root/'portable-runtime/.codex/skills'),'scope':'current-internal-only',
++            'decision':'include_reviewed_cleanroom','excluded':[],'raw_portable_count':1,'selected_skill_count':1,
++            'selected_source_inventory_sha256':rights.sha(rights.packed(rows)),'source_review_manifest_sha256':sha(review.read_bytes()),
++            'root_decision_sha256':rights.FREEZE,'mutation_authority':False,**self.period}
++        self.policy=self.save('fresh-policy.json',policy)
++        implementations={p:sha((self.root/p).read_bytes()) for p in v8.IMPLEMENTATIONS}
++        envelope={'schema_version':v8.ENVELOPE_SCHEMA,'scope':'current-internal-only',
++            'policy_relative_path':self.policy['relative_path'],'policy_sha256':self.policy['sha256'],
++            'selected_inventory_sha256':policy['selected_source_inventory_sha256'],'selected_skill_count':1,
++            'implementation_hashes':implementations,**self.period,'mutation_authority':False,
++            'approval_evidence_sha256':'1'*64,'public_distribution_authorized':False,'host_memory_write_authorized':False}
++        self.envelope=self.save('fresh-envelope.json',envelope)
++        source={p.relative_to(self.root).as_posix():sha(p.read_bytes()) for p in scripts.iterdir() if p.is_file()}
++        live={}
++        for path in self.sdk.iterdir():
++            if path.is_file():
++                relative=path.relative_to(self.root).as_posix();source[relative]=sha(path.read_bytes())
++                lrel='agents/paishu-ceo-agent/scripts/'+path.name;lpath=self.live/lrel;shutil.copyfile(path,lpath)
++                live[lrel]={'source_relative':relative,'sha256':source[relative]}
++        self.c={'schema_version':t.REFRESH_CONTEXT_SCHEMA,'project_root':str(self.root),'queue_id':self.q['queue_id'],
++            'queue_path':str(self.qpath),'expected_revision':254,'expected_queue_sha256':sha(self.original),
++            'predecessor':predecessor,'current_pre_hashes':self.current,'source_code_hashes':source,'live_code_hashes':live,
++            'engine_sha256':r.engine_sha256(),'root_profile_context':{'project_root':str(self.root),'queue_id':self.q['queue_id'],
++                'envelope_relative_path':self.envelope['relative_path'],'envelope_sha256':self.envelope['sha256']},
++            'interpreter':sys.executable,'receipt_directory':str(self.receipts.relative_to(self.root))}
++        self.sign()
++    def restore_env(self):
++        if self.oldenv is None:os.environ.pop('CODEX_HOME',None)
++        else:os.environ['CODEX_HOME']=self.oldenv
++    def write(self,path,v):path.write_bytes(packed(v));path.chmod(0o600)
++    def save(self,name,v):
++        p=self.obs/name;self.write(p,v);return {'relative_path':str(p.relative_to(self.root)),'sha256':sha(p.read_bytes())}
++    def sign(self):
++        c=self.c;c.pop('platform_evidence',None);c.pop('authorization',None)
++        argv=[c['interpreter'],'-B',str(self.root/'scripts/build_current_package.py'),'--expected-prestate',str(self.receipts/'current-prestate.json'),
++            '--source-selection',str(self.root/self.policy['relative_path']),'--source-selection-sha256',self.policy['sha256'],'--source-selection-v3']
++        platform={'schema_version':self.t.REFRESH_PLATFORM_SCHEMA,'decision':'granted','scope':'Current-internal-exact-six-refresh',
++            'queue_path':str(self.qpath),'context_sha256':objsha(c),'current_targets':sorted(self.current),'argv':argv,**self.period,
++            'host_memory_write_authorized':False,'public_distribution_authorized':False}
++        c['platform_evidence']=self.save('platform.json',platform)
++        auth={'schema_version':self.t.REFRESH_AUTH_SCHEMA,'decision':'approved','scope':'Current-internal-exact-six-refresh',
++            'context_sha256':objsha(c),**self.period,'current_build_authorized':True,'queue_refresh_authorized':True,
++            'public_distribution_authorized':False,'host_memory_write_authorized':False,'canonical_memory_write_authorized':False,
++            'raw_memory_parity':False,'global_accepted':False}
++        c['authorization']=self.save('auth.json',auth);self.ctx=self.save('refresh-context.json',c)
++    def rebind_auth(self):
++        value=json.loads((self.obs/'auth.json').read_bytes())
++        value['context_sha256']=objsha({k:v for k,v in self.c.items() if k!='authorization'})
++        self.c['authorization']=self.save('auth.json',value)
++        self.ctx=self.save('refresh-context.json',self.c)
++    def rebind_policy(self,value):
++        self.policy=self.save('fresh-policy.json',value)
++        envelope=json.loads((self.obs/'fresh-envelope.json').read_bytes())
++        envelope['policy_sha256']=self.policy['sha256']
++        self.envelope=self.save('fresh-envelope.json',envelope)
++        self.c['root_profile_context']['envelope_sha256']=self.envelope['sha256']
++        self.sign()
++    def session(self):return self.t.CurrentRefreshSession(self.r,self.root/self.ctx['relative_path'],self.ctx['sha256'])
++    def execute(self,operation):
++        with patch.object(self.t,'validate_archive',side_effect=archive_transport):
++            return self.session().execute(operation,self.r.read_json(self.qpath)['revision'],sha(self.qpath.read_bytes()))
++    def cli(self,operation):
++        code="import sys;sys.path[:0]="+repr([str(self.sdk),str(AGENT/'tests')])+";import task_queue as r,postbuild_terminal_partial as t;from test_current_refresh_resume import archive_transport;t.validate_archive=archive_transport;import postbuild_resume_cli as cli;sys.argv="+repr(['cli',operation,'--root-context',str(self.root/self.ctx['relative_path']),'--root-context-sha256',self.ctx['sha256'],'--expected-revision',str(self.r.read_json(self.qpath)['revision']),'--expected-queue-sha256',sha(self.qpath.read_bytes())])+";cli.main()"
++        return subprocess.run([sys.executable,'-I','-S','-B','-c',code],env=os.environ.copy(),capture_output=True,timeout=30)
++
++class Tests(Fixture):
++    def test_actual_CLI_bind_build_selfdeployment_preserves_old_terminal(self):
++        a=self.cli('current-refresh-bind');self.assertEqual(a.returncode,0,a.stderr.decode())
++        b=self.cli('current-refresh-build');self.assertEqual(b.returncode,0,b.stderr.decode())
++        q=self.r.read_json(self.qpath);self.assertEqual(q[self.t.REFRESH]['transitions'][-1]['state'],'SUCCEEDED')
++        for key in ('tasks','counts',self.t.FIELD,self.t.PARENT,self.t.TERMINAL):self.assertEqual(q[key],self.q[key])
++        self.assertEqual((self.root/self.c['predecessor']['queue_archive']['relative_path']).read_bytes(),self.original)
++        receipt=json.loads((self.receipts/'COMMAND.json').read_bytes());self.assertTrue(receipt['independent_acceptance_required'])
++        self.assertNotIn('decision',receipt);self.assertNotEqual(receipt['current_post_hashes'],self.current)
++        self.assertFalse(receipt['raw_memory_parity']);self.assertFalse(receipt['global_accepted'])
++
++    def test_expired_and_missing_Root_and_platform_refuse_without_write(self):
++        for field in ('authorization','platform_evidence'):
++            with self.subTest(field=field):
++                original=copy.deepcopy(self.c);self.c[field]['sha256']='0'*64
++                self.ctx=self.save('refresh-context.json',self.c)
++                with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++                self.assertEqual(self.qpath.read_bytes(),self.original)
++                self.c=original;self.ctx=self.save('refresh-context.json',self.c)
++        for name in ('auth.json','platform.json'):
++            with self.subTest(expired=name):
++                path=self.obs/name;original=path.read_bytes();value=json.loads(original)
++                value.update(issued_at='2020-01-01T00:00:00+00:00',expires_at='2020-01-02T00:00:00+00:00')
++                ref=self.save(name,value);old=copy.deepcopy(self.c)
++                self.c['authorization' if name=='auth.json' else 'platform_evidence']=ref
++                if name=='platform.json':self.rebind_auth()
++                self.ctx=self.save('refresh-context.json',self.c)
++                with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++                self.assertEqual(self.qpath.read_bytes(),self.original)
++                path.write_bytes(original);self.c=old;self.ctx=self.save('refresh-context.json',self.c)
++    def test_wrong_scope_current_and_Source_drift_refuse(self):
++        for name,key in (('auth.json','authorization'),('platform.json','platform_evidence')):
++            value=json.loads((self.obs/name).read_bytes());value['scope']='public-distribution'
++            self.c[key]=self.save(name,value)
++            if key=='platform_evidence':self.rebind_auth()
++            self.ctx=self.save('refresh-context.json',self.c)
++            with self.assertRaisesRegex(ValueError,'refresh_independent_'):self.execute('current-refresh-bind')
++            self.sign()
++        target=Path(next(iter(self.current)));raw=target.read_bytes();target.write_bytes(b'drift')
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        target.write_bytes(raw)
++        target=self.root/'scripts/build_current_package.py';raw=target.read_bytes();target.write_bytes(raw+b'\n# drift')
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        target.write_bytes(raw);self.assertEqual(self.qpath.read_bytes(),self.original)
++    def test_expired_selection_inventory_and_Live_drift_refuse(self):
++        path=self.root/self.policy['relative_path'];raw=path.read_bytes();v=json.loads(raw)
++        v['expires_at']='2020-01-02T00:00:00+00:00';self.rebind_policy(v)
++        with self.assertRaisesRegex(ValueError,'rights_expiry'):self.execute('current-refresh-bind')
++        self.rebind_policy(json.loads(raw))
++        path=self.root/'portable-runtime/.codex/skills/example/SKILL.md';raw=path.read_bytes();path.write_bytes(raw+b'changed')
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        path.write_bytes(raw)
++        path=self.live/'agents/paishu-ceo-agent/scripts/task_queue.py';raw=path.read_bytes();path.write_bytes(raw+b'changed')
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        path.write_bytes(raw);self.assertEqual(self.qpath.read_bytes(),self.original)
++    def test_CAS_lease_parent_drift_and_duplicate_refuse(self):
++        with patch.object(self.t,'validate_archive',side_effect=archive_transport):
++            session=self.session()
++            for revision,digest in ((253,sha(self.original)),(254,'0'*64)):
++                with self.assertRaises(ValueError):session.execute('current-refresh-bind',revision,digest)
++        changed=copy.deepcopy(self.q);changed['tasks'][self.t.TASKS[0]]['lease']={'active':True};self.write(self.qpath,changed)
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        self.qpath.write_bytes(self.original)
++        changed=copy.deepcopy(self.q);changed[self.t.PARENT]={'tampered':True};self.write(self.qpath,changed)
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        self.qpath.write_bytes(self.original);self.execute('current-refresh-bind')
++        after=self.qpath.read_bytes()
++        with self.assertRaises(ValueError):self.execute('current-refresh-bind')
++        self.assertEqual(self.qpath.read_bytes(),after)
++    def test_RUNNING_recovery_and_receipt_collision_refuse(self):
++        self.execute('current-refresh-bind');(self.receipts/'COMMAND.json').write_bytes(b'collision')
++        before=self.qpath.read_bytes()
++        with self.assertRaises(ValueError):self.execute('current-refresh-build')
++        self.assertEqual(self.qpath.read_bytes(),before);(self.receipts/'COMMAND.json').unlink()
++        with patch('subprocess.run',side_effect=OSError('synthetic interrupted transport')):
++            with self.assertRaises(OSError):self.execute('current-refresh-build')
++        q=self.r.read_json(self.qpath);self.assertEqual(q[self.t.REFRESH]['transitions'][-1]['state'],'RUNNING')
++        before=self.qpath.read_bytes()
++        with self.assertRaises(ValueError):self.execute('current-refresh-build')
++        self.assertEqual(self.qpath.read_bytes(),before)
++    def test_FAILED_actual_exit_preserved_no_success_or_replay(self):
++        self.execute('current-refresh-bind')
++        with patch('subprocess.run',return_value=subprocess.CompletedProcess([],9,b'',b'synthetic actual nonzero')):
++            q=self.execute('current-refresh-build')
++        self.assertEqual(q[self.t.REFRESH]['transitions'][-1]['state'],'FAILED')
++        receipt=json.loads((self.receipts/'COMMAND.json').read_bytes());self.assertEqual(receipt['exit_code'],9)
++        self.assertNotIn('accepted',receipt.values());before=self.qpath.read_bytes()
++        with self.assertRaises(ValueError):self.execute('current-refresh-build')
++        self.assertEqual(self.qpath.read_bytes(),before)
++    def test_history_record_tamper_rejected(self):
++        q=self.execute('current-refresh-bind');history=SimpleNamespace(ctl=SimpleNamespace(project=self.root),r=self.r)
++        for edit in ('context','prestate','transition'):
++            v=copy.deepcopy(q)
++            if edit=='context':v[self.t.REFRESH]['context']['sha256']='0'*64
++            elif edit=='prestate':v[self.t.REFRESH]['current_pre_hashes'][next(iter(self.current))]='0'*64
++            else:v[self.t.REFRESH]['transitions'][0]['previous_sha256']='0'*64
++            with self.assertRaises(ValueError):self.t.refresh_record(history,v)
++    def test_real_archive_function_routes_only_readonly_and_rejects_hash_drift(self):
++        binding=self.c['predecessor'];previous=copy.deepcopy(self.previous)
++        previous['authorization_sha256']='historical-expired-only'
++        q=copy.deepcopy(self.q);q[self.t.FIELD]['context_sha256']=objsha(previous)
++        q[self.t.FIELD]['authorization_sha256']=previous['authorization_sha256']
++        previous['current_post_hashes']=self.current
++        # Bind the context after adding the historical package map.
++        q[self.t.FIELD]['context_sha256']=objsha(previous)
++        local={**binding,'previous_context':self.save('archive-context.json',previous),
++            'queue_archive':self.save('archive-queue.json',q)}
++        digest=local['queue_archive']['sha256']
++        local['readonly_receipt']=self.save('actual-readonly-shape.json',{'exit_code':0,
++            'queue_pre_sha256':digest,'queue_post_sha256':digest,
++            'stdout':json.dumps({'mutation_authority':False,'revision':254,'active_attempt':None}),
++            'argv':['inspect','--root-context',str(self.root/local['previous_context']['relative_path']),
++                '--root-context-sha256',local['previous_context']['sha256'],'--expected-revision','254',
++                '--expected-queue-sha256',digest]})
++        history=SimpleNamespace(validate=lambda prior,check_metadata: self.assertFalse(check_metadata),base=lambda prior:prior)
++        acceptance={'schema_version':'paishu/root-postbuild-completed-history-acceptance-v1','decision':'accepted',
++            'queue_id':q['queue_id'],'queue_revision':254,'queue_raw_sha256':digest,
++            'context_raw_sha256':local['previous_context']['sha256'],'epoch_sha256':objsha(q[self.t.FIELD]),
++            'native_base_sha256':self.r.sha256_bytes(self.r.canonical_json(q)),'readonly_receipt':local['readonly_receipt'],
++            'source_code_hashes':previous['source_code_hashes'],'live_code_hashes':previous['live_code_hashes'],
++            'current_post_hashes':self.current,'mutation_authority':False}
++        local['history_acceptance']=self.save('actual-history-acceptance-shape.json',acceptance)
++        with patch.object(self.t,'archived_bridge',return_value=history) as transport:
++            actual=self.t.validate_archive(self.r,self.root,local)
++            self.assertEqual(actual[0],q);transport.assert_called_once()
++        corrupt=copy.deepcopy(local);corrupt['queue_archive']['sha256']='0'*64
++        with self.assertRaises(ValueError):self.t.validate_archive(self.r,self.root,corrupt)
++
++    def test_actual_receipt_argv_stdio_exact_post_and_acceptance_flag_tamper(self):
++        self.execute('current-refresh-bind');q=self.execute('current-refresh-build')
++        history=SimpleNamespace(ctl=SimpleNamespace(project=self.root),r=self.r)
++        original=(self.receipts/'COMMAND.json').read_bytes();receipt=json.loads(original)
++        for field in ('argv','stdout_path','stdout_sha256','current_post_hashes','independent_acceptance_required','raw_memory_parity'):
++            with self.subTest(field=field):
++                value=copy.deepcopy(receipt)
++                if field=='argv':value[field]=['fake-command']
++                elif field=='stdout_path':value[field]=str(self.receipts/'stderr')
++                elif field=='stdout_sha256':value[field]='0'*64
++                elif field=='current_post_hashes':value[field].pop(next(iter(value[field])))
++                elif field=='independent_acceptance_required':value[field]=False
++                else:value[field]=True
++                ref=self.save('refresh-execution/COMMAND.json',value)
++                changed=copy.deepcopy(q);changed[self.t.REFRESH]['transitions'][-1]['receipt']=ref
++                with self.assertRaises(ValueError):self.t.refresh_record(history,changed)
++        (self.receipts/'COMMAND.json').write_bytes(original)
++    def test_continue_requires_actual_success_and_independent_bound_build(self):
++        q=self.execute('current-refresh-bind')
++        bridge=SimpleNamespace(ctl=SimpleNamespace(project=self.root),r=self.r,current_upgrade=None)
++        with self.assertRaisesRegex(ValueError,'refresh_actual_success_before_continue'):
++            self.t.validate_refresh_acceptance(bridge,q)
++        q=self.execute('current-refresh-build');ref=q[self.t.REFRESH]['transitions'][-1]['receipt']
++        receipt=json.loads((self.receipts/'COMMAND.json').read_bytes())
++        with self.assertRaisesRegex(ValueError,'refresh_independent_acceptance_binding'):
++            self.t.validate_refresh_acceptance(bridge,q)
++        accepted={'actual_build_command_sha256':ref['sha256'],'current_post_hashes':receipt['current_post_hashes'],
++            'actual_build_result':{'outcome':'SUCCEEDED'}}
++        bridge.current_upgrade=accepted;self.t.validate_refresh_acceptance(bridge,q)
++        for field in ('actual_build_command_sha256','current_post_hashes','actual_build_result'):
++            v=copy.deepcopy(accepted)
++            if field=='actual_build_command_sha256':v[field]='0'*64
++            elif field=='current_post_hashes':v[field][next(iter(v[field]))]='0'*64
++            else:v[field]['outcome']='FAILED'
++            bridge.current_upgrade=v
++            with self.assertRaisesRegex(ValueError,'refresh_independent_acceptance_binding'):
++                self.t.validate_refresh_acceptance(bridge,q)
++
++    def test_platform_expiry_during_slow_record_check_zero_Queue_write(self):
++        instant=dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
++        platform=json.loads((self.obs/'platform.json').read_bytes())
++        platform['expires_at']=(instant+dt.timedelta(seconds=5)).isoformat()
++        self.c['platform_evidence']=self.save('platform.json',platform);self.rebind_auth()
++        clock=[instant];original=self.t.refresh_record;observed=[]
++        def slow_check(bridge,q):
++            result=original(bridge,q);observed.append(q[self.t.REFRESH]['transitions'][-1]['state'])
++            clock[0]=instant+dt.timedelta(seconds=10)
++            return result
++        with patch.object(self.r,'now',side_effect=lambda:clock[0].isoformat()),patch.object(self.t,'refresh_record',side_effect=slow_check):
++            with self.assertRaisesRegex(ValueError,'refresh_expired'):self.execute('current-refresh-bind')
++        self.assertEqual(observed,['AUTHORIZED']);self.assertEqual(self.qpath.read_bytes(),self.original)
++        self.assertFalse((self.receipts/'COMMAND.json').exists())
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/docs/operations/current-refresh-resume.md
+@@ -0,0 +1,136 @@
++# Current internal refresh before PARTIAL continuation
++
++This operation binds a fresh exact-six Current build to an existing terminal
++Queue. It does not replace the terminal marker, native tasks, approvals, results,
++failed epochs, or the archived predecessor. Build execution and Root acceptance
++remain separate. No Host/Portable memory write or public distribution is granted.
++
++## Frozen inputs
++
++A private `0600` context under an authorized audit `root-observations/` directory
++uses schema `paishu/current-refresh-context-v1` and this exact field set:
++
++```text
++schema_version, project_root, queue_id, queue_path, expected_revision,
++expected_queue_sha256, predecessor, current_pre_hashes, source_code_hashes,
++live_code_hashes, engine_sha256, root_profile_context, interpreter,
++receipt_directory, authorization, platform_evidence
++```
++
++`predecessor` uses the existing four exact `{relative_path, sha256}` references:
++`queue_archive`, `previous_context`, `readonly_receipt`, `history_acceptance`.
++The original Queue raw SHA/revision and complete historical acceptance must
++match. Historical validation uses the existing archive read-only path with
++`check_metadata=False`; expired historical credentials never become write
++authority. Retain the exact original bytes, not a reconstructed replacement.
++
++`current_pre_hashes` is the absolute exact-six map. All existing Source and Live
++pin keys are preserved. Source pins include the new SDK/lifecycle/CLI/bridge,
++current profile, builder, and four profile implementation files. Every Live pin
++binds its corresponding Source relative path and SHA. SDK transitive parts and
++the fixed scope-engine handover are not replaced.
++
++`root_profile_context` keeps exactly `project_root`, `queue_id`,
++`envelope_relative_path`, `envelope_sha256`. Root prepares a fresh internal-only
++selection and envelope, independently rechecks selected inventory/count and the
++immutable cleanroom decision/review, and binds the new hashes. Selection validity
++is a source gate, not Current build permission. The old policy is unchanged.
++
++`receipt_directory` is a precreated, independent directory under the authorized
++audit root-observations area. `interpreter` is the absolute approved executable.
++The platform evidence and Root authority are independently provided by their
++respective trusted caller; the candidate does not sign either.
++
++## Root and platform binding order
++
++1. Assemble context excluding `platform_evidence` and `authorization`.
++2. Platform evidence schema is `paishu/current-refresh-platform-evidence-v1`.
++   Its exact fields are `schema_version`, `decision=granted`,
++   `scope=Current-internal-exact-six-refresh`, `queue_path`,
++   `context_sha256` of that context, sorted `current_targets`, exact `argv`,
++   `issued_at`, `expires_at`, `host_memory_write_authorized=false`,
++   `public_distribution_authorized=false`. Bind its path/rawSHA in context.
++3. Root authority schema is `paishu/root-current-refresh-authority-v1`.
++   Its exact fields are `schema_version`, `decision=approved`, same `scope`,
++   `context_sha256` of context including platform reference but excluding
++   authorization, `issued_at`, `expires_at`,
++   `current_build_authorized=true`, `queue_refresh_authorized=true`,
++   `public_distribution_authorized=false`, `host_memory_write_authorized=false`,
++   `canonical_memory_write_authorized=false`, `raw_memory_parity=false`,
++   `global_accepted=false`. Bind its path/rawSHA in context.
++4. Freeze private context bytes and its independently supplied rawSHA.
++
++Both authority periods use UTC whole-second timestamps. No startup snapshot or
++caller boolean creates Root authorization or platform permission. Evidence
++checks are structural and digest binding; the host supplies trusted evidence.
++
++The exact builder argv bound by platform evidence is:
++
++```text
++<interpreter> -B <project>/scripts/build_current_package.py
++--expected-prestate <receipt-directory>/current-prestate.json
++--source-selection <fresh-policy-absolute-path>
++--source-selection-sha256 <fresh-policy-rawSHA> --source-selection-v3
++```
++
++## Foreground execution
++
++After Root independently applies and mirrors the reviewed Source candidate:
++
++```sh
++python3 -B <canonical-agent>/scripts/postbuild_resume_cli.py current-refresh-bind \
++  --root-context <private-context> --root-context-sha256 <independent-rawSHA> \
++  --expected-revision <R254> --expected-queue-sha256 <exact-original-rawSHA>
++
++python3 -B <canonical-agent>/scripts/postbuild_resume_cli.py current-refresh-build \
++  --root-context <same-private-context> --root-context-sha256 <same-rawSHA> \
++  --expected-revision <bind-returned-revision> \
++  --expected-queue-sha256 <bind-returned-rawSHA>
++```
++
++The first step appends an `AUTHORIZED` Current-refresh child transaction. The
++second requires that exact child and fresh authority, commits `RUNNING`, then
++invokes the existing builder once under the Queue lock. The builder consumes the
++approved top-level exact-six prestate map. Source/Live/selection/profile guards
++remain strict after the build; old Current pre-hashes are not reapplied to the
++legitimately replaced outputs.
++
++`COMMAND.json` and raw stdout/stderr capture factual exit/outcome and actual
++Current post-hashes. Exit zero is not independent `new_current_acceptance`. Root
++must independently accept the new Current build and then use existing
++`continue-partial`, whose new six results remain empty and run for real.
++
++Nonzero command exits remain `FAILED`. Interrupted execution or failed
++postchecks leave `RUNNING` and reject equivalent retry/recovery. There is no
++automatic resume, success relabeling, rollback, parallel Queue, or lease override.
++A repair requires separately bounded authority and actual command evidence.
++
++## Validation limits
++
++Tests use temporary private fixture files and the actual SDK/CLI, source-selection
++implementation, physical six-file builder prestate contract, and a synthetic
++builder transport. Historical native validation is explicitly marked when a
++synthetic boundary is used. Such cases do not prove real R254 history acceptance
++or production self-deployment. The existing archive function is separately
++exercised for digest/receipt/acceptance wiring. No production memory is read.
++
++Filesystem observations and the Queue lock are not a global atomic snapshot or
++a defense against a malicious same-user writer. Drift/unknown checks fail closed.
++This document and candidate do not grant release or platform authority.
++
++
++The unsigned production input draft keeps `root_source` and `current_policy`
++observations outside the runtime context schema. They bind the Root scope-freeze
++and fresh selection/renewal evidence; they grant no authority. Root's prebuild
++metadata pair is an observation requiring a fresh execution-time recheck, not
++Memory acceptance or a lock.
++
++Candidate evidence is partitioned: nine baseline methods passed, two distinct
++receipt/continuation guard methods passed, and the affected bind/build core plus
++the final platform-expiry boundary negative passed after the commit-guard delta.
++The continuation guard tests do not execute a full production `continue-partial`.
++A real R254 archive passed under its recorded opt interpreter with candidate SDK
++bytes, unchanged Queue/global hooks, and no historical-validator or engine
++override. The final two-line commit guard does not change that archive path.
++
++<!-- PAISHU_META updated_at=2026-10-08T16:07:53+00:00 last_verified_at=2026-10-08T16:07:53+00:00 authority_scope=project source_hash=sha256:9d0be6e49ac1860c242e377c67460631bcbf274553210e334decd3924b47b398 freshness_status=candidate_verified_not_applied supersedes=none superseded_by=none -->

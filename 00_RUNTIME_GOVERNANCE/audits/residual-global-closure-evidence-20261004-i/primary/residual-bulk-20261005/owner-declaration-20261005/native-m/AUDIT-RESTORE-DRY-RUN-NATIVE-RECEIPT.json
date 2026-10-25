@@ -1,0 +1,67 @@
+{
+  "task_id": "AUDIT-RESTORE-DRY-RUN",
+  "queue_pre_sha256": "f7ce77a5fafb5b119f2c2f0bcb73c3e3348adf752f3fb612fbdeb60f6d739040",
+  "queue_post_sha256": "ca7af7a52b5f57315b1395749c98cba5a6460f70ad4ea34582ea2ceb50f679ff",
+  "revision": 50,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "restore-dry-run",
+      "exit_code": 0,
+      "stdout_bytes": 1534,
+      "stderr_bytes": 0,
+      "stdout_sha256": "6b31b23d000235c97ca6da627630c9ac1fa9fb081ec3b7857b6a6aed43aa1fac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "bash",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh",
+        "--dry-run"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "restore-dry-run",
+      "id": "AUDIT-RESTORE-DRY-RUN",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Dry-run the current-machine restore contract"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-RESTORE-DRY-RUN",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

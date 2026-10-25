@@ -1,0 +1,134 @@
+{
+  "schema_version": "paishu/status-agent-integrity-detail/v1",
+  "authority_scope": "project",
+  "mutation_authority": false,
+  "started_at": "2026-09-30T05:32:35.899398+00:00",
+  "finished_at": "2026-09-30T05:35:19.204552+00:00",
+  "elapsed_seconds": 163.305,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/validate_paishu_ceo_agent.py"
+  ],
+  "exit_code": 1,
+  "validator_sha256": "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900",
+  "stdout_sha256": "f39a85946020b657bbe3f6b7b75a85c1deccb5b968a757ba077ab09607c033f3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_stdout_retained": false,
+  "raw_stderr_retained": false,
+  "payload_summary": {
+    "ok": false,
+    "scope": "project-release",
+    "developer_regressions_run": true,
+    "runtime_public_test_count": 0,
+    "package_runtime_evidence": null,
+    "agent": "paishu-ceo-agent",
+    "carrier": "codex-custom-agent",
+    "canonical_config": "portable-runtime/.codex/agents/paishu-ceo-agent.toml",
+    "live_config": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent.toml",
+    "live_parity": true,
+    "live_resource_parity": true,
+    "validation_scope": "portable+live",
+    "legacy_skill_absent": true,
+    "legacy_skill_policy": "forbidden",
+    "g_domain_count": 15,
+    "queue_task_count": 104,
+    "queue_domain_owner_count": 15,
+    "queue_catalog_validator": "canonical-task_queue.py/validate-catalog",
+    "queue_catalog_sha256": "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+    "internal_capability_registry_sha256": "sha256:080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3",
+    "internal_capability_count": 5,
+    "unit_test_count": 921,
+    "eval_case_count": 35,
+    "positive_eval_count": 19,
+    "negative_eval_count": 16,
+    "unnamed_positive_eval_count": 5,
+    "near_miss_negative_eval_count": 8,
+    "executed_eval_count": 35,
+    "executed_eval_pass_count": 35,
+    "governance_master_eval_case_count": 8,
+    "governance_master_eval_pass_count": 8
+  },
+  "errors": [
+    "unit tests failed: mory member profile drift\n\n======================================================================\nERROR: test_v3_same_note_change_on_both_sides_still_requires_new_evidence (_task_queue_special_cases.CurrentProfileMemoryV3Tests.test_v3_same_note_change_on_both_sides_still_requires_new_evidence)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/_task_queue_special_cases.py\", line 554, in setUp\n    \"profile_binding\": QUEUE.current_memory_profile_binding(self.project)}\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py\", line 727, in current_memory_profile_binding\n    raise QueueError(\"v3 Current memory member profile drift\")\ntask_queue.QueueError: v3 Current memory member profile drift\n\n======================================================================\nERROR: test_v3_symlink_and_parent_symlink_rejected (_task_queue_special_cases.CurrentProfileMemoryV3Tests.test_v3_symlink_and_parent_symlink_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/_task_queue_special_cases.py\", line 554, in setUp\n    \"profile_binding\": QUEUE.current_memory_profile_binding(self.project)}\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py\", "
+  ],
+  "failed_test_details": [
+    "ERROR: test_v3_same_note_change_on_both_sides_still_requires_new_evidence (_task_queue_special_cases.CurrentProfileMemoryV3Tests.test_v3_same_note_change_on_both_sides_still_requires_new_evidence)",
+    "Traceback (most recent call last):",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/_task_queue_special_cases.py\", line 554, in setUp",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py\", line 727, in current_memory_profile_binding",
+    "ERROR: test_v3_symlink_and_parent_symlink_rejected (_task_queue_special_cases.CurrentProfileMemoryV3Tests.test_v3_symlink_and_parent_symlink_rejected)",
+    "Traceback (most recent call last):",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/_task_queue_special_cases.py\", line 554, in setUp",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py\", line 727, in current_memory_profile_binding",
+    "ERROR: test_exact_v10_policy_is_live_and_selected_source_matches (test_v7_internal_current_selection.TestV7InternalCurrentSelection.test_exact_v10_policy_is_live_and_selected_source_matches)",
+    "Traceback (most recent call last):",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_v7_internal_current_selection.py\", line 136, in test_exact_v10_policy_is_live_and_selected_source_matches",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_16.py\", line 496, in v7_selected_policy",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py\", line 110, in __init__",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py\", line 25, in need",
+    "FAIL: test_live_context_requires_explicit_root (test_progressive_routing.Tests.test_live_context_requires_explicit_root)",
+    "Traceback (most recent call last):",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py\", line 20, in test_live_context_requires_explicit_root",
+    "AssertionError: False is not true",
+    "FAIL: test_portable_default_resolution (test_progressive_routing.Tests.test_portable_default_resolution)",
+    "Traceback (most recent call last):",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py\", line 13, in test_portable_default_resolution",
+    "AssertionError: False is not true",
+    "FAIL: test_registry (test_progressive_routing.Tests.test_registry)",
+    "Traceback (most recent call last):",
+    "  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py\", line 11, in test_registry",
+    "AssertionError: False is not true : ['source hash mismatch: policy.ceo-scope-v1', 'source hash mismatch: policy.cleaner-scope-v1', 'source hash mismatch: policy.governance-master-scope-v1', 'source hash mismatch: policy.content-design-scope-v1', 'source hash mismatch: policy.executive-owner-dispatch-v1', 'source hash mismatch: skill.selector', 'source hash mismatch: owner.executive.primary']",
+    "Ran 921 tests in 160.807s",
+    "FAILED (failures=3, errors=14, skipped=3)"
+  ],
+  "source_changed": false,
+  "next_action": "Primary reviews exact failure causes and target scope before any repair.",
+  "failure_summary": {
+    "observed_test_totals": {
+      "ran": 921,
+      "failures": 3,
+      "errors": 14,
+      "skipped": 3
+    },
+    "retained_failure_tail_limitation": "Validator returns only final 6000 characters of test output; not every one of the 14 ERROR names is visible. No complete-name claim is made.",
+    "clusters": [
+      {
+        "cause": "v3 fixture copies current runtime and source manifests but rendered note does not match stale source-manifest row.",
+        "evidence": "CurrentProfileMemoryV3Tests.setUp at _task_queue_special_cases.py:554 calls part_15.py:727",
+        "targets": [
+          "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json",
+          "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"
+        ],
+        "repair_boundary": "Regenerate package-derived source-manifest binding, preserving v3 contract implementation and tests."
+      },
+      {
+        "cause": "Historical v10 internal policy test binds exact 354 count to live current source. Current canonical count is 338, so source selector correctly rejects stale policy.",
+        "targets": [
+          "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_v7_internal_current_selection.py:136",
+          "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_16.py:477",
+          "00_RUNTIME_GOVERNANCE/evolution/five-skill-retirement-20260925/CURRENT-INTERNAL-SOURCE-SELECTION-CANDIDATE.json"
+        ],
+        "repair_boundary": "Review historical fixture isolation and current-policy successor binding; do not change old exact policy or weaken rights_counts."
+      },
+      {
+        "cause": "Progressive routing tests reject seven stale source hashes in internal capability registry.",
+        "identifiers": [
+          "policy.ceo-scope-v1",
+          "policy.cleaner-scope-v1",
+          "policy.governance-master-scope-v1",
+          "policy.content-design-scope-v1",
+          "policy.executive-owner-dispatch-v1",
+          "skill.selector",
+          "owner.executive.primary"
+        ],
+        "targets": [
+          "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+          "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py"
+        ],
+        "repair_boundary": "Fresh exact registry source bindings after canonical contract review; no mismatch exemption.",
+        "diagnostic_correction": "Direct seven source bindings are in progressive-routing-registry.json, not internal-capability registry."
+      }
+    ]
+  }
+}

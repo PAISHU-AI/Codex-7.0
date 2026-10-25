@@ -1,0 +1,42 @@
+{
+  "schema": "paishu-skill-distillation-pack-v1",
+  "generated_at": "2026-08-26T10:15:00+08:00",
+  "source": {
+    "id": "two-lens-workshop-review-fixture",
+    "path": "../fixture/mini-source.md",
+    "sha256": "29cc016eb6266370f836e8e28cde020d235245e3748cdd1da99bd47352d7197b",
+    "kind": "document-set",
+    "locator_scheme": "section IDs S1-S8",
+    "rights": "Original review fixture, CC0-1.0"
+  },
+  "workflow_source": "skill-distillation-pro RIA-TV++ staging candidate",
+  "adaptation_version": "independent-forward-review-v1",
+  "skills": [
+    {
+      "name": "probe-before-scale",
+      "path": "skills/probe-before-scale",
+      "tree_sha256": "ec49f80d916fc7f9a4b9bbcbc70c17620b1c45d1b362a3284ab72627c6dd45a6",
+      "validation_state": "behavior-fixture-pass",
+      "installation_state": "candidate_only"
+    },
+    {
+      "name": "rollback-trigger-ledger",
+      "path": "skills/rollback-trigger-ledger",
+      "tree_sha256": "787dedce2aa94fa833e9134540594be75e6b3b955a3abee35bcf217bfe3880d7",
+      "validation_state": "behavior-fixture-pass-with-source-size-caveat",
+      "installation_state": "candidate_only"
+    }
+  ],
+  "relationships": [
+    {"from":"probe-before-scale","type":"composes-with","to":"rollback-trigger-ledger"},
+    {"from":"probe-before-scale","type":"contrasts-with","to":"rollback-trigger-ledger"}
+  ],
+  "overlap_decisions": [
+    {"candidate":"P-001","decision":"merge","target":"probe-before-scale"},
+    {"candidate":"P-002","decision":"reject","reason":"generic and non-distinctive"}
+  ],
+  "test_summary": {"total":16,"passed":16,"failed":0,"negative_and_decoy_failures":0,"blind_model_review":false},
+  "explicit_exclusions": ["installation","symlink","Portable promotion","Live mirror","Current rebuild","protected external text"],
+  "residual_risks": ["synthetic small source","no separate blind model reviewer","no long-source scale test","no system quick_validate in this review"],
+  "mutation_authority": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "paishu/root-rls-document-review-acceptance-v1",
+  "at": "2026-10-03T09:37:42.641767+00:00",
+  "packet": {
+    "path": "00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/technical-review/CTO-RLS-RETURN.json",
+    "sha256": "91e71ee819b6336a055b71ecbfcb130950e4b923b805b2dbb34bedd89a3bc680"
+  },
+  "artifact_hashes_checked": 6,
+  "scope": "documentation review only; owner permission and non-exposed/row-dependent optimization teaching corrections",
+  "accepted": true,
+  "candidate_review_accepted_for_separate_frozen_promotion": true,
+  "source_pre_sha256": "ee62c6e34468df8673d625291c1fcd7fb87041f122325eba224fc492cfe01bb3",
+  "candidate_sha256": "cc485f67e71f6211ef4d85565672b09584a3b5d0d426522544bd2ffd947f4329",
+  "outside_helper_section_preserved": true,
+  "Root_official_checks": [
+    "https://www.postgresql.org/docs/current/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY",
+    "https://supabase.com/docs/guides/troubleshooting/do-i-need-to-expose-security-definer-functions-in-row-level-security-policies-iI0uOw",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select"
+  ],
+  "conditional_inference": "Revoke authenticated without effective inherited/granted EXECUTE can cause policy permission errors; no actual database ACL or deployment observed",
+  "database_validation": "not_run",
+  "source_apply_authority": false,
+  "requires_frozen_source_and_updated_attribution_candidate": true,
+  "no_global_workflow_or_backend_attestation": true
+}

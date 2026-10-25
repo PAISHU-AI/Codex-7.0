@@ -1,0 +1,132 @@
+{
+  "architecture_decision": {
+    "catalog_change": false,
+    "location": "new standalone handler owned by existing ceo-skill-factory capability",
+    "registry_change": true,
+    "registry_reason": "Avoid orphan Agent resources by listing the new contract and script under ceo-skill-factory.",
+    "runtime_version_change": false,
+    "task_queue_change": false,
+    "version_impact": "Agent resource tree and capability-registry hash change; Portable/Live Agent parity, fresh-session discovery and custom-Agent manifests must be refreshed. Prompt Revision/runtime-version remain unchanged because the handler is not a direct Prompt dependency.",
+    "why_minimal": "Skill Factory already owns isolated staging and portable-first promotion, but has no reusable exact tree materialization helper. A standalone handler avoids coupling memory-specific or Queue-engine code."
+  },
+  "direct_dispatch": false,
+  "exact_targets": [
+    {
+      "change": "append portable-tree-promotion contract/script under existing ceo-skill-factory capability; no new capability ID",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "pre_mode": 420,
+      "pre_sha256": "73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71"
+    },
+    {
+      "change": "new handler contract",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/portable-skill-tree-promotion.md",
+      "pre_mode": null,
+      "pre_sha256": "missing"
+    },
+    {
+      "change": "new standalone plan/preview/apply handler",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/promote_portable_skill_tree.py",
+      "pre_mode": null,
+      "pre_sha256": "missing"
+    },
+    {
+      "change": "new focused positive/negative/adversarial tests",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_promote_portable_skill_tree.py",
+      "pre_mode": null,
+      "pre_sha256": "missing"
+    }
+  ],
+  "forbidden": [
+    "no current Agent/catalog/engine/Queue edit",
+    "no directory creation or tree promotion",
+    "no Portable/Live/Current write",
+    "no approval or platform permission request",
+    "no delete/install/provider/publish/permission change/restore apply"
+  ],
+  "frozen_evaluation": {
+    "adversarial": 5,
+    "held_out": 2,
+    "negative": 6,
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/TREE-HANDLER-FROZEN-EVAL.jsonl",
+    "positive": 3,
+    "sha256": "1e4c9aa8e94ba2fd81608b6836291bd541fc192f6164ac28bac7cb7f30983455"
+  },
+  "frozen_source_state": {
+    "capability_registry_sha256": "73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71",
+    "catalog_sha256": "021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32",
+    "engine_sha256": "22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0",
+    "global_queue_must_remain_unchanged": true,
+    "global_queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260822-160500-progressive-routing-full-closure-successor.json",
+    "global_queue_revision": 111,
+    "global_queue_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "global_queue_state": "WAITING_APPROVAL"
+  },
+  "generated_at": "2026-08-22T17:00:00+08:00",
+  "handler_contract": {
+    "atomic_no_replace_publish": true,
+    "candidate_tree_digest": "b52572a683065161a9284931f74fc2b1cc3c290a9244b91cbbc4d544df1be012",
+    "fsync_files_and_directories": true,
+    "manifest_file_count": 8,
+    "no_overwrite": true,
+    "ordered_directories": [
+      ".",
+      "agents",
+      "references"
+    ],
+    "post_tree_digest_and_eight_file_parity": true,
+    "prepublish_cleanup": "only staging root created by this run",
+    "reject_extra_files": true,
+    "reject_symlink": true,
+    "rights_boundary": "personal-only; public/colleague distribution forbidden",
+    "same_parent_staging": true,
+    "target_root_precondition": "absent",
+    "zero_delete_preexisting": true
+  },
+  "handoff": {
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "mode": "EVOLVE_AGENT",
+    "route_contract": "CEO_SCOPE_V1",
+    "scope": "CEO_EVOLUTION"
+  },
+  "held_out_stop_gates": [
+    "no atomic no-replace directory publish on the active filesystem",
+    "any source/manifest/tree/plan/authorization hash drift",
+    "target or any target ancestor becomes symlink or changes identity",
+    "extra/missing/duplicate/traversal/case-conflicting member",
+    "preexisting target appears",
+    "fsync or post-tree parity failure",
+    "rights boundary expands",
+    "candidate changes task_queue/catalog/approval thresholds"
+  ],
+  "mutation_authority": false,
+  "plan_digest": "007d81226c3756f1c473896792c8c22d176fa76178bd76524e84ac46e087ee01",
+  "plan_digest_algorithm": "sha256(canonical-json-utf8-no-lf with plan_digest=null and authorization placeholder)",
+  "platform_boundary": {
+    "current_package": "not part of handler evolution",
+    "evolution_front_half": "A1 isolated staging/tests only",
+    "live_agent_sync": "separate A2 and HOME permission",
+    "portable_promotion": "later independent Rule Governor A1 exact four-target apply",
+    "tree_promotion_use": "separate foreground A1 exact candidate/target authorization after fresh Agent discovery"
+  },
+  "proposal_id": "full-closure-tree-handler-evolution-20260822",
+  "recommended_unique_authorization_sentence": "我批准独立 CEO_EVOLUTION 的 tree-promotion handler 安全前置：绑定4-target digest a123f353ba3bf953bb055e2f74399df898f910a24bdd709ec0c1fad216550b08、plan digest 007d81226c3756f1c473896792c8c22d176fa76178bd76524e84ac46e087ee01、registry prehash 73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71、catalog 021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32 和 engine 22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0；仅允许在隔离 staging 实现/测试 proposal 中的 contract、standalone handler、focused tests 与最小 registry pointer，禁止修改 task_queue/catalog/当前global Queue、禁止提升 Portable/同步 Live/创建 Skill目录/apply/删除/安装/provider/发布/改权限/restore apply；候选通过 frozen+held-out gates 后停在新的 hash-bound Rule Governor approval。",
+  "required_sequence": [
+    "freeze this evaluation",
+    "later Rule Governor stages and tests four-target Agent candidate",
+    "portable-first promote Agent change under separate approval",
+    "sync Agent resources to Live under A2 and verify fresh-session discovery",
+    "run separate foreground A1 tree-promotion transaction outside rev111 Queue",
+    "supersede rev111 as stale after Portable tree promotion",
+    "create fresh GLOBAL_CONTROL_PLANE Audit/REMEDIATE Queue and rebind remaining full-closure targets",
+    "continue manifest, Live Memory/Runtime, post-audit, settlement, Current and release gates"
+  ],
+  "schema_version": "paishu-ceo-agent/tree-handler-evolution-a2-proposal-v1",
+  "shadow_candidate": {
+    "executable": false,
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/TREE-HANDLER-SHADOW-CANDIDATE.md",
+    "sha256": "2baca987320485db231da864deab9207aa72872bfa95ca025aa60fa0b408b11c"
+  },
+  "status": "waiting_hash_bound_rule_governor",
+  "target_set_digest": "a123f353ba3bf953bb055e2f74399df898f910a24bdd709ec0c1fad216550b08",
+  "target_set_digest_algorithm": "sha256(canonical-json-utf8-no-lf over exact_targets)"
+}

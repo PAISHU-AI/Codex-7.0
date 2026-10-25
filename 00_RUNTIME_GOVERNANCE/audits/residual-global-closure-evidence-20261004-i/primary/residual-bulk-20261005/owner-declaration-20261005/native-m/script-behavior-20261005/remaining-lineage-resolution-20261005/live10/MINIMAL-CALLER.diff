@@ -1,0 +1,90 @@
+--- accepted nav7
++++ lineage10
+@@ -17,8 +17,8 @@
+ SOURCE = PROJECT / 'portable-runtime/.codex'
+ LIVE = Path('/Users/hinchamtsang/.codex')
+ EVIDENCE = PROJECT / '00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i'
+-PLAN = EVIDENCE / 'primary/residual-bulk-20261005/owner-declaration-20261005/navigation-repair/snapshot-live/LIVE7-EXACT-MIRROR-PLAN.json'
+-PLAN_SHA256 = 'd94b87a6b2e9ba01d5d736259a2975bbcee2d78173f73e8461abbf7c4a0d8553'
++PLAN = EVIDENCE / 'primary/residual-bulk-20261005/owner-declaration-20261005/native-m/script-behavior-20261005/remaining-lineage-resolution-20261005/live10/LIVE10-EXACT-MIRROR-PLAN.json'
++PLAN_SHA256 = 'd1e90a07bba9d6efef7010ffddb5f64cf511a8a84ef277c0ca2c83f08c25a8ca'
+ O_DIRECTORY = os.O_DIRECTORY
+ AUTH_FIELDS = {
+     'schema', 'operation', 'approved', 'action_class', 'plan_sha256',
+@@ -143,13 +143,13 @@
+ 
+ def preflight(plan):
+     rows = plan['rows']
+-    need(plan['schema'] == 'paishu/live-owner-nav7-exact-byte-mirror-plan-v1'
+-         and plan['operation'] == 'live-owner-nav7-exact-byte-mirror'
++    need(plan['schema'] == 'paishu/live-lineage10-exact-byte-mirror-plan-v1'
++         and plan['operation'] == 'live-lineage10-exact-byte-mirror'
+          and plan['action_class'] == 'A2'
+          and plan['project_root'] == str(PROJECT)
+          and plan['source_root'] == str(SOURCE)
+          and plan['live_root'] == str(LIVE), 'plan scope drift')
+-    need(len(rows) == 7 and len({r['target_path'] for r in rows}) == 7, 'exact7 target shape')
++    need(len(rows) == 10 and len({r['target_path'] for r in rows}) == 10, 'exact10 target shape')
+     directories = {Path(item['path']) for item in plan['directory_scaffolding']}
+     need(len(directories) == 0, 'exact0 directories required')
+     for item in plan['directory_scaffolding']:
+@@ -161,6 +161,12 @@
+         need(str(path.parent) == item['parent_path']
+              and stat.S_IMODE(parent.st_mode) == item['parent_mode']
+              and (parent.st_dev, parent.st_ino) == (item['parent_dev'], item['parent_ino']), 'directory parent drift')
++    for item in plan['Live_parent_prestate']:
++        parent = Path(item['path'])
++        lexical(parent, LIVE)
++        guard(parent)
++        value = parent.lstat()
++        need(stat.S_ISDIR(value.st_mode) and (value.st_dev, value.st_ino, stat.S_IMODE(value.st_mode)) == (item['dev'], item['ino'], item['mode']), 'frozen Live parent drift')
+     payloads = {}
+     for row in rows:
+         source, target = Path(row['source_path']), Path(row['target_path'])
+@@ -197,8 +203,8 @@
+     need(state['mode'] == 0o600 and sha(raw) == args.authorization_sha256, 'authorization hash/mode drift')
+     auth = strict_json(raw)
+     need(isinstance(auth, dict) and set(auth) == AUTH_FIELDS, 'authorization fields mismatch')
+-    need(auth['schema'] == 'paishu/root-live-owner-nav7-exact-mirror-authorization-v1'
+-         and auth['operation'] == 'live-owner-nav7-exact-byte-mirror'
++    need(auth['schema'] == 'paishu/root-live-lineage10-exact-mirror-authorization-v1'
++         and auth['operation'] == 'live-lineage10-exact-byte-mirror'
+          and auth['approved'] is True and auth['action_class'] == 'A2'
+          and auth['expires_on_drift'] is True, 'Root A2 decision absent')
+     need(auth['plan_sha256'] == PLAN_SHA256
+@@ -219,7 +225,7 @@
+     target = Path(row['target_path'])
+     guard(target)
+     fd = parent_fd(target)
+-    name = '.' + target.name + '.live-owner-nav7-' + str(os.getpid()) + '-' + secrets.token_hex(12)
++    name = '.' + target.name + '.live-lineage10-' + str(os.getpid()) + '-' + secrets.token_hex(12)
+     temporary = False
+     try:
+         need(current_state(target) == row['live_prestate'], 'immediate Live prestate drift')
+@@ -286,7 +292,7 @@
+                  and auth['queue_binding'] == projection, 'Root final stable Queue projection drift')
+         payloads = preflight(plan)
+         if not args.apply:
+-            print(json.dumps({'schema': 'paishu/live-owner-nav7-dry-run-v1', 'ok': True,
++            print(json.dumps({'schema': 'paishu/live-lineage10-dry-run-v1', 'ok': True,
+                               'planned_targets': [row['target_path'] for row in plan['rows']],
+                               'planned_directories': plan['directory_scaffolding'],
+                               'mutation_performed': False, 'approval_required': 'Root exact A2 and separate platform permission'}, sort_keys=True))
+@@ -322,7 +328,7 @@
+         validate_dependencies(plan)
+         queue_after, after_projection = queue_projection(queue_path)
+         need(queue_before == queue_after and after_projection == projection, 'Queue changed during caller; independent review required')
+-        print(json.dumps({'schema': 'paishu/live-owner-nav7-exact-mirror-receipt-v1', 'ok': True,
++        print(json.dumps({'schema': 'paishu/live-lineage10-exact-mirror-receipt-v1', 'ok': True,
+                           'plan_sha256': PLAN_SHA256, 'authorization_sha256': args.authorization_sha256,
+                           'written_targets': written, 'created_directories': created,
+                           'post_hashes': {row['target_path']: row['post_sha256'] for row in plan['rows']},
+@@ -331,7 +337,7 @@
+                           'native_adoption_and_fresh_Host_acceptance': 'not_performed'}, sort_keys=True))
+         return 0
+     except Exception as exc:
+-        print(json.dumps({'schema': 'paishu/live-owner-nav7-partial-failure-v1', 'ok': False,
++        print(json.dumps({'schema': 'paishu/live-lineage10-partial-failure-v1', 'ok': False,
+                           'error_class': type(exc).__name__, 'error': str(exc),
+                           'published_targets': written, 'created_directories': created,
+                           'atomic_batch': False, 'rollback_performed': False,

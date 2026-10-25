@@ -1,0 +1,204 @@
+{
+  "schema": "paishu/g08-technical-bounded-verification/v1",
+  "created_at": "2026-10-08T05:35:02.340568+05:30",
+  "scope": "technical G08 resumed; no administrative retirement accepted as technical verification",
+  "original_finding": {
+    "id": "G08-DURABLE-MEMORY-PARITY",
+    "domain": "G08",
+    "severity": "medium",
+    "status": "open",
+    "scope": "global-runtime",
+    "evidence": [
+      "EV-G08-08"
+    ],
+    "risk": "Durable-memory differences require privacy-scanned Portable promotion and mirror.",
+    "root_cause": "Current queue-bound audit evidence reports unresolved drift.",
+    "recommended_fix": "Bind reviewed memory paths, promote only approved Live-only candidates, then mirror Portable to Live.",
+    "action_class": "approval_required",
+    "owner": "ceo-runtime-asset-governance",
+    "verification": "Privacy scan, candidate provenance, and exact Portable/Live memory parity pass."
+  },
+  "evidence_refs": [
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/ORIGINAL-FINDING-RESIDUAL-SETTLEMENT.json",
+      "sha256": "6a8703d8a90ee729bf2337a582a87e7de125b22cfad77707a21e1abec8be402c"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/MEMORY-VALUE-TRIAGE-20261008.json",
+      "sha256": "b56a4e7650847b4651663d089ae2684b80640db6e4b77830604d9097aa10b6c2"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/MEMORY-AUTHORITY-COVERAGE-20261008.json",
+      "sha256": "cc3f2931d271166353af4783ff37ff5b16fe0e3ce8554d004226ef42edc14d02"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/AGGREGATE-MEMORY-REFERENCE-REVIEW-20261008.json",
+      "sha256": "e391a2a48cb71c72b06f4e14a0c47fffaf9b5eeca19698bebfa32a94b80b4676"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/HOST-MEMORY-SUPPORT-REQUEST.md",
+      "sha256": "1cc5b7aef44a7913556addbf4f3e987133f730462d0ff4c3b20e5fe2a8a23506"
+    },
+    {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/cio/CAPABILITY-BOUNDARY-METADATA.json",
+      "sha256": "c4ba581a7a50b941cfb83b09dcb7e6a7898596968985517f849066f2631b1abf"
+    }
+  ],
+  "conditions": {
+    "privacy_scan": {
+      "verdict": "partial",
+      "actual_checker": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/live_to_portable_memory_promotion.py",
+      "checker_sha256": "61480bc069aa9ddf4d8870f56999c79367f28ee48c6053f62bcb757a173dc596",
+      "function": "privacy_check",
+      "actual_selected_files": 8,
+      "passed_files": 8,
+      "results": [
+        {
+          "relative_path": "extensions/ad_hoc/notes/20260910T205139-paishu-personal-ip-logo-standard.md",
+          "side": "host",
+          "content_class_label": "redacted-user-preference",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "20ccbcb0171496cede08be51974e8e168be4c95f146e66180348493991720c7b",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "20ccbcb0171496cede08be51974e8e168be4c95f146e66180348493991720c7b",
+          "size": 1667
+        },
+        {
+          "relative_path": "extensions/ad_hoc/notes/20260925-162922-skill-package-standing-authorization.md",
+          "side": "host",
+          "content_class_label": "redacted-user-preference",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "fa02f47a2e53bc72d18bfd4f4ea8b46bcd88a6e802519bdfe5430c30e75798a8",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "fa02f47a2e53bc72d18bfd4f4ea8b46bcd88a6e802519bdfe5430c30e75798a8",
+          "size": 1307
+        },
+        {
+          "relative_path": "skills/html-editable-delivery/SKILL.md",
+          "side": "portable",
+          "content_class_label": "durable-runtime-governance",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "39278abcfe5b306f17ff1aaa8dba655dcd24adac78974896affd2d5b8ef63ba8",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "39278abcfe5b306f17ff1aaa8dba655dcd24adac78974896affd2d5b8ef63ba8",
+          "size": 4107
+        },
+        {
+          "relative_path": "skills/html-editable-delivery/SKILL.md",
+          "side": "host",
+          "content_class_label": "durable-runtime-governance",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "4e8b62d754af17f5a2d469742a6ea3b0ad4bc887edaaf645cc21c28296d8c9a4",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "4e8b62d754af17f5a2d469742a6ea3b0ad4bc887edaaf645cc21c28296d8c9a4",
+          "size": 4299
+        },
+        {
+          "relative_path": "skills/office-creative-paishu-execution-layer/SKILL.md",
+          "side": "portable",
+          "content_class_label": "durable-runtime-governance",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "5e5c8eb56b5038835ab24f35f5bc086956db118966568ced397d21032d984a00",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "5e5c8eb56b5038835ab24f35f5bc086956db118966568ced397d21032d984a00",
+          "size": 7086
+        },
+        {
+          "relative_path": "skills/office-creative-paishu-execution-layer/SKILL.md",
+          "side": "host",
+          "content_class_label": "durable-runtime-governance",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "7d7795c6064b415504a9e072e4544abad45376698d3a8dc318baef91cd7d5b78",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "7d7795c6064b415504a9e072e4544abad45376698d3a8dc318baef91cd7d5b78",
+          "size": 7079
+        },
+        {
+          "relative_path": "skills/paishu-content-file-design/SKILL.md",
+          "side": "portable",
+          "content_class_label": "durable-runtime-governance",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "698d7615ebbe1b084f14006f8753a263a9a8273ba7e2f9b808eef1bd7d9c8668",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "698d7615ebbe1b084f14006f8753a263a9a8273ba7e2f9b808eef1bd7d9c8668",
+          "size": 13478
+        },
+        {
+          "relative_path": "skills/paishu-content-file-design/SKILL.md",
+          "side": "host",
+          "content_class_label": "durable-runtime-governance",
+          "class_label_is_not_provenance_approval": true,
+          "expected_sha256": "0929f25fb6cd440f8076e4a527d7d36423dd673a461f7cb3a05d9ee21435f6fa",
+          "status": "passed_existing_secret_pattern_check",
+          "actual_sha256": "0929f25fb6cd440f8076e4a527d7d36423dd673a461f7cb3a05d9ee21435f6fa",
+          "size": 13872
+        }
+      ],
+      "limited_scope": "3 memory-skill files on each side plus 2 Host ad-hoc notes; four high-confidence secret patterns, UTF8, path/class/size checks only",
+      "not_proven": [
+        "whole-memory privacy",
+        "PII absence",
+        "redaction completeness",
+        "content class ownership or promotion authority"
+      ],
+      "local_next_action": "Freeze exact further durable candidates and their class/provenance; invoke existing read-only checker on that reviewed subset, preserve hash and rejection metadata. No blanket promotion."
+    },
+    "candidate_provenance": {
+      "verdict": "partial",
+      "independent_owner": "paishu-cio-agent",
+      "existing_metadata_verified": {
+        "triage_unique_rows": 332,
+        "same_path_conflict": 19,
+        "host_only": 129,
+        "portable_only": 184,
+        "aggregate_six_hash_refs_match_triage": true,
+        "authority_items": 6,
+        "portable_summary_refs": 142,
+        "host_summary_refs": 49,
+        "missing_refs": 0,
+        "portable_unique_threads": 152,
+        "host_unique_threads": 25,
+        "unique_without_rollout_thread_id": 0
+      },
+      "scope_of_that_verification": "Existing JSON structure and reference metadata only; no fresh whole-tree inventory or authorship/rights proof",
+      "missing": [
+        "Complete per-candidate source/thread/supersession/rights classification",
+        "Semantic review for larger aggregates and remaining unique summaries",
+        "Supported selection and separate authorization for any actual promotion"
+      ],
+      "local_next_action": "Use the existing per-path metadata as frozen intake; review exact subset for durable value, source and no loss. The 100 Host-generated extension files are not auto-approved durable memory."
+    },
+    "exact_portable_live_parity": {
+      "verdict": "not_passed",
+      "raw_parity_passed": false,
+      "historical_not_fresh_counts": {
+        "expanded_different_files": 332,
+        "raw_folded_output_lines_from_earlier_sample": 233
+      },
+      "supported_host_exact_write_or_snapshot_interface_observed": false,
+      "host_observe_only": true,
+      "official_public_source_review_commit": "a5130128697b10022a88e8f5eae6dca77393b4b0",
+      "known_controls": "status/reset/mode are not exact export/restore; installed Host version not established by public source",
+      "new_method_found_this_round": false,
+      "host_to_portable_only_option": {
+        "decision": "cannot_reach_strict_parity_without_loss",
+        "reason": "Additive approved Host-only promotion leaves 184 Portable-only paths absent from Host. Existing promotion requires targets missing and cannot reconcile 19 same-path conflicts by overwrite. Deleting or moving Portable-unique information out of the compared tree would change scope and is rejected.",
+        "root_or_memory_writes": false
+      },
+      "local_next_action": "Prepare only lossless, approved Portable candidates; this can improve Canonical coverage but must not be reported as full parity. Exact full-set parity still requires supported Host snapshot/restore semantics and authority."
+    }
+  },
+  "raw_parity_passed": false,
+  "memory_settlement_accepted": false,
+  "global_technical_accepted": false,
+  "native_queue_changed": false,
+  "source_live_current_changed": false,
+  "memory_writes": 0,
+  "host_database_access": false,
+  "raw_session_reads": 0,
+  "body_or_matched_secret_payload_saved": false,
+  "external_calls": 0,
+  "new_whole_tree_scan": false,
+  "administrative_retirement_used_to_pass": false,
+  "old_seven_search_repeated": false
+}

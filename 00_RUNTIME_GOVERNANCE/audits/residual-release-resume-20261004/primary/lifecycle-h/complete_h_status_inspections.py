@@ -1,0 +1,15 @@
+import sys,json,hashlib,importlib.util
+from pathlib import Path
+P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-release-resume-20261004/primary/lifecycle-h';E=P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py';Q=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261004-release-native-resume-successor-h.json'
+assert hashlib.sha256(E.read_bytes()).hexdigest()=='46e9f6ac920f5ddeddc3b5c933503fa6ea89c168c335d7721d5d5ebafd48a507'
+sys.path[:0]=[str(E.parent),str(P/'scripts')];s=importlib.util.spec_from_file_location('h_actual_inspections',E);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+summaries={
+'STATUS-CAPABILITY-SURFACES':'Current Host collaboration metadata provides 18 registered PAISHU names. Prior F17 bounded duties plus1 boundary and GfreshEyes observations remain historical named samples; no H18 behavior/backend/unnamed/fullworkflow claim. Public schema/readiness booleans do not expose raw Memory byte reconciliation.',
+'STATUS-AUTHORITY-DRIFT-FRESHNESS':'H opening actual Source46/all17 parts and exact6 match G accepted physical checkpoint. H fresh STATUS source command receipts below are new observations; older G failed Release1/1 remains preserved in CANCELLED predecessor. Global raw Memory/privacy/model backend remains unaccepted; no Source or Current mutation.',
+'STATUS-NEXT-TASK':'Continue existing same-ID H to genuine G01-G15 AUDIT. Any G15 freshness finding must follow actual current package evidence, not be fabricated to enable rebuild. Required14 and possible healthy Current acceptance depend on actual supported scope and Root precise approvals.'}
+for name in sys.argv[1:]:
+ q=m.load_queue(Q);r=q['tasks'][name];assert name in summaries and r['status']=='READY' and r['definition']['action_class']=='A1'
+ refs=['H-baseline:eca90b960100ebd8b7dd3c0222508ac1001d2b84b281b94f316f590c6b24748d','Root-G-assets:425c45b5499eb58aa3c89e16c41c82a6c215d478e33336dfbf8bee52ef6cc78e']
+ for dep in r['definition']['depends_on']:
+  a=q['tasks'][dep];refs.append('native:'+dep+':'+((a.get('command_evidence')or{}).get('stdout_sha256')or hashlib.sha256(m.canonical_json(a.get('result'))).hexdigest()))
+ v={'schema_version':m.RESULT_SCHEMA,'task_id':name,'outcome':'MANUAL_CHECK','redacted_summary':summaries[name],'evidence_refs':refs,'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False};f=O/(name+'-RESULT.json');assert not f.exists();f.write_text(json.dumps(v,indent=2)+'\n');m.validate_result(v,name,r,q);q=m.claim_task(Q,name,'h-primary',180,q['revision']);q=m.complete_task(Q,name,f,q['revision']);f=O/(name+'-COMPLETION-RECEIPT.json');assert not f.exists();f.write_text(json.dumps({'revision':q['revision'],'record':q['tasks'][name],'queue_sha256':hashlib.sha256(Q.read_bytes()).hexdigest()},indent=2)+'\n');print(json.dumps({'task':name,'status':q['tasks'][name]['status'],'revision':q['revision'],'stage':q['current_stage']}),flush=True)

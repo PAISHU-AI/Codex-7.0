@@ -1,0 +1,49 @@
+{
+  "schema": "paishu-whiteboard-renderer-review/v1",
+  "reviewed_at": "2026-08-26T00:00:00+08:00",
+  "source_commit": "696a7243c0e6ffb6827676e539c2ca5ebae2bf6b",
+  "source_files": {
+    "scripts/render_stream_whiteboard.py": {"lines": 543, "sha256": "a476483d5fcd149f685e61963573f081e11e6aff0517f916c44929504534079e"},
+    "scripts/stream_render.py": {"lines": 1792, "sha256": "6544d58593642eb9e7056170212dc22ed88b652f5fb7666830b58c8114c5fad0"}
+  },
+  "upstream_behavior": [
+    "reads image and annotation and builds ordered allowed masks",
+    "renders ink and color phases into an MP4v raw file",
+    "transcodes with ffmpeg -y or PyAV",
+    "deletes the raw intermediate after successful H.264 transcode",
+    "creates output parent directories"
+  ],
+  "candidate_controls": [
+    "verify exact source hashes before import",
+    "reject symlinks in source, inputs, receipt, output parent and work parent before resolve",
+    "require explicit --execute and a complete runtime receipt",
+    "match receipt to interpreter, package versions, wheel hashes, ffmpeg hashes and source hashes",
+    "require non-existing output and work directory",
+    "validate annotation and bound duration to 1-120 seconds and long edge to 240-2160 pixels",
+    "replace upstream transcode with ffmpeg -n",
+    "retain raw intermediate and never call unlink",
+    "hash inputs before and after rendering",
+    "copy final output through exclusive-create mode"
+  ],
+  "residual_risks": [
+    "the complex renderer has no process timeout or OS memory quota in the adapter",
+    "a failed exclusive copy may leave a partial newly-created output for manual review",
+    "future inputs still require actual frame inspection",
+    "external runtime receipts become stale if interpreter, packages, ffmpeg or source bytes drift"
+  ],
+  "bounded_timeout_and_termination_note": {
+    "current_behavior": "renderer_adapter runs the reviewed renderer in-process and has no internal timeout or OS resource quota",
+    "required_caller_boundary": "the invoking host must set a task-bounded wall-clock timeout before --execute and terminate the whole adapter process when that bound expires",
+    "termination_evidence_rule": "a terminated run is failed, never complete; retain the work directory and every partial artifact for review, and do not issue a success receipt",
+    "retry_rule": "retry only with a new work directory and new final output path after source, runtime receipt and input hashes are revalidated",
+    "automatic_cleanup": false
+  },
+  "exclusive_copy_interruption_risk": {
+    "mechanism": "final output uses exclusive create mode xb",
+    "risk": "process interruption after exclusive creation can leave a partial new final path",
+    "handling": "treat that path as invalid retained evidence; never resume, overwrite or delete it automatically; use a new final path or a separately authorized exact cleanup workflow",
+    "release_claim_allowed": false
+  },
+  "status": "runtime_validated_representative_render_passed",
+  "mutation_authority": false
+}

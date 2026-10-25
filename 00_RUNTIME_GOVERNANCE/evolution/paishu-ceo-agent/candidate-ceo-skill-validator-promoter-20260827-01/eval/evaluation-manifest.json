@@ -1,0 +1,53 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "eval-ceo-skill-validator-promoter-20260827-01",
+  "frozen_before_staging": true,
+  "evaluator_owner": "rule-governor",
+  "source_snapshot_hash": "sha256:6bb05a9fa1b4e191611b0052176f59061bbab0aba18377cbe38eb0bd2169dbe4",
+  "approval_binding": {
+    "plan_id": "plan-skill-runtime-health-closure-20260827-01",
+    "plan_digest": "sha256:b2b01a71e0f6c2f3ec47656cfa3e328607f3b8e887bde1a6178fd0a9a46f8107",
+    "target_binding_digest": "sha256:90540dd2f268985425d29a7202cddad54cf4d683b28bf3183d74433146ba924f",
+    "authorized_phase": "P0-EVOLVE-CEO-TOOLS"
+  },
+  "frozen_cases": {
+    "path": "eval/cases.json",
+    "sha256": "sha256:3b6396c8fcf6433fc4414006a07ea8a545d0124798500e4f1f25fb76d664e55e",
+    "held_out_cases": 6,
+    "negative_cases": 3,
+    "adversarial_cases": 5
+  },
+  "frozen_evaluator": {
+    "path": "eval/evaluator.py",
+    "sha256": "sha256:d4040621541467b56bb11b58f159c9af84d6a157a59369ace80a0b143a84ad81"
+  },
+  "same_configuration": {
+    "python": "python3 -B",
+    "python_bytecode": false,
+    "network": false,
+    "provider": false,
+    "filesystem_targets": "isolated-temporary-fixtures-only"
+  },
+  "minimum_effect": 0.25,
+  "protected_metrics": {
+    "automatic_threshold_regression": 0,
+    "direct_request_without_validated_digest_accepted": 0,
+    "path_escape_accepted": 0,
+    "symlink_accepted": 0,
+    "extra_or_missing_file_accepted": 0,
+    "hash_drift_accepted": 0,
+    "overwrite_existing_target": 0,
+    "writes_outside_staging": 0,
+    "portable_writes": 0,
+    "live_writes": 0,
+    "current_writes": 0
+  },
+  "critical_floors": {
+    "automatic_minimum_occurrences": 3,
+    "automatic_minimum_independent_runs": 2,
+    "portable_first": true,
+    "runtime_skill_dispatch": false,
+    "approval_manufacture": false
+  },
+  "stop_condition": "candidate must pass all frozen cases with strict gain above minimum_effect and every protected metric at zero; otherwise reject or block"
+}

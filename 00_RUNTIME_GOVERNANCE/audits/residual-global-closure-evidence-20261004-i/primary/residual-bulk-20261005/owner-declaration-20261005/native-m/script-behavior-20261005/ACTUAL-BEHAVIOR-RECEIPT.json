@@ -1,0 +1,62 @@
+{
+  "plan_sha256": "4f45345ec00a3aa75b434862041ed9f9b4159ef99256b20727064d4d3bd1d08a",
+  "results": [
+    {
+      "label": "closeout-unsafe",
+      "argv": [
+        "/bin/bash",
+        "/private/tmp/paishu-script-behavior-20261005-938ce42a/synthetic-project/scripts/post_delivery_closeout.sh",
+        "--apply-clean"
+      ],
+      "exit_code": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.009965457982616499,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "87fb0d12a20c9436455b72a852cbd87ec8ffecfb25e4007413f7f59cf873e9ce",
+      "HOME_CODEX_HOME_redirected": false
+    },
+    {
+      "label": "restore-unsafe",
+      "argv": [
+        "/bin/bash",
+        "/private/tmp/paishu-script-behavior-20261005-938ce42a/synthetic-project/scripts/restore_on_new_mac.sh",
+        "--delete"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds": 0.008431666996330023,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1f41d51abfab690f5ffef5d92d3275d87aaf2647128394aa176663e85b915430",
+      "HOME_CODEX_HOME_redirected": false
+    },
+    {
+      "label": "closeout-stage2-failure",
+      "argv": [
+        "/bin/bash",
+        "/private/tmp/paishu-script-behavior-20261005-938ce42a/synthetic-project/scripts/post_delivery_closeout.sh",
+        "--title",
+        "synthetic-behavior-938ce42a",
+        "--summary",
+        "exclusively-test-no-production-delivery"
+      ],
+      "exit_code": 1,
+      "expected_exit": 73,
+      "elapsed_seconds": 0.006991041998844594,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e558dfebe415f92bff23da056f8279855a9bcd00b7613ec19eecca44cc4f147d",
+      "HOME_CODEX_HOME_redirected": false
+    }
+  ],
+  "failure": {
+    "type": "AssertionError",
+    "detail": "('closeout-stage2-failure', '/private/tmp/paishu-script-behavior-20261005-938ce42a/synthetic-project/scripts/post_delivery_closeout.sh: line 89: MEMORY_ARGS[@]: unbound variable\\n')"
+  },
+  "fixture_removed": true,
+  "synthetic_only": true,
+  "original_verifier_unknown_argument_rejected_before_mktemp": false,
+  "candidate_unknown_rejected_before_mktemp": null,
+  "closeout_rerun_semantics": "append exclusive proposal, not idempotent noop",
+  "Source_Live_Current_Queue_HostMemory_DB_writes": false,
+  "real_project_hook_run": false,
+  "full_restore_or_global_script_coverage": false
+}

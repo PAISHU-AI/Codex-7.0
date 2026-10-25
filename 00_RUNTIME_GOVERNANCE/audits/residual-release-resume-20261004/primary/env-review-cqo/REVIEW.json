@@ -1,0 +1,57 @@
+{
+  "status": "partial",
+  "review_disposition": "consumer_task_id_fix_required_before_affected_VERIFY_calls",
+  "mutation_authority": false,
+  "scope": "H worker environment and exact catalog IDs only; no build caller review",
+  "requested_model": "Astra medium per parent; backend not verified",
+  "read_files_sha256": {
+    "00_RUNTIME_GOVERNANCE/audits/residual-release-resume-20261004/primary/lifecycle-h/run_h_native_commands.py": "01d8593cc8d9db21f9a26d5223b7ba4857c3d666db67e911cb900757023e9a79",
+    "00_RUNTIME_GOVERNANCE/audits/residual-release-resume-20261004/primary/lifecycle-h/H-ENV-SCOPE-AND-CTO-CORRECTION.json": "0a1a3e4ad82d0d1c8b396da27ff6813ddbee8beae7b3991f5c9f65f6e250b334",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "46e9f6ac920f5ddeddc3b5c933503fa6ea89c168c335d7721d5d5ebafd48a507",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_02.py": "460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6",
+    "scripts/final_release_check.sh": "c6832b77fb5dc49a6a68abf1388e5f116e7903203b7817b67451263619b89562",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json": "2d09383454248954a93220c48a7af5ceaf627742e3acbe8ee9bf1c5e0cdfab97"
+  },
+  "blocking": [
+    {
+      "id": "H-ENV-1",
+      "location": "run_h_native_commands.py current_consumers",
+      "finding": "VERIFY-PACKAGE-PARITY and VERIFY-CHECKSUMS do not exist in current canonical catalog. Actual IDs VERIFY-RUNTIME-PARITY and VERIFY-CHECKSUM are absent from selection allowlist. Actual task calls therefore remove all three selection variables; using misspelled IDs raises KeyError before execute.",
+      "repair_owner": "Primary",
+      "minimal_action": "Correct exact names under authorized worker edit, re-freeze hash and compare allowlist with catalog before affected VERIFY tasks. No need to stop unrelated running STATUS based solely on this finding.",
+      "impact_limit": "Exact allowlist mismatch proven. Whether checksum consumer itself semantically needs selection3 not independently traced beyond bounded readset."
+    }
+  ],
+  "verified": [
+    "Worker hash independently equals 01d8593cc8d9db21f9a26d5223b7ba4857c3d666db67e911cb900757023e9a79; Source entry hash equals its worker pin.",
+    "Queue path QP is fixed absolute; PAISHU_CURRENT_PROFILE_QUEUE equality is asserted before execution loop.",
+    "Before each task all three selection keys are removed; only allowlisted tasks receive complete policy/path/hash/scope tuple. STATUS-AGENT-INTEGRITY and STATUS-RUNTIME-PARITY therefore receive none, while STATUS-RESTORE-READINESS and STATUS-PACKAGE-FRESHNESS receive all three.",
+    "VERIFY-RESTORE, VERIFY-PACKAGE-FRESHNESS, VERIFY-RELEASE exist in catalog and are allowlisted.",
+    "part02 builder final-release-check points at fixed project final_release_check.sh with Current package; preflight checks executable/fixed scripts, not this caller allowlist.",
+    "final_release_check.sh removes selection3 for listed regression unittest subprocess; internal Current source review requires Current+Queue+paired policy, and late freshness path requires complete three-key selection.",
+    "Observer calls saved realrun with unchanged args/kwargs and returns same CompletedProcess when log writes succeed. No argv/returncode/outcome rewriting found."
+  ],
+  "conditional": [
+    {
+      "id": "H-ENV-2",
+      "finding": "Observer is only normal-path transparent. Existing stdout/stderr destination assertions or filesystem write errors after real subprocess completion prevent returning CompletedProcess. Receipt path itself uses overwrite-capable write_text.",
+      "action": "Require fresh unique log namespace and writable output before launch; Primary may make logging collision/error handling explicit without forging outcome. Do not replay an already completed command solely to obtain logs."
+    },
+    {
+      "id": "H-ENV-3",
+      "finding": "Worker checks Queue environment string equality, not proof of actual parent launch or child env. This review did not read active process state/logs or broader execute_task environment code.",
+      "action": "Treat actual launch environment and propagation as unverified in this bounded receipt; use existing launch evidence at Primary acceptance."
+    }
+  ],
+  "limitations": [
+    "No V8 schema rejection asserted; correction note read as evidence, not replaced by old CTO inference.",
+    "Separate native Current-build caller not reviewed.",
+    "No suite/CRC, installation, Source mutation or Queue mutation executed; no inventory body read.",
+    "Fixed script needs normally enabled assertions; python -O would remove assert checks. Actual launcher flags outside readset."
+  ],
+  "writes": [
+    "env-review-cqo/REVIEW.json"
+  ],
+  "source_queue_live_current_memory_root_writes": 0,
+  "next_safe_action": "Primary repairs exact two task IDs and binds new worker bytes; retain evidence-only observer semantics and keep Current release complete selection3."
+}

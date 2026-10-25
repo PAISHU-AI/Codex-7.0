@@ -1,0 +1,73 @@
+{
+  "plan_schema": "paishu/exact-remainder-plan-v1",
+  "authority_schema": "paishu/exact-remainder-authority-v1",
+  "scope": "one-time-exact-remainder20",
+  "operations": [
+    "freeze",
+    "apply"
+  ],
+  "Root_references": "map of exactly four names to path/rawsha: ROOT-REMAINDER23-PREFLIGHT.json, ROOT-REGENERATION2.json, ROOT-PROTECTED-PRE-HASHES.json, ROOT-RUNTIME-BASELINE-READBACK.json; production frozen exact constants",
+  "authority_fields": [
+    "schema",
+    "role",
+    "decision",
+    "scope",
+    "project_root",
+    "plan_sha256",
+    "target_order",
+    "source_bindings_sha256",
+    "source_pins_sha256",
+    "Root_references_sha256",
+    "receipt_id",
+    "issued_at",
+    "expires_at",
+    "risk_acceptance",
+    "atomic_guarantee_required",
+    "host_memory_write_authorized",
+    "runtime_write_authorized",
+    "finder_view_discard"
+  ],
+  "roles": [
+    "Root-user",
+    "platform"
+  ],
+  "Root_risk_acceptance": {
+    "accepted": true,
+    "threat_model": "non-malicious-same-user",
+    "stat_to_unlink_race_accepted": true,
+    "not_an_atomic_lock": true
+  },
+  "Root_finder_view_discard": {
+    "accepted": true,
+    "exact_paths": "exact plan.Finder_discard_paths sorted17",
+    "Finder_layout_discarded": true,
+    "old_view_restorable": false,
+    "knowledge_or_backup_content_authorized": false
+  },
+  "platform_risk_acceptance": null,
+  "platform_finder_view_discard": null,
+  "permissions": "all plan permissions false; authority decisions approved independently from Root and platform; private0600 and exact rawsha input; both bind same unique receiptid and valid timeperiod",
+  "production_delete_targets": {
+    "DSStore": 17,
+    "pyc": 2,
+    "empty_tools_cache_directory": 1
+  },
+  "held_disposition": [
+    "pytest special file",
+    "tests cache directory",
+    ".pytest_cache"
+  ],
+  "protected_hash_check": "metadata_binding_only_Root_physical_pre_post_required",
+  "lsof": "closed only exit1 and empty stdout/stderr; open/unknown/timeout/unavailable/parseerror block; observations preserved on failure",
+  "failure": "no rename/rollback; exact prefix inode/contentpreSHA + suffix + failure reason",
+  "source_magic": "Root exact seven-key regenerate row includes bytecode_magic=2b0e0d0a; every remaining pyc and final openFD header checked",
+  "DSStore_header": "0000000142756431 eight bytes; filename exact.DS_Store; singlelink, regular, nofollow; runtime/root protected exclusion; leaf only",
+  "knowledge_boundary": "DS Store deletion only discards17 directories Finder layout, never knowledge originals or backup bytes; no wholeknowledge acceptance",
+  "atomic_guarantee": false,
+  "test_scope": {
+    "actual_CLI_live_lsof_positive": "one synthetic root DSStore +two exactpyc +emptied tools cache directory; nested DS/business retained with rebuilt exact metadata/plan/authority",
+    "API_negative": "synthetic-open-state; nested DS still included for guard/partial rejection cases",
+    "actual_nested_open": "independent Primary p/f/n observed-open rejection, actor identity unknown; not self attribution or closed retry",
+    "production_skip": false
+  }
+}

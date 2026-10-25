@@ -1,0 +1,24 @@
+{
+  "schema_version": "paishu/cleaner-approved-pycache-held-out-matrix-v1",
+  "candidate_id": "approved-pycache-inode-delete-v1-20260822",
+  "suite": "tests.test_cleanup_engine.ApprovedPycacheApplyTests",
+  "tests_run": 11,
+  "tests_passed": 11,
+  "fixtures_only": true,
+  "matrix": [
+    {"case": "wrong inode/hash/mode/size/device", "expected": "whole-plan block before write", "result": "pass"},
+    {"case": "symlink file/directory", "expected": "freeze or preflight rejection", "result": "pass"},
+    {"case": "hardlink", "expected": "single-link rejection", "result": "pass"},
+    {"case": "extra file/nonempty directory", "expected": "exact child-set rejection", "result": "pass"},
+    {"case": "open handle", "expected": "whole-plan block before write", "result": "pass"},
+    {"case": "outside root/unapproved root", "expected": "root binding rejection", "result": "pass"},
+    {"case": "wrong extension/directory name", "expected": "scope rejection", "result": "pass"},
+    {"case": "duplicate target", "expected": "plan rejection", "result": "pass"},
+    {"case": "partial deletion crash", "expected": "stop with exact completed-prefix receipt", "result": "pass"},
+    {"case": "recovery/idempotence", "expected": "same-plan receipt resume then zero-write already_applied", "result": "pass"},
+    {"case": "approval/permission/plan/order drift", "expected": "binding rejection", "result": "pass"},
+    {"case": "protected-state drift", "expected": "new keep marker blocks apply", "result": "pass"}
+  ],
+  "real_cleanup_performed": false,
+  "ok": true
+}

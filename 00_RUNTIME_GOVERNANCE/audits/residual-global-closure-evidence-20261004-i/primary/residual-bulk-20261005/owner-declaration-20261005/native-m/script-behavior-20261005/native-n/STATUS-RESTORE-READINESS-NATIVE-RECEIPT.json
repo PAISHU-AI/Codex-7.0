@@ -1,0 +1,68 @@
+{
+  "task_id": "STATUS-RESTORE-READINESS",
+  "queue_pre_sha256": "0b72f3293337d8925ad03b30c345c67dd58d7e61f03e0113d2c4287cef5b3ebe",
+  "queue_post_sha256": "8fbeab4329c4373f734c250c19fb254e5f1416874106a2106b7193fc45642cc3",
+  "revision": 16,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "restore-dry-run",
+      "exit_code": 0,
+      "stdout_bytes": 1534,
+      "stderr_bytes": 0,
+      "stdout_sha256": "6b31b23d000235c97ca6da627630c9ac1fa9fb081ec3b7857b6a6aed43aa1fac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "bash",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh",
+        "--dry-run"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "restore-dry-run",
+      "id": "STATUS-RESTORE-READINESS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot restore dry-run readiness"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-RESTORE-READINESS",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

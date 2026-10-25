@@ -1,0 +1,78 @@
+{
+  "schema": "paishu-external-skill-source-review/v1",
+  "reviewed_at": "2026-08-26T00:00:00+08:00",
+  "source": {
+    "repository": "https://github.com/geeklee/srt-whiteboard-animation",
+    "clone_url": "https://github.com/geeklee/srt-whiteboard-animation.git",
+    "branch": "main",
+    "commit": "696a7243c0e6ffb6827676e539c2ca5ebae2bf6b",
+    "commit_date": "2026-07-28T00:22:11+08:00",
+    "commit_subject": "feat: initial release of srt-whiteboard-animation skill",
+    "working_tree_clean": true
+  },
+  "license": {
+    "spdx": "MIT",
+    "license_sha256": "e3b216f44f5956d7a3e10d6793b4105efdbb24d7b8e1c4277cbfeb90c2854585",
+    "copyright": "Copyright (c) 2026 江哥是老登啊",
+    "redistribution_condition": "retain copyright and permission notice"
+  },
+  "reviewed_files": {
+    "SKILL.md": "0778b795cc53856b4841eb5ce65d879936bacaf79840a17b188011edd7caab11",
+    "agents/openai.yaml": "20cae49636ade7d4d815eb1fbc3c41e604cbb00497844d3c66b6def7c0054670",
+    "scripts/parse_srt.py": "723999ee7e5e6c045d5bf43baff810bdfb41262bc7dcef6ac03a3b2b3c308a40",
+    "scripts/prepare_env.py": "e9758c25bfb477f86ade20f1dc44ce0e670cbcc7511fc5e406a1ae4f029ac29d",
+    "scripts/render_annotation_preview.py": "202f28df0fe50f28fc932a61ac64af441721434babbac6de473d89c92f33979f",
+    "scripts/render_stream_whiteboard.py": "a476483d5fcd149f685e61963573f081e11e6aff0517f916c44929504534079e",
+    "scripts/stream_render.py": "6544d58593642eb9e7056170212dc22ed88b652f5fb7666830b58c8114c5fad0",
+    "scripts/merge_scenes.py": "0827285f2e2f5388712d6beba9c93d6648d0d709ffd54436efb00d31e52c1935",
+    "assets/preview.html": "51d9040b0f59f59f1e0a8df18f5fda83067132fc0852b882055be912509f9f1a",
+    "assets/drawing-hand.png": "978ee3ca979e0bf3f0b6187926828c30464adafbb0a6bbb61c9dbe327d3bfd61"
+  },
+  "dependencies": [
+    {"import": "cv2", "package": "opencv-python", "upstream_pin": null},
+    {"import": "numpy", "package": "numpy", "upstream_pin": null},
+    {"import": "av", "package": "av", "upstream_pin": null},
+    {"import": "PIL", "package": "Pillow", "upstream_pin": null},
+    {"executable": "ffmpeg", "upstream_pin": null, "optional": true}
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "id": "WB-001",
+      "finding": "prepare_env.py creates .venv inside the Skill tree and performs unpinned pip installation",
+      "disposition": "excluded from candidate"
+    },
+    {
+      "severity": "P1",
+      "id": "WB-002",
+      "finding": "render and merge paths use overwrite flags or remove intermediate files after transcoding",
+      "disposition": "mitigated at the candidate boundary by hash-bound adapter, ffmpeg -n, retained raw intermediate and exclusive final copy; visual forward test remains"
+    },
+    {
+      "severity": "P1",
+      "id": "WB-003",
+      "finding": "browser editor writes annotation files through File System Access API and upstream workflow requests implicit browser launch",
+      "disposition": "browser editor not vendored; any future UI action requires an explicit local-app authorization boundary"
+    },
+    {
+      "severity": "P1",
+      "id": "WB-004",
+      "finding": "source-image generation is not bound to the PAISHU GPT-Image-2-only still-image path",
+      "disposition": "candidate emits whiteboard-scene-image-brief/v1 to gpt-image-2-knowledge-visualizer"
+    },
+    {
+      "severity": "P2",
+      "id": "WB-005",
+      "finding": "repository has one fixed initial-release commit and no evidence of a cross-platform dependency lock or representative PAISHU forward test",
+      "disposition": "source-ready candidate with exact package versions; platform artifact hashes, provisioning and independent render QA remain manual_check"
+    }
+  ],
+  "overlap": {
+    "paishu-video-postproduction-workbench": "partial: sequencing, subtitles and export QA only; it does not implement SRT-driven whiteboard drawing",
+    "seedance-prompt": "low: generative video prompting, not deterministic local whiteboard rendering",
+    "gpt-image-2-knowledge-visualizer": "support handoff only: owns still-image brief compilation, not animation",
+    "distinct_value": "high: semantic SRT segmentation plus ordered reveal annotations and local stroke-render workflow"
+  },
+  "decision": "adapt_runtime_validated_candidate",
+  "mutation_authority": false
+}

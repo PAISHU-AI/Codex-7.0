@@ -1,0 +1,170 @@
+{
+  "schema": "paishu/root-owner-m200-terminal-scoped-acceptance-v1",
+  "verified_at": "2026-10-05T06:23:12.879160+00:00",
+  "queue_id": "queue-b4338a1fc282c8e06cd840f1",
+  "run_id": "run-20261005-owner-navigation-repair-successor-m",
+  "queue_revision": 200,
+  "queue_sha256": "28bf731e255d53cac2d29d2f16df72028c02a5fcd6f0a429fa078b92df10316a",
+  "state": "PARTIAL",
+  "current_stage": "CLOSEOUT",
+  "counts": {
+    "BLOCKED": 0,
+    "CANCELLED": 0,
+    "FAILED": 0,
+    "MANUAL_CHECK": 40,
+    "PENDING": 0,
+    "READY": 0,
+    "RUNNING": 0,
+    "SKIPPED": 6,
+    "SUCCEEDED": 56,
+    "WAITING_APPROVAL": 0
+  },
+  "no_active_leases_or_waiting_approval": true,
+  "required7": {
+    "VERIFY-BUILD-CURRENT-PACKAGE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "d219f0dd8d61be8faea4a8a8a4d94ea19b5fda9be3c71dd2c0af53f0c61f85cc"
+    },
+    "VERIFY-RUNTIME-PARITY": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "76bd68b27677dea2baed9b6633642fb763a3bbcdf5eb9c9a3c4d755d920dc78b",
+      "actual_stdout_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/VERIFY-RUNTIME-PARITY-command1.stdout",
+      "actual_stdout_sha256": "a28dce47c706936dae24416303f9942f6a2525b65e10aa68dddea1df01fc4c10",
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+          "--current-memory-profile-queue",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261005-owner-navigation-repair-successor-m.json"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-portable-runtime",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 63290,
+        "stdout_sha256": "a28dce47c706936dae24416303f9942f6a2525b65e10aa68dddea1df01fc4c10"
+      }
+    },
+    "VERIFY-REGISTRY-DISCOVERY": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "bbcf52b377043e5c381550d16fcd61b241a6eaf6c9c3974990cd001fffe8f996"
+    },
+    "VERIFY-RESTORE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "9e0b0cc0ea34981e0ec2f6fadc2e60d583a6448bc6eafd9c9d0ffa69809133eb",
+      "actual_stdout_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/VERIFY-RESTORE-command2.stdout",
+      "actual_stdout_sha256": "340d36be106d27a3fe8de4fa21b341b7d4298ac13600bdb3e756243ac419fbe9",
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-restored-runtime",
+        "stderr_bytes": 113,
+        "stderr_sha256": "2c077bdba128ca0fb47263d37406350dc3338d6181c13e75167d8d96ba953550",
+        "stdout_bytes": 739,
+        "stdout_sha256": "340d36be106d27a3fe8de4fa21b341b7d4298ac13600bdb3e756243ac419fbe9"
+      }
+    },
+    "VERIFY-PACKAGE-FRESHNESS": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "42b5435a8edf8357a5f2bd6028f76a46bb11355e9901d710ebb6b4a11e9911f7",
+      "actual_stdout_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/VERIFY-PACKAGE-FRESHNESS-command4.stdout",
+      "actual_stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30",
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+          "--package",
+          "PAISHU-Codex-Current",
+          "--internal-current-selection",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-OWNER-M-CURRENT-INTERNAL-SOURCE-POLICY.json",
+          "--internal-current-selection-sha256",
+          "457bcd5489faffad38207a1e418443e6dedd391c1fb947df648d05fb936d3dba"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-current-package-freshness",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 957,
+        "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30"
+      }
+    },
+    "VERIFY-CHECKSUM": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "314e635d1e2c55b25af87dc1d34ece2b67ba105a8dc0018a817bf03c91e8389b",
+      "actual_stdout_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/VERIFY-CHECKSUM-command10.stdout",
+      "actual_stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf",
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_colleague_pack_checksum.sh",
+          "PAISHU-Codex-Current.SHA256.txt"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-current-checksum",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 228,
+        "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf"
+      }
+    },
+    "VERIFY-RELEASE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "result_sha256": "77c52291b1e4783520f333f900baa0973a7a6ea1f10a7a51d77090c213679e2a",
+      "actual_stdout_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/VERIFY-RELEASE-command17.stdout",
+      "actual_stdout_sha256": "4d9e867e0258b697dcdca14db312a02f21929d97b18f95b1645f4cccc0563534",
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+          "--package",
+          "PAISHU-Codex-Current"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "final-release-check",
+        "stderr_bytes": 753,
+        "stderr_sha256": "c59de07c97ae288018f271cbe3921ae63abebe690255cc25326071f48dd5f1f3",
+        "stdout_bytes": 32985,
+        "stdout_sha256": "4d9e867e0258b697dcdca14db312a02f21929d97b18f95b1645f4cccc0563534"
+      }
+    }
+  },
+  "fresh_memory_profile_accepted_for_Current_only": true,
+  "actual_raw_HostMemory_difference_count": 231,
+  "raw_HostMemory_parity_accepted": false,
+  "ownership_declared_scope_accepted": true,
+  "ownership_reviewed_user_declaration_count": 227,
+  "current_internal_accepted": true,
+  "current_post_hashes": {
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.SHA256.txt": "7f2a24590b57adec3e2fa2d85d83ea9db26e94cf9dd22afa4bb5ee409d0c378c",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh": "7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh.SHA256.txt": "413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt": "7a2d7d0a650b9edeb4e47321ec382995f7f8911ba689caaed59e681c1f261fb8",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt": "76dd10da0f5cf48817b008fc668a0468d1b2f654004ec15eecf1a3e0ecbc8e56",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip": "78185ca67255345850ce7592c32313bc9ec3f7c8735af77655bfcdea95fe94fe"
+  },
+  "G15_both_phases_actually_settled": true,
+  "public_distribution_accepted": false,
+  "global_accepted": false,
+  "historical_K_protocol_overlap_accepted": false,
+  "new_M_physical_and_native_suffix_sequence_accepted": true,
+  "Core953_and_29_are_separate_suites": true,
+  "standard_release_mandatory_source_checks_not_counted_as_independent_retry": true,
+  "Root_Source_Live_Current_Queue_HostMemory_writes": 0
+}

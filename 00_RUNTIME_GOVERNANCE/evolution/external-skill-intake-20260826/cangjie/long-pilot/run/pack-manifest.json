@@ -1,0 +1,43 @@
+{
+  "schema": "paishu-distilled-skill-pack-candidate-v1",
+  "source": {
+    "repository": "https://github.com/kangarooking/cangjie-skill",
+    "commit": "5f03a4cd8b521673f7a67ca6279330ec943bb369",
+    "snapshot_sha256": "f786968c3409b6bcec6a6acdbfe2305a36e7a467894c75ee3809bd714cf86ed3",
+    "selected_listing_sha256": "6893ce2b9265110bb49f576e07d130a63287dc716a38de3a92754fe3aeed7a04",
+    "license": "MIT",
+    "rights_status": "bounded-method-rewrite-with-attribution"
+  },
+  "workflow": {
+    "name": "skill-distillation-pro corrected RIA-TV++ candidate",
+    "workflow_sha256": "eeab6c8f5282ebbc16fba47c9ebce72f36b23adfdad5f72e28b86cd54e9ad025",
+    "rules_digest": "4a9f5676a8c09fd659f0d8ca391385afbb6ca19b675fa681f7301ce9f485a81b",
+    "manifest_input_receipt_id": "000007-test",
+    "manifest_input_state_sha256": "65e7f13abc6ca648575f16f51e00fcb524d368bde3b565259ae05d63af89ef96",
+    "normalized_tree_algorithm": "scripts/build_pai_zong_nb_live_sync_plan.py::normalized_tree_hash"
+  },
+  "skills": [
+    {"name": "whole-source-method-map", "path": "skills/whole-source-method-map", "normalized_tree_sha256": "sha256:ca636d91c822648845474ae1c1469527205d0b6c3d08cc487de633e725d3b9c0", "validation": "pilot-pass", "installation_status": "candidate_only"},
+    {"name": "triple-verified-method-unit", "path": "skills/triple-verified-method-unit", "normalized_tree_sha256": "sha256:473e99ddf823faabd892165d36b38211ddfe3e3d57586300a684c9c1931c3a37", "validation": "pilot-pass", "installation_status": "candidate_only"},
+    {"name": "trigger-bound-skill-construction", "path": "skills/trigger-bound-skill-construction", "normalized_tree_sha256": "sha256:88c520d69cb2c1ccebb5b14644a23dfb63a1bc6708f915078fafd1d7690cfb01", "validation": "pilot-pass", "installation_status": "candidate_only"}
+  ],
+  "relationships": [
+    {"from": "triple-verified-method-unit", "relation": "depends-on", "to": "whole-source-method-map"},
+    {"from": "trigger-bound-skill-construction", "relation": "depends-on", "to": "triple-verified-method-unit"},
+    {"from": "trigger-bound-skill-construction", "relation": "composes-with", "to": "whole-source-method-map"}
+  ],
+  "verification_decisions": {"accept": 3, "merge": 3, "evidence_only": 3, "reject": 1},
+  "pressure_tests": {
+    "frozen_cases": 18,
+    "current_executor_assessment": {"passed": 18, "failed": 0, "blind": false},
+    "cqo_independent_review": {"matched": 18, "mismatched": 0, "negative_failures": 0, "sibling_decoy_failures": 0, "independent": true, "binding": "CQO_REVIEW_BINDING.json"},
+    "construct_boundary_execution": "waiting_input when completion-standard evidence is absent"
+  },
+  "degraded_source": {"fixture": "../degraded/SOURCE_SNAPSHOT.degraded.json", "expected_result": "resume blocked at intake"},
+  "exclusions": ["installation", "Portable promotion", "Live mirror", "Current rebuild", "provider action", "cleanup"],
+  "residual_risks": ["full book or noisy transcript remains a first-real-run manual_check", "source repository demonstrates design intent rather than empirical efficacy"],
+  "parent_mechanism_promotion_ready_after_chain_repair": true,
+  "full_book_or_noisy_transcript_parent_promotion_blocker": false,
+  "promotion_permission": false,
+  "mutation_authority": false
+}

@@ -1,0 +1,49 @@
+{
+  "revision": 24,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AUTHORITY-DRIFT-FRESHNESS"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-NEXT-TASK",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Publish the exact next READY, WAITING_APPROVAL, manual, or terminal task"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-NEXT-TASK",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Continue existing same-ID H to genuine G01-G15 AUDIT. Any G15 freshness finding must follow actual current package evidence, not be fabricated to enable rebuild. Required14 and possible healthy Current acceptance depend on actual supported scope and Root precise approvals.",
+      "evidence_refs": [
+        "H-baseline:eca90b960100ebd8b7dd3c0222508ac1001d2b84b281b94f316f590c6b24748d",
+        "Root-G-assets:425c45b5499eb58aa3c89e16c41c82a6c215d478e33336dfbf8bee52ef6cc78e",
+        "native:STATUS-AUTHORITY-DRIFT-FRESHNESS:01e609067d36d12647ac92a4cf2bb584c611358de5a0be7b2b0402900c00125d"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "e52a3c1096274efbdfac89ee203e22e5a2e603f03db79ba32321218d4d1ba1f7"
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "paishu-host/p0-sealed-evidence-closure-v1",
+  "created_at": "2026-07-31T13:30:00+08:00",
+  "authorized_by": "PAISHU",
+  "authorization_text": "确认执行：关闭该队列为 sealed evidence；删除当前扫描到的 24 个 0 字节 .lock；删除列出的 5 个安全文件。然后继续 P1。",
+  "mutation_authority": false,
+  "queue_disposition": "sealed_evidence_do_not_continue",
+  "queue_path": "00_RUNTIME_GOVERNANCE/queues/queue-20260731-031253-global-remediate.json",
+  "queue_id": "queue-13e1ad8c3d9dc968ef2c5968",
+  "run_id": "global-remediate-20260731-031253",
+  "queue_revision": 111,
+  "queue_sha256": "a0ba9df2991ce03e37a5d2935472b19c53ac81e65eebaf6701b18f0b81064f23",
+  "queue_state_at_closure": "RUNNING",
+  "queue_stage_at_closure": "REMEDIATE",
+  "validation_result": {
+    "validate_queue_exit_code": 2,
+    "error_code": "QUEUE_LEDGER_INVALID",
+    "root_cause": "REMEDIATE approval engine identity drifted"
+  },
+  "stale_running_leases": [
+    {
+      "task_id": "REMEDIATE-SLICE-084b01a15005710afcf952e950ccac01",
+      "parent_finding_id": "G08-DURABLE-MEMORY-DRIFT-20260731",
+      "action_class": "A3",
+      "user_facing_action_class": "A1",
+      "worker": "codex-kimi-v8",
+      "claimed_at": "2026-07-30T19:58:03+00:00",
+      "expires_at": "2026-07-30T20:58:03+00:00",
+      "lease_token_sha256": "5e0e6d932eab5f7e9a7f85a8aa6bf055f5c5d0cf99b263f0e10795922a52cdad"
+    },
+    {
+      "task_id": "REMEDIATE-SLICE-40867d3c24cb215e26b50ff8632845b8",
+      "parent_finding_id": "G08-DURABLE-MEMORY-DRIFT-20260731",
+      "action_class": "A4",
+      "user_facing_action_class": "A2",
+      "worker": "codex-kimi-v8",
+      "claimed_at": "2026-07-30T19:58:08+00:00",
+      "expires_at": "2026-07-30T20:58:08+00:00",
+      "lease_token_sha256": "1ecd047865c544f54d304fa3bb0c18113fb3760dc94ee7d4eea533ddd69820d4"
+    }
+  ],
+  "lock_cleanup": {
+    "authorized": true,
+    "deleted_zero_byte_lock_count": 24,
+    "deleted_paths": [
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-162100-fixed-generator-release-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260724-022000-global-closure-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260723-023233-a2-live-agent-parity-prep.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-094700-r104-terminated-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-170100-realtime-drift-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-160300-current-rebuild-final-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-161500-fresh-discovery-current-rebuild.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260731-031253-global-remediate.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-fresh-settlement-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260724-023000-global-closure-successor3.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260724-021000-global-closure-remediate.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-161100-fresh-audit-release-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-memory-union-content-file-design.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-audit-artifact-lease-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-content-file-design-live-current.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-151552-fresh-settlement-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/results/queue-20260720-104036-fresh-global-control-plane/EXACT-RESIDUE-DELETE-RECEIPT.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/results/queue-20260720-093053-fresh-global-control-plane/EXACT-RESIDUE-DELETE-RECEIPT.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-213500-r115-engine-repair-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-205133-r194-fresh-audit-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260724-022300-global-closure-successor2.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-112010-r19-catalog-current-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-112820-r89-generator-order-successor.json.lock",
+      "00_RUNTIME_GOVERNANCE/queues/queue-20260726-153655-current-rebuild-successor.json.lock"
+    ]
+  },
+  "security_file_cleanup": {
+    "authorized": true,
+    "deleted_paths": [
+      "feishu-auth-qrcode.png",
+      "feishu-search-auth-qrcode.png",
+      "feishu-auth-automation-2.png",
+      "feishu-auth-automation-2-20260730-2232.png",
+      "pkcs11.txt"
+    ]
+  },
+  "next_allowed_scope": "Continue only P1 test-green work from docs/maintenance/workspace-health-upgrade-plan-20260731.md. Do not resume this queue without a fresh successor plan and separate authorization.",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

@@ -1,0 +1,853 @@
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py
+@@ -43,6 +43,32 @@
+     return result
+ 
+ 
++PACKAGE_OBSERVATION_POLICY = {
++    'schema_version':'paishu/package-host-append-observation-v1',
++    'scope':'current-package-only', 'append_root':'extensions/skysight/resources/',
++    'host_memory_payload':'excluded', 'actor_attribution':'unknown',
++    'raw_memory_acceptance':False, 'global_accepted':False}
++
++def metadata_observation(runtime, baseline, current, policy=None):
++    """Always validate full inventories and raw bytes; explicit package scope only."""
++    runtime.validate_profile_snapshot(baseline); runtime.validate_profile_snapshot(current)
++    change = delta(baseline, current)
++    matched = baseline == current
++    allowed = matched
++    if policy is not None:
++        need(policy == PACKAGE_OBSERVATION_POLICY, 'package_observation_policy')
++        allowed = (baseline['portable_entries'] == current['portable_entries']
++            and all(row['before'] is None and row['after']['kind'] == 'file'
++                    and row['path'].startswith(policy['append_root'])
++                    and not runtime.protected_memory_path(row['path'])
++                    for row in change['live_entries']))
++    need(current['raw_memory_parity'] is False, 'rawparity_upgrade')
++    return {'schema_version':'paishu/package-host-observation-v1',
++        'baseline_snapshot_sha256':sha(baseline), 'current_snapshot':copy.deepcopy(current),
++        'delta':change, 'observed_drift':not matched, 'package_guard_permitted':allowed,
++        'actor_attribution':'unknown', 'raw_memory_parity':False, 'global_accepted':False,
++        'memory_settlement_accepted':False}
++
+ class PostbuildResume:
+     """Caller-owned context and metadata transport are separate trust inputs.
+ 
+@@ -52,10 +78,12 @@
+     SDK candidate engine SHA. production sampler is the existing SDK current_profile_memory_snapshot.
+     It returns hashes/names/modes/sizes; no bodies are retained or externalized.
+     """
+-    def __init__(self, runtime, context, *, readonly_inspection=False):
++    def __init__(self, runtime, context, *, readonly_inspection=False, _archive=False):
+         self.r = runtime
+         need(type(readonly_inspection) is bool, "readonly_mode")
+         self.readonly_inspection = readonly_inspection
++        self._archive = _archive
++        need(not _archive or readonly_inspection, 'archive_execution_refused')
+         self.c = copy.deepcopy(context)
+         self.metadata = runtime.current_profile_memory_snapshot
+         self.project = Path(context['project_root'])
+@@ -104,6 +132,14 @@
+         now = r.parse_time(r.now(), 'postbuild now')
+         need(start < end and start <= now, 'not_yet_valid')
+         need(self.readonly_inspection or now < end, 'expired')
++        if self._archive:
++            # No historical physical Source/Live/Current becomes current authority.
++            for relative,digest in c['source_code_hashes'].items():
++                need(isinstance(digest,str) and len(digest)==64 and all(x in '0123456789abcdef' for x in digest),'archive_source_digest')
++            for relative,binding in c['live_code_hashes'].items():
++                need(relative.startswith('agents/') and set(binding)=={'source_relative','sha256'}
++                     and c['source_code_hashes'].get(binding['source_relative'])==binding['sha256'],'archive_live_pin_scope')
++            return
+         need(r.engine_sha256() == c['engine_sha256'], 'engine_pin')
+         for relative, digest in c['source_code_hashes'].items():
+             read_bound(self.project, relative, digest)
+@@ -159,11 +195,32 @@
+         need(value['raw_memory_parity'] is False, 'rawparity_upgrade')
+         return value
+ 
++    def observe(self, queue, baseline):
++        policy=self.c.get('package_host_observation_policy')
++        need(policy is None or self.c.get('idle_replacement') is not None, 'package_observation_independent_approval')
++        if policy is not None and FIELD in queue:
++            f=queue[FIELD]
++            for row in f['attempts']:
++                if row['status']=='SUCCEEDED' and row.get('metadata_observation',{}).get('package_guard_permitted'):
++                    baseline=row['metadata_observation']['current_snapshot']
++            active=f.get('native_frame',{}).get('active_attempt')
++            if active is not None and 'metadata_checkpoint' in active:baseline=active['metadata_checkpoint']
++        return metadata_observation(self.r,baseline,self.snapshot(queue),policy)
++
+     def guard(self, queue, settlement, *, check_metadata=True):
++        if self._archive:
++            need(set(settlement) == self.r.V7_FIELDS and settlement['schema_version'] == 'paishu-ceo-agent/fresh-memory-settlement-v8',
++                 'archive_settlement_shape')
++            self.r.validate_profile_snapshot(settlement['before']);self.r.validate_profile_snapshot(settlement['after'])
++            need(settlement['before'] == settlement['after'] and settlement['agent_runtime_mutation'] is False
++                 and settlement['durable_memory_union_authorized'] is False and settlement['actor_attribution'] == 'unknown'
++                 and settlement['successor_required'] is False and settlement['observed_changes'] is False,
++                 'archive_settlement_authority')
++            return None
+         profile = self._base(queue)
+         profile.validate_settlement(settlement, 'SUCCEEDED')
+         need(settlement['source_selection'] == profile.source_binding(), 'source_binding')
+-        if check_metadata:need(settlement['after'] == self.snapshot(queue), 'metadata_drift')
++        if check_metadata:need(self.observe(queue,settlement['after'])['package_guard_permitted'], 'metadata_drift')
+         need(settlement['profile_binding'] == self.r.v5_profile_binding(self.project, profile.policy()),
+              'source_live_projection_drift')
+         return profile
+@@ -232,6 +289,7 @@
+         self.guard(queue, f['settlement'], check_metadata=check_metadata)
+         attempts = f['attempts']
+         need(isinstance(attempts, list) and len(attempts) <= len(TASKS), 'attempt_budget')
++        observation_baseline=f['settlement']['after']
+         for i, row in enumerate(attempts):
+             need(row['task_id'] == TASKS[i] and row['binding_sha256'] == sha(f['settlement'])
+                  and row['attempt'] == queue['tasks'][TASKS[i]]['attempts'] + 1, 'attempt_order')
+@@ -239,18 +297,30 @@
+             need(row['status'] in {'SUCCEEDED', 'FAILED'}, 'attempt_outcome')
+             self.r.validate_result(row['result'], row['task_id'], queue['tasks'][row['task_id']], queue)
+             need(row['result']['outcome'] == row['status'], 'attempt_result')
++            observation=row.get('metadata_observation')
++            if observation is not None:
++                pre=row.get('pre_command_snapshot',observation_baseline)
++                checkpoint=metadata_observation(self.r,observation_baseline,pre,self.c.get('package_host_observation_policy'))
++                need(checkpoint['package_guard_permitted'],'recorded_pre_command_checkpoint')
++                if row.get('pre_command_observation') is not None:need(row['pre_command_observation']==checkpoint,'recorded_pre_command_observation')
++                expected=metadata_observation(self.r,pre,observation['current_snapshot'],self.c.get('package_host_observation_policy'))
++                need(observation == expected, 'recorded_metadata_observation')
++                if row['status']=='SUCCEEDED' and expected['package_guard_permitted']:observation_baseline=expected['current_snapshot']
++                need(row['post_command_guard'] == ('package_append_observed' if (expected['observed_drift'] or checkpoint['observed_drift']) and expected['package_guard_permitted'] else ('matched' if not expected['observed_drift'] else 'metadata_drift')), 'recorded_observation_outcome')
+             e = row['command_evidence']
+             if i < len(TASKS) - 1:
+-                need(e['handler'] == HANDLERS[i] and row.get('post_command_guard', 'matched') in {'matched', 'metadata_drift'}
+-                     and row['status'] == ('SUCCEEDED' if e['exit_code'] == 0 and row.get('post_command_guard', 'matched') == 'matched' else 'FAILED'),
++                need(e['handler'] == HANDLERS[i] and row.get('post_command_guard', 'matched') in {'matched', 'metadata_drift', 'package_append_observed'}
++                     and row['status'] == ('SUCCEEDED' if e['exit_code'] == 0 and row.get('post_command_guard', 'matched') in {'matched','package_append_observed'} else 'FAILED'),
+                      'command_outcome')
+                 need(e['argv'] == self.validation_argv(self.view_for_validation(queue, i), row['task_id']), 'command_argv')
+         return queue
+ 
+     def validation_argv(self, view, task_id):
+-        if not self.readonly_inspection:
++        if not self.readonly_inspection and self.c.get('package_host_observation_policy') is None:
+             return self.r.handler_argv(view, task_id, self.path)
+-        # Inspect only: compare fixed recorded argv without installing a Root
++        # Inspect or package history: compare fixed recorded argv without recursive live validation.
++        # Source/Live/profile/settlement checks precede this structural comparison.
++        # Compare without installing a Root
+         # context or calling the executable SDK profile projection. Full pins,
+         # source policy and settlement validation precede this comparison.
+         need(task_id in TASKS[:-1], 'inspection_fixed_command')
+@@ -266,7 +336,7 @@
+         return argv
+ 
+     def clear_inherited_fixed_results(self, view):
+-        if self.c.get('source_upgrade_parent_sha256') is not None:
++        if self.c.get('source_upgrade_parent_sha256') is not None or self.c.get('idle_replacement_parent_sha256') is not None:
+             for task in TASKS:
+                 view['tasks'][task].update(status='PENDING', result=None,
+                                           command_evidence=None, lease=None)
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
+@@ -6,7 +6,7 @@
+ """
+ import copy,hashlib,json,os,subprocess,secrets
+ from pathlib import Path
+-from postbuild_resume import FIELD,PostbuildResume,TASKS,sha,need,delta
++from postbuild_resume import FIELD,PostbuildResume,TASKS,sha,need,delta,PACKAGE_OBSERVATION_POLICY
+ from current_profile_v8 import read_bound,strict_json
+ 
+ HISTORICAL_SCHEMA='root/r180-scoped-partial-delivery-acceptance-v1'
+@@ -14,10 +14,20 @@
+ def canonical(runtime, value):
+     return runtime.sha256_bytes(runtime.canonical_json(value))
+ 
++def idle_eligible(q):
++    f=q.get(FIELD)
++    need(f is not None and f['attempts']==[] and f['native_frame']['active_attempt'] is None
++         and all(t.get('lease') is None for t in q['tasks'].values()), 'idle_zero_attempt_unleased')
++    boundaries={'POSTBUILD_SOURCE_UPGRADE_PARENT_SEALED','POSTBUILD_IDLE_REPLACED',
++                'POSTBUILD_METADATA_REBOUND','POSTBUILD_METADATA_EPOCH_RENEWED'}
++    indexes=[i for i,e in enumerate(q['events']) if e.get('event') in boundaries]
++    need(indexes and not any(e.get('event') in {'POSTBUILD_VERIFY_ATTEMPT_STARTED','POSTBUILD_VERIFY_ATTEMPT_SETTLED'}
++                            for e in q['events'][indexes[-1]+1:]), 'idle_started_history_refused')
++
+ class NativeBridge:
+-    def __init__(self,runtime,context,*,readonly_inspection=False):
+-        self.r=runtime;self.c=copy.deepcopy(context)
+-        self.ctl=PostbuildResume(runtime,context,readonly_inspection=readonly_inspection)
++    def __init__(self,runtime,context,*,readonly_inspection=False, _archive=False, _seen=()):
++        self.r=runtime;self.c=copy.deepcopy(context);self._archive=_archive;self._seen=_seen
++        self.ctl=PostbuildResume(runtime,context,readonly_inspection=readonly_inspection,_archive=_archive)
+         proof=strict_json(read_bound(self.ctl.project,context['historical_acceptance_relative_path'],context['historical_acceptance_sha256'],private=True))
+         need(proof['schema']==HISTORICAL_SCHEMA and proof['queue_sha256']==context['queue_pre_sha256']
+              and proof['queue_revision']==context['revision'] and proof['leases']==0
+@@ -65,6 +75,7 @@
+             need(canonical(self.r,q)==self.c['original_queue_canonical_sha256'],'initial_whole_queue_changed')
+             return q
+         base=self.base(q);f=q[FIELD]
++        self._idle_replacement_parent(q)
+         self._source_upgrade_parent(q)
+         need(all(q[k] == f['native_frame']['original_header'][k] for k in ('state','current_stage','counts')), 'original_native_status_changed')
+         frame=f['native_frame'];need(set(frame)=={'original_header','original_event_count','original_canonical_sha256','original_failure_summary','original_failure_summary_present','active_attempt','epoch_history'},'native_frame_shape')
+@@ -78,10 +89,18 @@
+         # replaced with the upgraded profile's apparent success.
+         protected=copy.deepcopy(q);protected[FIELD].pop('native_frame')
+         protected[FIELD].pop('source_upgrade_parent',None)
+-        self.ctl.validate(protected,check_metadata=check_metadata)
++        protected[FIELD].pop('idle_replacement_parent',None)
++        if check_metadata and self.c.get('package_host_observation_policy') is not None:
++            need(self.ctl.observe(q,f['settlement']['after'])['package_guard_permitted'],'metadata_drift')
++        self.ctl.validate(protected,check_metadata=check_metadata and self.c.get('package_host_observation_policy') is None)
+         active=frame['active_attempt']
+         if active is not None:
+-            need(set(active)=={'task_id','attempt','worker','token','claimed_at','expires_at'},'active_shape')
++            need(set(active)==({'task_id','attempt','worker','token','claimed_at','expires_at','metadata_checkpoint','metadata_checkpoint_observation'} if self.c.get('package_host_observation_policy') is not None else {'task_id','attempt','worker','token','claimed_at','expires_at'}),'active_shape')
++            if 'metadata_checkpoint' in active:
++                from postbuild_resume import metadata_observation
++                prior=f['attempts'][-1].get('metadata_observation',{}).get('current_snapshot',f['settlement']['after']) if f['attempts'] else f['settlement']['after']
++                checkpoint=metadata_observation(self.r,prior,active['metadata_checkpoint'],self.c['package_host_observation_policy'])
++                need(checkpoint['package_guard_permitted'] and checkpoint==active['metadata_checkpoint_observation'],'active_metadata_checkpoint')
+             i=len(f['attempts']);need(i<len(TASKS) and active['task_id']==TASKS[i]
+                 and active['attempt']==base['tasks'][TASKS[i]]['attempts']+1,'active_fixed_order')
+             need(isinstance(active['token'],str) and len(active['token'])==32 and active['worker']=='ceo-primary-postbuild','active_token')
+@@ -95,8 +114,9 @@
+         if FIELD not in q:return copy.deepcopy(q)
+         f=q[FIELD];frame=f['native_frame'];plain=copy.deepcopy(q);plain[FIELD].pop('native_frame')
+         plain[FIELD].pop('source_upgrade_parent',None)
++        plain[FIELD].pop('idle_replacement_parent',None)
+         task=frame['active_attempt']['task_id'] if active and frame['active_attempt'] else None
+-        view=self.ctl.view(plain,task,check_metadata=check_metadata)
++        view=self.ctl.view(plain,task,check_metadata=check_metadata and self.c.get('package_host_observation_policy') is None)
+         if task:
+             lease=frame['active_attempt'];view['tasks'][task]['lease']={k:lease[k] for k in ('worker','token','claimed_at','expires_at')}
+         # BLOCKED is terminal in the original catalog. Only the six fixed
+@@ -152,10 +172,12 @@
+             value=view['tasks']['VERIFY-POST-FRESH-MEMORY-SETTLEMENT']['result']['memory_settlement']
+             package=bridge.r.validate_current_profile_zip(view,value)
+             return {**bridge.r.selected_exit_fields(view,value),'scope':'current-profile-v8',
+-                'raw_memory_parity':value['after']['raw_memory_parity'],
++                'raw_memory_parity':False,
++                'host_memory_observation':self.ctl.observe(q,value['after']),
+                 'raw_memory_diff':value['after']['raw_diff'],'raw_difference_count':value['after']['raw_difference_count'],
+                 'raw_diff_sha256':value['after']['raw_diff_sha256'],'actor_attribution':'unknown',
+                 'package':package,'memory_mutation_authority':False}
++        self.r.POSTBUILD_NATIVE_BRIDGE=self
+         self.r.handler_argv=handler;self.r.load_queue=loader
+         self.r.validate_queue_data=validator;self.r.current_profile_exit_gate=exitgate
+         return self
+@@ -357,6 +379,120 @@
+             candidate=copy.deepcopy(q);candidate[FIELD]=new
+             self.r.append_event(candidate,'POSTBUILD_METADATA_EPOCH_RENEWED',None,
+                 'complete previous failed epoch preserved; independent Root fresh pair')
++            return self.publish(candidate,revision,pre_sha)
++
++    def _idle_replacement_parent(self,q):
++        """Validate a bounded immutable history, never historical mutation authority."""
++        parent=q[FIELD].get('idle_replacement_parent')
++        if parent is None:
++            need(self.c.get('idle_replacement_parent_sha256') is None, 'idle_parent_required')
++            need(self.c.get('package_host_observation_policy') is None, 'idle_policy_requires_parent')
++            return
++        fields={'schema_version','queue_archive_relative_path','queue_archive_sha256',
++                'previous_context_relative_path','previous_context_sha256',
++                'history_acceptance_relative_path','history_acceptance_sha256',
++                'approval_relative_path','approval_sha256'}
++        need(set(parent)==fields and parent['schema_version']=='paishu/postbuild-idle-parent-v1'
++             and sha(parent)==self.c.get('idle_replacement_parent_sha256'), 'idle_parent_binding')
++        need({k:v for k,v in parent.items() if k!='schema_version'}==self.c.get('idle_replacement'),'idle_parent_context')
++        digest=parent['queue_archive_sha256']
++        need(digest not in self._seen and len(self._seen)<8,'idle_history_cycle_or_depth')
++        for key in ('queue_archive_relative_path','previous_context_relative_path','history_acceptance_relative_path','approval_relative_path'):
++            need(parent[key].startswith('00_RUNTIME_GOVERNANCE/audits/') and '/root-observations/' in parent[key], 'idle_Root_path')
++        def bound(path_key,hash_key):
++            return strict_json(read_bound(self.ctl.project,parent[path_key],parent[hash_key],private=True))
++        prior=bound('queue_archive_relative_path','queue_archive_sha256')
++        previous=bound('previous_context_relative_path','previous_context_sha256')
++        old=prior[FIELD]
++        idle_eligible(prior)
++        need(old['attempts']==[] and old['native_frame']['active_attempt'] is None
++             and all(t.get('lease') is None for t in prior['tasks'].values()),'idle_zero_attempt_unleased')
++        need(old['context_sha256']==sha(previous) and old['authorization_sha256']==previous['authorization_sha256'], 'idle_historical_context')
++        historical=NativeBridge(self.r,previous,readonly_inspection=True,_archive=True,_seen=(*self._seen,digest))
++        historical.validate(prior,check_metadata=False)
++        base=historical.base(prior)
++        need(canonical(self.r,base)==self.c['original_queue_canonical_sha256']
++             and self.base(q)==base and q['tasks']==prior['tasks']
++             and q['events'][:len(prior['events'])]==prior['events'], 'idle_native_history')
++        need(previous['project_root']==self.c['project_root'] and previous['queue_id']==self.c['queue_id']
++             and previous['queue_path']==self.c['queue_path'] and previous['definition_sha256']==self.c['definition_sha256'], 'idle_identity')
++        acceptance=bound('history_acceptance_relative_path','history_acceptance_sha256')
++        receipt_ref=acceptance.get('readonly_command_receipt',{})
++        need(set(receipt_ref)=={'relative_path','sha256'},'idle_history_receipt_ref')
++        receipt=strict_json(read_bound(self.ctl.project,receipt_ref['relative_path'],receipt_ref['sha256'],private=True))
++        argv=receipt['argv'];expected_tail=['inspect','--root-context',str(self.ctl.project/parent['previous_context_relative_path']),
++             '--root-context-sha256',parent['previous_context_sha256'],'--expected-revision',str(prior['revision']),
++             '--expected-queue-sha256',digest]
++        report=strict_json(receipt['stdout'].encode())
++        need(argv[-len(expected_tail):]==expected_tail and receipt['exit_code']==0
++             and receipt['queue_pre_sha256']==receipt['queue_post_sha256']==digest
++             and receipt['context_sha256']==parent['previous_context_sha256']
++             and receipt.get('Source_pins')==previous['source_code_hashes']
++             and receipt['inspection_mutated_Queue'] is False and report['mutation_authority'] is False
++             and report['active_attempt'] is None and report['revision']==prior['revision'], 'idle_actual_historical_inspection')
++        expected_acceptance={'schema_version':'paishu/root-postbuild-idle-history-acceptance-v1','decision':'accepted',
++            'queue_id':prior['queue_id'],'queue_revision':prior['revision'],'queue_raw_sha256':digest,
++            'context_raw_sha256':parent['previous_context_sha256'],'native_base_sha256':canonical(self.r,base),
++            'epoch_sha256':sha(old),'readonly_command_receipt':receipt_ref,'source_code_hashes':previous['source_code_hashes'],
++            'live_code_hashes':previous['live_code_hashes'],'current_post_hashes':previous['current_post_hashes'],
++            'readonly_result':report,'mutation_authority':False}
++        need(acceptance==expected_acceptance,'idle_history_acceptance')
++        approval=bound('approval_relative_path','approval_sha256')
++        pair=q[FIELD]['settlement'];pair_refs=approval.get('fresh_pair_evidence',{})
++        need(set(pair_refs)=={'before','after'},'idle_fresh_pair')
++        refs=[]
++        for side in ('before','after'):
++            ref=pair_refs[side];need(set(ref)=={'relative_path','sha256'},'idle_pair_ref')
++            recorded=self.r.validate_profile_snapshot(strict_json(read_bound(self.ctl.project,ref['relative_path'],ref['sha256'],private=True)))
++            need(recorded==pair[side],'idle_pair_snapshot')
++            refs.append(side+':'+ref['relative_path']+'#sha256:'+ref['sha256'])
++        need(pair['before']==pair['after'] and pair['audit_evidence_refs']==refs
++             and self.c['new_pair_evidence_refs']==refs
++             and old['settlement']['after']['portable_entries']==pair['after']['portable_entries'],'idle_stable_canonical_pair')
++        changed=self.c['source_code_hashes']!=previous['source_code_hashes'] or self.c['current_post_hashes']!=previous['current_post_hashes']
++        if changed:need(self.current_upgrade is not None and self.c['source_epoch_changed'] is True
++                       and self.c['source_code_hashes']!=previous['source_code_hashes']
++                       and self.c['current_post_hashes']!=previous['current_post_hashes'],'idle_new_source_actual_current')
++        need(self.c['evidence_directory']!=previous['evidence_directory'],'idle_new_evidence_directory')
++        policy=self.c.get('package_host_observation_policy')
++        need(policy is None or policy==PACKAGE_OBSERVATION_POLICY,'idle_observation_policy')
++        expected={'schema_version':'paishu/root-postbuild-idle-replace-v1','decision':'approved',
++            'scope':'idle-before-first-fixed-attempt','queue_id':prior['queue_id'],'queue_sha256':digest,'queue_revision':prior['revision'],
++            'previous_context_sha256':parent['previous_context_sha256'],'previous_epoch_sha256':sha(old),
++            'history_acceptance_sha256':parent['history_acceptance_sha256'],'native_base_sha256':canonical(self.r,base),
++            'new_source_code_hashes':self.c['source_code_hashes'],'new_live_code_hashes':self.c['live_code_hashes'],
++            'new_engine_sha256':self.c['engine_sha256'],'new_root_profile_sha256':self.c['root_profile_sha256'],
++            'new_current_post_hashes':self.c['current_post_hashes'],'new_current_acceptance_sha256':self.c.get('new_current_acceptance_sha256'),
++            'new_caller_environment_sha256':sha(self.c.get('caller_environment_bindings',{})),
++            'fresh_pair_evidence':pair_refs,'old_snapshot_sha256':sha(old['settlement']['after']),
++            'new_snapshot_sha256':sha(pair['after']),'stable_pair_sha256':sha({'before':pair['before'],'after':pair['after']}),
++            'metadata_delta_sha256':sha(delta(old['settlement']['after'],pair['after'])),
++            'package_host_observation_policy':policy,'new_evidence_directory':self.c['evidence_directory'],
++            'new_fixed_six_success_inherited':False,'actor_attribution':'unknown',
++            'host_memory_write_authorized':False,'source_current_write_authorized':False,'public_distribution_authorized':False,
++            'issued_at':approval.get('issued_at'),'expires_at':approval.get('expires_at')}
++        need(approval==expected,'idle_independent_approval')
++        start=self.r.parse_time(approval['issued_at'],'idle issued');end=self.r.parse_time(approval['expires_at'],'idle expires')
++        need(start<end and start<=self.r.parse_time(self.r.now(),'now'),'idle_historical_period')
++        return approval
++
++    def idle_replace_before_first(self,revision,pre_sha):
++        self.ctl.require_execution();self.fixed_environment()
++        with self.r.locked(self.ctl.path):
++            q=self.r.read_json(self.ctl.path)
++            need(q['revision']==revision and self.r.sha256_file(self.ctl.path)==pre_sha,'idle_prestate')
++            idle_eligible(q)
++            old=q.get(FIELD);need(old is not None and old['attempts']==[] and old['native_frame']['active_attempt'] is None
++                 and all(t.get('lease') is None for t in q['tasks'].values()),'idle_zero_attempt_unleased')
++            parent={'schema_version':'paishu/postbuild-idle-parent-v1',**self.c['idle_replacement']}
++            need(parent['queue_archive_sha256']==pre_sha,'idle_raw_CAS')
++            candidate_base=self.base(q);transformed=self.ctl.rebind(candidate_base,self.c['queue_pre_sha256'])
++            new=transformed[FIELD];new['native_frame']=copy.deepcopy(old['native_frame']);new['idle_replacement_parent']=parent
++            candidate=copy.deepcopy(q);candidate[FIELD]=new
++            approval=self._idle_replacement_parent(candidate)
++            need(self.r.parse_time(self.r.now(),'now')<self.r.parse_time(approval['expires_at'],'idle expiry'),'idle_approval_expired')
++            self.validate(candidate);need(new['attempts']==[],'idle_no_success_inheritance')
++            self.r.append_event(candidate,'POSTBUILD_IDLE_REPLACED',None,'complete idle history sealed; fresh package-only phase')
+             return self.publish(candidate,revision,pre_sha)
+ 
+     def _source_upgrade_parent(self, q):
+@@ -485,6 +621,7 @@
+     def source_upgrade_rebind(self, revision, pre_sha):
+         """Seal one successful parent; run all fixed checks under new Source."""
+         self.ctl.require_execution()
++        need(self.c.get('idle_replacement_parent_sha256') is None,'source_upgrade_single_parent')
+         need(not {'caller_dependency_repair','release_source_applicability_repair',
+                   'previous_epoch_sha256','renewal_revision','renewal_queue_sha256'} & set(self.c),
+              'source_upgrade_active_historical_repair_refused')
+@@ -497,7 +634,7 @@
+             q = self.r.read_json(self.ctl.path)
+             need(q['revision'] == revision and pre_sha == self.r.sha256_file(self.ctl.path),
+                  'source_upgrade_prestate')
+-            need(FIELD in q and 'source_upgrade_parent' not in q[FIELD], 'source_upgrade_single_parent')
++            need(FIELD in q and 'source_upgrade_parent' not in q[FIELD] and 'idle_replacement_parent' not in q[FIELD], 'source_upgrade_single_parent')
+             old = copy.deepcopy(q[FIELD])
+             need(old['native_frame']['active_attempt'] is None
+                  and all(t.get('lease') is None for t in q['tasks'].values()), 'source_upgrade_lease')
+@@ -584,6 +721,10 @@
+             for dep in record['definition']['depends_on']:need(view['tasks'][dep]['status']=='SUCCEEDED','strict_dependency')
+             frame['active_attempt']={'task_id':task,'attempt':q['tasks'][task]['attempts']+1,'worker':'ceo-primary-postbuild','claimed_at':self.r.now(),'token':secrets.token_hex(16),
+                 'expires_at':(self.r.parse_time(self.r.now(),'now')+self.r.dt.timedelta(seconds=record['definition']['timeout_seconds']+30)).isoformat()}
++            if self.c.get('package_host_observation_policy') is not None:
++                checkpoint=self.ctl.observe(q,f['settlement']['after'])
++                frame['active_attempt']['metadata_checkpoint']=checkpoint['current_snapshot']
++                frame['active_attempt']['metadata_checkpoint_observation']=checkpoint
+             self.r.append_event(q,'POSTBUILD_VERIFY_ATTEMPT_STARTED',task,'new attempt; original native record immutable')
+             return self.publish(q,revision,pre_sha)
+ 
+@@ -592,7 +733,8 @@
+         with self.r.locked(self.ctl.path):
+             q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+             f=q[FIELD];active=f['native_frame']['active_attempt']
+-            metadata_matched = f['settlement']['after'] == self.ctl.snapshot(q)
++            observation = self.ctl.observe(q,f['settlement']['after'])
++            metadata_matched = observation['package_guard_permitted']
+             need(active is not None and active['task_id']==task and active['token']==token,'active_finish_scope')
+             need(self.r.parse_time(self.r.now(),'finish_now') < self.r.parse_time(active['expires_at'],'active_expiry'), 'expired_active_attempt')
+             need(type(exit_code) is int and 0 <= exit_code <= 255, 'exit_code')
+@@ -605,8 +747,13 @@
+             view=self.effective(q,active=True,check_metadata=False);rec=view['tasks'][task]
+             outcome='SUCCEEDED' if exit_code==0 and metadata_matched else 'FAILED'
+             if task==TASKS[-1]:
+-                aggregate=self.aggregate(q);need(isinstance(final_result,dict),'final_result')
+-                result=self.r.validate_result(final_result,task,rec,view);need(result['outcome']=='SUCCEEDED','final_outcome');evidence=None
++                need(isinstance(final_result,dict),'final_result')
++                result=copy.deepcopy(final_result)
++                if metadata_matched:
++                    self.aggregate(q);need(result['outcome']=='SUCCEEDED','final_outcome')
++                else:
++                    result['outcome']='FAILED';result['redacted_summary']='Final status metadata guard failed; historical results preserved'
++                result=self.r.validate_result(result,task,rec,view);evidence=None
+             else:
+                 # Actual caller saves raw stdio before this validation/publication.
+                 argv=self.r.handler_argv(view,task,self.ctl.path)
+@@ -618,7 +765,10 @@
+                 self.r.validate_result(result,task,rec,view)
+             f['attempts'].append({'task_id':task,'attempt':active['attempt'],'binding_sha256':sha(f['settlement']),
+                 'status':outcome,'result':result,'command_evidence':evidence,
+-                'post_command_guard':'matched' if metadata_matched else 'metadata_drift'})
++                'post_command_guard':('package_append_observed' if metadata_matched and (observation['observed_drift'] or active.get('metadata_checkpoint_observation',{}).get('observed_drift')) else ('matched' if metadata_matched else 'metadata_drift')),
++                'metadata_observation':observation,
++                'pre_command_snapshot':copy.deepcopy(active.get('metadata_checkpoint',f['settlement']['after'])),
++                'pre_command_observation':copy.deepcopy(active.get('metadata_checkpoint_observation'))})
+             f['native_frame']['active_attempt']=None
+             self.r.append_event(q,'POSTBUILD_VERIFY_ATTEMPT_SETTLED',task,'effective '+outcome+'; original native record preserved')
+             return self.publish(q,revision,pre_sha,check_metadata=False)
+@@ -626,12 +776,14 @@
+     def inspect(self):
+         q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+         if FIELD not in q:self.ctl._base(q)
+-        matched = q[FIELD]['settlement']['after'] == self.ctl.snapshot(q) if FIELD in q else None
++        observation=self.ctl.observe(q,q[FIELD]['settlement']['after']) if FIELD in q else None
++        matched = observation['current_snapshot']==q[FIELD]['settlement']['after'] if observation else None
++        allowed = observation['package_guard_permitted'] if observation else None
+         current = self.ctl.authorization_current()
+         return {'revision':q['revision'],'historical_state':q['state'],'authorization_current':current,
+-                'metadata_matches_epoch':matched,'active_attempt':q.get(FIELD,{}).get('native_frame',{}).get('active_attempt'),
++                'metadata_matches_epoch':matched,'package_guard_permitted':allowed,'host_memory_observation':observation,'active_attempt':q.get(FIELD,{}).get('native_frame',{}).get('active_attempt'),
+                 'next_action':('Root-exact-new-authorization-required' if not current else
+-                               ('continue-fixed-attempt' if matched else 'Root-exact-new-epoch-required')),
++                               ('continue-fixed-attempt' if allowed else 'Root-exact-new-epoch-required')),
+                 'mutation_authority':False}
+ 
+     def aggregate(self,q):
+@@ -641,7 +793,8 @@
+         statuses={t:view['tasks'].get(t,{}).get('status') for t in ids}
+         need(all(v=='SUCCEEDED' for v in statuses.values()),'effective_seven_incomplete')
+         return {'effective_required7':statuses,'historical_parity_status':q['tasks']['VERIFY-RUNTIME-PARITY']['status'],
+-            'raw_memory_parity':q[FIELD]['settlement']['after']['raw_memory_parity'],'global_accepted':False,
++            'raw_memory_parity':False,'global_accepted':False,
++            'host_memory_observation':self.ctl.observe(q,q[FIELD]['settlement']['after']),
+             'view_next_stage':view['current_stage'],'view_ready':[t for t,r in view['tasks'].items() if r['status']=='READY']}
+ 
+ 
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py
+@@ -48,7 +48,7 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+-    parser.add_argument('operation',choices=['rebind','renew','success-rebind','source-upgrade-rebind','attempt','inspect'])
++    parser.add_argument('operation',choices=['rebind','renew','success-rebind','source-upgrade-rebind','idle-replace','attempt','inspect'])
+     parser.add_argument('--root-context',required=True)
+     parser.add_argument('--root-context-sha256',required=True)
+     parser.add_argument('--expected-revision',type=int,required=True)
+@@ -61,7 +61,7 @@
+     bridge=configure_from_file(runtime,args.root_context,args.root_context_sha256,readonly_inspection=args.operation=='inspect')
+     need(runtime.sha256_file(bridge.ctl.path)==args.expected_queue_sha256,'cli_queue_prestate')
+     q=runtime.read_json(bridge.ctl.path);need(q['revision']==args.expected_revision,'cli_revision')
+-    if args.operation not in {'inspect','renew','success-rebind','source-upgrade-rebind'}:bridge.validate(q)
++    if args.operation not in {'inspect','renew','success-rebind','source-upgrade-rebind','idle-replace'}:bridge.validate(q)
+     if args.operation=='rebind':
+         need(args.task_id is None,'rebind_no_arbitrary_task');q=bridge.rebind(args.expected_revision,args.expected_queue_sha256)
+     elif args.operation=='renew':
+@@ -72,6 +72,9 @@
+     elif args.operation=='source-upgrade-rebind':
+         need(args.task_id is None,'source_upgrade_no_arbitrary_task')
+         q=bridge.source_upgrade_rebind(args.expected_revision,args.expected_queue_sha256)
++    elif args.operation=='idle-replace':
++        need(args.task_id is None,'idle_no_arbitrary_task')
++        q=bridge.idle_replace_before_first(args.expected_revision,args.expected_queue_sha256)
+     elif args.operation=='attempt':
+         need(args.task_id in bridge.c['tasks'],'cli_fixed_task')
+         env=dict(os.environ);env[CONTEXT_ENV]=args.root_context;env[HASH_ENV]=args.root_context_sha256
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py
+@@ -195,7 +195,15 @@
+         self.validate_settlement(value, "SUCCEEDED")
+         need(queue["project_root"] == str(self.project), "v8 project drift")
+         need(set(value["current_pre_hashes"]) == set(self.runtime._current_exact_six(queue)), "v8 exact-six targets drift")
+-        need(value["after"] == self.runtime.current_profile_memory_snapshot(queue), "v8 Host memory drift")
++        bridge=getattr(self.runtime,'POSTBUILD_NATIVE_BRIDGE',None)
++        if bridge is not None and bridge.c.get('package_host_observation_policy') is not None:
++            need(queue['queue_id']==bridge.c['queue_id'], 'v8 observation Queue scope')
++            original=self.runtime.read_json(bridge.ctl.path)
++            bridge.validate(original,check_metadata=False)
++            need(value==original['postbuild_resume']['settlement'], 'v8 authenticated settlement scope')
++            need(bridge.ctl.observe(original,value['after'])['package_guard_permitted'], 'v8 Host memory drift')
++        else:
++            need(value["after"] == self.runtime.current_profile_memory_snapshot(queue), "v8 Host memory drift")
+         policy = self.policy()
+         # Independently imported Agent callers need the approved project helper
+         # path too; restore their path after the existing v5 projection check.
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py
+@@ -9,7 +9,7 @@
+ def _v8_profile(queue=None):
+     import sys
+     profile_module = Path(__file__).with_name("current_profile_v8.py")
+-    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "78281929928d921df0e4487133e29d65502e889433277d25ee0b8753e18a4b00":
++    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "65a824d9b3fbd41506b63e9c76ba96f2c2b64a21ecf49bce497268dea32814d5":
+         raise QueueError("V8 profile module hash drift")
+     from current_profile_v8 import CurrentProfileV8
+     binding = V8_ROOT_PROFILE_CONTEXT
+@@ -80,7 +80,7 @@
+ def _v8_scope_module():
+     import importlib.util
+     profile_module = Path(__file__).with_name("current_profile_v8.py")
+-    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "78281929928d921df0e4487133e29d65502e889433277d25ee0b8753e18a4b00":
++    if profile_module.is_symlink() or not profile_module.is_file() or sha256_file(profile_module) != "65a824d9b3fbd41506b63e9c76ba96f2c2b64a21ecf49bce497268dea32814d5":
+         raise QueueError("V8 profile module hash drift before scope import")
+     module_path = Path(__file__).with_name("scope_engine_handover.py")
+     # Filled from exact staged bytes by the candidate freezer.
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -14,7 +14,7 @@
+ # Contract marker: enqueue-findings
+ # Contract marker: expected-revision
+ _PARTS_ROOT = _PartsPath(__file__).with_name("task_queue_parts")
+-_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '855e779bad515d82b48e8550c49c881917df607ac4c625bbedae9d90dd4aae14', 'part_09.py': 'e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130', 'part_10.py': 'df5bd14cedc45e518b1fa2f03e15cd5de848c6001396cb29b6c0f7e13835ed08', 'part_11.py': '3b8fb53e6da6ff643b4ce401fbfff2c207ac8a09a4d973332f1b4735d057f798', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '7c8ef81368459ba20f49a25d0b3289c1d535680821d6d0b8d69eec5bd4b25a6d'}
++_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '855e779bad515d82b48e8550c49c881917df607ac4c625bbedae9d90dd4aae14', 'part_09.py': 'e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130', 'part_10.py': 'df5bd14cedc45e518b1fa2f03e15cd5de848c6001396cb29b6c0f7e13835ed08', 'part_11.py': '3b8fb53e6da6ff643b4ce401fbfff2c207ac8a09a4d973332f1b4735d057f798', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': 'a1ee52c49557b564eccb2b30340da36c1f5444ed37855dcf35899f63536908d5'}
+ for _part_name, _expected_sha256 in _PART_SHA256.items():
+     _part_path = _PARTS_ROOT / _part_name
+     if not _part_path.is_file() or _part_path.is_symlink():
+@@ -32,7 +32,7 @@
+             exec(_part_code, globals(), globals())
+         finally:
+             globals()['__name__'] = _postbuild_original_name
+-        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '7707161c62344cb10006e611c70b142ab832995a13bcd32e5e962767926b8cf5', 'postbuild_resume_bridge.py': '463fc446cf8328a21be58c9e8027d1dbc2372120df3e93eab397158897d692bd', 'postbuild_resume_cli.py': '6ff6f7aa112381ddeebdde8d4eb5df4d8241b8780624b373d9d5c0a5f4a7b407'}
++        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': 'c04249e09ea7476f3718035b249c2c53d005fca635912d59f70060dd5848f89b', 'postbuild_resume_cli.py': '8dab99cdfd342fee7c7923dce88dbdc8e82bec3b3e1f93d5eab394c66447feb2'}
+         import sys as _postbuild_sys
+         for _postbuild_module_name, _postbuild_expected in _POSTBUILD_MODULE_SHA256.items():
+             _postbuild_path = _PartsPath(__file__).with_name(_postbuild_module_name)
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/prepare_source_upgrade_draft.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/prepare_source_upgrade_draft.py
+@@ -19,12 +19,22 @@
+ def main():
+     a=argparse.ArgumentParser()
+     for arg in ('previous-context','previous-context-sha256','queue-sha256','new-profile-context','new-profile-context-sha256','new-current-acceptance','new-current-acceptance-sha256','output-directory','final-context-name','final-migration-proof-name','final-root-authorization-name','fresh-memory-before','fresh-memory-before-sha256','fresh-memory-after','fresh-memory-after-sha256','new-evidence-directory'):a.add_argument('--'+arg,required=True)
++    a.add_argument('--idle-replace',action='store_true')
++    for key in ('queue-archive','queue-archive-sha256','readonly-receipt','readonly-receipt-sha256','final-history-acceptance-name'):
++        a.add_argument('--'+key)
++    a.add_argument('--package-append-observation',action='store_true')
+     a.add_argument('--queue-revision',required=True,type=int);args=a.parse_args()
++    need(not args.package_append_observation or args.idle_replace,'package observation requires explicit idle mode')
+     previous=read(args.previous_context,args.previous_context_sha256);project=Path(previous['project_root']);qp=Path(previous['queue_path'])
+     q=read(qp,args.queue_sha256);need(q['revision']==args.queue_revision,'Queue revision drift')
+-    epoch=q['postbuild_resume'];need('source_upgrade_parent' not in epoch,'one upgrade only')
++    epoch=q['postbuild_resume']
++    if not args.idle_replace:need('source_upgrade_parent' not in epoch and 'idle_replacement_parent' not in epoch,'one upgrade only')
++    else:
++        need(all(getattr(args,key) for key in ('queue_archive','queue_archive_sha256','readonly_receipt','readonly_receipt_sha256','final_history_acceptance_name')),'idle inputs required')
++        archived=read(args.queue_archive,args.queue_archive_sha256)
++        need(args.queue_archive_sha256==args.queue_sha256 and archived==q,'exact original Queue archive required')
+     need(epoch['native_frame']['active_attempt'] is None and all(t.get('lease') is None for t in q['tasks'].values()),'active lease')
+-    need(epoch['context_sha256']==sha(previous) and len(epoch['attempts'])==6 and all(t['status']=='SUCCEEDED' for t in epoch['attempts']),'complete previous context required')
++    need(epoch['context_sha256']==sha(previous) and (epoch['attempts']==[] if args.idle_replace else (len(epoch['attempts'])==6 and all(t['status']=='SUCCEEDED' for t in epoch['attempts']))),'complete previous context required')
+     profile=read(args.new_profile_context,args.new_profile_context_sha256)
+     need(set(profile)=={'project_root','queue_id','envelope_relative_path','envelope_sha256'} and profile['project_root']==str(project) and profile['queue_id']==q['queue_id'],'new profile context binding')
+     build=read(args.new_current_acceptance,args.new_current_acceptance_sha256)
+@@ -58,8 +68,8 @@
+     context['evidence_directory']=str(evidence)
+     context['new_pair_evidence_refs']=[side+':'+pair_refs[side]['relative_path']+'#sha256:'+pair_refs[side]['sha256'] for side in ('before','after')]
+ 
+-    for key in ('successful_epoch_rebind','source_upgrade_rebind','source_upgrade_parent_sha256','authorization_sha256','caller_dependency_repair','release_source_applicability_repair','previous_epoch_sha256','renewal_revision','renewal_queue_sha256'):context.pop(key,None)
+-    source=build['source_epoch_hashes'];need(source and source!=previous['source_code_hashes'],'new Source required')
++    for key in ('successful_epoch_rebind','source_upgrade_rebind','source_upgrade_parent_sha256','authorization_sha256','caller_dependency_repair','release_source_applicability_repair','previous_epoch_sha256','renewal_revision','renewal_queue_sha256','idle_replacement','idle_replacement_parent_sha256','package_host_observation_policy'):context.pop(key,None)
++    source=build['source_epoch_hashes'];need(source and (args.idle_replace or source!=previous['source_code_hashes']),'new Source required')
+     for relative,expected in source.items():
+         need(isinstance(relative,str) and relative.startswith(('scripts/','portable-runtime/.codex/agents/')) and '..' not in Path(relative).parts,'Source scope')
+         target=project/relative;need(target.resolve()==target and not any(p.is_symlink() for p in (target,*target.parents)),'Source symlink')
+@@ -67,7 +77,7 @@
+     live=Path(previous['live_projection_root']);livepins=copy.deepcopy(previous['live_code_hashes'])
+     for relative,binding in livepins.items():
+         expected=source[binding['source_relative']];need(digest((live/relative).read_bytes())==expected,'new Live drift');binding['sha256']=expected
+-    current=build['current_post_hashes'];need(set(current)==set(previous['current_post_hashes']) and current!=previous['current_post_hashes'],'new exact Current6 required')
++    current=build['current_post_hashes'];need(set(current)==set(previous['current_post_hashes']) and (args.idle_replace or current!=previous['current_post_hashes']),'new exact Current6 required')
+     for path,expected in current.items():need(digest(Path(path).read_bytes())==expected,'new Current drift')
+     context.update(source_code_hashes=source,live_code_hashes=livepins,current_post_hashes=current,
+         engine_sha256=digest((project/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py').read_bytes()),
+@@ -103,6 +113,52 @@
+         'memory_snapshot_rebind':memory_binding,'new_evidence_directory':str(evidence),
+         'historical_success_only':True,'new_fixed_six_success_inherited':False,
+         'host_memory_write_authorized':False,'source_current_write_authorized':False,'public_distribution_authorized':False}
++    history=None
++    if args.idle_replace:
++        receipt=read(args.readonly_receipt,args.readonly_receipt_sha256)
++        report=json.loads(receipt['stdout'])
++        need(receipt['exit_code']==0 and report['mutation_authority'] is False and report['active_attempt'] is None
++             and report['revision']==q['revision'] and receipt['queue_pre_sha256']==receipt['queue_post_sha256']==args.queue_sha256,'actual old readonly inspect required')
++        base=copy.deepcopy(q);f=base.pop('postbuild_resume');frame=f['native_frame']
++        for key in ('revision','updated_at','state','current_stage','counts'):base[key]=frame['original_header'][key]
++        base['events']=base['events'][:frame['original_event_count']]
++        if frame['original_failure_summary_present']:base['failure_summary']=frame['original_failure_summary']
++        else:base.pop('failure_summary',None)
++        # SDK canonical JSON includes a newline; original native identity uses it.
++        native_base=digest(packed(base)+b'\n')
++        history={'schema_version':'paishu/root-postbuild-idle-history-acceptance-v1','decision':'draft-unapproved',
++            'queue_id':q['queue_id'],'queue_revision':q['revision'],'queue_raw_sha256':args.queue_sha256,
++            'context_raw_sha256':args.previous_context_sha256,'native_base_sha256':native_base,'epoch_sha256':sha(epoch),
++            'readonly_command_receipt':{'relative_path':str(Path(args.readonly_receipt).relative_to(project)),'sha256':args.readonly_receipt_sha256},
++            'source_code_hashes':previous['source_code_hashes'],'live_code_hashes':previous['live_code_hashes'],
++            'current_post_hashes':previous['current_post_hashes'],'readonly_result':report,'mutation_authority':False}
++        name=args.final_history_acceptance_name;need(Path(name).name==name and name.endswith('.json'),'history name invalid')
++        idle={'queue_archive_relative_path':str(Path(args.queue_archive).relative_to(project)),'queue_archive_sha256':args.queue_archive_sha256,
++            'previous_context_relative_path':str(Path(args.previous_context).relative_to(project)),'previous_context_sha256':args.previous_context_sha256,
++            'history_acceptance_relative_path':str((final/name).relative_to(project)),'history_acceptance_sha256':'ROOT-FINALIZE-HISTORY-SHA-REQUIRED',
++            'approval_relative_path':str((final/args.final_migration_proof_name).relative_to(project)),'approval_sha256':'ROOT-FINALIZE-MIGRATION-SHA-REQUIRED'}
++        context.pop('source_upgrade_rebind',None);context.pop('source_upgrade_parent_sha256',None)
++        context.update(idle_replacement=idle,idle_replacement_parent_sha256='ROOT-FINALIZE-IDLE-PARENT-SHA-REQUIRED')
++        policy=None
++        if args.package_append_observation:
++            policy={'schema_version':'paishu/package-host-append-observation-v1','scope':'current-package-only',
++                'append_root':'extensions/skysight/resources/','host_memory_payload':'excluded','actor_attribution':'unknown',
++                'raw_memory_acceptance':False,'global_accepted':False}
++            context['package_host_observation_policy']=policy
++        proof={'schema_version':'paishu/root-postbuild-idle-replace-v1','decision':'draft-unapproved',
++            'scope':'idle-before-first-fixed-attempt','queue_id':q['queue_id'],'queue_sha256':args.queue_sha256,
++            'queue_revision':q['revision'],'previous_context_sha256':args.previous_context_sha256,'previous_epoch_sha256':sha(epoch),
++            'history_acceptance_sha256':'ROOT-FINALIZE-HISTORY-SHA-REQUIRED','native_base_sha256':native_base,
++            'new_source_code_hashes':source,'new_live_code_hashes':livepins,'new_engine_sha256':context['engine_sha256'],
++            'new_root_profile_sha256':context['root_profile_sha256'],'new_current_post_hashes':current,
++            'new_current_acceptance_sha256':context.get('new_current_acceptance_sha256'),
++            'new_caller_environment_sha256':sha(context.get('caller_environment_bindings',{})),
++            'fresh_pair_evidence':pair_refs,'old_snapshot_sha256':sha(epoch['settlement']['after']),
++            'new_snapshot_sha256':sha(fresh_after),'stable_pair_sha256':sha({'before':fresh_before,'after':fresh_after}),
++            'metadata_delta_sha256':sha(change),'package_host_observation_policy':policy,'new_evidence_directory':str(evidence),
++            'new_fixed_six_success_inherited':False,'actor_attribution':'unknown','host_memory_write_authorized':False,
++            'source_current_write_authorized':False,'public_distribution_authorized':False,
++            'issued_at':'ROOT-CURRENT-UTC-WHOLE-SECOND-REQUIRED','expires_at':'ROOT-BOUNDED-EXPIRY-REQUIRED'}
+     instructions={'status':'draft-unapproved','mutation_authority':False,'production_operation_performed':False,
+         'finalization':['Root independently accept new Source/Live pins, actual Current build, sealed old success, exact fresh metadata pair and unknown-actor delta',
+         'Root fill proof decision approved and current issued/expires; write exact final proof 0600',
+@@ -113,7 +169,16 @@
+         'Run source-upgrade-rebind with exact Queue revision/SHA; then run all six fixed tasks against newly read Queue CAS'],
+         'root_final_context_path':str(final/args.final_context_name),
+         'queue_unchanged_sha256':digest(qp.read_bytes())}
+-    for name,data in [('DRAFT-CONTEXT.json',context),('DRAFT-MIGRATION-PROOF.json',proof),('ROOT-FINALIZATION-INSTRUCTIONS.json',instructions)]:
++    if args.idle_replace:
++        instructions['finalization']=['Root accept frozen historical inspection and exact original Queue archive; set DRAFT-HISTORY-ACCEPTANCE.decision accepted and save final history 0600',
++            'Set proof.history_acceptance_sha256 and context.idle_replacement.history_acceptance_sha256 to final history raw SHA',
++            'Root explicitly approve package append observation if selected; set proof decision approved and UTC whole-second issued/expires; save exact final proof 0600',
++            'Set context.idle_replacement.approval_sha256 to final proof raw SHA; set idle_replacement_parent_sha256=sha({schema_version:paishu/postbuild-idle-parent-v1,**context.idle_replacement})',
++            'Root create fresh existing AUTH_SCHEMA exact context hash excluding authorization_sha256; set final auth raw SHA; save context0600 and independent caller SHA',
++            'Run idle-replace with exact Queue CAS; run six real gates; every report retains full Host metadata/delta and rawparity=false/globalfalse']
++    outputs=[('DRAFT-CONTEXT.json',context),('DRAFT-MIGRATION-PROOF.json',proof),('ROOT-FINALIZATION-INSTRUCTIONS.json',instructions)]
++    if history is not None:outputs.append(('DRAFT-HISTORY-ACCEPTANCE.json',history))
++    for name,data in outputs:
+         p=out/name;p.write_bytes(packed(data));p.chmod(0o600)
+     need(digest(qp.read_bytes())==args.queue_sha256,'Queue drift while preparing drafts')
+     print(json.dumps({'status':'draft-unapproved','draft_directory':str(out),'queue_write':False,'Source_write':False,'Current_write':False,'Live_write':False,'memory_write':False}))
+--- tests/test_postbuild_resume_expiry_success.py
++++ tests/test_postbuild_resume_expiry_success.py
+@@ -580,8 +580,189 @@
+         self.assertFalse((self.auth.parent/'ROOT-AUTH.json').exists())
+         self.assertEqual(before,self.qpath.read_bytes())
+ 
++    def idle_fixture(self,policy=True,deploy=True):
++        import subprocess
++        q,old=self.prepare_upgrade(with_failed_history=True)
++        q=self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(q[pb.FIELD]['attempts'],[]);self.assertEqual(len(q[pb.FIELD]['native_frame']['epoch_history']),2)
++        self.idle_old_queue=copy.deepcopy(q);self.idle_old_context=copy.deepcopy(self.context)
++        previous=self.auth.with_name('idle-previous-context.json');previous.write_bytes(pb.packed(self.context));previous.chmod(0o600)
++        archive=self.auth.with_name('idle-original-raw-queue.json');archive.write_bytes(self.qpath.read_bytes());archive.chmod(0o600)
++        # Actual readonly CLI on the old SDK pins before self-deployment.
++        self.context_path=previous
++        inspected=self.cli_subprocess('inspect',q);self.assertEqual(inspected.returncode,0,inspected.stderr.decode())
++        receipt={'argv':[sys.executable,'-B',str(n.base.SDK/'postbuild_resume_cli.py'),'inspect',
++            '--root-context',str(self.context_path),'--root-context-sha256',hashlib.sha256(self.context_path.read_bytes()).hexdigest(),
++            '--expected-revision',str(q['revision']),'--expected-queue-sha256',r.sha256_file(self.qpath)],
++            'exit_code':0,'stdout':inspected.stdout.decode(),'stderr':inspected.stderr.decode(),
++            'queue_pre_sha256':r.sha256_file(self.qpath),'queue_post_sha256':r.sha256_file(self.qpath),
++            'context_sha256':hashlib.sha256(self.context_path.read_bytes()).hexdigest(),'Source_pins':copy.deepcopy(self.context['source_code_hashes']),'inspection_mutated_Queue':False}
++        # Preserve exact actual argv/context bytes used by the readonly subprocess.
++        rp=self.auth.with_name('idle-readonly-actual.json');rp.write_bytes(pb.packed(receipt));rp.chmod(0o600)
++        if deploy:
++            self.code.write_bytes(b'synthetic second Source deployment\n');self.livecode.write_bytes(self.code.read_bytes())
++            rel=self.code.relative_to(self.root).as_posix();h=hashlib.sha256(self.code.read_bytes()).hexdigest()
++            self.context['source_code_hashes'][rel]=h;self.context['live_code_hashes']['agents/example.py']['sha256']=h
++            targets=list(self.currents);command=[sys.executable,'-I','-S','-B','-c',"from pathlib import Path;[Path(p).write_bytes(b'synthetic idle build\\n') for p in "+repr(targets)+"]"]
++            built=subprocess.run(command,capture_output=True);self.assertEqual(built.returncode,0,built.stderr.decode())
++            self.context['current_post_hashes']={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in targets}
++            result={'task_id':pb.BUILD,'outcome':'SUCCEEDED','runtime_mutation':True,'current_build_settlement_receipt':{'current_post_hashes':self.context['current_post_hashes']}}
++            acceptance={'schema_version':'paishu/root-postbuild-new-current-evidence-v1','decision':'accepted','queue_id':q['queue_id'],
++                'source_epoch_hashes':self.context['source_code_hashes'],'current_post_hashes':self.context['current_post_hashes'],
++                'actual_build_result':result,'actual_build_command_sha256':pb.sha({'argv':command,'exit_code':0}),'no_source_or_memory_write':True}
++            ep=self.auth.with_name('idle-built-current.json');ep.write_bytes(pb.packed(acceptance));ep.chmod(0o600)
++        else:ep=self.root/self.context['new_current_acceptance_relative_path']
++        for key in ('successful_epoch_rebind','source_upgrade_rebind','source_upgrade_parent_sha256'):self.context.pop(key,None)
++        # Root independently accepts fresh metadata including an existing resource directory.
++        self.new=copy.deepcopy(self.new)
++        for path in ('extensions','extensions/skysight','extensions/skysight/resources'):
++            self.new['live_entries'].append(dict(path=path,kind='directory',sha256=None,mode=493,size=0))
++        self.new['live_entries'].sort(key=lambda x:x['path']);self.refresh_raw(self.new)
++        freshpaths=[]
++        for side in ('before','after'):
++            fp=self.auth.with_name('idle-fresh-'+side+'.json');fp.write_bytes(pb.packed(self.new));fp.chmod(0o600);freshpaths.append(fp)
++        engine_target=self.root/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py'
++        engine_target.parent.mkdir(parents=True,exist_ok=True);engine_target.write_bytes((n.base.SDK/'task_queue.py').read_bytes())
++        profile=self.auth.with_name('idle-profile.json');profile.write_bytes(pb.packed(self.context['root_profile_context']))
++        evidence=Path(self.context['evidence_directory']).with_name('idle-evidence');evidence.mkdir()
++        draft=self.auth.parent/'idle-drafts'
++        argv=[sys.executable,'-B',str(n.base.SDK/'prepare_source_upgrade_draft.py'),'--idle-replace',
++            '--previous-context',str(previous),'--previous-context-sha256',hashlib.sha256(previous.read_bytes()).hexdigest(),
++            '--queue-sha256',r.sha256_file(self.qpath),'--queue-revision',str(q['revision']),
++            '--queue-archive',str(archive),'--queue-archive-sha256',r.sha256_file(archive),
++            '--readonly-receipt',str(rp),'--readonly-receipt-sha256',r.sha256_file(rp),'--final-history-acceptance-name','idle-history.json',
++            '--new-profile-context',str(profile),'--new-profile-context-sha256',r.sha256_file(profile),
++            '--new-current-acceptance',str(ep),'--new-current-acceptance-sha256',r.sha256_file(ep),
++            '--fresh-memory-before',str(freshpaths[0]),'--fresh-memory-before-sha256',r.sha256_file(freshpaths[0]),
++            '--fresh-memory-after',str(freshpaths[1]),'--fresh-memory-after-sha256',r.sha256_file(freshpaths[1]),
++            '--new-evidence-directory',str(evidence),'--output-directory',str(draft),
++            '--final-context-name','idle-context.json','--final-migration-proof-name','idle-proof.json','--final-root-authorization-name','idle-auth.json']
++        if policy:argv.append('--package-append-observation')
++        before=self.qpath.read_bytes();prepared=subprocess.run(argv,capture_output=True);self.assertEqual(prepared.returncode,0,prepared.stderr.decode());self.assertEqual(before,self.qpath.read_bytes())
++        self.assertEqual(len(list(draft.glob('*.json'))),4)
++        history=json.loads((draft/'DRAFT-HISTORY-ACCEPTANCE.json').read_bytes());self.assertEqual(history['decision'],'draft-unapproved');history['decision']='accepted'
++        hp=self.auth.with_name('idle-history.json');hp.write_bytes(pb.packed(history));hp.chmod(0o600)
++        self.context=json.loads((draft/'DRAFT-CONTEXT.json').read_bytes());proof=json.loads((draft/'DRAFT-MIGRATION-PROOF.json').read_bytes())
++        proof.update(decision='approved',issued_at='2026-01-01T00:00:00+00:00',expires_at='2027-01-01T00:00:00+00:00',history_acceptance_sha256=r.sha256_file(hp))
++        self.idle_proof=proof;self.idle_proof_path=self.auth.with_name('idle-proof.json')
++        self.context['idle_replacement']['history_acceptance_sha256']=r.sha256_file(hp)
++        self.auth=self.auth.with_name('idle-auth.json');self.context['authorization_relative_path']=str(self.auth.relative_to(self.root))
++        self.freeze_idle();return q,archive
++
++    def freeze_idle(self):
++        self.idle_proof_path.write_bytes(pb.packed(self.idle_proof));self.idle_proof_path.chmod(0o600)
++        self.context['idle_replacement']['approval_sha256']=r.sha256_file(self.idle_proof_path)
++        self.context['idle_replacement_parent_sha256']=pb.sha({'schema_version':'paishu/postbuild-idle-parent-v1',**self.context['idle_replacement']})
++        self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install()
++
++    def refresh_raw(self,snapshot):
++        snapshot['raw_diff']=r.expected_raw_memory_diffs(snapshot['portable_entries'],snapshot['live_entries'])
++        snapshot['raw_difference_count']=len(snapshot['raw_diff']);snapshot['raw_diff_sha256']=r.sha256_bytes(r.canonical_json(snapshot['raw_diff']));snapshot['raw_memory_parity']=False
++
++    def append_resource(self):
++        self.new['live_entries'].append(dict(path='extensions/skysight/resources/new.md',kind='file',sha256='f'*64,mode=420,size=5))
++        self.new['live_entries'].sort(key=lambda x:x['path']);self.refresh_raw(self.new);self.meta_save()
++
++    def test_idle_self_deployment_source_parent_failed2_full_child_chain(self):
++        q,archive=self.idle_fixture();oldraw=archive.read_bytes();result=self.cli_subprocess('idle-replace',q)
++        self.assertEqual(result.returncode,0,result.stderr.decode());q=json.loads(self.qpath.read_bytes())
++        self.assertEqual(archive.read_bytes(),oldraw);self.assertEqual(q['tasks'],self.idle_old_queue['tasks']);self.assertEqual(q[pb.FIELD]['attempts'],[])
++        self.assertEqual(len(json.loads(oldraw)[pb.FIELD]['native_frame']['epoch_history']),2)
++        self.assertTrue(all(self.bridge.effective(q)['tasks'][t]['status']!='SUCCEEDED' for t in pb.TASKS))
++        self.append_resource()
++        # Exercise actual V8 method, not the transport's equality stub.
++        from types import SimpleNamespace
++        fake=SimpleNamespace(runtime=r,project=self.root,_execution_authority=lambda:None,
++            validate_settlement=lambda v,o:None,policy=lambda:{'synthetic':True})
++        r.POSTBUILD_NATIVE_BRIDGE=self.bridge
++        CurrentProfileV8.live_binding(fake,q,q[pb.FIELD]['settlement'])
++        # Child script and SDK bootstrap remain real; V8 call is additionally covered above.
++        r.validate_v8_profile_live_binding=lambda queue,value:CurrentProfileV8.live_binding(fake,queue,value)
++        for t in pb.TASKS:q=self.run_task(q,t)
++        self.assertTrue(all(x['status']=='SUCCEEDED' for x in q[pb.FIELD]['attempts']))
++        self.assertTrue(q[pb.FIELD]['attempts'][0]['pre_command_observation']['observed_drift'])
++        self.assertEqual(q[pb.FIELD]['attempts'][0]['post_command_guard'],'package_append_observed')
++        self.assertFalse(self.bridge.aggregate(q)['raw_memory_parity']);self.assertFalse(self.bridge.aggregate(q)['global_accepted'])
++        with self.assertRaisesRegex(ValueError,'idle_zero_attempt'):self.bridge.idle_replace_before_first(q['revision'],r.sha256_file(self.qpath))
++        with self.assertRaisesRegex(ValueError,'single_parent'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
++
++    def test_idle_policy_scope_old_file_kind_mode_hash_delete_portable_reject(self):
++        q,archive=self.idle_fixture();q=self.bridge.idle_replace_before_first(q['revision'],r.sha256_file(self.qpath));baseline=copy.deepcopy(self.new)
++        file_index=next(i for i,x in enumerate(baseline['live_entries']) if x['kind']=='file')
++        mutations=[lambda s:s['live_entries'].append(dict(path='other.md',kind='file',sha256='a'*64,mode=420,size=1)),
++            lambda s:s['live_entries'].append(dict(path='extensions/skysight/resources/newdir',kind='directory',sha256=None,mode=493,size=0)),
++            lambda s:s['live_entries'][file_index].update(kind='directory',sha256=None,size=0),lambda s:s['live_entries'][0].update(mode=384),lambda s:s['live_entries'][file_index].update(sha256='e'*64),
++            lambda s:s['live_entries'].pop(),lambda s:s['portable_entries'][0].update(size=8)]
++        for case_index,mutate in enumerate(mutations):
++            print("IDLE_POLICY_NEGATIVE_CASE="+str(case_index))
++            self.new=copy.deepcopy(baseline);mutate(self.new);self.new['live_entries'].sort(key=lambda x:x['path'])
++            try:self.refresh_raw(self.new)
++            except r.QueueError:pass  # Deliberate file/directory mismatch is rejected by actual sampler validation.
++            before=self.qpath.read_bytes()
++            with self.assertRaisesRegex((ValueError,r.QueueError),'metadata_drift|type drift'):self.bridge.start(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath))
++            self.assertEqual(before,self.qpath.read_bytes())
++        self.new=baseline
++
++    def test_idle_no_policy_strict_and_proof_parent_CAS_reject(self):
++        q,archive=self.idle_fixture(policy=False);before=self.qpath.read_bytes();proof=copy.deepcopy(self.idle_proof)
++        self.idle_proof['host_memory_write_authorized']=True;self.freeze_idle()
++        with self.assertRaisesRegex(ValueError,'independent_approval'):self.bridge.idle_replace_before_first(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(before,self.qpath.read_bytes());self.idle_proof=proof;self.freeze_idle()
++        with self.assertRaisesRegex(ValueError,'prestate'):self.bridge.idle_replace_before_first(q['revision']+1,r.sha256_file(self.qpath))
++        q=self.bridge.idle_replace_before_first(q['revision'],r.sha256_file(self.qpath));self.append_resource()
++        with self.assertRaisesRegex((ValueError,r.QueueError),'metadata_drift|type drift'):self.bridge.start(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath))
++        raw=archive.read_bytes();archive.write_bytes(raw+b' ')
++        with self.assertRaisesRegex(ValueError,'hash drift'):self.bridge.inspect()
++        archive.write_bytes(raw)
++
++
++
++    def test_idle_already_observed_append_cannot_change_or_disappear(self):
++        q,archive=self.idle_fixture();q=self.bridge.idle_replace_before_first(q['revision'],r.sha256_file(self.qpath))
++        self.append_resource();r.validate_v8_profile_live_binding=lambda q,v:None
++        q=self.run_task(q,pb.TASKS[0]);self.assertEqual(q[pb.FIELD]['attempts'][0]['status'],'SUCCEEDED')
++        baseline=copy.deepcopy(self.new);idx=next(i for i,x in enumerate(self.new['live_entries']) if x['path'].endswith('/new.md'))
++        for mutate in (lambda:self.new['live_entries'][idx].update(sha256='e'*64),lambda:self.new['live_entries'].pop(idx)):
++            self.new=copy.deepcopy(baseline);mutate();self.refresh_raw(self.new);before=self.qpath.read_bytes()
++            with self.assertRaisesRegex(ValueError,'metadata_drift'):self.bridge.start(pb.TASKS[1],q['revision'],r.sha256_file(self.qpath))
++            self.assertEqual(before,self.qpath.read_bytes())
++        self.new=baseline;self.meta_save()
++        # An observed file changing during a real command makes the attempt FAILED.
++        import subprocess
++        actual=subprocess.run
++        def modify_after_command(*args,**kwargs):
++            completed=actual(*args,**kwargs);self.new['live_entries'][idx]['size']=99;self.refresh_raw(self.new);return completed
++        with patch('postbuild_resume_bridge.subprocess.run',side_effect=modify_after_command):q=self.run_task(q,pb.TASKS[1])
++        self.assertEqual(q[pb.FIELD]['attempts'][-1]['status'],'FAILED')
++        self.assertEqual(q[pb.FIELD]['attempts'][-1]['post_command_guard'],'metadata_drift')
++        self.assertFalse(q[pb.FIELD]['attempts'][-1]['metadata_observation']['package_guard_permitted'])
++
++
++    def test_idle_final_status_drift_settles_failed_and_releases_lease(self):
++        q,archive=self.idle_fixture();q=self.bridge.idle_replace_before_first(q['revision'],r.sha256_file(self.qpath));self.append_resource()
++        r.validate_v8_profile_live_binding=lambda q,v:None
++        for task in pb.TASKS[:-1]:q=self.run_task(q,task)
++        # Completed observation checkpoints do not make the original epoch equal.
++        with patch('postbuild_resume.CurrentProfileV8',return_value=self.profile):
++            readonly=NativeBridge(r,self.context,readonly_inspection=True);report=readonly.inspect()
++        self.assertFalse(report['metadata_matches_epoch']);self.assertTrue(report['package_guard_permitted'])
++        self.assertEqual(report['next_action'],'continue-fixed-attempt')
++        original=self.bridge._finish
++        def mutate_just_before_finish(*args,**kwargs):
++            item=next(x for x in self.new['live_entries'] if x['path'].endswith('/new.md'));item['sha256']='e'*64;self.refresh_raw(self.new)
++            return original(*args,**kwargs)
++        with patch.object(self.bridge,'_finish',side_effect=mutate_just_before_finish):q=self.run_task(q,pb.TASKS[-1])
++        self.assertEqual(q[pb.FIELD]['attempts'][-1]['status'],'FAILED')
++        self.assertEqual(q[pb.FIELD]['attempts'][-1]['result']['outcome'],'FAILED')
++        self.assertIsNone(q[pb.FIELD]['native_frame']['active_attempt'])
++        self.assertEqual(q[pb.FIELD]['attempts'][-1]['post_command_guard'],'metadata_drift')
++        self.assertEqual(q['tasks'],self.idle_old_queue['tasks'])
++
++
+ for _name in n.NativeTests.__dict__:
+     if _name.startswith('test_'):setattr(ExpirySuccessTests,_name,None)
++
++
+ if __name__=='__main__':
+     names=[name for name,value in ExpirySuccessTests.__dict__.items() if name.startswith('test_') and callable(value)]
+     result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(ExpirySuccessTests(name) for name in names))

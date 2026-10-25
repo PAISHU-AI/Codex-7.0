@@ -1,0 +1,7 @@
+import subprocess,sys,hashlib,json,time
+from pathlib import Path
+P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/lifecycle-g';Q=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261004-residual-license-host-successor-g.json';D=P/'00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20261004-030000'
+assert not D.exists();q=json.loads(Q.read_text());assert q['revision']==86 and q['tasks']['AUDIT-GENERATE-ARTIFACTS']['status']=='READY';before=hashlib.sha256(Q.read_bytes()).hexdigest();argv=[sys.executable,'-B',str(P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py'),'--queue',str(Q)];start=time.monotonic();r=subprocess.run(argv,cwd=P,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
+for ext,data in [('stdout',r.stdout),('stderr',r.stderr)]:
+ f=O/('G-AUDIT7-CANONICAL-GENERATOR.'+ext);assert not f.exists();f.write_bytes(data)
+v={'argv':argv,'exit_code':r.returncode,'elapsed_seconds':time.monotonic()-start,'queue_pre_sha256':before,'queue_post_sha256':hashlib.sha256(Q.read_bytes()).hexdigest(),'stdout_sha256':hashlib.sha256(r.stdout).hexdigest(),'stderr_sha256':hashlib.sha256(r.stderr).hexdigest(),'native_task_not_completed':True};f=O/'G-AUDIT7-CANONICAL-GENERATOR-RECEIPT.json';assert not f.exists();f.write_text(json.dumps(v,indent=2)+'\n');print(json.dumps(v));raise SystemExit(r.returncode)

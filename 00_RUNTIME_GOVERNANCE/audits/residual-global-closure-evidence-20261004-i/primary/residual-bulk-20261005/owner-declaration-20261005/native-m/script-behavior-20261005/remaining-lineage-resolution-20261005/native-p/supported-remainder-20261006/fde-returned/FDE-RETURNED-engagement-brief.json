@@ -1,0 +1,81 @@
+{
+  "schema_version": "paishu-fde-agent/engagement-brief-v1",
+  "run_id": "fde-review-p200-external6-delta-20261006",
+  "engagement_id": "paishu-internal-p200-terminal-and-external6-correction-20261006",
+  "primary_owner": "paishu-cto-agent",
+  "target_user": "PAISHU internal runtime delivery customer",
+  "problem_statement": "新 P200 终态及原 external6 历史闭环需要有界核验并修正过时措辞；本次机械比较首次执行失败。",
+  "desired_outcome": "返回已通过的精确读哈希证据和失败边界，交由 Primary 接管；不重跑等价 FDE 比较。",
+  "current_workflow": [
+    "CTO 精确有界 handoff，经 Root artifact/digest 授权，由 Primary 调用注册 FDE。",
+    "实际读取 mandatory bootstrap/runtime 和 exact10，计算 SHA-256 与字节长度。",
+    "41 字段及 6 关系比较尝试失败，停止并返回 partial。"
+  ],
+  "baseline": {
+    "observed_state": "handoff/Root授权/plan/runtime6/exact10 哈希通过；新的字段/关系机械结果未返回。",
+    "evidence_status": "partial",
+    "measures": [
+      "exact10 hash/bytes passed",
+      "returned field comparisons accepted=0",
+      "returned relationship comparisons accepted=0",
+      "retry=0"
+    ]
+  },
+  "success_metrics": [
+    {
+      "name": "frozen_read_integrity",
+      "pass_condition": "exact10 哈希和字节长度全部匹配",
+      "evidence_source": "tools.exec_command chunk 9e2e66 exit0"
+    },
+    {
+      "name": "mechanical_review_completion",
+      "pass_condition": "41 字段和 6 关系返回 expected/observed/pass；四回执实例真实验证",
+      "evidence_source": "本次未达成；functions.exec JSON.parse 包装失败"
+    }
+  ],
+  "scope": {
+    "in_scope": [
+      "Root 绑定的新 P200/external6 exact10 REVIEW",
+      "失败证据与归属边界返回"
+    ],
+    "out_of_scope": [
+      "旧 K39 重试或 canonical P39 比较",
+      "tmp 实际扫描/lstat/删除",
+      "Source/Live/Current/Queue/HostMemory/DB/Root/UI/hook 写入",
+      "网络、Skill、child spawn、schema 安装、测试、发布"
+    ],
+    "target_systems": [
+      "exact10 governed receipt files"
+    ]
+  },
+  "systems": [
+    "local read-only filesystem",
+    "functions.exec",
+    "tools.exec_command"
+  ],
+  "data_classes": [
+    "internal"
+  ],
+  "constraints": [
+    "R0/read_only/foreground",
+    "max8 substantive tool calls/max3 turns/max600 seconds/0 retry",
+    "首次失败后 Primary 接管",
+    "不递归跟随引用"
+  ],
+  "assumptions": [
+    "Parent 提供的 authentic CTO handoff 为本次入口；Root exact artifact/digest 授权已读且匹配。"
+  ],
+  "acceptance_criteria": [
+    "不得将哈希通过升级为字段/关系验证通过。",
+    "保留旧 FDE partial/0、Primary39、Root39 的独立归属。",
+    "本次 partial 必须保留机械执行失败及 provenance 缺口。"
+  ],
+  "source_evidence": [
+    "743bf7 mandatory bootstrap/runtime read exit0",
+    "8eaf58 handoff and Root authorization read/hash exit0",
+    "9e2e66 plan/runtime6/exact10 read/hash exit0",
+    "functions.exec visible SyntaxError; Python output began Traceback; no returned matrix"
+  ],
+  "risk_tier": "R0"
+}
+

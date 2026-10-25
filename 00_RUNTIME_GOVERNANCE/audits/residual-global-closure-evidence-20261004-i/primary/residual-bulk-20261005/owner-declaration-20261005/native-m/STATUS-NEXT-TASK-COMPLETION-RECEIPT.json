@@ -1,0 +1,51 @@
+{
+  "revision": 24,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AUTHORITY-DRIFT-FRESHNESS"
+      ],
+      "domains": [],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-NEXT-TASK",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Publish the exact next READY, WAITING_APPROVAL, manual, or terminal task"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-NEXT-TASK",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Continue unique same-ID M STATUS to real G01-G15 AUDIT. Use actual typed Findings and strict audit7, then Root precise Source14/Current6 authority. Do not fabricate G15, inherit old approvals, or treat historical K required7 as M verification.",
+      "evidence_refs": [
+        "Root-NavSource6:2a4f2f6b100f819610f415aa3531023c1dcb50d83447f724b8bab465594d7f56",
+        "Root-Source237:0aec362738baeba3804b9cdfa4533e4622a1a02c67d2a755455ffe2fc5d7f206",
+        "Root-Live-nav7:890c2db9a32adf74fc6cf5530d22f7fef16602c7d0f8c774eb5132217a2c8a27",
+        "Root-M-profile:dcbec8f3b370fbabbbc4ad9ec13269ca98a3b13631175860f5713c4162e81a8f",
+        "native:STATUS-AUTHORITY-DRIFT-FRESHNESS:e8eafb7f54f540b916618c2549855bb4229c393c8fe82f4108b51c259187bd4c"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "ba80b248dcce89c961cc44099a10f543dfec25b922dd7711c504db186ad52d4e"
+}

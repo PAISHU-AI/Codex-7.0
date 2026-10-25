@@ -1,0 +1,11 @@
+--- 
++++ 
+@@ -42,7 +42,7 @@
+     p = PurePosixPath(relative)
+     source.need(not p.is_absolute() and '..' not in p.parts and str(p) == relative and '\\' not in relative, 'supplement_path')
+     source.need(relative == MEMBER_PATH and p.suffix == '.md' and p.name != 'SKILL.md', 'supplement_forbidden_or_unreviewed_member')
+-    source.need(row['canonical_sha256'] == material['sha256'] == MATERIAL_SHA, 'supplement_material_binding')
++    source.need(row['canonical_sha256'] == review['material_sha256'] == MATERIAL_SHA, 'supplement_material_binding')
+     source.need(all(row[k] == v and type(row[k]) is type(v) for k, v in DECISIONS.items()), 'supplement_rights_or_license_upgrade')
+     return row
+ 

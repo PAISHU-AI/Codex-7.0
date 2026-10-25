@@ -1,0 +1,52 @@
+{
+  "revision": 68,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "AUDIT-GLOBAL-MEMORY"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G07"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G07",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G07 User Preferences"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G07",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Current user-preference/global-memory collector is manual; supported guidance metadata reads are distinct from exact Host-managed bytes. No Memory overwrite or preference authority inferred.",
+      "evidence_refs": [
+        "native:AUDIT-GLOBAL-MEMORY:16c1d03ef415b5d6888345328a5e7894bfa429193137d01e6fc3a8d2e61599b0",
+        "Root-G-Live9:8a4177343cb3cf9ad012f10f89b8307c736d0c41f9165e15c3b73a7c85587086",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-G-Host-schema:a38e0325f579baebce36d66adc35f0cdf67bc0cd36373cc90a0a9b174c32ade3"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "65bf16f1ebb5edc0e103b5cf739dc7a2a4205c78d611ff51292ab5659a047cf8"
+}

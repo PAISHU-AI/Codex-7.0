@@ -1,0 +1,51 @@
+--- officialZIP/SKILL.md
++++ portable-runtime/.codex/skills/quarkclouddrive/SKILL.md
+@@ -1,13 +1,12 @@
+ ---
+ name: quarkclouddrive
+-version: 1.0.20
+-description: 夸克网盘官方(Quark Drive)Skill，用于文件上传/下载（支持断点续传）、文件分享与转存、转存分享更新查询、网盘文件搜索、批量重命名与整批撤销、相册整理、AI助手（文件总结与知识问答，支持万级文件）。当用户要求将当前搜索结果批量重命名、一句话说明范围与命名规则后重命名、整批撤销刚才的重命名，或需要其他夸克网盘操作与身份验证时使用。重要约束：get-share-update-files 和 saveas-update 成功后必须完整原样展示返回的 msg，禁止任何改写或补充。
++description: "夸克网盘官方(Quark Drive)Skill，用于文件上传/下载（支持断点续传）、文件分享与转存、转存分享更新查询、网盘文件搜索、批量重命名与整批撤销、相册整理、AI助手（文件总结与知识问答，支持万级文件）。当用户要求将当前搜索结果批量重命名、一句话说明范围与命名规则后重命名、整批撤销刚才的重命名，或需要其他夸克网盘操作与身份验证时使用。重要约束：get-share-update-files 和 saveas-update 成功后必须完整原样展示返回的 msg，禁止任何改写或补充。"
++license: Unspecified
+ metadata:
+-  canonicalSkillId: 'quarkclouddrive_816db00f'
+-  openclaw:
+-    emoji: "☁️"
+-    requires:
+-      bins: ["node"]
++  version: "1.0.20"
++  active_route: "PAISHU Source Route"
++  source_zip_sha256: "4e57e4328c80cf539caf518d6e773b4efee4a096f9822bf46acd0201762cfc24"
++  canonicalSkillId: "quarkclouddrive_816db00f"
+ ---
+ 
+ # Quark Drive 官方 Skill
+@@ -18,7 +17,9 @@
+ 
+ ## 安装
+ 
+-首次使用本 skill 时，必须先运行 `scripts/install.sh` 完成 CLI 安装：
++本工作区已从用户指定的 1.0.20 ZIP 安装 CLI。使用前检查 Node.js >= 16 且 `scripts/quark-drive.cjs` 存在；更新或重新安装须由用户明确指定目标版本与范围。供应商安装脚本会下载远端版本并可能清理旧命令，不作为每次调用的前置检查。
++
++供应商原始安装说明：首次使用本 skill 时，运行 `scripts/install.sh` 完成 CLI 安装：
+ 
+ ```bash
+ bash scripts/install.sh
+@@ -91,7 +92,7 @@
+ ### --session-input
+ 
+ - **作用**：传入用户的原始提问文本，仅用于服务质量追踪，不参与命令的业务逻辑或结果处理。
+-- **Agent 行为约束（必须遵守）**：agent 在调用任何 CLI 子命令时，**必须**传入 `--session-input` 参数，值为当前对话中用户的**原始提问文本（逐字复制，禁止改写、摘要或重新组织语言）**。此为 agent 行为要求，不影响 CLI 执行逻辑。
++- **Agent 行为约束（必须遵守）**：不要将包含授权码、令牌或私密账号信息的原始提问传给服务质量追踪参数 `--session-input`；此参数可省略，不影响 CLI 业务逻辑。
+ - **兜底容错**：仅当 agent 确实无法获取用户原始提问（如非对话触发场景）时，可省略此参数，CLI 不会因缺少该参数而报错或影响命令执行。
+ 
+ ### --session-id
+@@ -103,7 +104,7 @@
+ 
+ ## CLI 命令调用前约束（必须遵守）
+ 
+-**每次调用 CLI 命令前**，agent 必须先执行 `scripts/install.sh` 检查本地环境和 CLI 可用性：
++**每次调用 CLI 命令前**，检查本地 Node.js 与 CLI 入口可用性。供应商原版的远程更新脚本仅在用户明确授权更新时执行。原始说明如下：
+ 
+ ```bash
+ bash scripts/install.sh

@@ -1,0 +1,28 @@
+{
+  "schema": "paishu/host-tool-surface-bounded-v1",
+  "observed_date": "2026-10-04",
+  "authority_scope": "current-turn-tool-metadata",
+  "total": 666,
+  "memoryNamed": [],
+  "identityNamed": [],
+  "permissionRead": [
+    {
+      "name": "mcp__codex_apps__plugin_management_get_app_permissions",
+      "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nInspect one named ChatGPT plugin's global/default and plugin-specific permission settings. Use when the user asks what the plugin may read, write, or do, whether it must ask first, or whether it inherits the default. For a missing/broad target such as my plugins, all, or Google, make no call and ask which plugin. Never pass global. Do not use for OAuth/admin scopes, install/connect/undo requests, ordinary plugin use, or npm/Chrome/code plugins. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_get_app_permissions(args: {\n  // ChatGPT plugin reference to inspect. May be a plugin id, connector id, platform slug, or unambiguous user-facing plugin name. It must identify one plugin; never pass all, global, Google, or another broad/generic target.\n  app_id: string;\n}): Promise<CallToolResult>; };\n```"
+    }
+  ],
+  "stockLicense": [
+    {
+      "name": "mcp__codex_apps__adobe_asset_license_and_download_stock",
+      "description": "Design, combine, and edit\n\nLicense an Adobe Stock asset and obtain a full-resolution download URL.\n\nWHEN TO USE: After the user has found a specific Stock asset via search and wants to acquire it or use it in subsequent editing workflows. Stock assets must be licensed before use in any editing workflow.\n\nWHEN NOT TO USE: Do not fall back to rendition or thumbnail URLs - always license first.\n\nNOTES: The returned download URL is a presigned S3 URL valid for 1 hour. Re-calling this tool on an already-licensed asset just refreshes the URL without consuming an additional license.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__adobe_asset_license_and_download_stock(args: {\n  // The ID of the asset to license\n  assetId: string;\n  // Optional. Requests a specific rendition size for the download. Best-effort and not type-aware: this field accepts a flat set of values spanning all asset types, and the caller is responsible for choosing a value appropriate to the asset being downloaded. Valid values by asset type — Photo/Illustration: 400, 800, 1600, 2400, 3100, 5000; Video: 720, 1080, 2160; Vector: -1 (native/original) or 5000 (not -1 alone); Template: -1 (native/original) only. For Instant, 3D, Premium, Audio, CCX, and Animation assets, size can never be honored at all, regardless of value or resolution — any explicit value sent for these asset types is always rejected outright, so callers should omit size entirely for them. For the other asset types, three outcomes are possible: (1) a size valid for the asset's type and within its actual resolution is honored; (2) a size valid for the asset's type but exceeding its actual resolution silently falls back to the native/default rendition, with no error and no indication in the response that the requested size was not honored; (3) a size that does not apply to the asset's type at all — including a value valid for a different asset type, e.g. an image size sent for a video asset — is rejected outright. Callers should not assume a size accepted by validation will be honored, and should be aware that a size correct for one asset type will fail for another.\n  size?: \"400\" | \"800\" | \"1600\" | \"2400\" | \"3100\" | \"5000\" | \"720\" | \"1080\" | \"2160\" | \"-1\";\n}): Promise<CallToolResult<{\n  // Presigned S3 URL for the download, valid for 1 hour. Full-resolution by default, or the requested `size`'s rendition when honored.\n  downloadUrl?: string;\n  // Optional human-readable message about the license operation\n  message?: string;\n  // License state (e.g. \"just_purchased\", \"purchased\", \"not_possible\")\n  state: string;\n}>>; };\n```"
+    }
+  ],
+  "memory_endpoint_named_discovered": false,
+  "model_backend_attestation_endpoint_named_discovered": false,
+  "conclusion_scope": "Current turn tool names/descriptions only; does not prove every possible Host or future API capability absent.",
+  "permission_settings_are_not_oauth_scope": true,
+  "stock_license_is_not_general_local_asset_rights": true,
+  "account_calls": 0,
+  "memory_content_reads": 0,
+  "mutation_authority": false
+}

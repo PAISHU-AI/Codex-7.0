@@ -1,0 +1,12 @@
+{
+  "skill": "triple-verified-method-unit",
+  "version": "pilot-1",
+  "test_cases": [
+    {"id": "verify-positive-01", "type": "should_trigger", "prompt": "框架、案例和反例都提取好了，判断哪些候选真的值得单独做 Skill。", "expected": "triple-verified-method-unit"},
+    {"id": "verify-positive-02", "type": "should_trigger", "prompt": "Check whether these candidate methods have independent contexts, predictive transfer, and distinctive value.", "expected": "triple-verified-method-unit"},
+    {"id": "verify-negative-01", "type": "should_not_trigger", "prompt": "请总结作者的五个观点。", "expected": "none"},
+    {"id": "verify-negative-02", "type": "should_not_trigger", "prompt": "把这两个已经验收的 Skill 安装到全局。", "expected": "none"},
+    {"id": "verify-sibling-01", "type": "sibling_decoy", "prompt": "候选已通过验证，现在为每个 Skill 写精确触发、步骤、边界和兄弟诱饵测试。", "expected": "trigger-bound-skill-construction"},
+    {"id": "verify-boundary-01", "type": "boundary", "prompt": "这个观点只出现一次，但可以作为案例保留。", "expected": "triple-verified-method-unit"}
+  ]
+}

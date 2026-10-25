@@ -1,0 +1,126 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/normal-failed-resume-repair/stage/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py
+@@ -104,8 +104,52 @@
+     from postbuild_resume_bridge import NativeBridge
+     return NativeBridge(runtime,context,readonly_inspection=True,_archive=True,_seen=seen)
+ 
++def validate_normal_failed_attempt(runtime,project,prior,previous,binding,history,actual):
++    """A normal fixed command failure is settled evidence, not lease recovery."""
++    import re
++    row=prior[FIELD]['attempts'][-1];task=row['task_id'];argv=actual['argv']
++    need(task in TASKS[:-1] and row['post_command_guard'] in {'matched','package_append_observed'},
++         'lifecycle_normal_nonmetadata_failure')
++    pre_revision=prior['revision']-2
++    expected_tail=['attempt','--root-context',str(project/binding['previous_context']['relative_path']),
++        '--root-context-sha256',binding['previous_context']['sha256'],'--expected-revision',str(pre_revision),
++        '--expected-queue-sha256',actual['queue_pre_sha256'],'--task-id',task]
++    need(argv[-len(expected_tail):]==expected_tail and actual['queue_pre_sha256']!=actual['queue_post_sha256'],
++         'lifecycle_normal_actual_CLI')
++    report=strict_json(actual['stdout'].encode())
++    need(report['queue_id']==prior['queue_id'] and report['revision']==prior['revision']
++         and report['queue_sha256']==binding['queue_archive']['sha256']
++         and report['native_state']==prior['state'] and report['native_counts']==prior['counts']
++         and report['host_memory_mutation'] is False and report['global_accepted'] is False
++         and report['dedicated_attempts']==[{'task_id':r['task_id'],'status':r['status']} for r in prior[FIELD]['attempts']],
++         'lifecycle_normal_actual_report')
++    command=reference(project,actual['command']);command_path=project/actual['command']['relative_path']
++    need(command_path.parent==history.ctl.evidence and re.fullmatch(re.escape(task)+r'-[0-9a-f]{32}\.COMMAND\.json',command_path.name),
++         'lifecycle_normal_COMMAND_scope')
++    evidence=row['command_evidence'];code=command['exit_code']
++    view=history.ctl.view_for_validation(prior,len(prior[FIELD]['attempts'])-1)
++    need(type(code) is int and 1<=code<=255 and code==evidence['exit_code']
++         and command['argv']==evidence['argv']==history.ctl.validation_argv(view,task),
++         'lifecycle_normal_actual_nonzero_COMMAND')
++    label=command_path.name.removesuffix('.COMMAND.json')
++    for key in ('stdout','stderr'):
++        path=Path(command[key+'_path'])
++        need(path.parent==history.ctl.evidence and path.name==label+'.'+key
++             and path.is_file() and not path.is_symlink() and path.stat().st_mode & 0o777==0o600
++             and hashlib.sha256(path.read_bytes()).hexdigest()==command[key+'_sha256']==evidence[key+'_sha256'],
++             'lifecycle_normal_actual_stdio')
++    events=prior['events'];need(len(events)>=2
++         and events[-2]['event']=='POSTBUILD_VERIFY_ATTEMPT_STARTED' and events[-2]['task_id']==task
++         and events[-1]['event']=='POSTBUILD_VERIFY_ATTEMPT_SETTLED' and events[-1]['task_id']==task,
++         'lifecycle_normal_settled_events')
++    authority=reference(project,{'relative_path':previous['authorization_relative_path'],'sha256':previous['authorization_sha256']})
++    start=runtime.parse_time(events[-2]['timestamp'],'normal claim');finish=runtime.parse_time(events[-1]['timestamp'],'normal finish')
++    need(runtime.parse_time(authority['issued_at'],'issued')<=start<=finish<runtime.parse_time(authority['expires_at'],'expiry')
++         and finish<=runtime.parse_time(prior['updated_at'],'settled updated')<runtime.parse_time(authority['expires_at'],'expiry'), 'lifecycle_normal_execution_period')
++    return actual
++
+ def validate_recovered_failed_archive(runtime,project,prior,previous,binding,history):
+-    """Only a fully settled FAILED tail from an actual exact recovery is replaceable."""
++    """Only a settled nonzero command FAILED tail with actual evidence is replaceable."""
+     rows=prior[FIELD]['attempts'];need(rows and len(rows)<=len(TASKS)
+          and all(row['task_id']==task and row['status']=='SUCCEEDED' for row,task in zip(rows[:-1],TASKS))
+          and rows[-1]['task_id']==TASKS[len(rows)-1] and rows[-1]['status']=='FAILED'
+@@ -114,6 +158,8 @@
+     actual=reference(project,binding['readonly_receipt'])
+     need(actual.get('exit_code')==0 and actual.get('queue_post_sha256')==binding['queue_archive']['sha256'],
+          'lifecycle_recovery_actual_poststate')
++    if 'attempt' in actual.get('argv',[]):
++        return validate_normal_failed_attempt(runtime,project,prior,previous,binding,history,actual)
+     report=strict_json(actual['stdout'].encode());argv=actual['argv']
+     need('recover-expired-attempt' in argv and '--root-context' in argv and '--root-context-sha256' in argv,
+          'lifecycle_recovery_actual_invocation')
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/normal-failed-resume-repair/stage/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -32,7 +32,7 @@
+             exec(_part_code, globals(), globals())
+         finally:
+             globals()['__name__'] = _postbuild_original_name
+-        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': 'e833c95ed31436b876354e3ec70568c161ec7c5c15b686871bcdfca46261d8a6', 'postbuild_resume_cli.py': '49b77ec94816841f5cafc21cd811de9221ec96ec9d5c2101a8cecebec3d749b4', 'postbuild_terminal_partial.py': '1e929bbeb3a150e78b1922953f620ea5ea525b6a32e850355cfc87e1299eb5fb'}
++        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '540660719ea20a1c6a03bb1364ef820716f81ab0f4d39354c89a019e17ca08bd', 'postbuild_resume_bridge.py': 'e833c95ed31436b876354e3ec70568c161ec7c5c15b686871bcdfca46261d8a6', 'postbuild_resume_cli.py': '49b77ec94816841f5cafc21cd811de9221ec96ec9d5c2101a8cecebec3d749b4', 'postbuild_terminal_partial.py': 'cbb7d2a572cb5af39753834cb673b69bc2d2c9ba6e3914e24ff3b9bcafa02672'}
+         import sys as _postbuild_sys
+         for _postbuild_module_name, _postbuild_expected in _POSTBUILD_MODULE_SHA256.items():
+             _postbuild_path = _PartsPath(__file__).with_name(_postbuild_module_name)
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/normal-failed-resume-repair/stage/portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py
+@@ -815,6 +815,47 @@
+         self.assertEqual(value[pb.FIELD]['attempts'],[]);self.assertEqual(value[pb.FIELD]['native_frame']['epoch_history'],[])
+         self.assertEqual((self.root/archive['relative_path']).read_bytes(),before)
+ 
++class NormalFailedArchiveTests(unittest.TestCase):
++    def test_normal_nonzero_FAILED_and_tamper_rejection(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            project=Path(temporary);evidence=project/'evidence';evidence.mkdir()
++            task='VERIFY-RESTORE';label=task+'-'+'a'*32;argv=['bash',str(project/'scripts/verify_restored_runtime.sh')]
++            command={'argv':argv,'exit_code':1}
++            for stream in ('stdout','stderr'):
++                path=evidence/(label+'.'+stream);path.write_bytes(b'actual-fixture');path.chmod(0o600)
++                command[stream+'_path']=str(path);command[stream+'_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
++            command_ref={'relative_path':'evidence/'+label+'.COMMAND.json','sha256':'d'*64}
++            row={'task_id':task,'status':'FAILED','post_command_guard':'matched','command_evidence':copy.deepcopy(command)}
++            prior={'queue_id':'fixture','revision':240,'state':'RUNNING','counts':{},'updated_at':'2026-01-01T01:00:02+00:00',
++                   'events':[{'event':'POSTBUILD_VERIFY_ATTEMPT_STARTED','task_id':task,'timestamp':'2026-01-01T01:00:00+00:00'},
++                             {'event':'POSTBUILD_VERIFY_ATTEMPT_SETTLED','task_id':task,'timestamp':'2026-01-01T01:00:01+00:00'}],
++                   pb.FIELD:{'attempts':[{'task_id':pb.TASKS[0],'status':'SUCCEEDED'},row]}}
++            previous={'authorization_relative_path':'authority.json','authorization_sha256':'b'*64}
++            binding={'queue_archive':{'sha256':'c'*64},'previous_context':{'relative_path':'old.json','sha256':'e'*64}}
++            tail=['attempt','--root-context',str(project/'old.json'),'--root-context-sha256','e'*64,
++                  '--expected-revision','238','--expected-queue-sha256','f'*64,'--task-id',task]
++            report={'queue_id':'fixture','revision':240,'queue_sha256':'c'*64,'native_state':'RUNNING','native_counts':{},
++                'host_memory_mutation':False,'global_accepted':False,
++                'dedicated_attempts':[{'task_id':pb.TASKS[0],'status':'SUCCEEDED'},{'task_id':task,'status':'FAILED'}]}
++            actual={'argv':[sys.executable,'-B','cli.py',*tail],'stdout':json.dumps(report),'queue_pre_sha256':'f'*64,
++                    'queue_post_sha256':'c'*64,'command':command_ref}
++            history=SimpleNamespace(ctl=SimpleNamespace(evidence=evidence,view_for_validation=lambda *a:{},validation_argv=lambda *a:argv))
++            authority={'issued_at':'2026-01-01T00:00:00+00:00','expires_at':'2026-01-01T02:00:00+00:00'}
++            def read(project,ref,**kw):return authority if ref['relative_path']=='authority.json' else command
++            with patch.object(t,'reference',side_effect=read):
++                self.assertEqual(t.validate_normal_failed_attempt(r,project,prior,previous,binding,history,actual),actual)
++                for code in [0,-1]:
++                    command['exit_code']=code
++                    with self.assertRaisesRegex(ValueError,'nonzero_COMMAND'):
++                        t.validate_normal_failed_attempt(r,project,prior,previous,binding,history,actual)
++                command['exit_code']=1
++                bad=copy.deepcopy(actual);bad['argv'][-1]='VERIFY-RELEASE'
++                with self.assertRaisesRegex(ValueError,'actual_CLI'):
++                    t.validate_normal_failed_attempt(r,project,prior,previous,binding,history,bad)
++                prior[pb.FIELD]['attempts'][-1]['post_command_guard']='metadata_drift'
++                with self.assertRaisesRegex(ValueError,'nonmetadata_failure'):
++                    t.validate_normal_failed_attempt(r,project,prior,previous,binding,history,actual)
++
+ class PublicationGuards(unittest.TestCase):
+     def test_full_233_234_snapshot_raw_and_delta_semantics(self):
+         fixture=BaseFixture()

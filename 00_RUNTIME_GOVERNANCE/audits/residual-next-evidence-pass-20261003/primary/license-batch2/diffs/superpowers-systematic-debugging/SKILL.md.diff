@@ -1,0 +1,109 @@
+--- https://raw.githubusercontent.com/obra/superpowers/8ca22dba9a94f28898bbce59f2537ff4d87c747d/skills/systematic-debugging/SKILL.md
++++ portable-runtime/.codex/skills/superpowers-systematic-debugging/SKILL.md
+@@ -1,7 +1,49 @@
+ ---
+-name: systematic-debugging
+-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
++name: "superpowers-systematic-debugging"
++description: "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes"
+ ---
++
++<!-- PAISHU_ADAPTER_START -->
++## PAISHU Host execution adapter
++
++Invocation follows the unchanged Host gates, the selected Owner and the current
++execution tier under PAISHU Source Route. This Skill creates no authorization,
++platform permission, provider access, installation, cleanup or release authority.
++A REVIEW/read-only handoff remains read-only: command examples are proposals,
++not instructions to execute. Commit, push, merge, external replies, installation,
++deployment and deletion require exact target/environment authorization and
++platform permission. Reuse valid existing authorization; never infer it from a
++passing test, reviewer feedback, a menu choice covering another action or a path.
++
++Resolve the declared sibling Skill through current Host discovery before use;
++`superpowers:test-driven-development` is a separate provider dependency, not a
++local path or permission grant. If unavailable, return manual_check/PLAN rather
++than install it or invent an equivalent. The flat verification reference is
++`superpowers-verification-before-completion` under the same unchanged route.
++Bundled shell/test examples and pressure scenarios are source material. Never
++execute find-polluter.sh by default: it takes exactly two positional arguments,
++walks the caller CWD and runs npm tests; an invocation requires a separately
++bounded test target/environment and command authorization. Keep the two-argument
++helper interface; this helper stops on failed commands or an empty match set.
++Exit 0 proves only matched npm commands exited 0 and the observation target was
++absent; it does not prove runner assertions ran or were not internally skipped.
++Before use, bind the actual npm script/runner argument and assertion/skip contract,
++physical CWD, target resolution and excluded roots. Require an outer timeout and
++cancellation rule: timed-out or cancelled runs are incomplete, never clean.
++The helper rejects symlink target/parent components before and after commands;
++these checks cannot prevent concurrent races or arbitrary third-party npm writes. The Lace TypeScript example's ~/threads
++imports are example-project dependencies, not a PAISHU runtime API. Environment,
++IDENTITY/keychain/signing examples create no credential-read or signing access.
++For ordinary diagnostics, report only SET/UNSET without environment values.
++Do not print IDENTITY or other environment values, read keychains or signing
++identities, or perform codesign. These upstream examples are proposals only;
++credential reads and signing require a separately reviewed exact authorized
++scope and platform permission. Never treat a generic debug request as that scope.
++
++
++Active route: PAISHU Source Route. Execution tier: intent-routed.
++<!-- PAISHU_ADAPTER_END -->
++
+ 
+ # Systematic Debugging
+ 
+@@ -84,26 +126,19 @@
+    THEN investigate that specific component
+    ```
+ 
+-   **Example (multi-layer system):**
+-   ```bash
+-   # Layer 1: Workflow
+-   echo "=== Secrets available in workflow: ==="
+-   echo "IDENTITY: ${IDENTITY:+SET}${IDENTITY:-UNSET}"
+-
+-   # Layer 2: Build script
+-   echo "=== Env vars in build script: ==="
+-   env | grep IDENTITY || echo "IDENTITY not in environment"
+-
+-   # Layer 3: Signing script
+-   echo "=== Keychain state: ==="
+-   security list-keychains
+-   security find-identity -v
+-
+-   # Layer 4: Actual signing
+-   codesign --sign "$IDENTITY" --verbose=4 "$APP"
++   **Example (multi-layer system, synthetic presence-only evidence):**
++   ```text
++   Workflow: IDENTITY=SET
++   Build boundary: IDENTITY=UNSET
++   Signing boundary: not_inspected
++   Signing operation: not_run
+    ```
+-
+-   **This reveals:** Which layer fails (secrets → workflow ✓, workflow → build ✗)
++   These are fictional observations, not commands or actual environment checks.
++   A separately authorized presence check reports only SET/UNSET, never a value.
++   Ordinary debugging does not inspect keychains/signing identities or sign code.
++   Compare the authorized boundary observations to locate a propagation failure;
++   do not infer credential state or execute a signing example.
++
+ 
+ 5. **Trace Data Flow**
+ 
+@@ -186,7 +221,7 @@
+    - Test passes now?
+    - No other tests broken?
+    - Issue actually resolved?
+-   - Use the `superpowers:verification-before-completion` skill before claiming success
++   - Use the `superpowers-verification-before-completion` skill before claiming success
+ 
+ 4. **If Fix Doesn't Work**
+    - STOP
+@@ -281,3 +316,6 @@
+ - **`root-cause-tracing.md`** - Trace bugs backward through call stack to find original trigger
+ - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
+ - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
++
++<!-- PAISHU_META created_at=2026-10-02T13:52:10.455899+00:00 updated_at=2026-10-02T15:27:15.095853+00:00 last_verified_at=2026-10-02T15:27:15.095853+00:00 authority_scope=portable source_hash=sha256:b86cf86176c37b6f7394640123891798cf04b48a6d37cae70e556f8b3cd6dc1e freshness_status=current supersedes=none superseded_by=none -->
++<!-- PAISHU_REVIEW_SCOPE source-and-applicability=accepted-scoped; paper-review=qualified; helper-contracts=bounded; full-skill-production=not-verified; Host-discovery=not-verified; promotion=requires-exact-approval -->

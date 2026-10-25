@@ -1,0 +1,652 @@
+[
+  {
+    "name": "thread/start",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/ThreadStartParams",
+    "request_required": [],
+    "request_properties": [
+      "allowProviderModelFallback",
+      "approvalPolicy",
+      "approvalsReviewer",
+      "baseInstructions",
+      "config",
+      "cwd",
+      "daybreakEnabled",
+      "developerInstructions",
+      "dynamicTools",
+      "environments",
+      "ephemeral",
+      "experimentalRawEvents",
+      "historyMode",
+      "mockExperimentalField",
+      "model",
+      "modelProvider",
+      "multiAgentMode",
+      "permissions",
+      "personality",
+      "projectId",
+      "runtimeWorkspaceRoots",
+      "sandbox",
+      "selectedCapabilityRoots",
+      "serviceName",
+      "serviceTier",
+      "sessionStartSource",
+      "threadSource"
+    ],
+    "response_schema_ref": "v2/ThreadStartResponse",
+    "response_required": [
+      "approvalPolicy",
+      "approvalsReviewer",
+      "cwd",
+      "model",
+      "modelProvider",
+      "sandbox",
+      "thread"
+    ],
+    "response_properties": [
+      "activePermissionProfile",
+      "approvalPolicy",
+      "approvalsReviewer",
+      "cwd",
+      "disabledPluginIds",
+      "instructionSources",
+      "model",
+      "modelProvider",
+      "multiAgentMode",
+      "reasoningEffort",
+      "runtimeWorkspaceRoots",
+      "sandbox",
+      "serviceTier",
+      "thread"
+    ],
+    "operation": "write_or_side_effect",
+    "exact_scope": "requested thread model/modelProvider/reasoning configuration",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "thread/memoryMode/set",
+    "channel": "ClientRequest",
+    "stable_available": false,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/ThreadMemoryModeSetParams",
+    "request_required": [
+      "mode",
+      "threadId"
+    ],
+    "request_properties": [
+      "mode",
+      "threadId"
+    ],
+    "response_schema_ref": "v2/ThreadMemoryModeSetResponse",
+    "response_required": [],
+    "response_properties": [],
+    "operation": "write_or_side_effect",
+    "exact_scope": "one exact thread memory enable/disable",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "memory/status",
+    "channel": "ClientRequest",
+    "stable_available": false,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/MemoryStatusParams",
+    "request_required": [],
+    "request_properties": [
+      "minConsolidatedThreads"
+    ],
+    "response_schema_ref": "v2/MemoryStatusResponse",
+    "response_required": [
+      "v2ConsolidatedThreads",
+      "v2Ready"
+    ],
+    "response_properties": [
+      "v2ConsolidatedThreads",
+      "v2Ready"
+    ],
+    "operation": "read",
+    "exact_scope": "process memory readiness and consolidated-thread count only",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "memory/reset",
+    "channel": "ClientRequest",
+    "stable_available": false,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": {
+      "type": "null"
+    },
+    "request_required": [],
+    "request_properties": [],
+    "response_schema_ref": "v2/MemoryResetResponse",
+    "response_required": [],
+    "response_properties": [],
+    "operation": "write_or_side_effect",
+    "exact_scope": "global memory reset; destructive generated-state mutation",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "fs/readFile",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/FsReadFileParams",
+    "request_required": [
+      "path"
+    ],
+    "request_properties": [
+      "path"
+    ],
+    "response_schema_ref": "v2/FsReadFileResponse",
+    "response_required": [
+      "dataBase64"
+    ],
+    "response_properties": [
+      "dataBase64"
+    ],
+    "operation": "read",
+    "exact_scope": "one absolute filesystem file; no native HostMemory inventory or completeness guarantee",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "turn/start",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/TurnStartParams",
+    "request_required": [
+      "input",
+      "threadId"
+    ],
+    "request_properties": [
+      "additionalContext",
+      "approvalPolicy",
+      "approvalsReviewer",
+      "clientUserMessageId",
+      "collaborationMode",
+      "cwd",
+      "cyberAccessProgram",
+      "disabledPluginIds",
+      "effort",
+      "environments",
+      "input",
+      "model",
+      "multiAgentMode",
+      "outputSchema",
+      "permissions",
+      "personality",
+      "responsesapiClientMetadata",
+      "runtimeWorkspaceRoots",
+      "sandboxPolicy",
+      "serviceTier",
+      "serviceTierForTurn",
+      "summary",
+      "threadId",
+      "toolOutput",
+      "turnTrigger"
+    ],
+    "response_schema_ref": "v2/TurnStartResponse",
+    "response_required": [
+      "turn"
+    ],
+    "response_properties": [
+      "turn"
+    ],
+    "operation": "write_or_side_effect",
+    "exact_scope": "starts inference; requested model configuration only",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "model/list",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/ModelListParams",
+    "request_required": [],
+    "request_properties": [
+      "cursor",
+      "includeHidden",
+      "limit"
+    ],
+    "response_schema_ref": "v2/ModelListResponse",
+    "response_required": [
+      "data"
+    ],
+    "response_properties": [
+      "data",
+      "nextCursor"
+    ],
+    "operation": "read",
+    "exact_scope": "model catalog; may be bundled, not entitlement or executed backend evidence",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "account/gatewayOAuth/read",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": {
+      "type": "null"
+    },
+    "request_required": [],
+    "request_properties": [],
+    "response_schema_ref": "v2/GatewayOAuthReadResponse",
+    "response_required": [
+      "providerId",
+      "providerName",
+      "required"
+    ],
+    "response_properties": [
+      "error",
+      "providerId",
+      "providerName",
+      "required",
+      "status"
+    ],
+    "operation": "read",
+    "exact_scope": "effective gateway policy and credential readiness; does not contain credentials",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "account/gatewayOAuth/login",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": {
+      "type": "null"
+    },
+    "request_required": [],
+    "request_properties": [],
+    "response_schema_ref": "v2/GatewayOAuthLoginResponse",
+    "response_required": [],
+    "response_properties": [],
+    "operation": "write_or_side_effect",
+    "exact_scope": "OAuth login/cancel/token refresh or policy change channel; account scope",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "account/gatewayOAuth/cancel",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": {
+      "type": "null"
+    },
+    "request_required": [],
+    "request_properties": [],
+    "response_schema_ref": "v2/GatewayOAuthCancelResponse",
+    "response_required": [],
+    "response_properties": [],
+    "operation": "write_or_side_effect",
+    "exact_scope": "OAuth login/cancel/token refresh or policy change channel; account scope",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "modelProvider/capabilities/read",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/ModelProviderCapabilitiesReadParams",
+    "request_required": [],
+    "request_properties": [],
+    "response_schema_ref": "v2/ModelProviderCapabilitiesReadResponse",
+    "response_required": [
+      "imageGeneration",
+      "namespaceTools",
+      "webSearch"
+    ],
+    "response_properties": [
+      "imageGeneration",
+      "namespaceTools",
+      "webSearch"
+    ],
+    "operation": "read",
+    "exact_scope": "effective provider imageGeneration/namespaceTools/webSearch boolean capability bounds",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "mcpServer/oauth/login",
+    "channel": "ClientRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/McpServerOauthLoginParams",
+    "request_required": [
+      "name"
+    ],
+    "request_properties": [
+      "clientRegistration",
+      "name",
+      "scopes",
+      "threadId",
+      "timeoutSecs"
+    ],
+    "response_schema_ref": "v2/McpServerOauthLoginResponse",
+    "response_required": [
+      "authorizationUrl"
+    ],
+    "response_properties": [
+      "authorizationUrl"
+    ],
+    "operation": "write_or_side_effect",
+    "exact_scope": "OAuth login/cancel/token refresh or policy change channel; account scope",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "account/chatgptAuthTokens/refresh",
+    "channel": "ServerRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "ChatgptAuthTokensRefreshParams",
+    "request_required": [
+      "reason"
+    ],
+    "request_properties": [
+      "previousAccountId",
+      "reason"
+    ],
+    "response_schema_ref": "ChatgptAuthTokensRefreshResponse",
+    "response_required": [
+      "accessToken",
+      "chatgptAccountId"
+    ],
+    "response_properties": [
+      "accessToken",
+      "chatgptAccountId",
+      "chatgptPlanType"
+    ],
+    "operation": "write_or_side_effect",
+    "exact_scope": "OAuth login/cancel/token refresh or policy change channel; account scope",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "attestation/generate",
+    "channel": "ServerRequest",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "AttestationGenerateParams",
+    "request_required": [],
+    "request_properties": [],
+    "response_schema_ref": "AttestationGenerateResponse",
+    "response_required": [
+      "token"
+    ],
+    "response_properties": [
+      "token"
+    ],
+    "operation": "client_attestation_side_effect",
+    "exact_scope": "server asks desktop client for opaque upstream client token; no executed-model signature",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "turn/completed",
+    "channel": "ServerNotification",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/TurnCompletedNotification",
+    "request_required": [
+      "threadId",
+      "turn"
+    ],
+    "request_properties": [
+      "threadId",
+      "turn"
+    ],
+    "response_schema_ref": null,
+    "response_required": [],
+    "response_properties": [],
+    "operation": "notification",
+    "exact_scope": "turn lifecycle completion; no independent backend receipt",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "account/gatewayOAuth/changed",
+    "channel": "ServerNotification",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/GatewayOAuthChangedNotification",
+    "request_required": [
+      "providerId",
+      "status"
+    ],
+    "request_properties": [
+      "authUrl",
+      "error",
+      "providerId",
+      "status"
+    ],
+    "response_schema_ref": null,
+    "response_required": [],
+    "response_properties": [],
+    "operation": "notification",
+    "exact_scope": "OAuth login/cancel/token refresh or policy change channel; account scope",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "model/rerouted",
+    "channel": "ServerNotification",
+    "stable_available": true,
+    "experimental_available": true,
+    "schema_bundle": "00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/host-schema/schema-experimental/codex_app_server_protocol.schemas.json",
+    "request_schema_ref": "v2/ModelReroutedNotification",
+    "request_required": [
+      "fromModel",
+      "reason",
+      "threadId",
+      "toModel",
+      "turnId"
+    ],
+    "request_properties": [
+      "fromModel",
+      "reason",
+      "threadId",
+      "toModel",
+      "turnId"
+    ],
+    "response_schema_ref": null,
+    "response_required": [],
+    "response_properties": [],
+    "operation": "notification",
+    "exact_scope": "threadId/turnId/fromModel/toModel/reason reroute notification",
+    "callable_in_current_host_tools": false,
+    "protocol_available_is_not_host_tool_available": true,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "exact-memory-read",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "exact-memory-export",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "exact-memory-compare",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "exact-memory-import",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "exact-memory-write",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "independent-backend-attestation",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  },
+  {
+    "name": "privacy-egress-receipt",
+    "channel": "no-supported-dedicated-entrypoint-found",
+    "schema": "checked stable and experimental ClientRequest/ServerRequest/ServerNotification",
+    "request": null,
+    "response": null,
+    "operation": "not_established",
+    "exact_scope": "not_established",
+    "callable_in_current_host_tools": false,
+    "actually_executed": false,
+    "gap_closure": false,
+    "schema_freshness": "historical G export verified unchanged; current changed binary API not verified",
+    "current_binary_protocol_support": "unverified"
+  }
+]

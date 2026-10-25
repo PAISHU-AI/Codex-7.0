@@ -1,0 +1,6 @@
+import sys,json,hashlib,importlib.util
+from pathlib import Path
+P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-release-resume-20261004/primary/lifecycle-h';E=P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py';Q=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261004-release-native-resume-successor-h.json'
+sys.path[:0]=[str(E.parent),str(P/'scripts')];s=importlib.util.spec_from_file_location('h_status_aggregate',E);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+name=sys.argv[1];q=m.load_queue(Q);assert q['tasks'][name]['status']=='READY' and q['tasks'][name]['definition']['action_class']=='A1' and q['tasks'][name]['definition']['kind']=='aggregate'
+v=json.loads(Path(sys.argv[2]).read_text());m.validate_result(v,name,q['tasks'][name],q);q=m.claim_task(Q,name,'h-primary',180,q['revision']);q=m.complete_task(Q,name,Path(sys.argv[2]),q['revision']);f=O/(name+'-COMPLETION-RECEIPT.json');assert not f.exists();f.write_text(json.dumps({'revision':q['revision'],'record':q['tasks'][name],'queue_sha256':hashlib.sha256(Q.read_bytes()).hexdigest()},indent=2)+'\n');print(q['revision'],q['current_stage'])

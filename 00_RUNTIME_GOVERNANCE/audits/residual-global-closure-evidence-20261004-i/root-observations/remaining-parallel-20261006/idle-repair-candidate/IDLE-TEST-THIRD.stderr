@@ -1,0 +1,52 @@
+test_idle_already_observed_append_cannot_change_or_disappear (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_idle_already_observed_append_cannot_change_or_disappear) ... SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+ok
+test_idle_no_policy_strict_and_proof_parent_CAS_reject (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_idle_no_policy_strict_and_proof_parent_CAS_reject) ... SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+ok
+test_idle_policy_scope_old_file_kind_mode_hash_delete_portable_reject (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_idle_policy_scope_old_file_kind_mode_hash_delete_portable_reject) ... SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+ERROR
+test_idle_self_deployment_source_parent_failed2_full_child_chain (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_idle_self_deployment_source_parent_failed2_full_child_chain) ... SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+SYNTHETIC CHILD STDERR: 
+FAIL
+
+======================================================================
+ERROR: test_idle_policy_scope_old_file_kind_mode_hash_delete_portable_reject (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_idle_policy_scope_old_file_kind_mode_hash_delete_portable_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/idle-repair-candidate/tests/test_postbuild_resume_expiry_success.py", line 697, in test_idle_policy_scope_old_file_kind_mode_hash_delete_portable_reject
+    self.new=copy.deepcopy(baseline);mutate(self.new);self.new['live_entries'].sort(key=lambda x:x['path']);self.refresh_raw(self.new)
+                                                                                                            ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/idle-repair-candidate/tests/test_postbuild_resume_expiry_success.py", line 659, in refresh_raw
+    snapshot['raw_diff']=r.expected_raw_memory_diffs(snapshot['portable_entries'],snapshot['live_entries'])
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/idle-repair-candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 664, in expected_raw_memory_diffs
+    walk("")
+    ~~~~^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/idle-repair-candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 659, in walk
+    raise QueueError("v3 memory entry type drift")
+candidate_sdk.QueueError: v3 memory entry type drift
+
+======================================================================
+FAIL: test_idle_self_deployment_source_parent_failed2_full_child_chain (test_postbuild_resume_expiry_success.ExpirySuccessTests.test_idle_self_deployment_source_parent_failed2_full_child_chain)
+----------------------------------------------------------------------
+ValueError: postbuild_source_upgrade_binding
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/idle-repair-candidate/tests/test_postbuild_resume_expiry_success.py", line 687, in test_idle_self_deployment_source_parent_failed2_full_child_chain
+    with self.assertRaisesRegex(ValueError,'single_parent'):self.bridge.source_upgrade_rebind(q['revision'],r.sha256_file(self.qpath))
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "single_parent" does not match "postbuild_source_upgrade_binding"
+
+----------------------------------------------------------------------
+Ran 4 tests in 93.053s
+
+FAILED (failures=1, errors=1)

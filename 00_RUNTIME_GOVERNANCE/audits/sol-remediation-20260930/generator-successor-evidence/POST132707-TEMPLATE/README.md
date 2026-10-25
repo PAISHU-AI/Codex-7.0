@@ -1,0 +1,1 @@
+Candidate templates only. Not the formal132707 directory; do not bind or nativevalidate as an audit. Fill fresh native15domains, inventory, evidence, Current restore/freshness/checksum/release results only after finalSource freeze. Preserve independent scope of Hostmemory/raw226false/Freshinvoke/rights213. No historic source count/hash is final authority.

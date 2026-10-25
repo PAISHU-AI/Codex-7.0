@@ -1,0 +1,214 @@
+{
+  "schema": "paishu/cqo-release-budget-diagnosis/v1",
+  "reviewer": "paishu-cqo-agent",
+  "status": "complete",
+  "created_at": "2026-10-07T13:08:33.973372+00:00",
+  "scope": "readonly release test-discovery/fixture/budget diagnosis plus explicitly authorized unchanged official Tests4+PublicationGuards2 measurement",
+  "mutation_authority": false,
+  "source_or_queue_changes": [],
+  "evidence": [
+    {
+      "path": "scripts/final_release_check.sh",
+      "sha256": "5bdb808fb33c7e7604cf097d6a38b0063dcdd3dd2c5d1a337fd0a9ddda6e2dbe"
+    },
+    {
+      "path": "scripts/validate_paishu_ceo_agent.py",
+      "sha256": "1a00b86b50fb715b2d6d2eccf64a0209caed190684799c4fa51c462ada3de0b6"
+    },
+    {
+      "path": "scripts/verify_restored_runtime.sh",
+      "sha256": "09299518ade0086fff74f71e2ce84dfa388fc3aa0c9e3e6156d15afc22b48c04"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py",
+      "sha256": "37c4e0d0abe15e7099af732562397f62a696ba43c2f76000fac21addd6e4a9bf"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+      "sha256": "4551dd99a8bb71b9d3b0bbcda7549e291ce7c9f08cce9875d159a3a7ac6216a4"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py",
+      "sha256": "ed485a3ced9389be19929a051cbe2cb7f2e4a891040f26be9aa1b92e6aff9378"
+    }
+  ],
+  "production_observation_from_Root": {
+    "release_timeout_seconds": 600,
+    "command_exit_code": 124,
+    "lease_seconds": 630,
+    "lease_expired": true,
+    "stderr_completed_batches": [
+      {
+        "tests": 130,
+        "seconds": 12.872
+      },
+      {
+        "tests": 14,
+        "seconds": 0.027
+      },
+      {
+        "tests": 14,
+        "seconds": 0.029
+      }
+    ],
+    "independent_full_stderr_read": false,
+    "no_later_execution_claim": true,
+    "front_audits_reported_fast_by_Root_max_seconds": 17.112
+  },
+  "confirmed_source_findings": [
+    {
+      "id": "CQO-BUDGET-01",
+      "finding": "相同600秒内外budget不能覆盖完整release的前段/CEO其它步骤/后段/终结验证。",
+      "entrypoints": [
+        "scripts/final_release_check.sh:56",
+        "scripts/final_release_check.sh:65",
+        "scripts/final_release_check.sh:103",
+        "scripts/validate_paishu_ceo_agent.py:191",
+        "scripts/validate_paishu_ceo_agent.py:228",
+        "scripts/validate_paishu_ceo_agent.py:931",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py:737",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py:859",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py:864",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py:753"
+      ],
+      "certainty": "source_confirmed; actual inner CEO unit-test start/time remains not demonstrated by supplied stderr"
+    },
+    {
+      "id": "CQO-BUDGET-02",
+      "finding": "run_tests实际timeout=600，但TimeoutExpired消息硬编码timeout_seconds=180，诊断预算错误。",
+      "entrypoints": [
+        "scripts/validate_paishu_ceo_agent.py:228",
+        "scripts/validate_paishu_ceo_agent.py:240"
+      ],
+      "certainty": "source_confirmed"
+    },
+    {
+      "id": "CQO-BUDGET-03",
+      "finding": "terminal模块的BaseFixture/NativeFixture/ExpiryFixture各0test，Tests4+PublicationGuards2=6，没有继承Base/Expiry测试方法重跑。",
+      "entrypoints": [
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:18",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:135",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:186",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:422",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:692",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:740"
+      ],
+      "certainty": "source_AST_confirmed",
+      "discover_new_module_expected_cases": 6,
+      "fixture_base_test_counts": {
+        "BaseFixture": 0,
+        "NativeFixture": 0,
+        "ExpiryFixture": 0
+      },
+      "inheritance_duplication": false
+    },
+    {
+      "id": "CQO-BUDGET-04",
+      "finding": "四Tests方法各自构造相同昂贵production-shaped predecessor，造成重复14attempt fixture；不是unittest方法继承重复。",
+      "entrypoints": [
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:225",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:229",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:243",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:340",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:475",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:594",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:632",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:675",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:683"
+      ],
+      "certainty": "source_path_count; not production executed-count claim",
+      "base_fixture_attempts_per_method": 14,
+      "four_case_total_attempts": 70,
+      "four_case_external_handler_commands": 60,
+      "formula": "4*(2 failed first-task + 6 old successful + 6 idle successful) + 6 replacement case + 6 terminal case + 2 renewal case =70; each six has5 external handlers plus1aggregate"
+    },
+    {
+      "id": "CQO-BUDGET-05",
+      "finding": "synthetic snapshot每边233条，raw233逐项构造后复制到nested settlement/history/attempt checkpoints，archive/parent/marker验证递归重复JSON/sha/deepcopy。",
+      "entrypoints": [
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:104",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_postbuild_terminal_partial.py:105",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py:107",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py:115",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py:147",
+        "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_terminal_partial.py:196"
+      ],
+      "certainty": "cost_mechanism_confirmed; elapsed_share_without_profiler_is_inference"
+    }
+  ],
+  "static_suite_inventory": {
+    "test_files": 45,
+    "unique_test_method_definitions": 540,
+    "meaning": "AST definitions only, not runtime unittest discover count or proof tests ran"
+  },
+  "minimal_recommendations_no_skip": [
+    {
+      "priority": 1,
+      "change": "主体fixture使用小有界synthetic metadata（例如8条），保持两历史失败、Source parent、idle parent、新六真实handler、CAS/marker/renew全部路径；保留专门233/234 snapshot/delta语义case。",
+      "restriction": "不得删测试、mock掉SDK lifecycle/CAS/实际CLI、取消原失败形状或改变生产metadata guard；最小测试运输数据优化仅由Primary在授权candidate实现。",
+      "expected_effect": "减少recursive payload/hash/deepcopy成本；改善倍数未测，不给虚假性能数字",
+      "acceptance_evidence_required": "Primary after candidate change must show unchanged four lifecycle path assertions/2guard methods still execute plus dedicated233/234 full snapshot/delta semantics, then compare new actual time; current measurement is baseline only."
+    },
+    {
+      "priority": 2,
+      "change": "修正timeout消息引用真实configured budget；预算按 inner+front+tail+publication_margin < outer < lease 设计，既有600inner/600outer不可保留等长嵌套。",
+      "restriction": "不能只延长lease去覆盖无界测试；必须保持硬timeout和typed expired-attempt恢复/CAS，不把command124改成功。"
+    },
+    {
+      "priority": 3,
+      "change": "只有优化后仍不足时考虑一次真实predecessor构造、逐case恢复完全隔离fixture bytes。",
+      "restriction": "路径与hash/context绑定不可复制后失效；不得复用成功attempt作为被测新epoch证据。更大复用改动优先级低于缩小synthetic载体。"
+    }
+  ],
+  "actual_formal_six_measurement": {
+    "session_id": 93388,
+    "pid": 51499,
+    "state": "completed",
+    "receipt_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/terminal-lease-recovery-candidate/cqo-budget/FORMAL-SIX-ACTUAL-RECEIPT.json",
+    "receipt_sha256": "8ac797efaf2ea7805f39436274f5a243e1c898fc6cdd01bfbf5a095befa59933",
+    "exit_code": 0,
+    "unique_methods": 6,
+    "passed": 6,
+    "unittest_seconds": 371.552,
+    "wall_seconds": 371.8233719590353,
+    "source_fixture_unchanged": true,
+    "test_pre_sha256": "37c4e0d0abe15e7099af732562397f62a696ba43c2f76000fac21addd6e4a9bf",
+    "test_post_sha256": "37c4e0d0abe15e7099af732562397f62a696ba43c2f76000fac21addd6e4a9bf",
+    "actual_stdout_sha256": "67ac57922cef2ec78eb492deae252c21ede2b48d2fd0f4effeb236c63516b000",
+    "actual_stderr_sha256": "1b7e2d7b5ff50c4321f27bda92f06d0d67321f2aebe7a6ff3fd14f323091c5c0",
+    "stdio_hashes_verified": {
+      "stdout": true,
+      "stderr": true
+    },
+    "full_540_definition_suite_run": false,
+    "production_release_rerun": false,
+    "transport": "actual SDK/CLI/CAS; existing synthetic V8/memory fixture unchanged"
+  },
+  "residual_risk": "六方法实际耗时已验证，确认其为明显预算消费者；未profile分解233 payload的CPU占比，未执行完整CEO discover或重跑生产release，不能宣称这是原outer timeout的唯一原因。不能跳过测试、继承旧success或将过期lease改为有效。",
+  "next_safe_action": "Primary依据70attempt/60handler与371.823秒baseline冻结最小fixture/分层预算candidate；Root单独处理真实124/expiredlease的typed恢复、Source/Live/Current和新验收绑定。",
+  "updated_at": "2026-10-07T13:13:07.735691+00:00",
+  "budget_quantification": {
+    "single_new_six_wall_seconds": 371.8233719590353,
+    "fraction_of_600_percent": 61.971,
+    "remaining_of_600_seconds": 228.177,
+    "known_early_regression_seconds": 12.927999999999999,
+    "lower_bound_if_inner_uses_full600_plus_known_early_regressions_seconds": 612.928,
+    "budget_relation": "inner_timeout + release_pre_budget + release_post_budget + settle_margin < outer_timeout; outer_timeout + result_write_and_validation_margin < active_lease_duration",
+    "exact_new_release_budget": "not frozen by CQO; Primary must choose after measured optimized fixture; current600/600 equal nesting has no worst-case margin",
+    "optimization_speedup": "unmeasured; do not extrapolate233/8 ratio as runtime gain"
+  },
+  "duplicate_small_regression": {
+    "same_test": "test_durable_memory_union.py",
+    "callers": [
+      "scripts/final_release_check.sh:65",
+      "scripts/final_release_check.sh:66 -> scripts/verify_restored_runtime.sh:159"
+    ],
+    "observed_two_batches_seconds": 0.056,
+    "conclusion": "real source-level duplicate but negligible observed cost; preserve guard, not a skip target"
+  },
+  "logging_visibility": {
+    "entrypoint": "scripts/validate_paishu_ceo_agent.py:225-226",
+    "capture_output": true,
+    "conclusion": "outerstderr无CEO逐项输出不能证明未进入inner；only source call path and independent six completed actual are confirmed, whole production execution stage still Root audit evidence"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "paishu-cio/host-capabilities-bounded-review-v1",
+  "identity": "paishu-cio-agent",
+  "task_path": "/root/residual_primary_v3/next_host_cio_retry",
+  "primary": "/root/residual_primary_v3",
+  "mode": "REVIEW",
+  "status": "partial",
+  "observation_date": "2026-10-03",
+  "mutation_authority": false,
+  "write_scope": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/host-capabilities/cio/",
+  "invoked_skills": [
+    {
+      "name": "openai-docs",
+      "path": "/Users/hinchamtsang/.codex/skills/.system/openai-docs/SKILL.md",
+      "purpose": "official Memory product guidance only"
+    }
+  ],
+  "reused_eyes_receipt": {
+    "path": "../AGENT-EYES-GITHUB-PERMISSION-AND-MEMORY-CHANNEL-OBSERVATION.json",
+    "sha256": "c566cdfd0034694083b1f36a190e31f6f74d972dfe4d969b5f62db0ece783425",
+    "actual_call_performed_by": "existing paishu-agent-eyes-agent session",
+    "not_recalled_by_cio": true
+  },
+  "current_tool_metadata": {
+    "snapshot_source": "this session ALL_TOOLS",
+    "tool_count": 666,
+    "exact_named_permission_api": "mcp__codex_apps__plugin_management_get_app_permissions",
+    "memory_named_tools": [],
+    "dedicated_host_memory_raw_byte_read_api": "not_exposed",
+    "dedicated_host_memory_reconciliation_write_api": "not_exposed",
+    "not_an_assertion_about_all_hosts_or_backend": true,
+    "metadata": [
+      {
+        "name": "mcp__codex_apps__chatgpt_space_get_sharing_availability",
+        "description": "Read, search, create, and edit pages and spaces in ChatGPT Space, within your current account.\n\nCheck whether sharing is enabled for the active account. If disabled, explain the restriction and stop sharing tools until the account or policy changes. If the check fails or is unsupported, try get_page_sharing or get_space_sharing for the requested resource. Resource permissions still apply. Neither a disabled result nor a failed check means the resource is private or unshared. Recheck after switching accounts. This tool is part of plugin `Pages`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__chatgpt_space_get_sharing_availability(args: {}): Promise<CallToolResult<{\n  // Whether the active account's policy allows sharing tools. False means stop the sharing workflow; it says nothing about a resource's existing grants. True still requires authorization for the specific Page or Space.\n  sharing_management_enabled: boolean;\n} | { error: {\n  code?: string;\n  commit_status?: string;\n  // Optional upstream error details.\n  details?: unknown;\n  limit_reason?: string;\n  message: string;\n  retryable?: boolean;\n}; }>>; };\n```"
+      },
+      {
+        "name": "mcp__codex_apps__plugin_management_get_app_permissions",
+        "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nInspect one named ChatGPT plugin's global/default and plugin-specific permission settings. Use when the user asks what the plugin may read, write, or do, whether it must ask first, or whether it inherits the default. For a missing/broad target such as my plugins, all, or Google, make no call and ask which plugin. Never pass global. Do not use for OAuth/admin scopes, install/connect/undo requests, ordinary plugin use, or npm/Chrome/code plugins. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_get_app_permissions(args: {\n  // ChatGPT plugin reference to inspect. May be a plugin id, connector id, platform slug, or unambiguous user-facing plugin name. It must identify one plugin; never pass all, global, Google, or another broad/generic target.\n  app_id: string;\n}): Promise<CallToolResult>; };\n```"
+      },
+      {
+        "name": "mcp__codex_apps__plugin_management_get_plugin_dependencies",
+        "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nResolve the canonical public plugins declared by one plugin's app manifest. Use only when a skill or user explicitly asks for dependency metadata. Pass a plugin ID or name@marketplace reference unchanged. Named references resolve by globally listed plugin name. This reports metadata plus current user-aware plugin status, installation policy, and installed state; it does not install or connect anything. The result separates visible canonical plugins from app entries that lack a unique canonical plugin or whose canonical plugin is unavailable to the current user. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_get_plugin_dependencies(args: {\n  // Plugin ID or name@marketplace reference whose manifest dependencies should be resolved. Pass it unchanged.\n  plugin_reference: string;\n}): Promise<CallToolResult>; };\n```"
+      },
+      {
+        "name": "mcp__codex_apps__plugin_management_search_plugins",
+        "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nSearch available plugins when the user explicitly requests a plugin or provider, or when their task would benefit from an external app, account, service, data source, or capability not available through existing tools. Infer relevant plugin intent from the task even when the user does not mention plugins. For example, requests involving email, calendars, messaging, documents, CRM, project management, finance, or analytics may warrant plugin discovery. Search before claiming a service is unavailable, asking for pasted data, or proposing a manual workaround. Use concise provider names, product names, or capability keywords. The results returned by this tool are not exhaustive; if you don't find what the user is asking for, mention that more plugins may be available in the [plugin directory](https://chatgpt.com/plugins). This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_search_plugins(args: {\n  // Maximum number of plugins to return, between 1 and 50. Usually request 5-10; request more only when broader discovery is needed. Defaults to 50 if omitted.\n  limit?: number | null;\n  // Relevant provider names, product names, or capability keywords. Multiple relevant terms may be combined; results can match any term, and plugins matching more terms rank higher. To find, search for, list, or recommend plugins, use search_plugins instead of web search or public plugin pages; do not pass the full user request.\n  query: string;\n}): Promise<CallToolResult>; };\n```"
+      },
+      {
+        "name": "mcp__codex_apps__plugin_management_suggest_plugins",
+        "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nSuggest plugins when an external integration would help the user. The user does not need to mention plugins or installation. Call plugin_management.search_plugins for relevant missing capabilities when needed, then choose the most relevant eligible plugins. Call plugin_management.suggest_plugins at most once per turn with one or more references or plugin IDs. Accept exact plugin IDs or exact name@openai-curated-remote references. Do not suggest installed plugins or plugins already pending. Suggestions do not block the turn; continue independent work and explain any remaining connection requirement. Use plugins only after their connections are confirmed. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_suggest_plugins(args: {\n  // Exact Plugin_<id>, plugins~Plugin_<id>, plugin_asdk_app_<id>, plugin_connector_<id>, or plugin_templated_apps_<id> IDs returned by search_plugins, exact name@openai-curated manifest references, or exact name@openai-curated-remote references from <recommended_plugins>. Choose up to 10 eligible IDs.\n  plugin_ids: Array<string>;\n}): Promise<CallToolResult>; };\n```"
+      },
+      {
+        "name": "mcp__codex_apps__plugin_management_uninstall_app",
+        "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nUninstall ChatGPT plugins only for explicit uninstall, remove, or disconnect intent. Pass every exact, user-approved target in one call. For a missing/broad target such as Google, all/risky plugins, or a choice left to you, make no call and ask. Disable is not uninstall. Never use this for install/connect/undo/how-to, sentiment, negation, ordinary plugin use, or npm/Chrome/code plugins. The result reports each outcome. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_uninstall_app(args: {\n  // Exact, user-approved ChatGPT plugin references to uninstall. Each item may be a plugin id, connector id, platform slug, or unambiguous user-facing name. Never pass Google or another broad provider, all/risky plugins, or a target chosen by the assistant.\n  app_ids: Array<string>;\n  // Optional user-visible reason for uninstalling the plugin.\n  reason?: string | null;\n}): Promise<CallToolResult>; };\n```"
+      },
+      {
+        "name": "mcp__codex_apps__plugin_management_update_app_permissions",
+        "description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nUpdate global ChatGPT plugin permissions or a plugin-specific override. Omit app_id for global-only updates and provide it for plugin-specific updates. Map Always ask to always_ask, Any changes to ask_before_writes, Important actions to review_important_actions, Never ask to full_access, and Use my default to inherit. For plugin-specific changes, a missing/broad target such as Google, a vague mode such as tighter/more permissive, conflicting intent such as less access plus Never ask, or a choice left to you requires a question and no tool call; explicit global/default changes need no app_id. Never infer a mode or probe with get_app_permissions. One call may include both global_permissions and app_permissions with app_id; the global change is applied first. For several plugins call once per target and complete every requested update. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_update_app_permissions(args: {\n  // Optional ChatGPT plugin identifier. Required for app_permissions updates; omit for global_permissions-only updates. May be a plugin id, connector id, platform slug, or unambiguous user-facing plugin name. Never pass Google or another broad/generic target.\n  app_id?: string | null;\n  // Optional user-visible reason for changing permissions.\n  reason?: string | null;\n  // Permission updates to apply. A call may contain global_permissions, app_permissions, or both; app_permissions requires app_id.\n  updates: {\n  // Plugin-specific permission updates to apply.\n  app_permissions?: Array<{\n  // Permission setting to update. This field is optional; omit it unless needed. If provided, use permission_mode.\n  setting?: \"permission_mode\";\n  // New value for the plugin-specific permission setting. Options: inherit (UI label: Use default or follow global; clear this plugin's override), always_ask (UI label: Always ask; ask before reading or making changes with this plugin), ask_before_writes (UI label: Allow read actions; read without asking but ask before making changes with this plugin), review_important_actions (UI label: Allow low-risk actions; automatically approve low-risk actions with this plugin but may deny actions involving sensitive information), and full_access (UI label: Allow all actions; read or take action with this plugin without asking; elevated risk).\n  value: \"inherit\" | \"always_ask\" | \"ask_before_writes\" | \"review_important_actions\" | \"full_access\";\n}> | null;\n  // Global default permission updates to apply.\n  global_permissions?: Array<{\n  // Permission setting to update. This field is optional; omit it unless needed. If provided, use permission_mode.\n  setting?: \"permission_mode\";\n  // New value for the global permission setting. Options: always_ask (UI label: Always ask; ask before reading or making changes), ask_before_writes (UI label: Allow read actions; read without asking but ask before making changes), review_important_actions (UI label: Allow low-risk actions; automatically approve low-risk actions but may deny actions involving sensitive information), and full_access (UI label: Allow all actions; read or take action without asking; elevated risk and may be unavailable globally when the feature gate hides it).\n  value: \"always_ask\" | \"ask_before_writes\" | \"review_important_actions\" | \"full_access\";\n}> | null;\n};\n}): Promise<CallToolResult>; };\n```"
+      }
+    ]
+  },
+  "actual_cio_calls": [
+    {
+      "tool": "mcp__codex_apps__chatgpt_space_get_sharing_availability",
+      "request": {},
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"sharing_management_enabled\": true\n}"
+          }
+        ],
+        "structuredContent": {
+          "sharing_management_enabled": true
+        },
+        "isError": false
+      },
+      "call_count": 1,
+      "proves": "active-account sharing management policy enabled at observation",
+      "does_not_prove": [
+        "exact Page or Space grants",
+        "resource-specific authorization",
+        "user authority to write or share any resource"
+      ]
+    }
+  ],
+  "official_docs": [
+    {
+      "url": "https://learn.chatgpt.com/docs/customization/memories",
+      "searched": true,
+      "opened": true,
+      "relevant_lines": "912-959",
+      "supported_guidance": "Local Codex Memory is separate from ChatGPT web Memory; /memories and Settings control use/generation. Local files are generated state and manual file edits are not the primary control surface.",
+      "inference": "Product guidance does not establish this machine's raw-byte reconciliation API or final-byte write acceptance."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/import",
+      "searched": true,
+      "opened": true,
+      "relevant_lines": "934-992",
+      "supported_guidance": "Import includes supported other-agent setup and Claude Code project memories; CLI /import is unavailable during an active task, remote session, or local app-server daemon connection.",
+      "inference": "This import flow is not evidence of exact Portable-to-Host final-byte reconciliation."
+    }
+  ],
+  "boundary_counterexamples": [
+    "GitHub Allow low-risk actions + Use my default does not establish OAuth/admin/repository scope, connection health, or actual approval for a specific write.",
+    "Sharing enabled true does not establish existing resource grants or authorize an unspecified Page/Space sharing write.",
+    "Generic shell file access and product /memories controls do not equal supported Host Memory reconciliation API.",
+    "Official product import support does not prove this local task can import arbitrary Portable Memory or produce exact byte parity.",
+    "Present plugin discovery/dependency APIs do not prove installed/connected/authorized provider status.",
+    "Tool metadata and one policy read do not prove 18 full workflows, backend operation, unnamed selection, all-privacy acceptance."
+  ],
+  "data_boundary": {
+    "secret_reads": false,
+    "raw_memory_payload_or_sessions_reads": false,
+    "memory_registry_file_keyword_search": true,
+    "memory_registry_search_note": "Developer-required quick memory pass read MEMORY.md registry once and printed matched governance lines. It is a Memory file content read; therefore a claim of zero Memory-file content reads is not made. Registry findings excluded from current capability conclusions. No subsequent Memory reads.",
+    "memory_writes": false,
+    "account_login_or_administration": false,
+    "permission_changes": false,
+    "sharing_changes": false,
+    "external_messages": false,
+    "subagents_spawned": false,
+    "Source_Live_Current_Queue_writes": false
+  },
+  "unresolved": [
+    "Host Memory exact final-byte reconciliation remains manual_check; no supported dedicated API exposed here",
+    "specific OAuth/admin/repository/resource grants unverified",
+    "fresh unnamed/full backend/allprivacy acceptance unverified"
+  ],
+  "next_safe_action": "Primary accepts or rejects bounded evidence; retain unresolved capability boundaries. Any later reconciliation needs separately discovered supported interface, exact authority and independent acceptance."
+}

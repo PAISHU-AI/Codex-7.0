@@ -1,0 +1,106 @@
+{
+  "schema_version": "paishu-ceo-agent/healthy-current-acceptance-candidate-v1",
+  "created_at": "2026-09-13T19:10:17.115569+00:00",
+  "scope": "healthy Current no-mutation Queue acceptance only",
+  "targets": [
+    {
+      "relative_path": "scripts/task_queue.py",
+      "formal_pre_sha256": "eff0b40c340b73faf70c52e62189e4eb982c2c9f7777ac95e66c8b961d045447",
+      "candidate_post_sha256": "43d16f134f2724af1783e9208abab52b7600da029201c66e783b9eecf2db2326",
+      "candidate_bytes": 669631,
+      "promotion_target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py"
+    },
+    {
+      "relative_path": "tests/test_healthy_current_acceptance.py",
+      "formal_pre_sha256": "missing",
+      "candidate_post_sha256": "f8be2a366718fbd254982e236de167fc7fc29017464bb5177626d995c78919d1",
+      "candidate_bytes": 14830,
+      "promotion_target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_healthy_current_acceptance.py"
+    },
+    {
+      "relative_path": "contracts/status-audit-remediate-queue.md",
+      "formal_pre_sha256": "e02b96c2cb3abef08813f8fcdbd40ad68274811c40918a5164d17d1b33bc95cd",
+      "candidate_post_sha256": "1e01407eb8ff515bea47ef356904e46b61a567535487feed7b564c86b9f1679b",
+      "candidate_bytes": 47952,
+      "promotion_target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md"
+    }
+  ],
+  "behavior": {
+    "operation": "accept-healthy-current",
+    "build_performed": false,
+    "runtime_mutation": false,
+    "mutation_authority": false,
+    "empty_prebinding_allowed_only_for": [
+      "G01-LIVE-RUNTIME-PARITY-DRIFT",
+      "G08-DURABLE-MEMORY-PARITY"
+    ],
+    "g15_finding_or_slice_forbidden": true,
+    "delegated_rebuild_unchanged": true,
+    "downstream_gates_preserved": [
+      "VERIFY-RUNTIME-PARITY",
+      "VERIFY-RESTORE",
+      "VERIFY-PACKAGE-FRESHNESS",
+      "VERIFY-CHECKSUM",
+      "VERIFY-RELEASE"
+    ]
+  },
+  "validation": [
+    {
+      "name": "candidate-focused",
+      "result": "PASS",
+      "tests": "11/11"
+    },
+    {
+      "name": "existing-full-queue",
+      "result": "PASS",
+      "tests": "318/318",
+      "engine_under_test": "candidate"
+    },
+    {
+      "name": "catalog",
+      "result": "PASS",
+      "task_count": 104,
+      "domain_owner_count": 15
+    },
+    {
+      "name": "portable-only-overlay-validator",
+      "result": "PARTIAL",
+      "unit_tests_discovered": 887,
+      "evals": "35/35",
+      "environment_errors": 9,
+      "reason": "temporary overlay used symlinked project roots; failures were canonical project-root identity/fixture availability, not candidate assertions"
+    }
+  ],
+  "promotion_plan": {
+    "requires_review": true,
+    "portable_first": true,
+    "exact_targets": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_healthy_current_acceptance.py",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md"
+    ],
+    "live_mirror_targets": [
+      "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_healthy_current_acceptance.py",
+      "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md"
+    ],
+    "refresh_manifests": true,
+    "fresh_registry_required": true,
+    "current_rebuild_required": true,
+    "v8_mutation_forbidden": true
+  },
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "current_mutation": false,
+  "live_mutation": false,
+  "host_memory_mutation": false,
+  "updated_at": "2026-09-13T19:17:07.740362+00:00",
+  "review_remediation": {
+    "prior_review": "REJECTED",
+    "blockers_resolved": [
+      "healthy validation runs only when healthy_current_acceptance is present; historical nondelegated build semantics preserved",
+      "checksum sidecar bytes require exact SHA256, two spaces, basename, and newline; path-bearing/missing-newline/extra-token variants rejected"
+    ],
+    "ready_for_re_review": true
+  }
+}

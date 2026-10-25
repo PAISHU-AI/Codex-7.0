@@ -1,0 +1,51 @@
+{
+  "schema_version": "paishu-ceo-agent/rule-governor-a3-promotion-receipt-v1",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "review_round": "R4",
+  "state": "PORTABLE_VERIFIED_AWAITING_A4",
+  "action_class": "A3",
+  "approval_sha256": "sha256:bb1bc53d5d6f469388be355623223fbd7d37f664724002a96924e1bb10f7feb7",
+  "promotion_plan_sha256": "sha256:699510a42738e54c6dcd589b821ddb310e02e82ec91196a0dd1762596d9beb5c",
+  "candidate_hash": "sha256:f4627a730955a8337f460e0ab3acc90426777014bb35b50b8b793e46f1d0cb7d",
+  "portable_target_count": 8,
+  "portable_post_hashes": {
+    "contracts/g01-g15-audit.md": "sha256:8c5f9f7cfe3ad11b5d380fd3e14dc6bc1e55d95484194ffe5415dd589662aa43",
+    "contracts/status-audit-remediate-queue.md": "sha256:9c7f53bbfe49184183300e0c110c61cf84f39ca0ad399aaea60015310571c926",
+    "scripts/task_queue.py": "sha256:eb064634a873dad2bbeb3526ec922d1839ad1b1cf7c67f2d4f06c04ac42d4247",
+    "scripts/validate_audit_artifacts.py": "sha256:d75e443ce026a89218aa63095c55a121d93cc34269559b586a384f7989d5a765",
+    "scripts/validate_internal_capabilities.py": "sha256:c00648a5fe1eaaf7f8e47dba8eb84a0526ea726e17818293dbe92a135fb34f0e",
+    "tests/test_validate_audit_artifacts.py": "sha256:67f8a8c76b977ddacc067dadb52e88b5dd23e4b5fc480dbc4b78746ec5bdde69",
+    "tests/test_fresh_session_memory_settlement.py": "sha256:9f70e04cadca79faca2c1348cc5853be8e0849b5388873210b647ae1607c01f7",
+    "tests/test_queue_e2e.py": "sha256:5427711065b1e2afb8704a0fd5a12c7a5832fe1e1d4ff9e320b5c980e2b1635a"
+  },
+  "validation": {
+    "portable_full_agent_tests": "336/336",
+    "portable_internal_capabilities_default": "pass",
+    "portable_internal_capabilities_explicit_root": "pass",
+    "canonical_post_hashes": "8/8"
+  },
+  "bounded_events": [
+    {
+      "event": "PATCH_FORMAT_REJECTED",
+      "error_class": "prewrite_patch_verification",
+      "error_code": "PATCH_CONTEXT_HEADER_INVALID",
+      "mutation_performed": false,
+      "summary": "The first generated multi-file patch was rejected during context verification before the first Portable write."
+    },
+    {
+      "event": "PORTABLE_PROMOTED",
+      "mutation_performed": true,
+      "summary": "Eight exact approved Portable targets were promoted and matched their bound post-hashes."
+    }
+  ],
+  "compensation_archive": "PREIMAGE-R4.tar",
+  "compensation_archive_sha256": "sha256:4363c76356f5e73b813956bfb8f177a9db5bdd7b979a824dee48f05bae4eb7b7",
+  "live_mutated": false,
+  "memories_mutated": false,
+  "current_mutated": false,
+  "historical_queue_mutated": false,
+  "catalog_mutated": false,
+  "handler_surface_expanded": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

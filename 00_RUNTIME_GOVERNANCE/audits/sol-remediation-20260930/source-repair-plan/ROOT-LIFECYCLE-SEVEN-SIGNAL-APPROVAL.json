@@ -1,0 +1,57 @@
+{
+  "schema_version": "paishu/root-lifecycle-signal-approval-v1",
+  "decision": "approved",
+  "reviewer": "Root",
+  "human_authorization": "继续，全面推进，由你自己审批通过推进到闭环",
+  "report_sha256": "6c1531c1f6af5d7473983eec3cf7b835439208b71b70b0e6b4373ced7960fefd",
+  "exact_current_source_exceptions": [
+    {
+      "skill": "color-adjustment-pro",
+      "file": "scripts/color_tool.py",
+      "rule": "shell-profile-modification",
+      "reviewed_source_sha256": "0c37bd6740e557576c58439a7dc84c596bbdfbe35c3c46ec06480f25a3e0cdcb"
+    },
+    {
+      "skill": "color-adjustment-pro",
+      "file": "tests/test_color.py",
+      "rule": "instruction-override",
+      "reviewed_source_sha256": "b14fd7cc0da943cd804fae8d659a4482cfd5a3408a2e5514c7c1340d81be8410"
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "references/kimi-first-carrier-binding.md",
+      "rule": "secret-exfiltration",
+      "reviewed_source_sha256": "50974d2d1fd09647a400c627d9110008c0f35cd547d539caa3de6977b22d7455"
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "references/provider-boundary.md",
+      "rule": "secret-exfiltration",
+      "reviewed_source_sha256": "575a90a722f6ba9ecc951dd8a8b65c20144d0340c904ad784af6c4ef7daf0e43"
+    },
+    {
+      "skill": "kimi-cli-adapter",
+      "file": "scripts/run_forward_eval.py",
+      "rule": "secret-exfiltration",
+      "reviewed_source_sha256": "b51496e4032f9f1bd6a2372c59a1e721ceef24fc8d82248e6db4cc153438180e"
+    },
+    {
+      "skill": "llm-whisperer-pro",
+      "file": "scripts/validate_prompt.py",
+      "rule": "shell-profile-modification",
+      "reviewed_source_sha256": "53cde608dde81231a689b5a584b75a2f76884cc776d08d65062cfd523cf7e640"
+    },
+    {
+      "skill": "paishu-editable-html-generator",
+      "file": "assets/html-editorial/size-profile-runtime.js",
+      "rule": "shell-profile-modification",
+      "reviewed_source_sha256": "c83bb58bd5cf3efe31717931cd40c264166335c17d019cccf94e7d5b585d165d"
+    }
+  ],
+  "rationale": "Independent source/context/calling-path review accepts only these exact current rule/file/hash signals; no directory whitelist or provider execution authorization",
+  "requires_runtime_sha_enforcement": true,
+  "governance_control_scan_exclusion": "Only the exact loaded yonghu-preferences/references/skill-lifecycle-allowlist.json; still hash-bound and parsed, not arbitrary same basename",
+  "provider_invocation_authorized": false,
+  "host_memory_write_authorized": false,
+  "issued_at": "2026-09-30T08:55:01.099344+00:00"
+}

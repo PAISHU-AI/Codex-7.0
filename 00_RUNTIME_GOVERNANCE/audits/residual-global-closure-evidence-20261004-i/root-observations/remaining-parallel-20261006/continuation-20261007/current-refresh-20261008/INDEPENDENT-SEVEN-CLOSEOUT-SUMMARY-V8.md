@@ -1,0 +1,12 @@
+# Current 内部交付验收与独立收口
+
+实际构建、独立Source/包一致性以及本轮六项原生验收通过；完整994项测试套件通过。
+Source44/Live29已绑定；未把旧阶段结果继承为新成功。
+本文件为terminal交易之前的固定交付事实；原生terminal另凭真实回执验收。
+同一run的fingerprint/record/query/route/handoff复用已验收历史原件，未重新计数或宣称新查询。
+本轮另实际执行项目post-delivery hook，仅生成proposal及只读残留报告。
+G08、raw_memory_parity、memory_settlement_accepted及global_accepted均未通过。
+七份已放弃旧版本不追索；现存独有记忆和失败历史保留。
+
+Queue revision: 287
+Queue SHA256: f27b85aa85bacb15b409570292699fa0f50cc804635eb2fea1238d136824c124

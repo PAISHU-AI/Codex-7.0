@@ -1,0 +1,87 @@
+{
+  "schema": "paishu/cqo-exact-cache-preliminary-review/v1",
+  "reviewer": "paishu-cqo-agent",
+  "status": "partial",
+  "review_stage": "minimal_sink_and_outer_protected_boundary_review_complete_pending_final_receipts",
+  "created_at": "2026-10-07T20:23:28.141564+00:00",
+  "scope": "one-time exact25 regenerable pyc/eligible empty directories in two authorized roots; no real delete or runtime activation",
+  "scoped_final_pass": false,
+  "mutation_authority": false,
+  "release_authority": false,
+  "observed_tool_sha256": "105bdabab7e3ba0428c66473244fac8b34fd1e90f3aa61228ce11d6ca0db8737",
+  "observed_plan_sha256": "e249398e2d05bf890d8e722c526c26c54d6e24798e17a57e5537c3c67e36e6f6",
+  "candidate_editing_or_tests_pending": true,
+  "first_finding": {
+    "id": "CQO-CACHE-01",
+    "first_snapshot_sha256": "a67ce74b7b3af908f0bd4dd2647612d110c32fc57c5c090452c25bb311424f2d",
+    "line": 19,
+    "finding": "PROJECT=OUT.parents[7] resolved to /Users/hinchamtsang rather than workspace, causing canonical helper path/import/scope mismatch.",
+    "status": "code_corrected_in_d17_snapshot_pending_final_test_acceptance",
+    "current_line": 21,
+    "current_value": "OUT.parents[6]",
+    "Primary_import_actual_reported": "chunk935d89 exit0, not independently rerun by CQO"
+  },
+  "findings": [
+    {
+      "id": "CQO-CACHE-02",
+      "severity": "high",
+      "status": "code_corrected_105bd_snapshot_pending_independent_actual_receipt",
+      "lines": [
+        286,
+        301,
+        303,
+        332,
+        333
+      ],
+      "finding": "whole_check appends failing checker result to local observations then raises on open/unknown before returning; apply only records successful returned observations, so failure-boundary environment observation is lost.",
+      "minimum_repair": "Attach boundary sink to receipt before call and let whole_check record in that sink; keep open/unknown failclosed without mutation. Preserve status/method/time/stdoutSHA/stderrSHA for rejection.",
+      "no_additional_scope_required": true,
+      "closure": "whole_check accepts caller-owned observation sink; apply appends boundary/postflight sink before invoking checker; exception/invalid result becomes recorded unknown before refusal.",
+      "current_lines": [
+        286,
+        302,
+        310,
+        340,
+        342,
+        375,
+        377
+      ],
+      "Primary_reported_shallow_test": "two negatives pass chunkf3355c, artifact not yet supplied/not independently run by CQO"
+    },
+    {
+      "id": "CQO-CACHE-03",
+      "severity": "boundary",
+      "status": "closed_by_Root_accepted_external_boundary",
+      "lines": [
+        221,
+        225
+      ],
+      "finding": "protected_hashes bind Rootpreflight and plan but tool does not physically rehash Queue/two backupZIPs.",
+      "boundary_resolution": "Root may own exact external physical pre/post SHA checks; tool/report must explicitly distinguish binding from physical verification. No per-operation Runtime scan or repeated1GBZIP hash imposed.",
+      "Primary_confirmation": "Primary has requested Root boundary confirmation; no CQO expansion or execution.",
+      "closure": "Root accepts external physical protected pre/post hash checks; receipt field protected_hash_check=metadata_binding_only_Root_physical_pre_post_required explicitly avoids false physical verification claim.",
+      "current_line": 323
+    }
+  ],
+  "positive_guard_observations": [
+    "New real_open_checker closed only on lsof exit1 + emptystdout + emptystderr; all other uncertain responses remain unknown/open and stop.",
+    "Root risk_acceptance uses finite non-malicious same-user stat-to-unlink acceptance, separate from environment_observation; no atomic/quiescence guarantee created.",
+    "Every boundary revalidates plan/auth/source bindings/code dependency bytes and entire remaining/retained target set; held pytest tagged pyc stays retained.",
+    "Final nofollow descriptor/name/inode/content checks precede direct unlink/rmdir; no rename, recursion, legacy apply, rollback or implicit retry.",
+    "Plan approved/mutation/platform/atomic flags are false; exact supplied authority hashes bind roles/scope/order/source/proof/time. These documentary checks do not independently prove human Root authorization or platform grant.",
+    "Deleted/completed targets recorded and later failure reports partial with remaining targets; already-deleted files are not rolled back."
+  ],
+  "authorized_race_contract": "Root accepted finite final stat->name unlink race for exact25 regenfiles, non-malicious same-user. No impossible atomic identity guarantee or fabricated isolated environment proof required.",
+  "authority_boundary": "Real Root user authorization and independent Host/platform permission remain external prerequisites; model-written role/approved fields alone are not permission. No actual apply performed in this review.",
+  "tests": "not run by CQO; final test receipt not provided; no finalscopepass",
+  "changed_artifacts": [
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/exact-cache-cleanup-20261008/review/PRELIMINARY-QUALITY-REVIEW.json"
+  ],
+  "formal_writes": 0,
+  "real_deletes": 0,
+  "subagents_spawned": 0,
+  "residual_risk": "Root接受有限direct-nameunlink竞态仍保留；工具保护哈希仅metadata binding，Root需独立物理pre/post验证；浅负例及真实CLI最新hash回执等待独立读取，尚不证明closed环境或实际删除可行。",
+  "next_safe_action": "Primary/CTO提交稳定最终tool/plan及已授权测试/真实CLI回执后，CQO按原scope收束最终审查；不再新增测试或不可实现原子场景。",
+  "updated_at": "2026-10-07T20:24:49.701299+00:00",
+  "minimal_delta_conclusion": "已列两项guard/receipt边界修正语义成立。源码复核不增加场景；final tool/PLAN/testreceipt未冻结，继续保持final_pass=false。"
+}

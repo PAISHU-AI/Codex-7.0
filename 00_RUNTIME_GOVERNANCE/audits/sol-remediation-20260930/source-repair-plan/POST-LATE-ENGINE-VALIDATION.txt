@@ -1,0 +1,247 @@
+{
+  "exit_code": 1,
+  "elapsed_seconds": 168.149,
+  "unit_test_counts": {
+    "total": 948,
+    "passed": 944,
+    "errors": 1,
+    "failures": 0,
+    "skipped": 3,
+    "all_pass": false
+  },
+  "validator_result": {
+    "ok": false,
+    "scope": "project-release",
+    "developer_regressions_run": true,
+    "runtime_public_test_count": 0,
+    "package_runtime_evidence": null,
+    "agent": "paishu-ceo-agent",
+    "carrier": "codex-custom-agent",
+    "canonical_config": "portable-runtime/.codex/agents/paishu-ceo-agent.toml",
+    "live_config": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent.toml",
+    "live_parity": true,
+    "live_resource_parity": true,
+    "validation_scope": "portable+live",
+    "legacy_skill_absent": true,
+    "legacy_skill_policy": "forbidden",
+    "g_domain_count": 15,
+    "queue_task_count": 104,
+    "queue_domain_owner_count": 15,
+    "queue_catalog_validator": "canonical-task_queue.py/validate-catalog",
+    "queue_catalog_sha256": "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+    "internal_capability_registry_sha256": "sha256:080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3",
+    "internal_capability_count": 5,
+    "unit_test_count": 948,
+    "eval_case_count": 35,
+    "positive_eval_count": 19,
+    "negative_eval_count": 16,
+    "unnamed_positive_eval_count": 5,
+    "near_miss_negative_eval_count": 8,
+    "executed_eval_count": 35,
+    "executed_eval_pass_count": 35,
+    "governance_master_eval_case_count": 8,
+    "governance_master_eval_pass_count": 8,
+    "warnings": [],
+    "errors": [
+      "unit tests failed: test_current_profile_v8.CurrentProfileV8Tests.test_v8_dispatch_fails_until_root_context_frozen; ProfileError: v8 Root source selection drift; exact traceback in subprocess_observations"
+    ]
+  },
+  "subprocess_observations": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+        "validate-catalog",
+        "--catalog",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.139
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_internal_capabilities.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.048
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py",
+        "--eval-cases",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/evals/cases.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.044
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/governance_master_policy.py",
+        "--eval-cases",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/evals/governance-master-cases.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.046
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests",
+        "-v"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 167.545,
+      "unit_test_summary": [
+        "Ran 948 tests in 165.597s",
+        "FAILED (errors=1, skipped=3)"
+      ],
+      "skips": [
+        "test_partial_successor_claimed_cleanup_completes_into_verify (test_queue_e2e.UnifiedQueueE2E.test_partial_successor_claimed_cleanup_completes_into_verify) ... skipped 'claimed cleanup recovery fixture is not rev20 RUNNING'",
+        "test_post_exact14_recovery_settles_raw_running_queue_without_rerun (test_queue_engine_exact14.QueueEngineExact14Tests.test_post_exact14_recovery_settles_raw_running_queue_without_rerun) ... skipped 'post-exact14 recovery fixture is not at rev17 RUNNING'",
+        "test_partial_successor_fake_predecessor_blocks_cleanup_completion_zero_write (test_queue_persistence_safety.QueuePersistenceSafetyTests.test_partial_successor_fake_predecessor_blocks_cleanup_completion_zero_write) ... skipped 'claimed cleanup fixture is not revision 20'"
+      ],
+      "failure_test_lines": [
+        "test_v8_dispatch_fails_until_root_context_frozen (test_current_profile_v8.CurrentProfileV8Tests.test_v8_dispatch_fails_until_root_context_frozen) ... ERROR",
+        "ERROR: test_v8_dispatch_fails_until_root_context_frozen (test_current_profile_v8.CurrentProfileV8Tests.test_v8_dispatch_fails_until_root_context_frozen)"
+      ],
+      "failure_detail_tail": "ERROR: test_v8_dispatch_fails_until_root_context_frozen (test_current_profile_v8.CurrentProfileV8Tests.test_v8_dispatch_fails_until_root_context_frozen)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_current_profile_v8.py\", line 169, in test_v8_dispatch_fails_until_root_context_frozen\n    with self.assertRaises(Q.QueueError):Q.validate_fresh_memory_settlement(self.value,'SUCCEEDED')\n                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py\", line 40, in validate_fresh_memory_settlement\n    return _v8_profile().validate_settlement(value, outcome)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py\", line 149, in validate_settlement\n    need(value[\"source_selection\"] == self.source_binding(), \"v8 Root source selection drift\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py\", line 38, in need\n    raise ProfileError(message)\ncurrent_profile_v8.ProfileError: v8 Root source selection drift\n\n----------------------------------------------------------------------\nRan 948 tests in 165.597s\n\nFAILED (errors=1, skipped=3)\n"
+    }
+  ],
+  "failure_assessment": {
+    "target": "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_current_profile_v8.py:169",
+    "scope": "No-context negative test isolation under explicitly trusted parent context",
+    "observed": "Test sets Q.V8_ROOT_PROFILE_CONTEXT=None but does not clear four PAISHU_CURRENT_PROFILE_* environment fields; _v8_profile legitimately uses parent environment then rejects fixture selection as drift with ProfileError.",
+    "preserve_behavior": "Keep absent/incomplete/untrusted contexts rejected and trusted parent context supported; Primary owns smallest test isolation repair and fresh validation.",
+    "Source_fix_performed": false,
+    "Current_dependency": "No old Current dependency caused this observed failure; do not block replacement build on old Current."
+  },
+  "pre_hashes": {
+    "entry": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+    "validator": "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900",
+    "queue": "d5145df563ab6c6e106d5084845cd882ad535229dfa2a514c7bcba3e2c401f72"
+  },
+  "post_hashes": {
+    "entry": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+    "validator": "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900",
+    "queue": "d5145df563ab6c6e106d5084845cd882ad535229dfa2a514c7bcba3e2c401f72"
+  },
+  "G14_exact14_source_observation": {
+    "receipt_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/G14-FINAL-EXACT14-APPLY-RECEIPT.json",
+    "receipt_sha256": "7b0112434708a20efa0aba0a71f89019ab567971fc03ec1eebc0fea335f96800",
+    "target_count": 14,
+    "all_receipt_post_hashes_match": false,
+    "targets": [
+      {
+        "path": "00_RUNTIME_GOVERNANCE/README.md",
+        "receipt_post_sha256": "b14a046171af5398c4d8a63f5f741a72223d4e669b8ff0ca65df9b4b0920439b",
+        "observed_sha256": "b14a046171af5398c4d8a63f5f741a72223d4e669b8ff0ca65df9b4b0920439b",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/custom-agents-live.json",
+        "receipt_post_sha256": "168e92c0c466751ce941b5ced46d680124f694184343877cc69f24fb6bc013d0",
+        "observed_sha256": "f9862299555d580618925e610862bb7bd16f736e730bb198dffe4b4b0da6b20f",
+        "matches": false,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/custom-agents-portable.json",
+        "receipt_post_sha256": "9a722a98d7123cb20a590ac09d4234afec7853d100b4455cd7d042afe4dd5e74",
+        "observed_sha256": "eedac65eb6a280dc34b63be195ced3b3fc5be61ea59c1b66043eaefb49cd6d11",
+        "matches": false,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/installed-skills-live.json",
+        "receipt_post_sha256": "96951fe0c7c24eef1fc6abf71b24e243c27a423f5322c1ca0f0d303a743e0178",
+        "observed_sha256": "96951fe0c7c24eef1fc6abf71b24e243c27a423f5322c1ca0f0d303a743e0178",
+        "matches": true,
+        "changed_in_receipt": true
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/installed-skills-manifest.md",
+        "receipt_post_sha256": "398c532d51acb0fc243a06a97085423f971913c825cc7128d72cec4c910c09ac",
+        "observed_sha256": "398c532d51acb0fc243a06a97085423f971913c825cc7128d72cec4c910c09ac",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/installed-skills-portable.json",
+        "receipt_post_sha256": "1b020b0fa8d54770f96a37b413c9fb7b6fe567eb3cdacdb56f647d5697629b3d",
+        "observed_sha256": "1b020b0fa8d54770f96a37b413c9fb7b6fe567eb3cdacdb56f647d5697629b3d",
+        "matches": true,
+        "changed_in_receipt": true
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/memories-manifest.md",
+        "receipt_post_sha256": "05d3ac3730f1b1a9d306d37ee16891443219512cfca077047d357dd9b7fe8f3f",
+        "observed_sha256": "05d3ac3730f1b1a9d306d37ee16891443219512cfca077047d357dd9b7fe8f3f",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/prompts-manifest.md",
+        "receipt_post_sha256": "09b08042b5efcb7a1dfbc21e80b1aec01647104607ed8c28fc1b6723b5d5e62f",
+        "observed_sha256": "09b08042b5efcb7a1dfbc21e80b1aec01647104607ed8c28fc1b6723b5d5e62f",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/rules-manifest.md",
+        "receipt_post_sha256": "226532163ef6363437d03da5d0326c04daea5698aeb141ab79ad9c3c26925572",
+        "observed_sha256": "226532163ef6363437d03da5d0326c04daea5698aeb141ab79ad9c3c26925572",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json",
+        "receipt_post_sha256": "e6790cc4c452591a397a0ede9d238ea3a417a004ef3c3c981ea11be62b7b895a",
+        "observed_sha256": "1710e3648e0921d84e36a0910088b97f1c779c56a71724736735f1aa285722c0",
+        "matches": false,
+        "changed_in_receipt": true
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/skill-sources-manifest.md",
+        "receipt_post_sha256": "0cc64a8f891ac14aaee7f0f51460f7591b14a44d75cf3e60f8e911a953a2c3a0",
+        "observed_sha256": "0cc64a8f891ac14aaee7f0f51460f7591b14a44d75cf3e60f8e911a953a2c3a0",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/manifests/skill-sources.json",
+        "receipt_post_sha256": "c1f3ce2c6b61777f863045e4487f2dc195f8542f6049fe01137c552fbbf1bccc",
+        "observed_sha256": "c1f3ce2c6b61777f863045e4487f2dc195f8542f6049fe01137c552fbbf1bccc",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/skills/installed-by-compatibility-group/Content Creative/README.md",
+        "receipt_post_sha256": "94013b7e45053554283dd30bd3fc2100b97651690cdc3611d600a7ddde065d84",
+        "observed_sha256": "94013b7e45053554283dd30bd3fc2100b97651690cdc3611d600a7ddde065d84",
+        "matches": true,
+        "changed_in_receipt": false
+      },
+      {
+        "path": "00_RUNTIME_GOVERNANCE/skills/installed-by-compatibility-group/Engineering/README.md",
+        "receipt_post_sha256": "53e753eb837bce9e9ee3778cb3f01ab674ee401bcf86bfaf807a5e59599a9295",
+        "observed_sha256": "53e753eb837bce9e9ee3778cb3f01ab674ee401bcf86bfaf807a5e59599a9295",
+        "matches": true,
+        "changed_in_receipt": false
+      }
+    ],
+    "impact": "G14 generated source inventory/runtime-governance rows changed for current source byte state; no generator invocation or source regeneration in this validation task. Root selection/envelope source hashes must remain independently reviewed."
+  }
+}

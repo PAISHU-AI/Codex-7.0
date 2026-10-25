@@ -1,0 +1,36 @@
+{
+  "schema": "root/postbuild-real-consumer-static-findings-v1",
+  "observed_at": "2026-10-06T10:37:37.178722+00:00",
+  "evidence_kind": "read-only actual source calling paths; production execution not attempted",
+  "source_hashes": {
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py": "67061dd89b540af7839adb26e0b7f1bdf0b69fecb7210030f1bc0eb997c2ca2d",
+    "scripts/final_release_check.sh": "c6832b77fb5dc49a6a68abf1388e5f116e7903203b7817b67451263619b89562",
+    "scripts/validate_paishu_ceo_agent.py": "18c476be2737f5cf4af933a3f8da6460e7ae7ad051161098f292cb422b1225cb",
+    "scripts/verify_restored_runtime.sh": "d31bebc516ce0b86eaa8b90b9c4947852586009a971c2d133afae75402e0b85c"
+  },
+  "findings": [
+    {
+      "id": "CHILD_EFFECTIVE_VIEW",
+      "evidence": "bridge.install loader returns raw queue; restore and release profile consumers require active task RUNNING",
+      "required_behavior": "bounded child consumer may read independently Root-approved effective view; original raw history and parent writes unchanged"
+    },
+    {
+      "id": "ACTIVE_LEASE_SHAPE",
+      "evidence": "bridge.effective creates lease token/expires_at; release gate requires worker/token/claimed_at/expires_at",
+      "required_behavior": "derived valid exact four-field active lease accepted by existing gate without relaxation"
+    },
+    {
+      "id": "FIXTURE_ENV_ISOLATION",
+      "evidence": "validator.run_tests strips four old Root profile env keys only; boundary unittest does not strip two new postbuild context env keys",
+      "required_behavior": "remove production Root context for synthetic regressions; retain Root context for actual production profile consumers"
+    },
+    {
+      "id": "RESTORE_VALIDATOR_BINDING",
+      "evidence": "restore status reuse pins validator Source SHA18c476...; sanitizer edits require coherent binding and fresh verification",
+      "required_behavior": "preserve historical status proof; bind verified current validator without inventing a rerun"
+    }
+  ],
+  "runtime_writes": 0,
+  "Primary_owns_repair": true,
+  "no_production_success_claim": true
+}

@@ -1,0 +1,65 @@
+{
+  "task_id": "AUDIT-PROJECT-MEMORY",
+  "queue_pre_sha256": "dbaf751ff81ae1c5d66bdbcfde9edc0b0a6fb8fff561a41df2d265a0834aeec7",
+  "queue_post_sha256": "ff7705c7510c03c35fcd39020f71cdb2fe7c4985bed8d428436f7dc16fb8a1c2",
+  "revision": 40,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-project-memory",
+      "exit_code": 0,
+      "stdout_bytes": 1632314,
+      "stderr_bytes": 0,
+      "stdout_sha256": "35a5eab40733c5f28247ddc226efa24f749e8eb4bd6ae22ae0900028b47350fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "node",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G09"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-project-memory",
+      "id": "AUDIT-PROJECT-MEMORY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit project memory structure and freshness"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-PROJECT-MEMORY",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

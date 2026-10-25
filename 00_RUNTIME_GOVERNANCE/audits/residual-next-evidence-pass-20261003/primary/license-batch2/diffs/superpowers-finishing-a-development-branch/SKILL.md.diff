@@ -1,0 +1,103 @@
+--- https://raw.githubusercontent.com/obra/superpowers/8ca22dba9a94f28898bbce59f2537ff4d87c747d/skills/finishing-a-development-branch/SKILL.md
++++ portable-runtime/.codex/skills/superpowers-finishing-a-development-branch/SKILL.md
+@@ -1,7 +1,30 @@
+ ---
+-name: finishing-a-development-branch
++name: "superpowers-finishing-a-development-branch"
+ description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+ ---
++
++<!-- PAISHU_ADAPTER_START -->
++## PAISHU Host execution adapter
++
++Invocation follows the unchanged Host gates, the selected Owner and the current
++execution tier under PAISHU Source Route. This Skill creates no authorization,
++platform permission, provider access, installation, cleanup or release authority.
++A REVIEW/read-only handoff remains read-only: command examples are proposals,
++not instructions to execute. Commit, push, merge, external replies, installation,
++deployment and deletion require exact target/environment authorization and
++platform permission. Reuse valid existing authorization; never infer it from a
++passing test, reviewer feedback, a menu choice covering another action or a path.
++
++Managed worktrees belong to the Host. A `.worktrees`/`worktrees` path alone does
++not prove ownership or authorize removal. Use the actual Host managed-worktree
++operation only within its approved scope. Preserve the official 3/2-option
++menus, explicit-discard-only rule, pre-cd worktree capture and refusal to force
++remove uncommitted files. Successful merge does not authorize branch deletion.
++
++
++Active route: PAISHU Source Route. Execution tier: intent-routed.
++<!-- PAISHU_ADAPTER_END -->
++
+ 
+ # Finishing a Development Branch
+ 
+@@ -103,8 +126,10 @@
+ place, and investigate — nothing has been pushed, so the merge is local
+ and recoverable.
+ 
+-Once the merged result is green: clean up the worktree (Step 6), then
+-delete the branch:
++Once the merged result is green, preserve the worktree and branch unless
++separate exact cleanup targets, ownership evidence, authorization and platform
++permission have been confirmed. Only then perform Step 6 and an authorized
++branch deletion:
+ 
+ ```bash
+ git branch -d <feature-branch>
+@@ -166,13 +191,11 @@
+ 
+ **If `GIT_DIR == GIT_COMMON`:** Normal repo, no worktree to clean up. Done.
+ 
+-**If `WORKTREE_PATH` is under `.worktrees/` or `worktrees/`:** Superpowers
+-created this worktree — we own cleanup:
+-
+-```bash
+-git worktree remove "$WORKTREE_PATH"
+-git worktree prune  # Self-healing: clean up any stale registrations
+-```
++**If actual Host records prove this exact worktree belongs to the current task:**
++Use only the authorized Host managed-worktree removal interface. A path under
++`.worktrees/` or `worktrees/` is not ownership evidence. If no supported removal
++interface or exact authority is available, preserve the worktree and report it.
++Do not prune unrelated registrations or use a manual Git fallback to bypass the Host.
+ 
+ **If removal is refused** (`contains modified or untracked files`): the
+ worktree holds files that exist nowhere else — uncommitted plans, notes,
+@@ -195,7 +218,9 @@
+ Which?
+ ```
+ 
+-Carry out the choice, then remove the worktree.
++Bind the selected content disposition to exact targets and platform permission.
++If any input or authority is missing, preserve the files and worktree; do not
++remove it automatically.
+ 
+ **Otherwise:** The host environment owns this workspace — leave it in
+ place. If your platform provides a workspace-exit tool, use it.
+@@ -204,10 +229,10 @@
+ 
+ | Option | Merge | Push | Keep Worktree | Cleanup Branch |
+ |--------|-------|------|---------------|----------------|
+-| 1. Merge locally | yes | - | - | yes |
++| 1. Merge locally | authorized only | - | yes until separate cleanup | separately authorized |
+ | 2. Create PR | - | yes | yes | - |
+ | 3. Keep as-is | - | - | yes | - |
+-| Discard (explicit request only) | - | - | - | yes (force) |
++| Discard (explicit request only) | - | - | preserve until exact gates | exact discard and cleanup gates |
+ 
+ ## Common Rationalizations
+ 
+@@ -218,8 +243,11 @@
+ | "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
+ | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
+ | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
+-| "This other worktree looks stale — I'll clean it too" | Clean up only worktrees under `.worktrees/` or `worktrees/`. Everything else belongs to the host. |
++| "This other worktree looks stale — I'll clean it too" | Only exact Host-owned task targets with separate cleanup approval are eligible; directory names never prove ownership. |
+ | "Removal refused — `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` destroys them permanently. Show your human partner and ask. |
+ | "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
+ | "The base branch is obviously main" | Confirm the fork point or ask. Merging into the wrong base is expensive to undo. |
+ | "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on your human partner's explicit request. |
++
++<!-- PAISHU_META created_at=2026-10-02T13:52:10.455899+00:00 updated_at=2026-10-02T15:27:15.095853+00:00 last_verified_at=2026-10-02T15:27:15.095853+00:00 authority_scope=portable source_hash=sha256:a3827f5ac2e5544f3cbe5f505c448d0e097bf576d804a4eda2f1d57e4584a48f freshness_status=current supersedes=none superseded_by=none -->
++<!-- PAISHU_REVIEW_SCOPE source-and-applicability=accepted-scoped; paper-review=qualified; helper-contracts=bounded; full-skill-production=not-verified; Host-discovery=not-verified; promotion=requires-exact-approval -->

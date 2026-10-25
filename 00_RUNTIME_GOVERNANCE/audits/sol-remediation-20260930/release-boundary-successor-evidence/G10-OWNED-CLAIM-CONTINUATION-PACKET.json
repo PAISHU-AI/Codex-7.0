@@ -1,0 +1,62 @@
+{
+  "queue_revision": 159,
+  "queue_sha256": "1d507382311a4ea175ab9be2152cf7819cc02d264ceb241c3c067cd5c7b70647",
+  "task_id": "VERIFY-POST-AUDIT-G10",
+  "task_record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "command_semantics": "collector",
+      "depends_on": [
+        "VERIFY-POST-AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G10"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-knowledge-governance",
+      "id": "VERIFY-POST-AUDIT-G10",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Rerun the Agent-owned G10 local and vector knowledge gate"
+    },
+    "dynamic_depends_on": [],
+    "lease": {
+      "claimed_at": "2026-09-30T21:21:25+00:00",
+      "expires_at": "2026-09-30T21:24:25+00:00",
+      "token": "a101c3ea51e410f35f0b034679771c88",
+      "worker": "sol-primary"
+    },
+    "result": null,
+    "status": "RUNNING"
+  },
+  "actual_entry_sha256": "ea1a6ba8e74148a1b4f3060acf3e759c438aed4051332a535b554133b6f018cd",
+  "handler_argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py",
+    "audit",
+    "--project-root",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+    "--service-mode",
+    "auto"
+  ],
+  "execute_source_sha256": "3516fb0649a1fc70f8bac27e5373e958f6939eef15de8638dfb6294e56938b96",
+  "tail_sha256": "e95237f6c07e68f42827d11e63533b73d51dc20ac9d98cd2effea5531ec32bb6",
+  "proposal": "Resume already-owned command claim through verbatim canonical execute_task body beginning claimed_proof; actual subprocess handler runs under original definition timeout, then canonical mutate_owned_lease strict lock/token and fullvalidate. No fabricated READY, no second claim, no result JSON override, no Source/Current write. Root exact review required before executing one-off continuation."
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "paishu/root-j-terminal-scoped-acceptance-v1",
+  "updated_at": "2026-10-04T21:29:06.700412+08:00",
+  "last_verified_at": "2026-10-04T21:29:06.700412+08:00",
+  "authority_scope": "project-audit",
+  "source_hash": "8e5569a8321150448139d7da0ef1b436a8be110ff42a93f5ca0bf6a72cfb6a44",
+  "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261004-global-closure-finding-repair-successor-j.json",
+  "revision": 200,
+  "counts": {
+    "BLOCKED": 0,
+    "CANCELLED": 0,
+    "FAILED": 0,
+    "MANUAL_CHECK": 41,
+    "PENDING": 0,
+    "READY": 0,
+    "RUNNING": 0,
+    "SKIPPED": 6,
+    "SUCCEEDED": 55,
+    "WAITING_APPROVAL": 0
+  },
+  "required7": {
+    "VERIFY-BUILD-CURRENT-PACKAGE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null
+    },
+    "VERIFY-RUNTIME-PARITY": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+          "--current-memory-profile-queue",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261004-global-closure-finding-repair-successor-j.json"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-portable-runtime",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 63250,
+        "stdout_sha256": "d8e7011cdb510737cd66d75366c4cb6ccf120f3decd0721a1655bb1a92285b64"
+      }
+    },
+    "VERIFY-REGISTRY-DISCOVERY": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null
+    },
+    "VERIFY-RESTORE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-restored-runtime",
+        "stderr_bytes": 113,
+        "stderr_sha256": "a36435e8b0acbdb4ba4a34ca6401451332e28c6854e3ee41093717379b597bdc",
+        "stdout_bytes": 739,
+        "stdout_sha256": "29b2a80e4da1d2c901c0935871cae65b3268e834ae636d9fc1058a3da44ef946"
+      }
+    },
+    "VERIFY-PACKAGE-FRESHNESS": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+          "--package",
+          "PAISHU-Codex-Current",
+          "--internal-current-selection",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-I-SOURCE3-BOUND-CURRENT-INTERNAL-POLICY.json",
+          "--internal-current-selection-sha256",
+          "31b276c8c0bb9d147860a54b1d61b58889961fa2c814dbcf9472db6cd4bfd27b"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-current-package-freshness",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 957,
+        "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30"
+      }
+    },
+    "VERIFY-CHECKSUM": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_colleague_pack_checksum.sh",
+          "PAISHU-Codex-Current.SHA256.txt"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-current-checksum",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 228,
+        "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf"
+      }
+    },
+    "VERIFY-RELEASE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+          "--package",
+          "PAISHU-Codex-Current"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "final-release-check",
+        "stderr_bytes": 753,
+        "stderr_sha256": "d2e08e0452f98c9f98aedd6cd5a356b792932b5739439cc657d7117e05765a37",
+        "stdout_bytes": 32969,
+        "stdout_sha256": "f321ba6a36795701e0ee7ad19416d3ced5bc3a848e64e839060d2b019e7bfbcc"
+      }
+    }
+  },
+  "physical_acceptance_sha256": "f378e67f2828efac9962daf86e51fccafc26de117a50bad4bd4e7e7d70deb490",
+  "native_terminal_receipt_sha256": "6368d2dad088037eae0730d8ac4bc8e2cbc839fff10aa0373161bb187cba2eae",
+  "current_post_hashes": {
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.SHA256.txt": "de9b287aea5f9c61c0386486203ce7856b45db3602b3bdf1c670e2d93e9e1a59",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh": "7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh.SHA256.txt": "413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt": "7a2d7d0a650b9edeb4e47321ec382995f7f8911ba689caaed59e681c1f261fb8",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt": "76dd10da0f5cf48817b008fc668a0468d1b2f654004ec15eecf1a3e0ecbc8e56",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip": "917e6de339ee59497e01d36341eda65bfb57ca0728450550c067414711106bf5"
+  },
+  "internal_current_accepted": true,
+  "global_accepted": false,
+  "public_distribution_accepted": false,
+  "raw_HostMemory_parity": false,
+  "raw_HostMemory_differences": 230,
+  "HostMemory_writes": 0,
+  "no_active_leases": true,
+  "mutation_authority": false
+}

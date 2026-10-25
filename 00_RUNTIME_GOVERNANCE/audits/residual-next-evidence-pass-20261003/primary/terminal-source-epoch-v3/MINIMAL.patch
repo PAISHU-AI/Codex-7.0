@@ -1,0 +1,244 @@
+--- Source/task_queue.py
++++ candidate/task_queue.py
+@@ -14,7 +14,7 @@
+ # Contract marker: enqueue-findings
+ # Contract marker: expected-revision
+ _PARTS_ROOT = _PartsPath(__file__).with_name("task_queue_parts")
+-_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '9105a796c615da07ecea1c9061b6a5cc6c84c5b879644bf6ce152d91ea48d023', 'part_09.py': 'cbd314b16cbccc72decfc59c8d9bbdaebf0404e954d027f08f059ee19a7d1508', 'part_10.py': 'ea423b1f5295fb622ad7458caf11870f1867592c795fa15697b5bb63b7b3309b', 'part_11.py': 'afe76ae2ff03dce94eddde8a973dc8989a6c26da21fabb086ad22bfb277a8b76', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
++_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '855e779bad515d82b48e8550c49c881917df607ac4c625bbedae9d90dd4aae14', 'part_09.py': 'e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130', 'part_10.py': 'df5bd14cedc45e518b1fa2f03e15cd5de848c6001396cb29b6c0f7e13835ed08', 'part_11.py': 'b433268686c103762671b8d985e53643a2f21a996e29a0fd49965589bcc60492', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
+ for _part_name, _expected_sha256 in _PART_SHA256.items():
+     _part_path = _PARTS_ROOT / _part_name
+     if not _part_path.is_file() or _part_path.is_symlink():
+--- Source/task_queue_parts/part_08.py
++++ candidate/task_queue_parts/part_08.py
+@@ -613,7 +613,7 @@
+             if stored_result.get("sensitive_data_included") is not False or stored_result.get("raw_session_content_included") is not False:
+                 raise QueueError(f"stored task result leaks governed content: {task_id}")
+             if definition.get("kind") not in {"command", "approval-gate"} and task_id != "REMEDIATE-INGEST-FINDINGS":
+-                validate_result(stored_result, task_id, record, queue)
++                validate_result(stored_result, task_id, record, queue, _terminal_v8_argv_context=_terminal_v8_argv_context)
+             delegated_prerequisite = stored_result.get("delegated_fixed_task_prerequisite")
+             if isinstance(delegated_prerequisite, dict):
+                 a3_no_overwrite_post_hash_settled = delegated_prerequisite.get("finding_closed") is True
+--- Source/task_queue_parts/part_09.py
++++ candidate/task_queue_parts/part_09.py
+@@ -281,7 +281,12 @@
+         raise QueueError("successor output must differ from the predecessor Queue")
+     with locked(predecessor_path):
+         try:
+-            predecessor = load_queue(predecessor_path)
++            predecessor = read_private_json_with_sha(predecessor_path)[0]
++            if (predecessor.get("state") == "CANCELLED"
++                and _terminal_v8_argv_replay_context(predecessor, predecessor_path) is not None):
++                validate_queue_termination_source(predecessor, predecessor_path)
++            else:
++                predecessor = load_queue(predecessor_path)
+         except (QueueError, ProfileError) as exc:
+             if isinstance(exc, ProfileError) and str(exc) != "v8 Host memory drift":
+                 raise
+--- Source/task_queue_parts/part_10.py
++++ candidate/task_queue_parts/part_10.py
+@@ -230,6 +230,7 @@
+ 
+ def validate_delegated_fixed_task_prerequisite(
+     value: Any, queue: dict[str, Any], task_id: str, record: dict[str, Any],
++    *, _terminal_v8_argv_context=None,
+ ) -> dict[str, Any]:
+     binding = record.get("definition", {}).get("phase_slice_binding")
+     if not isinstance(binding, dict):
+@@ -282,7 +283,10 @@
+             or not SHA256.fullmatch(value["settlement_receipt_sha256"])
+             or (fixed.get("command_evidence") or {}).get("stdout_sha256")
+             != value.get("settlement_receipt_sha256")
+-            or value.get("poststate_digest") != exact14_poststate_digest(queue)
++            or (not _validate_terminal_v8_historical_control(queue, _terminal_v8_argv_context)
++                and value.get("poststate_digest") != exact14_poststate_digest(queue))
++            or not isinstance(value.get("poststate_digest"), str)
++            or not SHA256.fullmatch(value["poststate_digest"])
+         ):
+             raise QueueError("delegated prerequisite final settlement drift")
+     else:
+@@ -337,6 +341,7 @@
+ 
+ def validate_current_build_settlement_receipt(
+     value: Any, queue: dict[str, Any], record: dict[str, Any],
++    *, _terminal_v8_argv_context=None,
+ ) -> dict[str, Any]:
+     if not isinstance(value, dict) or set(value) != CURRENT_BUILD_SETTLEMENT_RECEIPT_FIELDS:
+         raise QueueError("Current build settlement receipt fields mismatch")
+@@ -371,9 +376,9 @@
+             or (pre != "missing" and not SHA256.fullmatch(pre))
+             or not isinstance(post, str)
+             or not SHA256.fullmatch(post)
+-            or not Path(target).is_file()
+-            or Path(target).is_symlink()
+-            or sha256_file(Path(target)) != post
++            or (not _validate_terminal_v8_historical_control(queue, _terminal_v8_argv_context)
++                and (not Path(target).is_file() or Path(target).is_symlink()
++                     or sha256_file(Path(target)) != post))
+         ):
+             raise QueueError("Current build settlement posthash drift")
+     if all(prehashes[target] == posthashes[target] for target in targets):
+@@ -383,6 +388,7 @@
+ 
+ def validate_delegated_current_build_prerequisite(
+     value: Any, queue: dict[str, Any], task_id: str, record: dict[str, Any],
++    *, _terminal_v8_argv_context=None,
+ ) -> dict[str, Any]:
+     binding = record.get("definition", {}).get("phase_slice_binding")
+     if not isinstance(binding, dict):
+@@ -436,7 +442,7 @@
+             or value.get("poststate_digest") != sha256_bytes(canonical_json((receipt or {}).get("current_post_hashes")))
+         ):
+             raise QueueError("delegated Current build final settlement drift")
+-        validate_current_build_settlement_receipt(receipt, queue, fixed)
++        validate_current_build_settlement_receipt(receipt, queue, fixed, _terminal_v8_argv_context=_terminal_v8_argv_context)
+     else:
+         raise QueueError("delegated Current build finding_closed must be boolean")
+     return value
+@@ -469,6 +475,7 @@
+ 
+ def validate_result(
+     value: Any, task_id: str, record: dict[str, Any], queue: dict[str, Any] | None = None,
++    *, _terminal_v8_argv_context=None,
+ ) -> dict[str, Any]:
+     if not isinstance(value, dict) or value.get("schema_version") != RESULT_SCHEMA or value.get("task_id") != task_id:
+         raise QueueError("task result schema or task_id mismatch")
+@@ -514,7 +521,7 @@
+     if delegated is not None:
+         if queue is None:
+             raise QueueError("delegated prerequisite requires the bound Queue")
+-        validate_delegated_fixed_task_prerequisite(delegated, queue, task_id, record)
++        validate_delegated_fixed_task_prerequisite(delegated, queue, task_id, record, _terminal_v8_argv_context=_terminal_v8_argv_context)
+         if outcome != "SUCCEEDED" or value.get("runtime_mutation") is not False:
+             raise QueueError("delegated prerequisite cannot claim remediation mutation")
+     elif delegated_current is not None:
+@@ -522,6 +529,7 @@
+             raise QueueError("delegated Current build requires the bound Queue")
+         validate_delegated_current_build_prerequisite(
+             delegated_current, queue, task_id, record,
++            _terminal_v8_argv_context=_terminal_v8_argv_context,
+         )
+         if outcome != "SUCCEEDED" or value.get("runtime_mutation") is not False:
+             raise QueueError("delegated Current build cannot claim early mutation")
+@@ -550,7 +558,7 @@
+         if outcome == "SUCCEEDED" and has_delegated:
+             if value.get("runtime_mutation") is not True or acceptance is not None:
+                 raise QueueError("successful Current build must report its exact-six mutation")
+-            validate_current_build_settlement_receipt(receipt, queue, record)
++            validate_current_build_settlement_receipt(receipt, queue, record, _terminal_v8_argv_context=_terminal_v8_argv_context)
+         elif outcome == "SUCCEEDED" and acceptance is not None:
+             if value.get("runtime_mutation") is not False or receipt is not None:
+                 raise QueueError("healthy Current acceptance cannot report a build mutation")
+--- Source/task_queue_parts/part_11.py
++++ candidate/task_queue_parts/part_11.py
+@@ -636,6 +636,93 @@
+     return mutate(path, revision, operation)[0]
+ 
+ 
++TERMINAL_V8_HISTORICAL_CONTROL_CONTEXT = None
++
++
++def _terminal_v8_frozen_projection(queue, profile, settlement):
++    """Use separately authenticated Root historical control evidence, never today's Source."""
++    context = TERMINAL_V8_HISTORICAL_CONTROL_CONTEXT
++    if (not isinstance(context, dict)
++        or set(context) != {"receipt_path", "receipt_sha256"}
++        or not isinstance(context.get("receipt_sha256"), str)
++        or not SHA256.fullmatch(context["receipt_sha256"])):
++        raise QueueError("terminal V8 historical Root control context missing")
++    path = Path(context["receipt_path"])
++    if (not path.is_absolute() or path.resolve() != path or path.is_symlink()
++        or not path.is_relative_to(profile.project / "00_RUNTIME_GOVERNANCE/audits")):
++        raise QueueError("terminal V8 historical Root receipt path invalid")
++    proof, digest = read_private_json_with_sha(path)
++    if digest != context["receipt_sha256"]:
++        raise QueueError("terminal V8 historical Root receipt bytes drifted")
++    fields = {"schema_version", "project_root", "queue_id", "run_id", "source_revision",
++              "source_queue_sha256", "source_control", "settlement_sha256", "profile_binding", "source_selection",
++              "independent_acceptance_path", "independent_acceptance_sha256", "mutation_authority"}
++    if (not isinstance(proof, dict) or set(proof) != fields
++        or proof.get("schema_version") != "paishu/terminal-v8-historical-control-v1"
++        or proof.get("project_root") != str(profile.project)
++        or proof.get("queue_id") != queue.get("queue_id")
++        or proof.get("run_id") != queue.get("run_id")
++        or proof.get("mutation_authority") is not False):
++        raise QueueError("terminal V8 historical Root receipt identity invalid")
++    marker = queue.get("termination")
++    control = proof["source_control"]
++    if not isinstance(control, dict) or set(control) != {"state", "current_stage", "updated_at", "counts", "cancel_requested", "event_count", "event_prefix_sha256", "stage_count", "stage_prefix_sha256", "task_records_sha256"}:
++        raise QueueError("terminal V8 historical source control shape drifted")
++    source_queue = json.loads(json.dumps(queue))
++    if isinstance(marker, dict):
++        marker_controls = {"source_state":"state", "source_current_stage":"current_stage",
++                           "source_updated_at":"updated_at", "source_counts":"counts",
++                           "source_cancel_requested":"cancel_requested", "source_event_count":"event_count",
++                           "source_event_prefix_sha256":"event_prefix_sha256", "source_stage_count":"stage_count",
++                           "source_stage_prefix_sha256":"stage_prefix_sha256"}
++        if any(marker.get(k) != control[v] for k, v in marker_controls.items()):
++            raise QueueError("terminal V8 historical marker control drifted")
++        source_queue["termination"] = None
++        source_queue["revision"] = proof["source_revision"]
++        for key in ("updated_at", "state", "current_stage", "counts", "cancel_requested"):
++            source_queue[key] = control[key]
++        source_queue["events"] = source_queue["events"][:control["event_count"]]
++        source_queue["stage_history"] = source_queue["stage_history"][:control["stage_count"]]
++    if (sha256_bytes(canonical_json(source_queue["events"])) != control["event_prefix_sha256"]
++        or sha256_bytes(canonical_json(source_queue["stage_history"])) != control["stage_prefix_sha256"]
++        or sha256_bytes(canonical_json(source_queue["tasks"])) != control["task_records_sha256"]):
++        raise QueueError("terminal V8 historical full record control drifted")
++    if sha256_bytes(canonical_json(source_queue)) != proof["source_queue_sha256"]:
++        raise QueueError("terminal V8 historical Root source queue bytes drifted")
++    revision = marker.get("source_revision") if isinstance(marker, dict) else queue.get("revision")
++    source_sha = marker.get("source_queue_pre_sha256") if isinstance(marker, dict) else None
++    if proof["source_revision"] != revision or (source_sha is not None and proof["source_queue_sha256"] != source_sha):
++        raise QueueError("terminal V8 historical Root source lineage drifted")
++    accepted_path = Path(proof["independent_acceptance_path"])
++    if (not accepted_path.is_absolute() or accepted_path.resolve() != accepted_path
++        or accepted_path.is_symlink() or not accepted_path.is_relative_to(profile.project / "00_RUNTIME_GOVERNANCE/audits")):
++        raise QueueError("terminal V8 independent acceptance path invalid")
++    accepted, digest = read_private_json_with_sha(accepted_path)
++    if (digest != proof["independent_acceptance_sha256"]
++        or accepted.get("actual_native_queue_sha256") != proof["source_queue_sha256"]
++        or accepted.get("queue_revision") != proof["source_revision"]
++        or accepted.get("state") != "PARTIAL" or accepted.get("stage") != "CLOSEOUT"):
++        raise QueueError("terminal V8 independent acceptance binding drifted")
++    if (proof["settlement_sha256"] != sha256_bytes(canonical_json(settlement))
++        or proof["profile_binding"] != settlement["profile_binding"]
++        or proof["source_selection"] != settlement["source_selection"]):
++        raise QueueError("terminal V8 historical Root settlement drifted")
++    return proof["profile_binding"]
++
++
++def _validate_terminal_v8_historical_control(queue, context):
++    if context is None:
++        return False
++    if (not isinstance(context, tuple) or len(context) != 7
++        or context != _terminal_v8_argv_replay_context(queue, Path(context[1]))):
++        raise QueueError("historical terminal result context drifted")
++    settlement = queue["tasks"]["VERIFY-POST-FRESH-MEMORY-SETTLEMENT"]["result"]["memory_settlement"]
++    profile = _v8_profile(queue)
++    profile.validate_settlement(settlement, "SUCCEEDED")
++    _terminal_v8_frozen_projection(queue, profile, settlement)
++    return True
++
++
+ def handler_argv(
+     queue: dict[str, Any], task_id: str, queue_path: Path | None = None,
+     *, _terminal_v8_argv_context: tuple | None = None,
+@@ -674,14 +761,7 @@
+                 raise QueueError("terminal V8 project drifted")
+             if set(settlement["current_pre_hashes"]) != set(_current_exact_six(queue)):
+                 raise QueueError("terminal V8 exact-six targets drifted")
+-            policy = profile.policy()
+-            import sys
+-            previous_path = list(sys.path)
+-            try:
+-                sys.path.insert(0, str(profile.project / "scripts"))
+-                projected = v5_profile_binding(profile.project, policy)
+-            finally:
+-                sys.path[:] = previous_path
++            projected = _terminal_v8_frozen_projection(queue, profile, settlement)
+             if settlement["profile_binding"] != projected:
+                 raise QueueError("terminal V8 projection drifted")
+         source = settlement["source_selection"]

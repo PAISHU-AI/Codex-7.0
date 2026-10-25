@@ -1,0 +1,25 @@
+{
+  "schema": "paishu-live-skill-sync-apply-attempt/v1",
+  "attempted_at": "2026-08-27T02:11:05+08:00",
+  "status": "blocked_rolled_back",
+  "plan_sha256": "80697e0a64150f5f5868746c2ac493b22ca31c8a8d7b1648248d4033b9c32bf2",
+  "target_set_sha256": "9daa7639753d8455fcc3d65179a01c5bce64429cf93cc91e3e041783f28d16a1",
+  "handler_sha256": "a9a7e6d68bf907b4d9399629f40a4ba80841080a8d343651d8346ce3331a31fb",
+  "authorization_sha256": "bf036ffff231e8812b6e5ae26ccfc1586aafe18e88d9367fec557776364582ce",
+  "platform_permission_confirmed": true,
+  "attempt_exit_code": 1,
+  "attempt_error_class": "HandlerError",
+  "root_cause": "The handler creates .paishu-promotion-* under the Live skills root, runs the residual full-directory parity gate before removing that staging directory, and therefore detects its own transaction staging as codex-skill-drift.",
+  "rollback_evidence": {
+    "whiteboard_target": "absent",
+    "live_preflight_after_attempt": "ready",
+    "checked_target_count": 3,
+    "staging_residue_count": 0
+  },
+  "live_touched_during_attempt": true,
+  "live_post_attempt_state": "restored_to_bound_preimages",
+  "current_touched": false,
+  "provider_touched": false,
+  "safe_to_retry_same_plan": false,
+  "next_required_state": "new independently reviewed plan and new exact A2 authorization"
+}

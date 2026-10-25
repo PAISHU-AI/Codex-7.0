@@ -1,0 +1,97 @@
+--- Source/task_queue.py
++++ candidate/task_queue.py
+@@ -14,7 +14,7 @@
+ # Contract marker: enqueue-findings
+ # Contract marker: expected-revision
+ _PARTS_ROOT = _PartsPath(__file__).with_name("task_queue_parts")
+-_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '9105a796c615da07ecea1c9061b6a5cc6c84c5b879644bf6ce152d91ea48d023', 'part_09.py': 'cbd314b16cbccc72decfc59c8d9bbdaebf0404e954d027f08f059ee19a7d1508', 'part_10.py': 'ea423b1f5295fb622ad7458caf11870f1867592c795fa15697b5bb63b7b3309b', 'part_11.py': 'afe76ae2ff03dce94eddde8a973dc8989a6c26da21fabb086ad22bfb277a8b76', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
++_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2f130a32443a2848a9b431059829c29c51d08e2ad8dc8dd551c62b862c38d9c3', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '9105a796c615da07ecea1c9061b6a5cc6c84c5b879644bf6ce152d91ea48d023', 'part_09.py': 'e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130', 'part_10.py': 'ea423b1f5295fb622ad7458caf11870f1867592c795fa15697b5bb63b7b3309b', 'part_11.py': '500a8c7957f402a8683473c0f8949ef15c84bfb0aa1de182293c3dbc8bb7660d', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
+ for _part_name, _expected_sha256 in _PART_SHA256.items():
+     _part_path = _PARTS_ROOT / _part_name
+     if not _part_path.is_file() or _part_path.is_symlink():
+--- Source/task_queue_parts/part_09.py
++++ candidate/task_queue_parts/part_09.py
+@@ -281,7 +281,12 @@
+         raise QueueError("successor output must differ from the predecessor Queue")
+     with locked(predecessor_path):
+         try:
+-            predecessor = load_queue(predecessor_path)
++            predecessor = read_private_json_with_sha(predecessor_path)[0]
++            if (predecessor.get("state") == "CANCELLED"
++                and _terminal_v8_argv_replay_context(predecessor, predecessor_path) is not None):
++                validate_queue_termination_source(predecessor, predecessor_path)
++            else:
++                predecessor = load_queue(predecessor_path)
+         except (QueueError, ProfileError) as exc:
+             if isinstance(exc, ProfileError) and str(exc) != "v8 Host memory drift":
+                 raise
+--- Source/task_queue_parts/part_11.py
++++ candidate/task_queue_parts/part_11.py
+@@ -636,6 +636,51 @@
+     return mutate(path, revision, operation)[0]
+ 
+ 
++def _terminal_v8_frozen_projection(profile, settlement):
++    """Recheck a frozen no-exclusion projection without inspecting today's Skills."""
++    from current_package_contract import render_condensed_runtime_memory
++    profile.recheck()
++    policy_path = profile.project / profile.envelope["policy_relative_path"]
++    policy_bytes = policy_path.read_bytes()
++    if sha256_bytes(policy_bytes) != profile.envelope["policy_sha256"]:
++        raise QueueError("terminal V8 policy bytes drifted")
++    policy = json.loads(policy_bytes)
++    if (policy.get("project_root") != str(profile.project)
++        or policy.get("scope") != "current-internal-only"
++        or policy.get("excluded") != []
++        or type(policy.get("raw_portable_count")) is not int
++        or policy.get("selected_skill_count") != policy.get("raw_portable_count")
++        or policy.get("mutation_authority") is not False):
++        raise QueueError("terminal V8 frozen no-exclusion policy invalid")
++    source = profile.project / "00_RUNTIME_GOVERNANCE/manifests/current-package-source-manifest.json"
++    runtime = profile.project / "00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json"
++    binding = settlement["profile_binding"]
++    if (sha256_file(source) != binding["source_manifest_sha256"]
++        or sha256_file(runtime) != binding["runtime_manifest_sha256"]):
++        raise QueueError("terminal V8 frozen manifests drifted")
++    raw = json.loads(runtime.read_bytes())
++    raw_note = render_condensed_runtime_memory(raw).encode()
++    row = {"path":"CURRENT_PACKAGE_RUNTIME.md", "type":"file", "mode":420,
++           "size":len(raw_note), "sha256":sha256_bytes(raw_note)}
++    manifest = json.loads(source.read_bytes())
++    if (manifest.get("rows") != [row]
++        or manifest.get("inventory_digest") != sha256_bytes(json.dumps([row], ensure_ascii=False, sort_keys=True, separators=(",",":"), allow_nan=False).encode())
++        or manifest.get("mutation_authority") is not False):
++        raise QueueError("terminal V8 frozen raw note drifted")
++    raw["raw_source_counts"] = dict(raw["counts"])
++    for key in ("live_codex_skills", "portable_codex_skills", "portable_canonical_skill_files",
++                "portable_canonical_top_level_skill_dirs"):
++        if raw["counts"].get(key) != policy["raw_portable_count"]:
++            raise QueueError("terminal V8 frozen counts drifted")
++        raw["counts"][key] = policy["selected_skill_count"]
++    raw["rights_source_selection_sha256"] = profile.envelope["policy_sha256"]
++    note = render_condensed_runtime_memory(raw).encode()
++    return {"contract_sha256":V5_SELECTED_CONTRACT_SHA256,
++            "source_manifest_sha256":sha256_file(source),
++            "runtime_manifest_sha256":sha256_file(runtime),
++            "note_sha256":sha256_bytes(note), "note_size":len(note)}
++
++
+ def handler_argv(
+     queue: dict[str, Any], task_id: str, queue_path: Path | None = None,
+     *, _terminal_v8_argv_context: tuple | None = None,
+@@ -674,14 +719,7 @@
+                 raise QueueError("terminal V8 project drifted")
+             if set(settlement["current_pre_hashes"]) != set(_current_exact_six(queue)):
+                 raise QueueError("terminal V8 exact-six targets drifted")
+-            policy = profile.policy()
+-            import sys
+-            previous_path = list(sys.path)
+-            try:
+-                sys.path.insert(0, str(profile.project / "scripts"))
+-                projected = v5_profile_binding(profile.project, policy)
+-            finally:
+-                sys.path[:] = previous_path
++            projected = _terminal_v8_frozen_projection(profile, settlement)
+             if settlement["profile_binding"] != projected:
+                 raise QueueError("terminal V8 projection drifted")
+         source = settlement["source_selection"]

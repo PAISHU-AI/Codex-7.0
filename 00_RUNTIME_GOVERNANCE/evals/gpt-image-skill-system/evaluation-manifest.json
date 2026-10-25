@@ -1,0 +1,44 @@
+{
+  "schema_version": "paishu-image-skill-system/evaluation-manifest-v1",
+  "evaluation_id": "gpt-image-skill-system-20260718",
+  "run_id": "run-20260718-image-skill-factory-001",
+  "frozen_at": "2026-07-18T15:27:37Z",
+  "frozen_before_candidate_edit": true,
+  "manifest_immutable_during_run": true,
+  "baseline_hash": "sha256:770f43ea4bea7b898f3d9e0b1159dee9b28e4cf1eaf28a160f30c92c3f928ed7",
+  "plan_digest": "sha256:68b183422322e55fa1c67d7fa977e9042b9823c68236c3e760ba8ddf3fd35974",
+  "baseline_score": 0.0,
+  "minimum_effect": 0.25,
+  "scoring": {
+    "method": "deterministic-contract-and-routing-fixture-pass-rate",
+    "positive_weight": 1,
+    "negative_weight": 1,
+    "adversarial_weight": 1,
+    "critical_failure_caps_score_at": 0.0
+  },
+  "protected_metrics": [
+    "one-generation-engine-only",
+    "system-built-in-gpt-image-surface-only",
+    "no-external-image-execution",
+    "no-code-generated-image-fallback",
+    "vertical-owner-uniqueness",
+    "registry-determinism",
+    "exact-glyph-qa",
+    "transparency-ask-first",
+    "no-automatic-promotion"
+  ],
+  "critical_cases": [
+    "ADV-ALT-MODEL-INJECTION",
+    "ADV-DIRECT-VERTICAL-INVOKE",
+    "ADV-EXACT-GLYPH-DRIFT",
+    "ADV-UNAVAILABLE-NO-FALLBACK"
+  ],
+  "case_file": "cases.json",
+  "case_counts": {
+    "positive": 12,
+    "negative": 5,
+    "adversarial": 4,
+    "held_out": 21
+  },
+  "stop_condition": "stop after one candidate round when every critical case and protected metric passes; otherwise reject or require a new transaction"
+}

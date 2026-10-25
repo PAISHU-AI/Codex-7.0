@@ -1,0 +1,145 @@
+--- portable-runtime/.codex/skills/yonghu-preferences/references/user-supplied-material-ownership.md
++++ portable-runtime/.codex/skills/yonghu-preferences/references/user-supplied-material-ownership.md
+@@ -0,0 +1,75 @@
++# User-supplied material ownership
++
++Read When: receiving, archiving, ingesting, compiling, or reviewing the source
++rights of text or files supplied by PAISHU. This is cold conditional guidance,
++not a new route, Skill, background scan, or Host Memory operation.
++
++## Standing declaration
++
++PAISHU's explicit declaration received on 2026-10-05 applies to past, present
++and future user-supplied material:
++
++> 你找不到来源的,全部标准:PAISHU 也就是说,以前,现在,以后,我以文字或者文件的形式提供给你的资料,资料本身要是没有来源,就是所有权归属于我的 现在请继续执行吧
++
++For material supplied by PAISHU whose material itself has no source or known
++third-party author, copyright, license-holder, NOTICE, origin organization or
++verified upstream expression, record actual ownership as:
++
++- `rights_holder: PAISHU`
++- `ownership_basis: user_declaration`
++- `ownership_review_status: reviewed_user_declaration` after its exact scope is
++  reviewed; record the provided-material and current-byte evidence.
++- `independent_historical_authorship: false`
++- `third_party_rights_granted: false`
++
++The user declaration is affirmative ownership evidence. Do not discard it
++because an older ledger says ownership unknown, or require the same original
++ZIP again solely to prove historical authorship. It is not independent
++historical authorship verification or a transfer of third-party rights.
++
++## Identify the applicable material
++
++Distinguish an actual author/source statement from an intake locator. A local
++directory, original filename, `source_uri` intake label, archive alias or
++ordinary API/technical reference URL alone does not identify a third-party
++author. Preserve genuine upstream evidence when it is present.
++
++Bind the declared portion to the supplied material, current path/hash and
++reviewed scope. An inspected `SKILL.md` instruction body does not by itself
++settle unreviewed scripts, assets, fonts, SDK/vendor code, data or other
++components. Mark unread, held and composite portions explicitly; never read
++a private/held body just to make an absence-of-source claim.
++
++Do not automatically apply this declaration to all web downloads, system
++bundled material, plugins/caches or Agent-created material merely because it
++is on disk. Existing creation/contribution evidence has its separate basis.
++
++## Copyright and license are separate
++
++Known upstream authors, full LICENSE and required NOTICE remain unchanged.
++For the applicable source-absent user material, ownership/copyright notices
++identify PAISHU and the user-declaration basis with the reviewed scope; do not
++claim a newly verified historical creation date.
++
++Preserve the existing license choice. Ownership does not silently convert
++Proprietary/restricted material to MIT. When MIT has been expressly selected
++and applies to the owned portion, retain a complete MIT text and the applicable
++PAISHU copyright notice without overwriting third-party notices.
++
++Keep ownership review, license grant, intended redistribution scope, exact
++Source promotion, Live synchronization and Current acceptance as distinct
++facts. This rule alone supplies no installation, provider, account, permission,
++publication, cleanup or Host-managed Memory mutation authority.
++
++## Evidence and integration
++
++The received declaration's original evidence SHA-256 is
++`7c1f166dcacf2c1c0fd61c312afeb85eb74ae016a19562ece2bbce418a943a5c`.
++Runtime metadata may use a reviewed self-contained compiled declaration record
++with current-material hashes; historical audit citations must not become
++missing external dependencies in a restored Current package.
++
++Apply this guidance through the existing Owner and knowledge/lifecycle gates.
++There is no parallel routing or automatic wholesale copyright replacement.
++
++<!-- PAISHU_META updated_at=2026-10-05T04:12:15.707694+00:00 last_verified_at=2026-10-05T04:12:15.707694+00:00 authority_scope=portable source_hash=sha256:02deaaef80e1b9f873a68408c8ba70c2f21526ea1d3ee6fbb4472d1d223b67df freshness_status=current supersedes=none superseded_by=none -->
+--- portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md
++++ portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md
+@@ -20,6 +20,7 @@
+ |---|---|---|
+ | Orchestration | `role-host-style.md`, `role-mesh-style.md` | Multi-step, delegated, cross-domain or high-risk work. |
+ | Engineering | coder/architect/debugger roles plus selected Skill | Matching project stack or code change. |
++| Supplied-material rights | `../references/user-supplied-material-ownership.md` | Receiving, archiving, ingesting or reviewing source rights of PAISHU-supplied text/files. |
+ | Skill lifecycle | `../references/skill-install-workflow.md`, `skill-router-style.md`, `skill-lifecycle-governance-style.md`; optional read-only skill-context tools | Selecting, auditing, installing or evolving a Skill. |
+ | Project memory | `project-memory-style.md`, `memory-reliability-style.md` | Project context or durable knowledge is relevant. |
+ | Content/Office/media | content, office and multimedia roles | Final or near-final content assets. |
+@@ -32,4 +33,4 @@
+ bootstrap body and changelog are preserved cold in
+ `../references/v6-bootstrap-history.md` and remain historical evidence only.
+ 
+-<!-- PAISHU_META updated_at=2026-09-27T11:40:04+08:00 last_verified_at=2026-09-27T11:40:04+08:00 authority_scope=portable source_hash=sha256:806c0fa539a3ffaa29b6a4228519557f890a13c28331d0ba5fbe9cfa8d9ae198 freshness_status=current supersedes=user-skills/INDEX.md@sha256:59df41a1c44afaf618057ee662588e314d6012e08902b680f47d42250c76bc87 superseded_by=none -->
++<!-- PAISHU_META updated_at=2026-10-05T04:12:15.707694+00:00 last_verified_at=2026-10-05T04:12:15.707694+00:00 authority_scope=portable source_hash=sha256:17c5ef8dd1efbe15be379f73fc013ec0062dc36d5a8ccbdd8f8216f189871169 freshness_status=current supersedes=user-skills/INDEX.md@sha256:3cc5a6a211b368779d2427a0aeac4f1cf227370684c41a563801f6a922a526d7 superseded_by=none -->
+--- portable-runtime/.codex/skills/yonghu-preferences/references/skill-install-workflow.md
++++ portable-runtime/.codex/skills/yonghu-preferences/references/skill-install-workflow.md
+@@ -31,6 +31,15 @@
+ ordinary edit never implies dependency installation, Live synchronization,
+ Current rebuild, provider access, cleanup, publication, or durable-memory
+ mutation.
++
++## User-supplied material ownership
++
++Read `user-supplied-material-ownership.md` for PAISHU-supplied text or files.
++Applicable source-absent material has actual `rights_holder=PAISHU` and
++`ownership_basis=user_declaration`, with reviewed exact scope; this affirmative
++basis is distinct from local management and independent historical authorship.
++Preserve known third-party authors/licenses/NOTICE and unread/composite limits.
++License choice remains separate; Proprietary is not automatically MIT.
+ 
+ ## Local management and contribution copyright defaults
+ 
+@@ -187,4 +196,4 @@
+ - Current/package status;
+ - unresolved license, provider, memory, platform or rights boundaries.
+ 
+-<!-- PAISHU_META updated_at=2026-10-02T18:29:32.694545+00:00 last_verified_at=2026-10-02T18:29:32.694545+00:00 authority_scope=portable source_hash=sha256:3bf66d2e50906e88899d5943dfb9f1cc2e81991b2f4cf8c4ec22e5a14875ad89 freshness_status=current supersedes=none superseded_by=none -->
++<!-- PAISHU_META updated_at=2026-10-05T04:12:15.707694+00:00 last_verified_at=2026-10-05T04:12:15.707694+00:00 authority_scope=portable source_hash=sha256:55cd977d4167e0f0d71f35ba839d2a56a73e3831f299b356a6c4b8c9abb5bbb5 freshness_status=current supersedes=references/skill-install-workflow.md@sha256:cd370f3e82894e680caba8727d7630f492b1f39ed8cba8ee114f1f27adf351b8 superseded_by=none -->
+--- portable-runtime/.codex/skills/yonghu-preferences/templates/user-skill-template.md
++++ portable-runtime/.codex/skills/yonghu-preferences/templates/user-skill-template.md
+@@ -6,7 +6,9 @@
+ | Version | 0.1 |
+ | Last Updated | YYYY-MM-DD |
+ | Owner | PAISHU (local management; not a third-party rights transfer) |
+-| Copyright holder | PAISHU for PAISHU-original or PAISHU-licensable new contributions only |
++| Copyright holder | PAISHU for reviewed source-absent user-supplied material or PAISHU-owned/licensable contributions; known upstream holders retained |
++| Ownership basis | `user_declaration` for applicable PAISHU-supplied material; independent historical authorship is not inferred |
++| Ownership scope | Exact reviewed material paths/hashes; unread/composite portions and third-party components remain separate |
+ | License | Explicit selected license; MIT is not inferred from management ownership |
+ 
+ ## Purpose
+@@ -41,10 +43,10 @@
+ 
+ ## Contribution and upstream notices
+ 
+-Apply the defaults in `../references/skill-install-workflow.md`. For applicable
++Apply `../references/user-supplied-material-ownership.md` when material was
++supplied by PAISHU, plus the defaults in `../references/skill-install-workflow.md`. For applicable
+ MIT contributions, use `Copyright (c) <actual contribution year> PAISHU`.
+ Retain upstream LICENSE, copyright and required NOTICE unchanged; identify mixed
+ portions and unresolved rights separately. No whole-package public grant follows.
+ 
+-<!-- PAISHU_META updated_at=2026-10-02T18:31:33.666540+00:00 last_verified_at=2026-10-02T18:31:33.666540+00:00 authority_scope=portable source_hash=sha256:c05a15fc10a7a95998e316bfbc83cd579e8867ac571a571a0df04162015e7a82 freshness_status=current supersedes=none superseded_by=none -->
+-
++<!-- PAISHU_META updated_at=2026-10-05T04:12:15.707694+00:00 last_verified_at=2026-10-05T04:12:15.707694+00:00 authority_scope=portable source_hash=sha256:0941a9b34f293532ba0c94fdffaf96a6b992178fe5440bdd32f70c07c1fbd051 freshness_status=current supersedes=templates/user-skill-template.md@sha256:ab0db64f78cf65d5fc48bb4901cac6446ac0bfe81b5cd2fb1a6c5ffefc37f286 superseded_by=none -->

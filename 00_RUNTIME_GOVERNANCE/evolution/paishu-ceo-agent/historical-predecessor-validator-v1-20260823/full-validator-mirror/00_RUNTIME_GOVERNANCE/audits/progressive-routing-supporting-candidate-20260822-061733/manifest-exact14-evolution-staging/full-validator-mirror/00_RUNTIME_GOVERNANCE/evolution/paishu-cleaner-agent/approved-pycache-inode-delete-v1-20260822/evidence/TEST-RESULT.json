@@ -1,0 +1,66 @@
+{
+  "schema_version": "paishu/cleaner-approved-pycache-test-result-v1",
+  "candidate_id": "approved-pycache-inode-delete-v1-20260822",
+  "run_date": "2026-08-22",
+  "commands": [
+    {
+      "command": "python3 -B -m unittest tests.test_cleanup_engine.ApprovedPycacheApplyTests",
+      "tests_run": 11,
+      "tests_passed": 11,
+      "tests_failed": 0
+    },
+    {
+      "command": "python3 -B -m unittest tests.test_routing_policy",
+      "tests_run": 11,
+      "tests_passed": 11,
+      "tests_failed": 0
+    },
+    {
+      "command": "python3 -B -m unittest tests.test_agent_definition",
+      "tests_run": 6,
+      "tests_passed": 6,
+      "tests_failed": 0
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tests -p test_*.py",
+      "tests_run": 109,
+      "tests_passed": 109,
+      "tests_failed": 0,
+      "tests_skipped": 2
+    }
+  ],
+  "covered_cases": [
+    "positive-exact-file-then-empty-directory",
+    "wrong-inode",
+    "wrong-content-sha256",
+    "wrong-mode",
+    "wrong-size",
+    "wrong-device",
+    "symlink-file",
+    "symlink-directory",
+    "hardlink",
+    "extra-entry",
+    "nonempty-directory",
+    "open-handle",
+    "outside-root",
+    "unapproved-root",
+    "wrong-extension",
+    "wrong-directory-name",
+    "duplicate-target",
+    "partial-failure",
+    "receipt-bound-recovery",
+    "idempotence",
+    "approval-drift",
+    "platform-permission-drift",
+    "target-order-drift",
+    "protection-marker-drift"
+  ],
+  "fixture_boundary": "All mutation tests used fresh TemporaryDirectory roots only.",
+  "real_cleanup_performed": false,
+  "portable_changed": false,
+  "live_changed": false,
+  "current_changed": false,
+  "queue_changed": false,
+  "memory_changed": false,
+  "ok": true
+}

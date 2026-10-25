@@ -1,0 +1,64 @@
+{
+  "revision": 160,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "command_semantics": "collector",
+      "depends_on": [
+        "VERIFY-POST-AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G10"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-knowledge-governance",
+      "id": "VERIFY-POST-AUDIT-G10",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Rerun the Agent-owned G10 local and vector knowledge gate"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": null,
+    "status": "READY"
+  },
+  "last_events": [
+    {
+      "detail": "worker=sol-primary; attempt=1",
+      "event": "TASK_CLAIMED",
+      "seq": 162,
+      "task_id": "VERIFY-POST-AUDIT-G10",
+      "timestamp": "2026-09-30T21:21:25+00:00"
+    },
+    {
+      "seq": 163,
+      "timestamp": "2026-09-30T21:29:01+00:00",
+      "event": "LEASE_EXPIRED",
+      "task_id": "VERIFY-POST-AUDIT-G10",
+      "detail": "new_status=PENDING"
+    },
+    {
+      "seq": 164,
+      "timestamp": "2026-09-30T21:29:01+00:00",
+      "event": "QUEUE_RECONCILED",
+      "task_id": null,
+      "detail": "expired_leases=1"
+    }
+  ]
+}

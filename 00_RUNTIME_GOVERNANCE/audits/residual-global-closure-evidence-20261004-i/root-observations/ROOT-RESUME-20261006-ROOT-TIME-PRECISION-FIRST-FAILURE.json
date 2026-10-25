@@ -1,0 +1,23 @@
+{
+  "schema": "root/context-authorization-time-precision-first-failure-v1",
+  "actual_tool_chunk_id": "32f54e",
+  "actual_exit_code": 1,
+  "error_code": "postbuild_expired",
+  "cause": "Root issued_at had fractional seconds while SDK now is second precision; guard rejected a future fraction before any production operation",
+  "original_auth_payload": {
+    "schema_version": "paishu/root-postbuild-verify-resume-v1",
+    "decision": "approved",
+    "scope": "postbuild-fixed-verify-only",
+    "context_sha256": "172e96ab7dfd27ab8008a2a4e7b4392fc92b49ca21f88beef68ba7a3e856533a",
+    "host_memory_write_authorized": false,
+    "source_current_write_authorized": false,
+    "public_distribution_authorized": false,
+    "issued_at": "2026-10-06T11:10:39.078218+00:00",
+    "expires_at": "2026-10-06T14:10:39.078218+00:00"
+  },
+  "original_auth_sha256": "cdf70bcc477bdfad783e6e34616b5b605a8c449792e75ace414570aef6801982",
+  "original_context_sha256": "a4d6c82cfa139d15ef37cff6ef4680299f0599908f2f6b4413214cf7d191863e",
+  "production_queue_writes": 0,
+  "Source_Live_Current_HostMemory_DB_writes": 0,
+  "repair": "use UTC second precision issued_at one second earlier; same scope/pins/context payload except authorization hash"
+}

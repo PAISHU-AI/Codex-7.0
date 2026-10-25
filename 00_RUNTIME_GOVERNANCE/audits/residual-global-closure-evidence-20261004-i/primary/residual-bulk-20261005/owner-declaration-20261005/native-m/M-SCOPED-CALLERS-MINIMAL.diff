@@ -1,0 +1,39 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-l/run_l_native_commands_scoped.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/run_m_native_commands_scoped.py
+@@ -2,12 +2,12 @@
+ import sys,json,hashlib,time,importlib.util,os
+ from pathlib import Path
+ P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ')
+-O=P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-l'
++O=P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m'
+ ENTRY=P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py'
+-QP=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261005-owner-declaration-successor-l.json'
++QP=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261005-owner-navigation-repair-successor-m.json'
+ assert hashlib.sha256(ENTRY.read_bytes()).hexdigest()=='46e9f6ac920f5ddeddc3b5c933503fa6ea89c168c335d7721d5d5ebafd48a507'
+ sys.path[:0]=[str(ENTRY.parent),str(P/'scripts')]
+-spec=importlib.util.spec_from_file_location('actual_l_native_commands',ENTRY);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
++spec=importlib.util.spec_from_file_location('actual_m_native_commands',ENTRY);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
+ realrun=m.subprocess.run;active='';index=0
+ # Real execution observer. Task-scoped child environment isolates Source/tests; no argv/outcome/guard changes.
+ def observation(*args,**kwargs):
+@@ -25,7 +25,7 @@
+ trusted_context_keys=('PAISHU_CURRENT_PROFILE_PROJECT','PAISHU_CURRENT_PROFILE_QUEUE_ID','PAISHU_CURRENT_PROFILE_ENVELOPE','PAISHU_CURRENT_PROFILE_ENVELOPE_SHA256','PAISHU_CURRENT_PROFILE_QUEUE','PAISHU_PACKAGE_SOURCE_SHA256')
+ source_env_keys=('PAISHU_RIGHTS_SELECTION','PAISHU_RIGHTS_SELECTION_SHA256','PAISHU_RIGHTS_SELECTION_SCOPE')
+ current_consumers={'STATUS-PACKAGE-FRESHNESS','STATUS-RESTORE-READINESS','AUDIT-PACKAGE-FRESHNESS','AUDIT-RESTORE-DRY-RUN','VERIFY-RUNTIME-PARITY','VERIFY-RESTORE','VERIFY-PACKAGE-FRESHNESS','VERIFY-CHECKSUM','VERIFY-RELEASE'}
+-selection={'PAISHU_RIGHTS_SELECTION':str(P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-OWNER-L-CURRENT-INTERNAL-SOURCE-POLICY.json'),'PAISHU_RIGHTS_SELECTION_SHA256':'cd37c078153c68f98a8033f06cee2ca5362dc252731048e5e29afdc7d3c9e09b','PAISHU_RIGHTS_SELECTION_SCOPE':'current-internal-only'}
++selection={'PAISHU_RIGHTS_SELECTION':str(P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-OWNER-M-CURRENT-INTERNAL-SOURCE-POLICY.json'),'PAISHU_RIGHTS_SELECTION_SHA256':'457bcd5489faffad38207a1e418443e6dedd391c1fb947df648d05fb936d3dba','PAISHU_RIGHTS_SELECTION_SCOPE':'current-internal-only'}
+ assert os.environ['PAISHU_CURRENT_PROFILE_QUEUE']==str(QP)
+ for active in sys.argv[1:]:
+  for key in source_env_keys: os.environ.pop(key,None)
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-l/launch_l_scoped_native_relative_envelope.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/launch_m_scoped_native_relative_envelope.py
+@@ -1,7 +1,7 @@
+ import json,hashlib,subprocess,sys,time
+ from pathlib import Path
+-P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-l';w=O/'run_l_native_commands_scoped.py';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(w)=='23a62c7cdd61a5e9c2588bc78e073214f4113b7b0ab60458b071f98bb2790efe'
++P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m';w=O/'run_m_native_commands_scoped.py';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(w)=='390955636a4dc6b309610406853ae34477a0302acfd099c562f9007789efc80e'
+ assert len(sys.argv)>1
+ label=sys.argv[1]+'-batch-'+hashlib.sha256('\0'.join(sys.argv[1:]).encode()).hexdigest()[:12];paths=[O/(label+s) for s in ['-LAUNCH.stdout','-LAUNCH.stderr','-LAUNCH-RECEIPT.json']];assert all(not p.exists() for p in paths)
+-env={'PATH':'/opt/homebrew/bin:/Users/hinchamtsang/.local/bin:/usr/bin:/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path','LANG':'en_US.UTF-8','LC_ALL':'en_US.UTF-8','HOME':'/Users/hinchamtsang','CODEX_HOME':'/Users/hinchamtsang/.codex','PYTHONPATH':str(P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts'),'PAISHU_CURRENT_PROFILE_PROJECT':str(P),'PAISHU_CURRENT_PROFILE_QUEUE_ID':'queue-b4338a1fc282c8e06cd840f1','PAISHU_CURRENT_PROFILE_QUEUE':str(P/'00_RUNTIME_GOVERNANCE/queues/queue-20261005-owner-declaration-successor-l.json'),'PAISHU_CURRENT_PROFILE_ENVELOPE':'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-OWNER-L-V8-CURRENT-PROFILE-ENVELOPE.json','PAISHU_CURRENT_PROFILE_ENVELOPE_SHA256':'b730a5ecc70bf6fb2f355e95aa82614530f9d8a9380177366f7235d4a1a65223','PAISHU_PACKAGE_SOURCE_SHA256':'50939d6da0115974bff9a765a65448e988db93a4a36f4d3ef420919b28b9143b'}
++env={'PATH':'/opt/homebrew/bin:/Users/hinchamtsang/.local/bin:/usr/bin:/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path','LANG':'en_US.UTF-8','LC_ALL':'en_US.UTF-8','HOME':'/Users/hinchamtsang','CODEX_HOME':'/Users/hinchamtsang/.codex','PYTHONPATH':str(P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts'),'PAISHU_CURRENT_PROFILE_PROJECT':str(P),'PAISHU_CURRENT_PROFILE_QUEUE_ID':'queue-b4338a1fc282c8e06cd840f1','PAISHU_CURRENT_PROFILE_QUEUE':str(P/'00_RUNTIME_GOVERNANCE/queues/queue-20261005-owner-navigation-repair-successor-m.json'),'PAISHU_CURRENT_PROFILE_ENVELOPE':'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-OWNER-M-V8-CURRENT-PROFILE-ENVELOPE.json','PAISHU_CURRENT_PROFILE_ENVELOPE_SHA256':'6f66f3edfb59df09499c77a912e465d24d7e946e63749aae4b3d1b00bc9605c4','PAISHU_PACKAGE_SOURCE_SHA256':'50939d6da0115974bff9a765a65448e988db93a4a36f4d3ef420919b28b9143b'}
+ assert not Path(env['PAISHU_CURRENT_PROFILE_ENVELOPE']).is_absolute();assert sha(P/Path(env['PAISHU_CURRENT_PROFILE_ENVELOPE']))==env['PAISHU_CURRENT_PROFILE_ENVELOPE_SHA256'];argv=['/opt/homebrew/bin/python3','-I','-B',str(w)]+sys.argv[1:];t=time.monotonic();r=subprocess.run(argv,env=env,cwd='/private/tmp',stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=1800);paths[0].write_bytes(r.stdout);paths[1].write_bytes(r.stderr);paths[2].write_text(json.dumps({'argv':argv,'exit_code':r.returncode,'elapsed_seconds':time.monotonic()-t,'worker_sha256':sha(w),'stdout_sha256':sha(paths[0]),'stderr_sha256':sha(paths[1]),'parent_native_context':env,'child_context_isolated_for_Source_tests':True},indent=2)+'\n');sys.stdout.buffer.write(r.stdout);sys.stderr.buffer.write(r.stderr);raise SystemExit(r.returncode)

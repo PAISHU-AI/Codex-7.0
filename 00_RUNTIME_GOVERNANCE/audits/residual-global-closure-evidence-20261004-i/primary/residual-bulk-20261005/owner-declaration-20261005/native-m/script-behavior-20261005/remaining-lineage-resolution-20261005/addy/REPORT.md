@@ -1,0 +1,15 @@
+# Addy3 current declared-adaptation lineage
+
+Status: partial. Three complete local paragraph maps now establish a limited current instruction-component review under the actual explicit Adapted-from repository and fixed commit. This supplements the prior mechanical-only hold with concrete semantic correspondence and changed behavior; it does not independently reconstruct historic creation.
+
+54 logical paragraphs: doubt-driven-development17, idea-refine18, interview-me19. Every nonblank local line is covered. Categories are adapted-workflow19, exact structural expression5, reference-only22 and PAISHU governance additions8. Doubt local line28 includes an unmatched specific top3-5 likelihood*impact ranking; it is explicitly excluded from upstream-expression claims. All mapped upstream segments have fixed full-file hashes, actual line spans and segment hashes, with explanations and uncertainty.
+
+Actual changed boundaries: doubt replaces mandatory fresh reviewer/cross-model orchestration with approval-controlled local review and compact risks/actions; idea narrows three-phase divergent/convergent flow to a local one-page refinement loop, tool-independent questions and authorized saving; interview replaces numeric95percent/strict explicit-yes requirements with an updated packet, bounded questions, labeled assumptions under user direction and separate high-risk confirmation. Domain governance fields and current compact templates are mapped as local additions or altered workflow, not assigned an independently verified historical creator.
+
+Six minimal candidates: each current Skill receives an unchanged complete upstream LICENSE (Copyright2025 Addy Osmani, MIT) and a source-attribution.md containing its actual complete paragraph map and limited-review scope. The reproduced MIT applies to the named upstream contribution; it does not license independent local additions or unreviewed auxiliary files. Existing current SKILL bytes remain unchanged.
+
+SourceReview impact: the legacy generator may recognize license-plus-attribution and change its technical status. Native generation was not run. That technical status must not be adopted as whole-tree or public/customer/colleague legal clearance. The legal evidence state is reviewed-component-lineage-limited; auxiliary files, unreviewed source passages, contributor coverage, independent historical authorship and public package approval remain outside scope.
+
+Validation: all eight parent-pinned reads unchanged; 54 paragraphs/nonblank coverage complete; exact-expression categories mechanically equal their stated upstream segments; all six Source targets absent; candidate hashes valid; three MIT candidate payloads exactly equal the accepted full source license. No new network requests, original-user-ZIP requests, Source/Live/Current/Queue/HostMemory writes or unknown227 author inference.
+
+Next: Primary accepts each actual mapping and candidate scope independently, then Root controls exact source application. First acceptance failure remains Primary-owned repair.

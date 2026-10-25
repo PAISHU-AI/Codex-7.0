@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+  "plan": {
+    "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+    "operation": "record-runtime-memory-sync-not-applicable-after-completed-frozen-memory-slices",
+    "action_class": "A3",
+    "plan_digest": "439e01ce58bda025c9742e602d57b3b1a81555b82ee017e7bef7a6c01363ddc6",
+    "queue_binding": {
+      "queue_id": "queue-be2bb4d859475f4cd027ad66",
+      "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260726-112820-r89-generator-order-successor.json",
+      "queue_revision": 130,
+      "queue_sha256": "e536cd37085861c5b1f372bf0b65a4aeae48d94c7c80d451b212178d8e46b3ac",
+      "catalog_sha256": "6f90d974fbe88b4481b3ac6d2dd145bb353166fde2bc6162c444bb832bf30ba5",
+      "queue_plan_digest": "439e01ce58bda025c9742e602d57b3b1a81555b82ee017e7bef7a6c01363ddc6",
+      "queue_target_bindings_digest": "3688efb4714ef0c71682382995623806b258b570425406d05f5f520c2c63f46c",
+      "phase_slice_bindings_digest": "1898eb5e9b4360a9c9d304b82141eb04c87295cd0de12fe2706cac0505554f2c"
+    },
+    "scope": {
+      "portable_only": true,
+      "live": false,
+      "memory": false,
+      "current": false,
+      "delete": false,
+      "install": false,
+      "sync": false,
+      "queue_mutation": false,
+      "remediation_apply": false,
+      "post_audit_generator": false
+    },
+    "targets": [
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+        "pre_sha256": "d4d008603cb2cd8345fda4563035ac453ba8ef5e1052bacaa2c0f0d8e60d2c91",
+        "pre_mode": 384,
+        "target_parent_directory": null
+      }
+    ],
+    "implementation": [
+      "Record only the plan-bound not_applicable decision for the optional runtime-memory sync task.",
+      "Do not write Portable or Live runtime memory, expand targets, synchronize Live, rebuild Current, or change any Runtime asset."
+    ],
+    "verification": [
+      "Validate the exact current Queue revision, Queue SHA-256, catalog hash, plan and target bindings, phase-slice digest, and bound Portable queue-engine pre-hash before accepting the no-write decision.",
+      "Use the completed G08 A4 exact memory union receipt solely as frozen scope evidence."
+    ]
+  },
+  "authorization": {
+    "status": "approved",
+    "decision": "approved",
+    "reason": "The PAISHU owner explicitly authorized current-revision, plan-bound recording of not_applicable only because the completed exact G08 A4 union covers the memory difference; no new Runtime-memory write or scope expansion is authorized.",
+    "plan_digest": "439e01ce58bda025c9742e602d57b3b1a81555b82ee017e7bef7a6c01363ddc6",
+    "authorization_digest": "5be655fdfcdaa82575d842814b577a1918f1d609cfc9b3bb7dcb39db0390783f"
+  }
+}

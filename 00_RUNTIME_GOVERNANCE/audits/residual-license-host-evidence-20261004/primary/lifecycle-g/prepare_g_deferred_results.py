@@ -1,0 +1,10 @@
+"""Build finite review candidates from actual native Queue, never approve."""
+import sys,json,hashlib,stat,datetime,os,importlib.util
+from pathlib import Path
+P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/lifecycle-g';F=P/'00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/lifecycle-f';E=P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py';Q=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261004-residual-license-host-successor-g.json'
+sys.path[:0]=[str(E.parent),str(P/'scripts')];s=importlib.util.spec_from_file_location('g_approval_candidate',E);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+q=m.load_queue(Q);assert q['revision']==109
+for action,key in [('A3','delegated_fixed_task_prerequisite'),('A4','delegated_current_build_prerequisite')]:
+ name=next(k for k,r in q['tasks'].items() if r['definition'].get('kind')=='finding-remediation-slice' and r['definition']['action_class']==action);binding=m.remediation_binding(q['tasks'][name]['definition']);v=json.loads((F/('F-'+action+'-DEFERRED-RESULT-CANDIDATE.json')).read_text());v['task_id']=name;refs=['Root-G-phase2:664e986a439b79abedf56d492c80d4f85589d49c82febbd8a785f2c1264f55b2','G-TARGET20-PREPARED-CANDIDATE.json','G-ACTUAL-PLAN-TARGET-BINDINGS-RECEIPT.json'];v['evidence_refs']=refs;d=v[key];d.update(audit_id=q['audit_lineage']['audit_id'],artifact_set_sha256=q['audit_lineage']['artifact_set_sha256'],finding_snapshot_sha256=q['finding_snapshot_sha256'],plan_digest=q['plan_digest'],target_bindings_digest=q['target_bindings_digest'],phase_slice_bindings_digest=q['phase_slice_bindings_digest'],target_set_digest=m.sha256_bytes(m.canonical_json(binding['target_realpaths'])),preflight_evidence=refs)
+ if action=='A4':d['current_pre_hashes_digest']=m.sha256_bytes(m.canonical_json(binding['current_pre_hashes']))
+ m.validate_result(v,name,q['tasks'][name],q);f=O/('G-'+action+'-DEFERRED-RESULT-CANDIDATE.json');assert not f.exists();f.write_text(json.dumps(v,indent=2)+'\n');print(action,hashlib.sha256(f.read_bytes()).hexdigest())

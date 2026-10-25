@@ -1,0 +1,15 @@
+unknown_arg=--delete
+Usage:
+  scripts/restore_on_new_mac.sh --dry-run
+  scripts/restore_on_new_mac.sh --apply
+
+Default:
+  --dry-run prints the exact restore actions without changing $HOME.
+
+Apply mode:
+  Restores code, Skills, Agents and the runtime prompt only after preflight proves that
+  no target-only or same-path conflicting asset would be overwritten.
+  Codex-managed .system skills, repository-local memory .git metadata, and
+  transient Python __pycache__ directories and regular macOS .DS_Store metadata
+  files are excluded from the comparison and copy. Host memories are observe-only
+  and are never created or restored.

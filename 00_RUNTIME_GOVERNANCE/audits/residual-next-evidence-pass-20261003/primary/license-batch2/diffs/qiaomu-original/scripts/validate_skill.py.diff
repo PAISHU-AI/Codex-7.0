@@ -1,0 +1,36 @@
+--- https://raw.githubusercontent.com/joeseesun/qiaomu-bento-ppt/55c63c836f42bc9175757d077428c395cd93effe/scripts/validate_skill.py
++++ portable-runtime/.codex/skills/qiaomu-bento-ppt/scripts/validate_skill.py
+@@ -37,7 +37,7 @@
+     "scripts/sync_upstream.py",
+     "evals/trigger_cases.json",
+     "evals/fixtures/minimal-deck.json",
+-    "evals/output/run_fixture.py",
++    "evals/output_quality/run_fixture.py",
+     "evals/upstream/run_fixture.py",
+     "examples/build_intro_deck.py",
+     "examples/qiaomu-bento-ppt-intro-deck-plan.md",
+@@ -79,7 +79,23 @@
+     if yaml is not None:
+         payload = yaml.safe_load("\n".join(lines[1:end])) or {}
+         return payload if isinstance(payload, dict) else {}
+-    return {}
++    payload: dict[str, Any] = {}
++    current_key = ""
++    for line in lines[1:end]:
++        if not line.strip():
++            continue
++        if not line.startswith(" ") and ":" in line:
++            key, value = line.split(":", 1)
++            current_key = key.strip()
++            value = value.strip()
++            if value == "|":
++                payload[current_key] = ""
++            elif value:
++                payload[current_key] = value.strip("\"'")
++            continue
++        if current_key and isinstance(payload.get(current_key), str):
++            payload[current_key] += "\n" + line.strip()
++    return payload
+ 
+ 
+ def validate(root: Path) -> dict[str, Any]:

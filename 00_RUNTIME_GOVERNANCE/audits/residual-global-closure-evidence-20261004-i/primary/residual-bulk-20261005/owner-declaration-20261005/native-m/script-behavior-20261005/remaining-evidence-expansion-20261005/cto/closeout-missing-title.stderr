@@ -1,0 +1,15 @@
+Usage:
+  scripts/post_delivery_closeout.sh \
+    --title "交付标题" \
+    --summary "交付摘要" \
+    --deliverable "交付文件或路径" \
+    --validation "验证结果" \
+    [--memory "需要沉淀的长期记忆"] \
+    [--include-output-junk] \
+    [--include-runtime-junk]
+
+Default:
+  - Always stages a mutation_authority=false memory proposal under memory_staging/post-delivery/.
+  - Never writes Canonical Portable or Live memory.
+  - Emits a read-only residue-candidate report; it never performs cleanup.
+  - Any cleanup continuation requires a fresh bounded paishu-cleaner-agent workflow.

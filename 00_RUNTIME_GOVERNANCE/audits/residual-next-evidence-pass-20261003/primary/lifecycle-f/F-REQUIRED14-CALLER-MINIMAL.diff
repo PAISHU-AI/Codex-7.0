@@ -1,0 +1,21 @@
+--- 00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/lifecycle-f/run_f_native_commands.py
++++ 00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/lifecycle-f/run_f_required14.py
+@@ -1,4 +1,4 @@
+-"""One foreground Queue writer; canonical A1 command calls and complete raw log capture."""
++"""One exact required14 Queue command; canonical transaction and complete raw log capture."""
+ import sys,json,hashlib,time,importlib.util,os
+ from pathlib import Path
+ P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ')
+@@ -17,9 +17,11 @@
+   path=O/(label+suffix);assert not path.exists();path.write_bytes(data)
+  (O/(label+'-COMMAND-RECEIPT.json')).write_text(json.dumps({'argv':args[0]if args else kwargs['args'],'exit_code':out.returncode,'elapsed_seconds':time.monotonic()-start,'stdout_sha256':hashlib.sha256(out.stdout or b'').hexdigest(),'stderr_sha256':hashlib.sha256(out.stderr or b'').hexdigest()},indent=2)+'\n');return out
+ m.subprocess.run=observation
++assert sys.argv[1:]==['REMEDIATE-REFRESH-MANIFESTS']
+ for active in sys.argv[1:]:
+  q=m.load_queue(QP);record=q['tasks'][active]
+- assert record['status']=='READY' and record['definition']['action_class']=='A1'
++ assert q['revision']==123 and record['status']=='READY' and record['attempts']==0
++ assert record['definition']['handler']=='generate-runtime-governance-manifests'
+  before=hashlib.sha256(QP.read_bytes()).hexdigest();print(json.dumps({'starting':active,'revision':q['revision'],'queue_pre_sha256':before}),flush=True)
+  q=m.execute_task(QP,active,q['revision']);record=q['tasks'][active]
+  (O/(active+'-NATIVE-RECEIPT.json')).write_text(json.dumps({'task_id':active,'queue_pre_sha256':before,'queue_post_sha256':hashlib.sha256(QP.read_bytes()).hexdigest(),'revision':q['revision'],'record':record},indent=2)+'\n');print(json.dumps({'finished':active,'status':record['status'],'revision':q['revision'],'state':q['state'],'stage':q['current_stage']}),flush=True)

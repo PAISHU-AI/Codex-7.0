@@ -1,0 +1,95 @@
+{
+  "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260930-sol-release-source-env-successor.json",
+  "queue_revision": 176,
+  "queue_sha256": "56aec08f079172c3cf5036dc0b57c8c469515d9303f91c401f455ef3f4ef3b9a",
+  "run_id": "run-20260930-sol-release-source-env-successor",
+  "task_id": "VERIFY-RELEASE",
+  "task_status": "READY",
+  "attempts": 0,
+  "max_attempts": 1,
+  "timeout_seconds": 600,
+  "definition": {
+    "accepted_exit_codes": [
+      0
+    ],
+    "action_class": "A1",
+    "applies_to": [
+      "REMEDIATE"
+    ],
+    "command_semantics": "gate",
+    "depends_on": [
+      "VERIFY-RUNTIME-PARITY",
+      "VERIFY-REGISTRY-DISCOVERY",
+      "VERIFY-RESTORE",
+      "VERIFY-PACKAGE-FRESHNESS",
+      "VERIFY-CHECKSUM"
+    ],
+    "domains": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15"
+    ],
+    "failure_policy": "block_dependents",
+    "handler": "final-release-check",
+    "id": "VERIFY-RELEASE",
+    "kind": "command",
+    "max_attempts": 1,
+    "output_contract": "redacted-evidence-v1",
+    "owner": "rule-governor",
+    "required": true,
+    "stage": "VERIFY",
+    "timeout_seconds": 600,
+    "title": "Run the complete active-runtime and Current-contract release gate after remediation"
+  },
+  "dependencies": {
+    "VERIFY-RUNTIME-PARITY": "SUCCEEDED",
+    "VERIFY-REGISTRY-DISCOVERY": "SUCCEEDED",
+    "VERIFY-RESTORE": "SUCCEEDED",
+    "VERIFY-PACKAGE-FRESHNESS": "SUCCEEDED",
+    "VERIFY-CHECKSUM": "SUCCEEDED"
+  },
+  "caller_path": "/private/tmp/paishu-source-env-final-release-caller-20261001/caller.py",
+  "caller_sha256": "9508ba24cf7c96eac85db42e0f37bf775ff96a386900b24daf2212d0220fbd94",
+  "binding_sha256": "51a566cc36b874d8e8b4225ef465e1497baff1f031c3bdff39eeeacc2ebf08f6",
+  "wrapper_path": "/private/tmp/paishu-source-env-release-recording-wrapper.py",
+  "wrapper_sha256": "41924d0f3ba7f9d61d37556069888470bcdea1a3b429731f1ab2d78a8fde8a12",
+  "execution_argv": [
+    "python3",
+    "-B",
+    "/private/tmp/paishu-source-env-release-recording-wrapper.py",
+    "--expected-caller-sha256",
+    "9508ba24cf7c96eac85db42e0f37bf775ff96a386900b24daf2212d0220fbd94",
+    "--envelope-relative-path",
+    "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-env-successor-evidence/ROOT-SOURCE-ENV-V8-ENVELOPE-APPROVED.json",
+    "--envelope-sha256",
+    "0b021db2f75daa775ea519dc81bb15dfbf84b9cfcbe45bfa4f475dde09319770",
+    "--expected-revision",
+    "176",
+    "--policy-sha256",
+    "4e82c049e74af838f23831ba06d7e2ace1657f604f07d26a71b0ef9d2b234ecb",
+    "--raw-source-manifest-sha256",
+    "50939d6da0115974bff9a765a65448e988db93a4a36f4d3ef420919b28b9143b"
+  ],
+  "exact_outer_argv": [
+    "bash",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+    "--package",
+    "PAISHU-Codex-Current"
+  ],
+  "Current_zip_sha256": "ed9185207e620bc5abda4b612cba43c4f620494448735003b1caef1c337e095d",
+  "Root_envelope_sha256": "0b021db2f75daa775ea519dc81bb15dfbf84b9cfcbe45bfa4f475dde09319770",
+  "Source_Current_Host_writes": false,
+  "note": "Actual native Release not yet executed; max1 remains. Caller exact SourceReview clears rights3 only; exact developer clears Root4 only. Others retain original arguments and process context."
+}

@@ -1,0 +1,52 @@
+{
+  "revision": 26,
+  "queue_sha256": "1de3b495f52ee1803fe1f52f1d20a3e3263b13090bc6b16d700e8830fb5c7dc6",
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-evidence-readiness-audit",
+      "depends_on": [
+        "STATUS-NEXT-TASK"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-PREFLIGHT",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-evidence-readiness-audit",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Freeze audit scope, authority, inventory boundary, and isolated output"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-PREFLIGHT",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Actual O STATUS dependencies terminal and supported native Queue loader validated; current Source9/Review2/Snapshot/Live10 accepted. RawMemory/oldCurrent staleness/manualrights are preserved as audit inputs, not hidden or acceptance blockers. No Source or runtime write.",
+      "evidence_refs": [
+        "native:STATUS-NEXT-TASK:580206bd93a931c7b870d272d69a0eddfb074d1a2c9c4819f5541a6ec87907c8",
+        "Root-O-profile:04d5b722ef449e006877a973251ab08511b62631dbfe5349d24ba2da9c1a0e92"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

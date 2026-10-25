@@ -1,0 +1,45 @@
+{
+  "schema": "paishu/schema-read-receipt-v1",
+  "recorded_at_utc": "2026-10-02 13:42:49 UTC",
+  "discovery": "actual ALL_TOOLS metadata and embedded exec declarations",
+  "interfaces": [
+    {
+      "service": "figma",
+      "exact_tool": "mcp__codex_apps__figma_whoami",
+      "arguments_schema": "{}",
+      "return_schema": "Promise<CallToolResult>",
+      "available": true,
+      "invoked": false,
+      "description_read": true,
+      "mixed_return_known": true,
+      "excluded_categories": [
+        "email",
+        "handle",
+        "plan IDs",
+        "seats",
+        "all raw identity values"
+      ],
+      "decision": "exclude_due_to_mixed_return"
+    },
+    {
+      "service": "hugging_face",
+      "exact_tool": "mcp__codex_apps__hugging_face_hf_whoami",
+      "arguments_schema": "{ [key: string]: unknown; }",
+      "actual_arguments": {},
+      "return_schema": "Promise<CallToolResult>",
+      "available": true,
+      "invoked": true,
+      "calls": 1,
+      "description_read": true,
+      "response_identity_field_recognized": true,
+      "raw_leaves_excluded": 16,
+      "persisted_derivative": "service-specific SHA-256 with fresh 256-bit random salt; salt discarded"
+    }
+  ],
+  "pre_call_local_check": {
+    "failure": "TextEncoder unavailable",
+    "remote_calls_before_failure": 0,
+    "corrected": "UTF-8 conversion with known-answer test before sole remote call"
+  },
+  "forbidden_raw_values_persisted": false
+}

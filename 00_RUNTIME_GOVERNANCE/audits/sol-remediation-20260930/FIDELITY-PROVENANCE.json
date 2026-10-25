@@ -1,0 +1,136 @@
+{
+  "schema_version": "paishu/historical-source-retirement-proof/v1",
+  "status": "verified_supersession_chain_identity_not_proved",
+  "created_at": "2026-09-30T13:12:30.569365+08:00",
+  "updated_at": "2026-09-30T13:12:30.569365+08:00",
+  "last_verified_at": "2026-09-30T13:12:30.569365+08:00",
+  "authority_scope": "project",
+  "source_hash": "sha256:df8a5fb5d292d84d992d9acc68ddcc5b599a239406c504defd5031e7c6bfa636",
+  "freshness_status": "historical-evidence",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "scope": "Exact source retirement proof for historical FIDELITY_AUDIT.json invalidation handle; no ledger edit, no rename/byte parity/knowledge activation/current factual claim acceptance",
+  "retired_source": "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/FIDELITY_AUDIT.json",
+  "retired_source_exists": false,
+  "base_historical_evidence": {
+    "authority_scope": "project",
+    "captured_at": "2026-09-17T20:05:00+08:00",
+    "freshness_status": "current",
+    "id": "ev.2026-09-17.knowledge-refresh-review-ready.005",
+    "linked_ids": [
+      "knowledge.refresh-review-ready",
+      "knowledge.fidelity-audit"
+    ],
+    "sensitivity": "internal",
+    "source": "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/FIDELITY_AUDIT.json",
+    "source_hash": "sha256:76a48a762b6213d8eee7e87eb0ce502ade0af1af36e27511fb82462f33c9236c",
+    "summary": "The full audit proves 759 of 759 mapped legacy Markdown bodies are preserved with final IDs, review state and existing source references.",
+    "supersedes": [],
+    "validation": "python3 -B scripts/audit_markdown_first_refresh_fidelity.py --root knowledge-retrieval --mapping docs/knowledge/evidence/knowledge-refresh-global-semantic-mapping__20260917.json --business-date 2026-09-17"
+  },
+  "chain_records": [
+    {
+      "authority_scope": "project-memory-evidence",
+      "evidence": [
+        "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/FIDELITY_AUDIT.json"
+      ],
+      "freshness_status": "current",
+      "id": "inv.2026-09-17.knowledge-refresh-owner-identity.014",
+      "invalidated_at": "2026-09-17T21:56:00+08:00",
+      "reason": "The fidelity audit was rebuilt after wrapper owner metadata changed; core-body fidelity remains unchanged.",
+      "replacement_id": "ev.2026-09-17.knowledge-refresh-owner-identity.017",
+      "target_id": "ev.2026-09-17.knowledge-refresh-review-ready.005"
+    },
+    {
+      "authority_scope": "project",
+      "captured_at": "2026-09-17T21:56:00+08:00",
+      "freshness_status": "current",
+      "id": "ev.2026-09-17.knowledge-refresh-owner-identity.017",
+      "linked_ids": [
+        "knowledge.refresh-owner-identity",
+        "knowledge.fidelity-audit"
+      ],
+      "sensitivity": "internal",
+      "source": "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/FIDELITY_AUDIT.json",
+      "source_hash": "sha256:0b77b1f22550d363b4c641a9473eee20ae2c820667cc76d093f56a1522a2f293",
+      "summary": "The rebuilt fidelity audit still proves 759 of 759 mapped legacy bodies after owner normalization.",
+      "supersedes": [
+        "ev.2026-09-17.knowledge-refresh-review-ready.005"
+      ],
+      "validation": "python3 -B scripts/audit_markdown_first_refresh_fidelity.py --root knowledge-retrieval --mapping docs/knowledge/evidence/knowledge-refresh-global-semantic-mapping__20260917.json --business-date 2026-09-17"
+    },
+    {
+      "authority_scope": "project-memory-evidence",
+      "evidence": [
+        "docs/knowledge/evidence/knowledge-global-source-date-apply-rebuild-receipt__20260920.md"
+      ],
+      "freshness_status": "current",
+      "id": "inv.2026-09-20.knowledge-global-source-date-apply.009",
+      "invalidated_at": "2026-09-20T22:22:44+08:00",
+      "reason": "The fidelity audit was rebuilt after wrapper metadata changed; all mapped core bodies still pass.",
+      "replacement_id": "ev.2026-09-20.knowledge-global-source-date-apply.001",
+      "target_id": "ev.2026-09-17.knowledge-refresh-owner-identity.017"
+    },
+    {
+      "authority_scope": "project",
+      "captured_at": "2026-09-20T22:22:44+08:00",
+      "freshness_status": "current",
+      "id": "ev.2026-09-20.knowledge-global-source-date-apply.001",
+      "linked_ids": [
+        "knowledge.global-source-date-apply",
+        "knowledge.global-derived-rebuild"
+      ],
+      "sensitivity": "normal",
+      "source": "docs/knowledge/evidence/knowledge-global-source-date-apply-rebuild-receipt__20260920.md",
+      "source_hash": "sha256:df8a5fb5d292d84d992d9acc68ddcc5b599a239406c504defd5031e7c6bfa636",
+      "summary": "The receipt records 42 strict source-date metadata updates, unchanged sources/core bodies, rebuilt derived state and zero CURRENT/vector eligibility.",
+      "supersedes": [
+        "ev.2026-09-20.knowledge-global-source-date-remediation.001"
+      ],
+      "validation": "python3 -B scripts/validate_markdown_first_knowledge_assets.py --root knowledge-retrieval --format json"
+    }
+  ],
+  "chain_verified": {
+    "first_invalidation_target_equals_base": true,
+    "first_replacement_matches_record": true,
+    "later_invalidation_targets_first_replacement": true,
+    "later_replacement_matches_record": true,
+    "later_replacement_source_capture_hash_matches_actual": true
+  },
+  "governed_retirement_proof_candidate": {
+    "exact_original_handle": "knowledge-retrieval/10_GOVERNANCE/global-markdown-first-catalog/FIDELITY_AUDIT.json",
+    "exact_proof_source": "docs/knowledge/evidence/knowledge-global-source-date-apply-rebuild-receipt__20260920.md",
+    "proof_sha256": "sha256:df8a5fb5d292d84d992d9acc68ddcc5b599a239406c504defd5031e7c6bfa636",
+    "relation": "historical claim supersession into a later derived-rebuild receipt; not original source rename",
+    "quote_anchors": [
+      {
+        "line": 16,
+        "quote": "Registered source bytes and Core knowledge remained unchanged."
+      },
+      {
+        "line": 17,
+        "quote": "`last_verified_at`, lifecycle status, CURRENT selection, vectors, providers,"
+      },
+      {
+        "line": 18,
+        "quote": "Portable, Live and Runtime were not changed."
+      },
+      {
+        "line": 25,
+        "quote": "The global catalog and every hash-bound downstream review artifact were rebuilt"
+      },
+      {
+        "line": 26,
+        "quote": "after the 42 document hashes changed."
+      }
+    ]
+  },
+  "nonclaims": [
+    "No original FIDELITY_AUDIT.json bytes reconstructed",
+    "No FIDELITY_AUDIT.json-to-fidelity.json rename or byte identity proved",
+    "No original 759/759 historical conclusion freshly rerun or accepted current",
+    "No new resolver/source rewrite performed; Primary/CTO acceptance remains required"
+  ],
+  "supersedes": [],
+  "superseded_by": null
+}

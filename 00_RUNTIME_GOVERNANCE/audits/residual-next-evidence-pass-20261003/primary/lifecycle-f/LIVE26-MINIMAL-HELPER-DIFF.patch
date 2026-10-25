@@ -1,0 +1,133 @@
+--- accepted-E-helper
++++ F26-helper
+@@ -16,9 +16,9 @@
+ PROJECT = Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ')
+ SOURCE = PROJECT / 'portable-runtime/.codex'
+ LIVE = Path('/Users/hinchamtsang/.codex')
+-EVIDENCE = PROJECT / '00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003'
+-PLAN = EVIDENCE / 'primary-v3/live15-primary-repair/LIVE15-EXACT-MIRROR-PLAN.json'
+-PLAN_SHA256 = 'f68daba0e9733e46a4b5f3d2aba3844e5d91dcdb3df813daff7889038713b0c4'
++EVIDENCE = PROJECT / '00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003'
++PLAN = EVIDENCE / 'primary/lifecycle-f/LIVE26-EXACT-MIRROR-PLAN.json'
++PLAN_SHA256 = '141bdf0907fa224814022065fcb07f9cab5e0724aec63978fd2cc0cba3e8e318'
+ O_DIRECTORY = os.O_DIRECTORY
+ AUTH_FIELDS = {
+     'schema', 'operation', 'approved', 'action_class', 'plan_sha256',
+@@ -129,33 +129,29 @@
+ def queue_projection(path):
+     data, _ = read_regular(path)
+     queue = strict_json(data)
+-    need(isinstance(queue, dict) and queue.get('target_mode') == 'REMEDIATE'
+-         and queue.get('current_stage') == 'REMEDIATE'
+-         and queue.get('cancel_requested') is False
+-         and queue.get('state') not in {'CANCELLED', 'COMPLETE', 'PARTIAL'}, 'Queue is not an uncancelled active remediation lineage')
+-    lineage = queue.get('audit_lineage') or {}
+-    return data, {
+-        'queue_path': str(path), 'queue_id': queue.get('queue_id'),
+-        'run_id': queue.get('run_id'), 'audit_id': lineage.get('audit_id'),
+-        'audit_artifact_set_sha256': lineage.get('artifact_set_sha256'),
+-        'finding_snapshot_sha256': queue.get('finding_snapshot_sha256'),
+-        'plan_digest': queue.get('plan_digest'),
+-        'target_bindings_digest': queue.get('target_bindings_digest'),
+-        'phase_slice_bindings_digest': queue['phase_slices_digest'],
+-    }
++    need(isinstance(queue, dict) and queue.get('target_mode') == 'AUDIT'
++         and queue.get('current_stage') == 'STATUS' and queue.get('revision') == 0
++         and queue.get('cancel_requested') is False and queue.get('state') == 'RUNNING'
++         and all(r.get('approval') is None and r.get('lease') is None and r.get('result') is None
++                 and r.get('attempts') == 0 for r in queue['tasks'].values()),
++         'Queue is not the fresh same-ID AUDIT predecessor-bound observation')
++    return data, {'queue_path': str(path), 'queue_id': queue.get('queue_id'),
++                  'run_id': queue.get('run_id'), 'revision': queue['revision'],
++                  'queue_sha256': sha(data), 'target_mode': queue['target_mode'],
++                  'current_stage': queue['current_stage'], 'catalog_sha256': queue['catalog_sha256']}
+ 
+ 
+ def preflight(plan):
+     rows = plan['rows']
+-    need(plan['schema'] == 'paishu/live15-exact-byte-mirror-plan-v1'
+-         and plan['operation'] == 'live15-exact-byte-mirror'
++    need(plan['schema'] == 'paishu/live-f26-exact-byte-mirror-plan-v1'
++         and plan['operation'] == 'live-f26-exact-byte-mirror'
+          and plan['action_class'] == 'A2'
+          and plan['project_root'] == str(PROJECT)
+          and plan['source_root'] == str(SOURCE)
+          and plan['live_root'] == str(LIVE), 'plan scope drift')
+-    need(len(rows) == 15 and len({r['target_path'] for r in rows}) == 15, 'exact15 target shape')
++    need(len(rows) == 26 and len({r['target_path'] for r in rows}) == 26, 'exact26 target shape')
+     directories = {Path(item['path']) for item in plan['directory_scaffolding']}
+-    need(len(directories) == 3, 'exact3 directories required')
++    need(len(directories) == 7, 'exact7 directories required')
+     for item in plan['directory_scaffolding']:
+         path = Path(item['path'])
+         lexical(path, LIVE)
+@@ -201,8 +197,8 @@
+     need(state['mode'] == 0o600 and sha(raw) == args.authorization_sha256, 'authorization hash/mode drift')
+     auth = strict_json(raw)
+     need(isinstance(auth, dict) and set(auth) == AUTH_FIELDS, 'authorization fields mismatch')
+-    need(auth['schema'] == 'paishu/root-live15-exact-mirror-authorization-v1'
+-         and auth['operation'] == 'live15-exact-byte-mirror'
++    need(auth['schema'] == 'paishu/root-live-f26-exact-mirror-authorization-v1'
++         and auth['operation'] == 'live-f26-exact-byte-mirror'
+          and auth['approved'] is True and auth['action_class'] == 'A2'
+          and auth['expires_on_drift'] is True, 'Root A2 decision absent')
+     need(auth['plan_sha256'] == PLAN_SHA256
+@@ -215,7 +211,7 @@
+          and isinstance(auth['issued_at'], str) and auth['issued_at'], 'Root evidence binding invalid')
+     for field in ['source_write_authorized', 'queue_mutation_authorized',
+                   'current_rebuild_authorized', 'memory_write_authorized', 'provider_authorized']:
+-        need(auth[field] is False, 'authorization exceeds Live15 scope')
++        need(auth[field] is False, 'authorization exceeds Live26 scope')
+     return auth
+ 
+ 
+@@ -223,7 +219,7 @@
+     target = Path(row['target_path'])
+     guard(target)
+     fd = parent_fd(target)
+-    name = '.' + target.name + '.live15-' + str(os.getpid()) + '-' + secrets.token_hex(12)
++    name = '.' + target.name + '.live-f26-' + str(os.getpid()) + '-' + secrets.token_hex(12)
+     temporary = False
+     try:
+         need(current_state(target) == row['live_prestate'], 'immediate Live prestate drift')
+@@ -288,12 +284,9 @@
+         if args.apply:
+             need(set(auth['queue_binding']) == set(plan['queue_future_authorization_projection_fields'])
+                  and auth['queue_binding'] == projection, 'Root final stable Queue projection drift')
+-            need(isinstance(projection['phase_slice_bindings_digest'], str)
+-                 and len(projection['phase_slice_bindings_digest']) == 64
+-                 and all(c in '0123456789abcdef' for c in projection['phase_slice_bindings_digest']), 'final phase binding missing')
+         payloads = preflight(plan)
+         if not args.apply:
+-            print(json.dumps({'schema': 'paishu/live15-dry-run-v1', 'ok': True,
++            print(json.dumps({'schema': 'paishu/live-f26-dry-run-v1', 'ok': True,
+                               'planned_targets': [row['target_path'] for row in plan['rows']],
+                               'planned_directories': plan['directory_scaffolding'],
+                               'mutation_performed': False, 'approval_required': 'Root exact A2 and separate platform permission'}, sort_keys=True))
+@@ -313,7 +306,7 @@
+                     os.close(directory)
+             finally:
+                 os.close(parent)
+-        # Plan order publishes all four native parts before their pinned entry,
++        # Plan order publishes the four native parts before their pinned entry,
+         # and inventory snapshot after every Skill/Agent target.
+         for row in plan['rows']:
+             data = payloads[row['target_path']]
+@@ -330,7 +323,7 @@
+         validate_dependencies(plan)
+         queue_after, after_projection = queue_projection(queue_path)
+         need(queue_before == queue_after and after_projection == projection, 'Queue changed during caller; independent review required')
+-        print(json.dumps({'schema': 'paishu/live15-exact-mirror-receipt-v1', 'ok': True,
++        print(json.dumps({'schema': 'paishu/live-f26-exact-mirror-receipt-v1', 'ok': True,
+                           'plan_sha256': PLAN_SHA256, 'authorization_sha256': args.authorization_sha256,
+                           'written_targets': written, 'created_directories': created,
+                           'post_hashes': {row['target_path']: row['post_sha256'] for row in plan['rows']},
+@@ -339,7 +332,7 @@
+                           'native_adoption_and_fresh_Host_acceptance': 'not_performed'}, sort_keys=True))
+         return 0
+     except Exception as exc:
+-        print(json.dumps({'schema': 'paishu/live15-partial-failure-v1', 'ok': False,
++        print(json.dumps({'schema': 'paishu/live-f26-partial-failure-v1', 'ok': False,
+                           'error_class': type(exc).__name__, 'error': str(exc),
+                           'published_targets': written, 'created_directories': created,
+                           'atomic_batch': False, 'rollback_performed': False,

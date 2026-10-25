@@ -1,0 +1,42 @@
+{
+  "candidate_engine_sha256": "453c76a1053093ff13cb6d46221994566c047ffcfa70913254371999b80139d7",
+  "results": [
+    {
+      "case": "terminal_actual",
+      "returned": "None",
+      "exception": null
+    },
+    {
+      "case": "active_handler",
+      "exception": "ValueError",
+      "message": "rights_selected_source_drift",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/probe_v2_readonly.py\", line 9, in case\n    try: value=fn();results.append({'case':name,'returned':str(value),'exception':None})\n               ~~^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/probe_v2_readonly.py\", line 12, in <lambda>\n    case('active_handler',lambda:m.handler_argv(q,'VERIFY-PACKAGE-FRESHNESS',qpath))\n                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_11.py\", line 714, in handler_argv\n    validate_v8_profile_live_binding(queue, settlement)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_17.py\", line 45, in validate_v8_profile_live_binding\n    return _v8_profile(queue).live_binding(queue, value)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/current_profile_v8.py\", line 187, in live_binding\n    policy = self.policy()\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/current_profile_v8.py\", line 168, in policy\n    p = selector.Selection(self.project, self.project / self.envelope[\"policy_relative_path\"], self.envelope[\"policy_sha256\"])\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py\", line 112, in __init__\n    need(sha(packed(self.selected))==p['selected_source_inventory_sha256'],'selected_source_drift')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py\", line 25, in need\n    if not ok:raise ValueError('rights_'+code)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: rights_selected_source_drift\n"
+    },
+    {
+      "case": "tamper_note",
+      "exception": "QueueError",
+      "message": "terminal V8 historical Root settlement drifted",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/probe_v2_readonly.py\", line 9, in case\n    try: value=fn();results.append({'case':name,'returned':str(value),'exception':None})\n               ~~^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/probe_v2_readonly.py\", line 14, in <lambda>\n    case('tamper_note',lambda:m.handler_argv(t,'VERIFY-PACKAGE-FRESHNESS',qpath,_terminal_v8_argv_context=m._terminal_v8_argv_replay_context(t,qpath)))\n                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_11.py\", line 727, in handler_argv\n    projected = _terminal_v8_frozen_projection(queue, profile, settlement)\n  File \"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-next-evidence-pass-20261003/primary/terminal-source-epoch-v2/task_queue_parts/part_11.py\", line 685, in _terminal_v8_frozen_projection\n    raise QueueError(\"terminal V8 historical Root settlement drifted\")\nterminal_f_candidate.QueueError: terminal V8 historical Root settlement drifted\n"
+    },
+    {
+      "case": "lease",
+      "returned": "None",
+      "exception": null
+    },
+    {
+      "case": "noncloseout",
+      "returned": "None",
+      "exception": null
+    },
+    {
+      "case": "active_task",
+      "returned": "None",
+      "exception": null
+    }
+  ],
+  "queue_before_sha256": "12635bc6b158413e9fafac55fdb79c8cd29320f3595b4a4118509655b5cc59fa",
+  "queue_after_sha256": "12635bc6b158413e9fafac55fdb79c8cd29320f3595b4a4118509655b5cc59fa",
+  "proof_scope": "task-owned proposal exact historic fields, not Root publication or promotion authority",
+  "source_writes": false,
+  "queue_writes": false
+}

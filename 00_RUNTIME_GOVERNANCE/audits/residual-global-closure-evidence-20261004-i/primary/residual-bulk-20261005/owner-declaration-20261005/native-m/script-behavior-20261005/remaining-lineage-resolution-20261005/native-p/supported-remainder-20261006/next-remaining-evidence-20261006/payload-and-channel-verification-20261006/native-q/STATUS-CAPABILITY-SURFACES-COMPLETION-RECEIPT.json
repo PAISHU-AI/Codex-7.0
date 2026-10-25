@@ -1,0 +1,62 @@
+{
+  "revision": 20,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G11",
+        "G12"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-CAPABILITY-SURFACES",
+      "inspection_protocol": {
+        "controlled_failure_exit_code": 1,
+        "empty_stdout_error_code": "CAPABILITY_MATRIX_EMPTY_OUTPUT",
+        "empty_stdout_exit_code": 3,
+        "entrypoint": "scripts/validate_capability_matrix.py",
+        "stdout_schema": "paishu-ceo-agent/capability-matrix-inspection-receipt-v1",
+        "success_exit_code": 0
+      },
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Resolve installed, enabled, visible, invocable, executable, and E2E capability states"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-CAPABILITY-SURFACES",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Existing eighteen actual named Owner/intake returns are accepted bounded scope. Seventeen limited role samples and SG negative boundary do not establish SG positive COORDINATE or full production. Full per-Owner production/E1-E3 and cryptographic backend attestation are not silently added human criteria. Actual backend identity, external-account and global privacy requirements retain manual boundaries; no new interface/account/Memory probe in Q.",
+      "evidence_refs": [
+        "Root-Source2:ff7fe49536e3bee8b60c472290b80d4b452d7678d23b72250ee4a79419641791",
+        "Root-Snapshot1:92c1ff3d306333f7f92be2c58e2df9d6bf4846a51a55b6cb4c1e51297f4f7e28",
+        "Root-newProfile:45f7720c6cbc190bfe0de2512f09ec1fe422913aed03930c76f44802fcfaee14",
+        "Primary-actualLive3:a10cd6e4f7f33e69df00d05c1501f90249811d28b6e21060aa267082a4d853a5",
+        "native:QUEUE-INIT:38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "45061d1727a2586a3ab3d14ddf58a72d5aa2ed88a73ef48d1d977806a48bb744"
+}

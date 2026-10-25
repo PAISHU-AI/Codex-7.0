@@ -1,0 +1,51 @@
+{
+  "schema": "paishu-root-agent-heldout-comparison-v1",
+  "baseline": {
+    "tests": 8,
+    "passed": 4,
+    "failures": 0,
+    "errors_or_unsupported": 4,
+    "score": 0.5,
+    "diagnostics": [
+      {
+        "case": "__main__.Baseline.test_H01_genuine_divergence_retained",
+        "last_line": "root_agent_baseline_only.QueueError: fresh memory settlement fields mismatch"
+      },
+      {
+        "case": "__main__.Baseline.test_H02_old_garbage_does_not_block_eligibility",
+        "last_line": "AttributeError: module 'root_agent_baseline_only' has no attribute 'validate_current_profile_live_binding'"
+      },
+      {
+        "case": "__main__.Baseline.test_H05_permission_only_governed_drift_rejected",
+        "last_line": "AttributeError: module 'root_agent_baseline_only' has no attribute 'validate_current_profile_live_binding'"
+      },
+      {
+        "case": "__main__.Baseline.test_H06_near_prefix_is_not_protected",
+        "last_line": "AttributeError: module 'root_agent_baseline_only' has no attribute 'current_profile_memory_snapshot'. Did you mean: 'current_fresh_memory_snapshot'?"
+      }
+    ]
+  },
+  "candidate": {
+    "tests": 8,
+    "passed": 8,
+    "failures": 0,
+    "errors_or_unsupported": 0,
+    "score": 1.0,
+    "diagnostics": []
+  },
+  "minimum_effect": 0.125,
+  "effect": 0.5,
+  "same_configuration": true,
+  "source_bytes_unchanged": true,
+  "source_hashes": {
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "5ecb37364e71c9a550032ca2d8aa070d60642c3f2f842801c3873eba373e3798",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/memory-settlement-evolution/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "89e581e5f4b0323c3294be4e361b6abb109b6ce743165c4053309377ae2b5940",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/current-profile-wave/candidate/scripts/current_package_contract.py": "11bde4949892726d08b4f75b98760587b4d7db105e8a03ccb695b405c4d6bd63",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/20260905-system-repair/full-closure/current-profile-wave/candidate/scripts/build_current_package.py": "bab8739d4f5d5e1a9bbce505015485a1449ad87d9e4cc7166a5e0e0084bb936e"
+  },
+  "scope": "eight specified behaviors under fixed reviewed package dependencies, not overall system quality",
+  "limitations": "Unsupported baseline Agent interfaces are explicit errors, not evidence of unsafe historical execution. External package checks are unchanged controls.",
+  "production_writes": false,
+  "host_memory_writes": false,
+  "accepted": true
+}

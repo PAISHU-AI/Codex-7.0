@@ -1,0 +1,77 @@
+{
+  "revision": 123,
+  "queue_sha256": "cf4adc4529517fb3a31a71b6a20f327bd876102e37eef73f15b0feef5fc45a83",
+  "optional_memory_record": {
+    "approval": null,
+    "attempts": 0,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A3",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "REMEDIATE-PROJECT-RECORD"
+      ],
+      "domains": [
+        "G08",
+        "G09",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "REMEDIATE-RUNTIME-MEMORY-SYNC",
+      "kind": "queue-operation",
+      "max_attempts": 1,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": false,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Synchronize only approved durable non-secret Runtime memory when applicable"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": null,
+    "status": "WAITING_APPROVAL"
+  },
+  "manifest_refresh": {
+    "approval": null,
+    "attempts": 0,
+    "command_evidence": null,
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A2",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "REMEDIATE-RUNTIME-MEMORY-SYNC"
+      ],
+      "domains": [
+        "G01",
+        "G10",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "generate-runtime-governance-manifests",
+      "id": "REMEDIATE-REFRESH-MANIFESTS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "REMEDIATE",
+      "timeout_seconds": 180,
+      "title": "Regenerate governed Runtime manifests after approved changes"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": null,
+    "status": "PENDING"
+  },
+  "asset_writes": 0
+}

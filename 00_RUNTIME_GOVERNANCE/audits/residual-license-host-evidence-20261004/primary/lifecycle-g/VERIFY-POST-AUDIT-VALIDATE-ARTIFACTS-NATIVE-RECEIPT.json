@@ -1,0 +1,74 @@
+{
+  "task_id": "VERIFY-POST-AUDIT-VALIDATE-ARTIFACTS",
+  "queue_pre_sha256": "cab19360937d27a45a4721c7e2ff964a8dedeefe4da6ac427460f82155e8d01d",
+  "queue_post_sha256": "e0b463e4988e38eeb8359a455130f8aaf1c8073425abf5d55513b6544a199d11",
+  "revision": 168,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "validate-post-audit-artifacts",
+      "exit_code": 1,
+      "stdout_bytes": 568,
+      "stderr_bytes": 0,
+      "stdout_sha256": "9ea58c285f208a97d4ca6e51cc334017d4d3a8b90d9a2005f326b2332f07d3b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error_class": "validator",
+      "error_code": "VALIDATOR_EXIT_1"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-POST-AUDIT-GENERATE-ARTIFACTS"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "validate-post-audit-artifacts",
+      "id": "VERIFY-POST-AUDIT-VALIDATE-ARTIFACTS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Strictly validate the distinct post-remediation seven-artifact set"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-POST-AUDIT-VALIDATE-ARTIFACTS",
+      "outcome": "FAILED",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "FAILED"
+  }
+}

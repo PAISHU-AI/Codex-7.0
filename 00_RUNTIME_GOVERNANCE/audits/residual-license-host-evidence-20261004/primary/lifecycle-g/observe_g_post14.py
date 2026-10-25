@@ -1,0 +1,9 @@
+import sys,json,hashlib,stat
+from pathlib import Path
+P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');O=P/'00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/primary/lifecycle-g';sys.path.insert(0,str(P/'scripts'));from rights_source_selection_v3 import Selection
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+v=json.loads((O/'REMEDIATE-REFRESH-MANIFESTS-command1.stdout').read_text());assert v['status']=='applied' and v['target_count']==14 and v['extra_outputs']==0 and not v['rollback_used'];rows=[]
+for r in v['targets']:
+ p=Path(r['path']);assert sha(p)==r['post_sha256'] and stat.S_IMODE(p.stat().st_mode)==r['mode'];rows.append(r)
+f=O/'G-DERIVED14-ACTUAL-POST125-RECEIPT.json';assert not f.exists();f.write_text(json.dumps({'platform_tool_chunk':'dd86ae','platform_require_escalated_actual_exit_code':0,'canonical_command_receipt_sha256':sha(O/'REMEDIATE-REFRESH-MANIFESTS-command1-COMMAND-RECEIPT.json'),'transaction_receipt':v,'post_targets':rows,'Source_Skills_Live_Current_HostMemory_writes':0},indent=2)+'\n')
+p=P/'00_RUNTIME_GOVERNANCE/audits/residual-license-host-evidence-20261004/root-observations/ROOT-G-BOUND-CURRENT-SOURCE-POLICY.json';h='a802bef38ee7f8726b395872344983fd73a90a4f46dd6c2eb1c9222a28dd7d63';s=Selection(P,p,h);parity=s.source_parity();f=O/'G-POST14-ACTUAL-SOURCE-POLICY-RECHECK.json';assert not f.exists();f.write_text(json.dumps({'policy_sha256':h,'selected338':s.selected_skill_count,'parity':parity,'runtime_manifest_sha256':sha(P/'00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json'),'SourceReview_sha256':sha(P/'00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json'),'snapshot_sha256':sha(P/'portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json'),'rights_counts':[206,73,59],'no_asset_mutation':True},indent=2)+'\n');print(sha(f))

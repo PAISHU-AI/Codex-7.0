@@ -1,0 +1,18 @@
+--- 00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/source-aggregate-candidate/apply_source4_exact_guarded.py
++++ 00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/source-aggregate-candidate/apply_source4_exact_guarded_v2.py
+@@ -80,7 +80,7 @@
+   def watches():
+    assert sha(K)==qsha and sha(J)==jsha and sha(E)==ES and sha(review)==plan['SourceReview_sha256'];assert all(sha(Path(p))==s for p,s in posts.items());assert all(sha(Path(r['path']))==r['sha256'] for r in plan['legal_protected'])
+   if not a.apply:print(json.dumps({'preflight':'PASS','Source_targets':4,'K_revision':0,'K_sha256':qsha,'J_revision':201,'J_sha256':jsha,'no_writes':True}));return
+-  receipt=O/'SOURCE4-ACTUAL-CAS-RECEIPT.json';assert not receipt.exists() and not (O/'SOURCE4-PARTIAL-FAILURE.json').exists()
++  receipt=O/'SOURCE4-ACTUAL-CAS-RECEIPT-v2.json';assert not receipt.exists() and not (O/'SOURCE4-PARTIAL-FAILURE-v2.json').exists()
+   for r,p,data in payloads:publish(r,p,data,published)
+   watches();post=[{'path':str(p),**state(p)}for _,p,_ in payloads];assert all(x['sha256']==r['post_sha256'] and x['mode']==int(r['expected_mode'],8)for(r,_,_),x in zip(payloads,post));counts=dict(collections.Counter(r['redistribution_status'] for r in json.loads(review.read_bytes())['records']));assert counts=={'manual-review-required':206,'license-recorded-review-before-sharing':65,'reviewed-license-and-attribution':67}
+   v={'ok':True,'scope':'Source4 limited attribution/commercial identity only','plan_sha256':PS,'caller_sha256':sha(Path(__file__)),'authorization_sha256':sha(a.authorization),'targets':post,'published':published,'new_directories':[],'3LICENSE_SourceReview_unchanged':True,'counts':counts,'K0_J201_Current6_unchanged':True,'K_sha256':qsha,'J_sha256':jsha,'Home_Live_Current_Queue_HostMemory_writes':0,'no_rights_upgrade_or_commercial_grant':True,'old_profile_snapshot_Live_context_stale_after_Source_change':True};receipt.write_text(json.dumps(v,indent=2)+'\n');print(json.dumps(v))
+@@ -89,5 +89,5 @@
+   for p in published:
+    try:observed.append({'path':p,'state':state(Path(p))})
+    except BaseException as probe:observed.append({'path':p,'probe_error':type(probe).__name__})
+-  v={'ok':False,'status':'partial_Source_failure'if published else'preflight_failure_zero_Source_writes','error_type':type(e).__name__,'error':str(e),'published':published,'observed':observed,'rollback_or_backup':False,'Home_Live_Current_Queue_HostMemory_writes':0};f=O/'SOURCE4-PARTIAL-FAILURE.json';assert not f.exists();f.write_text(json.dumps(v,indent=2)+'\n');print(json.dumps(v),file=sys.stderr);raise
++  v={'ok':False,'status':'partial_Source_failure'if published else'preflight_failure_zero_Source_writes','error_type':type(e).__name__,'error':str(e),'published':published,'observed':observed,'rollback_or_backup':False,'Home_Live_Current_Queue_HostMemory_writes':0};f=O/'SOURCE4-PARTIAL-FAILURE-v2.json';assert not f.exists();f.write_text(json.dumps(v,indent=2)+'\n');print(json.dumps(v),file=sys.stderr);raise
+ if __name__=='__main__':main()

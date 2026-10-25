@@ -1,0 +1,315 @@
+{
+  "schema": "paishu/cio-code-safety-review/v1",
+  "reviewed_at": "2026-10-06T16:38:45.564789+00:00",
+  "agent": "paishu-cio-agent",
+  "mode": "REVIEW",
+  "status": "partial",
+  "acceptance": "Primary-owned reproduction and repair required for P1; Root final acceptance pending",
+  "reviewed_input_artifacts": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/APPLY-MAP.json",
+      "sha256": "a8cfef5ca5981410d98a35cced6a97a176024d355504e717ab006e6148b12eaf",
+      "bytes": 4719
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/CANDIDATE.patch",
+      "sha256": "0299caeeaaddd41a97fd2e9ff81b005038f48b7b587054281b44ae719294794e",
+      "bytes": 74864
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/TEST-RECEIPT.json",
+      "sha256": "b211304ecaf3aade714a8f37207721c00f034dc5ce12105d12dc95fd8eca5359",
+      "bytes": 13088
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py",
+      "sha256": "7707161c62344cb10006e611c70b142ab832995a13bcd32e5e962767926b8cf5",
+      "bytes": 22142
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+      "sha256": "1b8cb4d32256683a688c108dce90ab5a949b57ae35594013ae4503483e73e1e0",
+      "bytes": 49042
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py",
+      "sha256": "6ff6f7aa112381ddeebdde8d4eb5df4d8241b8780624b373d9d5c0a5f4a7b407",
+      "bytes": 5385
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py",
+      "sha256": "78281929928d921df0e4487133e29d65502e889433277d25ee0b8753e18a4b00",
+      "bytes": 13146
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py",
+      "sha256": "7c8ef81368459ba20f49a25d0b3289c1d535680821d6d0b8d69eec5bd4b25a6d",
+      "bytes": 12435
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "sha256": "682fe4d5bffdfe5f7362302abf6a589a0376f7fde5e24c318e599e8a60369651",
+      "bytes": 5393
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/tests/test_postbuild_resume_expiry_success.py",
+      "sha256": "8c98ef2861df1844558f866132abc7d2f0c124af7a18574ef4bc3988f20eb978",
+      "bytes": 31943
+    }
+  ],
+  "candidate_hashes_match_apply_map": true,
+  "findings": [
+    {
+      "id": "CIO-CODE-001",
+      "priority": "P1",
+      "kind": "queue-CAS-start-to-finish-binding-gap",
+      "confidence": "high-static-call-path",
+      "executed_reproduction": false,
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 628,
+          "line_end": 630
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 668,
+          "line_end": 669
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 554,
+          "line_end": 588
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 163,
+          "line_end": 168
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 48,
+          "line_end": 81
+        }
+      ],
+      "finding": "execute samples the Queue hash after the child command instead of retaining the exact post-start bytes. That later hash is supplied to _finish/publish as prestate. The revision and active token checks do not reject a same-revision byte mutation compatible with the protected original prefix.",
+      "reproduction_scenario": [
+        "Use only a synthetic pinned Queue and a successful child command fixture.",
+        "After start returns and before child completion, append a harmless valid event after the original event prefix; keep revision, original tasks, failure summary, active token and all external pins unchanged.",
+        "execute reads the altered Queue hash at line668; _finish retains the same revision/token; base truncates extra events for the historical canonical check, and ctl.validate only preserves the original event prefix.",
+        "publish compares current bytes against that freshly sampled altered hash and can accept rather than reject the intervening byte drift."
+      ],
+      "impact": "An unbound concurrent Queue mutation can be absorbed into the finish transaction, contrary to the exact Queue drift rejection boundary. It does not by itself grant Source, memory, Current or provider authority.",
+      "suggested_primary_repair": "Bind the exact persisted post-start Queue SHA under the start transaction and pass that original binding into _finish; do not replace it with a newly sampled post-command Queue hash. Assert unchanged Queue bytes or reject while preserving the lease/evidence.",
+      "verification_needed": "Primary-owned synthetic same-revision event-only mutation test, plus existing revision/token/metadata rejection checks. No production reproduction."
+    },
+    {
+      "id": "CIO-CODE-002",
+      "priority": "P2",
+      "kind": "active-context-historical-repair-scope-gap",
+      "confidence": "static-contract-gap",
+      "executed_reproduction": false,
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 452,
+          "line_end": 484
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 236,
+          "line_end": 250
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py",
+          "line_start": 55,
+          "line_end": 97
+        }
+      ],
+      "finding": "source_upgrade_rebind does not explicitly reject caller_dependency_repair or release_source_applicability_repair in the new active Root context. The controller has no exact allowlist of context keys. An inherited release repair can continue to execute historical document pins through validate.",
+      "impact": "The promised parent-only historical repair-field boundary is not enforced at the Source-upgrade entrance. No privilege bypass without a separately accepted Root context was demonstrated.",
+      "reproduction_scenario": [
+        "Prepare the synthetic new-source context while retaining one old repair binding, sign the synthetic Root context and proof through the existing fixture.",
+        "Call source-upgrade-rebind; check whether the entrance rejects the active old repair field before persistence. No such explicit rejection is present in the reviewed code."
+      ],
+      "suggested_primary_repair": "Explicitly disallow historical repair bindings in a new source-upgrade active context; retain them in the previous-context reference and sealed parent. Add an entrance negative test."
+    }
+  ],
+  "boundary_assessments": [
+    {
+      "boundary": "expired inspect without active Root installation",
+      "assessment": "supported-by-static-path",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py",
+          "line_start": 24,
+          "line_end": 28
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_cli.py",
+          "line_start": 58,
+          "line_end": 81
+        }
+      ],
+      "detail": "Readonly branch returns NativeBridge without assigning V8_ROOT_PROFILE_CONTEXT or calling install. SDK import bootstrap still runs its ordinary no-context behavior; this review does not claim zero import-time initialization."
+    },
+    {
+      "boundary": "readonly or expired contexts cannot invoke reviewed mutators",
+      "assessment": "supported-by-static-path",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py",
+          "line_start": 99,
+          "line_end": 121
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 123,
+          "line_end": 125
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py",
+          "line_start": 108,
+          "line_end": 115
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py",
+          "line_start": 193,
+          "line_end": 240
+        }
+      ],
+      "detail": "Mutators and effective execution projection require_execution/_execution_authority; readonly skips only expiry and continues source/live/Current/hash checks."
+    },
+    {
+      "boundary": "success-rebind exact fresh authority with immutable historical attempts",
+      "assessment": "supported-by-static-path",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 486,
+          "line_end": 538
+        }
+      ],
+      "detail": "Current independent Root auth checked first; locked Queue SHA/revision and exact proof checked; context delta limited to authorization pair and successful rebind binding; historical readonly validator checks old epoch; candidate edits only authority hashes and adds event."
+    },
+    {
+      "boundary": "single Source upgrade parent and all six new checks",
+      "assessment": "supported-by-static-path-with-CIO-CODE-002",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 362,
+          "line_end": 450
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 452,
+          "line_end": 484
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py",
+          "line_start": 268,
+          "line_end": 303
+        }
+      ],
+      "detail": "Single-parent entrance guard and exact parent hash; all six active task results cleared before effective projection; zero initial attempts; sealed complete old epoch and failed history retained."
+    },
+    {
+      "boundary": "Source/Live/Current/memory metadata drift",
+      "assessment": "supported-static-guards-not-production-validation",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py",
+          "line_start": 99,
+          "line_end": 117
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py",
+          "line_start": 162,
+          "line_end": 168
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 421,
+          "line_end": 427
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 559,
+          "line_end": 585
+        }
+      ],
+      "detail": "Pins and profile source projection rechecked. Memory drift blocks rebind and success renewal; during attempted command completion metadata drift records FAILED rather than hiding drift. Queue drift exception is CIO-CODE-001."
+    },
+    {
+      "boundary": "expired migration proof historical only and same-source repeated success renewal",
+      "assessment": "supported-by-static-path",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 444,
+          "line_end": 449
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 478,
+          "line_end": 478
+        },
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 486,
+          "line_end": 538
+        }
+      ],
+      "detail": "Initial migration requires nonexpired approval; subsequent validation retains historical issued/expiry without retroactive rewrite, while current Root auth still requires freshness. Once parent exists, second source-upgrade-rebind rejects. Repeated success-rebind uses fresh distinct auth under unchanged execution/profile context."
+    }
+  ],
+  "residual_risks": [
+    {
+      "id": "CIO-RESIDUAL-001",
+      "locations": [
+        {
+          "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/cto/candidate/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py",
+          "line_start": 27,
+          "line_end": 39
+        }
+      ],
+      "detail": "actual_build_command_sha256 is checked only for SHA syntax; command receipt bytes, argv, exit and producer binding are not read/reverified by this module. Independent Root accepted new-current evidence is the authority for real build provenance. This is not proof supplied by a Queue field, but the code alone cannot establish actual command execution. Primary must independently validate Source/Current producer evidence before production acceptance."
+    },
+    {
+      "id": "CIO-RESIDUAL-002",
+      "detail": "TEST-RECEIPT claims39 passing tests with synthetic profile/metadata/source transports. The new test replaces validate_v8_profile_live_binding and CurrentProfileV8 on subprocess paths, and uses a synthetic six-file writer. Those are bounded engine/CLI assertions, not real Current packaging, real Root/provider/HostDB or production validation. Review did not run tests or read stdout/stderr artifacts."
+    },
+    {
+      "id": "CIO-RESIDUAL-003",
+      "detail": "Same-source success-rebind permits changing only authority fields, so the existing root-profile envelope must still be valid for regular publish validation. Expired profile envelopes are inspectable but cannot be renewed merely by a fresh postbuild auth; review does not claim broader envelope renewal capability."
+    },
+    {
+      "id": "CIO-RESIDUAL-004",
+      "detail": "Only listed6Source candidate modules and1test were read. Imported other SDK parts, selectors, build tools and actual producer receipts are outside this read scope; their behavior was not independently reviewed."
+    }
+  ],
+  "runtime_code_executions": 0,
+  "tests_run_by_reviewer": 0,
+  "production_reads": 0,
+  "production_queue_reads": 0,
+  "source_writes": 0,
+  "candidate_code_writes": 0,
+  "queue_writes": 0,
+  "live_writes": 0,
+  "current_writes": 0,
+  "host_db_reads": 0,
+  "memory_reads_this_review": 0,
+  "memory_writes": 0,
+  "artifact_writes": 1,
+  "skill_invocations": [
+    {
+      "name": "security-review-pro",
+      "path": "/Users/hinchamtsang/.codex/skills/34-security-review-pro/SKILL.md",
+      "mode": "read-only review rules"
+    }
+  ],
+  "mutation_authority": false,
+  "no_production_green_claim": true,
+  "parent_primary": "/root/deletion_causality_review"
+}

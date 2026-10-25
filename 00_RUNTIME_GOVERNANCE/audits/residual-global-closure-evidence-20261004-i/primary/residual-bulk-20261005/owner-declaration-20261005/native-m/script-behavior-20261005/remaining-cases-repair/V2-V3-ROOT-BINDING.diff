@@ -1,0 +1,17 @@
+--- 
++++ 
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import os,sys,json,hashlib,subprocess,shutil,stat,time
+ D=Path(__file__).resolve().parent
+-PLAN=D/'PLAN-v2.json'
++PLAN=D/'PLAN-v3.json'
+ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ def inventory(root):
+  return [{'path':str(p.relative_to(root)),'mode':stat.S_IMODE(p.lstat().st_mode),'type':'dir' if p.is_dir() else 'file','sha256':None if p.is_dir() else sha(p)} for p in sorted(root.rglob('*'))]
+ def main():
+- plan=json.loads(PLAN.read_text());assert sha(PLAN)=='0a1db82055c0b1596537f66f2493992a89093d4d4efe8a37ae9f17a3e22a6e54'
++ plan=json.loads(PLAN.read_text());assert sha(PLAN)=='412a78ecd97df36339dc7200170b95ae52d10d7782d49a0f1f2f616b751f7b4b'
+  T=Path(plan['fixture_root']);assert T.parent==Path('/private/tmp') and not os.path.lexists(T)
+  assert not (D/'ACTUAL-BEHAVIOR-RECEIPT.json').exists()
+  for r in plan['source_readset']:assert sha(Path(r['path']))==r['sha256']

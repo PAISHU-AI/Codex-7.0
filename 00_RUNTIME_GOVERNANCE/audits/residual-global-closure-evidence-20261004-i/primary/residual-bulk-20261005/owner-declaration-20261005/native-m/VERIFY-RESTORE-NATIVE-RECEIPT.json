@@ -1,0 +1,65 @@
+{
+  "task_id": "VERIFY-RESTORE",
+  "queue_pre_sha256": "7104ff490be50a4f16473c27ce7b23cfb42607e1925b61c9c31dab4d12a9c59b",
+  "queue_post_sha256": "84adf5d8e5d089f8d1c8817146781513eb1928b4f09607cbee9f2136ea177fc1",
+  "revision": 180,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "verify-restored-runtime",
+      "exit_code": 0,
+      "stdout_bytes": 739,
+      "stderr_bytes": 113,
+      "stdout_sha256": "340d36be106d27a3fe8de4fa21b341b7d4298ac13600bdb3e756243ac419fbe9",
+      "stderr_sha256": "2c077bdba128ca0fb47263d37406350dc3338d6181c13e75167d8d96ba953550",
+      "argv": [
+        "bash",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "verify-restored-runtime",
+      "id": "VERIFY-RESTORE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 600,
+      "title": "Verify the restore dry-run against the remediated Current state"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-RESTORE",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

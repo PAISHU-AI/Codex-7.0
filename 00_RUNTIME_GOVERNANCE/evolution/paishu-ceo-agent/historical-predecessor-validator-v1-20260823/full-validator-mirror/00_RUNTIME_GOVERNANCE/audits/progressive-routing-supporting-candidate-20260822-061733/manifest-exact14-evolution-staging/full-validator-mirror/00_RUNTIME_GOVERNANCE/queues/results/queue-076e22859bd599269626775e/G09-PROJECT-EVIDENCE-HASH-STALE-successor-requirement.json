@@ -1,0 +1,49 @@
+{
+  "schema_version": "paishu-ceo-agent/successor-requirement-v1",
+  "source_queue_id": "queue-076e22859bd599269626775e",
+  "source_queue_revision": 152,
+  "source_post_audit_id": "audit-20260720-214455",
+  "finding_id": "G09-PROJECT-EVIDENCE-HASH-STALE",
+  "disposition": "fresh_successor_required",
+  "action_class": "A3",
+  "issued_at": "2026-07-20T14:17:47Z",
+  "reason": "The final approved Portable manifest edit changed the active source hash after the prior evidence capture. The current Queue has already crossed its remediation binding boundary, so the repair must not reuse the G03 binding or mutate the ledger during VERIFY.",
+  "targets": [
+    {
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/evidence/index.jsonl",
+      "pre_sha256": "4f0b75747ded014dc457b0b3fbb6aafebae7e5f097d24959b8e033fc4c442b34",
+      "operation": "append_one_evidence_record",
+      "record_id": "ev.2026-07-20.076"
+    },
+    {
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/invalidations.jsonl",
+      "pre_sha256": "28089c7cc6ae3436ba0b61711e4e06b842e716062946488607faa9fdfab3132c",
+      "operation": "append_one_invalidation_record",
+      "record_id": "inv.2026-07-20.065"
+    }
+  ],
+  "source_binding": {
+    "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/MANIFEST.md",
+    "sha256": "1c0fdcc1507e1ce3ea34cd4d6452497d804c0331208c9f822a5e893d28f3a889",
+    "retired_evidence_id": "ev.2026-07-20.045",
+    "replacement_evidence_id": "ev.2026-07-20.076"
+  },
+  "mutation_contract": {
+    "append_only": true,
+    "rewrite_existing_records": false,
+    "live_mutation": false,
+    "memory_runtime_mutation": false,
+    "current_mutation": false
+  },
+  "required_verification": [
+    "Both target pre-hashes still match before the first append.",
+    "The replacement evidence record binds the repaired manifest SHA-256.",
+    "The invalidation record retires ev.2026-07-20.045 and points to ev.2026-07-20.076.",
+    "scripts/audit_project_memory_evidence.py returns ok=true, error_count=0, warning_count=0.",
+    "portable-runtime/MANIFEST.md remains byte-identical to its repaired hash."
+  ],
+  "remediation_authority": false,
+  "platform_permission_granted": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

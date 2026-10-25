@@ -1,0 +1,46 @@
+{
+  "commands": [
+    {
+      "case": "positive",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nroot=Path(sys.argv[1]);sys.path.insert(0,str(root/'scripts'))\nfrom skill_material_ownership_supplement import verify_natural_current\nif sys.argv[2]=='positive':\n result=verify_natural_current(root)\n assert result['self_contained'] is True\n assert result['whole_package_rights_closed'] is False\n assert result['redistribution_grant_created'] is False\n print(json.dumps({'case':'positive','result':result}))\nelse:\n try: verify_natural_current(root)\n except ValueError as error:\n  assert str(error)=='rights_supplement_material_drift'\n  print(json.dumps({'case':'negative','error_code':str(error),'rejected':True}))\n else: raise AssertionError('tampered reference accepted')\n",
+        "/private/tmp/paishu-r-packaged-supplement-20261006-83c764",
+        "positive"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3ed74c09a7c12008bd09a11281e78b5dad2816b2ccff34eb757cbf51f11b4d5b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "negative",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nroot=Path(sys.argv[1]);sys.path.insert(0,str(root/'scripts'))\nfrom skill_material_ownership_supplement import verify_natural_current\nif sys.argv[2]=='positive':\n result=verify_natural_current(root)\n assert result['self_contained'] is True\n assert result['whole_package_rights_closed'] is False\n assert result['redistribution_grant_created'] is False\n print(json.dumps({'case':'positive','result':result}))\nelse:\n try: verify_natural_current(root)\n except ValueError as error:\n  assert str(error)=='rights_supplement_material_drift'\n  print(json.dumps({'case':'negative','error_code':str(error),'rejected':True}))\n else: raise AssertionError('tampered reference accepted')\n",
+        "/private/tmp/paishu-r-packaged-supplement-20261006-83c764",
+        "negative"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "00c61f17fe422a486e18ff9db7e980d896f31201bb41742d1bd412c48612bb34",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "zip_sha256": "01ecf17309e1c2a77c27da03628b82ff4482a42a3d7fa62dc2abf7cebab3d97a",
+  "plan_sha256": "0b9614d23cc18a5fc9f3f53d15933cc62cdadf62dcfd1f11509b4fa8ed27bdd5",
+  "caller_sha256": "add09bc07a344acf02a120653a41a78f10a65d6fbc8a66c5a7ecfc921415e5f7",
+  "fixture_path": "/private/tmp/paishu-r-packaged-supplement-20261006-83c764",
+  "fixture_absent_after": true,
+  "member_crc_implicit": true,
+  "full_testzip_run": false,
+  "Source_Live_Current_Queue_HostMemory_DB_writes": 0,
+  "canonical_source_review_sha256": "7481c154510ccf60a8fda75d7080ad67784a6a13db05398de6643e95e9f9fc09",
+  "actual_packaged_source_review_sha256": "dc48244043a5458be30d82fbe0d033d0984f690ebe4cfb3b0e8922f58809abf6"
+}

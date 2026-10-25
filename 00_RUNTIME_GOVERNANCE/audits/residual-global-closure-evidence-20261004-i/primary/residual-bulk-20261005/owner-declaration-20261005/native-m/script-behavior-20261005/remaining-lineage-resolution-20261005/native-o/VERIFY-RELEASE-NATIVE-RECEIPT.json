@@ -1,0 +1,78 @@
+{
+  "task_id": "VERIFY-RELEASE",
+  "queue_pre_sha256": "a17e09cd66bc0a5559a6bb5367cb1ccf1e0f54b7eab8c469688765118452e2a8",
+  "queue_post_sha256": "3d2ec30f578cc11f17a4cd360506c06bff07f5a164b009524267be2a63f869ba",
+  "revision": 186,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "final-release-check",
+      "exit_code": 1,
+      "stdout_bytes": 137,
+      "stderr_bytes": 1888,
+      "stdout_sha256": "c19515065e87ec6a3a1dc64dbaa1da11a6cb79fe94acd13d4c0539518b00573d",
+      "stderr_sha256": "5e54a5fedd4736b2fa35025ef8392022196e4987475de0f47a30aa7ac3a3d0df",
+      "error_class": "validator",
+      "error_code": "VALIDATOR_EXIT_1"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-RUNTIME-PARITY",
+        "VERIFY-REGISTRY-DISCOVERY",
+        "VERIFY-RESTORE",
+        "VERIFY-PACKAGE-FRESHNESS",
+        "VERIFY-CHECKSUM"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "final-release-check",
+      "id": "VERIFY-RELEASE",
+      "kind": "command",
+      "max_attempts": 1,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 600,
+      "title": "Run the complete active-runtime and Current-contract release gate after remediation"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-RELEASE",
+      "outcome": "FAILED",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "FAILED"
+  }
+}

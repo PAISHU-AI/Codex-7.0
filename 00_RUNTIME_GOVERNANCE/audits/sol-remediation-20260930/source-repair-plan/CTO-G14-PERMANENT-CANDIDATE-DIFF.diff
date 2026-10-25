@@ -1,0 +1,421 @@
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py
+@@ -910,3 +910,35 @@
+         portable.get(key) != live.get(key)
+         for key in set(portable) | set(live)
+     )
++
++
++def finalize_exact14_owned_lease(path, ready, claimed, claimed_sha, stdout, plan_path, plan_sha, authorization_path, authorization_sha, operation):
++    """Finish one unchanged validated claim after its approved fourteen writes."""
++    with locked(path):
++        current, current_sha = read_private_json_with_sha(path)
++        if current_sha != claimed_sha or current != claimed:
++            raise QueueError("exact14 claimed Queue bytes changed during execution")
++        record = current["tasks"].get(DELEGATED_EXACT14_TASK_ID)
++        lease = (record or {}).get("lease")
++        if (not isinstance(record, dict) or record.get("status") != "RUNNING"
++            or record.get("definition", {}).get("handler") != DELEGATED_EXACT14_HANDLER
++            or record.get("result") is not None or record.get("command_evidence") is not None
++            or not isinstance(lease, dict) or lease.get("worker") != "queue-engine"
++            or record.get("attempts") != ready["tasks"][DELEGATED_EXACT14_TASK_ID].get("attempts", 0) + 1
++            or lease != claimed["tasks"][DELEGATED_EXACT14_TASK_ID].get("lease")
++            or parse_time(lease.get("expires_at"), "exact14 finalize lease expiry") <= dt.datetime.now(dt.timezone.utc)):
++            raise QueueError("exact14 finalization requires the unchanged unexpired owned RUNNING lease")
++        validate_exact14_finalization_proof(current, path, stdout, plan_path, plan_sha, authorization_path, authorization_sha, ready)
++        candidate = copy.deepcopy(current)
++        previous_stage = candidate["current_stage"]
++        operation(candidate)
++        refresh(candidate)
++        stamp = now()
++        stage_revisions = record_stage_progression(candidate, previous_stage, stamp)
++        candidate["revision"] += max(1, stage_revisions)
++        candidate["updated_at"] = stamp
++        # The ordinary whole-Queue validator now checks the proof-bound settled
++        # poststate. No global target-state or historical-approval override.
++        validate_queue_data(candidate, path=path)
++        atomic_write(path, candidate)
++        return candidate, None
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py
+@@ -686,6 +686,14 @@
+     )
+ 
+ 
++def _exact14_finalization_target_identity(path, project):
++    """Confine each regular target before any target byte read."""
++    if (not path.is_absolute() or project not in path.parents
++        or any(parent.is_symlink() for parent in [path, *path.parents])
++        or not path.is_file() or path.resolve(strict=True) != path):
++        raise QueueError("exact14 finalization target identity drifted")
++
++
+ def validate_exact14_manifest_receipt(
+     queue: dict[str, Any], stdout: bytes,
+ ) -> dict[str, Any]:
+@@ -724,7 +732,8 @@
+         path = Path(row["path"])
+         if (
+             set(row) != {"path", "pre_sha256", "post_sha256", "mode"}
+-            or path.is_symlink() or not path.is_file()
++            or not path.is_absolute() or any(parent.is_symlink() for parent in [path, *path.parents])
++            or not path.is_file() or path.resolve(strict=True) != path
+             or sha256_file(path) != row["post_sha256"]
+             or stat.S_IMODE(path.stat().st_mode) != row["mode"]
+         ):
+@@ -734,7 +743,7 @@
+     return receipt
+ 
+ 
+-def recover_post_exact14_finalization(
++def _recover_post_exact14_finalization_locked(
+     path: Path, authorization_path: Path, expected_revision: int,
+     expected_queue_sha256: str,
+ ) -> dict[str, Any]:
+@@ -799,7 +808,6 @@
+     if (
+         plan_sha != authorization.get("exact14_plan_sha256")
+         or exact_authorization_sha != authorization.get("exact14_authorization_sha256")
+-        or plan.get("plan_digest") != "e554ea6c5edcc9a6d0598517829fadf765e23f4095f7d860c2a05c588a2fe1e5"
+         or (plan.get("queue_binding") or {}).get("target_set_digest")
+         != authorization.get("target_set_digest")
+         or exact_authorization.get("plan_sha256") != plan_sha
+@@ -811,7 +819,10 @@
+         raise QueueError("post-exact14 recovery requires fourteen poststates")
+     expected_rows = []
+     for target in plan.get("targets", []):
++        if plan.get("project_root") != queue["project_root"] or target.get("relative_path") not in MANIFEST_EXACT14_RELATIVE_TARGETS:
++            raise QueueError("post-exact14 recovery target scope drift")
+         target_path = Path(plan["project_root"]) / target["relative_path"]
++        _exact14_finalization_target_identity(target_path, Path(queue["project_root"]))
+         expected_rows.append({
+             "path": str(target_path), "pre_sha256": target["pre_sha256"],
+             "post_sha256": sha256_file(target_path), "mode": target["pre_mode"],
+@@ -830,7 +841,7 @@
+     stdout = (json.dumps(receipt, sort_keys=True) + "\n").encode("utf-8")
+     if sha256_bytes(stdout) != authorization.get("stdout_sha256"):
+         raise QueueError("post-exact14 recovery stdout hash drift")
+-    validate_exact14_manifest_receipt(queue, stdout)
++    validate_exact14_finalization_proof(queue, path, stdout, plan_path, plan_sha, exact_authorization_path, exact_authorization_sha)
+     candidate = json.loads(json.dumps(queue))
+     recovered = candidate["tasks"][DELEGATED_EXACT14_TASK_ID]
+     recovered["status"] = "SUCCEEDED"
+@@ -862,3 +873,83 @@
+     validate_queue_data(candidate, path=path)
+     atomic_write(path, candidate)
+     return candidate
++
++
++def validate_exact14_finalization_proof(queue, path, stdout, plan_path, plan_sha, authorization_path, authorization_sha, ready=None):
++    """Validate an approved prestate transaction against its exact applied poststate."""
++    plan, observed_plan_sha = read_private_json_with_sha(plan_path)
++    authorization, observed_auth_sha = read_private_json_with_sha(authorization_path)
++    if observed_plan_sha != plan_sha or observed_auth_sha != authorization_sha:
++        raise QueueError("exact14 finalization authority bytes drifted")
++    fields = {"schema_version", "project_root", "generator_path", "generator_sha256", "targets", "legacy_path", "legacy_precondition", "queue_binding", "mutation_authority", "plan_id", "plan_digest"}
++    if not isinstance(plan, dict) or set(plan) != fields or plan["schema_version"] != "paishu-ceo-agent/exact14-manifest-plan-v1":
++        raise QueueError("exact14 finalization plan structure drifted")
++    # The transaction uses compact JSON with ensure_ascii=False and no newline.
++    def packed(value):
++        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
++    core = {k: v for k, v in plan.items() if k not in {"plan_id", "plan_digest"}}
++    if (plan["plan_id"] != "manifest14-" + sha256_bytes(packed(core))[:16]
++        or plan["plan_digest"] != sha256_bytes(packed({**core, "plan_id": plan["plan_id"]}))
++        or plan["project_root"] != queue["project_root"] or plan["mutation_authority"] is not False
++        or plan["legacy_precondition"] != "absent"
++        or plan["legacy_path"] != str(Path(queue["project_root"]) / "00_RUNTIME_GOVERNANCE/skills/installed-by-route")):
++        raise QueueError("exact14 finalization plan digest or scope drifted")
++    generator = Path(plan["generator_path"])
++    project = Path(queue["project_root"])
++    if (not generator.is_absolute() or generator.is_symlink() or not generator.is_file()
++        or generator.resolve(strict=True) != generator or project not in generator.parents
++        or sha256_file(generator) != plan["generator_sha256"]):
++        raise QueueError("exact14 finalization generator identity drifted")
++    targets = plan["targets"]
++    if (not isinstance(targets, list) or len(targets) != 14
++        or any(not isinstance(row, dict) or set(row) != {"relative_path", "pre_sha256", "pre_mode"} for row in targets)
++        or {row["relative_path"] for row in targets} != set(MANIFEST_EXACT14_RELATIVE_TARGETS)):
++        raise QueueError("exact14 finalization approved target set drifted")
++    expected_authorization = {"schema_version": "paishu-ceo-agent/exact14-manifest-authorization-v1", "approved": True,
++        "plan_id": plan["plan_id"], "plan_sha256": plan_sha, "queue_binding": plan["queue_binding"],
++        "target_realpaths": [str(project / row["relative_path"]) for row in targets]}
++    if authorization != expected_authorization:
++        raise QueueError("exact14 finalization exact authorization drifted")
++    binding = plan["queue_binding"]
++    expected_fields = {"queue_id", "queue_path", "binding_revision", "queue_sha256", "catalog_sha256", "engine_sha256", "audit_id", "artifact_set_sha256", "task_id", "target_set_digest"}
++    if not isinstance(binding, dict) or set(binding) != expected_fields:
++        raise QueueError("exact14 finalization full Queue binding fields drifted")
++    expected = {"queue_id": queue["queue_id"], "queue_path": str(path), "catalog_sha256": queue["catalog_sha256"],
++        "engine_sha256": engine_sha256(), "audit_id": queue["audit_lineage"]["audit_id"],
++        "artifact_set_sha256": queue["audit_lineage"]["artifact_set_sha256"], "task_id": DELEGATED_EXACT14_TASK_ID,
++        "target_set_digest": sha256_bytes(canonical_json(targets))}
++    if any(binding[k] != v for k, v in expected.items()):
++        raise QueueError("exact14 finalization approved Queue binding drifted")
++    if ready is not None:
++        if (binding["binding_revision"] != ready["revision"] or binding["queue_sha256"] != sha256_bytes(canonical_json(ready))
++            or queue["revision"] != ready["revision"] + 1):
++            raise QueueError("exact14 finalization preclaim proof drifted")
++    elif (binding["binding_revision"] != queue["revision"] - 1 or not SHA256.fullmatch(str(binding["queue_sha256"]))):
++        raise QueueError("exact14 recovery approved claim revision drifted")
++    for target in targets:
++        _exact14_finalization_target_identity(project / target["relative_path"], project)
++    receipt = validate_exact14_manifest_receipt(queue, stdout)
++    if (receipt["plan_id"] != plan["plan_id"] or receipt["plan_digest"] != plan["plan_digest"]
++        or receipt["authorization_sha256"] != authorization_sha or receipt["queue_binding"] != binding
++        or len(receipt["targets"]) != 14):
++        raise QueueError("exact14 finalization receipt authority drifted")
++    approved = {str(project / row["relative_path"]): row for row in targets}
++    if len({row["path"] for row in receipt["targets"]}) != 14:
++        raise QueueError("exact14 finalization duplicate receipt target")
++    for row in receipt["targets"]:
++        target = Path(row["path"])
++        if (any(parent.is_symlink() for parent in [target, *target.parents])
++            or target.resolve(strict=True) != target or project not in target.parents
++            or not SHA256.fullmatch(str(approved[row["path"]]["pre_sha256"]))
++            or row["pre_sha256"] != approved[row["path"]]["pre_sha256"]
++            or row["mode"] != approved[row["path"]]["pre_mode"]):
++            raise QueueError("exact14 finalization target identity or approved prestate drifted")
++    return receipt
++
++
++def recover_post_exact14_finalization(path, authorization_path, expected_revision, expected_queue_sha256):
++    """Serialize proof-bound recovery; the existing expired-lease contract remains."""
++    if not path.is_absolute() or path.is_symlink() or path.resolve(strict=True) != path:
++        raise QueueError("post-exact14 recovery Queue path must be canonical before locking")
++    with locked(path):
++        return _recover_post_exact14_finalization_locked(path, authorization_path, expected_revision, expected_queue_sha256)
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_12.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_12.py
+@@ -11,7 +11,14 @@
+         return execute_capability_matrix_inspection(path, task_id, revision)
+     argv = handler_argv(queue, task_id, path)
+     preflight_handler_argv(queue, task_id, argv, path)
++    ready_proof = copy.deepcopy(queue)
++    exact14_authority = None
++    if record["definition"].get("handler") == DELEGATED_EXACT14_HANDLER:
++        plan_path, authorization_path = _exact14_manifest_paths(Path(queue["project_root"]), queue)
++        exact14_authority = (plan_path, sha256_file(plan_path), authorization_path, sha256_file(authorization_path))
+     claimed = claim_task(path, task_id, "queue-engine", record["definition"]["timeout_seconds"], revision)
++    claimed_proof = copy.deepcopy(claimed)
++    claimed_sha = sha256_bytes(canonical_json(claimed_proof))
+     timeout = claimed["tasks"][task_id]["definition"]["timeout_seconds"]
+     failure_override: tuple[str, str] | None = None
+     pending_interrupt: BaseException | None = None
+@@ -100,7 +107,12 @@
+             current["post_audit_lineage"] = _audit_lineage(Path(current["post_audit_directory"]).resolve())
+         append_event(current, "COMMAND_COMPLETED", task_id, f"handler={rec['definition']['handler']}; exit_code={return_code}; outcome={outcome}")
+     try:
+-        finished_state = mutate_owned_lease(path, task_id, lease_token, finish)[0]
++        if outcome == "SUCCEEDED" and task_id == DELEGATED_EXACT14_TASK_ID:
++            if exact14_receipt is None or exact14_authority is None:
++                raise QueueError("exact14 success lacks approved finalization proof")
++            finished_state = finalize_exact14_owned_lease(path, ready_proof, claimed_proof, claimed_sha, stdout, *exact14_authority, finish)[0]
++        else:
++            finished_state = mutate_owned_lease(path, task_id, lease_token, finish)[0]
+         if not has_execute_receipt(finished_state, task_id, outcome):
+             raise QueueError("command finalization did not persist a terminal receipt")
+     except BaseException as exc:
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -14,7 +14,7 @@
+ # Contract marker: enqueue-findings
+ # Contract marker: expected-revision
+ _PARTS_ROOT = _PartsPath(__file__).with_name("task_queue_parts")
+-_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2af0ae7c92ba1bbc806a441fe6f3e984a19cfa909be35dcffd3a6cd4e310fadd', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': 'ffc700b5c836fa4761308f14bf1c9f3b97a2bb663af57f1d54d99a5eb949cc98', 'part_09.py': '344de610404538d42a0e4c5cfa56221b7a53987d060be4285392b15a6c78978f', 'part_10.py': 'ea423b1f5295fb622ad7458caf11870f1867592c795fa15697b5bb63b7b3309b', 'part_11.py': 'f9ae553688d925fc3ea7f47e917a947bbb9eb0ad261a1af3e4ad32e297bbdb48', 'part_12.py': 'd63138da2d836d5430530170dd65a7967ac2b4a39be2adf20acc1582a669e709', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
++_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2af0ae7c92ba1bbc806a441fe6f3e984a19cfa909be35dcffd3a6cd4e310fadd', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': 'ffc700b5c836fa4761308f14bf1c9f3b97a2bb663af57f1d54d99a5eb949cc98', 'part_09.py': '11a4cc6a815d9f5e9998e153872e2adc08223570fa15ba05fabab92592512f9f', 'part_10.py': 'ea423b1f5295fb622ad7458caf11870f1867592c795fa15697b5bb63b7b3309b', 'part_11.py': 'd5493fdf2157e0d9d842fd5cca49eeead7ea1df0795992550f30d10def756e1c', 'part_12.py': '74e6d6d5facb4e37281b34452102f68368f403cfd4aae44c75f5d72bbb0d6879', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '1ddfce6a02dd73ac3d18b71d6fb4f7749f439c5e4399644b65ff1c227802f7b1', 'part_16.py': '4b4bc94f3b352e497679a59ff5e535f1289f2f3f91716a06c735d82a3c7bd2ac', 'part_17.py': '6a5e0333b6976a25f2c392d98bfb8629a0e0850f10b12cf2e4fb27d4b310eff9'}
+ for _part_name, _expected_sha256 in _PART_SHA256.items():
+     _part_path = _PARTS_ROOT / _part_name
+     if not _part_path.is_file() or _part_path.is_symlink():
+--- portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_engine_exact14.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_engine_exact14.py
+@@ -579,7 +579,7 @@
+         )
+         if fixture_root is None:
+             self.skipTest("post-exact14 recovery fixture is unavailable")
+-        source = fixture_root / relative
++        source = (fixture_root / relative).resolve()
+         plan_path = fixture_root / "00_RUNTIME_GOVERNANCE/queues/authorizations/queue-6b1f72a1c5752c433a764046-REMEDIATE-REFRESH-MANIFESTS-plan.json"
+         exact_auth_path = fixture_root / "00_RUNTIME_GOVERNANCE/queues/authorizations/queue-6b1f72a1c5752c433a764046-REMEDIATE-REFRESH-MANIFESTS-authorization.json"
+         if not source.is_file() or not plan_path.is_file() or not exact_auth_path.is_file():
+@@ -654,6 +654,181 @@
+         ]["result"]["delegated_fixed_task_prerequisite"]
+         self.assertTrue(delegated["finding_closed"])
+ 
++class PermanentExact14NativeFinalizationTests(unittest.TestCase):
++    """Real Queue APIs and real transaction subprocesses on owned fixture projects."""
++    def native_ready(self):
++        from test_queue_e2e import UnifiedQueueE2E, QUEUE, packet, dump
++        fixture = UnifiedQueueE2E()
++        fixture.setUp()
++        fixture.runner_patch.stop()  # Every subsequent command is a real local process.
++        self.addCleanup(fixture.doCleanups)
++        self.addCleanup(fixture.tearDown)
++        for path in fixture.project.rglob('*.mjs'):
++            path.write_text('// controlled prerequisite command\n')
++        original_approval = fixture.approval
++        def approval(queue, task, decision='approved'):
++            approval_path = original_approval(queue, task, decision)
++            value = json.loads(approval_path.read_text())
++            binding = QUEUE.remediation_binding(queue['tasks'][task]['definition'])
++            if binding and 'plan_authorization_bundle_path' in value:
++                bundle_path = Path(value['plan_authorization_bundle_path'])
++                bundle = json.loads(bundle_path.read_text())
++                bundle['plan']['targets'] = [{'realpath': target, 'pre_sha256': QUEUE.sha256_file(Path(target)),
++                                             'pre_mode': 0o644, 'target_parent_directory': None} for target in binding['target_realpaths']]
++                dump(bundle_path, bundle)
++                value['plan_authorization_bundle_sha256'] = QUEUE.sha256_file(bundle_path)
++            dump(approval_path, value)
++            return approval_path
++        fixture.approval = approval
++        finding = fixture.finding('G14-RESOURCE-DERIVED-METADATA', 'approval_required')
++        finding['target_realpaths'] = sorted(str(fixture.project / rel) for rel in QUEUE.MANIFEST_EXACT14_RELATIVE_TARGETS)
++        finding['current_pre_hashes'] = {path: QUEUE.sha256_file(Path(path)) for path in finding['target_realpaths']}
++        fixture.advance_until('AUDIT-VALIDATE-ARTIFACTS')
++        fixture.write_audit([finding])
++        fixture.complete('AUDIT-VALIDATE-ARTIFACTS')
++        queue = QUEUE.load_queue(fixture.queue_path)
++        QUEUE.enqueue_findings(fixture.queue_path, fixture.audit / 'FINDINGS.jsonl', queue['revision'])
++        while True:
++            queue = QUEUE.load_queue(fixture.queue_path)
++            if queue['tasks'][QUEUE.DELEGATED_EXACT14_TASK_ID]['status'] in {'READY', 'WAITING_APPROVAL'}:
++                break
++            available = [row for row in QUEUE.next_tasks(queue) if row['status'] in {'READY', 'WAITING_APPROVAL'}]
++            self.assertTrue(available)
++            task = available[0]['task_id']; record = queue['tasks'][task]
++            if isinstance(record['definition'].get('phase_slice_binding'), dict) and record['status'] == 'WAITING_APPROVAL':
++                QUEUE.approve_task(fixture.queue_path, task, fixture.approval(queue, task, 'approved'), queue['revision'])
++                continue
++            if isinstance(record['definition'].get('phase_slice_binding'), dict) and record['status'] == 'READY':
++                queue = QUEUE.claim_task(fixture.queue_path, task, 'native-fixture-owner', 60, queue['revision'])
++                record = queue['tasks'][task]
++                result = packet(task); result['runtime_mutation'] = False
++                result['delegated_fixed_task_prerequisite'] = {
++                    'schema_version': QUEUE.DELEGATED_FIXED_TASK_PREREQUISITE_SCHEMA,
++                    'fixed_task_id': QUEUE.DELEGATED_EXACT14_TASK_ID, 'fixed_handler': QUEUE.DELEGATED_EXACT14_HANDLER,
++                    'queue_id': queue['queue_id'], 'audit_id': queue['audit_lineage']['audit_id'],
++                    'artifact_set_sha256': queue['audit_lineage']['artifact_set_sha256'],
++                    'finding_snapshot_sha256': queue['finding_snapshot_sha256'], 'plan_digest': queue['plan_digest'],
++                    'target_bindings_digest': queue['target_bindings_digest'], 'phase_slice_bindings_digest': queue['phase_slice_bindings_digest'],
++                    'target_set_digest': QUEUE.sha256_bytes(QUEUE.canonical_json(record['definition']['phase_slice_binding']['target_realpaths'])),
++                    'runtime_mutation': False, 'mutation_authority': False,
++                    'preflight_evidence': ['controlled-native-exact14-source-prestates'], 'finding_closed': False,
++                    'settlement_receipt_sha256': None, 'poststate_digest': None}
++                path = fixture.root / 'native-delegation-input.json'; dump(path, result)
++                QUEUE.complete_task(fixture.queue_path, task, path, queue['revision'])
++            else:
++                fixture.complete(task)
++        self.assertEqual(queue['tasks'][QUEUE.DELEGATED_EXACT14_TASK_ID]['status'], 'READY')
++        fixture.prepare_exact14_manifest_authorization(queue)
++        return fixture, QUEUE, queue
++
++    def native_applied(self):
++        fixture, runtime, ready = self.native_ready()
++        plan_path, auth_path = runtime._exact14_manifest_paths(fixture.project, ready)
++        authority = (plan_path, runtime.sha256_file(plan_path), auth_path, runtime.sha256_file(auth_path))
++        runtime.preflight_handler_argv(ready, runtime.DELEGATED_EXACT14_TASK_ID,
++                                      runtime.handler_argv(ready, runtime.DELEGATED_EXACT14_TASK_ID, fixture.queue_path), fixture.queue_path)
++        claimed = runtime.claim_task(fixture.queue_path, runtime.DELEGATED_EXACT14_TASK_ID, 'queue-engine', 180, ready['revision'])
++        completed = runtime.subprocess.run(runtime.handler_argv(ready, runtime.DELEGATED_EXACT14_TASK_ID, fixture.queue_path),
++                                           cwd=fixture.project, capture_output=True, check=False)
++        self.assertEqual(completed.returncode, 0, completed.stderr.decode())
++        self.assertEqual(runtime.validate_exact14_manifest_receipt(claimed, completed.stdout)['target_count'], 14)
++        # This proves the original stale-prehash failure is genuinely present.
++        with self.assertRaises(runtime.QueueError):
++            runtime.load_queue(fixture.queue_path)
++        return fixture, runtime, ready, claimed, completed.stdout, authority
++
++    def test_real_native_execute_settles_exact14_without_prestate_bypass(self):
++        fixture, runtime, ready = self.native_ready()
++        old = copy.deepcopy(ready)
++        settled = runtime.execute_task(fixture.queue_path, runtime.DELEGATED_EXACT14_TASK_ID, ready['revision'])
++        self.assertEqual(settled['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['status'], 'SUCCEEDED')
++        self.assertIsNone(settled['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['lease'])
++        self.assertEqual(settled['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['attempts'], 1)
++        delegated = [rec['result']['delegated_fixed_task_prerequisite'] for rec in settled['tasks'].values()
++                     if isinstance((rec.get('result') or {}).get('delegated_fixed_task_prerequisite'), dict)]
++        self.assertEqual(len(delegated), 1); self.assertTrue(delegated[0]['finding_closed'])
++        self.assertEqual(runtime.load_queue(fixture.queue_path), settled)
++        self.assertEqual(settled['plan_digest'], old['plan_digest'])
++        self.assertTrue(all(rec.get('approval') == old['tasks'][task].get('approval') for task, rec in settled['tasks'].items()))
++        before = fixture.queue_path.read_bytes()
++        with self.assertRaises(runtime.QueueError):
++            runtime.execute_task(fixture.queue_path, runtime.DELEGATED_EXACT14_TASK_ID, settled['revision'])
++        self.assertEqual(fixture.queue_path.read_bytes(), before)
++
++    def test_applied_finalize_rejects_queue_receipt_authority_and_lease_drift_zero_write(self):
++        fixture, runtime, ready, claimed, stdout, authority = self.native_applied()
++        before = fixture.queue_path.read_bytes()
++        def finish_should_not_run(_):
++            self.fail('rejected proof must not enter completion')
++        def reject(current_claim=claimed, current_stdout=stdout, current_authority=authority):
++            raw = fixture.queue_path.read_bytes()
++            with self.assertRaises(runtime.QueueError):
++                runtime.finalize_exact14_owned_lease(fixture.queue_path, ready, current_claim,
++                    runtime.sha256_bytes(runtime.canonical_json(current_claim)), current_stdout, *current_authority, finish_should_not_run)
++            self.assertEqual(fixture.queue_path.read_bytes(), raw)
++        fixture.queue_path.write_bytes(before + b' '); reject(); fixture.queue_path.write_bytes(before)
++        receipt = json.loads(stdout); receipt['plan_digest'] = '0' * 64; reject(current_stdout=json.dumps(receipt).encode())
++        receipt = json.loads(stdout); receipt['targets'].append(receipt['targets'][0]); reject(current_stdout=json.dumps(receipt).encode())
++        plan_path = authority[0]; oldplan = plan_path.read_bytes(); plan_path.write_bytes(oldplan + b' ')
++        reject(); plan_path.write_bytes(oldplan)
++        authorization_path = authority[2]; oldauth = authorization_path.read_bytes()
++        authorization_path.write_bytes(oldauth + b' '); reject(); authorization_path.write_bytes(oldauth)
++        generator = fixture.project / 'scripts/generate_runtime_governance_manifests.py'
++        original_generator = generator.read_bytes(); generator.write_bytes(original_generator + b'\n# unauthorized drift')
++        reject(); generator.write_bytes(original_generator)
++        expired = copy.deepcopy(claimed); expired['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['lease']['expires_at'] = '2020-01-01T00:00:00+00:00'
++        runtime.atomic_write(fixture.queue_path, expired); reject(current_claim=expired); fixture.queue_path.write_bytes(before)
++        parent = fixture.project / '00_RUNTIME_GOVERNANCE/manifests'
++        moved = fixture.root / 'outside-manifest-fixture'; parent.rename(moved); parent.symlink_to(moved, target_is_directory=True)
++        reject(); parent.unlink(); moved.rename(parent)
++        target = Path(json.loads(stdout)['targets'][0]['path']); target.write_text('unapproved poststate')
++        reject()
++
++    def recovery_authorization(self, fixture, runtime, queue, stdout, authority):
++        plan = json.loads(authority[0].read_text()); lease = queue['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['lease']
++        result = {'schema_version': runtime.POST_EXACT14_RECOVERY_SCHEMA, 'operation': runtime.POST_EXACT14_RECOVERY_OPERATION,
++            'decision': 'approved', 'queue_id': queue['queue_id'], 'run_id': queue['run_id'], 'queue_path': str(fixture.queue_path),
++            'queue_revision': queue['revision'], 'queue_sha256': runtime.sha256_file(fixture.queue_path),
++            'task_id': runtime.DELEGATED_EXACT14_TASK_ID, 'lease_token_sha256': runtime.sha256_bytes(lease['token'].encode()),
++            'lease_expires_at': lease['expires_at'], 'engine_sha256': runtime.engine_sha256(),
++            'audit_id': queue['audit_lineage']['audit_id'], 'artifact_set_sha256': queue['audit_lineage']['artifact_set_sha256'],
++            'finding_snapshot_sha256': queue['finding_snapshot_sha256'], 'plan_digest': queue['plan_digest'],
++            'target_bindings_digest': queue['target_bindings_digest'], 'phase_slice_bindings_digest': queue['phase_slice_bindings_digest'],
++            'exact14_plan_path': str(authority[0]), 'exact14_plan_sha256': authority[1],
++            'exact14_authorization_path': str(authority[2]), 'exact14_authorization_sha256': authority[3],
++            'target_set_digest': plan['queue_binding']['target_set_digest'], 'poststates': json.loads(stdout)['targets'],
++            'stdout_sha256': runtime.sha256_bytes(stdout), 'no_generator_rerun': True, 'mutation_authority': False,
++            'target_mutation_authority': False, 'sensitive_data_included': False, 'raw_session_content_included': False}
++        path = fixture.root / 'native-root-recovery-authorization.json'; runtime.atomic_write(path, result)
++        return path
++
++    def test_real_applied_recovery_accepts_actual_approved_plan_and_rejects_live_lease(self):
++        fixture, runtime, ready, claimed, stdout, authority = self.native_applied()
++        self.assertNotEqual(json.loads(authority[0].read_text())['plan_digest'], 'e554ea6c5edcc9a6d0598517829fadf765e23f4095f7d860c2a05c588a2fe1e5')
++        authorization = self.recovery_authorization(fixture, runtime, claimed, stdout, authority)
++        before = fixture.queue_path.read_bytes()
++        authorized_bytes = authorization.read_bytes(); bad = json.loads(authorized_bytes); bad['engine_sha256'] = '0' * 64
++        runtime.atomic_write(authorization, bad)
++        with self.assertRaisesRegex(runtime.QueueError, 'Queue lineage drift'):
++            runtime.recover_post_exact14_finalization(fixture.queue_path, authorization, claimed['revision'], runtime.sha256_bytes(before))
++        self.assertEqual(fixture.queue_path.read_bytes(), before); authorization.write_bytes(authorized_bytes)
++        with self.assertRaisesRegex(runtime.QueueError, 'expired RUNNING lease'):
++            runtime.recover_post_exact14_finalization(fixture.queue_path, authorization, claimed['revision'], runtime.sha256_bytes(before))
++        self.assertEqual(fixture.queue_path.read_bytes(), before)
++        expired = copy.deepcopy(claimed); expired['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['lease']['expires_at'] = '2020-01-01T00:00:00+00:00'
++        runtime.atomic_write(fixture.queue_path, expired)
++        authorization = self.recovery_authorization(fixture, runtime, expired, stdout, authority)
++        frozen_queue = fixture.queue_path.read_bytes()
++        parent = fixture.project / '00_RUNTIME_GOVERNANCE/manifests'
++        moved = fixture.root / 'outside-recovery-manifest-fixture'; parent.rename(moved); parent.symlink_to(moved, target_is_directory=True)
++        with self.assertRaisesRegex(runtime.QueueError, 'target identity drifted'):
++            runtime.recover_post_exact14_finalization(fixture.queue_path, authorization, expired['revision'], runtime.sha256_bytes(frozen_queue))
++        self.assertEqual(fixture.queue_path.read_bytes(), frozen_queue); parent.unlink(); moved.rename(parent)
++        settled = runtime.recover_post_exact14_finalization(fixture.queue_path, authorization, expired['revision'], runtime.sha256_file(fixture.queue_path))
++        self.assertEqual(settled['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['status'], 'SUCCEEDED')
++        self.assertEqual(runtime.load_queue(fixture.queue_path), settled)
++        self.assertEqual(settled['tasks'][runtime.DELEGATED_EXACT14_TASK_ID]['command_evidence']['stdout_sha256'], runtime.sha256_bytes(stdout))
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

@@ -1,0 +1,188 @@
+--- a/scripts/task_queue_parts/part_07.py
++++ b/scripts/task_queue_parts/part_07.py
+@@ -162,7 +162,16 @@
+     source.pop("failure_summary", None)
+     source["target_mode"] = "AUDIT"
+     source["current_stage"] = "CLOSEOUT"
+-    source["state"] = "COMPLETE"
++    audit_closeout_status = source_tasks.get("AUDIT-CLOSEOUT", {}).get("status")
++    if audit_closeout_status not in {"SUCCEEDED", "MANUAL_CHECK"}:
++        raise QueueError("continued AUDIT source closeout is not terminally validated")
++    if audit_closeout_status == "MANUAL_CHECK" and any(
++        source_counts[status] for status in ("FAILED", "BLOCKED", "CANCELLED")
++    ):
++        raise QueueError("partial AUDIT continuation cannot conceal failed tasks")
++    if source_tasks.get("AUDIT-VALIDATE-ARTIFACTS", {}).get("status") != "SUCCEEDED":
++        raise QueueError("continued AUDIT source lacks strict artifact validation")
++    source["state"] = "COMPLETE" if audit_closeout_status == "SUCCEEDED" else "PARTIAL"
+     source["revision"] = source_revision
+     source["post_audit_directory"] = None
+     source["post_audit_lineage"] = None
+--- a/scripts/task_queue_parts/part_09.py
++++ b/scripts/task_queue_parts/part_09.py
+@@ -595,7 +595,7 @@
+     authorization_path: Path,
+     expected_revision: int,
+ ) -> dict[str, Any]:
+-    """Promote one completed AUDIT ledger without granting remediation authority."""
++    """Continue a terminal, validated AUDIT ledger without remediation authority."""
+     if (
+         not path.is_absolute()
+         or not path.is_file()
+@@ -609,13 +609,20 @@
+             raise QueueError(
+                 f"stale revision: expected {expected_revision}, current {queue['revision']}"
+             )
++        audit_closeout_status = queue["tasks"].get("AUDIT-CLOSEOUT", {}).get("status")
+         if (
+             queue["target_mode"] != "AUDIT"
+-            or queue["state"] != "COMPLETE"
++            or queue["state"] not in {"COMPLETE", "PARTIAL"}
+             or queue["current_stage"] != "CLOSEOUT"
+             or queue.get("cancel_requested") is not False
++            or audit_closeout_status not in {"SUCCEEDED", "MANUAL_CHECK"}
++            or (queue["state"] == "COMPLETE") != (audit_closeout_status == "SUCCEEDED")
++            or (
++                queue["state"] == "PARTIAL"
++                and any(queue["counts"][status] for status in ("FAILED", "BLOCKED", "CANCELLED"))
++            )
+         ):
+-            raise QueueError("only a non-cancelled COMPLETE AUDIT/CLOSEOUT queue may continue")
++            raise QueueError("only a validated terminal AUDIT/CLOSEOUT queue may continue")
+         post_audit = validate_new_post_audit_directory(
+             post_audit_directory,
+             queue_path=path,
+@@ -635,7 +642,7 @@
+             raise QueueError("AUDIT source cannot carry an old task approval")
+         if (
+             queue["tasks"].get("AUDIT-VALIDATE-ARTIFACTS", {}).get("status") != "SUCCEEDED"
+-            or queue["tasks"].get("AUDIT-CLOSEOUT", {}).get("status") != "SUCCEEDED"
++            or audit_closeout_status not in {"SUCCEEDED", "MANUAL_CHECK"}
+         ):
+             raise QueueError("continuation requires successful audit validation and closeout")
+         if any(record["status"] not in TERMINAL for record in queue["tasks"].values()):
+--- a/scripts/task_queue.py
++++ b/scripts/task_queue.py
+@@ -14,7 +14,7 @@
+ # Contract marker: enqueue-findings
+ # Contract marker: expected-revision
+ _PARTS_ROOT = _PartsPath(__file__).with_name("task_queue_parts")
+-_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2af0ae7c92ba1bbc806a441fe6f3e984a19cfa909be35dcffd3a6cd4e310fadd', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': 'ebfa6aecf3bd094565b7874b5b344efc00a27f05d02dacd22762f155454c8f1d', 'part_08.py': '5e4c25f9f6980e3c1c8152918686acd8001d1ca44d2bc27275935d31d3add236', 'part_09.py': '0a63bcac3894de60ec39727a594dbb2b67e61bb5be235e2509abba77c4e6d5e0', 'part_10.py': 'c640f52bc7c60db1c6407b59d0799805f6c7b6c191ac6b237aa13e5b75183669', 'part_11.py': '43532ffdbc9bcdcfd6ce970c6cf2f379db193e06f3e1c611921ab2e1f2ded6c4', 'part_12.py': 'd63138da2d836d5430530170dd65a7967ac2b4a39be2adf20acc1582a669e709', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '3dd18b3f701ab4337e72b8636ce5e30ae47ad1cc3f0ae87a5826e8a4c54c5b9b', 'part_16.py': '5691891e2b417b3968470dc7b9fffbb15dae7bb078823f63844c556271172553'}
++_PART_SHA256 = {'part_01.py': 'a2baef23fd197493b0607a77c7f479c5d54774d7442efa3879e7d0eb23741ba3', 'part_02.py': '460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6', 'part_03.py': 'bdbbd60c9ccd2b10228b3c9f4877195a6946e258c4c81805cc9f74cb9b009c43', 'part_04.py': '02d56899491291922bf14d0b382da1fdf65c00c7c291548a443c13cc8810ae02', 'part_05.py': '2af0ae7c92ba1bbc806a441fe6f3e984a19cfa909be35dcffd3a6cd4e310fadd', 'part_06.py': '51d67bd09ef96f2fec3dcbab9a43fc4b89f40e23ff8e9763874e035aca94761d', 'part_07.py': '42ca8f232f9cb482aadfb013a1c88d3502df5042d667085924f35950636100ce', 'part_08.py': '5e4c25f9f6980e3c1c8152918686acd8001d1ca44d2bc27275935d31d3add236', 'part_09.py': '9c2d4717759cfe6038bd163c75f71bec43d666b0ed88852863a9206203cad52c', 'part_10.py': 'c640f52bc7c60db1c6407b59d0799805f6c7b6c191ac6b237aa13e5b75183669', 'part_11.py': '43532ffdbc9bcdcfd6ce970c6cf2f379db193e06f3e1c611921ab2e1f2ded6c4', 'part_12.py': 'd63138da2d836d5430530170dd65a7967ac2b4a39be2adf20acc1582a669e709', 'part_13.py': 'ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042', 'part_14.py': 'd51f339ce6718007bef89163ce026e5d37b4fdf7270cab293ec63ada83ca1d10', 'part_15.py': '3dd18b3f701ab4337e72b8636ce5e30ae47ad1cc3f0ae87a5826e8a4c54c5b9b', 'part_16.py': '5691891e2b417b3968470dc7b9fffbb15dae7bb078823f63844c556271172553'}
+ for _part_name, _expected_sha256 in _PART_SHA256.items():
+     _part_path = _PARTS_ROOT / _part_name
+     if not _part_path.is_file() or _part_path.is_symlink():
+--- a/tests/test_task_queue.py
++++ b/tests/test_task_queue.py
+@@ -108,6 +108,7 @@
+ 
+     def complete_audit_queue(
+         self, queue: dict | None = None, queue_path: Path | None = None,
++        closeout_outcome: str = "SUCCEEDED",
+     ) -> dict:
+         if queue is None:
+             queue = self.init("AUDIT")
+@@ -116,7 +117,7 @@
+                 raise AssertionError("an existing Queue fixture requires its path")
+             self.queue_path = queue_path
+         self.write_audit_artifacts(Path(queue["audit_directory"]))
+-        while queue["state"] != "COMPLETE":
++        while queue["state"] not in {"COMPLETE", "PARTIAL"}:
+             available = QUEUE.next_tasks(queue)
+             ready = [item["task_id"] for item in available if item["status"] == "READY"]
+             self.assertTrue(ready, f"AUDIT fixture stalled: {available}")
+@@ -133,6 +134,8 @@
+                 value["iteration_route"] = "reject"
+             if task_id.endswith("-CLOSEOUT-CANDIDATE-HANDOFF"):
+                 value["outcome"] = "SKIPPED"
++            if task_id == "AUDIT-CLOSEOUT":
++                value["outcome"] = closeout_outcome
+             packet = self.root / "audit-result.json"
+             dump(packet, value)
+             queue = QUEUE.complete_task(
+--- a/tests/_task_queue_cases_2.py
++++ b/tests/_task_queue_cases_2.py
+@@ -433,6 +433,28 @@
+                     self.queue_path, post_audit, approval, continued["revision"]
+                 )
+             self.assertEqual(self.queue_path.read_bytes(), frozen)
++
++    def test_validated_partial_audit_continues_without_erasing_manual_checks(self) -> None:
++        builder = lambda project, state: [sys.executable, "-c", "pass"]
++        with mock.patch.dict(
++            QUEUE.HANDLER_BUILDERS,
++            {name: builder for name in QUEUE.HANDLER_BUILDERS},
++        ):
++            source = self.complete_audit_queue(closeout_outcome="MANUAL_CHECK")
++            self.assertEqual(source["state"], "PARTIAL")
++            self.assertEqual(source["tasks"]["AUDIT-VALIDATE-ARTIFACTS"]["status"], "SUCCEEDED")
++            source_hash = QUEUE.sha256_file(self.queue_path)
++            post_audit = self.root / "PAISHU-Codex-Global-Audit-20260718-220001"
++            approval = self.continuation_authorization(source, post_audit)
++            continued = QUEUE.continue_to_remediate(
++                self.queue_path, post_audit, approval, source["revision"]
++            )
++            self.assertEqual(continued["tasks"]["AUDIT-CLOSEOUT"]["status"], "MANUAL_CHECK")
++            self.assertEqual(continued["continuation"]["queue_prefix_sha256"], source_hash)
++            self.assertFalse(continued["continuation"]["remediation_authority"])
++            self.assertEqual([r["task_id"] for r in QUEUE.next_tasks(continued)],
++                             ["REMEDIATE-INGEST-FINDINGS"])
++            self.assertTrue(QUEUE.validate_queue_data(continued, path=self.queue_path)["ok"])
+ 
+     def test_continuation_replays_audit_prefix_after_remediate_failure_summary(self) -> None:
+         """A derived REMEDIATE failure summary must not alter the AUDIT prefix."""
+@@ -792,7 +814,7 @@
+ 
+         with self.assertRaisesRegex(
+             QUEUE.QueueError,
+-            "only a non-cancelled COMPLETE AUDIT/CLOSEOUT queue may continue",
++            "only a validated terminal AUDIT/CLOSEOUT queue may continue",
+         ):
+             QUEUE.continue_to_remediate(
+                 self.queue_path,
+@@ -803,4 +825,3 @@
+ 
+         self.assertEqual(self.queue_path.read_bytes(), frozen)
+         self.assertFalse(post_audit.exists())
+-
+--- a/contracts/status-audit-remediate-queue.md
++++ b/contracts/status-audit-remediate-queue.md
+@@ -28,8 +28,11 @@
+ ID, catalog hash, seven-artifact hash set, finding snapshot, and current target
+ pre-hashes.
+ 
+-One already complete AUDIT ledger may continue through the separately approved
+-append-only path:
++One terminal AUDIT ledger may continue through the separately approved
++append-only path when strict artifact validation succeeded and AUDIT closeout
++is either `SUCCEEDED` or `MANUAL_CHECK`. A partial closeout retains every
++manual check and may contain no failed, blocked, or cancelled task. Continuation
++does not certify the manual findings as passed:
+ 
+ ```text
+ STATUS -> AUDIT -> CLOSEOUT -> REMEDIATE -> VERIFY -> CLOSEOUT
+@@ -653,7 +656,7 @@
+   --audit-directory <absolute-new-audit-directory>
+ task_queue.py enqueue-findings --queue <absolute-queue.json> \
+   --findings <absolute-FINDINGS.jsonl> --expected-revision <n>
+-task_queue.py continue-to-remediate --queue <absolute-complete-audit-queue.json> \
++task_queue.py continue-to-remediate --queue <absolute-terminal-audit-queue.json> \
+   --post-audit-directory <absolute-new-canonical-directory> \
+   --authorization <absolute-mode-0600-authorization.json> \
+   --expected-revision <n>
+--- a/contracts/control-plane-contract.md
++++ b/contracts/control-plane-contract.md
+@@ -133,8 +133,11 @@
+ - `AUDIT`: `STATUS -> AUDIT -> CLOSEOUT`;
+ - `REMEDIATE`: `STATUS -> AUDIT -> REMEDIATE -> VERIFY -> CLOSEOUT`.
+ 
+-A separately approved ledger-only continuation may promote one already complete
+-AUDIT ledger without changing its Queue ID or Run ID. Its only legal history is
++A separately approved ledger-only continuation may promote one terminal AUDIT
++ledger with strictly validated artifacts and a succeeded or manual-check audit
++closeout, without changing its Queue ID or Run ID. A partial closeout retains
++its manual findings and cannot conceal failed, blocked, or cancelled tasks. Its
++only legal history is
+ a prefix of:
+ 
+ ```text

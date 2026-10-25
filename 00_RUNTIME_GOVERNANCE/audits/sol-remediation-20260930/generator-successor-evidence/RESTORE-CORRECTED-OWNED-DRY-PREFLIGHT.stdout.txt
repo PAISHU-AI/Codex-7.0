@@ -1,0 +1,26 @@
+source_context=workspace
+union_preflight_ok=portable-runtime/.codex/skills
+memory_restore_policy=observe-only
+union_preflight_ok=portable-runtime/.codex/agents
+union_preflight_ok=portable-runtime/.agents/skills
+union_preflight_ok=active-runtime-prompt
+== PAISHU Codex new Mac restore ==
+mode=dry-run
+project_root=/Users/hinchamtsang/GPT Codex PAISHU HONE 
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex/skills
+DRY-RUN: rsync -a --exclude .system --exclude __pycache__ --exclude .DS_Store --exclude quarkclouddrive/codex/\*\*\* portable-runtime/.codex/skills/ /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex/skills/
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex/agents
+DRY-RUN: rsync -a --exclude __pycache__ --exclude .DS_Store portable-runtime/.codex/agents/ /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex/agents/
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.agents
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.agents/skills
+DRY-RUN: rsync -a --exclude __pycache__ --exclude .DS_Store portable-runtime/.agents/skills/ /private/tmp/paishu-restore-diagnostic-fphfzue8/.agents/skills/
+DRY-RUN: mkdir -p /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex
+DRY-RUN: cp skill_system/codex/codex-prompt-v7.0-runtime.md /private/tmp/paishu-restore-diagnostic-fphfzue8/.codex/AGENTS.md
+host_memory_unchanged=true
+memory_restored=false
+restore_scope=code-skills-agents-runtime-prompt
+restore_dry_run_ready=1
+restore_dry_run_complete=1
+To apply on the target Mac, run: scripts/restore_on_new_mac.sh --apply

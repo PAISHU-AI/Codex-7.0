@@ -1,0 +1,36 @@
+{
+  "schema_version":"paishu-global-audit/inventory-v1",
+  "audit_id":"audit-20260720-112240",
+  "generated_at":"2026-07-20T12:13:39+08:00",
+  "static_inventory_coverage_percent":100,
+  "assets":[
+    {"asset_id":"project.rules","layer":"project","asset_type":"rules","locator":"AGENTS.md","state":"current","static_validation":"pass","evidence_ids":["EV-G03-PROJECT-RULES"]},
+    {"asset_id":"project.evidence","layer":"project","asset_type":"memory-evidence-graph","locator":"docs/memory and docs/knowledge/project-graph.json","state":"current","static_validation":"pass","evidence_ids":["EV-G09-PROJECT-EVIDENCE"]},
+    {"asset_id":"portable.skills","layer":"canonical_portable","asset_type":"skill-authority","locator":"portable-runtime/.codex/skills","state":"current","static_validation":"pass","evidence_ids":["EV-G06-RUNTIME-PARITY"]},
+    {"asset_id":"portable.agents","layer":"canonical_portable","asset_type":"custom-agent-authority","locator":"portable-runtime/.codex/agents","state":"current","static_validation":"pass","evidence_ids":["EV-G01-AGENT-INTEGRITY","EV-G12-EXECUTORS"]},
+    {"asset_id":"live.skills","layer":"live_runtime","asset_type":"skill-mirror","locator":"$HOME/.codex/skills","state":"current","static_validation":"pass","evidence_ids":["EV-G06-RUNTIME-PARITY"]},
+    {"asset_id":"live.agents","layer":"live_runtime","asset_type":"custom-agent-mirror","locator":"$HOME/.codex/agents","state":"current","static_validation":"pass","evidence_ids":["EV-G01-AGENT-INTEGRITY"]},
+    {"asset_id":"system.runtime-version","layer":"system","asset_type":"version-contract","locator":"00_RUNTIME_GOVERNANCE/state/runtime-version.json","state":"current","static_validation":"pass","evidence_ids":["EV-G02-RUNTIME-VERSION"]},
+    {"asset_id":"plugin.capabilities","layer":"plugin","asset_type":"declared-capability-surface","locator":"Codex plugin registry","state":"current","static_validation":"pass","evidence_ids":["EV-G11-AGENT-DISCOVERY"]},
+    {"asset_id":"overlay.memories","layer":"overlay","asset_type":"governed-memory-overlay","locator":"Live and Portable memory roots","state":"current","static_validation":"pass","evidence_ids":["EV-G08-MEMORY-PARITY"]},
+    {"asset_id":"package.current","layer":"package","asset_type":"current-delivery","locator":"PAISHU-Codex-Current","state":"stale","static_validation":"fail","reason":"The downstream revision-bound build has not yet replaced the pre-remediation derivative.","evidence_ids":["EV-G15-PACKAGE"]},
+    {"asset_id":"registry.custom-agents","layer":"registry","asset_type":"custom-agent-registry","locator":"Portable and Live Agent definitions","state":"current","static_validation":"pass","evidence_ids":["EV-G01-AGENT-INTEGRITY"]},
+    {"asset_id":"app.fresh-session","layer":"app","asset_type":"fresh-session-discovery","locator":"Codex desktop","state":"ambiguous","static_validation":"manual_check","reason":"Independent fresh-session verification remains pending at VERIFY-REGISTRY-DISCOVERY.","evidence_ids":["EV-G11-AGENT-DISCOVERY"]}
+  ],
+  "layers":[
+    {"layer":"project","state":"current","inventory_count":2,"statically_validated_count":2,"evidence_ids":["EV-G03-PROJECT-RULES","EV-G09-PROJECT-EVIDENCE"]},
+    {"layer":"canonical_portable","state":"current","inventory_count":2,"statically_validated_count":2,"evidence_ids":["EV-G01-AGENT-INTEGRITY","EV-G06-RUNTIME-PARITY","EV-G12-EXECUTORS"]},
+    {"layer":"live_runtime","state":"current","inventory_count":2,"statically_validated_count":2,"evidence_ids":["EV-G01-AGENT-INTEGRITY","EV-G06-RUNTIME-PARITY","EV-G08-MEMORY-PARITY"]},
+    {"layer":"system","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G02-RUNTIME-VERSION"]},
+    {"layer":"plugin","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G11-AGENT-DISCOVERY"]},
+    {"layer":"overlay","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G08-MEMORY-PARITY"]},
+    {"layer":"package","state":"stale","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G15-PACKAGE"]},
+    {"layer":"registry","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G01-AGENT-INTEGRITY"]},
+    {"layer":"app","state":"ambiguous","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G11-AGENT-DISCOVERY"]}
+  ],
+  "parity_summary":{
+    "status":"fail",
+    "reason":"Portable and Live are converged, but independent fresh-session discovery and the final Current rebuild remain downstream.",
+    "evidence_ids":["EV-G06-RUNTIME-PARITY","EV-G08-MEMORY-PARITY","EV-G11-AGENT-DISCOVERY","EV-G15-PACKAGE"]
+  }
+}

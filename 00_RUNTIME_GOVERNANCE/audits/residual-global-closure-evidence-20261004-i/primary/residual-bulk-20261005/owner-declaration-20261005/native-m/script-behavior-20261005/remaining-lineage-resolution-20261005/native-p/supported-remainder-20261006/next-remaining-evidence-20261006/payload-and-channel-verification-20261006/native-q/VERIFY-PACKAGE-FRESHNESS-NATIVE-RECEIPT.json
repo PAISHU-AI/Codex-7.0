@@ -1,0 +1,72 @@
+{
+  "task_id": "VERIFY-PACKAGE-FRESHNESS",
+  "queue_pre_sha256": "cb085dcb2f449486b8eef7bf075db14f615e482b56f732de134d66b8ba8a80cf",
+  "queue_post_sha256": "2861456c2416a7b0bc6d29c3a4d3e72c76d828471ddf918eca449b7cfa749615",
+  "revision": 182,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-current-package-freshness",
+      "exit_code": 0,
+      "stdout_bytes": 957,
+      "stderr_bytes": 0,
+      "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+        "--package",
+        "PAISHU-Codex-Current",
+        "--internal-current-selection",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-PAYLOAD-CHANNEL-20261006-CURRENT-INTERNAL-SOURCE-POLICY.json",
+        "--internal-current-selection-sha256",
+        "bae8e447e71c1f2ceed2f3fac69148d54c222582c421bde91814e50117917095"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-current-package-freshness",
+      "id": "VERIFY-PACKAGE-FRESHNESS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify Current directory and ZIP freshness"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-PACKAGE-FRESHNESS",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

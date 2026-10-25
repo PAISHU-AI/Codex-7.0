@@ -1,0 +1,25 @@
+{
+  "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/remaining-parallel-20261006/continuation-20261007/restore-validator-pin-repair/verify_restored_runtime.sh",
+  "destination": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh",
+  "expected_pre_sha256": "09299518ade0086fff74f71e2ce84dfa388fc3aa0c9e3e6156d15afc22b48c04",
+  "candidate_post_sha256": "b86d279bca3e9ad7092f6634802b08c61944eb3a1acbbcf6be179579b0a50532",
+  "focused_guard_cases": [
+    {
+      "case": "new-root-pinned",
+      "expected_pass": true,
+      "observed_pass": true
+    },
+    {
+      "case": "new-root-tampered",
+      "expected_pass": false,
+      "observed_pass": false
+    },
+    {
+      "case": "legacy-refuses-unbound-new-source",
+      "expected_pass": false,
+      "observed_pass": false
+    }
+  ],
+  "Source_writes": false,
+  "scope": "Root-bound current Source validator pin; legacy frozen pin unchanged; STATUS evidence guards unchanged"
+}

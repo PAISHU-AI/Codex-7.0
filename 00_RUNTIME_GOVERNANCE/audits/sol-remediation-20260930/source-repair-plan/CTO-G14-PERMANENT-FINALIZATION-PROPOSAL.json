@@ -1,0 +1,169 @@
+{
+  "schema": "paishu/cto-g14-permanent-finalization-proposal/1",
+  "created_at": "2026-09-30T14:09:59.688668+00:00",
+  "authority_scope": "project bounded CTO read-only proposal",
+  "mutation_authority": false,
+  "current_production_implementation_changed": false,
+  "implementation_or_tests_executed": false,
+  "source_hashes": {
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_02.py": "460957f22ef929c0fc0715f1bb18669c0b13c0271007cdde23be70903a0272c6",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_08.py": "ffc700b5c836fa4761308f14bf1c9f3b97a2bb663af57f1d54d99a5eb949cc98",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py": "344de610404538d42a0e4c5cfa56221b7a53987d060be4285392b15a6c78978f",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_10.py": "ea423b1f5295fb622ad7458caf11870f1867592c795fa15697b5bb63b7b3309b",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py": "f9ae553688d925fc3ea7f47e917a947bbb9eb0ad261a1af3e4ad32e297bbdb48",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_12.py": "d63138da2d836d5430530170dd65a7967ac2b4a39be2adf20acc1582a669e709",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/exact_manifest_transaction.py": "4c0fd8f064b199a7f64adbde70c78140b2c8293cb2bf6217e322d8d2f7606843"
+  },
+  "actual_evidence": {
+    "claimed_queue_proof_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/BUDGET-G14-146-PREQUEUE-PROOF.json",
+    "claimed_queue_proof_sha256": "a7d00f02feeb527a5bc7395d1cfae4f7104ccbd4e27b284ff44525d43b428b0a",
+    "claimed_revision": 146,
+    "fixed_status": "RUNNING",
+    "attempts": 1,
+    "receipt_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/budget-successor-evidence/REMEDIATE-REFRESH-MANIFESTS.stdout.txt",
+    "receipt_sha256": "3eae4df6a7d22b9b8ebea32a148ca44df64e07b0ed970bdb8c9c1ac2932a90a7",
+    "transaction_plan_digest": "7cfe28a45d589066a4ac5a9e8cc1f3bd9ccb070302d270cef7967eab95d9f0f3",
+    "receipt_binding_revision": 145,
+    "receipt_claim_transition": "approved READY revision145 → validated claimed RUNNING revision146; transaction receipt binds preclaim READY145, not Queue remediation plan_digest",
+    "receipt_target_count": 14,
+    "post_hash_matches": 14,
+    "one_off_primary_freeze_path": "00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/BUDGET-G14-146-RECOVERY-FREEZE.json",
+    "one_off_freeze_sha256": "d8d7bd280ca395f2b84277a36c9b66d244db7e27e6064a570aa22b2998f30b62"
+  },
+  "root_cause": {
+    "normal_path": [
+      "part12.execute_task: load/preflight → claim_task → subprocess exact_manifest_transaction.apply → validate_exact14_manifest_receipt(claimed,stdout)",
+      "part12.finish → part09.mutate_owned_lease: load_queue BEFORE finish candidate settlement",
+      "part08.validate_queue_data: delegated finding_closed false → persisted approval requires_current_target_state → part02 target prehash check",
+      "14 targets already match approved poststate, so incoming stale prehash gate rejects before part10.settle_delegated_fixed_task_prerequisites can mark proof-bound poststate settlement"
+    ],
+    "failure_fallback": "part12.fail_closed calls same mutate_owned_lease and meets identical load_queue gate; it cannot safely classify a committed transaction as unapplied failure.",
+    "recovery_issue": "part11:802 hardcodes transaction plan_digest e554ea6c5edcc9a6d0598517829fadf765e23f4095f7d860c2a05c588a2fe1e5; actual approved transaction digest is 7cfe28a45d589066a4ac5a9e8cc1f3bd9ccb070302d270cef7967eab95d9f0f3."
+  },
+  "minimal_design": {
+    "before_handler": [
+      "Retain existing READY load, exact14 preflight, platform/approval boundaries and claim validation unchanged.",
+      "Capture full ready Queue proof/hash and approved plan+authorization exact bytes/hashes from successful preflight; capture fully validated claimed Queue bytes/hash and full owned lease immediately after claim, before generator writes.",
+      "Prove receipt READY binding equals captured preflight binding and claimed proof is exact single native claim successor of that source; do not compare transaction digest to unrelated remediation Queue plan_digest."
+    ],
+    "success_finalization": [
+      "Only task REMEDIATE-REFRESH-MANIFESTS with exact allowlisted handler, real exit0, valid strict exact14 receipt enters a dedicated internal finalizer; other mutate_owned_lease callers stay byte-for-byte behavior unchanged.",
+      "Under the ordinary Queue lock read private Queue bytes without retrying the now-stale physical prehash gate. Require byte hash and decoded complete value equality with the previously fully validated claimed proof; reject even unrelated concurrent revisions rather than extending authority.",
+      "Require RUNNING exact same owner/token/lease expiry/attempt, no preexisting command result, same engine/catalog/approval/lineage/source bindings and approved exact plan/auth file hashes. Root-approved source proof supplies trust; receipt self-reported digests do not supply authority.",
+      "Verify strict receipt schema/length14/unique exact canonical targets; every pre hash+mode equals approved plan, every current post hash/mode equals receipt; containment/non-symlink identity before reading. Verify full plan_id/digest/auth hash and full Queue binding against captured preflight proof, not a subset of binding fields.",
+      "Build in-memory copy using existing finish/part10 settlement, keep all other task/event/history/approval/binding values unchanged; then run the existing complete validate_queue_data(candidate,path) including Source checks for every non-settled target and proof-bound delegated settlement poststate checks.",
+      "Only after complete candidate validation atomically publish one final revision/events/result with exact stdout hash. No extra filesystem target write, approval grant, generator rerun or lease relaxation."
+    ],
+    "why_no_part02_or_part08_change": "Their existing settled delegated receipt path already validates poststate and permits exact formerly-prehash targets only after finding_closed=true. Validate prewrite claimed proof before handler and validate complete settled candidate after handler; do not introduce a global historical-target-state flag, generic skipped validator or broad prehash exemption.",
+    "invalid_or_ambiguous_postcommit": "Malformed receipt, mutated claimed Queue, approval/source/poststate drift, unexpected lease or missing proof reject with zero Queue writes. Ambiguous external success needs separately Root-approved recovery; never automatically rerun generator or fabricate a success/failure receipt.",
+    "recovery": [
+      "Keep exact Root recovery authorization hash/Queue+Run+revision+prehash/engine/lineage bindings and exact expired owned RUNNING lease, no-generator-rerun and no-target-write predicates.",
+      "Validate actual approved plan structure/canonical digest/plan_id, exact14 target/prestate set, generator source hash, Root-pinned plan file SHA, exact authorization contents/plan SHA/full Queue binding, and observed poststates/stdout against that same approved transaction. Remove only the one historic digest equality.",
+      "Share pure finalization proof checks with normal completion; structural plan validation after apply must not call ready-state prehash check, because current bytes are approved poststates. All prestate numbers still bind frozen plan + native preflight/claim proof.",
+      "Acquire Queue lock before reading recovery source, recheck exact expected SHA/revision before atomic publish, and validate full settled candidate. Current recovery function reads/writes without its own lock; lock boundary should be included in this bounded correction.",
+      "Keep historical e554 fixtures passing as one valid approved plan; test a distinct valid plan digest as a positive and a forged plan/authority digest as negative. No new operation authority or self-approval."
+    ]
+  },
+  "proposed_exact_write_set": [
+    {
+      "layer": "Canonical",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py",
+      "pre_sha256": "344de610404538d42a0e4c5cfa56221b7a53987d060be4285392b15a6c78978f",
+      "purpose": "Narrow exact14 owned-lease finalization helper: locked raw Queue equality to prevalidated claimed proof, then full final-candidate validator and atomic write.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Live",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py",
+      "pre_sha256": "344de610404538d42a0e4c5cfa56221b7a53987d060be4285392b15a6c78978f",
+      "purpose": "Narrow exact14 owned-lease finalization helper: locked raw Queue equality to prevalidated claimed proof, then full final-candidate validator and atomic write.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Canonical",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py",
+      "pre_sha256": "f9ae553688d925fc3ea7f47e917a947bbb9eb0ad261a1af3e4ad32e297bbdb48",
+      "purpose": "Strengthen shared exact14 finalization proof; remove historical recovery digest literal in favor of structural digest + approved exact plan SHA and authorization binding.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Live",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py",
+      "pre_sha256": "f9ae553688d925fc3ea7f47e917a947bbb9eb0ad261a1af3e4ad32e297bbdb48",
+      "purpose": "Strengthen shared exact14 finalization proof; remove historical recovery digest literal in favor of structural digest + approved exact plan SHA and authorization binding.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Canonical",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_12.py",
+      "pre_sha256": "d63138da2d836d5430530170dd65a7967ac2b4a39be2adf20acc1582a669e709",
+      "purpose": "Capture validated preflight/claimed proof before handler and route only genuine exact14 success to narrow finalizer.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Live",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_12.py",
+      "pre_sha256": "d63138da2d836d5430530170dd65a7967ac2b4a39be2adf20acc1582a669e709",
+      "purpose": "Capture validated preflight/claimed proof before handler and route only genuine exact14 success to narrow finalizer.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Canonical",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+      "purpose": "Synchronize only 3 changed source-part SHA entries; new engine SHA requires Root approval/handover.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Live",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "7814fae90afd0076f081c18aca8f8a0e6ea3f410a81379a660d21d6adc18f9c9",
+      "purpose": "Synchronize only 3 changed source-part SHA entries; new engine SHA requires Root approval/handover.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Canonical",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_engine_exact14.py",
+      "pre_sha256": "202626540c316fd3a050b14c5f59f4a5b464f765e2ea3a0a39238bda074baa2d",
+      "purpose": "Permanent real API finalization and generic approved plan/recovery positive + negative regression cases.",
+      "authorization": "proposed_only_pending_Root"
+    },
+    {
+      "layer": "Live",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_queue_engine_exact14.py",
+      "pre_sha256": "202626540c316fd3a050b14c5f59f4a5b464f765e2ea3a0a39238bda074baa2d",
+      "purpose": "Permanent real API finalization and generic approved plan/recovery positive + negative regression cases.",
+      "authorization": "proposed_only_pending_Root"
+    }
+  ],
+  "explicit_unchanged_production_files": [
+    "part_02.py",
+    "part_08.py",
+    "part_10.py",
+    "exact_manifest_transaction.py",
+    "catalog",
+    "capability registry",
+    "Current builder",
+    "provider/Host-memory implementations"
+  ],
+  "acceptance_plan": {
+    "positive": [
+      "Real exact14 execute on isolated project with genuine generator14 output and approved plan/auth: preclaim→claim→postwrite→native finish settles fixed task and exactly one delegated slice, full load passes, generator called once.",
+      "Two independently approved transaction plans with different digests both normal-finalize/recover; historical e554 plan remains supported as data, not global required constant.",
+      "Full immutable prior tasks/approval/history prefix equality, 14 actual posthashes/modes, exact stdout digest and native follow-on prehash/verification task readiness.",
+      "Full current Agent tests/evals/parity after Root-reviewed source promotion; existing historical fixture skips counted accurately."
+    ],
+    "negative": [
+      "wrong/expired/replaced ownership lease, stale claimed Queue SHA or any concurrent revision → no Queue write",
+      "exit nonzero/malformed stdout/false applied/duplicate target/13 or15 targets/unregistered path/external symlink/mode drift → reject",
+      "changed plan file/authorization/generator SHA/canonical plan digest/plan_id/Queue+Run/catalog/engine/audit/targetset/preclaim binding → reject",
+      "mutation to any other Source/prehash-bound approval target stays rejected by original candidate validator",
+      "receipt replay/double settlement or arbitrary digest not actually Root-approved → reject",
+      "recovery live lease, wrong attempts/result already present/expired lease token mismatch/Root auth drift → reject",
+      "old completed approvals/history cannot acquire new engine or mutation authority through these validators"
+    ]
+  },
+  "upgrade_boundary": "Source edits transitively change task_queue.py engine SHA. Current active Queue requires a new exact Root-reviewed engine handover contract; do not append generic compatible-engine hashes, mutate old approval engine/history or infer approval from passing tests. Freeze current Queue stage/lease state before proposing that packet; one-off revision146 recovery remains separate Root operation and is not permanent implementation evidence.",
+  "next_action": "Primary/Root review this finite design/write-set and authorize candidate implementation + independent tests; CTO has not implemented or promoted anything."
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "root-script-behavior-fixture-authorization-v1",
+  "approved": true,
+  "action_class": "A1",
+  "plan_sha256": "4f45345ec00a3aa75b434862041ed9f9b4159ef99256b20727064d4d3bd1d08a",
+  "fixture_root": "/private/tmp/paishu-script-behavior-20261005-938ce42a",
+  "write_roots": [
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/owner-declaration-20261005/native-m/script-behavior-20261005",
+    "/private/tmp/paishu-script-behavior-20261005-938ce42a"
+  ],
+  "candidate_sha256": "d31bebc516ce0b86eaa8b90b9c4947852586009a971c2d133afae75402e0b85c",
+  "allowed_execution": "exact byte-identical scripts in synthetic project fixture; candidate contrast; declared stage2 fault injector and mktemp interception only",
+  "allowed_cases": [
+    {
+      "id": "closeout-unsafe-flag-no-sideeffect",
+      "entry": "scripts/post_delivery_closeout.sh",
+      "args": [
+        "--apply-clean"
+      ],
+      "execution": "byte-identical copy under fresh synthetic project root",
+      "expected_exit": 2,
+      "checks": [
+        "Unknown argument --apply-clean",
+        "fixture tree byte/mode unchanged",
+        "no proposal or cleanup invocation"
+      ]
+    },
+    {
+      "id": "closeout-stage2-failure-and-recovery",
+      "entry": "scripts/post_delivery_closeout.sh",
+      "execution": "byte-identical shell and both actual Python helpers under synthetic project; PYTHON_BIN task-owned fault injector fails only cleaner stage once, then plain actual Python recovery",
+      "checks": [
+        "first proposal exists 0600 mutation_authority=false",
+        "injected exit73 captured after proposal stage",
+        "candidate junk preserved",
+        "recovery exit0",
+        "rerun creates second exclusive timestamped proposal: append semantics, NOT idempotent noop",
+        "no Portable/Live/Host writes"
+      ]
+    },
+    {
+      "id": "restore-unsafe-flag-no-sideeffect",
+      "entry": "scripts/restore_on_new_mac.sh",
+      "args": [
+        "--delete"
+      ],
+      "execution": "byte-identical copy under synthetic project root; unknown flag rejected before dependency/Home checks",
+      "expected_exit": 1,
+      "checks": [
+        "unknown_arg=--delete",
+        "fixture tree byte/mode unchanged",
+        "no rsync, source preflight, Host observation, or target writes"
+      ]
+    },
+    {
+      "id": "verifier-unknown-flag-before-mktemp-trap",
+      "entry": "scripts/verify_restored_runtime.sh",
+      "execution": "byte-identical verifier+restore within fixture; PATH exact mktemp trap exits79 before actual temp/apply/Home; run unknown flag and supported guard as distinct comparison",
+      "checks": [
+        "unknown reaches trap despite absent parser",
+        "legal guard reaches same trap; entry-only not fullrestore acceptance",
+        "no HOME/CODEX_HOME changes or actual mktemp/apply"
+      ]
+    }
+  ],
+  "candidate_checks": [
+    "unknown/extra args reject before trap",
+    "no args and legal guard preserve nested verification stub",
+    "legal guard without nested stub reaches trap; fullrestore not accepted"
+  ],
+  "HOME_CODEX_HOME_repurposed": false,
+  "real_Home_restore": false,
+  "real_Source_write_authority": false,
+  "Root_Queue_Current_HostMemory_DB_write_authority": false,
+  "cleanup_authority": "exact solely task-created fixture with creator marker devino guard; no other targets",
+  "user_approval_pending": false,
+  "created_at": "2026-10-05T07:08:07.531033+00:00"
+}

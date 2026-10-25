@@ -1,0 +1,115 @@
+{
+  "schema_version": "paishu-content-job/v1",
+  "job_id": "content-job-example-001",
+  "mode": "CREATE",
+  "vertical": {
+    "vertical_id": "article.compact",
+    "primary_owner": "compact-article-writer",
+    "single_final_owner": true,
+    "support_owners": ["content-evidence-auditor", "human-voice-polisher"]
+  },
+  "artifact": {
+    "type": "medium-article",
+    "channel": "wechat-public-account",
+    "language": "zh-CN",
+    "target_length": 1800,
+    "delivery_format": "markdown",
+    "publication_state": "review-draft"
+  },
+  "reader_migration": {
+    "audience": "需要稳定产出高质量内容的个人 IP 和内容负责人",
+    "situation": "已经会使用 AI 写作，但产出经常正确、平整、没有记忆点",
+    "old_model": "只要删掉套话和 AI 味，内容自然就会变高级",
+    "attention_break": "去水只能解决句子清洁，不能替代命题、证据和读者迁移",
+    "new_model": "顶级内容是一套从知识、命题、证据到行动承接的生产系统",
+    "trust_requirement": "展示方法内核、垂直 owner 和统一质量门之间的关系",
+    "desired_action": "先编译内容任务，再选择唯一垂直负责人开始写作"
+  },
+  "proposition": {
+    "one_line_truth": "内容真正的升级，不是把句子写漂亮，而是把读者从旧解释带到一个有证据的新判断。",
+    "reader_value": "获得一套可复用的内容生产顺序，而不是零散技巧",
+    "cost_of_inaction": "继续堆技巧会让内容更工整，但仍然可替换、难记忆、难行动",
+    "boundary": "本文只说明候选系统架构，不宣称 Skill 已安装或运行时已生效",
+    "must_be_memorable": true
+  },
+  "sources": {
+    "knowledge_gate": "KG1",
+    "source_refs": [
+      {
+        "source_id": "S01",
+        "locator": "knowledge-retrieval/09_RAG_MATERIALS/shu-copywriting-method/kb/method-map.md",
+        "sha256": null,
+        "authority": "approved-internal",
+        "status": "verified",
+        "rights_note": "internal method synthesis"
+      },
+      {
+        "source_id": "S02",
+        "locator": "output/content-production-upgrade-20260720/文案去水-高阶内容生产知识底座-v2.md",
+        "sha256": null,
+        "authority": "approved-internal",
+        "status": "verified",
+        "rights_note": "PAISHU-owned content asset"
+      }
+    ],
+    "missing_sources": []
+  },
+  "claims": [
+    {
+      "claim_id": "C01",
+      "type": "inference",
+      "text": "只做去水无法独立保证内容具备命题、证据、结构和行动承接。",
+      "source_ids": ["S01", "S02"],
+      "risk": "low",
+      "treatment": "keep"
+    },
+    {
+      "claim_id": "C02",
+      "type": "recommendation",
+      "text": "按交付物选择垂直 Skill，按任务装配方法内核。",
+      "source_ids": ["S01", "S02"],
+      "risk": "low",
+      "treatment": "keep"
+    }
+  ],
+  "voice": {
+    "primary_register": "咨询论断体",
+    "relationship": "同级内容操盘伙伴",
+    "brand_contract_id": null,
+    "spoken_level": "medium",
+    "forbidden_patterns": ["空泛鼓励", "无来源效果承诺", "首先其次最后", "综上所述"]
+  },
+  "method_stack": {
+    "mandatory": ["K00", "K01", "K04", "K09"],
+    "optional": ["K02", "K03", "K05", "K06"],
+    "selection_reason": "短中篇知识文章，需要读者价值、具体化、公众号适配和人味收口"
+  },
+  "structure": {
+    "opening_job": "打断只靠去水就能升级内容的旧解释",
+    "progression_jobs": [
+      "解释为什么方法很多但系统仍然分散",
+      "给出主引擎、垂直 owner、方法内核和统一协议",
+      "说明质量门和正式晋升边界"
+    ],
+    "ending_job": "把读者带到先编译任务、再选垂直 owner 的下一步",
+    "cta": {
+      "action": "用统一 job 协议启动下一次内容任务",
+      "promise": "减少误路由和重复方法堆叠",
+      "destination": "PAISHU Content OS 候选流程",
+      "intensity": "low"
+    }
+  },
+  "quality_profile": {
+    "tier": "flagship",
+    "minimum_score": 46,
+    "hard_blockers_must_be_zero": true,
+    "minimum_dimension_score": 4
+  },
+  "rights_and_compliance": {
+    "exact_living_author_imitation": false,
+    "unsupported_claims_allowed": false,
+    "prohibited_terms": ["保证爆款", "100% 有效", "唯一方法"],
+    "required_reviews": ["source-boundary-review"]
+  }
+}
+

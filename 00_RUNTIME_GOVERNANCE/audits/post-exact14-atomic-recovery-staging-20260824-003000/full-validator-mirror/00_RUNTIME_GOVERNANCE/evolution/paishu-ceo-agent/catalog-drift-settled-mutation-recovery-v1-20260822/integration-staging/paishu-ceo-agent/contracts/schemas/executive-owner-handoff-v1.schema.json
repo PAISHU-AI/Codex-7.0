@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-executive-owner-handoff-v1",
+  "title": "PAISHU Executive Owner Support Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "primary_owner",
+    "support_owner",
+    "primary_owner_decision_basis",
+    "request_reason",
+    "support_scope",
+    "source_context_summary",
+    "requested_artifact",
+    "authority_boundary",
+    "action_class",
+    "data_boundary",
+    "mutation_authority",
+    "direct_dispatch",
+    "evidence_refs",
+    "forbidden_actions",
+    "validation_gates",
+    "decision_needed",
+    "expires_on_scope_or_evidence_drift",
+    "return_contract"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "paishu-executive-owner-handoff/v1"
+    },
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^handoff-[A-Za-z0-9._:-]{8,128}$"
+    },
+    "primary_owner": {
+      "type": "string",
+      "pattern": "^paishu-c[a-z]o-agent$"
+    },
+    "support_owner": {
+      "type": "string",
+      "pattern": "^paishu-c[a-z]o-agent$"
+    },
+    "primary_owner_decision_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "support_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_context_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requested_artifact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_boundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_class": {
+      "enum": [
+        "A1",
+        "A2"
+      ]
+    },
+    "data_boundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mutation_authority": {
+      "const": false
+    },
+    "direct_dispatch": {
+      "const": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "validation_gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "decision_needed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expires_on_scope_or_evidence_drift": {
+      "const": true
+    },
+    "return_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_summary",
+        "evidence_refs",
+        "assumptions",
+        "risks",
+        "approval_required",
+        "forbidden_actions_confirmed",
+        "owner_boundary_confirmed",
+        "mutation_authority",
+        "direct_dispatch",
+        "a2_required",
+        "residual_manual_check"
+      ],
+      "properties": {
+        "artifact_summary": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array"
+        },
+        "assumptions": {
+          "type": "array"
+        },
+        "risks": {
+          "type": "array"
+        },
+        "approval_required": {
+          "type": "boolean"
+        },
+        "forbidden_actions_confirmed": {
+          "type": "boolean"
+        },
+        "owner_boundary_confirmed": {
+          "type": "boolean"
+        },
+        "mutation_authority": {
+          "const": false
+        },
+        "direct_dispatch": {
+          "const": false
+        },
+        "a2_required": {
+          "type": "boolean"
+        },
+        "residual_manual_check": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

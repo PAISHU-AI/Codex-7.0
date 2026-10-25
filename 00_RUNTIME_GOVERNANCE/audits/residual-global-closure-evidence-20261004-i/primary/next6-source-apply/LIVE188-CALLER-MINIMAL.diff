@@ -1,0 +1,89 @@
+--- accepted-b015-Live186
++++ new-Live188
+@@ -17,8 +17,8 @@
+ SOURCE = PROJECT / 'portable-runtime/.codex'
+ LIVE = Path('/Users/hinchamtsang/.codex')
+ EVIDENCE = PROJECT / '00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i'
+-PLAN = EVIDENCE / 'primary/lifecycle-i/LIVE186-EXACT-MIRROR-PLAN.json'
+-PLAN_SHA256 = '8534e6d1b99db7869a1f65b6026f377749c2f900e7b98104a8636165a5a8cdcd'
++PLAN = EVIDENCE / 'primary/next6-source-apply/LIVE188-EXACT-MIRROR-PLAN.json'
++PLAN_SHA256 = 'be17d1b271dbf358f9e148d520ef747b56f1d14c109b955d1ef4b3b5537cd6aa'
+ O_DIRECTORY = os.O_DIRECTORY
+ AUTH_FIELDS = {
+     'schema', 'operation', 'approved', 'action_class', 'plan_sha256',
+@@ -143,15 +143,15 @@
+ 
+ def preflight(plan):
+     rows = plan['rows']
+-    need(plan['schema'] == 'paishu/live-i186-exact-byte-mirror-plan-v1'
+-         and plan['operation'] == 'live-i186-exact-byte-mirror'
++    need(plan['schema'] == 'paishu/live-i188-exact-byte-mirror-plan-v1'
++         and plan['operation'] == 'live-i188-exact-byte-mirror'
+          and plan['action_class'] == 'A2'
+          and plan['project_root'] == str(PROJECT)
+          and plan['source_root'] == str(SOURCE)
+          and plan['live_root'] == str(LIVE), 'plan scope drift')
+-    need(len(rows) == 186 and len({r['target_path'] for r in rows}) == 186, 'exact186 target shape')
++    need(len(rows) == 188 and len({r['target_path'] for r in rows}) == 188, 'exact188 target shape')
+     directories = {Path(item['path']) for item in plan['directory_scaffolding']}
+-    need(len(directories) == 2, 'exact2 directories required')
++    need(len(directories) == 3, 'exact3 directories required')
+     for item in plan['directory_scaffolding']:
+         path = Path(item['path'])
+         lexical(path, LIVE)
+@@ -197,8 +197,8 @@
+     need(state['mode'] == 0o600 and sha(raw) == args.authorization_sha256, 'authorization hash/mode drift')
+     auth = strict_json(raw)
+     need(isinstance(auth, dict) and set(auth) == AUTH_FIELDS, 'authorization fields mismatch')
+-    need(auth['schema'] == 'paishu/root-live-i186-exact-mirror-authorization-v1'
+-         and auth['operation'] == 'live-i186-exact-byte-mirror'
++    need(auth['schema'] == 'paishu/root-live-i188-exact-mirror-authorization-v1'
++         and auth['operation'] == 'live-i188-exact-byte-mirror'
+          and auth['approved'] is True and auth['action_class'] == 'A2'
+          and auth['expires_on_drift'] is True, 'Root A2 decision absent')
+     need(auth['plan_sha256'] == PLAN_SHA256
+@@ -211,7 +211,7 @@
+          and isinstance(auth['issued_at'], str) and auth['issued_at'], 'Root evidence binding invalid')
+     for field in ['source_write_authorized', 'queue_mutation_authorized',
+                   'current_rebuild_authorized', 'memory_write_authorized', 'provider_authorized']:
+-        need(auth[field] is False, 'authorization exceeds Live186 scope')
++        need(auth[field] is False, 'authorization exceeds Live188 scope')
+     return auth
+ 
+ 
+@@ -219,7 +219,7 @@
+     target = Path(row['target_path'])
+     guard(target)
+     fd = parent_fd(target)
+-    name = '.' + target.name + '.live-i186-' + str(os.getpid()) + '-' + secrets.token_hex(12)
++    name = '.' + target.name + '.live-i188-' + str(os.getpid()) + '-' + secrets.token_hex(12)
+     temporary = False
+     try:
+         need(current_state(target) == row['live_prestate'], 'immediate Live prestate drift')
+@@ -286,7 +286,7 @@
+                  and auth['queue_binding'] == projection, 'Root final stable Queue projection drift')
+         payloads = preflight(plan)
+         if not args.apply:
+-            print(json.dumps({'schema': 'paishu/live-i186-dry-run-v1', 'ok': True,
++            print(json.dumps({'schema': 'paishu/live-i188-dry-run-v1', 'ok': True,
+                               'planned_targets': [row['target_path'] for row in plan['rows']],
+                               'planned_directories': plan['directory_scaffolding'],
+                               'mutation_performed': False, 'approval_required': 'Root exact A2 and separate platform permission'}, sort_keys=True))
+@@ -323,7 +323,7 @@
+         validate_dependencies(plan)
+         queue_after, after_projection = queue_projection(queue_path)
+         need(queue_before == queue_after and after_projection == projection, 'Queue changed during caller; independent review required')
+-        print(json.dumps({'schema': 'paishu/live-i186-exact-mirror-receipt-v1', 'ok': True,
++        print(json.dumps({'schema': 'paishu/live-i188-exact-mirror-receipt-v1', 'ok': True,
+                           'plan_sha256': PLAN_SHA256, 'authorization_sha256': args.authorization_sha256,
+                           'written_targets': written, 'created_directories': created,
+                           'post_hashes': {row['target_path']: row['post_sha256'] for row in plan['rows']},
+@@ -332,7 +332,7 @@
+                           'native_adoption_and_fresh_Host_acceptance': 'not_performed'}, sort_keys=True))
+         return 0
+     except Exception as exc:
+-        print(json.dumps({'schema': 'paishu/live-i186-partial-failure-v1', 'ok': False,
++        print(json.dumps({'schema': 'paishu/live-i188-partial-failure-v1', 'ok': False,
+                           'error_class': type(exc).__name__, 'error': str(exc),
+                           'published_targets': written, 'created_directories': created,
+                           'atomic_batch': False, 'rollback_performed': False,

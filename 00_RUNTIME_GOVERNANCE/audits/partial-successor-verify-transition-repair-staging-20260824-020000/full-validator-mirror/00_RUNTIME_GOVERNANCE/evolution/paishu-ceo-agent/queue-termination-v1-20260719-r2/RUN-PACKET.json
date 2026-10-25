@@ -1,0 +1,137 @@
+{
+  "schema_version": "paishu-ceo-agent/run-v2",
+  "agent_name": "paishu-ceo-agent",
+  "run_id": "run-20260719-queue-termination-v1-r2-evolution",
+  "mode": "EVOLVE_AGENT",
+  "phase": "CLOSEOUT",
+  "phase_history": [
+    "EVIDENCE_ONLY",
+    "PLAN",
+    "VERIFY",
+    "CLOSEOUT"
+  ],
+  "status": "waiting_approval",
+  "active_route": "PAISHU Source Route",
+  "read_only_default": true,
+  "background_execution": false,
+  "runtime_mutation_performed": false,
+  "trigger": {
+    "route_contract": "CEO_SCOPE_V1",
+    "source": "host-semantic-gate",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run_after_rule_governor_rejection",
+    "scope": "CEO_EVOLUTION",
+    "auto_triggered": true
+  },
+  "authority_map": {
+    "canonical_portable": "read-only candidate source; not modified",
+    "isolated_staging": "A2 R2 candidate and evaluation artifacts only",
+    "live_runtime": "not authorized and not modified",
+    "current_package": "not authorized and not modified",
+    "historical_queue": "read-only promotion-context reconstruction and in-memory shadow; rev113 not modified",
+    "legacy_authorization": "existing authorization rejected; corrected authorization not created",
+    "promotion": "separate Rule Governor transaction only"
+  },
+  "authorization": {
+    "action_class": "A2",
+    "approved": true,
+    "plan_digest": "",
+    "pre_hash": "",
+    "target_realpaths": [],
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "domain_matrix": {},
+  "findings": [],
+  "capsule": {},
+  "skill_candidates": [],
+  "evolution": {
+    "candidate_id": "queue-termination-v1-20260719-r2",
+    "state": "WAITING_APPROVAL",
+    "candidate_hash": "sha256:e6f231ecc078bc381760f306bf093862b2dc4c600b5aa22a9869ad75e37ef571",
+    "manifest_hash": "sha256:e3b53fd1aae2bba3ff7acf4bf3624d938f34d84112ba88edbf15c7a00271284b",
+    "baseline_hash": "sha256:8d42fde1191ecc194699c515ec60d32204a5d5af8fb5efe4584867fcd7f56620",
+    "evaluator_owner": "rule-governor",
+    "self_promotion": false,
+    "background_execution": false,
+    "shadow_status": "pass",
+    "manifest_unchanged": true,
+    "protected_metric_regressed": false,
+    "critical_failure_added": false,
+    "promotion_actor": "rule-governor",
+    "portable_live_parity": false,
+    "fresh_session_verified": false,
+    "current_only_cleanup": false
+  },
+  "repetition": {
+    "substantive_run": true,
+    "fingerprint_redacted": true,
+    "sensitive_data_included": false,
+    "record_status": "unavailable",
+    "database": "$CODEX_HOME/agent-state/paishu-ceo-agent/repetition.sqlite3",
+    "candidate_query_performed": false,
+    "reason": "This R2 self-evolution transaction stops at the hash-bound approval packet and performs no external agent-state write."
+  },
+  "validation_results": [
+    {
+      "status": "pass",
+      "evidence": "Rule Governor refrozen evaluator passed 22/22 with score gain 0.8181818181818181 above minimum 0.25."
+    },
+    {
+      "status": "pass",
+      "evidence": "Isolated Agent suite passed 279/279 and promotion-context portable-only project validation passed."
+    },
+    {
+      "status": "pass",
+      "evidence": "Catalog 103/15, capability registry, CEO routing 35/35, Governance Master 8/8, and Runtime V5.5 gates passed."
+    },
+    {
+      "status": "pass",
+      "evidence": "Exact rev113 reconstructed rev112 hash 01ca7dfc... read-only; existing legacy authorization was correctly rejected for false stored-result hashes."
+    },
+    {
+      "status": "pass",
+      "evidence": "Unpersisted corrected-shape termination simulation passed durable reload with authorization_granted=false and zero write."
+    },
+    {
+      "status": "pass",
+      "evidence": "Canonical evolution engine validated the seven-transition WAITING_APPROVAL ledger."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/queue-termination-v1-20260719-r2/candidate-ledger.json",
+      "exists": true,
+      "sha256": "sha256:b0c7cb48ef0feef24b92f7464657772d02505c3e2f7b9c5b957d92e82dfbbcfe"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/queue-termination-v1-20260719-r2/APPROVAL-REQUEST.json",
+      "exists": true,
+      "sha256": "sha256:e0b97eeb21363c46a1ee2d3ac98c864e9bfc9498776e5c73cee6c3d1edbf4e4a"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/queue-termination-v1-20260719-r2/VALIDATION-SUMMARY.json",
+      "exists": true,
+      "sha256": "sha256:d49c305411b1ae024a3048c3a52632823b640f83e70f0ac1b2435a8a6d88d219"
+    }
+  ],
+  "residual_risks": [
+    {
+      "id": "EVOLVE-QUEUE-TERMINATION-R2-A3-NOT-APPROVED",
+      "severity": "high",
+      "status": "open",
+      "next_safe_action": "A separate Rule Governor reviews the R2 hash-bound packet and, only with current plan-bound A3 approval, promotes the two exact Portable targets first."
+    },
+    {
+      "id": "EVOLVE-QUEUE-TERMINATION-LEGACY-AUTHORIZATION-INVALID",
+      "severity": "high",
+      "status": "open",
+      "next_safe_action": "After Portable verification, independently issue a new exact mode-0600 legacy authorization with the two true stored-result hashes; do not reuse authorization 1f826846...."
+    },
+    {
+      "id": "EVOLVE-QUEUE-TERMINATION-A4-NOT-AUTHORIZED",
+      "severity": "high",
+      "status": "open",
+      "next_safe_action": "After separate recovery authorization and Portable verification, separately authorize Live sync, fresh-session validation, Current rebuild, and release gates."
+    }
+  ]
+}

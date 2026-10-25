@@ -1,0 +1,392 @@
+{
+  "schema": "paishu-bulk/final-parent-packet-v1",
+  "finished_at": "2026-10-04T18:20:31.474828+00:00",
+  "queue": {
+    "path": "00_RUNTIME_GOVERNANCE/queues/queue-20261005-residual-bulk-source4-successor-k.json",
+    "revision": 200,
+    "sha256": "4160f538f0264924ead217a418b692f4f09806495c01a773ff715b3c8a6edbd0",
+    "state": "PARTIAL",
+    "stage": "CLOSEOUT",
+    "counts": {
+      "BLOCKED": 0,
+      "CANCELLED": 0,
+      "FAILED": 0,
+      "MANUAL_CHECK": 39,
+      "PENDING": 0,
+      "READY": 0,
+      "RUNNING": 0,
+      "SKIPPED": 6,
+      "SUCCEEDED": 57,
+      "WAITING_APPROVAL": 0
+    },
+    "no_active_leases": true
+  },
+  "required7": [
+    {
+      "task_id": "VERIFY-BUILD-CURRENT-PACKAGE",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null,
+      "actual_command_receipts": []
+    },
+    {
+      "task_id": "VERIFY-RUNTIME-PARITY",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+          "--current-memory-profile-queue",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261005-residual-bulk-source4-successor-k.json"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-portable-runtime",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 63250,
+        "stdout_sha256": "7cd222ee455819db5bf89da0173aa487ffbddbbe2f2f57ac6ded4312bbe8b6dc"
+      },
+      "actual_command_receipts": [
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RUNTIME-PARITY-command1-COMMAND-RECEIPT.json",
+          "sha256": "940497e6bb7e931f64990374a0265e91cc630200f94abe85b254415ecc2176e8",
+          "exit_code": 0,
+          "stdout_sha256": "7cd222ee455819db5bf89da0173aa487ffbddbbe2f2f57ac6ded4312bbe8b6dc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 19.340071540995268
+        }
+      ],
+      "native_receipt": {
+        "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RUNTIME-PARITY-NATIVE-RECEIPT.json",
+        "sha256": "f98e9e052ae4f8dfacbb54460617ec4e3418d60ac8e895957128d311f431cded"
+      }
+    },
+    {
+      "task_id": "VERIFY-REGISTRY-DISCOVERY",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null,
+      "actual_command_receipts": []
+    },
+    {
+      "task_id": "VERIFY-RESTORE",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_restored_runtime.sh"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-restored-runtime",
+        "stderr_bytes": 113,
+        "stderr_sha256": "2c077bdba128ca0fb47263d37406350dc3338d6181c13e75167d8d96ba953550",
+        "stdout_bytes": 739,
+        "stdout_sha256": "29b2a80e4da1d2c901c0935871cae65b3268e834ae636d9fc1058a3da44ef946"
+      },
+      "actual_command_receipts": [
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RESTORE-command2-COMMAND-RECEIPT.json",
+          "sha256": "03e6d8687051d6403e7a3db166a762f26d5fb68b45cd7411e6dee40a0a09667c",
+          "exit_code": 0,
+          "stdout_sha256": "29b2a80e4da1d2c901c0935871cae65b3268e834ae636d9fc1058a3da44ef946",
+          "stderr_sha256": "2c077bdba128ca0fb47263d37406350dc3338d6181c13e75167d8d96ba953550",
+          "elapsed_seconds": 14.274901084019803
+        }
+      ],
+      "native_receipt": {
+        "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RESTORE-NATIVE-RECEIPT.json",
+        "sha256": "26feb0000a4da6af1beb0f9d162afcf9944d2e2dd657d30ef5d8ee9c58d4b4f0"
+      }
+    },
+    {
+      "task_id": "VERIFY-PACKAGE-FRESHNESS",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+          "--package",
+          "PAISHU-Codex-Current",
+          "--internal-current-selection",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-BULK-K-CURRENT-INTERNAL-SOURCE-POLICY.json",
+          "--internal-current-selection-sha256",
+          "44842391aebd8c5c09c3e1429444c0dbf0d596ba08bd8089413c6ba17eb20d7c"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-current-package-freshness",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 957,
+        "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30"
+      },
+      "actual_command_receipts": [
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-PACKAGE-FRESHNESS-command3-COMMAND-RECEIPT.json",
+          "sha256": "79d0e199da9e0ecdbb14ce06c039f2e779773a890367678cde0366d09b669e8d",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010082207998493686
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-PACKAGE-FRESHNESS-command4-COMMAND-RECEIPT.json",
+          "sha256": "0c7cb424e134e11942f5344db7988e9b192c14b973ca141c50b8af3e949a37ad",
+          "exit_code": 0,
+          "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 7.805745250021573
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-PACKAGE-FRESHNESS-command5-COMMAND-RECEIPT.json",
+          "sha256": "731ed33aa878ad353f4157cf50900d77f987dfdcd41117f9cab9fa291ef111c0",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010451250011101365
+        }
+      ],
+      "native_receipt": {
+        "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-PACKAGE-FRESHNESS-NATIVE-RECEIPT.json",
+        "sha256": "9bef91c716ffccf04bfe888e95cdc36692eb04721c8075d002d34ac3b14c6b55"
+      }
+    },
+    {
+      "task_id": "VERIFY-CHECKSUM",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_colleague_pack_checksum.sh",
+          "PAISHU-Codex-Current.SHA256.txt"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-current-checksum",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 228,
+        "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf"
+      },
+      "actual_command_receipts": [
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command10-COMMAND-RECEIPT.json",
+          "sha256": "382f2a5bd6f2429be3a6ffa2d62a04e9aa1fa0d80945429aa3ea430def48004a",
+          "exit_code": 0,
+          "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 1.5383213750028517
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command11-COMMAND-RECEIPT.json",
+          "sha256": "8ddf1ffc1765a7b178b27a5f0147eaceb58dbfe0484ff151f58651e3ae8cd857",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010591500002192333
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command12-COMMAND-RECEIPT.json",
+          "sha256": "4ad9f17d0e7c74f0058bf5fdb4bdd5201d8253fb3b0d0a722136a31fd47d401e",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010529000021051615
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command6-COMMAND-RECEIPT.json",
+          "sha256": "88edee92c7a00db21e0dd527ef4c4ebcb442f9c5bfb1f71f52f67a5b0cab4236",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010596917010843754
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command7-COMMAND-RECEIPT.json",
+          "sha256": "9b4a1e4a74b2f881fc98d5e5885ca01d55ebac2874347dffc4190394e94164bf",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010609416000079364
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command8-COMMAND-RECEIPT.json",
+          "sha256": "556b0300518187cfd8e18f9dfce89f301cd1ef1bc3206cbd13bf6a8bfda98637",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.011327625019475818
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-command9-COMMAND-RECEIPT.json",
+          "sha256": "aa0fb5a31086240fab6984aa343d3f5791589e2f6bdd0b8f0e85c30695efd7be",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.01159279199782759
+        }
+      ],
+      "native_receipt": {
+        "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-CHECKSUM-NATIVE-RECEIPT.json",
+        "sha256": "0a56c8a24684f3724b79ea384233b52ba92ab3e308feffa058f7f20b3590b99c"
+      }
+    },
+    {
+      "task_id": "VERIFY-RELEASE",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh",
+          "--package",
+          "PAISHU-Codex-Current"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "final-release-check",
+        "stderr_bytes": 753,
+        "stderr_sha256": "7a2501851c5a53b2c1e5aaaf5b9a854744d0047d14c090bc4e84c2aee61b274b",
+        "stdout_bytes": 32969,
+        "stdout_sha256": "9f4071c72d32bb16673d647e831dccf1b86d715f01890902999346f7b5feaf1f"
+      },
+      "actual_command_receipts": [
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command13-COMMAND-RECEIPT.json",
+          "sha256": "6766473ff6ac8109891b272b3438bdde8caec7ee11d9d0768bae993321cc6dc2",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010195832990575582
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command14-COMMAND-RECEIPT.json",
+          "sha256": "10bae03d25fe2d6ef7486855dd59d18ead98c52b538c7cee13e1d5d68e1de722",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010265666001942009
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command15-COMMAND-RECEIPT.json",
+          "sha256": "0968c37b39b5ee1b0a6e7b269822f37697939027e48e709da9b5d39b9da16ae6",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.01030599998193793
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command16-COMMAND-RECEIPT.json",
+          "sha256": "642d477381523322348f3838471602ffff1d364d79127f098cac789145ca5200",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.01023516702116467
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command17-COMMAND-RECEIPT.json",
+          "sha256": "42f82cb842e37a7b2a056ace3bdf29377dfca249b488a01b6477455ac0f217f0",
+          "exit_code": 0,
+          "stdout_sha256": "9f4071c72d32bb16673d647e831dccf1b86d715f01890902999346f7b5feaf1f",
+          "stderr_sha256": "7a2501851c5a53b2c1e5aaaf5b9a854744d0047d14c090bc4e84c2aee61b274b",
+          "elapsed_seconds": 254.16600574998301
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command18-COMMAND-RECEIPT.json",
+          "sha256": "d18d8fa21e0280fc8bf8f3d9078ce0f1421c232c535540449f5794f66ae87740",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010068000003229827
+        },
+        {
+          "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-command19-COMMAND-RECEIPT.json",
+          "sha256": "72f67ccebddb4eb00edeac1dd58c5aa02d0934f545251d3a5aa34734110b3b16",
+          "exit_code": 1,
+          "stdout_sha256": "571cf42a84acc77fdd35655653e46b52230388388042bf755415f21d872de611",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.010740125027950853
+        }
+      ],
+      "native_receipt": {
+        "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/VERIFY-RELEASE-NATIVE-RECEIPT.json",
+        "sha256": "010c9282b7f1a01ea46a69d22d736093b5fb909c8cac6463a2a0072c3baf5878"
+      }
+    }
+  ],
+  "native_final_receipt": {
+    "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/K-FINAL-NATIVE-QUEUE-RECEIPT.json",
+    "sha256": "11b85fff4403512427b5b1785387f4ecf3f7e279f4f072b4695975706f62749d"
+  },
+  "Current6": {
+    "one_builder": true,
+    "actual_post_hashes": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.zip": "28b8b650a4b679ef68fcb065ac3d30efa3777ebc4b15e875d9480f8c98160777",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.SHA256.txt": "040a96b5c42ac284945f90c20531f45148882c3d924e181c09830c05ba0e031e",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.install.sh": "7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.install.sh.SHA256.txt": "413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.system-prompt-runtime.txt": "7a2d7d0a650b9edeb4e47321ec382995f7f8911ba689caaed59e681c1f261fb8",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt": "76dd10da0f5cf48817b008fc668a0468d1b2f654004ec15eecf1a3e0ecbc8e56"
+    },
+    "build_receipt_path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/K-CURRENT6-NATIVE-ACTUAL-COMPLETION-RECEIPT.json",
+    "build_receipt_sha256": "91e3e6e36382affe8fe3d37438b8bff376f8cc9234df614b5a8664698a427ec9",
+    "root_physical_acceptance_sha256": "e4e8e3c2493e21549418f9bc8fbbca62840248b3ff240c01874ea764ef56f236"
+  },
+  "segments_index": {
+    "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/K-BULK-ACCEPTED-SEGMENT-INDEX.json",
+    "sha256": "e691ef0045907424d9039240a01d2ba3730c7bda147c4daa395cca4795b67b44"
+  },
+  "first_nonzero_and_protocol_index": {
+    "path": "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/residual-bulk-20261005/native-k/K-FIRST-FAILURES-AND-PROTOCOL-INDEX.json",
+    "sha256": "c15fe899f72ca024ef33b5bba568922350a0fd3354983db9a6fdb014e4465410"
+  },
+  "Source953": "One actual K STATUS suite 953/35eval/8governance exit0; stdout did not state skipcount. Release performed its standard Source validation chain; not an independent prefix rerun.",
+  "mutations": {
+    "Canonical_Source_leaf": 4,
+    "SourceSnapshot": 1,
+    "Home_Live_leaf": 5,
+    "derived_atomic_targets": 14,
+    "derived_changed_content": 2,
+    "Current_targets": 6,
+    "exact_SDK_metadata_event": 1,
+    "HostMemory_body": 0,
+    "provider_account": 0
+  },
+  "rights_categories": {
+    "manual": 206,
+    "recorded": 65,
+    "reviewed": 67
+  },
+  "all271_disposition_accepted": true,
+  "whole_rights_upgrade": 0,
+  "raw_memory_differences": 230,
+  "raw_memory_parity": false,
+  "workflow_evidence": {
+    "fresh_local_prior": 4,
+    "historical_local": 12,
+    "positive_gaps": 2,
+    "current_fresh_Eyes_metadata_only": 1,
+    "full18_backend_OAuth_privacy": false
+  },
+  "historical_J201": {
+    "preserved_task_count": 102,
+    "preserved_event_prefix": 204,
+    "previous_J200_all7_preserved": true
+  },
+  "execution_protocol_accepted": false,
+  "post_overlap_final_evidence_accepted": true,
+  "post_supplement_suffix_strictly_single_session": true,
+  "Globalaccepted": false,
+  "public_distribution_grant": false,
+  "K_closeout_SDK_backfill": false,
+  "Primary_project_hook": false,
+  "Root_only_summary_header_UI_hook": true
+}

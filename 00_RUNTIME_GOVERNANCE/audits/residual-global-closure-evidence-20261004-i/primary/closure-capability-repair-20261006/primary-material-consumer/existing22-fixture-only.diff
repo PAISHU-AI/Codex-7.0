@@ -1,0 +1,19 @@
+--- Source/tests/test_skill_material_ownership_supplement.py
++++ candidate/tests/test_skill_material_ownership_supplement.py
+@@ -30,6 +30,16 @@
+         self.material.parent.mkdir(parents=True)
+         self.material.write_bytes((SOURCE_ROOT / supplement.MEMBER_PATH).read_bytes())
+         self.packet = source.decode((CANDIDATE / supplement.SUPPLEMENT).read_bytes())
++        # Keep original one-member v1 regression fixtures after additive v2 activation.
++        if self.packet.get('schema_version') == supplement.SCHEMA_V2:
++            self.packet = {
++                'schema_version': supplement.SCHEMA,
++                'declaration_receipt': self.packet['declaration_receipt'],
++                'review_receipt': self.packet['member_review_receipts'][0]['review_receipt'],
++                'members': self.packet['members'][:1],
++                'excluded_scope': self.packet['excluded_scope'],
++                'mutation_authority': self.packet['mutation_authority'],
++            }
+         self.packet_path = self.project / supplement.SUPPLEMENT
+         self.packet_path.parent.mkdir(parents=True)
+         self.write_packet()

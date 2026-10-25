@@ -1,0 +1,55 @@
+{
+  "schema_version": "paishu-cio/bounded-read-api-probe-v1",
+  "checked_at": "2026-10-04T16:13:54.318719+00:00",
+  "source_sha256": "07ccc02c51eeb6f303a799f224109077df120920c4cd55030d434739e9a61e25",
+  "cases": [
+    {
+      "case": "J-AUDIT-REDACTED-FINGERPRINT.json",
+      "passed": true,
+      "validation_status": "partial",
+      "signature": "sha256:dbc61a9de7c52ad3b26d1a9e2d2c45a0c4dba8f98bede814a395401ac9f6d2de",
+      "database_access": false,
+      "timestamp_normalized_to_seconds": "2026-10-04T12:31:53+00:00"
+    },
+    {
+      "case": "J-REMEDIATE-REDACTED-FINGERPRINT.json",
+      "passed": true,
+      "validation_status": "partial",
+      "signature": "sha256:760c9db5ae6198524e6d6b3310accfaf973fdbe2a2f94c01f499aa8064f79a4e",
+      "database_access": false,
+      "timestamp_normalized_to_seconds": "2026-10-04T13:27:27+00:00"
+    },
+    {
+      "case": "reject-minimum_occurrences-before-open",
+      "passed": true,
+      "error": "minimum_occurrences must be between 3 and 1000",
+      "database_access": false
+    },
+    {
+      "case": "reject-minimum_runs-before-open",
+      "passed": true,
+      "error": "minimum_runs must be between 2 and minimum_occurrences",
+      "database_access": false
+    },
+    {
+      "case": "missing-database-fails-closed",
+      "passed": true,
+      "error": "database does not exist",
+      "database_created": false
+    },
+    {
+      "case": "candidates-readonly-routing-instrumentation",
+      "passed": true,
+      "scope": "mocked connection; not persisted Host state",
+      "sql_statement": "SELECT aggregate only",
+      "minimum_occurrences": 3,
+      "minimum_runs": 2,
+      "private_database_access": false
+    }
+  ],
+  "passed": 6,
+  "side_effect_guard": "Python audit hook denies write-open, sqlite-connect, network, subprocess, filesystem mutation",
+  "Host_DB_read": false,
+  "persisted_repetition_write": false,
+  "Source_Live_Current_Queue_Memory_write": false
+}

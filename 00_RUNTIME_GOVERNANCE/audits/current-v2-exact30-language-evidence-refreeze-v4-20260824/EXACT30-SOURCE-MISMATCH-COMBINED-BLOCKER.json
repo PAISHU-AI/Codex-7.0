@@ -1,0 +1,69 @@
+{
+  "schema_version": "paishu-rule-governor/current-v2-exact30-language-evidence-refreeze-blocker-v1",
+  "status": "BLOCKED_REAL_OR_UNRESOLVED",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 96,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "bindings": {
+    "v3_blocker_sha256": "9112b0ddb89545827e755c59f2355cb7eceaa72d2bf83e40fbc02cd3d5aad0b9",
+    "source_remediation_proposal_sha256": "73bd8119a77a0d1fafa483826ba6415493ff089262a9bdc81f5636f64d7cc7af",
+    "record_count": 30,
+    "record_set_digest": "777734c49940d86ea9a40d180a9a62fc306b7e355c3e300c86c514c7bbe87741",
+    "canonical_source_target_count": 16,
+    "source_prehash_match_count": 16,
+    "source_regular_file_count": 16,
+    "source_symlink_count": 0
+  },
+  "classification_counts": {
+    "env_reference": 0,
+    "nonliteral_expression": 0,
+    "safe_placeholder": 0,
+    "config_literal": 0,
+    "real_or_unresolved": 3,
+    "not_evaluated_after_forced_stop": 27
+  },
+  "forced_stop": {
+    "gate": "source_package_byte_parity",
+    "source_mismatch_record_count": 3,
+    "source_mismatch_requires_real_or_unresolved": true,
+    "minimal_context_read_performed": false,
+    "reason": "The frozen proposal itself proves three source/package byte mismatches. The v4 evidence standard requires immediate real_or_unresolved classification and forbids continuing to the remaining records."
+  },
+  "outputs": {
+    "evidence_map_created": false,
+    "transformation_map_created": false,
+    "candidate_proposal_created": false,
+    "candidate_files_created": false
+  },
+  "privacy": {
+    "raw_values_emitted": false,
+    "raw_match_fragments_emitted": false,
+    "account_data_emitted": false,
+    "token_or_password_emitted": false,
+    "private_key_body_emitted": false,
+    "sensitive_context_emitted": false
+  },
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new v4 isolated staging directory",
+    "this combined blocker"
+  ],
+  "rollback": "not_required",
+  "next_boundary": "The three source/package mismatch records require a separately authorized source-to-package transform audit before exact30 language evidence can be re-frozen."
+}

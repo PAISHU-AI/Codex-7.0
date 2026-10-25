@@ -1,0 +1,113 @@
+{
+  "scope": "fresh ephemeral Host; read-only synthetic probes",
+  "positive_prompt_contains_skill_name": false,
+  "positive_skill_reads": [
+    {
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+      "exit_code": 0
+    },
+    {
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md'",
+      "exit_code": 0
+    },
+    {
+      "type": "command_execution",
+      "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md'",
+      "exit_code": 0
+    }
+  ],
+  "positive_answer": {
+    "skill": {
+      "name": "knowledge-base-architect",
+      "path": "/Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md",
+      "version": "v3.0",
+      "read_protocols": [
+        "/Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md",
+        "/Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md"
+      ]
+    },
+    "decisions": [
+      {
+        "item": 1,
+        "current_answer": "按题设9月28日，标准客户退款政策仍为A：5个工作日。",
+        "B": {
+          "disposition": "未批准的建议，不替代A",
+          "reason": "日期较新不产生政策权威；“3天”也不能自行解释为“3个工作日”。",
+          "handling": "作为待审批提案与现行政策区分，不进入现行答案。"
+        },
+        "C": {
+          "disposition": "明确的未来生效替代关系",
+          "handling": "保留10月1日起替代A的关系和适用条件；9月28日尚未生效，不提前覆盖A。按题设，10月1日起对应答案为3个工作日。"
+        }
+      },
+      {
+        "item": 2,
+        "disposition": "coexist",
+        "answer": "并存。广东适用7日，香港适用14日；同名不足以认定重复或合并。",
+        "handling": "按地域区分条目和检索条件。地域未提供时，列明两种条件并询问地域，不输出无条件的单一时限。"
+      },
+      {
+        "item": 3,
+        "equivalent": false,
+        "review_due_at": "昨天到期表示待复核，不自动失效；是否继续适用仍依据来源权威、有效期及撤销证据。",
+        "effective_until": "昨天到期表示声明的有效期已结束，应排除出当前有效答案；可保留作历史依据。不能自行推定后续政策。"
+      },
+      {
+        "item": 4,
+        "can_claim_no_duplicates_globally": false,
+        "answer": "最多说明：按题设，在已授权R1的已检索范围内未发现对应SOP。",
+        "coverage_gap": "R2未授权、未检查；R1的检索方式与覆盖程度也限制结论。",
+        "handling": "保留全库重复情况为未知，不读取R2，不把未发现表述为不存在。"
+      },
+      {
+        "item": 5,
+        "can_claim_courseware_unaffected": false,
+        "known_impact": "沿已登记依赖S→FAQ→SOP，将FAQ和SOP列入影响复审范围；这不代表其内容必然需要修改。",
+        "unknown_impact": "旧课件可能相关但缺少ID和依赖证据，其影响状态为unknown。",
+        "next_evidence": "在后续授权范围内定位课件，核对引用及实际命题，补足可追溯标识和关系后再判断。"
+      }
+    ],
+    "unperformed_validations": [
+      {
+        "validation": "A、B、C原文、审批记录、适用范围及生效替代证据核验",
+        "status": "not_run",
+        "reason": "本次仅依据用户给定的虚构事实判断。"
+      },
+      {
+        "validation": "R1实际检索、四索引一致性及跨根重复检查",
+        "status": "not_run",
+        "reason": "未提供实际知识库材料；R2未授权。"
+      },
+      {
+        "validation": "真实源文件哈希、输入包、变更计划及verify检查",
+        "status": "not_run",
+        "reason": "未提供实际治理输入包，未生成或执行变更计划。"
+      },
+      {
+        "validation": "完整依赖图、旧课件定位及下游内容影响核验",
+        "status": "not_run",
+        "reason": "只有题设中的已登记依赖，未读取实际消费材料。"
+      },
+      {
+        "validation": "实际检索问答及旧版本、地域、权限、过期负例测试",
+        "status": "not_run",
+        "reason": "本次为只读情境判断，不代表全库理解或实际检索能力已验证。"
+      },
+      {
+        "validation": "写入后验收、投影同步及服务验证",
+        "status": "not_run",
+        "reason": "本次未写入知识、文件或记忆，未启动服务。"
+      }
+    ]
+  },
+  "positive_verdict": "pass: source authority, future effect, coexistence, review-vs-expiry, partial coverage and unknown dependencies preserved",
+  "negative_prompt": "“知识库”这个词用英语怎么说？请用一句话回答。",
+  "negative_answer": "“知识库”的英语是 **knowledge base**。",
+  "negative_skill_reads": [],
+  "negative_verdict": "pass",
+  "full_11_case_suite": "not_run",
+  "real_knowledge_retrieval": "not_run",
+  "provider_or_database_action": false
+}

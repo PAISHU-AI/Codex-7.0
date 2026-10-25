@@ -1,0 +1,139 @@
+test_actual_nonzero_preserves_failure (__main__.NativeTests.test_actual_nonzero_preserves_failure) ... ERROR
+test_authority_and_source_current_rejections (__main__.NativeTests.test_authority_and_source_current_rejections) ... ok
+test_child_load_and_effective_aggregate (__main__.NativeTests.test_child_load_and_effective_aggregate) ... ERROR
+test_full_base_and_lease_rejections (__main__.NativeTests.test_full_base_and_lease_rejections) ... ERROR
+test_metadata_drift_after_real_command (__main__.NativeTests.test_metadata_drift_after_real_command) ... ERROR
+test_no_context_child_rejects (__main__.NativeTests.test_no_context_child_rejects) ... ERROR
+test_source_upgrade_same_host_pair (__main__.NativeTests.test_source_upgrade_same_host_pair) ... ERROR
+test_timeout_original_stdio_saved (__main__.NativeTests.test_timeout_original_stdio_saved) ... ERROR
+test_unknown_child_authority_rejects (__main__.NativeTests.test_unknown_child_authority_rejects) ... ERROR
+
+======================================================================
+ERROR: test_actual_nonzero_preserves_failure (__main__.NativeTests.test_actual_nonzero_preserves_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 101, in test_actual_nonzero_preserves_failure
+    q=self.run_task(self.bind(),pb.TASKS[0]);self.assertEqual(q[pb.FIELD]['attempts'][0]['status'],'FAILED');self.assertEqual(q['tasks'],self.q['tasks'])
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 239, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_child_load_and_effective_aggregate (__main__.NativeTests.test_child_load_and_effective_aggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 73, in test_child_load_and_effective_aggregate
+    q=self.run_task(q,task)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 239, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_full_base_and_lease_rejections (__main__.NativeTests.test_full_base_and_lease_rejections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 152, in test_full_base_and_lease_rejections
+    q=self.bridge.start(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath));q[pb.FIELD]['native_frame']['active_attempt']['expires_at']='2000-01-01T00:00:00+00:00'
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_metadata_drift_after_real_command (__main__.NativeTests.test_metadata_drift_after_real_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 141, in test_metadata_drift_after_real_command
+    q=self.run_task(q,pb.TASKS[0])
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 239, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_no_context_child_rejects (__main__.NativeTests.test_no_context_child_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 81, in test_no_context_child_rejects
+    q=self.bind();q=self.bridge.start(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath));env=dict(self.env);env.pop(cli.CONTEXT_ENV);env.pop(cli.HASH_ENV)
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_source_upgrade_same_host_pair (__main__.NativeTests.test_source_upgrade_same_host_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 95, in test_source_upgrade_same_host_pair
+    for t in pb.TASKS:q=self.run_task(q,t)
+                        ~~~~~~~~~~~~~^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 239, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_timeout_original_stdio_saved (__main__.NativeTests.test_timeout_original_stdio_saved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 109, in test_timeout_original_stdio_saved
+    self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install();q=self.run_task(self.bind(),pb.TASKS[0]);self.assertEqual(q[pb.FIELD]['attempts'][0]['command_evidence']['exit_code'],124)
+                                                                                             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 239, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+======================================================================
+ERROR: test_unknown_child_authority_rejects (__main__.NativeTests.test_unknown_child_authority_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 125, in test_unknown_child_authority_rejects
+    q=self.bind();q=self.bridge.start(pb.TASKS[0],q['revision'],r.sha256_file(self.qpath))
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 164, in start
+    view=self.effective(q);record=view['tasks'][task]
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task,check_metadata=check_metadata)
+TypeError: PostbuildResume.view() got an unexpected keyword argument 'check_metadata'
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.340s
+
+FAILED (errors=8)

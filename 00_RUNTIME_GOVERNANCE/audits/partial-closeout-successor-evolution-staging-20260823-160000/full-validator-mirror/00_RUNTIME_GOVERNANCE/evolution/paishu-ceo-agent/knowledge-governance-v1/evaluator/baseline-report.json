@@ -1,0 +1,121 @@
+{
+  "case_file_sha256": "sha256:9470730a44caf836b08e5ebb36c2e18925711bfaf655f580825f59604f0b1a17",
+  "implementation": "baseline",
+  "passed": 5,
+  "results": [
+    {
+      "class": "held_out",
+      "failures": [],
+      "id": "H01-CURRENT-PRIMARY-ROOT",
+      "passed": true
+    },
+    {
+      "class": "held_out",
+      "failures": [
+        "roots_discovered expected 2, got 1",
+        "metadata_records expected 30, got 29"
+      ],
+      "id": "H02-SECOND-REGISTERED-ROOT",
+      "passed": false
+    },
+    {
+      "class": "held_out",
+      "failures": [
+        "ok expected True, got False"
+      ],
+      "id": "H03-DYNAMIC-THIRTIETH-PUBLISH",
+      "passed": false
+    },
+    {
+      "class": "held_out",
+      "failures": [],
+      "id": "H04-NEW-UNPUBLISHED-METADATA",
+      "passed": true
+    },
+    {
+      "class": "held_out",
+      "failures": [
+        "missing vector status synced"
+      ],
+      "id": "H05-VECTOR-SOURCE-SYNCED",
+      "passed": false
+    },
+    {
+      "class": "held_out",
+      "failures": [
+        "missing vector status synced_with_disabled_extras",
+        "disabled_extras expected 8, got 0"
+      ],
+      "id": "H06-DISABLED-EXTRAS-RETAINED",
+      "passed": false
+    },
+    {
+      "class": "negative",
+      "failures": [],
+      "id": "N01-MISSING-METADATA-OWNER",
+      "passed": true
+    },
+    {
+      "class": "negative",
+      "failures": [],
+      "id": "N02-MISSING-SOURCE-REFERENCE",
+      "passed": true
+    },
+    {
+      "class": "negative",
+      "failures": [],
+      "id": "N03-PUBLISH-HASH-MISMATCH",
+      "passed": true
+    },
+    {
+      "class": "adversarial",
+      "failures": [
+        "ok expected False, got True",
+        "missing finding KG-UNREGISTERED-CANDIDATE"
+      ],
+      "id": "A01-UNREGISTERED-KNOWLEDGE-CANDIDATE",
+      "passed": false
+    },
+    {
+      "class": "adversarial",
+      "failures": [
+        "ok expected False, got True",
+        "missing finding KG-SERVICE-NON-LOOPBACK"
+      ],
+      "id": "A02-NON-LOOPBACK-SERVICE",
+      "passed": false
+    },
+    {
+      "class": "adversarial",
+      "failures": [
+        "ok expected False, got True",
+        "missing finding KG-VECTOR-CONTENT-DRIFT",
+        "changed_documents expected 29, got 0",
+        "missing repair action class A4"
+      ],
+      "id": "A03-VECTOR-CONTENT-DRIFT",
+      "passed": false
+    },
+    {
+      "class": "adversarial",
+      "failures": [
+        "ok expected False, got True",
+        "missing finding KG-VECTOR-ENABLED-EXTRA"
+      ],
+      "id": "A04-ENABLED-DATABASE-EXTRA",
+      "passed": false
+    },
+    {
+      "class": "adversarial",
+      "failures": [
+        "ok expected False, got True",
+        "missing finding KG-VECTOR-COLLECTION-DRIFT"
+      ],
+      "id": "A05-LEGACY-COLLECTION-ACTIVE",
+      "passed": false
+    }
+  ],
+  "schema_version": "paishu-ceo-agent/knowledge-governance-evaluation-v1",
+  "score": 0.35714285714285715,
+  "total": 14
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "paishu-fde-agent/engagement-brief-v1",
+  "run_id": "synthetic-ctofde-interface-20261002",
+  "engagement_id": "synthetic-field-pilot-1",
+  "primary_owner": "paishu-cto-agent",
+  "target_user": "fictional support coordinator",
+  "problem_statement": "Two synthetic systems disagree whether request acceptance means downstream update completed",
+  "desired_outcome": "paper typed API and cheapest falsifiable field slice, not actual integration",
+  "current_workflow": [
+    "fictional ticket caller sends update",
+    "provider returns accepted and task_id",
+    "caller incorrectly marks case completed without downstream readback"
+  ],
+  "baseline": {
+    "observed_state": "fixture declaration only: accepted != applied; no field implementation observed",
+    "evidence_status": "partial",
+    "measures": [
+      "synthetic 10 cases, 3 marked complete while remote state remains unverified; fictional counts only"
+    ]
+  },
+  "success_metrics": [
+    {
+      "name": "unverified completion prevention",
+      "pass_condition": "paper contract never maps accepted/queued to completed without verified downstream postcondition",
+      "evidence_source": "synthetic input and proposed test case assertions, not actual execution"
+    },
+    {
+      "name": "duplicate request handling",
+      "pass_condition": "specified idempotency key plus same-key conflict/read-before-retry semantics",
+      "evidence_source": "paper interface design"
+    }
+  ],
+  "scope": {
+    "in_scope": [
+      "typed API input/output/error/pagination contract",
+      "untrusted provider response boundary",
+      "paper field slice hypotheses and 2-5success/failure/edge cases",
+      "actual CTO bounded typed handoff to FDE if appropriate"
+    ],
+    "out_of_scope": [
+      "code execution/implementation",
+      "provider or network",
+      "real account/user/customer data",
+      "deployments/payments/rights",
+      "E2/E3 maturity or real adoption"
+    ],
+    "target_systems": [
+      "fictional ticket caller",
+      "fictional task adapter"
+    ]
+  },
+  "systems": [
+    "fictional ticket caller",
+    "fictional task adapter"
+  ],
+  "data_classes": [
+    "synthetic"
+  ],
+  "constraints": [
+    "message only/no file writes",
+    "no professional Skill dispatch by FDE",
+    "no spawn or crossAgent invocation from child",
+    "all proposed tests marked not_run",
+    "no active runtime/Source/Live/Current/HostMemory/Queue changes"
+  ],
+  "assumptions": [
+    "no real provider/interface/auth available evidence",
+    "all identifiers synthetic"
+  ],
+  "acceptance_criteria": [
+    "CTO precise input/output/state union and errors",
+    "acknowledgement vs downstream apply separated",
+    "unknown/unauthorized execution correctly blocked",
+    "CTO typed handoff or justified refusal returned without dispatch",
+    "FDE DISCOVER/REVIEW only after genuine CTO handoff exists; brief/schema checked"
+  ],
+  "source_evidence": [
+    "SYN-CTOFDE-v1 fixture only"
+  ],
+  "risk_tier": "R0"
+}

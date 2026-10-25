@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu://schemas/project-execution-profile-v1",
+  "title": "PAISHU Project Execution Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "project_root",
+    "source_sha256",
+    "participants",
+    "lifecycle",
+    "protected_assets_manifest",
+    "mutation_authority"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu/project-execution-profile-v1"},
+    "profile_id": {"type": "string", "minLength": 1},
+    "project_root": {"type": "string", "minLength": 1},
+    "source_sha256": {"$ref": "#/$defs/sha256"},
+    "participants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_access_surface",
+        "agent_execution_surface",
+        "user_visible_delivery_surface",
+        "verification_owner",
+        "unavailable_user_actions",
+        "platform_permission_required"
+      ],
+      "properties": {
+        "user_access_surface": {"$ref": "#/$defs/nonEmptyStringArray"},
+        "agent_execution_surface": {"$ref": "#/$defs/nonEmptyStringArray"},
+        "user_visible_delivery_surface": {"$ref": "#/$defs/nonEmptyStringArray"},
+        "verification_owner": {"type": "string", "minLength": 1},
+        "unavailable_user_actions": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "platform_permission_required": {"type": "boolean"}
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entrypoint",
+        "working_directory",
+        "start_argv",
+        "health_probe",
+        "idempotent",
+        "non_blocking",
+        "recovery_triggers",
+        "secret_policy"
+      ],
+      "properties": {
+        "entrypoint": {"type": "string", "minLength": 1},
+        "working_directory": {"type": "string", "minLength": 1},
+        "start_argv": {"$ref": "#/$defs/nonEmptyStringArray"},
+        "health_probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "target", "timeout_seconds"],
+          "properties": {
+            "kind": {"enum": ["http", "tcp", "command", "file", "custom"]},
+            "target": {"type": "string", "minLength": 1},
+            "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 300},
+            "expected_result": {"type": "string", "minLength": 1}
+          }
+        },
+        "idempotent": {"const": true},
+        "non_blocking": {"const": true},
+        "recovery_triggers": {"$ref": "#/$defs/nonEmptyStringArray"},
+        "secret_policy": {"const": "no-secrets-in-profile-or-entrypoint"}
+      }
+    },
+    "environment_bindings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "source", "required", "sensitivity"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+          "source": {"enum": ["process-env", "host-injected", "secret-manager-reference", "runtime-generated", "config-reference"]},
+          "required": {"type": "boolean"},
+          "sensitivity": {"enum": ["public", "non-secret", "secret-reference"]},
+          "description": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "protected_assets_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "mutation_authority": {"const": false},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

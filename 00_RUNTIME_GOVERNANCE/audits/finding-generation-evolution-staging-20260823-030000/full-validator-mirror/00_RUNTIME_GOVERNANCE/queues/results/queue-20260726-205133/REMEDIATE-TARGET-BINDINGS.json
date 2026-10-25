@@ -1,0 +1,57 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-TARGET-BINDINGS",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Frozen exact targets and current canonical pre-hashes for the two active fresh Findings. G01 binds five Portable project targets for the explicit preserve contract, parity/restore validator, and regression coverage; G05 binds five observed Live user-skill mirror targets. The two explicit Live-only Agent files remain preserve/no-op and are not deletion targets. No target was modified.",
+  "evidence_refs": [
+    "plan-digest:346fd1ef7ff1e914eb97100228e97e0085d2567bba77b19bfb603976c64e4bfe",
+    "audit-id:audit-20260726-205133",
+    "finding-snapshot:2a21fc1f5f7ca5826dabd847937ca984872db5770eb28d23e6b040c9a4cc6118",
+    "target-prehashes:computed-current-canonical-sha256-path",
+    "g01:5-portable-project-targets",
+    "g05:5-live-user-skill-targets",
+    "preserve-live-only:paishu-ceo-agent/task_queue.py,paishu-ceo-agent/test_queue_e2e.py",
+    "boundary:no-target-mutation:no-delete"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false,
+  "finding_bindings": [
+    {
+      "finding_id": "G01-LIVE-RUNTIME-PARITY-DRIFT",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_runtime_preservation.py"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json": "missing",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py": "da17e0280995574d82750ab1d9c6e7ae1691dca90df8ae63056b0e4667d703fd",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh": "9f422b0498e7b3ac3582d9d3602fe7e35992680e96bda8945ca6b0da6b0758ea",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py": "52190005a42abdb7859b77877de688f2393e86fbd5943622af60e929afb3fa00",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_runtime_preservation.py": "missing"
+      },
+      "compensation_scope": "A3 Portable-first preserve-contract, parity-validator, restore-preflight, and regression-test repair with no deletion; re-run parity and restore gates before any A4 Live mirror."
+    },
+    {
+      "finding_id": "G05-LIVE-USER-SKILL-PARITY",
+      "target_realpaths": [
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/automation-boundary-style.md",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/decision-interaction-style.md",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/automation-boundary-style.md": "d286de4c48783004644b93460eaec3f65bd2d0ff0e513bd940d5aad0d2bde5a1",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/decision-interaction-style.md": "6673ad1fba1269eefab1b9559f5897bfa92cb342fb90f490a39bc2d4e0658d47",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/role-mesh-style.md": "0ec7cc0af2ef5c15f3f9b64a2554c5db396b4bd5ad534d4000d09ca377416c15",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md": "850c6f70ebe6110c44aa75ab8fa7625d2e2c52ef902957fbba90bbb1820b205e",
+        "/Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md": "cd1d88fdb4984e97786aa2ed0f0aca3c077dc29cf4eed71000df79926f5560df"
+      },
+      "compensation_scope": "A4 exact Portable-first mirror of the five canonical user-skill files to their bound Live targets; preserve both explicit Live-only Agent files and apply no deletion."
+    }
+  ]
+}

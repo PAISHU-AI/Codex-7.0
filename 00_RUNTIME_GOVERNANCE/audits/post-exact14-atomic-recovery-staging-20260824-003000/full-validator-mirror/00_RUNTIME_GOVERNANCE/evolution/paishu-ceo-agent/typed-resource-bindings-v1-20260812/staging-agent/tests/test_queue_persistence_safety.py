@@ -1,0 +1,101 @@
+from __future__ import annotations
+
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+
+AGENT = Path(__file__).resolve().parents[1]
+SCRIPT = AGENT / "scripts/task_queue.py"
+CATALOG = AGENT / "contracts/executable-task-catalog.json"
+SPEC = importlib.util.spec_from_file_location("task_queue_persistence", SCRIPT)
+QUEUE = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(QUEUE)
+
+
+class QueuePersistenceSafetyTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name).resolve()
+        self.project = self.root / "project"
+        self.project.mkdir()
+        self.queue_path = self.root / "queue.json"
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def init(self) -> dict:
+        return QUEUE.init_queue(
+            CATALOG,
+            self.project,
+            self.queue_path,
+            "run-persistence-safety",
+            "STATUS",
+            None,
+            None,
+        )
+
+    @staticmethod
+    def invalidate(value: dict, field: str) -> None:
+        value[field] = {
+            "schema_version": "BOGUS",
+            "project_root": "relative",
+            "catalog_sha256": "bad",
+        }[field]
+
+    def test_mutate_validates_before_atomic_write(self) -> None:
+        for field in ("schema_version", "project_root", "catalog_sha256"):
+            with self.subTest(field=field):
+                if self.queue_path.exists():
+                    self.queue_path.unlink()
+                state = self.init()
+                before = self.queue_path.read_bytes()
+                with self.assertRaises(QUEUE.QueueError):
+                    QUEUE.mutate(
+                        self.queue_path,
+                        state["revision"],
+                        lambda value, selected=field: self.invalidate(
+                            value, selected
+                        ),
+                    )
+                self.assertEqual(self.queue_path.read_bytes(), before)
+                QUEUE.load_queue(self.queue_path)
+
+    def test_owned_lease_mutation_validates_before_atomic_write(self) -> None:
+        state = self.init()
+        task_id = "STATUS-AGENT-INTEGRITY"
+        claimed = QUEUE.claim_task(
+            self.queue_path,
+            task_id,
+            "persistence-test",
+            60,
+            state["revision"],
+        )
+        token = claimed["tasks"][task_id]["lease"]["token"]
+        before = self.queue_path.read_bytes()
+        with self.assertRaises(QUEUE.QueueError):
+            QUEUE.mutate_owned_lease(
+                self.queue_path,
+                task_id,
+                token,
+                lambda value: self.invalidate(value, "schema_version"),
+            )
+        self.assertEqual(self.queue_path.read_bytes(), before)
+        QUEUE.load_queue(self.queue_path)
+
+    def test_init_validates_before_first_publish(self) -> None:
+        with mock.patch.object(
+            QUEUE,
+            "validate_queue_data",
+            side_effect=QUEUE.QueueError("synthetic validation failure"),
+        ):
+            with self.assertRaises(QUEUE.QueueError):
+                self.init()
+        self.assertFalse(self.queue_path.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

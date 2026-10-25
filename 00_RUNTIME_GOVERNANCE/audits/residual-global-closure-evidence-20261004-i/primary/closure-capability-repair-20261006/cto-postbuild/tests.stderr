@@ -1,0 +1,44 @@
+test_e2e_handlers_and_original_history (__main__.Tests.test_e2e_handlers_and_original_history) ... ERROR
+test_negative_order_history_and_failed_attempt (__main__.Tests.test_negative_order_history_and_failed_attempt) ... ERROR
+test_negative_revision_queue_and_lease (__main__.Tests.test_negative_revision_queue_and_lease) ... ok
+test_negative_source_current_live_and_auth_drift (__main__.Tests.test_negative_source_current_live_and_auth_drift) ... ok
+test_negative_unstable_and_rawparity (__main__.Tests.test_negative_unstable_and_rawparity) ... ok
+
+======================================================================
+ERROR: test_e2e_handlers_and_original_history (__main__.Tests.test_e2e_handlers_and_original_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/cto-postbuild/test_postbuild_resume.py", line 123, in test_e2e_handlers_and_original_history
+    q,out,err=self.ctl.attempt(q,task)
+              ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/cto-postbuild/postbuild_resume.py", line 268, in attempt
+    self.r.validate_result(result, task_id, rec, view)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_10.py", line 511, in validate_result
+    _str_list(value.get("evidence_refs"), "evidence_refs", nonempty=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_03.py", line 204, in _str_list
+    raise QueueError(f"{label} must be {'a non-empty' if nonempty else 'an'} array")
+candidate_sdk.QueueError: evidence_refs must be a non-empty array
+
+======================================================================
+ERROR: test_negative_order_history_and_failed_attempt (__main__.Tests.test_negative_order_history_and_failed_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/cto-postbuild/test_postbuild_resume.py", line 163, in test_negative_order_history_and_failed_attempt
+    failed,out,err=self.ctl.attempt(q,pb.TASKS[0]);self.assertEqual(err,b'synthetic failure\n')
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/cto-postbuild/postbuild_resume.py", line 268, in attempt
+    self.r.validate_result(result, task_id, rec, view)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_10.py", line 511, in validate_result
+    _str_list(value.get("evidence_refs"), "evidence_refs", nonempty=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_03.py", line 204, in _str_list
+    raise QueueError(f"{label} must be {'a non-empty' if nonempty else 'an'} array")
+candidate_sdk.QueueError: evidence_refs must be a non-empty array
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.248s
+
+FAILED (errors=2)

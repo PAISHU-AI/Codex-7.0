@@ -1,0 +1,29 @@
+{
+  "schema_version": "paishu-runtime-preservation-contract-v2",
+  "authority": "portable-runtime",
+  "policy": "no-delete exact Live-only regular-file preservation",
+  "surface": "custom_agents",
+  "source_root": "portable-runtime/.codex/agents",
+  "target_root": "$HOME/.codex/agents",
+  "delete_authority": false,
+  "conflicts_allowed": false,
+  "symlink_allowed": false,
+  "preserved_live_only_files": [
+    {
+      "relative_path": "paishu-ceo-agent/task_queue.py",
+      "source_path": "00_RUNTIME_GOVERNANCE/state/live-only-compatibility-shims/paishu-ceo-agent/task_queue.py",
+      "expected_sha256": "c403b267d324caad37954709cad95af25d84221bceac27597a793fe1491e8f22",
+      "max_bytes": 2048,
+      "target_canonical_path": "paishu-ceo-agent/scripts/task_queue.py",
+      "reason": "Live-only compatibility wrapper explicitly preserved for legacy root-level command paths; canonical implementation remains scripts/task_queue.py."
+    },
+    {
+      "relative_path": "paishu-ceo-agent/test_queue_e2e.py",
+      "source_path": "00_RUNTIME_GOVERNANCE/state/live-only-compatibility-shims/paishu-ceo-agent/test_queue_e2e.py",
+      "expected_sha256": "656662bd9bfad6598c1dcae8c225ab376951f0e98d4583d5f6f97a7ad46f3eb5",
+      "max_bytes": 2048,
+      "target_canonical_path": "paishu-ceo-agent/tests/test_queue_e2e.py",
+      "reason": "Live-only compatibility wrapper test entry explicitly preserved for legacy root-level command paths; canonical test remains tests/test_queue_e2e.py."
+    }
+  ]
+}

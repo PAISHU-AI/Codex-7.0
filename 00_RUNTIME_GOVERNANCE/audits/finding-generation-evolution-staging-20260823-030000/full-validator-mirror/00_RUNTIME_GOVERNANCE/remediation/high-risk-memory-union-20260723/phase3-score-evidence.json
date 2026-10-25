@@ -1,0 +1,78 @@
+{
+  "schema": "paishu-score-review-evidence/v1",
+  "mutation_authority": false,
+  "records": [
+    {
+      "id": "checksum",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "PAISHU-Codex-Current.SHA256.txt",
+      "summary": "Current ZIP checksum passed after rebuild; SHA-256 a45a386275bd5ce3df417b92b955be47a49dabc22bea79898baebd00544d7a6f.",
+      "currentness": "current"
+    },
+    {
+      "id": "restore_dry_run",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/verify_restored_runtime.sh",
+      "summary": "Restored runtime verification passed with live/portable parity: 294 skills, 144 memory files, two custom agents, and 11 agent skills.",
+      "currentness": "current"
+    },
+    {
+      "id": "package_freshness",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+      "summary": "Package freshness passed for portable_to_package_dir, portable_to_package_zip, source_to_package_dir, and source_to_package_zip.",
+      "currentness": "current"
+    },
+    {
+      "id": "final_release",
+      "dimension": "READY",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "PAISHU Codex V6.0 final release checks are clean, including runtime parity, package freshness, CEO/Cleaner validators, GPT-Image-2 system checks, and cleanup_targets=0.",
+      "currentness": "current"
+    },
+    {
+      "id": "fresh_session_discovery",
+      "dimension": "READY",
+      "level": "D",
+      "status": "manual_check",
+      "source": "Codex fresh task probe",
+      "summary": "Independent fresh-session discovery was not run because creating a new Codex task requires explicit user instruction.",
+      "currentness": "unknown"
+    },
+    {
+      "id": "fresh_queue_closeout",
+      "dimension": "READY",
+      "level": "D",
+      "status": "manual_check",
+      "source": "GLOBAL_CONTROL_PLANE queue closeout",
+      "summary": "No new fresh GLOBAL_CONTROL_PLANE queue was created or closed in this bounded third phase; this phase used direct release validators and post-delivery closeout only.",
+      "currentness": "unknown"
+    },
+    {
+      "id": "control_plane_validator",
+      "dimension": "CTRL",
+      "level": "A",
+      "status": "pass",
+      "source": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+      "summary": "Final release gate validated paishu-ceo-agent with catalog-backed fixed handlers, 389 unit tests, 35 eval cases, and 16 negative evals.",
+      "currentness": "current"
+    },
+    {
+      "id": "runtime_health",
+      "dimension": "GOV",
+      "level": "A",
+      "status": "pass",
+      "source": "python3 -B scripts/paishu_runtime_health.py --format json",
+      "summary": "Runtime health overall_status=PASS after Current rebuild, with codex_skills, codex_memories, custom_agents, and agent_skills parity all PASS.",
+      "currentness": "current"
+    }
+  ]
+}

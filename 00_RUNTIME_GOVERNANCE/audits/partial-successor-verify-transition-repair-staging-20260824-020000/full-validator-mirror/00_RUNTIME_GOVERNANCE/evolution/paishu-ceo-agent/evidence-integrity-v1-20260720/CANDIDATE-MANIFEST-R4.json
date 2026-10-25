@@ -1,0 +1,111 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-candidate-manifest-v1",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "parent_run_id": "run-20260720-evidence-integrity-evolution-r4",
+  "review_round": "R4",
+  "state": "WAITING_APPROVAL",
+  "evaluation": {
+    "manifest": "EVALUATION-MANIFEST-R4.json",
+    "manifest_sha256": "sha256:90e0e2fa45324fbbf4509fa4b2db5cff526f67a873b984f80e1d8e1dbc28df05",
+    "evaluator_sha256": "sha256:9c6e49a26fd82795b86a4cb83634afa5343f0e8daececeb57d80d0998fa17ed1",
+    "frozen_cases_sha256": "sha256:73db3c0e6cbd253940e979d8b85c74409740f627a442c64cd55bf49214cc461d",
+    "baseline_report": "evidence-r4/BASELINE-REPORT-R4.json",
+    "baseline_report_sha256": "sha256:73ec4fc1f45ba9301f418c057601de763add1df909b1e9c71a53c1ffcf2aec46",
+    "baseline_score": 0.7894736842105263,
+    "baseline_passed": 15,
+    "candidate_report": "evidence-r4/CANDIDATE-REPORT-R4.json",
+    "candidate_report_sha256": "sha256:f056ab81cff347d3f4843abf780608dc388ec21b55a58a150ba733c0bfe3d348",
+    "candidate_score": 1.0,
+    "candidate_passed": 19,
+    "total": 19,
+    "minimum_effect": 0.01,
+    "critical_failure_added": false,
+    "protected_metric_regressed": false
+  },
+  "candidate_hashes": {
+    "proposal_bundle_sha256": "sha256:f4627a730955a8337f460e0ab3acc90426777014bb35b50b8b793e46f1d0cb7d",
+    "staging_tree_sha256": "sha256:ebc9c6b1121fd4fc142141ce68642c4ada92316d343f5f7e2402071f94b50329",
+    "staging_tree_file_count": 53,
+    "tree_hash_algorithm": "sha256(canonical-json sorted relative path and file sha256 rows)"
+  },
+  "proposal_targets": [
+    {
+      "relative_target": "contracts/g01-g15-audit.md",
+      "pre_sha256": "sha256:df5610ef817e3cc02e8b38eb1578efbceeef253c5e43ad83f0ab3d9410e23b02",
+      "post_sha256": "sha256:8c5f9f7cfe3ad11b5d380fd3e14dc6bc1e55d95484194ffe5415dd589662aa43"
+    },
+    {
+      "relative_target": "contracts/status-audit-remediate-queue.md",
+      "pre_sha256": "sha256:7f958ddd606ff6c0d982f81d7ceda944c78ac73a0c8c6fd2bef6e6ca4857767e",
+      "post_sha256": "sha256:9c7f53bbfe49184183300e0c110c61cf84f39ca0ad399aaea60015310571c926"
+    },
+    {
+      "relative_target": "scripts/task_queue.py",
+      "pre_sha256": "sha256:64b8d445e235d2bdd4dec63049100b5e82ed75ea849ec3a99b3d1b2abd6bda93",
+      "post_sha256": "sha256:eb064634a873dad2bbeb3526ec922d1839ad1b1cf7c67f2d4f06c04ac42d4247"
+    },
+    {
+      "relative_target": "scripts/validate_audit_artifacts.py",
+      "pre_sha256": "sha256:9f25f79e6eb0ab3fec2f2ae5e131464682e99b75237e563636cdf972c0d61b12",
+      "post_sha256": "sha256:d75e443ce026a89218aa63095c55a121d93cc34269559b586a384f7989d5a765"
+    },
+    {
+      "relative_target": "scripts/validate_internal_capabilities.py",
+      "pre_sha256": "sha256:b19efca00c50d8d311571c2b6437e9f4f25be2556ae5f5d6717a24612c8ecdd2",
+      "post_sha256": "sha256:c00648a5fe1eaaf7f8e47dba8eb84a0526ea726e17818293dbe92a135fb34f0e"
+    }
+  ],
+  "independent_integration": {
+    "report": "evidence-r4/INTEGRATION-REPORT-R4.json",
+    "report_sha256": "sha256:4351865d9d8d4b47b23c5224dc06f32862acd6567fcae506700d8c3c436f8d00",
+    "staging_tree_sha256": "sha256:d695d4e9e05d8f4df0647acec06844c7ee164a16b7cc5e2ed9243d735c552ba2",
+    "formal_test_targets": [
+      "tests/test_validate_audit_artifacts.py",
+      "tests/test_fresh_session_memory_settlement.py",
+      "tests/test_queue_e2e.py"
+    ]
+  },
+  "prehash_source_audit": {
+    "path": "PREHASH-SOURCE-AUDIT-R4.json",
+    "sha256": "sha256:223ad4a8904a6adab5d0b6980db427514668296af472fc70bebb1c40191e7bc3",
+    "binding_count": 8,
+    "authority": "canonical Portable realpaths only",
+    "current_or_old_staging_used": false
+  },
+  "validation": {
+    "frozen_evaluation": "19/19",
+    "focused_integration_tests": "30/30",
+    "full_agent_tests": "336/336",
+    "portable_capability_validator": "pass_in_isolated_candidate",
+    "live_style_capability_validator": "pass_in_isolated_shadow",
+    "current_builder_changed": false,
+    "current_residue_contract_protected": true,
+    "current_memory_inventory": {
+      "portable_file_count": 120,
+      "live_file_count": 119,
+      "difference_count": 20,
+      "portable_digest": "sha256:6e2863f7610aafbedbd57c0036304dff9f98b8cd2610606fcb633cb1149607a6",
+      "live_digest": "sha256:a11c6da631d0d3f07d0ee8f2fce4e85bda6b1c7262312f6e89633bad8aa1f012",
+      "stable_double_inventory": true,
+      "source": "direct-read-only-double-inventory"
+    }
+  },
+  "protected_surfaces": {
+    "evaluator_unchanged_after_freeze": true,
+    "frozen_cases_unchanged_after_freeze": true,
+    "canonical_protected_tests_unchanged": true,
+    "catalog_unchanged": true,
+    "handler_surface_unchanged": true,
+    "canonical_portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "historical_queue_unchanged": true,
+    "historical_queue_sha256": "sha256:ca060deeac7f11ec815617b5f7f72a5bd7d9722a61753f7734456b143974aaa1",
+    "authorization_manufactured": false
+  },
+  "promotion_plan_sha256": "sha256:699510a42738e54c6dcd589b821ddb310e02e82ec91196a0dd1762596d9beb5c",
+  "promotion_authority": false,
+  "self_promotion": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

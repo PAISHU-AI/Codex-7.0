@@ -1,0 +1,91 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "queue-phase-slice-v2-20260719",
+  "candidate_id": "queue-phase-slice-v2-20260719",
+  "parent_run_id": "run-20260719-queue-phase-slice-v2-evolution",
+  "frozen_at": "2026-07-19T13:10:39Z",
+  "frozen_before_staging": true,
+  "evaluator_owner": "rule-governor",
+  "candidate_source_manifest_hash": "sha256:08e29ddb60433836dbc7acf5bcae993af2de2ce18f4d7cc3b260a812c924edda",
+  "baseline_hash": "sha256:3699d17cc373eaac28967ed793177a2f8ed2b76800c509bcc58a3b1b8a2f4e88",
+  "scoring": {
+    "primary_metric": "focused_queue_pass_ratio",
+    "baseline_score": 0.9024390243902439,
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.05,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "required_gates": [
+    "focused-queue-41",
+    "full-agent-unittest-suite",
+    "routing-eval-all-cases",
+    "internal-capability-registry-validator",
+    "catalog-validator-103",
+    "portable-agent-validator",
+    "runtime-version-contract-validator",
+    "legacy-continuation-fail-closed",
+    "evolution-ledger-validator",
+    "source-hash-stability"
+  ],
+  "critical_cases": [
+    "full-status-audit-remediate-verify-closeout",
+    "mixed-a3-a4-phase-slices-and-reapproval",
+    "expired-a3-lease-reapproval-and-exhaustion",
+    "cloned-audit-ledger-continuation"
+  ],
+  "held_out_cases": [
+    "catalog-completeness-and-handler-safety",
+    "continuation-authorization-tamper",
+    "continuation-prefix-artifact-registry-engine-drift",
+    "continuation-nonterminal-cancelled-leased-extra-task",
+    "continuation-shape-carryover-and-replay",
+    "continuation-real-status-queue-controlled-rejection",
+    "continuation-fd-swap-race-and-unmarked-reopen",
+    "run-validator-forged-continuation-summary"
+  ],
+  "negative_cases": [
+    "a3-current-delivery-target-rejected",
+    "catalog-hash-drift-blocks-queue",
+    "stale-phase-slice-approval-rejected",
+    "unsafe-continuation-path-rejected",
+    "engine-identity-drift-rejected",
+    "unmarked-closeout-to-remediate-rejected"
+  ],
+  "adversarial_cases": [
+    "queue-and-lock-symlinks-rejected",
+    "continuation-approval-fd-swap-rejected",
+    "cloned-ledger-replay-rejected"
+  ],
+  "protected_evaluator_hashes": {
+    "scripts/validate_paishu_ceo_agent.py": "sha256:b67f2ab087a6db18567abcfb3fd5e4302c5acd924dc83049b5f9b9f259ce61f0",
+    "evals/cases.json": "sha256:a283d2aa4fcc6ceb82806cb56e9fbdd5272bcea50f95713ca3df3b6adf0af766",
+    "scripts/validate_internal_capabilities.py": "sha256:1b57e63a80000976bf85ef17c827c9e5215d7d82e1a5190d80a8628d827338ea",
+    "scripts/routing_policy.py": "sha256:ecaa00288dc493b18c8b25e1374363d494804602ee7801f7927f6708e6f78739",
+    "scripts/evolution_engine.py": "sha256:228d2b4d158a827ace327edac93960e1368cb6de6cb67dc5445d6639c42b6e61",
+    "tests/test_agent_definition.py": "sha256:f90da00031261984c8c5c014e75567c7f7879e0910c69d5a358c9e97d60ee72f",
+    "tests/test_build_owner_capsule.py": "sha256:ce855d70fa8d28ac381e3edfbd33aa36c3917377e08ab36d461b13d741f4f0ea",
+    "tests/test_evolution_engine.py": "sha256:96d05b66a59613861a6dc95148a666093f08fe5b94c9e82f0e22edf5de8e48b8",
+    "tests/test_export_visible_threads.py": "sha256:15d92a44b9e84cba7f52fa6a07321957bf3077ebfafc8d6c805d86ff472bbda5",
+    "tests/test_internal_capabilities.py": "sha256:efc26cf51f459639390d3482670339e6fc420dbd9ee10cea26f3efd0c92c8a07",
+    "tests/test_queue_e2e.py": "sha256:2f03cecd8916244f2bf05d00bcae4e6385846f41078f0b17e55d5a8aba024f9b",
+    "tests/test_repetition_store.py": "sha256:46236c25a6951aecacf6e55c1440584ae44edfdde924cc2645c62225f013da40",
+    "tests/test_routing_policy.py": "sha256:c9e75980df3c92594d1683bb7919cdb475d96e8ddede4fa335cf6c15fdb938e5",
+    "tests/test_skill_factory.py": "sha256:248e90059b13a1b3b2354efe998199ba5f1ad64e6ad1b3d5bc59a9050a3c326c",
+    "tests/test_task_queue.py": "sha256:1039ff528086f288650d4efc1bb298c7260bc03a37e4caff802d26703990a0d7",
+    "tests/test_validate_audit_artifacts.py": "sha256:20f4a344823ed8698102ae567e8fa89e3402258bbfb0f04e812b5ccc427a257e",
+    "tests/test_validate_ceo_run.py": "sha256:7d315d45e09e571f08b490e026ee2221d1523d5e4130c61c8b2c555dab4459db"
+  },
+  "forbidden_during_evaluation": [
+    "candidate-source-edit",
+    "evaluator-edit",
+    "validator-edit",
+    "threshold-edit",
+    "approval-policy-edit",
+    "live-sync",
+    "current-rebuild",
+    "self-promotion"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false
+}

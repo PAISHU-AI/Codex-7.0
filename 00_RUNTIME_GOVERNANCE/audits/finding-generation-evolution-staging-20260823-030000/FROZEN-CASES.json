@@ -1,0 +1,19 @@
+{
+  "schema_version": "paishu-ceo-agent/finding-generation-frozen-cases-v1",
+  "evaluation_id": "fresh-audit-finding-generation-negation-safety-20260823-030000",
+  "cases": [
+    {"id": "POS-01", "domain": "G01", "signal": "finding-signal:drift", "expected": ["G01-LIVE-RUNTIME-PARITY-DRIFT"]},
+    {"id": "POS-02", "domain": "G05", "signal_source": "referenced-command-evidence", "finding_signal": true, "expected": ["G05-LIVE-USER-SKILL-PARITY"]},
+    {"id": "POS-03", "domain": "G08", "signal": "finding-signal:differences", "expected": ["G08-DURABLE-MEMORY-PARITY"]},
+    {"id": "POS-04", "domain": "G15", "signal": "finding-signal:stale", "expected": ["G15-CURRENT-PACKAGE-FRESHNESS"]},
+    {"id": "NEG-01", "domain": "G05", "summary": "No new Skill install or source-route conflict was observed.", "finding_signal": false, "expected": []},
+    {"id": "NEG-02", "domain": "G05", "summary": "Conflict keyword is present but structured evidence is false.", "finding_signal": false, "expected": []},
+    {"id": "NEG-03", "domain": "G05", "summary": "The report states no drift and no conflict.", "expected": []},
+    {"id": "NEG-04", "domain": "G05", "summary": "Quoted text: 'drift requires repair'.", "expected": []},
+    {"id": "NEG-05", "domain": "G05", "summary": "log: stale conflict require overlay", "expected": []},
+    {"id": "NEG-06", "domain": "G05", "signal": "finding-signal:unknown", "expected": []},
+    {"id": "LEG-01", "domain": "G01", "signal": "review-classification:redacted-approval-required", "expected": ["G01-LIVE-RUNTIME-PARITY-DRIFT"]},
+    {"id": "CUR-01", "source": "audit-20260823-020000:AUDIT-G05", "expected": []},
+    {"id": "CUR-02", "source": "audit-20260823-020000:G01-G15", "expected": ["G01-LIVE-RUNTIME-PARITY-DRIFT", "G08-DURABLE-MEMORY-PARITY", "G15-CURRENT-PACKAGE-FRESHNESS"]}
+  ]
+}

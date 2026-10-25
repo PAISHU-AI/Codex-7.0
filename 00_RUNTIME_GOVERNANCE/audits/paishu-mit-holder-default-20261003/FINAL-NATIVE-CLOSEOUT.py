@@ -1,0 +1,9 @@
+"""Pure foreground closeout after exact redacted store/query, no candidate promotion or hook."""
+import runpy,json,collections
+from pathlib import Path
+D=Path(__file__).resolve().parent;n=runpy.run_path(str(D/'NATIVE-TRUSTED-V8.py'));e=n['engine'];q=n['queue']();qr=json.loads((D/'REMEDIATE-REPETITION-QUERY-ACTUAL.json').read_text());assert qr['result']['candidate_count']==0
+for tid,outcome,summary in [('REMEDIATE-CLOSEOUT-ITERATION-ROUTE','SUCCEEDED','knowledge-only foreground evidence route; no qualified candidate, no Skill/Agent evolution or background.'),('REMEDIATE-CLOSEOUT-CANDIDATE-HANDOFF','SKIPPED','Actual query candidate_count0; optional factory/evolution handoff skipped.'),('REMEDIATE-CLOSEOUT','MANUAL_CHECK','Approved PAISHU default copyright policy, exact mirrors and internal Current closure accepted; historical rights207 unknown/rawmemory226/backend/privacy remain bounded manual. No HostMemory/public/evolution or general cleanup authority.')]:
+ assert q['tasks'][tid]['status']=='READY';v={'schema_version':e.RESULT_SCHEMA,'task_id':tid,'outcome':outcome,'redacted_summary':summary,'evidence_refs':[str((D/'REMEDIATE-REPETITION-ACTUAL-RECEIPT.json').relative_to(n['PROJECT'])),str((D/'REMEDIATE-REPETITION-QUERY-ACTUAL.json').relative_to(n['PROJECT']))],'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False}
+ if tid.endswith('ITERATION-ROUTE'):v['iteration_route']='knowledge-only'
+ e.validate_result(v,tid,q['tasks'][tid],q);p=D/(tid+'.json');p.write_text(json.dumps(v,indent=2)+'\n');q=e.claim_task(n['QUEUE'],tid,'sol-primary',180,q['revision']);q=e.complete_task(n['QUEUE'],tid,p,q['revision'])
+print(json.dumps({'revision':q['revision'],'state':q['state'],'counts':dict(collections.Counter(t['status'] for t in q['tasks'].values())),'queue_sha256':e.sha256_path(n['QUEUE'])}))

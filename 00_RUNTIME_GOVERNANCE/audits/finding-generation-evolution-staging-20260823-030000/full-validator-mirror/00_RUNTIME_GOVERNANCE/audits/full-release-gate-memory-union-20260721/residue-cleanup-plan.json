@@ -1,0 +1,72 @@
+{
+  "schema_version": "paishu/full-release-gate-residue-cleanup-plan-v1",
+  "plan_id": "residue-cleanup-20260721-final-release-gate",
+  "created_at": "2026-07-21T23:30:00+08:00",
+  "mutation_authority": false,
+  "action_class": "bounded-cleanup-p0-generated-residue",
+  "owner": "paishu-cleaner-agent",
+  "current_blocker": {
+    "command": "bash scripts/final_release_check.sh --package PAISHU-Codex-Current",
+    "failure": "residue candidates remain",
+    "cleanup_targets": 5
+  },
+  "file_targets": [
+    {
+      "id": "C01",
+      "relative_path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/__pycache__/task_queue.cpython-314.pyc",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/__pycache__/task_queue.cpython-314.pyc",
+      "kind": "pyc",
+      "size": 336986,
+      "sha256": "sha256:4229614028a2595ba336bfce7276ab941dd28be6ca66d7f77966cbaf5166b71a",
+      "recommended_disposition": "remove-generated-file"
+    },
+    {
+      "id": "C02",
+      "relative_path": "scripts/__pycache__/audit_portable_runtime.cpython-312.pyc",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/__pycache__/audit_portable_runtime.cpython-312.pyc",
+      "kind": "pyc",
+      "size": 61205,
+      "sha256": "sha256:578848acb9afb4b6828587238a81f37e6cf1a0990930322892efb056f29b4ed0",
+      "recommended_disposition": "remove-generated-file"
+    },
+    {
+      "id": "C03",
+      "relative_path": "00_RUNTIME_GOVERNANCE/.DS_Store",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/.DS_Store",
+      "kind": "macos-finder-metadata",
+      "size": 6148,
+      "sha256": "sha256:7b0c4fbf0d109e9d6a4c3b25a15a61d0c23dd4c52811113798d8e29753f2a395",
+      "recommended_disposition": "remove-generated-file"
+    }
+  ],
+  "directory_targets": [
+    {
+      "id": "D01",
+      "relative_path": "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/__pycache__",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/__pycache__",
+      "kind": "python-bytecode-cache-directory",
+      "remove_only_if_empty_after_file_targets": true
+    },
+    {
+      "id": "D02",
+      "relative_path": "scripts/__pycache__",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/__pycache__",
+      "kind": "python-bytecode-cache-directory",
+      "remove_only_if_empty_after_file_targets": true
+    }
+  ],
+  "constraints": {
+    "portable_runtime_source_file_writes_allowed": false,
+    "live_runtime_writes_allowed": false,
+    "current_rebuild_allowed": false,
+    "delete_only_exact_targets": true,
+    "require_hash_match_before_file_delete": true,
+    "require_empty_directory_before_rmdir": true,
+    "requires_user_approval": true
+  },
+  "post_approval_validation": [
+    "python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+    "shasum -a 256 -c PAISHU-Codex-Current.SHA256.txt",
+    "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "paishu-ceo-agent/manifest-exact14-narrow-correction-proposal-v1",
+  "status": "waiting_approval",
+  "mutation_authority": false,
+  "promotion_authority": false,
+  "correction_scope_digest": "f4769488dde174adda00d2d69a5728058e6f4599931f8cae16f3e70444b65891",
+  "handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "EVOLVE_AGENT",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION"
+  },
+  "bound_input": {
+    "current_8_target_digest": "b2d6b7b8e4a13d8fe89d07dfeedfe25cb41f19e3a3d16f2af6000f33f4bf24fb",
+    "evaluation_plan_digest": "18caaa1eba593b53a1b0012cd20a5fb97b717c5b415847aaa28b26f678686470",
+    "targeted_diagnosis": "TARGETED-UNITTEST-DIAGNOSIS.json",
+    "full_validator_result_sha256": "25ea765ec6eaee4b8c09a550656e913a7b8043925c025ee1169597a63434c3ba"
+  },
+  "recommended_candidate_correction_targets": [
+    {
+      "path": "manifest-exact14-evolution-staging/task_queue.py",
+      "current_sha256": "8e49a0e1e618ab1b9d5db379501fa2c94c4fe5ed52e746e358e507a95f8dcdba",
+      "change": "Restore the stable project-writer-manifests profile identifier; add handler-specific exact14 preflight that confines the wrapper to the Queue-bound Agent root while keeping all manifest targets and parents confined to project_root."
+    },
+    {
+      "path": "manifest-exact14-evolution-staging/exact_manifest_transaction.py",
+      "current_sha256": "b41631cfd4dace2b1eb52ff095a0af1857f9617503849ff73543d860e54cac19",
+      "change": "Require the bound generator to be a regular non-symlink file inside project_root; retain exact14, no-extra-output, rollback, and zero-delete behavior."
+    },
+    {
+      "path": "manifest-exact14-evolution-staging/test_exact_manifest_transaction.py",
+      "current_sha256": "ea9f8b9e8a4f670183fdb6bba9161ee0ee127e22d422f77c9d0115a48f1b907e",
+      "change": "Add outside-project generator and generator-symlink negative cases."
+    },
+    {
+      "path": "manifest-exact14-evolution-staging/test_queue_engine_exact14.py",
+      "current_sha256": "c5c9d62dea095ad885e466d1285ab76b7a571f17e4f24a1836b9f71f24273996",
+      "change": "Add Queue-bound-Agent wrapper positive case plus outside-Agent/symlink wrapper negatives, and assert the stable preflight profile identifier."
+    },
+    {
+      "path": "manifest-exact14-evolution-staging/test_queue_e2e.py",
+      "current_state": "absent candidate; Canonical source SHA-256 19708eaaeea35b39902e3cf7c00345e0a585af3dbdc5bbd10b40cdb11a7ce905",
+      "change": "Create a candidate from the current Canonical test and add an exact14 fixture helper that creates the fourteen project files, deterministic generator, current READY Queue-bound plan, and mode-0600 authorization immediately before the manifest task executes."
+    }
+  ],
+  "mirror_only_normalization": {
+    "must_not_enter_portable_promotion_targets": true,
+    "source_bytes_must_remain_unchanged": true,
+    "rules": [
+      {
+        "id": "MIRROR-NORM-01",
+        "source": "tests/test_generate_audit_artifacts.py",
+        "source_sha256": "123dbbd3a50269863ea26820b9ad5cf66ab24a571b4dc6d5896bfe0252dddb12",
+        "allowed_derivative_changes": [
+          "Map the exact QUEUE_SOURCE workspace prefix to full-validator-mirror/00_RUNTIME_GOVERNANCE/queues.",
+          "On the temporary copied Queue only, replace catalog_path with the mirror candidate CATALOG realpath after verifying the copied source Queue SHA-256.",
+          "Do not alter the historical source Queue, task states, results, findings, approvals, hashes, or audit artifacts."
+        ]
+      },
+      {
+        "id": "MIRROR-NORM-02",
+        "source": "tests/test_queue_e2e.py",
+        "source_sha256": "19708eaaeea35b39902e3cf7c00345e0a585af3dbdc5bbd10b40cdb11a7ce905",
+        "allowed_derivative_changes": [
+          "For the single historical marker test, validate the copied Queue bytes against termination.queue_path as the declared logical path instead of the relocated physical mirror path.",
+          "All tamper variants and marker hashes remain unchanged; no other test or path is normalized."
+        ]
+      }
+    ],
+    "anti_masking_gates": [
+      "Exact source file SHA-256 must match before normalization.",
+      "Normalization diff must contain only the enumerated path-bearing statements.",
+      "The two candidate-defect E2E tests must run without normalization or skipping.",
+      "No expected outcome, assertion, task state, result, finding, approval, content hash, or negative case may change.",
+      "Normalized fixture paths must remain inside full-validator-mirror except the declared logical path argument, which is never opened or written."
+    ]
+  },
+  "negative_gates": [
+    "Wrapper outside the Queue-bound Agent root fails before claim with Queue bytes unchanged.",
+    "Wrapper symlink or missing wrapper fails before claim.",
+    "Generator outside project_root, generator symlink, or generator hash drift fails before staging or publish.",
+    "Plan or authorization mode not 0600, Queue/revision/hash/catalog/engine/Audit/task/target/plan drift, duplicate JSON keys, or path drift fails before claim.",
+    "Legacy path appearance, missing/extra output, target symlink, parent drift, prehash drift, replace/fsync/posthash failure, or strict receipt drift fails closed and clears any lease.",
+    "Non-Manifest handlers, catalog 1.4.0/104 task count, dependency graph, A1/A2 bridge, and legacy catalog reconstruction remain behaviorally unchanged.",
+    "Targeted 57-test diagnostic must become 57/57 before one fresh bounded full validator run.",
+    "The fresh full Portable-only validator must terminate within 180 seconds with zero failures and zero errors; otherwise no promotion proposal."
+  ],
+  "execution_sequence": [
+    "Reverify all current hashes and absence states.",
+    "Apply only the five candidate correction targets in staging.",
+    "Generate two mirror-only normalized test derivatives under an isolated normalization directory.",
+    "Run focused exact14 tests and the targeted 57-test set.",
+    "If and only if targeted tests are green, rebuild the isolated mirror from unchanged sources and run one fresh 180-second full Portable-only validator.",
+    "If all gates are green, freeze a new hash-bound Portable promotion proposal; do not promote in the correction transaction."
+  ],
+  "stop_conditions": [
+    "Any Canonical, Live, Current, real Queue, real Manifest, source fixture, catalog, registry, engine, or input-digest drift.",
+    "Any normalization outside the two exact mirror-only rules.",
+    "Any targeted failure, full-validator timeout, failure, error, or incomplete traceback evidence.",
+    "Any requirement to weaken, skip, xfail, filter, or delete a candidate-defect test."
+  ],
+  "recommended_unique_authorization_sentence": "我批准仅在现有 manifest-exact14-evolution-staging 内，基于 8-target digest b2d6b7b8e4a13d8fe89d07dfeedfe25cb41f19e3a3d16f2af6000f33f4bf24fb 与 eval-plan digest 18caaa1eba593b53a1b0012cd20a5fb97b717c5b415847aaa28b26f678686470，实施 MANIFEST-EXACT14-NARROW-CORRECTION-PROPOSAL 列出的五个候选修正目标和两个仅限 mirror 的路径规范化规则；不得修改 Canonical Portable、Live、Current、任何真实 Queue 或真实 Manifest，不得删除、安装、发布、改权限或提升；定向 57 项全绿后只允许再运行一次 180 秒完整 Portable-only CEO validator，仍不授权 Portable promotion。"
+}

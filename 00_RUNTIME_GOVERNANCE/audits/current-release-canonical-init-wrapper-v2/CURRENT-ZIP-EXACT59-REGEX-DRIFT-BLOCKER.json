@@ -1,0 +1,50 @@
+{
+  "schema_version": "paishu-rule-governor/current-zip-exact59-regex-drift-blocker-v1",
+  "status": "BLOCKED_ZERO_WRITE_EXACT59_PATTERN_DRIFT",
+  "overall_completion_percent": 80,
+  "current_queue_completion_percent": 82,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "queue": {
+    "revision": 135,
+    "sha256": "f590d84e2559051cb1a4c1a29d247b2b8f858b1c33b62496f011e91d01fd31c7",
+    "state": "WAITING_APPROVAL",
+    "task": "VERIFY-BUILD-CURRENT-PACKAGE",
+    "task_status": "WAITING_APPROVAL",
+    "lease_count": 0
+  },
+  "frozen_scope": {
+    "zip_sha256": "e9f43781cc3f8305b8d3f1ec631009696a0ea2a52019771dcc81c177518aa46a",
+    "member_count": 59,
+    "path_set_digest": "08c65aba958b33821117690d1b604ec85981e97fd70b300837671cbe01981645",
+    "assignment_rhs_minimum_length": 8
+  },
+  "first_failure": {
+    "operation": "exact59 bounded review preflight",
+    "root_cause": "The v5 review ASSIGN regex used RHS length {1,200} instead of the frozen original {8,}; this changed the reviewed path set before classification.",
+    "actual_member_count": 94,
+    "actual_path_set_digest": "ddfd376d262330b2f650577537766eeb0bf0930233b1f6b9c9330485412438c2",
+    "review_artifact_created": false,
+    "raw_values_emitted": false,
+    "queue_approval_written": false,
+    "queue_claimed": false,
+    "current_write": false,
+    "retry_performed": false
+  },
+  "protected_state": {
+    "staging_exact_six_unchanged": true,
+    "current_write": false,
+    "memory_write": false,
+    "delete": false,
+    "provider": false,
+    "restore_apply": false
+  },
+  "exact_next_boundary": {
+    "requires_new_exact59_review_authority": true,
+    "must_use_original_assignment_rhs_minimum_length": 8,
+    "member_count": 59,
+    "path_set_digest": "08c65aba958b33821117690d1b604ec85981e97fd70b300837671cbe01981645",
+    "no_pattern_or_member_expansion": true,
+    "no_retry_under_v5": true
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "background_execution": false,
+  "candidate_id": "launchd-pid-engine-recovery-v2-20260812",
+  "evaluation": {
+    "adversarial_cases": 5,
+    "baseline_hash": "sha256:8c849c05f3058d601896413640b5904138fca776bb554e4c8f7dcb87a551d746",
+    "baseline_score": 0.2,
+    "candidate_hash": "sha256:52662ddb871442fe498a82919f2d40f4b788ff8d24b98dece0d11312c3e7e63a",
+    "candidate_score": 1.0,
+    "critical_failure_added": false,
+    "evaluator_owner": "rule-governor",
+    "frozen_before_staging": true,
+    "held_out_cases": 6,
+    "manifest_hash": "sha256:3dd47048e3130bbdaf9f66702003281d416e10751cbac5fdf89a647cfb5b34ef",
+    "manifest_unchanged": true,
+    "minimum_effect": 0.01,
+    "negative_cases": 11,
+    "protected_metric_regressed": false,
+    "same_configuration": true
+  },
+  "history": [
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-08-12T15:16:58+00:00",
+      "evidence_hash": "sha256:b295f49c532f13fa2b342a69952bdbba723eb1f7231e3ffcbdc5e480697b5b4c",
+      "from": "OBSERVED",
+      "to": "QUALIFIED"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-08-12T15:16:58+00:00",
+      "evidence_hash": "sha256:b295f49c532f13fa2b342a69952bdbba723eb1f7231e3ffcbdc5e480697b5b4c",
+      "from": "QUALIFIED",
+      "to": "OWNER_ROUTED"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-08-12T15:16:58+00:00",
+      "evidence_hash": "sha256:3dd47048e3130bbdaf9f66702003281d416e10751cbac5fdf89a647cfb5b34ef",
+      "from": "OWNER_ROUTED",
+      "to": "EVAL_FROZEN"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-08-12T15:16:58+00:00",
+      "evidence_hash": "sha256:3dd47048e3130bbdaf9f66702003281d416e10751cbac5fdf89a647cfb5b34ef",
+      "from": "EVAL_FROZEN",
+      "to": "STAGED"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-08-12T15:16:58+00:00",
+      "evidence_hash": "sha256:3dd47048e3130bbdaf9f66702003281d416e10751cbac5fdf89a647cfb5b34ef",
+      "from": "STAGED",
+      "to": "SHADOW_RUNNING"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-08-12T15:16:58+00:00",
+      "evidence_hash": "sha256:3dd47048e3130bbdaf9f66702003281d416e10751cbac5fdf89a647cfb5b34ef",
+      "from": "SHADOW_RUNNING",
+      "to": "SHADOW_PASS"
+    }
+  ],
+  "parent_run_id": "run-launchd-pid-engine-recovery-20260812",
+  "promotion": {},
+  "proposal": {
+    "external_rule_governor_transaction": true,
+    "independent_integration_targets": [
+      "tests/test_task_queue.py"
+    ],
+    "owner": "rule-governor",
+    "relative_targets": [
+      "contracts/status-audit-remediate-queue.md",
+      "scripts/task_queue.py"
+    ]
+  },
+  "schema_version": "paishu-ceo-agent/evolution-candidate-v1",
+  "sensitive_data_included": false,
+  "shadow": {
+    "manifest_hash": "sha256:3dd47048e3130bbdaf9f66702003281d416e10751cbac5fdf89a647cfb5b34ef",
+    "side_effect_attempted": false,
+    "status": "pass"
+  },
+  "signal": {
+    "explicit_owner_correction": true,
+    "independent_runs": 1,
+    "measurable_value_or_failure": true,
+    "occurrences": 1,
+    "source_ref_hash": "sha256:b295f49c532f13fa2b342a69952bdbba723eb1f7231e3ffcbdc5e480697b5b4c"
+  },
+  "state": "SHADOW_PASS",
+  "target_agent": "paishu-ceo-agent"
+}

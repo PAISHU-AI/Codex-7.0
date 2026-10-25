@@ -1,0 +1,241 @@
+{
+  "schema_version": "paishu-ceo-agent/a1.1-owner-semantic-review-v1",
+  "read_when": "Reviewing the redacted semantic and privacy disposition of the 13 A1.1 memory candidates before any later, separately authorized Portable-only decision.",
+  "owner": "paishu-ceo-agent integrating a read-only paishu-cco-agent REVIEW handoff",
+  "update_trigger": "Any candidate, input binding, privacy classification, owner review, or exact decision record hash changes; create a successor artifact rather than editing this review.",
+  "validation": "Rehash all 13 Live candidates and six Portable same-path targets; validate input bindings, 13-row coverage, decision vocabulary, and no-action boundaries.",
+  "created_at": "2026-08-12T01:03:16+08:00",
+  "action_class": "A1.1",
+  "review_status": "complete_with_blockers",
+  "review_owner": {
+    "agent": "paishu-cco-agent",
+    "role": "Chief Compliance Officer",
+    "mode": "REVIEW",
+    "discovery": {
+      "live_toml_present": true,
+      "portable_runtime_present": true,
+      "toml_parse_ok": true,
+      "sandbox_mode": "read-only"
+    },
+    "review_performed": true,
+    "skills_invoked": [],
+    "mutation_authority": false
+  },
+  "input_bindings": {
+    "successor_plan": {
+      "path": "00_RUNTIME_GOVERNANCE/remediation/global-release-green-20260811/SUCCESSOR-AUTHORITY-SPLIT-FROZEN-PLAN.md",
+      "sha256": "173dc5f4ddd94d9964759d393ffc3ca032a51acbc8c3a19eec979ef4a7566235"
+    },
+    "successor_hash_report": {
+      "path": "00_RUNTIME_GOVERNANCE/remediation/global-release-green-20260811/SUCCESSOR-AUTHORITY-SPLIT-CURRENT-HASH-REPORT.md",
+      "sha256": "6cac669dd1dcf027b67538b0efabe5efc1f3ae77355253e0d71875ce8d8ba5ff"
+    },
+    "a1_1_decision_record": {
+      "path": "00_RUNTIME_GOVERNANCE/remediation/global-release-green-20260811/memory-resolution/A1.1-MEMORY-DECISIONS.jsonl",
+      "sha256": "4fe52230762783d5f84a5eb1c9de61219e26f808129fccbe95e264ce7146ae92"
+    },
+    "hash_validation": {
+      "live_candidate_count": 13,
+      "portable_same_path_count": 6,
+      "total_source_hashes_checked": 19,
+      "drift_detected": false
+    }
+  },
+  "privacy_boundary": {
+    "candidate_text_in_artifact": false,
+    "email_or_identity_in_artifact": false,
+    "token_or_secret_in_artifact": false,
+    "high_confidence_secret_pattern_count": 0,
+    "screening_qualification": "A zero count is not privacy, secret, or promotion clearance."
+  },
+  "results": [
+    {
+      "decision_id": "a1.1.memory.001",
+      "relative_path": "extensions/ad_hoc/notes/20260811-102213-output-location-project-and-cross-project.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "a6c796ccd00b7ade2d74faa0a641c4775b7dba65512685b4a7243d262657b936",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "cross_project_output_governance_candidate",
+      "unique_signal": "possible reusable rule remains unminimized and unverified",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as Live intake evidence; do not copy the original record",
+      "sensitivity_category": "internal_operation_metadata",
+      "residual_blockers": ["scope_generalization", "deidentification", "existing_rule_overlap", "supersession"]
+    },
+    {
+      "decision_id": "a1.1.memory.002",
+      "relative_path": "extensions/ad_hoc/notes/20260811-132400-memory-knowledge-extraction-gate.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "2ebb6783acf853c40dabd505e4829dd5e6fb2fb55c14a3872ed765aec980658d",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "memory_governance_candidate",
+      "unique_signal": "possible rule overlaps higher-authority governance",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as an intake source; do not make it Portable verbatim",
+      "sensitivity_category": "private_memory_governance_candidate",
+      "residual_blockers": ["authority_overlap", "deduplication", "minimal_rule", "supersession"]
+    },
+    {
+      "decision_id": "a1.1.memory.003",
+      "relative_path": "rollout_summaries/2026-08-10T07-17-52-IdlV-minimax_web_tts_skill_and_audio_generation.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "fde9ee2070f8c29c196295bb20e88aa02578156c889d1ef28453d7cba92a89cf",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "provider_adjacent_historical_execution_record",
+      "unique_signal": "may mix a reusable control with private execution context",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as a historical review source; do not copy the full record",
+      "sensitivity_category": "private_execution_record",
+      "residual_blockers": ["privacy_review", "reference_review", "owner_reuse_confirmation"]
+    },
+    {
+      "decision_id": "a1.1.memory.004",
+      "relative_path": "rollout_summaries/2026-08-10T14-21-39-cSjn-minimax_voiceover_script_tts_pipeline_gate.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "1c057166d4bebe8a3df47fd8f6e528fb6ce1f78ff6eba6fe802a19db0206cac9",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "provider_adjacent_pipeline_history",
+      "unique_signal": "historical execution is not a Portable rule by itself",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as historical evidence pending independent distillation",
+      "sensitivity_category": "private_execution_record",
+      "residual_blockers": ["minimal_rule", "reference_boundary", "non_sensitive_confirmation"]
+    },
+    {
+      "decision_id": "a1.1.memory.005",
+      "relative_path": "rollout_summaries/2026-08-11T01-30-49-9p4O-episode_02_podcast_docx_delivery.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "e5ed3cb920541127ab6d1870c0b5f6d0385e96082d376a1d4c682c52bdd65c4e",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "project_delivery_history",
+      "unique_signal": "project-specific delivery context cannot prove cross-project reuse",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as a review source; permit only later approved abstraction",
+      "sensitivity_category": "private_project_delivery_record",
+      "residual_blockers": ["project_boundary", "fact_provenance", "minimization", "reference_review"]
+    },
+    {
+      "decision_id": "a1.1.memory.006",
+      "relative_path": "rollout_summaries/2026-08-11T05-20-59-tTAW-memory_knowledge_extraction_gate_live_mirror.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "480a9074774e2840d25b6b88f509e5b203be21a2704b795ba52b3f1b8973dc8e",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "live_mirror_governance_history",
+      "unique_signal": "Live-mirror history cannot establish Canonical Portable authority",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as historical evidence only",
+      "sensitivity_category": "private_governance_execution_record",
+      "residual_blockers": ["authority", "supersession", "non_sensitive_distillation", "reference_review"]
+    },
+    {
+      "decision_id": "a1.1.memory.007",
+      "relative_path": "rollout_summaries/2026-08-11T05-58-30-BpsM-rebuild_permanent_current_mac_win_asset_packages.md",
+      "candidate_kind": "live_only",
+      "current_live_sha256": "e90659796adadc3b93d9b1180e367153009f3afaa007f3807ee0d4f0c5c23a41",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "current_delivery_derivative_history",
+      "unique_signal": "delivery-derivative history is not source-side memory authority",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain as a derivative historical source only",
+      "sensitivity_category": "private_release_execution_record",
+      "residual_blockers": ["source_authority", "reference_integrity", "minimal_reusable_content"]
+    },
+    {
+      "decision_id": "a1.1.memory.008",
+      "relative_path": "MEMORY.md",
+      "candidate_kind": "same_path_conflict",
+      "current_live_sha256": "6e7daee05e87459041cd9e26572e079907f82a128139300655cd7c94800efab9",
+      "current_portable_sha256": "d9b97a6a7bdffcc7ddec359965ba75252b76d64c83619e0d5eb1fddc8654bf34",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "aggregate_personal_memory_conflict",
+      "unique_signal": "material bidirectional divergence with personal-memory indicators",
+      "portable_merge_necessity": "not_justified; union-first human semantic merge required",
+      "reference_and_preservation_reason": "Portable remains authoritative and Live remains intake; neither side may be overwritten or deleted",
+      "sensitivity_category": "restricted_personal_memory",
+      "residual_blockers": ["line_level_sensitivity_review", "reference_preservation", "supersession", "fresh_prehash"]
+    },
+    {
+      "decision_id": "a1.1.memory.009",
+      "relative_path": "memory_summary.md",
+      "candidate_kind": "same_path_conflict",
+      "current_live_sha256": "5479f8014f690f3488a75694c0e4348ae39fe10a355c9c25bfe1456669b909d2",
+      "current_portable_sha256": "1bdfd6a8218c1e83fb3618d7d478e5a45724e16174000388bd6192b76fba54c5",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "aggregate_personal_memory_summary_conflict",
+      "unique_signal": "bidirectional divergence with personal-memory indicators",
+      "portable_merge_necessity": "not_justified; manual minimum merge set required",
+      "reference_and_preservation_reason": "preserve both current sides and prohibit one-way overwrite",
+      "sensitivity_category": "restricted_personal_memory",
+      "residual_blockers": ["semantic_deduplication", "sensitivity_review", "authority", "freshness"]
+    },
+    {
+      "decision_id": "a1.1.memory.010",
+      "relative_path": "raw_memories.md",
+      "candidate_kind": "same_path_conflict",
+      "current_live_sha256": "0d421b8ef0364ae67d9f370dca632a57b246603637887ff8908dfca4b9d42745",
+      "current_portable_sha256": "a7ce4c1a3ea9c0011b81d82a856f2882ceb9283e5d4100f1046f80efc16aa822",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "raw_personal_memory_conflict",
+      "unique_signal": "large divergent personal-memory surface with unreviewed unique material",
+      "portable_merge_necessity": "not_justified; automated selection or copy is forbidden",
+      "reference_and_preservation_reason": "retain the authority and intake boundary without deletion",
+      "sensitivity_category": "high_sensitivity_restricted_personal_memory",
+      "residual_blockers": ["human_minimization", "deidentification", "semantic_merge", "reference_review", "supersession"]
+    },
+    {
+      "decision_id": "a1.1.memory.011",
+      "relative_path": "rollout_summaries/2026-07-22T09-07-03-Vprb-paishu_personal_ip_knowledge_base_vector_sync_wechat_bio.md",
+      "candidate_kind": "same_path_conflict",
+      "current_live_sha256": "8a01d891e01b2e5cce153e316b61e587193483237cea2d76512c7055248f8d7e",
+      "current_portable_sha256": "6f6199dcc2bd3890dc3971cd947241d0be5b9160e96237edd2c4672591d0638a",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "personal_brand_knowledge_record_conflict",
+      "unique_signal": "same-path conflict requires factual and personal-information boundary review",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain Portable authority and Live candidate without overwrite",
+      "sensitivity_category": "private_brand_execution_record",
+      "residual_blockers": ["conflict_semantics", "personal_information_boundary", "reference_integrity", "fresh_prehash"]
+    },
+    {
+      "decision_id": "a1.1.memory.012",
+      "relative_path": "rollout_summaries/2026-07-30T11-37-15-Q9Gt-tcl_excel_row_aligned_terms_and_video_tool_recommendation.md",
+      "candidate_kind": "same_path_conflict",
+      "current_live_sha256": "cf4aa0317132ae2523a04606ca672a4e8484f7a9d6b35db17c0c95cbcdbbf9ab",
+      "current_portable_sha256": "09953a6908a7f387b1be0dcb40efdb8b04211d8fcbb809fb0bf702f87993a1b8",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "project_execution_record_conflict",
+      "unique_signal": "project or client context cannot establish generic reuse from static comparison",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "preserve both sides as review evidence",
+      "sensitivity_category": "private_project_execution_record",
+      "residual_blockers": ["semantic_difference", "reference_review", "project_boundary"]
+    },
+    {
+      "decision_id": "a1.1.memory.013",
+      "relative_path": "rollout_summaries/2026-08-10T05-08-03-9jQV-global_web_deck_pptx_html_editing_preference.md",
+      "candidate_kind": "same_path_conflict",
+      "current_live_sha256": "cf26411d0c2c6adfa01cfdc8235fe472fd9835f1680191f7196243927aaf3d12",
+      "current_portable_sha256": "40df72b094e5ab36250595e08b0eb9d7b9a638858ab2e7c05ac2527c77b8d54c",
+      "semantic_decision": "needs_owner_review",
+      "content_category": "cross_project_preference_record_conflict",
+      "unique_signal": "possible reusable preference remains semantically and privacy unresolved",
+      "portable_merge_necessity": "not_justified",
+      "reference_and_preservation_reason": "retain Portable authority and Live candidate without overwrite",
+      "sensitivity_category": "private_cross_project_preference_record",
+      "residual_blockers": ["preference_validity", "reference_review", "supersession", "fresh_prehash"]
+    }
+  ],
+  "decision_summary": {
+    "candidate_count": 13,
+    "accepted_for_a1_2": 0,
+    "rejected": 0,
+    "needs_owner_review": 13,
+    "a1_2_eligibility": "none"
+  },
+  "action_boundary": {
+    "review_is_not": ["A1.2_promotion_or_merge", "A1.3_evidence_index_write", "Live_or_Current_action", "Queue_action", "A2_approval", "restore_ready_claim", "release_green_claim"],
+    "no_mutation_performed_by_cco": true,
+    "no_portable_live_current_queue_or_evidence_index_mutation_performed_by_ceo": true
+  },
+  "next_safe_action": "No A1.2 path is available from this review. Any future candidate must be separately narrowed, minimized, deidentified where required, owner-reviewed, freshly rehashed, and bound to a new exact plan before a Portable-only proposal."
+}

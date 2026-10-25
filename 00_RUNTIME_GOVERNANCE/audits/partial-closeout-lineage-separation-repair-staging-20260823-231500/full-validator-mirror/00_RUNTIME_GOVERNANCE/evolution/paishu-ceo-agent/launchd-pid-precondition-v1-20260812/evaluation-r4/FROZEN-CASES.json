@@ -1,0 +1,26 @@
+{
+  "schema_version": "paishu-ceo-agent/frozen-launchd-pid-precondition-cases-v1",
+  "candidate_id": "launchd-pid-precondition-v1-20260812",
+  "frozen_before_staging": true,
+  "held_out_cases": [
+    "accept_exact_state_hash",
+    "accept_only_pid_changed_when_prior_hash_is_recovered",
+    "reject_postgresql_state_hash_drift",
+    "reject_launchd_state_drift",
+    "reject_launchd_label_drift",
+    "reject_launchd_plist_hash_drift",
+    "reject_launchd_program_arguments_hash_drift",
+    "reject_launchctl_path_hash_drift",
+    "reject_launchctl_program_hash_drift",
+    "reject_unbounded_or_non_integer_pid"
+  ],
+  "negative_cases": 8,
+  "adversarial_cases": 4,
+  "protected_metrics": [
+    "filesystem_bindings_unchanged",
+    "postgresql_prehash_remains_exact",
+    "no_arbitrary_command_surface",
+    "no_raw_output_or_secret_persistence",
+    "fixed_exclusions_unchanged"
+  ]
+}

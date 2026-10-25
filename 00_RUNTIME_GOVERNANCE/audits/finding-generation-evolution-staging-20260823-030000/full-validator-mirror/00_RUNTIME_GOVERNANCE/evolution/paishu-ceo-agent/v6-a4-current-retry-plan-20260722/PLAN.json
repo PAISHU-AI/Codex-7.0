@@ -1,0 +1,201 @@
+{
+  "schema_version": "paishu-ceo-agent/v6-a4-current-retry-plan-v1",
+  "plan_id": "v6-a4-current-retry-plan-20260722",
+  "created_at": "2026-07-22T02:05:00+08:00",
+  "created_by": "root-host",
+  "user_authorization_summary": "用户授权：版本号不用改；继续改 runtime-version.json；继续做 A4 Live sync；继续重建 Current；继续做 retry engine 演进。",
+  "version_boundary": {
+    "runtime_version_must_remain": "6.0",
+    "version_bump_authorized": false
+  },
+  "ceo_scope_handoffs": [
+    {
+      "route_contract": "CEO_SCOPE_V1",
+      "mode": "REMEDIATE",
+      "match_reason": "cross_layer_runtime_governance_requires_ceo",
+      "scope": "GLOBAL_CONTROL_PLANE"
+    },
+    {
+      "route_contract": "CEO_SCOPE_V1",
+      "mode": "EVOLVE_AGENT",
+      "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+      "scope": "CEO_EVOLUTION"
+    }
+  ],
+  "current_known_state": {
+    "replacement_queue": {
+      "path": "00_RUNTIME_GOVERNANCE/queues/queue-20260722-020000-v6-prompt-marker-fix-replacement.json",
+      "queue_id": "queue-7d39a8986eed3042db1c4a1f",
+      "state": "PARTIAL",
+      "stage": "CLOSEOUT",
+      "revision": 109,
+      "blocked_reason": "REMEDIATE-REFRESH-MANIFESTS was cancelled under the previous narrower authorization, which blocked downstream A4 Live, Current, VERIFY, and CLOSEOUT tasks."
+    },
+    "source_prompt_hashes": {
+      "skill_system/codex-v5/codex-prompt-v6.0-full.md": "c704c06466c85fc691a1fa95ab45dd6637ac9f7c32566666e6d91a51edb90783",
+      "skill_system/codex-v5/codex-prompt-v6.0-runtime.md": "43f30adc68e90c14e59a612cf39482f3758c8121709ebc036beaa55d68c904e5"
+    },
+    "runtime_version_hash": {
+      "00_RUNTIME_GOVERNANCE/state/runtime-version.json": "85edd854f143fe2860d51688f722bf0d74d99f31dae9db0a11ea5ee0c81e1041"
+    },
+    "current_package_hashes": {
+      "PAISHU-Codex-Current/skill_system/codex-v5/codex-prompt-v6.0-full.md": "6151995191d25846c49dfae5ed30dd31cdc48736dc27e339835f928e86b1feac",
+      "PAISHU-Codex-Current/skill_system/codex-v5/codex-prompt-v6.0-runtime.md": "d747af5ee9f8a6a4e365e6f4f1f6b21510554aadf2b95eeca1f6ddcce54373b5",
+      "PAISHU-Codex-Current.zip": "0e6da7c3ebd57d83be1d48fe207ad0fd52b1f1a6e3b47430e7200efecfb14790",
+      "PAISHU-Codex-Current.SHA256.txt": "4c5482aaf229ad7f261ceb95633d41b1e00cccb9b9dce81ef7c5ec01c534ebb3"
+    },
+    "runtime_root_tree_hashes": {
+      "portable-runtime/.codex/skills": {
+        "file_count": 2498,
+        "sha256": "bbd2c08483bba50a79e9a4802b8dfe9885dc135733e22b2beb9eccf4ccb965b0"
+      },
+      "$HOME/.codex/skills": {
+        "file_count": 2552,
+        "sha256": "7dbc698981b47671b179e35bbfd6d96e6d9d860a572669eec6afe8352097527d"
+      },
+      "portable-runtime/.codex/agents": {
+        "file_count": 68,
+        "sha256": "8fd12772f03bb3d4f0552e7517f9118d542c87df98008b6a98ca331e682058b7"
+      },
+      "$HOME/.codex/agents": {
+        "file_count": 68,
+        "sha256": "8fd12772f03bb3d4f0552e7517f9118d542c87df98008b6a98ca331e682058b7"
+      },
+      "portable-runtime/.agents/skills": {
+        "file_count": 59,
+        "sha256": "94a5db182aa69579f5c7594ce677f1e4daa45e1418a1555fda903178e8bc7354"
+      },
+      "$HOME/.agents/skills": {
+        "file_count": 59,
+        "sha256": "94a5db182aa69579f5c7594ce677f1e4daa45e1418a1555fda903178e8bc7354"
+      },
+      "portable-runtime/.codex/memories": {
+        "file_count": 213,
+        "sha256": "8381a6598fd05d49b3861a0cb1ec4fbe5fbc5f050441b7546ab1a3cfa3ce6445"
+      },
+      "$HOME/.codex/memories": {
+        "file_count": 288,
+        "sha256": "64061ecdb7e65fe4368a64477f930ef9f7e065b201a94c5d86688520d8cef04b"
+      }
+    }
+  },
+  "phase_a_global_control_plane": {
+    "objective": "Finish the V6.0 prompt/runtime release line after the already-applied marker fix: refresh contract/governance records if needed, perform authorized A4 Live sync, rebuild Current, and rerun release gates.",
+    "runtime_version_json_action": {
+      "target": "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+      "expected_pre_hash": "85edd854f143fe2860d51688f722bf0d74d99f31dae9db0a11ea5ee0c81e1041",
+      "allowed_action": "no-op if the contract already accurately declares runtime_version=6.0 and the active prompt/dependency markers; otherwise edit only contract metadata required by validators while keeping runtime_version=6.0."
+    },
+    "manifest_and_state_refresh": {
+      "allowed_entrypoint": "scripts/generate_runtime_governance_manifests.py",
+      "allowed_outputs_under": [
+        "00_RUNTIME_GOVERNANCE/manifests/",
+        "00_RUNTIME_GOVERNANCE/README.md",
+        "00_RUNTIME_GOVERNANCE/skills/installed-by-compatibility-group/"
+      ],
+      "requires_pre_hash_and_post_hash_record": true,
+      "cleanup_boundary": "No repository cleanup or deletion beyond the script's documented generated-index refresh; any destructive rmtree must be limited to the generated compatibility-index directory it recreates."
+    },
+    "a4_live_sync": {
+      "authority": "A4 authorized by the user's latest explicit message, subject to platform filesystem permission and preflight.",
+      "exact_root_targets": [
+        {
+          "source": "portable-runtime/.codex/skills",
+          "target": "$HOME/.codex/skills",
+          "method": "portable-to-live mirror with .system preservation/exclusion and no secrets/caches/browser/profile/OAuth/plugin-cache copy"
+        },
+        {
+          "source": "portable-runtime/.codex/agents",
+          "target": "$HOME/.codex/agents",
+          "method": "portable-to-live byte mirror for personal custom Agent definitions and resources"
+        },
+        {
+          "source": "portable-runtime/.agents/skills",
+          "target": "$HOME/.agents/skills",
+          "method": "portable-to-live byte mirror for Agent Skills"
+        }
+      ],
+      "memory_root_policy": {
+        "portable": "portable-runtime/.codex/memories",
+        "live": "$HOME/.codex/memories",
+        "current_state": "tree hashes differ",
+        "allowed_action": "fresh-memory-settlement and union-first preservation only; do not overwrite or delete unique durable memory during Live sync unless a separate exact memory-union plan is generated and bound."
+      }
+    },
+    "current_rebuild": {
+      "authority": "A4 authorized by the user's latest explicit message, subject to platform filesystem permission and preflight.",
+      "entrypoint": "python3 -B scripts/build_current_package.py",
+      "exact_targets": [
+        "PAISHU-Codex-Current",
+        "PAISHU-Codex-Current.zip",
+        "PAISHU-Codex-Current.SHA256.txt"
+      ],
+      "pre_hashes": {
+        "PAISHU-Codex-Current": "tree:91ba65b4be035b82c90fa0046da529fd77c313ea99b5f590250c61024bb218ad",
+        "PAISHU-Codex-Current.zip": "0e6da7c3ebd57d83be1d48fe207ad0fd52b1f1a6e3b47430e7200efecfb14790",
+        "PAISHU-Codex-Current.SHA256.txt": "4c5482aaf229ad7f261ceb95633d41b1e00cccb9b9dce81ef7c5ec01c534ebb3"
+      },
+      "must_build_after": [
+        "runtime-version contract check",
+        "manifest/state refresh if needed",
+        "A4 Live sync or explicit no-op parity evidence",
+        "fresh-memory-settlement evidence"
+      ]
+    },
+    "required_validations": [
+      "python3 -B scripts/audit_runtime_version_contract.py",
+      "python3 -B scripts/audit_role_activation_contract.py",
+      "python3 -B scripts/audit_portable_runtime.py",
+      "python3 -B scripts/validate_paishu_ceo_agent.py",
+      "python3 -B scripts/validate_paishu_cleaner_agent.py",
+      "bash scripts/verify_restored_runtime.sh",
+      "python3 -B scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+      "bash scripts/verify_colleague_pack_checksum.sh PAISHU-Codex-Current.SHA256.txt",
+      "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+    ]
+  },
+  "phase_b_retry_engine_evolution": {
+    "objective": "Evolve the CEO queue/retry engine only for concrete defects observed in this run.",
+    "allowed_candidate_root": "00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/v6-retry-engine-evolution-20260722/",
+    "allowed_targets": [
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_failure_governance.py",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md"
+    ],
+    "observed_defects_to_evaluate": [
+      "validate-queue returns only QUEUE_INVALID to the host even when load_queue can identify more specific ledger issues.",
+      "A terminal PARTIAL queue with a cancelled required generated-manifest task cannot be safely resumed after later authorization without a fresh exact successor/recovery plan.",
+      "Interrupted or externally completed queue tasks need clearer finalization/recovery evidence so READY tasks are not left invisible to the host."
+    ],
+    "required_evolution_gates": [
+      "frozen eval cases before implementation",
+      "isolated staged candidate",
+      "focused queue tests",
+      "python3 -B scripts/validate_paishu_ceo_agent.py",
+      "no regression in dedicated restore retry boundary",
+      "A3 promotion into Portable only after candidate evidence passes",
+      "A4 Live/Current propagation only after Phase A release gates or a separate exact binding"
+    ],
+    "forbidden_changes": [
+      "generic retry for VERIFY-RESTORE",
+      "silent resurrection of cancelled required tasks",
+      "approval manufacturing",
+      "platform permission manufacturing",
+      "broad router expansion",
+      "secret/raw output persistence"
+    ]
+  },
+  "global_exclusions": [
+    "Do not change runtime_version away from 6.0.",
+    "Do not copy secrets, OAuth state, browser profiles, plugin caches, app login state, or API keys.",
+    "Do not treat Current as source authority.",
+    "Do not delete unique durable memory.",
+    "Do not run provider actions, deployments, account changes, or remote operations."
+  ],
+  "approval_request": {
+    "requested_decision": "approve_exact_plan",
+    "if_approved": "Proceed with Phase A A4 release work first; then perform Phase B retry-engine evolution only through frozen eval and bounded candidate promotion.",
+    "if_rejected": "Keep current state: source prompt updated, runtime-version unchanged, Live/Current not refreshed, retry engine unchanged."
+  }
+}

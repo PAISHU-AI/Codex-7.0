@@ -1,0 +1,20 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "STATUS snapshot is risky and current: canonical Portable is resolved; V5.5 prompt/version and 16-role activation checks pass; Skills and Agent-Skills are 290/290 and 11/11. Portable stages two Custom Agents while Live and Current expose one, and Live lacks paishu-cleaner-agent. Live differs from Portable in routing-core.md, skill-router-style.md, CEO task_queue.py, and test_task_queue.py. Memory counts are 110/110 but contain three Portable-only files, three Live-only files, and three same-path core aggregates with different hashes, requiring union-first reconciliation. Current ZIP checksum matches its checksum file, but package/source freshness fails and the package contains no Cleaner. Restore dry-run exits zero but its eventual apply remains authorization-bound. Host-visible local tool surfaces were inventoried; connector authentication, provider enablement, remote E2E, and fresh-session Agent discovery remain manual_check. The STATUS Agent-integrity collector also touched two integration fixture mtimes despite A1 classification; no cleanup or repair was performed.",
+  "evidence_refs": [
+    "queue:STATUS-AGENT-INTEGRITY:stdout-sha256:b433d1f87d83f593d2288fa62bbf56f07b7f85c5a168c774814aea9e0e7511da",
+    "queue:STATUS-RUNTIME-VERSION:stdout-sha256:40242c9d1c17a858a8676942aeedbe705877b7fad95908aafb793a75105b4c72",
+    "queue:STATUS-RUNTIME-PARITY:stdout-sha256:3e630a85fdf14a357ecc74b1940e41c69085f951c200d7bb0a72808c5bd68633",
+    "queue:STATUS-ROLE-ROUTING:stdout-sha256:ece2045d6bef2c69b8326c59bd5e13f1e57dfd2666e0d72eb5109472dd82d15f",
+    "queue:STATUS-USER-PREFERENCES:stdout-sha256:fe1ec5c6d943c2f53cfa760b4fbecb72a85f19d4987b99a8fac1297cd06618f2",
+    "queue:STATUS-RESTORE-READINESS:stdout-sha256:77d722d42d00882066cae646f4c76c5d6abd4940cc4817edd957befb4000d80a",
+    "queue:STATUS-PACKAGE-FRESHNESS:stdout-sha256:318e34bcabf8a0039a36b111e8f8c4db1ec7dda8cbdc370bcc901106f18a6071",
+    "memory-parity:110-vs-110-union-required",
+    "current-zip-sha256:fe451605739bfd51a0cf0d2b6243c02fab868ba64d4c28506c10e3d3a01a4188"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false
+}

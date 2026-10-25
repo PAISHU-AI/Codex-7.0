@@ -1,0 +1,54 @@
+{
+  "schema_version": "paishu-rule-governor/current-zip-exact21-private-review-blocker-v1",
+  "status": "BLOCKED_EXACT21_PRIVATE_REVIEW_UNRESOLVED",
+  "overall_completion_percent": 80,
+  "current_queue_completion_percent": 82,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "queue": {
+    "revision": 135,
+    "sha256": "f590d84e2559051cb1a4c1a29d247b2b8f858b1c33b62496f011e91d01fd31c7",
+    "state": "WAITING_APPROVAL",
+    "task_status": "WAITING_APPROVAL",
+    "lease_count": 0
+  },
+  "private_review": {
+    "source_review_sha256": "99675c11ec390db0729337aa1bad20edc1222e07465f9eab958d999d55e88c41",
+    "record_count": 21,
+    "record_set_digest": "3b407a4c67477acb3147614f1d35be4a58a599fd1a7893d3aaee7305ced47541",
+    "resolved_count": 16,
+    "unresolved_count": 5,
+    "artifact_sha256": "3f9e6d8e24657e66704c44b34fd8198fc54bb8122c3c172386d7e37afa6761c0",
+    "staging_directory_mode": "0700",
+    "artifact_mode": "0600",
+    "raw_values_emitted": false
+  },
+  "stop_reasons": [
+    "real credential or private-key evidence",
+    "high entropy nonplaceholder evidence",
+    "canonical source byte mismatch",
+    "insufficient explicit nonsecret evidence"
+  ],
+  "protected_state": {
+    "queue_approval_written": false,
+    "queue_claimed": false,
+    "current_write": false,
+    "memory_write": false,
+    "delete": false,
+    "provider": false,
+    "restore_apply": false,
+    "retry_performed": false
+  },
+  "exact_next_boundary": {
+    "requires_explicit_security_owner_disposition": true,
+    "scope": "the 5 unresolved hash-only records in the exact21 private review artifact",
+    "allowed_decisions": [
+      "exclude the bound source member from the Current package through a new source/profile plan",
+      "prove a specific record is a nonsecret fixture using independent authoritative evidence",
+      "retain blocked"
+    ],
+    "may_not_emit_raw_values": true,
+    "may_not_approve_current_while_unresolved": true,
+    "queue_must_remain_waiting_approval": true
+  }
+}

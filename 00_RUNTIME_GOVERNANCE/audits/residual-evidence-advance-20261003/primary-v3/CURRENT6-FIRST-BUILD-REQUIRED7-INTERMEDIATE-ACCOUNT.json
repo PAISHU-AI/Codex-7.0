@@ -1,0 +1,122 @@
+{
+  "queue_revision": 205,
+  "queue_sha256": "341997113c99f234d16daeee5c5b856575ebb713d493d22309236030b006bf77",
+  "queue_state": "PARTIAL",
+  "queue_counts": {
+    "BLOCKED": 8,
+    "CANCELLED": 0,
+    "FAILED": 1,
+    "MANUAL_CHECK": 43,
+    "PENDING": 0,
+    "READY": 0,
+    "RUNNING": 0,
+    "SKIPPED": 8,
+    "SUCCEEDED": 48,
+    "WAITING_APPROVAL": 0
+  },
+  "no_active_leases": true,
+  "required7": {
+    "VERIFY-BUILD-CURRENT-PACKAGE": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null
+    },
+    "VERIFY-REGISTRY-DISCOVERY": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": null
+    },
+    "VERIFY-RUNTIME-PARITY": {
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+          "--current-memory-profile-queue",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261003-residual-evidence-successor-v3.json"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-portable-runtime",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 63230,
+        "stdout_sha256": "5de24ec9280786ab40a4a750bb37e4281a3996bd01b6832ab324f54ed8c2934a"
+      }
+    },
+    "VERIFY-RESTORE": {
+      "status": "FAILED",
+      "attempts": 2,
+      "command_evidence": {
+        "error_class": "restore",
+        "error_code": "RESTORE_EXIT_1",
+        "exit_code": 1,
+        "handler": "verify-restored-runtime",
+        "stderr_bytes": 140,
+        "stderr_sha256": "106b6a6343b02be62a29717f1e3e77214f3fc163916fec2c807f8aaa0ec87e8f",
+        "stdout_bytes": 167,
+        "stdout_sha256": "bee023de6c9edd96a85ca294ba8b4262bbe643a3543365b1e93b4a763d4bb3f2"
+      }
+    },
+    "VERIFY-PACKAGE-FRESHNESS": {
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "command_evidence": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+          "--package",
+          "PAISHU-Codex-Current",
+          "--internal-current-selection",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/fresh-current-source-selection-final/FRESH-SOURCE-SELECTION-POLICY.json",
+          "--internal-current-selection-sha256",
+          "9c2580fb2190747abc45dca1d8a3955a6ec4c41fabd71ece101604ce64c48647"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "audit-current-package-freshness",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 957,
+        "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30"
+      }
+    },
+    "VERIFY-CHECKSUM": {
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "command_evidence": {
+        "argv": [
+          "bash",
+          "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/verify_colleague_pack_checksum.sh",
+          "PAISHU-Codex-Current.SHA256.txt"
+        ],
+        "exit_code": 0,
+        "finding_signal": false,
+        "handler": "verify-current-checksum",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 228,
+        "stdout_sha256": "58dbe872d83d5be702cce1e8cce5c07da2b6df130c1cf03e7e45f9080128beaf"
+      }
+    },
+    "VERIFY-RELEASE": {
+      "status": "BLOCKED",
+      "attempts": 0,
+      "command_evidence": null
+    }
+  },
+  "Current_ZIP_observed": "572a491cff3398c8ce1505f9333f1e7fbba5236cc2c377a0c7541ff8807a8064",
+  "Current_after_later_Source1": "not_latest_restore_helper",
+  "G15_phase_manual_remains": true,
+  "raw_memory_parity": false,
+  "raw_memory_differences": 230,
+  "rights_categories": {
+    "manual-review-required": 206,
+    "license-recorded-review-before-sharing": 85,
+    "reviewed-license-and-attribution": 47
+  },
+  "first_raw_capture_limitation": "Original observer used same active-task filename; later genuine validation subprocess stdout/stderr overwrote raw artifacts for freshness/checksum. Native canonical command evidence hashes persisted; checksum direct readonly diagnostic reproduced missing rg with ZIP SHA OK. Second observer uses independent indexed logs; no fabricated original raw streams."
+}

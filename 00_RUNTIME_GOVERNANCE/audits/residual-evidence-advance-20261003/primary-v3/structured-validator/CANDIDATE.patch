@@ -1,0 +1,70 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/validate_knowledge_os_2.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/structured-validator/candidate/scripts/validate_knowledge_os_2.py
+@@ -5,6 +5,7 @@
+ 
+ import importlib.util
+ import json
++import re
+ from pathlib import Path
+ import sys
+ 
+@@ -49,7 +50,7 @@
+         "retrieval projection",
+         "execution authority",
+     ),
+-    "parser_skill": ("version: v2.0", "paishu/knowledge-unit-v2", "source_span"),
++    "parser_skill": ("paishu/knowledge-unit-v2", "source_span"),
+     "retrieval_skill": (
+         "version: v2.0",
+         "paishu-context-pack/v1",
+@@ -76,9 +77,40 @@
+ }
+ 
+ 
++def parser_skill_version_matches(text: str) -> bool:
++    """Check the controlled plain frontmatter metadata version exactly."""
++    frontmatter = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", text, re.S)
++    if frontmatter is None:
++        return False
++    metadata = re.findall(
++        r"^metadata:[ \t]*\r?\n((?:[ \t]+[^\n]*\n?)*)",
++        frontmatter.group(1) + "\n", re.M,
++    )
++    if len(metadata) != 1:
++        return False
++    versions = re.findall(r"^  version:[ \t]*([^\r\n]*?)[ \t]*$", metadata[0], re.M)
++    return versions == ["v3.0"]
++
++
+ def load_core():
+     path = FILES["core"]
+-    spec = importlib.util.spec_from_file_location("paishu_knowledge_os_contract", path)
++    # A private package namespace preserves actual relative imports without
++    # importing or changing the application's installed paishu_kb namespace.
++    package_name = "_paishu_knowledge_os_source_contract"
++    for name in list(sys.modules):
++        if name == package_name or name.startswith(package_name + "."):
++            sys.modules.pop(name, None)
++    package_path = path.parent / "__init__.py"
++    package_spec = importlib.util.spec_from_file_location(
++        package_name, package_path, submodule_search_locations=[str(path.parent)],
++    )
++    if package_spec is None or package_spec.loader is None:
++        raise RuntimeError("cannot load Knowledge OS source package")
++    package = importlib.util.module_from_spec(package_spec)
++    sys.modules[package_name] = package
++    package_spec.loader.exec_module(package)
++    name = package_name + ".knowledge_os"
++    spec = importlib.util.spec_from_file_location(name, path)
+     if spec is None or spec.loader is None:
+         raise RuntimeError("cannot load Knowledge OS core module")
+     module = importlib.util.module_from_spec(spec)
+@@ -94,6 +126,8 @@
+             errors.append(f"missing:{path.relative_to(PROJECT)}")
+             continue
+         text = path.read_text(encoding="utf-8")
++        if name == "parser_skill" and not parser_skill_version_matches(text):
++            errors.append(f"{path.relative_to(PROJECT)}:invalid:metadata.version:expected:v3.0")
+         for phrase in REQUIRED[name]:
+             if phrase not in text:
+                 errors.append(f"{path.relative_to(PROJECT)}:missing:{phrase}")

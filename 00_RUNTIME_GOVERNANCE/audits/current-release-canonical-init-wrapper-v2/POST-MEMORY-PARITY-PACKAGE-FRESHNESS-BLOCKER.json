@@ -1,0 +1,65 @@
+{
+  "schema_version": "paishu-rule-governor/post-memory-parity-package-freshness-blocker-v1",
+  "status": "PARTIAL_CLOSEOUT_AT_PACKAGE_FRESHNESS",
+  "overall_completion_percent": 96,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "queue": {
+    "revision": 147,
+    "sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "state": "PARTIAL",
+    "stage": "CLOSEOUT",
+    "lease_present": false,
+    "succeeded_count": 48,
+    "manual_check_count": 24,
+    "skipped_count": 10,
+    "failed_count": 1,
+    "blocked_count": 9
+  },
+  "completed_gates": {
+    "fresh_runtime_parity": true,
+    "fresh_runtime_evidence_sha256": "d777973b568c2b45aa62af3e9134e942d4b3fc1cfc30776c4a22db62b9d06f05",
+    "verify_runtime_parity": "SUCCEEDED",
+    "verify_restore_dry_run": "SUCCEEDED",
+    "restore_apply": false,
+    "memory_digest": "sha256:55485580acb100993791c5bef0434c6e25d9deab4ebffb79f3a676bc3c627b09",
+    "memory_difference_count": 0,
+    "memory_a4_repair_receipt_sha256": "dc59d3f479bd3270374212797e0c204d88b36642e787ad91f977e5820c212b2a"
+  },
+  "failure": {
+    "task_id": "VERIFY-PACKAGE-FRESHNESS",
+    "status": "FAILED",
+    "attempts": 1,
+    "error_class": "freshness",
+    "error_code": "FRESHNESS_EXIT_1",
+    "stdout_sha256": "9cb415e7230290cda59ced28ad114dd6be684713149650918455d76d75093bd1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stable_reasons": [
+      "portable_to_package_zip",
+      "source_to_package_zip"
+    ]
+  },
+  "current_package": {
+    "zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "unchanged": true,
+    "print_image_member_count": 0,
+    "private_raw_member_count": 0,
+    "rebuild_performed": false
+  },
+  "actions_not_run": [
+    "VERIFY-CHECKSUM",
+    "VERIFY-RELEASE",
+    "VERIFY-FINAL-STATUS",
+    "CLOSEOUT"
+  ],
+  "protected_state": {
+    "memory_write_after_repair": false,
+    "current_rebuild": false,
+    "provider_action": false,
+    "publish": false,
+    "restore_apply": false
+  },
+  "stop_reason": "Current ZIP is no longer fresh against current Portable and project source after the approved runtime and Memory parity changes. Current rebuild was explicitly excluded from this resume, so the freshness failure cannot be repaired in scope.",
+  "next_boundary": "A new exact-six Current rebuild authorization is required before package freshness, checksum, release, and Queue closeout can continue."
+}

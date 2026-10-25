@@ -1,0 +1,113 @@
+{
+  "schema_version": "paishu-rule-governor/global-queue-fresh-rebind-proposal-v2",
+  "proposal_id": "GLOBAL-QUEUE-FRESH-REBIND-EVIDENCE-REBASED",
+  "status": "FROZEN_READ_ONLY_BLOCKED_ON_HISTORICAL_PREDECESSOR_VALIDATION",
+  "action_class": "A2",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "runtime_mutation_performed": false,
+  "queue_mutation_performed": false,
+  "authorized_now": false,
+  "executable_now": false,
+  "external_binding_policy": "actual_file_bytes_sha256_only",
+  "digest_spec": {
+    "algorithm": "sha256",
+    "serialization": "utf8-json-sorted-keys-compact-separators-no-trailing-newline",
+    "projection": "entire_object_excluding_proposal_digest"
+  },
+  "source_verification_receipt": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/historical-predecessor-evidence-rebase-20260823-000001/LIVE-POSTGATE-VERIFICATION-RECEIPT.json",
+    "file_sha256": "6b09d346bac29e652bd5894d46e81476335b916337224104b1d542012020621b",
+    "internal_receipt_digest": "b6ef94230694528063f78d6aef16484a9a26c71132de673b2ae60825a9eeda6d"
+  },
+  "superseded_non_reproducible_bindings": [
+    "f9fe997168e198c0b1116592a6a2b64396903b0dd4b07fec6cbfb01579847850",
+    "bbc44c35b65019b4e1de98bcf8eec27be84851b47fa84d65c8df66d135038f3f"
+  ],
+  "preserved_queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260822-160500-progressive-routing-full-closure-successor.json",
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "run_id": "run-20260822-160500-progressive-routing-full-closure-successor",
+    "revision": 111,
+    "file_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "mode": "0600",
+    "state": "WAITING_APPROVAL",
+    "current_stage": "REMEDIATE",
+    "lease_count": 0,
+    "handling": "read_only_no_in_place_rebind"
+  },
+  "historical_bindings": {
+    "catalog": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/catalog-drift-settled-mutation-recovery-v1-20260822/integration-staging/paishu-ceo-agent/contracts/executable-task-catalog.json",
+      "file_sha256": "021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32",
+      "catalog_version": "1.4.0",
+      "task_count": 104
+    },
+    "capability_registry": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/single-finding-prebinding-scope-v5-20260820/integration-staging/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "file_sha256": "73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71"
+    },
+    "engine": {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/catalog-drift-settled-mutation-recovery-v1-20260822/staging/paishu-ceo-agent/scripts/task_queue.py",
+      "file_sha256": "22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0"
+    },
+    "audit_id": "audit-20260822-160500",
+    "audit_artifact_set_sha256": "de4260d4613bf668e8fade2d71a5b39548ad796046492f853578a9472ad02281",
+    "finding_snapshot_sha256": "25b284efa1b0f2926700886f26f91a5450f8871bfcaf34d0627690471ef4a3da",
+    "artifact_hashes_match": "7/7",
+    "lineage_reuse_for_new_apply": false
+  },
+  "current_runtime_bindings": {
+    "catalog": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+      "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+      "1.4.0",
+      104,
+      15
+    ],
+    "capability_registry": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3",
+      5,
+      17
+    ],
+    "engine": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "2ba617e8f921b826bd08bc354b62853cf2b17e1c0b33859235b6649571f88c9f"
+    ],
+    "progressive_registry_sha256": "4689c48251b76989d6638a402f345222b921aa3e9404733af8d59f5e0ccfb135"
+  },
+  "read_only_rebind_eligibility_probe": {
+    "entrypoint": "catalog_drift_successor_termination_bindings",
+    "passed": false,
+    "error_class": "QueueError",
+    "error": "successful command argv drift: REMEDIATE-REFRESH-MANIFESTS",
+    "queue_file_sha256_after_probe": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "mutation_performed": false
+  },
+  "required_historical_validator_contract": {
+    "principle": "historical successful commands are validated only against their original catalog, capability registry, engine, and immutable evidence; current bindings are used only for a fresh successor",
+    "must_not": [
+      "use the new handler implementation or argv to invalidate a legitimate historical successful command",
+      "rewrite the preserved Queue, Audit, Finding snapshot, or any historical catalog/registry/engine bytes",
+      "permit old catalog authority to execute or bind a fresh successor"
+    ],
+    "negative_gates": [
+      "old catalog missing or hash drift",
+      "old capability registry missing or hash drift",
+      "old engine missing or hash drift",
+      "successful-command argv tamper",
+      "Audit artifact, lineage, or Finding snapshot drift",
+      "unsupported historical handler",
+      "mixed historical/current authority confusion",
+      "symlink or path substitution"
+    ]
+  },
+  "next_staging_authorization_scope": {
+    "status": "waiting_explicit_authorization",
+    "allowed": "one new isolated workspace staging candidate for the historical predecessor validator, deterministic tests, shadow evaluation, and a later hash-bound Portable proposal",
+    "forbidden": "Canonical, Live, Current, rev111, Audit originals, real Manifest, successor creation, deletion, installation, provider, publication, permission, or restore mutation"
+  },
+  "recommended_unique_authorization_sentence": "我批准仅在项目workspace内创建一个新的唯一隔离staging，实现historical catalog-drift predecessor validator：历史成功命令只能按原绑定catalog 021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32、registry 73fd39009a4cd0ed556d4ddfaf375c225549f85b92c9905a7134e51f0608fe71、engine 22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0及不可变Audit/Finding证据验证，current bindings只用于fresh successor；执行focused/negative/legacy/full candidate gates并在全绿后仅冻结Portable promotion proposal，不得修改Canonical、Live、Current、rev111、Audit originals、真实Manifest，不得创建successor、删除、安装、provider、发布、改权限或restore。",
+  "proposal_digest": "29a58f742fed979029a4e889b037cd4d2be90d39a1edde5cff45a2f66390c62d"
+}

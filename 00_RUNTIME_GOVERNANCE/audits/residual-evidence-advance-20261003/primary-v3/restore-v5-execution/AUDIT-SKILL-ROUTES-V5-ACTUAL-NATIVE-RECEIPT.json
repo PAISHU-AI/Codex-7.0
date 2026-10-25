@@ -1,0 +1,65 @@
+{
+  "revision": 44,
+  "pre_sha256": "a9a2106c02b49b6c3afb27cf6dd480926e91e7a763c5146130c2737836ebbb3a",
+  "post_sha256": "c5c3622aff0513cece20fdcd9a92d1bbfb29c3f0bd9d7be56f7243fe5776e7a0",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "verify-skill-routes",
+      "exit_code": 0,
+      "stdout_bytes": 632,
+      "stderr_bytes": 0,
+      "stdout_sha256": "35c3094a300fad61a91f3a36c29b8cb9980459e11f52a079e4470b6839e99853",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "node",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/verify-skill-routes.mjs"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G05",
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "verify-skill-routes",
+      "id": "AUDIT-SKILL-ROUTES",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Verify all Skill and user-skill route references"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-SKILL-ROUTES",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

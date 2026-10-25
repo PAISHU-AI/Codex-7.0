@@ -1,0 +1,11 @@
+import sys,os,json,importlib.util,hashlib,argparse
+from pathlib import Path
+p=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');d=p/'00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/restore-v5-execution';d.mkdir(exist_ok=True)
+a=argparse.ArgumentParser();a.add_argument('task');a.add_argument('outcome');a.add_argument('summary');a.add_argument('--extra',type=Path);args=a.parse_args()
+e=p/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py';sys.path[:0]=[str(e.parent),str(p/'scripts')];s=importlib.util.spec_from_file_location('v5_evidence_completion',e);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+m.V8_ROOT_PROFILE_CONTEXT={'project_root':str(p),'queue_id':'queue-b4338a1fc282c8e06cd840f1','envelope_relative_path':'00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/root-observations/ROOT-FINAL-V8-CURRENT-SOURCE-PROFILE-ENVELOPE.json','envelope_sha256':'373363309191368fe4a8272d94375fd811b73bb10c394beff57ae23c320c129d'}
+qp=p/'00_RUNTIME_GOVERNANCE/queues/queue-20261003-residual-restore-successor-v5.json';q=m.load_queue(qp);pre=hashlib.sha256(qp.read_bytes()).hexdigest()
+refs=['same-ID-native-V5:'+pre,'Root-independent-source2:e965a6a2218163580bce7027df30c4e5782dbf446c20a775d94c386ceebd0864','actual-STATUS953:1a0a08d4074c4a9d38377ed0f047706e24b6a12670e8e005c67f54d8c0f177c3']
+r={'schema_version':m.RESULT_SCHEMA,'task_id':args.task,'outcome':args.outcome,'redacted_summary':args.summary,'evidence_refs':refs,'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False}
+if args.extra:r.update(json.loads(args.extra.read_text()))
+f=d/(args.task+'-RESULT.json');assert not f.exists();f.write_text(json.dumps(r,indent=2)+'\n');q=m.claim_task(qp,args.task,'residual-primary-v3',300,q['revision']);q=m.complete_task(qp,args.task,f,q['revision']);(d/(args.task+'-COMPLETION-RECEIPT.json')).write_text(json.dumps({'revision':q['revision'],'queue_sha256':hashlib.sha256(qp.read_bytes()).hexdigest(),'task_status':q['tasks'][args.task]['status'],'next':[k for k,v in q['tasks'].items() if v['status']=='READY']},indent=2)+'\n');print(q['revision'],q['tasks'][args.task]['status'])

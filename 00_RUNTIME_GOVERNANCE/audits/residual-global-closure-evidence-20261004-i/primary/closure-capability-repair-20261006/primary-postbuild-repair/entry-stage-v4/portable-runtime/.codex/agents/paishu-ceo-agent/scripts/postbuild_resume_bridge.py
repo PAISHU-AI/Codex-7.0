@@ -1,0 +1,312 @@
+"""Additive SDK read/transaction bridge; original native ledger is immutable.
+
+Production requires the caller's independently pinned private Root context and
+both historical-native and upgraded-Current acceptances. No generic retry,
+new queue, Source write or Host Memory write is implemented here.
+"""
+import copy,hashlib,json,os,subprocess,secrets
+from pathlib import Path
+from postbuild_resume import FIELD,PostbuildResume,TASKS,sha,need
+from current_profile_v8 import read_bound,strict_json
+
+HISTORICAL_SCHEMA='root/r180-scoped-partial-delivery-acceptance-v1'
+
+def canonical(runtime, value):
+    return runtime.sha256_bytes(runtime.canonical_json(value))
+
+class NativeBridge:
+    def __init__(self,runtime,context):
+        self.r=runtime;self.c=copy.deepcopy(context)
+        self.ctl=PostbuildResume(runtime,context)
+        proof=strict_json(read_bound(self.ctl.project,context['historical_acceptance_relative_path'],context['historical_acceptance_sha256'],private=True))
+        need(proof['schema']==HISTORICAL_SCHEMA and proof['queue_sha256']==context['queue_pre_sha256']
+             and proof['queue_revision']==context['revision'] and proof['leases']==0
+             and proof['native_failure_preserved'] is True and proof['all7_accepted'] is False,'historical_acceptance')
+        self.current_upgrade = None
+        if context.get('source_epoch_changed') is True:
+            evidence = strict_json(read_bound(self.ctl.project,context['new_current_acceptance_relative_path'],context['new_current_acceptance_sha256'],private=True))
+            need(set(evidence) == {'schema_version','decision','queue_id','source_epoch_hashes','current_post_hashes','actual_build_result','actual_build_command_sha256','no_source_or_memory_write'},'new_current_evidence_shape')
+            need(evidence['schema_version']=='paishu/root-postbuild-new-current-evidence-v1'
+                and evidence['decision']=='accepted' and evidence['queue_id']==context['queue_id']
+                and evidence['source_epoch_hashes']==context['source_code_hashes']
+                and evidence['current_post_hashes']==context['current_post_hashes']
+                and evidence['no_source_or_memory_write'] is True,'new_current_evidence_binding')
+            need(evidence['actual_build_result']['task_id']=='VERIFY-BUILD-CURRENT-PACKAGE'
+                and evidence['actual_build_result']['outcome']=='SUCCEEDED'
+                and evidence['actual_build_result']['runtime_mutation'] is True,'actual_new_build_required')
+            need(evidence['actual_build_result']['current_build_settlement_receipt']['current_post_hashes']==context['current_post_hashes'],'new_build_six_receipt')
+            runtime._sha_or_none(evidence['actual_build_command_sha256'],'new build actual command SHA')
+            need(context.get('new_build_evidence')=={'result':evidence['actual_build_result']},'new_build_accessor_binding')
+            self.current_upgrade=evidence
+        else:
+            need(context.get('source_epoch_changed') is False and context.get('new_build_evidence') is None,'same_source_epoch')
+        self.original_loader=runtime.load_queue
+        self.original_validator=runtime.validate_queue_data
+        self.original_handler=runtime.handler_argv
+        self.original_exit=runtime.current_profile_exit_gate
+
+    def base(self,q):
+        if FIELD not in q:return copy.deepcopy(q)
+        f=q[FIELD];base=copy.deepcopy(q);base.pop(FIELD)
+        prefix=f['native_frame']
+        for key in ('revision','updated_at','state','current_stage','counts'):
+            base[key]=copy.deepcopy(prefix['original_header'][key])
+        base['events']=base['events'][:prefix['original_event_count']]
+        if prefix['original_failure_summary_present']:
+            base['failure_summary']=copy.deepcopy(prefix['original_failure_summary'])
+        else:
+            base.pop('failure_summary',None)
+        need(canonical(self.r,base)==self.c['original_queue_canonical_sha256'],'whole_base_queue_changed')
+        return base
+
+    def validate(self,q,*,check_metadata=True):
+        if FIELD not in q:
+            need(canonical(self.r,q)==self.c['original_queue_canonical_sha256'],'initial_whole_queue_changed')
+            return q
+        base=self.base(q);f=q[FIELD]
+        need(all(q[k] == f['native_frame']['original_header'][k] for k in ('state','current_stage','counts')), 'original_native_status_changed')
+        frame=f['native_frame'];need(set(frame)=={'original_header','original_event_count','original_canonical_sha256','original_failure_summary','original_failure_summary_present','active_attempt','epoch_history'},'native_frame_shape')
+        need(isinstance(frame['epoch_history'],list) and len(frame['epoch_history']) <= 2
+             and sha(frame['epoch_history']) == self.c.get('epoch_history_sha256',sha([])), 'epoch_history_binding')
+        need(frame['original_canonical_sha256']==self.c['original_queue_canonical_sha256'],'frame_binding')
+        expected=copy.deepcopy(q);self.r.refresh_failure_summary(expected)
+        need(q.get('failure_summary')==expected.get('failure_summary'),'failure_summary_drift')
+        # Validate the fixed original task fields, result schemas and new attempt
+        # semantics separately; neither historical FAILED record nor old pair is
+        # replaced with the upgraded profile's apparent success.
+        protected=copy.deepcopy(q);protected[FIELD].pop('native_frame')
+        self.ctl.validate(protected,check_metadata=check_metadata)
+        active=frame['active_attempt']
+        if active is not None:
+            need(set(active)=={'task_id','attempt','token','expires_at'},'active_shape')
+            i=len(f['attempts']);need(i<len(TASKS) and active['task_id']==TASKS[i]
+                and active['attempt']==base['tasks'][TASKS[i]]['attempts']+1,'active_fixed_order')
+            need(isinstance(active['token'],str) and len(active['token'])==32,'active_token')
+            expiry=self.r.parse_time(active['expires_at'],'active_expiry')
+            need(self.r.parse_time(self.r.now(),'now') < expiry,'expired_active_attempt')
+        return q
+
+    def effective(self,q,active=False,*,check_metadata=True):
+        self.validate(q,check_metadata=check_metadata)
+        if FIELD not in q:return copy.deepcopy(q)
+        f=q[FIELD];frame=f['native_frame'];plain=copy.deepcopy(q);plain[FIELD].pop('native_frame')
+        task=frame['active_attempt']['task_id'] if active and frame['active_attempt'] else None
+        view=self.ctl.view(plain,task,check_metadata=check_metadata)
+        if task:
+            lease=frame['active_attempt'];view['tasks'][task]['lease']={'token':lease['token'],'expires_at':lease['expires_at']}
+        # BLOCKED is terminal in the original catalog. Only the six fixed
+        # dependent closeout projections may become pending in the new epoch;
+        # this is an in-memory view, never a rewrite of historical records.
+        closeout = ('REMEDIATE-CLOSEOUT-FINGERPRINT', 'REMEDIATE-CLOSEOUT-REPETITION-RECORD',
+                    'REMEDIATE-CLOSEOUT-REPETITION-QUERY', 'REMEDIATE-CLOSEOUT-ITERATION-ROUTE',
+                    'REMEDIATE-CLOSEOUT-CANDIDATE-HANDOFF', 'REMEDIATE-CLOSEOUT')
+        if all(view['tasks'][t]['status'] == 'SUCCEEDED' for t in TASKS):
+            for name in closeout:
+                rec = view['tasks'].get(name)
+                if rec is not None and rec['status'] == 'BLOCKED':
+                    rec['status'] = 'PENDING'
+        self.r.refresh(view)
+        if task:view['current_stage']='VERIFY'
+        return view
+
+    def load(self,path):
+        need(Path(path)==self.ctl.path,'exact_queue_path')
+        value=self.r.read_json(path)
+        self.validate(value)
+        return value
+
+    def install(self):
+        bridge=self
+        def handler(q,task,path=None,**kwargs):
+            value=bridge.effective(q) if FIELD in q else q
+            return bridge.original_handler(value,task,path,**kwargs)
+        def loader(path):return bridge.load(path)
+        def validator(q,*,path=None,**kwargs):
+            if FIELD in q:return bridge.validate(q)
+            return bridge.original_validator(q,path=path,**kwargs)
+        def exitgate(path,project):
+            q=bridge.load(path)
+            if FIELD not in q:return bridge.original_exit(path,project)
+            view=bridge.effective(q,active=True);rec=view['tasks']['VERIFY-RUNTIME-PARITY']
+            need(rec['status']=='RUNNING' and rec['lease'] is not None,'active_parity_required')
+            value=view['tasks']['VERIFY-POST-FRESH-MEMORY-SETTLEMENT']['result']['memory_settlement']
+            package=bridge.r.validate_current_profile_zip(view,value)
+            return {**bridge.r.selected_exit_fields(view,value),'scope':'current-profile-v8',
+                'raw_memory_parity':value['after']['raw_memory_parity'],
+                'raw_memory_diff':value['after']['raw_diff'],'raw_difference_count':value['after']['raw_difference_count'],
+                'raw_diff_sha256':value['after']['raw_diff_sha256'],'actor_attribution':'unknown',
+                'package':package,'memory_mutation_authority':False}
+        self.r.handler_argv=handler;self.r.load_queue=loader
+        self.r.validate_queue_data=validator;self.r.current_profile_exit_gate=exitgate
+        return self
+
+    def publish(self,q,revision,pre_sha,*,check_metadata=True):
+        need(self.r.sha256_file(self.ctl.path)==pre_sha and q['revision']==revision,'atomic_revision_prestate')
+        self.validate(q,check_metadata=check_metadata);q['revision']+=1;q['updated_at']=self.r.now()
+        self.validate(q,check_metadata=check_metadata);self.r.atomic_write(self.ctl.path,q)
+        return q
+
+    def rebind(self,revision,pre_sha):
+        with self.r.locked(self.ctl.path):
+            q=self.r.read_json(self.ctl.path)
+            self.validate(q);need(q['revision']==revision and pre_sha==self.c['queue_pre_sha256'],'rebind_revision')
+            candidate=self.ctl.rebind(q,pre_sha)
+            candidate[FIELD]['native_frame']={'original_header':{k:copy.deepcopy(q[k]) for k in ('revision','updated_at','state','current_stage','counts')},
+                'original_event_count':len(q['events']),'original_canonical_sha256':canonical(self.r,q),
+                'original_failure_summary':copy.deepcopy(q.get('failure_summary')),
+                'original_failure_summary_present':'failure_summary' in q,'active_attempt':None,'epoch_history':[]}
+            self.r.append_event(candidate,'POSTBUILD_METADATA_REBOUND',None,'original failure preserved; new stable metadata epoch')
+            return self.publish(candidate,revision,pre_sha)
+
+    def renew(self, revision, pre_sha):
+        """New Root-bound epoch; retain the complete prior extension as history.
+
+        This operation never retries an attempt or edits its old result. Root's
+        fresh context binds the current Queue SHA and every archived epoch.
+        """
+        with self.r.locked(self.ctl.path):
+            q=self.r.read_json(self.ctl.path)
+            need(FIELD in q and q['revision']==revision
+                 and revision==self.c.get('renewal_revision')
+                 and pre_sha==self.r.sha256_file(self.ctl.path)
+                 and pre_sha==self.c.get('renewal_queue_sha256'), 'renewal_prestate')
+            old=copy.deepcopy(q[FIELD]);frame=old['native_frame']
+            need(frame['active_attempt'] is None and sha(old)==self.c.get('previous_epoch_sha256'), 'renewal_previous_epoch')
+            need(old['attempts'] and old['attempts'][-1]['status']=='FAILED', 'renewal_failed_epoch_required')
+            history=copy.deepcopy(frame['epoch_history'])
+            archived=copy.deepcopy(old);archived['native_frame'].pop('epoch_history')
+            history.append(archived)
+            need(len(history)<=2 and sha(history)==self.c.get('epoch_history_sha256'), 'renewal_history_binding')
+            base=self.base(q)
+            candidate=self.ctl.rebind(base,self.c['queue_pre_sha256'])
+            new=candidate[FIELD]
+            need(new['settlement']['after'] != old['settlement']['after']
+                 or new['settlement']['source_selection'] != old['settlement']['source_selection']
+                 or new['settlement']['profile_binding'] != old['settlement']['profile_binding'], 'renewal_unchanged_epoch')
+            new['native_frame']={**copy.deepcopy(frame),'epoch_history':history,'active_attempt':None}
+            candidate=copy.deepcopy(q);candidate[FIELD]=new
+            self.r.append_event(candidate,'POSTBUILD_METADATA_EPOCH_RENEWED',None,
+                'complete previous failed epoch preserved; independent Root fresh pair')
+            return self.publish(candidate,revision,pre_sha)
+
+    def start(self,task,revision,pre_sha):
+        with self.r.locked(self.ctl.path):
+            q=self.load(self.ctl.path);f=q[FIELD];frame=f['native_frame'];need(frame['active_attempt'] is None,'active_attempt_exists')
+            i=len(f['attempts']);need(i<len(TASKS) and task==TASKS[i],'fixed_task_order')
+            need(not i or f['attempts'][-1]['status']=='SUCCEEDED','failed_predecessor')
+            view=self.effective(q);record=view['tasks'][task]
+            need(record['attempts']<record['definition']['max_attempts'],'attempt_budget')
+            for dep in record['definition']['depends_on']:need(view['tasks'][dep]['status']=='SUCCEEDED','strict_dependency')
+            frame['active_attempt']={'task_id':task,'attempt':q['tasks'][task]['attempts']+1,'token':secrets.token_hex(16),
+                'expires_at':(self.r.parse_time(self.r.now(),'now')+self.r.dt.timedelta(seconds=record['definition']['timeout_seconds']+30)).isoformat()}
+            self.r.append_event(q,'POSTBUILD_VERIFY_ATTEMPT_STARTED',task,'new attempt; original native record immutable')
+            return self.publish(q,revision,pre_sha)
+
+    def _finish(self,task,revision,pre_sha,stdout,stderr,exit_code,producer,token,final_result=None):
+        with self.r.locked(self.ctl.path):
+            q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+            f=q[FIELD];active=f['native_frame']['active_attempt']
+            metadata_matched = f['settlement']['after'] == self.ctl.snapshot(q)
+            need(active is not None and active['task_id']==task and active['token']==token,'active_finish_scope')
+            need(self.r.parse_time(self.r.now(),'finish_now') < self.r.parse_time(active['expires_at'],'active_expiry'), 'expired_active_attempt')
+            need(type(exit_code) is int and 0 <= exit_code <= 255, 'exit_code')
+            expected_argv=self.r.handler_argv(self.effective(q,active=True,check_metadata=False),task,self.ctl.path) if task != TASKS[-1] else []
+            need(producer['argv']==expected_argv and producer['exit_code']==exit_code, 'producer_invocation')
+            for key,data in [('stdout',stdout),('stderr',stderr)]:
+                target=Path(producer[key+'_path'])
+                need(target.parent==self.ctl.evidence and target.is_file() and not target.is_symlink(), 'stdio_target')
+                need(target.read_bytes()==data and producer[key+'_sha256']==hashlib.sha256(data).hexdigest(), 'stdio_hash')
+            view=self.effective(q,active=True,check_metadata=False);rec=view['tasks'][task]
+            outcome='SUCCEEDED' if exit_code==0 and metadata_matched else 'FAILED'
+            if task==TASKS[-1]:
+                aggregate=self.aggregate(q);need(isinstance(final_result,dict),'final_result')
+                result=self.r.validate_result(final_result,task,rec,view);need(result['outcome']=='SUCCEEDED','final_outcome');evidence=None
+            else:
+                # Actual caller saves raw stdio before this validation/publication.
+                argv=self.r.handler_argv(view,task,self.ctl.path)
+                evidence={'handler':rec['definition']['handler'],'argv':argv,'exit_code':exit_code,
+                    'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),'stdout_sha256':hashlib.sha256(stdout).hexdigest(),'stderr_sha256':hashlib.sha256(stderr).hexdigest()}
+                result={'schema_version':self.r.RESULT_SCHEMA,'task_id':task,'outcome':outcome,'redacted_summary':('Dedicated postbuild attempt finished' if metadata_matched else 'Post-command Host metadata drift; new Root epoch required'),
+                    'evidence_refs':['stdout-sha256:'+evidence['stdout_sha256'],'stderr-sha256:'+evidence['stderr_sha256']],
+                    'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False}
+                self.r.validate_result(result,task,rec,view)
+            f['attempts'].append({'task_id':task,'attempt':active['attempt'],'binding_sha256':sha(f['settlement']),
+                'status':outcome,'result':result,'command_evidence':evidence,
+                'post_command_guard':'matched' if metadata_matched else 'metadata_drift'})
+            f['native_frame']['active_attempt']=None
+            self.r.append_event(q,'POSTBUILD_VERIFY_ATTEMPT_SETTLED',task,'effective '+outcome+'; original native record preserved')
+            return self.publish(q,revision,pre_sha,check_metadata=False)
+
+    def inspect(self):
+        q=self.r.read_json(self.ctl.path);self.validate(q,check_metadata=False)
+        matched = q[FIELD]['settlement']['after'] == self.ctl.snapshot(q) if FIELD in q else None
+        return {'revision':q['revision'],'historical_state':q['state'],
+                'metadata_matches_epoch':matched,'active_attempt':q.get(FIELD,{}).get('native_frame',{}).get('active_attempt'),
+                'next_action':'continue-fixed-attempt' if matched else 'Root-exact-new-epoch-required',
+                'mutation_authority':False}
+
+    def aggregate(self,q):
+        view=self.effective(q)
+        ids=('VERIFY-REGISTRY-DISCOVERY','VERIFY-BUILD-CURRENT-PACKAGE','VERIFY-RUNTIME-PARITY','VERIFY-RESTORE','VERIFY-PACKAGE-FRESHNESS','VERIFY-CHECKSUM','VERIFY-RELEASE')
+        statuses={t:view['tasks'].get(t,{}).get('status') for t in ids}
+        need(all(v=='SUCCEEDED' for v in statuses.values()),'effective_seven_incomplete')
+        return {'effective_required7':statuses,'historical_parity_status':q['tasks']['VERIFY-RUNTIME-PARITY']['status'],
+            'raw_memory_parity':q[FIELD]['settlement']['after']['raw_memory_parity'],'global_accepted':False,
+            'view_next_stage':view['current_stage'],'view_ready':[t for t,r in view['tasks'].items() if r['status']=='READY']}
+
+
+    def execute(self,task,revision,pre_sha,child_environment=None):
+        # Validate independent child authority before publishing an active lease.
+        need(isinstance(child_environment, dict), 'child_context_required')
+        context_path = child_environment.get('PAISHU_POSTBUILD_ROOT_CONTEXT')
+        context_sha = child_environment.get('PAISHU_POSTBUILD_ROOT_CONTEXT_SHA256')
+        need(isinstance(context_path, str) and isinstance(context_sha, str), 'child_context_pair')
+        cp = Path(context_path)
+        need(cp.is_absolute() and cp.resolve() == cp and not cp.is_symlink()
+             and cp.is_relative_to(self.ctl.project / '00_RUNTIME_GOVERNANCE/audits')
+             and cp.parent.name == 'root-observations'
+             and cp.stat().st_mode & 0o777 == 0o600, 'child_context_path')
+        raw = cp.read_bytes()
+        need(hashlib.sha256(raw).hexdigest() == context_sha
+             and strict_json(raw) == self.c, 'child_context_binding')
+        started=self.start(task,revision,pre_sha)
+        active=started[FIELD]['native_frame']['active_attempt']
+        view=self.effective(started,active=True)
+        if task==TASKS[-1]:
+            aggregate=self.aggregate(started)
+            result={'schema_version':self.r.RESULT_SCHEMA,'task_id':task,'outcome':'SUCCEEDED',
+                'redacted_summary':'New effective required seven gates passed; original failure preserved',
+                'evidence_refs':['effective-required-seven:'+sha(aggregate)],'sensitive_data_included':False,
+                'raw_session_content_included':False,'runtime_mutation':False}
+            argv=[];out=b'';err=b'';code=0;exception_class=None
+        else:
+            argv=self.r.handler_argv(view,task,self.ctl.path)
+            self.r.preflight_handler_argv(view,task,argv,self.ctl.path)
+            # child env only contains the independently approved immutable Root
+            # context path/hash and ordinary supported SDK environment.
+            exception_class=None
+            try:
+                completed=subprocess.run(argv,cwd=str(self.ctl.project),env=child_environment,
+                    stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                    timeout=view['tasks'][task]['definition']['timeout_seconds'],check=False)
+                out,err,code=completed.stdout,completed.stderr,completed.returncode
+                if code < 0:
+                    exception_class='signal';code=128+min(-code,127)
+            except subprocess.TimeoutExpired as exc:
+                out=exc.stdout or b'';err=exc.stderr or b'';code=124;exception_class='TimeoutExpired'
+            except OSError as exc:
+                out=b'';err=b'';code=127;exception_class=type(exc).__name__
+            result=None
+        label=task+'-'+active['token']
+        producer={'argv':argv,'exit_code':code,'redacted_exception_class':exception_class}
+        for key,data in [('stdout',out),('stderr',err)]:
+            target=self.ctl.evidence/(label+'.'+key)
+            with target.open('xb') as stream:stream.write(data)
+            target.chmod(0o600)
+            producer[key+'_path']=str(target);producer[key+'_sha256']=hashlib.sha256(data).hexdigest()
+        # Persist command receipt before parse/validation or Queue publication.
+        receipt=self.ctl.evidence/(label+'.COMMAND.json')
+        with receipt.open('x') as stream:json.dump(producer,stream,sort_keys=True)
+        receipt.chmod(0o600)
+        current_sha=self.r.sha256_file(self.ctl.path)
+        return self._finish(task,started['revision'],current_sha,out,err,code,producer,active['token'],result)

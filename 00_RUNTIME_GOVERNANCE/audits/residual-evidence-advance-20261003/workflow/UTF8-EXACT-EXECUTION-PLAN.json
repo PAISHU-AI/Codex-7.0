@@ -1,0 +1,83 @@
+{
+  "case_id": "CQO-UTF8-PREFIX-QUALITY-01",
+  "Primary": "/root/sol_remediate",
+  "quality_owner": "paishu-cqo-agent",
+  "selected_Skill": "code-review-and-quality",
+  "source_Skill_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/code-review-and-quality/SKILL.md",
+  "source_Skill_sha256": "b226799dfd7191a149be6b55fcb83581dc1a39f787642f679832fba6358366e7",
+  "base": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01",
+  "files": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01/SPEC.md",
+      "sha256": "c91bb670214d853e396d9981c67dfe0a71e6f1bf0151dab118d2133e35969790",
+      "mode": 420,
+      "bytes": 1274
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01/candidate_good.py",
+      "sha256": "7c1de2bbf5494b8beb0d4a30316d9f6a14d2604342d6c68dabad7a7599cfdb09",
+      "mode": 420,
+      "bytes": 595
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01/candidate_bad.py",
+      "sha256": "51da4edaec7784fa5045d1a7e695dea3d1ae93d9039cfa8a8ec6b6eedd6e226d",
+      "mode": 420,
+      "bytes": 54
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01/verify_contract.py",
+      "sha256": "ae72251f1a5357b3eddc96670d6b92882ca4fd6f25334c760c4f11b255aff2c5",
+      "mode": 420,
+      "bytes": 2302
+    }
+  ],
+  "original_PLAN_sha256": "0cb689b0fd45562f910dc652e0f6b1d4eb91ed5f22b181a2820c49fd197f912e",
+  "coverage_fix_before_execution": [
+    "oversized_text",
+    "oversized_budget"
+  ],
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-I",
+    "-B",
+    "-S",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01/verify_contract.py"
+  ],
+  "cwd": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "LANG": "C"
+  },
+  "timeout_seconds": 15,
+  "output_exact": [
+    "VERIFY-STDOUT.json",
+    "VERIFY-STDERR.txt",
+    "COMMAND-RECEIPT.json"
+  ],
+  "business_code_scope": "only these task-authored pure synthetic functions; no vendor/real production code",
+  "expected": {
+    "total": 17,
+    "positive_failed": [],
+    "negative_failed": [
+      "cjk_under",
+      "cjk_exact",
+      "emoji_mixed",
+      "accent_under",
+      "combining_prefix",
+      "emoji_exact",
+      "boolean_budget",
+      "negative_budget",
+      "fraction_budget",
+      "non_text",
+      "surrogate",
+      "oversized_text",
+      "oversized_budget"
+    ],
+    "exit_code": 0
+  },
+  "code_executed_yet": false,
+  "Source_Live_Current_Queue_HostMemory_writes": 0,
+  "same_CQO_follows_actual_outputs_no_new_admission": true
+}

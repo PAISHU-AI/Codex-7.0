@@ -1,0 +1,59 @@
+{
+  "schema_version": "paishu-rule-governor/lineage-separation-closeout-resume-v2-blocker-v1",
+  "status": "BLOCKED_AT_FIRST_FORCED_STOP",
+  "completed_before_stop": {
+    "phase_bind": true,
+    "approval_gate": true,
+    "prehash": true,
+    "delegated_prerequisite": true,
+    "delegated_runtime_mutation": false,
+    "delegated_finding_closed": false,
+    "apply_barrier": true,
+    "project_record": true,
+    "memory_sync": "not_applicable-noop",
+    "durable_memory_write": false
+  },
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json",
+    "sha256": "503c0bd110da61028a8a568ff1e7c59060b7e8cbfcc459967d95537a7c374cc4",
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "run_id": "run-20260823-partial-closeout-remediation-successor",
+    "revision": 16,
+    "state": "RUNNING",
+    "current_stage": "REMEDIATE",
+    "next_task": "REMEDIATE-REFRESH-MANIFESTS",
+    "next_task_status": "READY",
+    "lease_count": 0
+  },
+  "first_forced_stop": {
+    "operation": "execute REMEDIATE-REFRESH-MANIFESTS",
+    "error_code": "MANIFEST14_QUEUE_BINDING_DRIFT",
+    "queue_write_performed": false,
+    "manifest_write_performed": false,
+    "stored_target_set_digest": "7eb847d35f46bb411dfe5be3dff25258fe7a054952a98594cb623078216c9200",
+    "required_target_set_digest": "f17f488ab1f29e1f9a18484c2348c0a0cc6a1222cf3ca9d1b6c48b32639b3cb8",
+    "root_cause": "The exact_manifest_transaction plan input digest was computed with its no-newline canon(), while task_queue exact14 preflight requires sha256(canonical_json(plan.targets)) whose canonical_json appends one newline.",
+    "plan_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/authorizations/queue-6b1f72a1c5752c433a764046-REMEDIATE-REFRESH-MANIFESTS-plan.json",
+    "plan_sha256": "8d2c9d2d3d4125776872a85b8524ee3b4cc216821e1fc0a415a69a29fb9f4cc4",
+    "authorization_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/authorizations/queue-6b1f72a1c5752c433a764046-REMEDIATE-REFRESH-MANIFESTS-authorization.json",
+    "authorization_sha256": "4913b6462dc5a7303ce83e05cdadcf5f1725904f846caff9f1b3ca9aa78f15c7"
+  },
+  "rollback": {
+    "required": false,
+    "used": false,
+    "reason": "Queue preflight rejected the plan before claim and before exact14 target mutation."
+  },
+  "unreached": ["exact14 apply", "strict settlement", "G15 close", "post-audit", "VERIFY", "Current", "release", "CLOSEOUT"],
+  "required_resume": {
+    "new_foreground_envelope": true,
+    "queue_precondition_sha256": "503c0bd110da61028a8a568ff1e7c59060b7e8cbfcc459967d95537a7c374cc4",
+    "queue_precondition_revision": 16,
+    "regenerate_plan_and_authorization_with_newline_target_set_digest": "f17f488ab1f29e1f9a18484c2348c0a0cc6a1222cf3ca9d1b6c48b32639b3cb8",
+    "retry_before_any_other_claim": true
+  },
+  "exact14_executed": false,
+  "current_rebuilt": false,
+  "provider_action": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

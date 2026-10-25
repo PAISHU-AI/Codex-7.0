@@ -1,0 +1,50 @@
+{
+  "schema": "paishu/host-private-directory-mode-plan/v1",
+  "created_at": "2026-10-01T01:21:28.584266+00:00",
+  "authority_scope": "exact-two-local-host-directories",
+  "authorization": "Human requests remaining six remediation and delegates Root concrete approvals in this conversation",
+  "approved_by": "Root",
+  "approved": true,
+  "targets": [
+    {
+      "path": "/Users/hinchamtsang/.codex/sessions",
+      "device": 16777234,
+      "inode": 163356968,
+      "uid": 501,
+      "gid": 20,
+      "pre_mode": "0o755",
+      "directory": true,
+      "symlink": false,
+      "acl_entries": 0,
+      "acl_probe_exit": 0,
+      "acl_stdout_sha256": "86b5491ef75d08fc0035571e6613a9d74015e58402e2350dccf190758e2f496b",
+      "target_mode": "0o700"
+    },
+    {
+      "path": "/Users/hinchamtsang/.codex/archived_sessions",
+      "device": 16777234,
+      "inode": 163364963,
+      "uid": 501,
+      "gid": 20,
+      "pre_mode": "0o755",
+      "directory": true,
+      "symlink": false,
+      "acl_entries": 0,
+      "acl_probe_exit": 0,
+      "acl_stdout_sha256": "8e1fc5c7d23f42ece60d04fedd0119a93c0f422c354a661bcb59c295fd1a9f03",
+      "target_mode": "0o700"
+    }
+  ],
+  "rationale": "Observed 2474 mode0644 session files behind two mode0755 directory roots. Owner-only directory traversal restricts other local POSIX users without reading or changing transcript files.",
+  "exclusions": [
+    "No file content reads",
+    "No file chmod",
+    "No ownership or ACL changes",
+    "No CODEX_HOME root chmod",
+    "No Source/Live/Current/HostMemory writes",
+    "No deletion",
+    "No background processes"
+  ],
+  "verification": "exact lstat inode/device/owner/mode and no ACL entries before; mode0700 afterwards; all existing owner access retained; independent metadata reread",
+  "platform_permission": "required_separately"
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "four-residual/opening-preflight-v1",
+  "observed_at": "2026-10-02T10:35:08.433711+00:00",
+  "route_signals": {
+    "schema_version": "CEO_SCOPE_V1",
+    "task_kind": "global_control_plane",
+    "requested_mode": "REMEDIATE",
+    "asset_layers": [
+      "skills",
+      "custom_agents",
+      "memories",
+      "plugins_mcp_apps_tools",
+      "rules"
+    ],
+    "g_domains": [
+      "G05",
+      "G08",
+      "G11",
+      "G12",
+      "G13",
+      "G14"
+    ],
+    "cross_layer_governance": true,
+    "acceptance_gates": [
+      "evidence",
+      "runtime_discovery"
+    ]
+  },
+  "actual_decision": {
+    "scope": "GLOBAL_CONTROL_PLANE",
+    "mode": "REMEDIATE",
+    "delegate": true,
+    "reason": "cross_layer_runtime_governance_requires_ceo",
+    "agent": "paishu-ceo-agent",
+    "safety_disposition": "continue",
+    "handoff": {
+      "route_contract": "CEO_SCOPE_V1",
+      "mode": "REMEDIATE",
+      "match_reason": "cross_layer_runtime_governance_requires_ceo",
+      "scope": "GLOBAL_CONTROL_PLANE"
+    }
+  },
+  "registry_validation": {
+    "ok": true,
+    "registry_sha256": "sha256:080ac175e718d3a06423fef73994d74db634d3a3b7aa4fce7089a3093859b7a3",
+    "capability_count": 5,
+    "source_count": 5,
+    "task_binding_count": 17
+  },
+  "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261002-sol-source-attribution-successor.json",
+  "queue_sha256": "73f74d70bd1bb561f9b93e1cdd261f7ed49771f4874c0e87598682ac220f35eb",
+  "queue_revision": 199,
+  "queue_state": "PARTIAL",
+  "queue_stage": "CLOSEOUT",
+  "queue_id": "queue-b4338a1fc282c8e06cd840f1",
+  "run_id": "run-20261002-sol-source-attribution-successor",
+  "active_failed": [],
+  "queue_writes": 0,
+  "source_writes": 0,
+  "new_audit_root_initially_absent": true,
+  "old_profile_used_only_for_reading_bound_terminal_history": true,
+  "old_profile_new_authority": false,
+  "first_recorder_error": {
+    "tool_chunk": "d21d08",
+    "exit_code": 1,
+    "error": "KeyError: stage",
+    "cause": "actual queue uses current_stage/tasks dict; before any output or Queue write"
+  }
+}

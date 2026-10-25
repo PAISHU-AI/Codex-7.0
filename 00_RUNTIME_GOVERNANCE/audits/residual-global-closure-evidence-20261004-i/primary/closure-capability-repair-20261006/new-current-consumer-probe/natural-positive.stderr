@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json;from pathlib import Path;sys.path.insert(0,'/private/tmp/paishu-closure-packaged-consumer-20261006-8f463c2a/scripts');import skill_material_ownership_supplement as m;result=m.verify_natural_current(Path('/private/tmp/paishu-closure-packaged-consumer-20261006-8f463c2a'));assert result['self_contained'] and len(result['members'])==2 and result['whole_package_rights_closed'] is False and result['redistribution_grant_created'] is False;print(json.dumps(result,sort_keys=True))
+                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/paishu-closure-packaged-consumer-20261006-8f463c2a/scripts/skill_material_ownership_supplement.py", line 144, in verify_natural_current
+    packet = load_supplement(project)
+  File "/private/tmp/paishu-closure-packaged-consumer-20261006-8f463c2a/scripts/skill_material_ownership_supplement.py", line 116, in load_supplement
+    source.need(raw == source.packed(packet), 'supplement_wire_format')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/paishu-closure-packaged-consumer-20261006-8f463c2a/scripts/rights_source_selection.py", line 25, in need
+    if not ok:raise ValueError('rights_'+code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: rights_supplement_wire_format

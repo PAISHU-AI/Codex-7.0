@@ -1,0 +1,25 @@
+"""Fresh typed post observations from actual receipts; no Source writer."""
+import runpy,json
+from pathlib import Path
+R=Path(__file__).resolve().parent;d=runpy.run_path(str(R/'NATIVE-DRIVER.py'));e=d['engine'];q=d['queue']();P=d['PROJECT'];common=['EXACT14-124-PRIMARY-POSTSTATE-ACCEPTANCE.json','root-observations/ROOT-FINAL-SOURCE338-AND-EXACT14-INDEPENDENT-ACCEPTANCE.json']
+rows=[
+('G01','SUCCEEDED','Native pre Source953=950pass3existing skips/35routing/8master accepted; code and Agent definitions unchanged. Actual derived14 and fresh Root338 Source recheck accepted; not global semanticgreen.',['STATUS-AGENT-INTEGRITY.json']),
+('G02','SUCCEEDED','Actual7.0 versioncontract unchanged and prior native version/routing receipts remain applicable; final Source recheck authentic.',['STATUS-RUNTIME-VERSION.json']),
+('G03','SUCCEEDED','Exact SourceDoc3 governance clarification and dated-entry pointers applied with history preserved; no code/authority/conditions weakened. Root specific doc3 acceptance and new selected source review.',['root-observations/ROOT-SOURCE-DOC3-ACTUAL-ACCEPTANCE.json']),
+('G04','MANUAL_CHECK','Registered18 Agent metadata known; one explicit CTO fixture response accepted, remaining attempted CFO hit Hostthreadlimit and stopped. Native role/progress UI denied capability, visibleunknown; no all18dynamic acceptance.',['AGENT18-POSITIVE-NEGATIVE-MATRIX.json','root-observations/ROOT-CTO-EXPLICIT-PROBE-ACCEPTANCE.json','root-observations/ROOT-NATIVE-UI-CAPABILITY-OBSERVATION.json']),
+('G05','MANUAL_CHECK','Fresh SourceReview338/47/errors0 and localuseall338; rights213/78/47 metadata unchanged. Four official currentHEAD/license leads do not prove original intake/wholeSkill adaptation coverage; zero new public grants.',['POST-SOURCE-REVIEW.json','root-observations/ROOT-RIGHTS4-OFFICIAL-CURRENT-HEAD-FALLBACK.json']),
+('G06','SUCCEEDED','Catalog2d/engineea and registered Agent code unchanged; Source953/35/8 pre receipts remain actual unchanged-code evidence. No future Host probe claimed.',['STATUS-AGENT-INTEGRITY.json']),
+('G07','SUCCEEDED','Post NodeMemory exactCanonical child env exit0; Source/Live lifecycle snapshot4f byte mirror remains current. No Live/private runtime body read by this collector; three more restrictive Live modes retained as separate accepted variance.',['POST-CANONICAL-MEMORY.json','root-observations/ROOT-MODE-ACTUAL-STAT-ACCEPTANCE.json']),
+('G08','MANUAL_CHECK','Host226 raw path/hash differences observe-only, no overwrite or restore. Selected Source code parity true; Quark536 runtime entries metadata-only and three stricter Live modes do not imply raw parity.',['AUDIT-G08.json']),
+('G09','SUCCEEDED','Post Python evidence actual1894/1607 zeroerrors/zerowarnings; exact ledger+1/+1 and three semantically reviewed graph rows after SourceDoc3 accepted. Historical evidence prefix preserved, no retrospective hash rewrite.',['POST-PROJECT-EVIDENCE.json','root-observations/ROOT-G09-AND-NATIVE-SUCCESSOR-ACCEPTANCE.json']),
+('G11','MANUAL_CHECK','Explicit CTO one positive/negative synthetic fixture Rootaccepted. All18 dynamic/unnamedrouting/backend model not proved; Host limit preserved without alternate identities.',['root-observations/ROOT-CTO-EXPLICIT-PROBE-ACCEPTANCE.json','AUDIT-G11.json']),
+('G12','MANUAL_CHECK','Actual bounded scheduler metadata and known local inventories retained; unknown external accounts/providers completeness not inferred. No automation created or changed.',['AUDIT-G12.json']),
+('G13','MANUAL_CHECK','Scoped permissions/privacy metadata retained; Root exactprint directory tightened0700 and other three Live directories remain stricter0700. No private正文 reads or allprivacygreen inference.',['root-observations/ROOT-MODE-ACTUAL-STAT-ACCEPTANCE.json','AUDIT-G13.json']),
+('G14','SUCCEEDED','Native approved exact14 transaction exited0, all14poststate/modes accepted; runtime-clock and stagedproposal456to457 are actual two changes, Portable325/Live174 unchanged. This proves source readiness, newCurrentRestore still pending.',['EXACT14-124-ACTUAL-RECEIPT.json']),
+('G15','MANUAL_CHECK','Actual package freshness exit1 after SourceDoc3/G09/derived14 changes; oldaee valid archive remains stale relative to currentSource. New Root893c/7ce05 accepted for Source only; exact6 A2/platform build and postbuild checks pending.',['POST-PACKAGE-FRESHNESS.json','final-source-selection/FINAL-SOURCE-SELECTION-FREEZE.json'])]
+for dom,out,summary,refs in rows:
+ tid='VERIFY-POST-AUDIT-'+dom;assert q['tasks'][tid]['status']=='READY'
+ paths=[str((R/x).relative_to(P)) for x in common+refs]
+ for x in paths:assert (P/x).is_file(),x
+ value={'schema_version':e.RESULT_SCHEMA,'task_id':tid,'outcome':out,'redacted_summary':summary,'evidence_refs':paths,'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False};e.validate_result(value,tid,q['tasks'][tid],q)
+ q=e.claim_task(d['QUEUE'],tid,'sol-primary',180,q['revision']);p=R/(tid+'.json');p.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n');q=e.complete_task(d['QUEUE'],tid,p,q['revision']);print(q['revision'],tid,out,flush=True)

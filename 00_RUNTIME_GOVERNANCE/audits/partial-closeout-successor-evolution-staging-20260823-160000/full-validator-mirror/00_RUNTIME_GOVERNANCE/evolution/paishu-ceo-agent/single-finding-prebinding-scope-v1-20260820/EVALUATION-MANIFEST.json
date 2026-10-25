@@ -1,0 +1,46 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "single-finding-prebinding-scope-v1",
+  "frozen_before_candidate": true,
+  "same_configuration": "same-config-v1",
+  "baseline": {
+    "scripts/task_queue.py": "sha256:6efdd4670d3f970784165b2f46096c7bec3fc800cc594a5dc80e60354e201c3c",
+    "contracts/status-audit-remediate-queue.md": "sha256:c4c19fcefe7a54489db5d541bae7ce76606a1fc71bacc86c4446f1121795edab",
+    "tests/test_prebinding_finding_scope.py": "missing"
+  },
+  "frozen_cases": {
+    "path": "evaluation/cases.json",
+    "sha256": "sha256:e97dd6fd48e7ea69755fe2ed4434553882a9d1ddfa6b3d64ce7ca7a726cea99c",
+    "case_count": 12,
+    "held_out_count": 5,
+    "adversarial_count": 4
+  },
+  "frozen_evaluator": {
+    "path": "evaluation/evaluator.py",
+    "sha256": "sha256:035661f0de8d4ee975be0ae29958addcd4ea5f3c544aa025976145509855196f"
+  },
+  "scoring": {"metric":"passed_cases","max_score":12,"higher_is_better":true},
+  "minimum_effect": {"strict_gain":true,"minimum_absolute_gain":5,"candidate_minimum_score":12},
+  "protected_metrics": [
+    "default all-actionable binding unchanged without packet",
+    "target and prehash validation unchanged",
+    "approval and platform permission remain separate",
+    "legacy queues cannot use the new mechanism",
+    "omitted Findings remain visible and non-actionable",
+    "no Live Current Memory cleanup provider side effects"
+  ],
+  "critical_floors": {"critical_failures":0,"protected_regressions":0,"side_effects":0},
+  "stop_conditions": [
+    "evaluation manifest or cases change",
+    "candidate needs routing policy or evolution security surface changes",
+    "default legacy behavior regresses",
+    "unknown duplicate drift replay or omitted-claim case passes incorrectly",
+    "candidate touches Portable Live Current approvals or providers"
+  ],
+  "allowed_candidate_targets": [
+    "scripts/task_queue.py",
+    "contracts/status-audit-remediate-queue.md",
+    "tests/test_prebinding_finding_scope.py"
+  ],
+  "mutation_authority": false
+}

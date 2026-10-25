@@ -1,0 +1,180 @@
+{
+  "schema_version": "paishu-ceo-agent/internal-capability-registry-v1",
+  "registry_version": "1.0.0",
+  "agent": "paishu-ceo-agent",
+  "route_contract": "CEO_SCOPE_V1",
+  "entry_policy": {
+    "same_class_entrypoints": ["paishu-ceo-agent"],
+    "external_skill_dispatch": "forbidden",
+    "outcome_scopes": [
+      "OWNER_CAPSULE",
+      "GLOBAL_CONTROL_PLANE",
+      "SKILL_EVOLUTION",
+      "CEO_EVOLUTION"
+    ]
+  },
+  "retired_skill_aliases": ["codex-asset-pack-manager"],
+  "capabilities": [
+    {
+      "id": "ceo-runtime-asset-governance",
+      "modes": ["STATUS", "CAPSULE", "AUDIT", "REMEDIATE"],
+      "outcome_scopes": ["OWNER_CAPSULE", "GLOBAL_CONTROL_PLANE"],
+      "mechanisms": [
+        "authority-and-state-matrix",
+        "owner-capsule-boundary",
+        "package-profile-and-privacy-boundary",
+        "portable-first-repair",
+        "restore-parity-freshness-checks",
+        "current-release-gates"
+      ],
+      "source_skills": [
+        {
+          "name": "codex-asset-pack-operator",
+          "disposition": "retired-after-absorption",
+          "provenance_only": true,
+          "runtime_dependency": false,
+          "dispatch_allowed_in_ceo_scope": false,
+          "residual_scope": "none; all maintained runtime-asset mechanisms are Agent-owned and the former Skill is retired"
+        }
+      ],
+      "internal_contracts": [
+        "contracts/runtime-asset-governance-contract.md",
+        "contracts/owner-environment-capsule.md",
+        "contracts/status-audit-remediate-queue.md"
+      ],
+      "internal_scripts": [
+        "scripts/build_owner_capsule.py",
+        "scripts/task_queue.py"
+      ],
+      "task_ids": [
+        "STATUS-PACKAGE-FRESHNESS",
+        "AUDIT-COMMERCIAL-CONTENT",
+        "AUDIT-PACKAGE-FRESHNESS",
+        "AUDIT-G14",
+        "AUDIT-G15",
+        "VERIFY-POST-AUDIT-G15",
+        "VERIFY-RESTORE",
+        "VERIFY-BUILD-CURRENT-PACKAGE",
+        "VERIFY-PACKAGE-FRESHNESS",
+        "VERIFY-CHECKSUM"
+      ]
+    },
+    {
+      "id": "ceo-evidence-readiness-audit",
+      "modes": ["STATUS", "AUDIT", "REMEDIATE"],
+      "outcome_scopes": ["GLOBAL_CONTROL_PLANE"],
+      "mechanisms": [
+        "local-evidence-first",
+        "missing-evidence-is-not-pass",
+        "risk-and-severity-classification",
+        "g01-g15-finding-contract",
+        "same-gate-post-remediation-audit",
+        "dynamic-local-knowledge-root-discovery",
+        "paishu-global-v2-health-and-source-parity",
+        "approval-bound-knowledge-repair"
+      ],
+      "source_skills": [
+        {
+          "name": "production-audit",
+          "disposition": "retained-non-ceo",
+          "provenance_only": true,
+          "runtime_dependency": false,
+          "dispatch_allowed_in_ceo_scope": false,
+          "residual_scope": "ordinary application, repository, deployment, or release production-readiness review outside PAISHU runtime governance"
+        }
+      ],
+      "internal_contracts": [
+        "contracts/g01-g15-audit.md",
+        "contracts/knowledge-governance-contract.md",
+        "contracts/status-audit-remediate-queue.md"
+      ],
+      "internal_scripts": [
+        "scripts/knowledge_governance.py",
+        "scripts/validate_audit_artifacts.py",
+        "scripts/task_queue.py"
+      ],
+      "task_ids": [
+        "AUDIT-KNOWLEDGE",
+        "AUDIT-G10",
+        "AUDIT-PREFLIGHT",
+        "AUDIT-GENERATE-ARTIFACTS",
+        "VERIFY-POST-AUDIT-G10",
+        "VERIFY-POST-AUDIT-PREFLIGHT",
+        "VERIFY-POST-AUDIT-GENERATE-ARTIFACTS"
+      ]
+    },
+    {
+      "id": "ceo-skill-factory",
+      "modes": ["SKILL_FACTORY"],
+      "outcome_scopes": ["SKILL_EVOLUTION"],
+      "mechanisms": [
+        "repetition-qualification",
+        "existing-owner-first",
+        "concise-progressive-skill-structure",
+        "isolated-staging",
+        "frozen-evaluation-manifest",
+        "bounded-rule-edits",
+        "strict-held-out-improvement",
+        "protected-metric-and-critical-case-floors",
+        "rejected-edit-memory",
+        "portable-first-promotion"
+      ],
+      "source_skills": [
+        {
+          "name": "skill-creator",
+          "disposition": "managed-system-non-ceo",
+          "provenance_only": true,
+          "runtime_dependency": false,
+          "dispatch_allowed_in_ceo_scope": false,
+          "residual_scope": "direct standalone Skill creation or update outside repeated-work CEO lifecycle ownership"
+        },
+        {
+          "name": "skill-optimizer-loop",
+          "disposition": "retained-non-ceo",
+          "provenance_only": true,
+          "runtime_dependency": false,
+          "dispatch_allowed_in_ceo_scope": false,
+          "residual_scope": "explicit measurable optimization of one non-CEO instruction document with supplied tasks and scoring"
+        }
+      ],
+      "internal_contracts": [
+        "contracts/skill-evolution-contract.md"
+      ],
+      "internal_scripts": [
+        "scripts/repetition_store.py",
+        "scripts/skill_factory.py"
+      ],
+      "task_ids": []
+    },
+    {
+      "id": "ceo-agent-evolution",
+      "modes": ["EVOLVE_AGENT"],
+      "outcome_scopes": ["CEO_EVOLUTION"],
+      "mechanisms": [
+        "typed-agent-loop-and-stop-conditions",
+        "durable-state-and-recovery",
+        "tool-action-classes-and-idempotency",
+        "frozen-evaluation-and-shadow",
+        "dual-control-promotion",
+        "current-only-release"
+      ],
+      "source_skills": [
+        {
+          "name": "agent-product-delivery-lead",
+          "disposition": "retained-non-ceo",
+          "provenance_only": true,
+          "runtime_dependency": false,
+          "dispatch_allowed_in_ceo_scope": false,
+          "residual_scope": "end-to-end delivery of another Agent product outside this CEO Agent's gateway, queue, and self-evolution"
+        }
+      ],
+      "internal_contracts": [
+        "contracts/agent-self-evolution-contract.md"
+      ],
+      "internal_scripts": [
+        "scripts/evolution_engine.py"
+      ],
+      "task_ids": []
+    }
+  ]
+}

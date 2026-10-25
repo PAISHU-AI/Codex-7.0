@@ -1,0 +1,68 @@
+{
+  "task_id": "VERIFY-RUNTIME-PARITY",
+  "queue_pre_sha256": "e1546c4425abe4ef9d95a36816485fd987eb3e93a82a361ee5ecf22fdcb4d950",
+  "queue_post_sha256": "6f91d166ce32828123fdae3908f198e00745f72bbcf8f9ef50ee655451135282",
+  "revision": 178,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-portable-runtime",
+      "exit_code": 0,
+      "stdout_bytes": 63250,
+      "stderr_bytes": 0,
+      "stdout_sha256": "7cd222ee455819db5bf89da0173aa487ffbddbbe2f2f57ac6ded4312bbe8b6dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+        "--current-memory-profile-queue",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261005-residual-bulk-source4-successor-k.json"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G01",
+        "G08",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-portable-runtime",
+      "id": "VERIFY-RUNTIME-PARITY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify affected Portable and Live runtime parity"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-RUNTIME-PARITY",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

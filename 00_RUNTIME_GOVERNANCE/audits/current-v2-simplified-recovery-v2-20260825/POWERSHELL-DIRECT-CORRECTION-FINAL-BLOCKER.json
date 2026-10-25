@@ -1,0 +1,77 @@
+{
+  "schema_version": "paishu/simplified-powershell-final-blocker-v1",
+  "status": "HARD_STOP_SEMANTIC_TARGET_IS_COMMAND_NAME",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "real_delivery_progress": {
+    "simplified_closure_percent": 30,
+    "source10_percent": 70,
+    "package20_percent": 0,
+    "promotion_proposals_percent": 0
+  },
+  "accepted_scope": {
+    "record_count": 10,
+    "physical_candidate_files": 8,
+    "changed_files": 2,
+    "unchanged_files": 6,
+    "language_counts": {"py": 6, "js": 1, "ps1": 1}
+  },
+  "powershell": {
+    "initial_capture_runs": 1,
+    "direct_correction_runs": 1,
+    "reverify_runs": 1,
+    "reverify_passed": false,
+    "error_count_not_persisted_before_failure": true,
+    "additional_correction_allowed": false,
+    "additional_corrections_remaining_but_not_consumed": 2,
+    "ast_evidence": {
+      "parse_errors": 0,
+      "node_type": "StringConstantExpressionAst",
+      "parent_type": "CommandAst",
+      "grandparent_type": "PipelineAst",
+      "command_element_count": 2,
+      "command_element_index": 0
+    },
+    "semantic_stop_reason": "The frozen node is the command target. Replacing only it with an API key environment expression would execute the key as a command; changing the surrounding pipeline or argument is outside authorization.",
+    "raw_output_emitted": false,
+    "credential_value_read": false
+  },
+  "unreached": {
+    "source10_final_manifest": false,
+    "portable_overlay": 0,
+    "full_runtime_overlay": 0,
+    "package20_plan": false,
+    "temporary_current_build": 0,
+    "source_promotion_proposal": false,
+    "package_rebuild_proposal": false
+  },
+  "rotation_boundary": {
+    "request_sha256": "99aa20a485d87aac537fc077d7d60ba83608f66933d434007366af2654fdbf29",
+    "rotation_completed": false,
+    "release_blocked_until_rotation": true,
+    "provider_called": false
+  },
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "frozen_temp_zip_sha256": "2f6ec59de25a5bf8b40e710677460579cfe11c2a609d1850b174ed51b9fdee55",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new recovery mode0700 staging",
+    "eight copied isolated candidates",
+    "one isolated PowerShell candidate correction",
+    "PowerShell parse harness and recovery executor",
+    "budget ledger and final blocker"
+  ],
+  "rollback": "real surfaces unchanged; isolated failed candidate retained as evidence"
+}

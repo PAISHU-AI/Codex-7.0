@@ -1,0 +1,63 @@
+{
+  "schema_version": "paishu-cleaner/high-risk-audit-summary-receipt-v1",
+  "run_id": "memory-drift-high-risk-audit-20260825-233755",
+  "status": "blocked_drift",
+  "route_contract": "CLEANER_SCOPE_V1",
+  "mode": "AUDIT_HIGH_RISK",
+  "scan_tier": "HIGH_RISK_SEPARATE",
+  "outside_p0_p4": true,
+  "mutation_authority": false,
+  "cleanup_writes_performed": false,
+  "runtime_mutation_performed": false,
+  "raw_memory_content_read": false,
+  "raw_values_emitted": false,
+  "target_roots": [
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories",
+    "/Users/hinchamtsang/.codex/memories"
+  ],
+  "expected_difference_count": 50,
+  "current_evidence": {
+    "portable_count": 324,
+    "live_count": 261,
+    "portable_only": 63,
+    "live_only": 0,
+    "minimum_same_path_byte_differences": 7,
+    "minimum_total_difference_count": 70,
+    "path_set_digest_sha256": "2fc4b7a595e0b983db6077b7c21896c5eeefae7b3221bf85e312b8240ef8dfc9",
+    "symlink_count": 0,
+    "metadata_read_error_count": 0
+  },
+  "deterministic_resolution_available": false,
+  "host_side_effect_observed": true,
+  "host_side_effect_authority_proven": false,
+  "stop_reason": "expected exact50 binding drifted; current diff lower bound is 70 and authority-sensitive same-path Memory changed after the exact69 parity receipt",
+  "report_files_created": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-drift-high-risk-audit-20260825-233755/MEMORY-DRIFT-INVENTORY.json",
+      "sha256": "ce6bac2065deaca68262f1efb7439ace9c23b9cd718139b5fb3ccf566896d2a2",
+      "mode": "0600"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-drift-high-risk-audit-20260825-233755/PAISHU-MEMORY-HIGH-RISK-AUDIT-REPORT.md",
+      "sha256": "54b260d9c3b757cae6f529a22f34fd5d98902b70852c98989bbecbfdd6b0abfe",
+      "mode": "0600"
+    }
+  ],
+  "writes": {
+    "audit_report_files": 3,
+    "portable_memory": 0,
+    "live_memory": 0,
+    "current": 0,
+    "queue": 0,
+    "rollback_required": false
+  },
+  "progress": {
+    "contract_and_scope": "20/20",
+    "inventory_semantics": "30/30",
+    "metadata_enumeration": "25/25",
+    "exact50_classification": "0/15_blocked_by_drift",
+    "resolution_plan": "0/10_no_authority",
+    "overall_percent": 75
+  },
+  "next_safe_action": "independent Memory owner resolution authorization with a fresh content-aware audit bound to current 324/261 and path-set digest; do not reuse the stale exact50 binding"
+}

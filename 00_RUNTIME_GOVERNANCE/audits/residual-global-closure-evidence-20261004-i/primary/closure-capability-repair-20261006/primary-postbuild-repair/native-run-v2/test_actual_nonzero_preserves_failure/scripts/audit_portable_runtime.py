@@ -1,0 +1,1 @@
+import sys;print("bounded failure",file=sys.stderr);sys.exit(3)

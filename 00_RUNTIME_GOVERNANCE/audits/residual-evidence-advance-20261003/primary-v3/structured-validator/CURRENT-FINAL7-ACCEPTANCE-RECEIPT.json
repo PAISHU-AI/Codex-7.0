@@ -1,0 +1,105 @@
+{
+  "schema_version": "structured-validator/current-final7-acceptance-v1",
+  "verified_at": "2026-10-03T06:32:40.222147+00:00",
+  "status": "passed",
+  "passed": 5,
+  "total": 5,
+  "exit_code": 0,
+  "freeze_sha256": "d87440a6149404e6215766e3210ec9d0d2122be582601107bf847fd7e9ec7b1a",
+  "stdout_sha256": "1680d10bb885725729291ccdb6dcf0baef6c60edbc7dbc5b4e5791e81534feb5",
+  "stderr_bytes": 0,
+  "final_skill_sha256": "a889564639e05827b9020b4fc8e8c35bce20973790916885db67b07dd5f339b0",
+  "candidate_sha256": "d056fe0546862df9466bcd14732d6158c780d3f724f68f02eb2bb2badbd04208",
+  "runner_sha256": "35ea10a93125c28180f5837d53f8717c95c3bdabb8d76b6c0d23b2fc3e7d0dd5",
+  "tracked_inputs_pre_post_equal": true,
+  "all_30_freeze_inputs_still_equal": true,
+  "old_evidence_unchanged": true,
+  "candidate_full_main": {
+    "exit_code": 0,
+    "output": {
+      "ok": true,
+      "validator": "paishu-knowledge-os-2-source-v1",
+      "state": "A1_source_ready",
+      "runtime_active": null,
+      "runtime_validation": "not_checked_by_source_validator",
+      "checked_files": [
+        "docs/knowledge/paishu-knowledge-os-2.0.md",
+        "portable-runtime/.codex/skills/knowledge-base-architect/SKILL.md",
+        "portable-runtime/.codex/skills/knowledge-base-architect/references/knowledge-os-2-contract.md",
+        "00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/structured-final-candidate/SKILL.md",
+        "portable-runtime/.codex/skills/paishu-vector-knowledge-service/SKILL.md",
+        "services/paishu-vector-knowledge-service/app/paishu_kb/knowledge_os.py",
+        "services/paishu-vector-knowledge-service/app/paishu_kb/main.py",
+        "services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+        "services/paishu-vector-knowledge-service/app/paishu_kb/cli.py",
+        "services/paishu-vector-knowledge-service/app/paishu_kb/ingestion.py",
+        "services/paishu-vector-knowledge-service/migrations/003_knowledge_os_2.sql",
+        "services/paishu-vector-knowledge-service/tests/test_knowledge_os.py",
+        "services/paishu-vector-knowledge-service/tests/test_knowledge_os_db_contract.py",
+        "services/paishu-vector-knowledge-service/tests/test_knowledge_os_api.py",
+        "services/paishu-vector-knowledge-service/evals/knowledge-os-2-production-benchmark-v1.jsonl",
+        "docs/knowledge/knowledge-os-2-production-benchmark.md",
+        "docs/knowledge/knowledge-os-2-legacy-coverage.md",
+        "docs/knowledge/knowledge-os-2-legacy-review-queue.json"
+      ],
+      "route_receipts": [
+        {
+          "requested_mode": "auto",
+          "resolved_mode": "exact",
+          "channels": [
+            "exact",
+            "lexical"
+          ],
+          "reasons": [
+            "identifier_or_exact_phrase"
+          ],
+          "requires_embedding": false
+        },
+        {
+          "requested_mode": "auto",
+          "resolved_mode": "relationship",
+          "channels": [
+            "relationship",
+            "exact",
+            "lexical",
+            "semantic"
+          ],
+          "reasons": [
+            "relationship_intent",
+            "hybrid_fallback"
+          ],
+          "requires_embedding": true
+        },
+        {
+          "requested_mode": "auto",
+          "resolved_mode": "hybrid",
+          "channels": [
+            "exact",
+            "lexical",
+            "semantic",
+            "relationship"
+          ],
+          "reasons": [
+            "natural_language_query"
+          ],
+          "requires_embedding": true
+        }
+      ],
+      "a2_out_of_scope": [
+        "portable_to_live_skill_mirror",
+        "service_deploy",
+        "database_migration_003",
+        "provider_reindex",
+        "current_rebuild_and_release"
+      ],
+      "errors": []
+    }
+  },
+  "limitations": [
+    "source_writes/provider_database_calls are runner declarations, not monitored counters",
+    "hash equality proves tracked inputs pre/post only, not absence of every possible filesystem or network effect",
+    "static complete core/__init__/evidence_gate source review supports no provider/DB I/O in exercised functions",
+    "candidate full main uses deterministic input root mapping; no canonical Source full main execution acceptance",
+    "no parser 15-method rerun; no promotion authorization"
+  ]
+}

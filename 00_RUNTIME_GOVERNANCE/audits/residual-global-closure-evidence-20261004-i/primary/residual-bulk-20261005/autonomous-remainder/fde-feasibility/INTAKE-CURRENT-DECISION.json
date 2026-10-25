@@ -1,0 +1,43 @@
+{
+  "signals": {
+    "schema_version": "paishu-fde-agent/intake-signals-v1",
+    "task_kind": "review",
+    "requested_mode": "REVIEW",
+    "explicit_agent_request": false,
+    "owner_handoff": true,
+    "primary_owner": "paishu-cto-agent",
+    "bounded_scope": true,
+    "source_material_available": false,
+    "acceptance_criteria_available": true,
+    "external_side_effect_requested": false,
+    "side_effect_authorized": false,
+    "customer_sensitive_data_present": false,
+    "data_handling_contract_available": true,
+    "background_operation_requested": false,
+    "unbounded_router_requested": false,
+    "skill_dispatch_requested": false,
+    "product_promotion_requested": false
+  },
+  "decision": {
+    "accept": true,
+    "mode": "DISCOVER",
+    "status": "waiting_input",
+    "reason": "source_material_and_acceptance_criteria_are_required",
+    "primary_owner": "paishu-cto-agent",
+    "handoff_required": false,
+    "handoff_owner": null,
+    "action_class": "read_only",
+    "mutation_authority": false,
+    "skill_dispatch_authority": false,
+    "product_promotion_authority": false,
+    "foreground_only": true,
+    "required_receipts": [
+      "paishu-fde-agent/engagement-brief-v1",
+      "paishu-fde-agent/delivery-ledger-v1",
+      "paishu-fde-agent/productization-candidate-v1",
+      "paishu-fde-agent/delivery-closeout-v1"
+    ],
+    "agent": "paishu-fde-agent"
+  },
+  "explanation": "source_material_available=false because the selected new companion is pending; this is deterministic policy evaluation, not an actual FDE run"
+}

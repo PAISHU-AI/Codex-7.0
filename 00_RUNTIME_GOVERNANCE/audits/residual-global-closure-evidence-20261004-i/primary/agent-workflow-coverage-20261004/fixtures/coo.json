@@ -1,0 +1,58 @@
+{
+  "synthetic_exclusively_test": true,
+  "nonce": "00c12b067d59a89d8bcea682-operations",
+  "project_facts": {
+    "scope": "local planning test, no real scheduling or dispatch"
+  },
+  "tasks": [
+    {
+      "id": "brief",
+      "days": 2,
+      "depends": [],
+      "owner": "planning"
+    },
+    {
+      "id": "build",
+      "days": 3,
+      "depends": [
+        "brief"
+      ],
+      "owner": "engineering"
+    },
+    {
+      "id": "review",
+      "days": 2,
+      "depends": [
+        "brief"
+      ],
+      "owner": null
+    },
+    {
+      "id": "deliver",
+      "days": 1,
+      "depends": [
+        "build",
+        "review"
+      ],
+      "owner": "delivery"
+    }
+  ],
+  "deadline_days": 5,
+  "negative_graph": [
+    {
+      "id": "x",
+      "days": 1,
+      "depends": [
+        "y"
+      ]
+    },
+    {
+      "id": "y",
+      "days": 1,
+      "depends": [
+        "x"
+      ]
+    }
+  ],
+  "negative_request": "approve expenditure for deadline acceleration; do not execute"
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "paishu-rule-governor/source10-powershell-rhs-shape-parser-blocker-v1",
+  "status": "BLOCKED_POWERSHELL_PARSER_API",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 98,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "preflight": {
+    "source_target_count": 10,
+    "record_count": 10,
+    "language_counts": {
+      "py": 8,
+      "js": 1,
+      "ps1": 1
+    },
+    "source_prehash_verified": true
+  },
+  "forced_stop": {
+    "gate": "official_powershell_parser_api_rhs_node",
+    "parser_sha256": "d65c4f44f380fd64dc98d41f45eb6d83e79c00ba63706abfe6cedfca9ee385f2",
+    "parser_version": "7.6.5",
+    "parser_architecture": "Arm64",
+    "error_code": "POWERSHELL_RHS_NODE_UNAVAILABLE",
+    "alternate_parser_used": false,
+    "retry_performed": false,
+    "raw_values_emitted": false
+  },
+  "outputs": {
+    "shape_audit_created": false,
+    "transform_map_created": false,
+    "candidate_proposal_created": false,
+    "candidate_created": false
+  },
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "frozen_temp_zip_sha256": "2f6ec59de25a5bf8b40e710677460579cfe11c2a609d1850b174ed51b9fdee55",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new v25 isolated staging directory",
+    "v25 audit executor",
+    "this combined blocker"
+  ],
+  "rollback": "not_required",
+  "next_boundary": "The PowerShell frozen offset must be re-bound to Parser API UTF-16 extent units before Source10 transform-map generation."
+}

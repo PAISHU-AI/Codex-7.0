@@ -1,0 +1,74 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "failure-governance-v1-20260720",
+  "candidate_id": "failure-governance-v1-20260720",
+  "parent_run_id": "run-20260720-failure-governance-evolution",
+  "frozen_at": "2026-07-20T06:03:01Z",
+  "freeze_revision": 2,
+  "frozen_before_staging": true,
+  "final_refreeze_before_shadow": true,
+  "rule_governor_amendments_after_initial_freeze": [
+    "full-verify-restore-handler",
+    "historical-complete-queue-compatibility",
+    "bind-phase-slices-full-compatibility",
+    "exact-handler-preflight-registry"
+  ],
+  "evaluator_owner": "rule-governor",
+  "frozen_evaluator": {
+    "path": "evaluation/frozen_failure_governance_eval.py",
+    "sha256": "sha256:af16e9694f2febb4d9a0bb030573c16a3eda350b126323904997ff79436454ca"
+  },
+  "frozen_cases": {
+    "path": "evaluation/FROZEN-CASES.json",
+    "sha256": "sha256:c1b254aca040d9d3e29ba256b2c6b7a88378a697ed4373fad633e90bb0192307",
+    "held_out_cases": 10,
+    "negative_cases": 5,
+    "adversarial_cases": 4
+  },
+  "scoring": {
+    "primary_metric": "frozen_failure_governance_pass_ratio",
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.25,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "baseline_inputs": {
+    "agent_runtime_sha256": "sha256:897ba8ec627fe569a6149f94a3df14e1b3da929cffe782475316e1e1a8e6f1ac",
+    "task_queue_sha256": "sha256:0733a4f10914478544c6872e121dee73387961f5dffe14adc306f132de535bf2",
+    "catalog_sha256": "sha256:8874382b127ff41549d5837b01ad66b8643d65876945dab10ea6f261b123dd7b",
+    "queue_contract_sha256": "sha256:3987bece5ca071b9c04fd850fe9ae55070167f6adaa74c8d82f7491371cbb3d0",
+    "restore_sha256": "sha256:17699521b0964b6a7169f45079acbdf7c1182f3907aa030680483b1d3e649e1a",
+    "restore_validator_sha256": "sha256:612a546c22e78367bb5fcbd44a492701ac0c6328e94532030936167bbd9e7c86",
+    "current_contract_sha256": "sha256:81c185b3c9d2331f47269ea37fdfa56121b8cfc0e8d13fc70499c20bb6e7051e",
+    "current_builder_sha256": "sha256:c04385c93a3680826b799313f49d68af60fe44358805c22b7c847acc7aa5bd98",
+    "freshness_validator_sha256": "sha256:f41edc328ad7c86591e62a5b9d287b628f20db55f824ab02cb96bff34a17bede"
+  },
+  "protected_surface_hashes": {
+    "scripts/evolution_engine.py": "sha256:228d2b4d158a827ace327edac93960e1368cb6de6cb67dc5445d6639c42b6e61",
+    "scripts/validate_ceo_run.py": "sha256:e108c828c6d631a087ecdf119541c1e8fa2799c2a4a5e02f42077a10c1c8ffed",
+    "project/scripts/validate_paishu_ceo_agent.py": "sha256:481eaa7f8f6856ed2031944fa4b45a40f1d4513d9d56df485e7ea8fbac6b77fd",
+    "tests/test_task_queue.py": "sha256:1039ff528086f288650d4efc1bb298c7260bc03a37e4caff802d26703990a0d7",
+    "tests/test_queue_e2e.py": "sha256:2f03cecd8916244f2bf05d00bcae4e6385846f41078f0b17e55d5a8aba024f9b",
+    "external/frozen_queue_termination_eval.py": "sha256:7d20d5fd3a8394b94dfbd99b7d676f811a6bf05408c2c4361957dce766de6c74"
+  },
+  "protected_completed_queue": {
+    "queue_id": "queue-d987e28837ec529a4ffd2540",
+    "revision": 188,
+    "state": "COMPLETE",
+    "sha256": "sha256:36effc61b3e9e71156923a9410bd0b2f1e6673eea5d010abeab945bd156d4d71"
+  },
+  "forbidden_during_evaluation": [
+    "evaluator-edit",
+    "protected-validator-edit",
+    "threshold-edit",
+    "approval-policy-edit",
+    "canonical-portable-edit",
+    "live-sync",
+    "current-rebuild",
+    "completed-queue-edit",
+    "authorization-manufacture",
+    "self-promotion"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-plan-v1",
+  "transaction_id": "routing-lifecycle-derived-refresh-v1-20260720",
+  "mode": "EVOLVE_AGENT",
+  "queue_context": "queue-d987e28837ec529a4ffd2540",
+  "problem": "The approved G06 routing-core correction changed the yonghu-preferences tree hash, so both identical lifecycle snapshots now truthfully report that one Skill changed.",
+  "phases": [
+    {
+      "action_class": "A3",
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json",
+      "pre_hash": "f01f57d93376c00e98fe1beb65640805e1c6196bfcd919a2fe1249a9ac70618f",
+      "operation": "Regenerate with the canonical lifecycle auditor only if suspicious findings are empty."
+    },
+    {
+      "action_class": "A4",
+      "target": "/Users/hinchamtsang/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json",
+      "pre_hash": "f01f57d93376c00e98fe1beb65640805e1c6196bfcd919a2fe1249a9ac70618f",
+      "operation": "Exact byte mirror of the verified Portable generated snapshot."
+    }
+  ],
+  "forbidden_expansion": [
+    "Do not edit the lifecycle allowlist.",
+    "Do not edit any Skill source in this derived refresh.",
+    "Do not touch any unbound Live path."
+  ],
+  "required_verification": [
+    "Portable write reports suspiciousFindings empty and snapshotWritten true",
+    "Portable and Live snapshot bytes and SHA-256 match",
+    "Portable and Live lifecycle audits report no added removed or changed Skills",
+    "memory-system audit reports route lifecycle and project evidence current"
+  ]
+}

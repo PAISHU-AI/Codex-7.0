@@ -1,0 +1,18 @@
+--- accepted-I-worker
++++ run_j_native_commands_scoped.py
+@@ -2,12 +2,12 @@
+ import sys,json,hashlib,time,importlib.util,os
+ from pathlib import Path
+ P=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ')
+-O=P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/next6-source-apply/native-i'
++O=P/'00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/next6-source-apply/native-i/finding-repair-j/native-j'
+ ENTRY=P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py'
+-QP=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261004-global-closure-evidence-successor-i.json'
++QP=P/'00_RUNTIME_GOVERNANCE/queues/queue-20261004-global-closure-finding-repair-successor-j.json'
+ assert hashlib.sha256(ENTRY.read_bytes()).hexdigest()=='46e9f6ac920f5ddeddc3b5c933503fa6ea89c168c335d7721d5d5ebafd48a507'
+ sys.path[:0]=[str(ENTRY.parent),str(P/'scripts')]
+-spec=importlib.util.spec_from_file_location('actual_i_native_commands',ENTRY);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
++spec=importlib.util.spec_from_file_location('actual_j_native_commands',ENTRY);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
+ realrun=m.subprocess.run;active='';index=0
+ # Real execution observer. Task-scoped child environment isolates Source/tests; no argv/outcome/guard changes.
+ def observation(*args,**kwargs):

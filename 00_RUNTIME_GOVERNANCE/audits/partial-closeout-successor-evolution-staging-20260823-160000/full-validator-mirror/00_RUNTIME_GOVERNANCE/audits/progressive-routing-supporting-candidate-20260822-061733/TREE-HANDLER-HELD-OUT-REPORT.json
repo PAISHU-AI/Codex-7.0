@@ -1,0 +1,14 @@
+{
+  "schema_version": "paishu-ceo-agent/tree-handler-held-out-report-v1",
+  "mutation_authority": false,
+  "cases": [
+    {"id": "H01", "result": "pass", "proof": "target parent symlink is rejected before plan creation"},
+    {"id": "H02", "result": "pass", "proof": "post-publish tamper causes a hard failure and no success receipt"}
+  ],
+  "critical_stop_gate": {
+    "id": "H03-CATALOG-REGISTRY-HASH",
+    "result": "blocked",
+    "proof": "isolated full-Agent overlay validation returns catalog registry hash mismatch",
+    "disposition": "candidate cannot advance to Rule Governor promotion under the approved four-target digest"
+  }
+}

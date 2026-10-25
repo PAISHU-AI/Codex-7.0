@@ -1,0 +1,84 @@
+{
+  "schema_version": "paishu-content-os/host-independent-source-review-v1",
+  "reviewed_at": "2026-07-20T15:48:02Z",
+  "reviewer_class": "host-independent-source-review",
+  "candidate_path": "00_RUNTIME_GOVERNANCE/evolution/paishu-content-os-v1-20260720/paishu-content-production-engine",
+  "candidate_tree_sha256_v3": "sha256:2e4f65f54cd166e17beda032b341467c0684bf400a050667ab7f73614611e284",
+  "candidate_file_count": 13,
+  "scope": [
+    "public Skill contract and ownership boundary",
+    "explicit-only runtime policy",
+    "result schema closure",
+    "input and output validation behavior",
+    "focused regression tests",
+    "standard-library, filesystem and network execution boundaries"
+  ],
+  "reviewed_files": [
+    {
+      "path": "paishu-content-production-engine/SKILL.md",
+      "sha256": "sha256:68eb06a9c5fab2c4d8e0eeaf3cf8c37184091b61a8505de88dc629f3de4485f7"
+    },
+    {
+      "path": "paishu-content-production-engine/agents/openai.yaml",
+      "sha256": "sha256:e19de28a724cd4d9d18d7aa4f368eeef06d98315521130f231c292c0b769b4c9"
+    },
+    {
+      "path": "paishu-content-production-engine/contracts/paishu-content-engine-result-v1.schema.json",
+      "sha256": "sha256:9d40d7ddb09986c3bd880beac721d9c9ce6c141b492bd1aa13ec7d5b3d0db2b0"
+    },
+    {
+      "path": "paishu-content-production-engine/scripts/validate_content_os.py",
+      "sha256": "sha256:7328743ac75ededfac6325b1823cbef3bbe3bd6dadc19019105510cda3d6ab69"
+    },
+    {
+      "path": "paishu-content-production-engine/tests/test_content_os.py",
+      "sha256": "sha256:3acb812b5d4132667d556fffd8069a054b4052f59635d79a973cc0b662c9d15b"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "finding_id": "SR01_MALFORMED_JOB_UNCAUGHT_ATTRIBUTE_ERROR",
+      "severity": "high",
+      "finding": "Malformed object-valued Job sections could raise an uncaught AttributeError instead of a contract ValidationError.",
+      "resolution": "Added object and text guards plus closed validation for reader migration, proposition, sources, claims, voice, methods, structure, quality, rights and review sections.",
+      "regression_evidence": "test_malformed_job_sections_raise_validation_error and test_invalid_job_identifiers_and_threshold_types_are_rejected"
+    },
+    {
+      "finding_id": "SR02_INTERNAL_PAYLOAD_ALIAS_BYPASS",
+      "severity": "high",
+      "finding": "Internal reasoning keys were rejected only under exact spellings, allowing aliases such as systemPrompt or chain-of-thought.",
+      "resolution": "Normalized payload keys before matching a closed forbidden internal-field set.",
+      "regression_evidence": "test_internal_payload_alias_keys_are_rejected"
+    }
+  ],
+  "open_findings": [],
+  "verification": {
+    "focused_unit_tests": "pass-29-of-29",
+    "frozen_v3_cases": "pass-48-of-48",
+    "baseline_score": 50,
+    "candidate_score": 100,
+    "observed_gain": 50,
+    "critical_failures": [],
+    "protected_metric_regressions": [],
+    "candidate_tree_matches_reviewed_tree": true
+  },
+  "execution_boundary": {
+    "standard_library_only": true,
+    "network_calls_present": false,
+    "subprocess_calls_present": false,
+    "destructive_filesystem_operations_present": false,
+    "runtime_skill_dispatch": false,
+    "implicit_invocation_allowed": false
+  },
+  "review_status": "pass",
+  "promotion_authority": false,
+  "portable_modified": false,
+  "live_modified": false,
+  "current_modified": false,
+  "remaining_blockers": [
+    "B01_REPETITION_THRESHOLD_NOT_MET",
+    "B05_CANONICAL_PORTABLE_AUDIT_FAILS_ON_20_PREEXISTING_MEMORY_DIFFS",
+    "B09_EVENTUAL_PORTABLE_INDEX_TIER_SOURCE_AND_AUDIT_TARGETS_ARE_UNAPPROVED",
+    "B10_LIVE_AND_CURRENT_REMAIN_SEPARATE_A4_WORK"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "paishu-rule-governor/live-agent-sync-proposal-v1",
+  "proposal_id": "FINDING-GENERATOR-LIVE2-A2-20260823",
+  "status": "INTERNAL_SCOPED_DRAFT_NOT_CLOSURE_READY",
+  "action_class": "A2",
+  "mutation_authority": false,
+  "authorized_now": false,
+  "platform_permission_required": true,
+  "runtime_mutation_performed": false,
+  "superseded_by": {
+    "proposal_id": "FINDING-GENERATOR-LIVE3-CATCHUP-A2-20260823",
+    "proposal_sha256": "b8c3ea19db458a6e671f11ed512336fc35a3fc1e4ff6e9d59af0268ac3c4b407"
+  },
+  "source_receipt": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-PORTABLE-PROMOTION-V2-RECEIPT.json",
+    "sha256": "fddd02108cf34874acfe339366152df6660da47ffdbb78516f095eca318e3af8"
+  },
+  "entry": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/apply_finding_generator_live2_sync.py",
+    "sha256": "2f77e2c20450b82891589bf8ac9406b4d0d08170dcdf372fff48c4c47a85d430",
+    "authorization_schema": "paishu-rule-governor/finding-generator-live2-authorization-v1",
+    "authorization_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-LIVE2-AUTHORIZATION.json",
+    "receipt_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-LIVE2-RECEIPT.json",
+    "preflight_argv": [
+      "/opt/homebrew/bin/python3",
+      "-B",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/apply_finding_generator_live2_sync.py",
+      "--authorization",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-LIVE2-AUTHORIZATION.json",
+      "--receipt",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-LIVE2-RECEIPT.json",
+      "--preflight"
+    ],
+    "apply_argv": [
+      "/opt/homebrew/bin/python3",
+      "-B",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/apply_finding_generator_live2_sync.py",
+      "--authorization",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-LIVE2-AUTHORIZATION.json",
+      "--receipt",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-LIVE2-RECEIPT.json",
+      "--apply"
+    ]
+  },
+  "target_bindings": [
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "pre_sha256": "24e27a69ef84a5f72187929a3b6cdb115d96c7a6d6155395ad50af634f25de2b",
+      "post_sha256": "c470051629d74a8f50fa0a4ae5bd2c9a730c581854b3216e81a02fdeb531a9a0",
+      "mode": "0644",
+      "operation": "atomic-replace"
+    },
+    {
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+      "pre_sha256": "123dbbd3a50269863ea26820b9ad5cf66ab24a571b4dc6d5896bfe0252dddb12",
+      "post_sha256": "ced425dbb9d1fddf227a7fa614b75243f263ffe34c39bf1d8affbfec3e9454a2",
+      "mode": "0644",
+      "operation": "atomic-replace"
+    }
+  ],
+  "digests": {
+    "target_set_sha256": "c1283ce6367dc622e6f804489f23b7c025ed28b60f1bff5b7d63932205127c50",
+    "apply_sha256": "663343a262317636f3a64ad9f4ea3e14855c5729fb8ee1042455b102773862eb",
+    "closure_sha256": "720c05d7308612a0f36f6da3c0ab87c31294b22d73038683fdfe35c5b62e3b2c",
+    "plan_sha256": "2d6ca4d7d02bf1105c7bbaf5e4337160c551b5ccc87c0ac383f24c9b0af7befe"
+  },
+  "digest_inputs": {
+    "closure_required_gates": [
+      "live2-source-target-parity",
+      "entry-preflight",
+      "focused-generator-17",
+      "historical-live-drift-preserved",
+      "production-routing-baseline",
+      "protected-hashes"
+    ],
+    "plan_prohibited": [
+      "third Live target",
+      "historical test Live sync",
+      "Current",
+      "Queue",
+      "Audit originals",
+      "Manifest",
+      "Memory",
+      "Skill",
+      "delete",
+      "install",
+      "provider",
+      "publish",
+      "permission change",
+      "restore apply"
+    ]
+  },
+  "current_live_evidence": {
+    "other_live_tree_sha256": "406a2aa17bbba6668b3e8709ca1f3a02841c84ecaa9fb6f3a425afed1ed7e39d",
+    "historical_test_live_sha256": "1f5b583aca10b55644c14acff1d724510efbca8739f67902f134bb204e6c1f5f",
+    "historical_test_portable_sha256": "19a2a2af544975a654775ca406361a7ea4ae4f8e278f765547e192ae2e49f445",
+    "full_agent_resource_parity_eligible_after_live2": false,
+    "reason": "The separately promoted historical predecessor test remains an out-of-scope Live drift."
+  },
+  "rollback": "On any apply or posthash failure, restore both exact Live preimages; remove only transaction-created temporary files.",
+  "postgates": [
+    "2/2 Portable-to-Live byte parity",
+    "focused Finding-generator tests 17/17",
+    "fresh G05 replay emits only G01/G08/G15",
+    "other Live tree unchanged",
+    "historical test Live drift remains unchanged and explicitly unresolved",
+    "production routing baseline unchanged",
+    "Queue, Audit/Finding, Current, Manifest, Memory and runtime-version unchanged"
+  ],
+  "unique_authorization_sentence": "我批准 FINDING-GENERATOR-LIVE2-A2-PROPOSAL 的当前文件 SHA、target-set c1283ce6367dc622e6f804489f23b7c025ed28b60f1bff5b7d63932205127c50、apply 663343a262317636f3a64ad9f4ea3e14855c5729fb8ee1042455b102773862eb、closure 720c05d7308612a0f36f6da3c0ab87c31294b22d73038683fdfe35c5b62e3b2c 和 plan 2d6ca4d7d02bf1105c7bbaf5e4337160c551b5ccc87c0ac383f24c9b0af7befe，并请求 HOME 平台权限，仅同步 proposal 中两个 paishu-ceo-agent Live targets；不得同步第三个目标、Current、Queue、Audit/Finding、Manifest、Memory 或 Skill。"
+}

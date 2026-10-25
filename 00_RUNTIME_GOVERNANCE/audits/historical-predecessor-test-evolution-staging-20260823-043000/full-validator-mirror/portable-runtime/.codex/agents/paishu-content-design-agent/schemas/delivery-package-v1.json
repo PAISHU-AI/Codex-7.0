@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu-content-design-agent/schemas/delivery-package-v1.json",
+  "title": "paishu-content-design-agent/delivery-package-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "status", "final_artifacts", "intermediate_artifacts", "editable_sources", "blocked_items", "closeout"],
+  "properties": {
+    "schema_version": {"const": "paishu-content-design-agent/delivery-package-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["complete", "partial", "waiting_input", "manual_check", "blocked", "waiting_approval"]},
+    "final_artifacts": {"type": "array", "items": {"type": "string"}},
+    "intermediate_artifacts": {"type": "array", "items": {"type": "string"}},
+    "editable_sources": {"type": "array", "items": {"type": "string"}},
+    "blocked_items": {"type": "array", "items": {"type": "string"}},
+    "closeout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mutation_authority", "memory_proposal"],
+      "properties": {
+        "mutation_authority": {"const": false},
+        "memory_proposal": {"type": "string"},
+        "residue_report": {"type": "string"}
+      }
+    }
+  }
+}

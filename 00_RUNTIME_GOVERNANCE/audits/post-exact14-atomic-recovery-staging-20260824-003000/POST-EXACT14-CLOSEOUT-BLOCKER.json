@@ -1,0 +1,12 @@
+{
+  "schema_version":"paishu-rule-governor/post-exact14-closeout-blocker-v1",
+  "status":"BLOCKED_AT_FIRST_POST_RECOVERY_STOP",
+  "stage_weighted_completion_percent":60,
+  "completed":{"portable_recovery_promotion":true,"live4_sync":true,"fresh_validator":"800/800","atomic_exact14_recovery":true,"fixed_task_succeeded":true,"delegated_g15_settled":true,"exact14_lease_cleared":true,"raw_queue_validation":true,"live_sync_noop":true},
+  "queue":{"path":"/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json","sha256":"5fed9e5e756276e8e020d3a6612f6d6c83af398dc702f760db40532ab7023148","revision":20,"state":"RUNNING","current_stage":"REMEDIATE","task_id":"REMEDIATE-SAFE-CLEANUP","task_status":"RUNNING","task_attempts":1,"lease_token_sha256":"1cb4024a4a8ce73fda108b53d1fcaff584a6b63245a004921bca9fed364fd066","lease_expires_at":"2026-08-23T17:47:11+00:00"},
+  "first_forced_stop":{"operation":"complete REMEDIATE-SAFE-CLEANUP and enter VERIFY","cli_error":"QUEUE_INVALID","queue_write_after_claim":false,"cleanup_target_write":false,"diagnostic_error":"queue stage history cannot advance from its current prefix","root_cause":"validate_fixed_task_and_stage_shape accepts the successor path REMEDIATE->VERIFY->CLOSEOUT, but record_stage_progression still derives only the ordinary direct REMEDIATE path beginning STATUS->AUDIT->REMEDIATE. The helper rejects the successor stage_history prefix before completion publication."},
+  "rollback":{"required":false,"used":false,"reason":"Cleanup result is a no-action Queue receipt and completion failed before publication; no cleanup target was touched."},
+  "unreached":["VERIFY-FINDINGS","post-audit","registry discovery","memory settlement","Current","restore dry-run","freshness","checksum","release","CLOSEOUT"],
+  "required_resolution":{"new_foreground_engine_repair":true,"bind_queue_sha256":"5fed9e5e756276e8e020d3a6612f6d6c83af398dc702f760db40532ab7023148","bind_revision":20,"bind_cleanup_lease":true,"change":"Teach record_stage_progression the immutable partial-successor stage path REMEDIATE->VERIFY->CLOSEOUT and add atomic completion recovery for the already-claimed no-op cleanup task.","direct_queue_patch_forbidden":true},
+  "durable_memory_written":false,"current_rebuilt":false,"provider_action":false,"sensitive_data_included":false,"raw_session_content_included":false
+}

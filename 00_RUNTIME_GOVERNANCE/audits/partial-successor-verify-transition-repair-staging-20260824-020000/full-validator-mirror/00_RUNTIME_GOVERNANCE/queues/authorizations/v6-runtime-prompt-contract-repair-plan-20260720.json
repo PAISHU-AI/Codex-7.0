@@ -1,0 +1,43 @@
+{
+  "schema_version": "paishu-ceo-agent/exact-bootstrap-plan-v1",
+  "operation": "repair-runtime-prompt-contract",
+  "route_contract": "CEO_SCOPE_V1",
+  "mode": "REMEDIATE",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "created_at": "2026-07-20T13:43:26Z",
+  "reason": "Repair the post-audit V6.0 prompt filename and Live byte drift before creating one fresh audit lineage.",
+  "actions": [
+    {
+      "phase": "A3",
+      "operation": "rename_exact_file",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /skill_system/codex-v5/codex-prompt-v6.0-runtime.txt",
+      "source_pre_sha256": "de4f0c3d0bac211ac71581f8aa547d868c4fdaf54546782ccd9a0a13c9d86db9",
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+      "target_pre_sha256": "missing",
+      "target_post_sha256": "de4f0c3d0bac211ac71581f8aa547d868c4fdaf54546782ccd9a0a13c9d86db9",
+      "source_post_sha256": "missing"
+    },
+    {
+      "phase": "A4",
+      "operation": "copy_exact_file",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+      "source_pre_sha256": "de4f0c3d0bac211ac71581f8aa547d868c4fdaf54546782ccd9a0a13c9d86db9",
+      "target": "/Users/hinchamtsang/.codex/AGENTS.md",
+      "target_pre_sha256": "26e2b1107036c459de0636a863cbe48ba91400b9676a8fdb859eaae17e4c5d85",
+      "target_post_sha256": "de4f0c3d0bac211ac71581f8aa547d868c4fdaf54546782ccd9a0a13c9d86db9"
+    }
+  ],
+  "read_only_dependencies": {
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/state/runtime-version.json": "e781ccd8eeaca91666056503769ad6a21d95aabd53d1ae6fdac384f4765a9ee5",
+    "/Users/hinchamtsang/GPT Codex PAISHU HONE /skill_system/codex-v5/codex-prompt-v6.0-full.md": "dba4401ba02b805235604498a8af0e5d73a4354ffc1f1d26038a4f2edc656696"
+  },
+  "expected_validation": [
+    "audit_runtime_version_contract ok=true",
+    "audit_role_activation_contract ok=true",
+    "runtime prompt and Live AGENTS.md are byte-identical",
+    "only the runtime-version-bound V6.0 prompt pair remains in skill_system/codex-v5"
+  ],
+  "delete_unique_memory": false,
+  "data_leaves_device": false,
+  "expires_on_drift": true
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "paishu-rule-governor/partial-closeout-remediation-successor-closure-blocker-v1",
+  "status": "BLOCKED_PRECLAIM",
+  "stop_rule": "first-forced-stop-stops-whole-envelope",
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json",
+    "sha256": "535fd03af00a98de3eae34686c8fafac4bbd14535bb8850a6cfb5a9bf55a19c8",
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "run_id": "run-20260823-partial-closeout-remediation-successor",
+    "revision": 0,
+    "mode": "0600",
+    "state": "RUNNING",
+    "current_stage": "REMEDIATE",
+    "next_task": "REMEDIATE-PLAN",
+    "next_task_status": "READY",
+    "lease_count": 0,
+    "claim_performed": false
+  },
+  "creation": {
+    "proposal_sha256": "40e47d4607b6906a751706e44a06754df1bf19da792caa685f30a5dfb86291b7",
+    "authorization_sha256": "bb13adbdc9c642fa083fcce8214101a2b44898817173a7e10f83e86f6692626e",
+    "run_packet_sha256": "0ea20bf0b0bc214ce2359d635076169afba5aa6472010aed0279ad9fe4728a28",
+    "raw_validate_queue": true,
+    "validate_ceo_run": true,
+    "atomic_publish": true,
+    "predecessor_sha256_after": "518dbd74999c96ae008ab410151b51f8e1892e197c66794423b977c514a8f42b",
+    "post_audit_directory_absent": true
+  },
+  "first_forced_stop": {
+    "operation": "complete REMEDIATE-PLAN with fresh result digest",
+    "simulation_only": true,
+    "queue_write_attempted": false,
+    "fresh_plan_digest": "6d57ba1eb180b48338f6d481b8ca47dbb73c1ac13d591a5e552e5230cadfd26a",
+    "predecessor_plan_digest": "d99ef1fb447977b4f38901d3777cebf39b7dbff83b8f09050c2dd72d57a4ad76",
+    "error_class": "validation",
+    "error_code": "PARTIAL_SUCCESSOR_FRESH_PLAN_REJECTED",
+    "error_message": "partial-closeout successor Audit/Finding/plan/target/phase lineage drifted",
+    "validator": "validate_partial_closeout_successor_scope",
+    "root_cause": "The successor validator permanently requires the mutable Queue plan_digest to equal the immutable predecessor_plan_digest stored in the successor link, while complete_task(REMEDIATE-PLAN) deterministically replaces Queue plan_digest with the fresh result digest.",
+    "impact": "Every honest fresh REMEDIATE-PLAN completion fails prewrite Queue validation; target binding, approval, prehash, exact14, VERIFY, Current, and CLOSEOUT are unreachable without changing the promoted contract.",
+    "unsafe_workarounds_rejected": [
+      "reuse predecessor plan result",
+      "forge SUCCEEDED state",
+      "skip REMEDIATE-PLAN",
+      "edit Queue bytes directly",
+      "claim before run-packet validation",
+      "bypass validate_queue_data"
+    ]
+  },
+  "required_resolution": {
+    "owner": "independent Rule Governor through a new EVOLVE_AGENT transaction",
+    "scope": "Separate immutable predecessor lineage fields from fresh mutable successor plan/target/phase state and add progression tests through fresh plan, target binding, approval, prehash, exact14 settlement, VERIFY, and CLOSEOUT.",
+    "portable_first": true,
+    "live_after_portable": true,
+    "current_authority_expansion": false,
+    "queue_direct_patch_forbidden": true
+  },
+  "rollback": {
+    "required": false,
+    "used": false,
+    "reason": "No task claim or post-creation Queue mutation occurred; the validated rev0 successor remains byte-identical to its creation receipt."
+  },
+  "runtime_mutation_performed": false,
+  "target_mutation_performed": false,
+  "exact14_executed": false,
+  "current_rebuilt": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

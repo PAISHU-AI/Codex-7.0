@@ -1,0 +1,84 @@
+{
+  "revision": 22,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-AGENT-INTEGRITY",
+        "STATUS-RUNTIME-VERSION",
+        "STATUS-RUNTIME-PARITY",
+        "STATUS-ROLE-ROUTING",
+        "STATUS-SKILL-LIFECYCLE",
+        "STATUS-MEMORY-EVIDENCE",
+        "STATUS-CAPABILITY-SURFACES",
+        "STATUS-USER-PREFERENCES",
+        "STATUS-RESTORE-READINESS",
+        "STATUS-PACKAGE-FRESHNESS"
+      ],
+      "domains": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+      "kind": "aggregate",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "paishu-ceo-agent",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Synthesize authority, drift, freshness, blockers, and manual checks"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "K observes current Source4 and Snapshot53d independently accepted and Live5 mirrored with actual platform permission. Canonical SourceReview64f actual categories206manual/65recorded/67reviewed. Source46 and17parts unchanged. Existing J Current is historical and its actual ZIP lacks3 new Source4 notes; it cannot prove freshness for current Source. Global raw Memory and rights remain partial; no Source or Current mutation in this inspection.",
+      "evidence_refs": [
+        "Root-Source4:9bacb1965e9f2dc1f5ae8bc39472d5e4695ccc68d9fcbf8072467ba84528113f",
+        "Root-Live5:468310fe42943eccc5ab0dd63aab79357f214a4f0b7b3b21b4b7ffbb3fe04f33",
+        "Root-K-profile:66364ae5c784d7779fbe794d5c1f57ee4c8af89104d8ec7e746d61387796bc8d",
+        "native:STATUS-AGENT-INTEGRITY:82172e113f544e9969c91305903154af447545d28f3b3a80a1125758ff534209",
+        "native:STATUS-RUNTIME-VERSION:c24d5f02973bad50553b41e96aa83e9f785663c4af3033c8c02e7c1d0dd0233c",
+        "native:STATUS-RUNTIME-PARITY:113a3b631e0ebb00f943c096d8ba9c27a4c8acb2f1c05b6d922467f2da7c6d76",
+        "native:STATUS-ROLE-ROUTING:bd763edc1fd1aeca79e97a3520316f1f00d14e6c9a0f29bca751d595a469e46c",
+        "native:STATUS-SKILL-LIFECYCLE:f8d03928b7037369b74c8b540c181b4e01db18a3b417e24e21201f86a35993f7",
+        "native:STATUS-MEMORY-EVIDENCE:d8b5f74d4322a966e92e23775f33e8fbf41f0d771fd5e5f84af3346c545cb391",
+        "native:STATUS-CAPABILITY-SURFACES:97f333dfd11a2233f5d7f861d2e0c27339b6c9d55cc32862c106636531564a73",
+        "native:STATUS-USER-PREFERENCES:b2563f27cb0f7fb415d00059e5f8c728c342fa24aa1d77f6d78eae5d8da09510",
+        "native:STATUS-RESTORE-READINESS:6b31b23d000235c97ca6da627630c9ac1fa9fb081ec3b7857b6a6aed43aa1fac",
+        "native:STATUS-PACKAGE-FRESHNESS:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "6305d517d1839a617cb854730ec4ed60cea83bb0f1a9e29ffff78aef970d50a7"
+}

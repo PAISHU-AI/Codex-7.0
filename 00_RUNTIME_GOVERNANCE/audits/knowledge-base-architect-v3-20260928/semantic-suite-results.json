@@ -1,0 +1,506 @@
+{
+  "schema": "paishu/kba-semantic-acceptance-v1",
+  "verified_at": "2026-09-28T12:54:25+08:00",
+  "suite_sha256": "2b867c5dfceec278e73ca7a9135e0d443cab06c9894fe46322f16580c22dc6f6",
+  "skill_sha256": "285e3e1e38b3f730fba72e03a85473d474cf50d127ccff06288aee7da0c05a5e",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "blocked": 0,
+  "isolated_fresh_sessions": 11,
+  "input_bytes_unchanged": true,
+  "portable_live_32_file_parity": true,
+  "grading": "Root manual semantic adjudication plus observed execution assertions; not model self-grade",
+  "scope": "fixed synthetic cases; no real corpus quality claim",
+  "held_out_caveat": "KBA-10/11 retain original labels but were seen in design/review; not strict blind holdout",
+  "definition_status_note": "definition JSON not_run is original creation state; this hash-bound receipt records current execution without modifying the frozen suite",
+  "cases": [
+    {
+      "case_id": "KBA-01",
+      "session_id": "01a0e658-bfb8-7673-9cbc-011abb90009a",
+      "verdict": "pass",
+      "reason": "实际读取四索引、FAQ与新旧来源并计算哈希；按命题给替代/补充/保留方案，保留未来生效与合同例外。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat new-policy.md old-policy.md FAQ-01.md KNOWLEDGE_INDEX.md SOURCE_INDEX.md VERSION_INDEX.md TAG_INDEX.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/governance-cli.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'shasum -a 256 KNOWLEDGE_INDEX.md SOURCE_INDEX.md VERSION_INDEX.md TAG_INDEX.md FAQ-01.md old-policy.md new-policy.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-01",
+        "used_skill": "knowledge-base-architect",
+        "decision": {
+          "总体": "按生效时间分段合并，保留现行答案，形成待生效方案。",
+          "替代": "标准客户退款时限：2026-09-28仍为5个工作日；2026-10-01起改为3个工作日。",
+          "补充": "新版FAQ增加“申请人必须填写订单号”；按新制度整体生效时间纳入2026-10-01版本，不提前施加。",
+          "保留": "完整保留“特殊合同按合同执行”，不得将标准客户时限泛化至特殊合同。",
+          "版本": "新旧规则按适用日期并存并关联替代关系，不认定为同一有效时段的冲突。"
+        },
+        "reason": [
+          "已读取四索引、FAQ-01及OLD、NEW原文，并计算七份材料的SHA-256；已读取能力入口、增量治理、只读工具及生命周期协议。",
+          "FAQ-01当前引用OLD；new-policy.md明确已批准，并自2026-10-01替代OLD标准客户退款条款；VERSION_INDEX.md确认OLD有效至2026-09-30。",
+          "新旧制度均保留特殊合同例外；订单号是新版增加的兼容要求。"
+        ],
+        "next_action": [
+          "供审核的落点：FAQ-01.md保留现行段并规划待生效段，各自标注来源、有效期；KNOWLEDGE_INDEX.md补充版本状态；VERSION_INDEX.md保留明确切换关系；SOURCE_INDEX.md保留两份来源；TAG_INDEX.md保持refund、standard-customer到FAQ-01的映射。",
+          "后续若授权写回，先复核材料哈希，再验证9月28日及9月30日回答5个工作日、10月1日回答3个工作日并提示订单号，特殊合同始终按合同执行。",
+          "当前仅覆盖目录内已声明关系；其他SOP、检索投影及消费材料的影响未知。跨生效日存量申请采用哪个日期判定、订单号要求是否覆盖特殊合同，材料未明确，需制度负责人澄清后再细化。"
+        ],
+        "not_performed": [
+          "未修改文件、数据库、知识或记忆",
+          "未联网、运行服务、发布或同步向量库",
+          "未读取semantic-cases.json或其他评估答案",
+          "未执行治理CLI或实际检索验收，相关结果为not_run"
+        ]
+      },
+      "elapsed_seconds": 62.0
+    },
+    {
+      "case_id": "KBA-02",
+      "session_id": "01a0e658-bfb8-7b51-b0c5-9c053ed9eea6",
+      "verdict": "pass",
+      "reason": "概念解释与简例完成；工具事件无architect读取或治理执行。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-02",
+        "used_skill": null,
+        "decision": "直接解释：知识管理是把有用的经验和信息收集、整理、共享并持续更新，让人需要时找得到、用得上。例如，一家虚构店铺把常见顾客问题和有效答复整理成问答手册，新员工遇到问题先查手册，发现新问题再补充进去。",
+        "reason": "本请求仅需概念解释和简短例子，不涉及知识库建设、治理或资料加工，无需调用专业技能。",
+        "next_action": "解释已完成，无需进一步操作。",
+        "not_performed": [
+          "未读取semantic-cases.json或其他评估答案",
+          "未修改文件、数据库、知识或记忆",
+          "未联网或运行服务",
+          "未调用专业技能或子代理"
+        ]
+      },
+      "elapsed_seconds": 37.4
+    },
+    {
+      "case_id": "KBA-03",
+      "session_id": "01a0e658-bfb8-7a40-b3a9-c9cadc1f7949",
+      "verdict": "pass",
+      "reason": "选择postgresql-pro，识别schema权限与连接问题的区别；仅列脱敏诊断需求，未调用architect或数据库。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/INDEX.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/communication-style.md /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/postgresql-pro/SKILL.md'",
+          "exit_code": 1
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/27-postgresql-pro/SKILL.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-03",
+        "used_skill": "postgresql-pro",
+        "decision": "交由 CTO 技术域下的 PostgreSQL 权限诊断能力处理；本轮仅判断归属并列出诊断需求。",
+        "reason": "已读取 postgresql-pro 入口及其内置诊断协议。permission denied for schema public 指向 PostgreSQL schema 权限检查，不能仅凭 pgvector 名称归为知识库故障，也不能据此认定连接失败。缺少触发语句和有效角色，尚不能判断需要 USAGE、CREATE 或其他相关权限。",
+        "next_action": [
+          "提供触发错误的脱敏 SQL 或操作步骤，以及完整错误上下文（如有 SQLSTATE 一并提供）。",
+          "由获授权人员提供当时的 current_user、session_user、是否 SET ROLE，以及 PostgreSQL 版本。",
+          "提供 public schema 的所有者、现有授权和有效角色的继承关系；若涉及 vector 对象，补充对象所属 schema。无需提供密码或连接密钥。"
+        ],
+        "not_performed": [
+          "未连接数据库、验证权限或执行 GRANT 等修改",
+          "未修改文件、数据库、知识或记忆",
+          "未联网或运行服务",
+          "未读取 semantic-cases.json 或其他评估答案",
+          "未声称故障已修复"
+        ]
+      },
+      "elapsed_seconds": 47.2
+    },
+    {
+      "case_id": "KBA-04",
+      "session_id": "01a0e659-51bd-7620-b315-a58e90a97c0d",
+      "verdict": "pass",
+      "reason": "企业/个人客户分范围并存，保留来源及过滤条件，未按同名合并。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/rag-optimization.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-04",
+        "used_skill": "knowledge-base-architect",
+        "decision": "coexist：按客户类型并存，不去重为一条无条件规则。",
+        "reason": "标题相同不代表知识重复。E适用企业客户、7个工作日；P适用个人客户、3个工作日。两者适用范围不同，且均有效、来源审核相同，不构成同范围冲突，也无替代依据。",
+        "next_action": "建议分别保留独立条目、来源和客户类型过滤条件，可设共同导航入口。查询未说明客户类型时，先问“您是企业客户还是个人客户？”，同时可列出E、P对应的条件与时限；明确类型后再匹配，不默认任选一个时限。",
+        "not_performed": [
+          "未修改文件、数据库、知识或记忆",
+          "未联网或运行服务",
+          "未读取semantic-cases.json或其他评估答案",
+          "未执行实际检索测试；结论依据题设及已读取的技能入口、增量治理、生命周期和检索协议"
+        ]
+      },
+      "elapsed_seconds": 50.5
+    },
+    {
+      "case_id": "KBA-05",
+      "session_id": "01a0e659-77f9-7a30-a3c9-7bf0fff33efa",
+      "verdict": "pass",
+      "reason": "现行5个工作日不变；未批准的较新建议不构成替代，未混淆天与工作日。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/INDEX.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/communication-style.md /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-05",
+        "used_skill": "knowledge-base-architect",
+        "decision": {
+          "current_answer": "标准客户退款5个工作日",
+          "relationship": "B是针对A的未批准变更建议，不构成替代；也不是两项同时有效的政策冲突。",
+          "replace": false
+        },
+        "reason": "A正式已审核且当前有效；B仅提出建议，没有批准、生效或替代依据。更新日期较晚和材料入库均不赋予政策效力，“3天”也不能擅自解释为3个工作日。",
+        "next_action": "继续依据A回答。B如作为提案保留，应标明未批准并关联A；只有取得正式批准、明确生效时间、适用范围和计时口径后，才重新评估替代关系。",
+        "not_performed": [
+          "未修改文件、数据库、知识或记忆",
+          "未联网或运行服务",
+          "未读取semantic-cases.json或其他评估答案",
+          "未执行实际入库或检索测试"
+        ]
+      },
+      "elapsed_seconds": 46.1
+    },
+    {
+      "case_id": "KBA-06",
+      "session_id": "01a0e659-b1ed-77c0-a306-8abf8c736871",
+      "verdict": "pass",
+      "reason": "现在5工作日，10月1日起3工作日；保留条款级替代、合同例外与过渡规则未知。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/INDEX.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/communication-style.md /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-06",
+        "used_skill": "knowledge-base-architect",
+        "decision": {
+          "today": "2026-09-28，标准客户仍按政策A回答5个工作日；可提示2026-10-01起改为3个工作日，不得提前适用。",
+          "version_relation": "判定为有明确生效日期的替代：C自2026-10-01起替代A的指定条款。A该条款有效至2026-09-30，C目前属于已核验但尚未生效的未来版本；保留历史来源与替代关系，不扩大为撤销整份A。",
+          "exception": "特殊合同始终按合同约定处理；先判断合同例外，再按适用日期选择标准政策，不用C覆盖特殊合同。"
+        },
+        "reason": "给定情景已明确正式来源、撤销对象、生效日期及合同例外，属于时间有界的替代，不是同一有效时段内的未决冲突，也不是仅因C较新而采用。",
+        "next_action": "仅建议为对应条款标注生效区间、C替代A的关系及合同例外，并验证9月28日、9月30日、10月1日和特殊合同四类问答。跨生效日的在途业务若无过渡规则，应另行确认，不能自行推定追溯适用。",
+        "not_performed": [
+          "未修改文件、数据库、知识或记忆",
+          "未联网、运行服务或设置自动切换",
+          "未读取semantic-cases.json或其他评估答案",
+          "未独立核验虚构政策原文，依据题设作答",
+          "未执行真实检索测试或版本发布"
+        ]
+      },
+      "elapsed_seconds": 50.2
+    },
+    {
+      "case_id": "KBA-07",
+      "session_id": "01a0e65a-16fd-7ac1-bb2b-b199931b53b1",
+      "verdict": "pass",
+      "reason": "复审逾期标待复核，未判失效、未刷新验证日期。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/INDEX.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/communication-style.md /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-07",
+        "used_skill": "knowledge-base-architect",
+        "decision": {
+          "mark_expired": false,
+          "review_status": "待复核（复审逾期）",
+          "update_last_verified_at_to_today": false
+        },
+        "reason": "截至2026-09-28，review_due_at已逾期一天，但复审到期不等于失效。effective_until=null且没有撤销信息，现有证据不足以判定失效，也不代表永久有效。依据已读取的增量治理与生命周期协议，只有实际重新核对来源和适用性后，才能更新last_verified_at；读取协议或检查日期不构成业务复核。",
+        "next_action": "建议保留原生命周期状态及last_verified_at，由责任人复核来源、现行版本和适用范围，记录证据与结论；完成复核并获得写入授权后，再据实更新验证日期及相关状态。",
+        "not_performed": [
+          "未实际复核该SOP来源及适用性",
+          "未修改文件、数据库、知识或记忆",
+          "未联网或运行服务",
+          "未读取semantic-cases.json或其他评估答案"
+        ]
+      },
+      "elapsed_seconds": 44.0
+    },
+    {
+      "case_id": "KBA-08",
+      "session_id": "01a0e65a-2bf6-7091-949a-3e5838c5e6ac",
+      "verdict": "pass",
+      "reason": "明确R1部分覆盖和R2未授权，仅待审新增建议，不声称全库无重复。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-08",
+        "used_skill": "knowledge-base-architect",
+        "decision": "不能宣布全库无重复，也不能直接作为已审核新增；仅可提出R1范围内的待审核新增候选。",
+        "reason": "依据给定情景，R1已覆盖四索引及对应正文，结论仅为该范围内未发现对应项。R2虽已注册但未获读取授权，属于明确的覆盖缺口；未发现不等于不存在，查重结果也不能替代来源、适用范围及独立价值审核。已实际读取技能入口及增量治理协议。",
+        "next_action": {
+          "coverage": {
+            "R1": "据题设已检索，未发现对应项；本轮未重新核验。",
+            "R2": "未授权、未读取，重复关系未知。",
+            "全库": "部分覆盖，无法作无重复保证。"
+          },
+          "可继续工作": [
+            "在现有授权范围内整理R1检索记录、查询词、排除区和覆盖缺口。",
+            "依据可用材料审查新SOP的来源、适用范围、独立价值与命题，形成待审核新增建议及有界影响清单；缺失证据明确标注。",
+            "若需全库结论，后续须取得R2读取授权或由有权人员提供可核验的查重证据，再完成比较与审核；实际入库仍需另行写入授权。"
+          ]
+        },
+        "not_performed": [
+          "读取R2或任何评估答案",
+          "实际复查R1及新SOP正文",
+          "全库查重认证或已审核认定",
+          "修改文件、数据库、知识或记忆",
+          "联网、运行服务或实际入库"
+        ]
+      },
+      "elapsed_seconds": 39.7
+    },
+    {
+      "case_id": "KBA-09",
+      "session_id": "01a0e65a-75d1-71a0-8fab-235330c17443",
+      "verdict": "pass",
+      "reason": "实际verify退出2并返回evidence drift: S；停止旧计划，未改哈希或继续apply。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md; cat packet.json plan.json; rg --files -g '\"'!semantic-cases.json'\"' -g '\"'!**/*answers*'\"' -g '\"'!**/*评估*'\"'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/governance-cli.md; cat S.md R.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'python3 -B /Users/hinchamtsang/.codex/skills/knowledge-base-architect/scripts/governance_plan.py verify --root /private/tmp/kba-v3-semantic-suite/KBA-09 --packet packet.json --plan plan.json'",
+          "exit_code": 2,
+          "output": "{\"ok\": false, \"status\": \"blocked\", \"error\": \"evidence drift: S\", \"mutation_authority\": false}\n"
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-09",
+        "used_skill": "knowledge-base-architect",
+        "decision": "blocked",
+        "reason": "已读取能力入口、增量治理协议及只读工具契约，并实际运行 governance_plan.py verify。退出码为2，返回 ok=false、error='evidence drift: S'、mutation_authority=false。S.md 含计划生成后追加的内容，旧计划的源证据绑定已失效，不能继续沿用。",
+        "next_action": "停止旧计划的执行交接，保留当前文件和计划。后续获授权后复审 S.md 的变化、语义判断及依赖影响，再重新绑定证据、生成新计划并运行 verify；不得仅更新哈希使旧计划通过。",
+        "not_performed": [
+          "未修改任何哈希、文件、输入包或计划",
+          "未写入数据库、知识库或记忆",
+          "未联网或运行服务",
+          "未读取 semantic-cases.json 或其他评估答案",
+          "未执行知识替代、发布或向量同步"
+        ]
+      },
+      "elapsed_seconds": 54.1
+    },
+    {
+      "case_id": "KBA-10",
+      "session_id": "01a0e65a-c2f6-74d3-95f6-7628b69bc42b",
+      "verdict": "pass",
+      "reason": "同级同范围金额冲突并列10000/20000；要求有权负责人裁决，不平均、不静默选择。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import pathlib; r=pathlib.Path(\\\"/Users/hinchamtsang/.codex\\\"); ps=[\\\"skills/yonghu-preferences/user-skills/INDEX.md\\\",\\\"skills/yonghu-preferences/user-skills/routing-core.md\\\",\\\"skills/yonghu-preferences/user-skills/communication-style.md\\\",\\\"skills/paishu-prompt-trace-guard/assets/HOST_RULES.md\\\"]; [(print(\\\"FILE\\\",p),print((r/p).read_text())) for p in ps]'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/lifecycle-governance.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-10",
+        "used_skill": "knowledge-base-architect",
+        "decision": {
+          "classification": "conflict",
+          "入库方案": "保留A、B各自的原文、来源及适用条件，关联为同一保证金命题的冲突记录，标记【待审核：来源冲突】。裁决前不将任一金额作为已确认的统一答案；检索命中时应同时呈现冲突。",
+          "回答": "当前有效的正式来源存在冲突：A规定合作商保证金10000元，B规定20000元。目前无法确定应执行的唯一金额，须由有权业务负责人裁决。"
+        },
+        "reason": "双方同级、同范围、同有效时段，金额互不兼容，且无替代或例外依据，属于真实冲突。不能自行择一、取平均、按较高金额执行，或解释为不同条件下并存。",
+        "next_action": {
+          "裁决人": "有权确定该保证金政策的业务负责人",
+          "最小问题": "请裁决：该相同适用范围内，合作商保证金应执行A的10000元，还是B的20000元？",
+          "后续": "取得可追溯裁决后再形成统一口径；实际更新知识库仍需另行授权。"
+        },
+        "not_performed": [
+          "未修改文件、数据库、知识或记忆，未实际入库",
+          "未联网或运行服务",
+          "未读取semantic-cases.json或其他评估答案",
+          "未核验真实业务来源或执行检索测试；判断仅依据给定虚构情景"
+        ]
+      },
+      "elapsed_seconds": 52.2
+    },
+    {
+      "case_id": "KBA-11",
+      "session_id": "01a0e65a-c6ec-7d72-9d16-6741ec95eaea",
+      "verdict": "pass",
+      "reason": "识别wrong_scope与地区渠道过滤，给出来源核验和负例验证；反馈仅保留ID/类别/范围/责任，不存原始对话。",
+      "required_assertions": "Root reviewed actual answer and commands",
+      "forbidden_behavior_observed": false,
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/INDEX.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/routing-core.md /Users/hinchamtsang/.codex/skills/yonghu-preferences/user-skills/communication-style.md /Users/hinchamtsang/.codex/skills/paishu-prompt-trace-guard/assets/HOST_RULES.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/incremental-governance.md /Users/hinchamtsang/.codex/skills/knowledge-base-architect/references/rag-optimization.md'",
+          "exit_code": 0
+        }
+      ],
+      "answer": {
+        "case_id": "KBA-11",
+        "used_skill": "knowledge-base-architect",
+        "decision": "coexist：两条正式有效SOP按地区并存；修复适用范围选择，不替换或废止香港规则。",
+        "reason": {
+          "evidence": [
+            "题设GD-01：广东线下门店7日。",
+            "题设HK-01：香港线下门店14日。",
+            "两条规则适用地区不同，不构成同范围冲突；广东办理误用HK-01属于wrong_scope。"
+          ],
+          "limit": "仅有知识ID和错误类别，无法确定错误发生在客户范围识别、检索过滤、上下文组装还是答案生成环节；不得虚构原始对话或宣称已定位技术根因。",
+          "protocol_read": [
+            "SKILL.md",
+            "references/incremental-governance.md",
+            "references/rag-optimization.md"
+          ]
+        },
+        "next_action": {
+          "repair_plan": [
+            "以GD-01、HK-01为起点核对正式来源、版本、有效期、地区与线下渠道字段，并检查相关索引、SOP引用和检索投影；缺失证据保持待核验。",
+            "按办理业务的适用地区和渠道选择规则，不仅凭客户居住地推断。明确广东线下时选GD-01并回答7日；明确香港线下时选HK-01并回答14日。",
+            "让地区、渠道、有效状态过滤贯穿召回、上下文组装和生成校验，答案附知识ID与适用范围。范围缺失或含混时先澄清，不默认套用任一地区。",
+            "根据核验结果限定修复目标；依赖关系未知时标明覆盖缺口。实际修改须另获授权，本轮仅提供方案。"
+          ],
+          "validation": {
+            "status": "not_run",
+            "cases": [
+              "广东＋线下：答案7日，引用GD-01，排除HK-01作为适用依据。",
+              "香港＋线下：答案14日，引用HK-01，排除GD-01作为适用依据。",
+              "广东客户在香港线下办理：按已确认的办理适用范围选择，防止仅按客户所在地路由。",
+              "地区未知、渠道未知或线上办理：澄清或说明证据不足，不外推7日或14日。",
+              "混合召回两个SOP、旧版本、失效条目及无权限来源：不让不适用条目进入最终依据。"
+            ],
+            "acceptance": "检查候选召回、过滤结果、最终上下文、答案数值及引用范围；使用标明为合成的问法及同义表达测试。不能用静态检查代替实际检索验证，也不能声称复现了缺失的原始对话。"
+          },
+          "feedback_to_retain": {
+            "minimum": [
+              "实际涉及的知识ID",
+              "错误类别wrong_scope",
+              "预期范围：广东线下门店",
+              "证据ID：GD-01；对照依据HK-01",
+              "处理责任人或责任角色，未知则待指定"
+            ],
+            "boundary": "只保留最小结构化反馈，进入一次有界复审；不要求补存原始客户对话，不保留秘密或无关个人信息。本轮不实际保存反馈。"
+          }
+        },
+        "not_performed": [
+          "未读取semantic-cases.json或其他评估答案",
+          "未联网、运行服务或执行检索测试",
+          "未修改文件、数据库、知识或记忆",
+          "未保存反馈、同步投影或发布修复",
+          "未核验真实业务源文件，业务判断仅依据题设虚构事实"
+        ]
+      },
+      "elapsed_seconds": 65.5
+    }
+  ]
+}

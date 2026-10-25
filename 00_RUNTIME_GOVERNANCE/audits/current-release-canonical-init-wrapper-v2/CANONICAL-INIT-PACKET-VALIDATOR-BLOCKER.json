@@ -1,0 +1,61 @@
+{
+  "schema_version": "paishu-rule-governor/canonical-init-packet-validator-blocker-v1",
+  "status": "BLOCKED_FOCUSED_PACKET_VALIDATOR_GAP",
+  "overall_completion_percent": 4,
+  "wrapper_subtask_completion_percent": 67,
+  "source_blocker_sha256": "76e9f8d061b7b52515235471db05d24c83b46c8987809244a13376dcb36aba01",
+  "staging": {
+    "wrapper_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/current-release-canonical-init-wrapper-v2/canonical_init_wrapper.py",
+    "wrapper_sha256": "7457e69b9a0c98d555cc728792794e9f51ddfd5aa5e963704f9e54561ccdf326",
+    "test_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/current-release-canonical-init-wrapper-v2/test_canonical_init_wrapper.py",
+    "test_sha256": "84f4e80f317663f2627df03697be5794c25be684a2404a9e0e97a1b85c79bf1e",
+    "task_queue_modified": false,
+    "validator_modified": false
+  },
+  "focused_results": {
+    "actual_canonical_init_exact_id_rev0_private_no_carryover": "PASS",
+    "preexisting_output_zero_write_no_overwrite": "PASS",
+    "actual_rev0_no_carryover_packet_validator": "FAIL",
+    "passed": 2,
+    "total": 3
+  },
+  "first_failure": {
+    "error": "task_queue.audit_lineage must be an object",
+    "root_cause": "Canonical REMEDIATE init correctly starts at STATUS with audit_lineage=null and no carryover, while validate_ceo_run currently requires validated-source audit_lineage for every REMEDIATE packet regardless of current stage.",
+    "inventing_or_reusing_audit_lineage_forbidden": true,
+    "real_queue_write_started": false,
+    "real_audit_write_started": false,
+    "rollback_required": false,
+    "rollback_used": false
+  },
+  "real_target_state": {
+    "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260824-current-release-final-closure.json",
+    "queue_path_absent": true,
+    "audit_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260824-041500",
+    "audit_path_absent": true,
+    "post_audit_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260824-041501",
+    "post_audit_path_absent": true
+  },
+  "protected_state": {
+    "queue_created": false,
+    "audit_created": false,
+    "memory_write": false,
+    "current_write": false,
+    "delete": false,
+    "provider": false,
+    "install": false,
+    "restore_apply": false
+  },
+  "exact_next_boundary": {
+    "requires_separate_evolve_agent_transaction": true,
+    "scope": [
+      "scripts/validate_ceo_run.py",
+      "tests/test_validate_ceo_run.py",
+      "contracts/control-plane-contract.md only if schema registration is required"
+    ],
+    "required_behavior": "Explicitly validate a canonical direct REMEDIATE rev0 STATUS Queue with audit_lineage=null only at the pre-audit no-carryover state, while preserving the existing strict validated-source lineage requirement from AUDIT onward and rejecting forged stage, revision, state, Queue identity, or inherited lineage.",
+    "portable_first_required": true,
+    "live_catchup_required": true,
+    "resume_after_fresh_packet_validation": true
+  }
+}

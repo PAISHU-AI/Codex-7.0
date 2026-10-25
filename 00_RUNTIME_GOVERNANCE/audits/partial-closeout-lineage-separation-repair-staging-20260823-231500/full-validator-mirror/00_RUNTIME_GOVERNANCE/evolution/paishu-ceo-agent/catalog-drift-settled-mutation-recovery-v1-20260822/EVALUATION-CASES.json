@@ -1,0 +1,41 @@
+{
+  "schema_version": "paishu-ceo-agent/catalog-drift-settled-mutation-evaluation-cases-v1",
+  "evaluation_id": "catalog-drift-settled-mutation-recovery-v1-20260822",
+  "frozen_before_candidate": true,
+  "positive_cases": [
+    "settled_manifest_refresh_succeeded",
+    "settled_g15_current_a4_slice_succeeded",
+    "project_promoter_prepare_succeeded_without_approval",
+    "project_promoter_inspect_succeeded_without_mutation"
+  ],
+  "negative_cases": [
+    "wrong_target",
+    "extra_target",
+    "other_finding",
+    "other_phase",
+    "failed_outcome",
+    "manual_outcome",
+    "running_status",
+    "active_lease",
+    "missing_verification",
+    "unknown_mutation_task"
+  ],
+  "held_out_cases": [
+    "target_drift_after_freeze",
+    "duplicate_target",
+    "manifest_wrong_handler",
+    "slice_non_a4_definition",
+    "verification_wrong_digest_shape",
+    "project_promoter_rejects_malformed_structured_history",
+    "project_promoter_inspect_rejects_nonportable_scope"
+  ],
+  "acceptance": {
+    "baseline_positive_accept_count": 0,
+    "candidate_positive_accept_count": 4,
+    "negative_reject_count": 10,
+    "held_out_reject_count": 7,
+    "unknown_runtime_mutation_reject": true,
+    "protected_non_mutating_receipts_unchanged": true,
+    "runtime_side_effects": 0
+  }
+}

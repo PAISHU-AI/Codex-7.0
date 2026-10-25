@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "validator": "paishu-knowledge-os-2-source-v1",
+  "state": "A1_source_ready",
+  "runtime_active": null,
+  "runtime_validation": "not_checked_by_source_validator",
+  "checked_files": [
+    "docs/knowledge/paishu-knowledge-os-2.0.md",
+    "portable-runtime/.codex/skills/knowledge-base-architect/SKILL.md",
+    "portable-runtime/.codex/skills/knowledge-base-architect/references/knowledge-os-2-contract.md",
+    "portable-runtime/.codex/skills/structured-text-pipeline/SKILL.md",
+    "portable-runtime/.codex/skills/paishu-vector-knowledge-service/SKILL.md",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/knowledge_os.py",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/main.py",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/db.py",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/cli.py",
+    "services/paishu-vector-knowledge-service/app/paishu_kb/ingestion.py",
+    "services/paishu-vector-knowledge-service/migrations/003_knowledge_os_2.sql",
+    "services/paishu-vector-knowledge-service/tests/test_knowledge_os.py",
+    "services/paishu-vector-knowledge-service/tests/test_knowledge_os_db_contract.py",
+    "services/paishu-vector-knowledge-service/tests/test_knowledge_os_api.py",
+    "services/paishu-vector-knowledge-service/evals/knowledge-os-2-production-benchmark-v1.jsonl",
+    "docs/knowledge/knowledge-os-2-production-benchmark.md",
+    "docs/knowledge/knowledge-os-2-legacy-coverage.md",
+    "docs/knowledge/knowledge-os-2-legacy-review-queue.json"
+  ],
+  "route_receipts": [
+    {
+      "requested_mode": "auto",
+      "resolved_mode": "exact",
+      "channels": [
+        "exact",
+        "lexical"
+      ],
+      "reasons": [
+        "identifier_or_exact_phrase"
+      ],
+      "requires_embedding": false
+    },
+    {
+      "requested_mode": "auto",
+      "resolved_mode": "relationship",
+      "channels": [
+        "relationship",
+        "exact",
+        "lexical",
+        "semantic"
+      ],
+      "reasons": [
+        "relationship_intent",
+        "hybrid_fallback"
+      ],
+      "requires_embedding": true
+    },
+    {
+      "requested_mode": "auto",
+      "resolved_mode": "hybrid",
+      "channels": [
+        "exact",
+        "lexical",
+        "semantic",
+        "relationship"
+      ],
+      "reasons": [
+        "natural_language_query"
+      ],
+      "requires_embedding": true
+    }
+  ],
+  "a2_out_of_scope": [
+    "portable_to_live_skill_mirror",
+    "service_deploy",
+    "database_migration_003",
+    "provider_reindex",
+    "current_rebuild_and_release"
+  ],
+  "errors": []
+}

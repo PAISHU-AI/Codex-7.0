@@ -1,0 +1,53 @@
+{
+  "schema_version": "paishu-content-os/host-integration-verification-v1",
+  "verified_at": "2026-07-20T15:13:23Z",
+  "candidate_tree_sha256": "sha256:e1b68dc13c1173319f836d582ecc141362f8fca1091746e181ae091adfff0aaa",
+  "candidate_file_count": 10,
+  "agent_closeout_preserved_unchanged": true,
+  "host_checks": [
+    {
+      "check": "json-schema-draft-2020-12",
+      "status": "pass",
+      "runtime": "/opt/anaconda3/bin/python3",
+      "validator": "jsonschema 4.23.0",
+      "evidence": "Draft202012Validator.check_schema and example validation both exited zero."
+    },
+    {
+      "check": "transient-bytecode-cleanup",
+      "status": "pass",
+      "evidence": "The validation-generated scripts/__pycache__ directory was removed; no __pycache__ directory remains in the transaction."
+    },
+    {
+      "check": "candidate-tree-stability",
+      "status": "pass",
+      "evidence": "The governed 10-file candidate tree remains sha256:e1b68dc13c1173319f836d582ecc141362f8fca1091746e181ae091adfff0aaa."
+    },
+    {
+      "check": "portable-target",
+      "status": "absent",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/paishu-content-production-engine"
+    },
+    {
+      "check": "live-target",
+      "status": "absent",
+      "path": "/Users/hinchamtsang/.codex/skills/paishu-content-production-engine"
+    }
+  ],
+  "superseded_agent_observation": {
+    "finding": "B08_DRAFT_2020_12_EXTERNAL_VALIDATOR_UNAVAILABLE",
+    "resolution": "resolved-by-host-runtime",
+    "promotion_effect": "none; independent promotion blockers remain"
+  },
+  "remaining_blockers": [
+    "B01_REPETITION_THRESHOLD_NOT_MET",
+    "B02_FINITE_PRE_EDIT_BASELINE_UNAVAILABLE_FOR_CURRENT_CANDIDATE",
+    "B03_ORIGINAL_FROZEN_EVALUATION_INVALID_JSON",
+    "B04_STRICT_GAIN_NOT_MET_AND_NO_50_POINT_HEADROOM",
+    "B05_CANONICAL_PORTABLE_AUDIT_FAILS_ON_20_PREEXISTING_MEMORY_DIFFS",
+    "B06_A3_PLAN_OMITS_COMPATIBILITY_INDEX_EXECUTION_TIER_AND_EXPLICIT_POLICY_TARGETS",
+    "B07_CODE_BEARING_CANDIDATE_NOT_ELIGIBLE_FOR_CODE_FREE_SAFE_AUTO_PROMOTION"
+  ],
+  "portable_modified": false,
+  "live_modified": false,
+  "current_modified": false
+}

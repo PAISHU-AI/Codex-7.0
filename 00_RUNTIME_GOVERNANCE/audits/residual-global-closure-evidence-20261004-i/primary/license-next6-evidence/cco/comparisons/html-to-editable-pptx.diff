@@ -1,0 +1,127 @@
+--- official/README.md
++++ local/README.md
+@@ -1,31 +1,38 @@
+-# Claude-design-html-to-pptx
++# html-to-editable-pptx
+ 
+-A [Claude Code](https://claude.com/claude-code) skill for converting an existing HTML slide deck into an **editable** `.pptx` — native text boxes, shapes, and images, not rasterized screenshots.
++Local PAISHU-NB adaptation of the upstream `Claude-design-html-to-pptx` skill for converting an existing HTML slide deck into an **editable** `.pptx` — native text boxes, shapes, and images, not rasterized screenshots.
+ 
+ ## What this is for
+ 
+ You already have a finished HTML deck (typically `<section class="slide">` per slide at a fixed canvas size like 1920×1080) and you want a PowerPoint file you can hand-edit afterward — change copy, swap photos, tweak colors. This skill encodes the rules and tooling for that conversion.
+ 
++In PAISHU-NB, this is the fourth stage of the deck delivery chain:
++
++```text
++ppt-master -> gpt-image-ppt-expert -> paishu-ppt-skill -> html-to-editable-pptx
++```
++
+ It is **not** for:
+-- Generating decks from scratch — use the `pptx` skill instead
++- Generating decks from scratch — start with `ppt-master` and the PAISHU deck chain
+ - Pixel-perfect output — that requires headless-browser screenshots, which are uneditable
+-- Editing an existing `.pptx` — use the `pptx` skill's unpack/repack workflow
++- Editing an existing `.pptx` — use dedicated PPTX editing tooling instead
+ 
+ ## Install
+ 
+-Clone into your Claude Code skills directory:
++This repository keeps the upstream skill under the local Codex skill name `html-to-editable-pptx`. Do not rename the upstream GitHub repository; only the local install name is adapted.
++
++This skill is governed by the current PAISHU portable-runtime lifecycle. Do **not**
++run package installer scripts and do **not** use `--force` for local fusion. Install
++or update it by reviewing the folder, landing it in the canonical portable runtime
++first, then mirroring the reviewed folder to the live runtime.
++
++For a manual Codex install, copy this folder to:
+ 
+ ```bash
+-git clone https://github.com/PAISHU_AGI/Claude-design-html-to-pptx.git ~/.claude/skills/Claude-design-html-to-pptx
++~/.codex/skills/html-to-editable-pptx
+ ```
+ 
+-Or, if you keep skills in a project:
+-
+-```bash
+-git clone https://github.com/PAISHU_AGI/Claude-design-html-to-pptx.git .claude/skills/Claude-design-html-to-pptx
+-```
+-
+-Runtime dependencies (installed once, system-wide):
++Runtime dependencies are installed separately and require user approval before execution:
+ 
+ ```bash
+ npm install -g pptxgenjs sharp
+@@ -34,14 +41,14 @@
+ 
+ For PPTX → PDF export you also need either PowerPoint (Windows, via the included PowerShell script) or LibreOffice (`soffice`) on macOS/Linux.
+ 
+-## How to use
++## How to use in Codex
+ 
+-In a Claude Code session, give Claude an HTML deck and ask for an editable PowerPoint version. The skill activates on phrasings like:
++Give Codex an HTML deck and ask for an editable PowerPoint version. The skill activates on phrasings like:
+ 
+ > "Convert this HTML deck to an editable .pptx"
+ > "Turn slides.html into PowerPoint, keep the styling"
+ 
+-Claude will read [`SKILL.md`](SKILL.md), follow the 6-step workflow (analyze → bake gradient PNGs → write `build.js` → export → visual QA → fix), and produce `output.pptx`.
++Codex will read [`SKILL.md`](SKILL.md), follow the workflow (analyze → bake gradient PNGs → write `build.js` → export → visual QA → fix), and produce an editable `.pptx`.
+ 
+ ## What's inside
+ 
+--- official/SKILL.md
++++ local/SKILL.md
+@@ -1,13 +1,30 @@
+ ---
+-name: Claude-design-html-to-pptx
+-description: Convert an existing HTML slide deck into an editable .pptx that fully preserves layout, typography, colors, assets, and visual style. Use when the user gives you an HTML file containing <section> slides (or CSS-styled slide markup) and asks for a PowerPoint version that can still be edited — not a deck of screenshots. The output uses native text boxes, shapes, and images laid over pre-baked gradient backgrounds. Handles the CSS↔PPTX unit conversions (px→inches, CSS letter-spacing→charSpacing), gradient-fill limitations (bakes to PNGs), photo-to-panel transitions, Chinese typography, and the Windows/macOS PPTX→PDF→image verification loop.
++name: html-to-editable-pptx
++description: Convert an existing HTML slide deck into an editable .pptx with native text boxes, shapes, and images rather than slide screenshots. Use as the fourth step in the PAISHU deck delivery chain after ppt-master, gpt-image-ppt-expert, and paishu-ppt-skill when the final handoff needs an editable PowerPoint version of an HTML/web deck. Handles CSS-to-PPTX unit conversion, letter-spacing to charSpacing, baked gradient backgrounds, photo fades, Chinese typography, and PPTX-to-PDF-to-image verification.
+ ---
+ 
+ # HTML → PPTX (editable)
+ 
++> Local PAISHU-NB adaptation of the upstream `Claude-design-html-to-pptx` skill. Keep upstream repository naming unchanged; this local install uses `html-to-editable-pptx` for Codex routing.
++
+ Convert an HTML slide deck to an **editable** `.pptx` while preserving as much of the original design as possible. Output must be editable native PowerPoint content — text boxes, shapes, images — not rasterized slide images.
+ 
+ This skill is for the case where the user already has a finished HTML deck (typically one `<section class="slide">` per slide at a fixed canvas size like 1920×1080) and wants a PowerPoint they can hand-edit.
++
++## PAISHU deck chain
++
++For user-facing deck file output, this skill does not replace the existing PPT delivery chain. It is the fourth exporter stage:
++
++```text
++ppt-master -> gpt-image-ppt-expert -> paishu-ppt-skill -> html-to-editable-pptx
++```
++
++- `ppt-master` owns narrative, page architecture, slide role, and core judgment.
++- `gpt-image-ppt-expert` owns visual DNA, generated-asset planning, safe zones, manifests, and visual QA.
++- `paishu-ppt-skill` owns HTML/web deck rendering, editable text layer, browser preview, and HTML handoff.
++- `html-to-editable-pptx` owns converting the finished HTML deck into an editable `.pptx` and verifying the exported result.
++
++Use this skill only after an HTML deck exists or when the current task explicitly starts from an existing HTML slide deck.
+ 
+ ---
+ 
+@@ -16,15 +33,17 @@
+ | Situation | Use |
+ |---|---|
+ | User has HTML and wants editable .pptx | **This skill** |
+-| User wants a .pptx from scratch / plain content | `pptx` skill (pptxgenjs / python-pptx) |
++| User wants a deck from scratch / plain content | Start with `ppt-master`; use the full PAISHU deck chain for file output |
+ | User explicitly wants pixel-perfect screenshots | Headless-browser → image-per-slide; then embed as slide backgrounds |
+-| User wants to edit an existing .pptx | `pptx` skill editing workflow (unpack / pack XML) |
++| User wants to edit an existing .pptx | Use dedicated PPTX editing tooling; do not route here unless HTML is the source |
+ 
+ If the user says "完全还原" / "pixel-perfect" / "must look identical", clarify first: editable native shapes *approximate* — screenshots are exact but uneditable. They usually want editable.
+ 
+ ---
+ 
+ ## Tooling
++
++Do not install these dependencies silently. Global npm, pip, PowerPoint COM, or LibreOffice setup must pass the host approval gate first.
+ 
+ Node / npm (global):
+ 

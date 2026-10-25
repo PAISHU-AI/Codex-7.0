@@ -1,0 +1,11 @@
+--- official/scripts/deploy.sh
++++ local/scripts/deploy.sh
+@@ -264,7 +264,7 @@
+ 
+ while [ $ATTEMPT -lt $MAX_ATTEMPTS ]; do
+     HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$PREVIEW_URL")
+-    
++
+     if [ "$HTTP_STATUS" -eq 200 ]; then
+         echo "" >&2
+         echo "Deployment ready!" >&2

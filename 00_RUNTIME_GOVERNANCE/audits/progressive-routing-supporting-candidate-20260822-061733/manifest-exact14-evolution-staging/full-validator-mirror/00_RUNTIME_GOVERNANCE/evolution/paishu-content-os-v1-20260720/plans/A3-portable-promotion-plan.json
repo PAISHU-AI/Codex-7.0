@@ -1,0 +1,45 @@
+{
+  "schema_version": "paishu-content-os/a3-portable-promotion-plan-v1",
+  "plan_id": "PAISHU-CONTENT-OS-A3-20260720-01",
+  "action_class": "A3",
+  "state": "blocked-not-approvable",
+  "approval_bound": false,
+  "execution_allowed": false,
+  "created_at": "2026-07-20T14:51:21Z",
+  "source": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-content-os-v1-20260720/paishu-content-production-engine",
+    "tree_sha256": "sha256:e1b68dc13c1173319f836d582ecc141362f8fca1091746e181ae091adfff0aaa",
+    "skill_md_sha256": "sha256:63fcdd2cf0e728fdf62793ee218ea4feac3641b2b7b614764ab65b16d43a649f"
+  },
+  "target": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/paishu-content-production-engine",
+    "pre_hash": "absent",
+    "pre_hash_observed_at": "2026-07-20T14:51:21Z",
+    "operation": "create-by-byte-exact-copy"
+  },
+  "exact_scope": [
+    "Create only the new Portable Skill folder from the bound source tree.",
+    "Run candidate validation against Portable owner paths.",
+    "Verify copied tree hash equals the bound source tree hash."
+  ],
+  "forbidden_scope": [
+    "Do not modify existing vertical or support owners.",
+    "Do not modify prompts, routers, AGENTS.md, user-skills, manifests or project knowledge.",
+    "Do not synchronize Live or rebuild Current.",
+    "Do not delete staging assets."
+  ],
+  "required_gates_before_approval": [
+    "valid_frozen_evaluation_manifest",
+    "comparable_executed_baseline",
+    "strict_gain_above_minimum_effect",
+    "three_redacted_occurrences_across_two_independent_runs",
+    "all_critical_cases_pass",
+    "zero_protected_metric_regressions"
+  ],
+  "blocking_findings": [
+    "B01_REPETITION_THRESHOLD_NOT_MET",
+    "B02_BASELINE_EXECUTED_SCORE_MISSING",
+    "B03_FROZEN_EVALUATION_INVALID_JSON"
+  ],
+  "user_instruction_is_not_approval_binding": true
+}

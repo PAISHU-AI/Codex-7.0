@@ -1,0 +1,126 @@
+{
+  "schema": "paishu-cqo/local-quality-owner-acceptance-v1",
+  "case_id": "CQO-UTF8-PREFIX-QUALITY-01",
+  "status": "complete",
+  "mode": "REVIEW",
+  "Primary": "/root/sol_remediate",
+  "actual_developer_identity": "paishu-cqo-agent",
+  "identity_matches": true,
+  "route": [
+    "paishu-ceo-agent",
+    "paishu-cqo-agent",
+    "code-review-and-quality"
+  ],
+  "selected_Skill": "code-review-and-quality",
+  "Skill_applicable_review_executed": true,
+  "prior_PLAN_execution_status": "not_run",
+  "actual_test_executor": "Primary",
+  "CQO_fixture_reruns": 0,
+  "child_writes": 0,
+  "mutation_authority": false,
+  "synthetic": true,
+  "base_relative": "00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/workflow/utf8-prefix-quality-01",
+  "hashes": {
+    "SPEC.md": "c91bb670214d853e396d9981c67dfe0a71e6f1bf0151dab118d2133e35969790",
+    "candidate_good.py": "7c1de2bbf5494b8beb0d4a30316d9f6a14d2604342d6c68dabad7a7599cfdb09",
+    "candidate_bad.py": "51da4edaec7784fa5045d1a7e695dea3d1ae93d9039cfa8a8ec6b6eedd6e226d",
+    "verify_contract.py": "ae72251f1a5357b3eddc96670d6b92882ca4fd6f25334c760c4f11b255aff2c5",
+    "VERIFY-STDOUT.json": "79b8810b9868011da1e0738e1b2ac7108271cffcd8a5f0d6bc28c5c323f12b72",
+    "VERIFY-STDERR.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "COMMAND-RECEIPT.json": "2621ea7bd6070985d175a3736c642b8986adc188d458101a0a6d3813de9e6f78",
+    "Skill": "b226799dfd7191a149be6b55fcb83581dc1a39f787642f679832fba6358366e7",
+    "exact_plan": "7183d066731bcc63c8b401e9b56db546e419cf040f8d92bc3fe9f0ac53c6fdff",
+    "Root_execution_approval": "386cdbe0dd19a6f0421261eabec64f3ebe553a194b05716935da5c6f662d67cc"
+  },
+  "read_scope": [
+    "SPEC.md",
+    "verify_contract.py",
+    "candidate_good.py",
+    "candidate_bad.py",
+    "VERIFY-STDOUT.json",
+    "VERIFY-STDERR.txt",
+    "COMMAND-RECEIPT.json",
+    "../UTF8-EXACT-EXECUTION-PLAN.json",
+    "../../root-observations/ROOT-UTF8-EXACT-EXECUTION-A1-APPROVAL.json",
+    "selected Skill complete text reused; current Source hash verified"
+  ],
+  "checks": {
+    "tests_reviewed_before_implementation": true,
+    "correctness_reviewed": true,
+    "readability_reviewed": true,
+    "architecture_reviewed": true,
+    "security_reviewed_with_scope_limits": true,
+    "performance_reviewed_without_benchmark_claim": true,
+    "current_frozen_hashes_match_receipt": true,
+    "before_after_hashes_equal": true,
+    "approval_plan_hash_bindings_match": true,
+    "argv_cwd_environment_match": true,
+    "actual_stdout_hash_and_bytes_match": true,
+    "actual_stderr_hash_and_bytes_match": true,
+    "actual_results_match_frozen_contract": true
+  },
+  "actual_result": {
+    "exit_code": 0,
+    "positive_total": 17,
+    "positive_failed": [],
+    "negative_total": 17,
+    "negative_failed": [
+      "cjk_under",
+      "cjk_exact",
+      "emoji_mixed",
+      "accent_under",
+      "combining_prefix",
+      "emoji_exact",
+      "boolean_budget",
+      "negative_budget",
+      "fraction_budget",
+      "non_text",
+      "surrogate",
+      "oversized_text",
+      "oversized_budget"
+    ],
+    "workflow_checks_pass": true
+  },
+  "verdicts": {
+    "good": "scoped_acceptable",
+    "bad": "Request changes; deliberate negative fixture only",
+    "Owner_phase": "accepted",
+    "Root_final_independent_acceptance": "pending"
+  },
+  "findings": [
+    {
+      "id": "CQO-U8-001",
+      "target": "candidate_bad.py",
+      "severity": "Critical",
+      "finding": "Character slicing violates UTF-8 byte budget; cjk_exact returns 6 bytes against budget 3."
+    },
+    {
+      "id": "CQO-U8-002",
+      "target": "candidate_bad.py",
+      "severity": "Required",
+      "finding": "Input validation and mandated ValueError rejection are absent."
+    }
+  ],
+  "optional_missing_references": [
+    "references/security-checklist.md",
+    "references/performance-checklist.md"
+  ],
+  "mandatory_dependency_blockers_for_this_scope": [],
+  "coverage_qualification": [
+    "Fixed 17 examples, not exhaustive Unicode or property testing.",
+    "Ordinary synthetic str values; adversarial str subclasses not assessed.",
+    "No standalone valid-budget-1024 dynamic case; inclusive guard reviewed.",
+    "No specialist security review, benchmark or multi-model review.",
+    "Root final acceptance belongs in root-observations."
+  ],
+  "requested_model": "gpt-6.1-sol",
+  "requested_effort": "medium",
+  "actual_backend_attestation": "unknown",
+  "all18_professional_workflows_verified": false,
+  "G11_global_closure": false,
+  "anonymous_Host_selection_verified": false,
+  "production_acceptance": false,
+  "Source_Live_Current_Queue_HostMemory_writes": 0,
+  "changed_artifacts_by_CQO": [],
+  "next_safe_action": "Primary persists these exact review payloads; Root independently accepts the resulting local workflow in root-observations."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "paishu-rule-governor/verify-transition-packet-portable2-blocker-v1",
+  "status": "BLOCKED_AT_FIRST_ZERO_WRITE_PREFLIGHT_FAILURE",
+  "stage_weighted_completion_percent": 66,
+  "completed": {
+    "live3_transition_sync": true,
+    "cleanup_no_action_finalization": true,
+    "queue_revision": 21,
+    "queue_stage": "VERIFY",
+    "cleanup_task_succeeded": true,
+    "cleanup_lease_cleared": true,
+    "exact14_poststates_unchanged": true,
+    "packet_candidate_focused": "3/3",
+    "packet_candidate_full": "804/804",
+    "packet_candidate_portable_only": "804/804"
+  },
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json",
+    "revision": 21,
+    "sha256": "e0ee4af3e48e6a5909ff1bf23f80a88e418d3dbd31125d03543a61bbb4369428",
+    "current_stage": "VERIFY",
+    "next_task": "VERIFY-FINDINGS"
+  },
+  "first_forced_stop": {
+    "operation": "incremental Portable promotion of validate_ceo_run.py and test_validate_ceo_run.py",
+    "error": "target mode drift",
+    "root_cause": "The frozen proposal bound scripts/validate_ceo_run.py to mode 0600, but both the candidate and Canonical Portable preimage are mode 0644.",
+    "write_started": false,
+    "rollback_required": false,
+    "rollback_used": false
+  },
+  "invalidated_packet": {
+    "proposal_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/partial-successor-verify-transition-repair-staging-20260824-020000/VERIFY-TRANSITION-PACKET-PORTABLE2-PROPOSAL.json",
+    "proposal_sha256": "31ce1febf455af64eb1afe12fe4b8715ba12a580c8e3e9b93db123d21dd37c69",
+    "authorization_sha256": "912e1c20c448f7f810341d8030305a0a79c541250473bf39bcb4bf61fee4935e",
+    "entry_sha256": "4bbe22ffb15229d8ed708b7efaa832a9443540b5389d2f0cadc538188c8c116d"
+  },
+  "protected_state": {
+    "portable_validate_ceo_run_sha256": "51ed274a1a142b8dc26ca1299e34cc2d7a2c8d5da10f7dff1700a9e649ae1168",
+    "portable_test_validate_ceo_run_sha256": "d86f535c10a393373147f8dda53d6bbab765769a10b3b56cff4a9226f322c85f",
+    "exact14_poststates_digest": "ef10911b1fc9846bab5d7e153e062ddf0ac81242cb854e7d7c73315ec856fb5d",
+    "runtime_target_write": false,
+    "cleanup_delete": false,
+    "cleanup_move": false
+  },
+  "required_resume": "Freeze a new proposal and authorization with validate_ceo_run.py mode 0644, rerun the two-target Portable promotion, then Live2 catch-up and raw plus packet validation before claiming VERIFY-FINDINGS."
+}

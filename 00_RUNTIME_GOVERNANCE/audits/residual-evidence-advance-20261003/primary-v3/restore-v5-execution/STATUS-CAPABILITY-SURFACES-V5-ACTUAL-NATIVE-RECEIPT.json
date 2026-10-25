@@ -1,0 +1,66 @@
+{
+  "revision": 4,
+  "pre_sha256": "dce39d7a9517c2a75007e7357b7c07e9edbf331907a3e78989ee9111a7201057",
+  "post_sha256": "c7d0e0e1487699c79e5acf5479895c2dfb343d0c64de2481b47cbfac8334ade5",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "capability-matrix-inspection",
+      "exit_code": 0,
+      "stdout_bytes": 669,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e8bcc384fa2c9b79666d0af5aa857e7e0da7546d372fac99e476131b72d28d9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G11",
+        "G12"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-CAPABILITY-SURFACES",
+      "inspection_protocol": {
+        "controlled_failure_exit_code": 1,
+        "empty_stdout_error_code": "CAPABILITY_MATRIX_EMPTY_OUTPUT",
+        "empty_stdout_exit_code": 3,
+        "entrypoint": "scripts/validate_capability_matrix.py",
+        "stdout_schema": "paishu-ceo-agent/capability-matrix-inspection-receipt-v1",
+        "success_exit_code": 0
+      },
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Resolve installed, enabled, visible, invocable, executable, and E2E capability states"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-CAPABILITY-SURFACES",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Capability inspection exited with code 0.",
+      "evidence_refs": [
+        "CAPABILITY_MATRIX_PROCESS_RECEIPT"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

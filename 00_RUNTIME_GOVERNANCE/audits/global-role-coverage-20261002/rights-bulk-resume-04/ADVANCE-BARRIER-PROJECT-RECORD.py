@@ -1,0 +1,7 @@
+"""Pure native aggregate/project evidence settlement; no governed asset writes."""
+import json,runpy
+from pathlib import Path
+R=Path(__file__).resolve().parent;n=runpy.run_path(str(R/'FRESH-NATIVE-DRIVER.py'));e=n['engine'];P=n['PROJECT'];Q=n['QUEUE']
+for tid,summary in [('REMEDIATE-APPLY-BARRIER','Exact two phase prerequisites delegated; no source14 generation or Current6 publication claimed; required fixed writers remain separately gated.'),('REMEDIATE-PROJECT-RECORD','Actual Root-approved factual attribution Source/Live2 and scoped internal source consumer4 changes documented by immutable audit receipts; no additional captured project-state file writes.')]:
+ q=n['queue']();assert q['tasks'][tid]['status']=='READY';v={'schema_version':e.RESULT_SCHEMA,'task_id':tid,'outcome':'SUCCEEDED','redacted_summary':summary,'evidence_refs':[str((R/'PREHASH20-ACTUAL.json').relative_to(P)),str((R/'CONSUMER-CANONICAL-POSTAPPLY-VALIDATION.json').relative_to(P)),str((R/'SOURCE2-ACTUAL-FOCUSED-ACCEPTANCE.json').relative_to(P))],'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False};e.validate_result(v,tid,q['tasks'][tid],q);q=e.claim_task(Q,tid,'sol-primary',180,q['revision']);f=R/(tid+'.json');f.write_text(json.dumps(v,indent=2)+'\n');f.chmod(0o600);q=e.complete_task(Q,tid,f,q['revision']);print(tid,q['revision'],flush=True)
+print(json.dumps({'revision':q['revision'],'ready':[k for k,v in q['tasks'].items() if v['status']=='READY'],'waiting':[k for k,v in q['tasks'].items() if v['status']=='WAITING_APPROVAL']}))

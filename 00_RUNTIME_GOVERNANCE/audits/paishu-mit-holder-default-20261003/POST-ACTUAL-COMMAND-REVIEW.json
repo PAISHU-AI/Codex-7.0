@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "label": "POST-CANONICAL-MEMORY",
+      "argv": [
+        "node",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-memory-system.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e6f1f1c4f783cf4adad63d50c6d72e5bb82d3697219c0e9e6abb7e760c98eb09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "POST-PROJECT-EVIDENCE",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/audit_project_memory_evidence.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d8b5f74d4322a966e92e23775f33e8fbf41f0d771fd5e5f84af3346c545cb391",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "POST-SOURCE-REVIEW",
+      "argv": [
+        "python3",
+        "scripts/generate_skill_source_review.py",
+        "--check"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "ca6d13600303a3651d8b07e69a519763de2800b7f135f39f86e8aa2343a8e3da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "POST-PACKAGE-FRESHNESS",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/audit_asset_pack_freshness.py",
+        "--package",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /\u8f93\u51fa/\u8d44\u4ea7\u5305\u5de5\u4f5c\u533a/Current/PAISHU-Codex-Current.zip",
+        "--internal-current-selection",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/paishu-mit-holder-default-20261003/final-source-selection/FINAL-SOURCE-SELECTION-POLICY.json",
+        "--internal-current-selection-sha256",
+        "00a4205c76689b1310d44af588b9cbba9445265c7d5d16eea258eb2798466d09"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e35e6dbe8b5fd075fb7626464c78d57a56c91d9b8ee051572105e7e3e4d51b6a"
+    },
+    {
+      "handler": "audit-knowledge-governance",
+      "exit_code": 0,
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a19af9fbc7db24a193cfe5dd046d22c689c1af23a91478ff3c272d23b8059daf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py",
+        "audit",
+        "--project-root",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+        "--service-mode",
+        "auto"
+      ],
+      "finding_signal": false
+    }
+  ],
+  "count": 5,
+  "scope": "5actualpostprocesses;3exit0/2nonzero; no repeatedstandalone953/roles/accounts"
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paishu://schemas/app-delivery-evidence-v1",
+  "title": "PAISHU App Delivery Evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "profile_id",
+    "profile_sha256",
+    "source_snapshot",
+    "dev_render",
+    "build_render",
+    "baseline_divergence",
+    "source_changed_after_build",
+    "evidence_status",
+    "mutation_authority"
+  ],
+  "properties": {
+    "schema_version": {"const": "paishu/app-delivery-evidence-v1"},
+    "evidence_id": {"type": "string", "minLength": 1},
+    "profile_id": {"type": "string", "minLength": 1},
+    "profile_sha256": {"$ref": "#/$defs/sha256"},
+    "source_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "sha256", "captured_at"],
+      "properties": {
+        "revision": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "captured_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "dev_render": {"$ref": "#/$defs/renderSurface"},
+    "build_render": {"$ref": "#/$defs/renderSurface"},
+    "baseline_divergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline_evidence_sha256", "diverges", "reasons"],
+      "properties": {
+        "baseline_evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "diverges": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    },
+    "source_changed_after_build": {"type": "boolean"},
+    "evidence_status": {"enum": ["passed", "failed", "invalidated", "manual_check"]},
+    "mutation_authority": {"const": false},
+    "validated_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "visible_content",
+        "blank_page",
+        "horizontal_overflow",
+        "console_errors",
+        "resource_errors",
+        "screenshot_path",
+        "screenshot_sha256"
+      ],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "visible_content": {"type": "boolean"},
+        "blank_page": {"type": "boolean"},
+        "horizontal_overflow": {"type": "boolean"},
+        "console_errors": {"type": "array", "items": {"type": "string"}},
+        "resource_errors": {"type": "array", "items": {"type": "string"}},
+        "screenshot_path": {"type": "string", "minLength": 1},
+        "screenshot_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "renderSurface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_sha256", "source_sha256", "desktop", "mobile"],
+      "properties": {
+        "artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "desktop": {"$ref": "#/$defs/viewport"},
+        "mobile": {"$ref": "#/$defs/viewport"}
+      }
+    }
+  }
+}

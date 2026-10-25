@@ -1,0 +1,244 @@
+{
+  "schema_version": "paishu-content-system-registry/v1",
+  "system": "PAISHU Content System",
+  "active_route": "PAISHU Source Route",
+  "engine_candidate": "paishu-content-system-engine",
+  "stage": "A3",
+  "selection_contract": {
+    "exactly_one_primary_content_owner": true,
+    "content_vertical_owns_final_delivery": true,
+    "engine_is_support_only": true,
+    "implicit_global_router": false,
+    "runtime_skill_dispatch": false,
+    "gpt_image_2_system_unchanged": true,
+    "direct_image_engine_invocation": false,
+    "owner_selected_support_capabilities": [
+      "short-video-title-lab"
+    ]
+  },
+  "optional_support_capabilities": [
+    {
+      "id": "short-video-title-lab",
+      "role": "platform-native-title-and-tag-support",
+      "explicit_only": true,
+      "selected_by": "host-or-selected-content-owner",
+      "final_owner": false,
+      "runtime_skill_dispatch": false,
+      "eligible_channels": [
+        "wechat-official-account",
+        "xiaohongshu",
+        "douyin-image-post",
+        "douyin-video"
+      ],
+      "preconditions": [
+        "facts-and-claims-frozen",
+        "target-channel-and-content-form-selected",
+        "title-and-tag-package-requested"
+      ],
+      "constraints": [
+        "platform-native-output",
+        "verified-current-heat-only",
+        "single-variable-test-only",
+        "selected-content-owner-runs-final-consistency-qa"
+      ]
+    }
+  ],
+  "ecosystem_groups": [
+    {
+      "group_id": "content-os-core",
+      "kind": "support-engine",
+      "owners": ["paishu-content-production-engine"],
+      "absorbed_as": "system-kernel",
+      "final_owner": false
+    },
+    {
+      "group_id": "content-vertical-registry",
+      "kind": "vertical-owner-set",
+      "owners": [
+        "compact-article-writer",
+        "master-voice-writer",
+        "shu-teacher-os",
+        "ad-copywriter",
+        "business-narrative-master",
+        "speech-writing-master",
+        "research-whitepaper-writer",
+        "case-study-proof-builder",
+        "ecommerce-content-factory",
+        "policy-drafting-expert",
+        "tender-writing-expert",
+        "book-manuscript-editor"
+      ],
+      "final_owner": true
+    },
+    {
+      "group_id": "content-office-suite",
+      "kind": "bounded-owner-suite",
+      "owners": [
+        "brand-voice-governor",
+        "content-evidence-auditor",
+        "search-content-optimizer",
+        "editorial-publishing-workbench",
+        "scanned-document-reconstructor",
+        "document-automation-mail-merge",
+        "research-whitepaper-writer",
+        "case-study-proof-builder",
+        "podcast-production-studio",
+        "multilingual-transcreation-governor",
+        "book-manuscript-editor",
+        "document-records-lifecycle-governor",
+        "e-signature-workflow-operator"
+      ],
+      "final_owner": "owner-specific"
+    },
+    {
+      "group_id": "writing-stack",
+      "kind": "artifact-ownership-stack",
+      "owners": [
+        "compact-article-writer",
+        "master-voice-writer",
+        "human-voice-polisher"
+      ],
+      "final_owner": "compact-or-master-only"
+    },
+    {
+      "group_id": "ecommerce-six-blades",
+      "kind": "fixed-pipeline",
+      "contract": "commerce-content-pipeline/v1",
+      "owners": [
+        "extract-ecommerce-review-pains",
+        "identify-ecommerce-niche-angles",
+        "map-ecommerce-content-whitespace",
+        "compile-ecommerce-knowledge-base",
+        "forge-ecommerce-hook-scripts",
+        "rewrite-ecommerce-scripts-for-speech"
+      ],
+      "no_seventh_orchestrator_skill": true
+    },
+    {
+      "group_id": "content-asset-and-cross-format",
+      "kind": "asset-governance-layer",
+      "owners": [
+        "paishu-content-asset-guidelines",
+        "paishu-content-file-design",
+        "ppt-master",
+        "html-to-editable-pptx"
+      ],
+      "final_owner": "artifact-specific"
+    }
+  ],
+  "routing_matrix": [
+    {
+      "case_family": "article.compact",
+      "artifact_types": ["micro-article", "short-article", "medium-article", "knowledge-post", "social-note"],
+      "primary_owner": "compact-article-writer",
+      "support_owners": ["content-evidence-auditor", "human-voice-polisher", "brand-voice-governor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-knowledge-visualizer"
+    },
+    {
+      "case_family": "article.longform",
+      "artifact_types": ["wechat-longform", "deep-essay", "opinion-article", "longform-explainer"],
+      "primary_owner": "master-voice-writer",
+      "support_owners": ["content-evidence-auditor", "human-voice-polisher", "search-content-optimizer"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-knowledge-visualizer"
+    },
+    {
+      "case_family": "ip.persona-short-video",
+      "artifact_types": ["short-video-copy", "spoken-script", "hook", "quote", "personal-ip-content"],
+      "primary_owner": "shu-teacher-os",
+      "support_owners": ["human-voice-polisher", "brand-voice-governor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-sequential-story-studio"
+    },
+    {
+      "case_family": "marketing.conversion-copy",
+      "artifact_types": ["advertisement", "landing-page-copy", "campaign-copy", "headline-set", "cta-copy", "image-ad"],
+      "primary_owner": "ad-copywriter",
+      "support_owners": ["content-strategy-master", "content-evidence-auditor", "brand-voice-governor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-poster-studio"
+    },
+    {
+      "case_family": "business.narrative",
+      "artifact_types": ["founder-story", "strategy-narrative", "business-story", "stakeholder-narrative"],
+      "primary_owner": "business-narrative-master",
+      "support_owners": ["content-evidence-auditor", "brand-voice-governor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-knowledge-visualizer"
+    },
+    {
+      "case_family": "speech.live-delivery",
+      "artifact_types": ["speech", "keynote", "pitch", "ceremonial-address", "stage-notes"],
+      "primary_owner": "speech-writing-master",
+      "support_owners": ["human-voice-polisher", "content-evidence-auditor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-ppt-expert"
+    },
+    {
+      "case_family": "research.whitepaper",
+      "artifact_types": ["whitepaper", "research-report", "position-paper", "formal-insight-publication"],
+      "primary_owner": "research-whitepaper-writer",
+      "support_owners": ["content-evidence-auditor", "search-content-optimizer"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-knowledge-visualizer"
+    },
+    {
+      "case_family": "proof.case-study",
+      "artifact_types": ["customer-case", "implementation-case", "proof-story", "case-study-variants"],
+      "primary_owner": "case-study-proof-builder",
+      "support_owners": ["content-evidence-auditor", "brand-voice-governor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-poster-studio"
+    },
+    {
+      "case_family": "commerce.ecommerce-content",
+      "artifact_types": ["listing-copy", "detail-page-copy", "live-script", "performance-ad-script", "multi-platform-commerce-copy"],
+      "primary_owner": "ecommerce-content-factory",
+      "support_owners": ["content-strategy-master", "content-evidence-auditor"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-ecommerce-visual-studio"
+    },
+    {
+      "case_family": "governed.policy",
+      "artifact_types": ["company-policy", "employee-handbook", "governance-clause", "policy-audit"],
+      "primary_owner": "policy-drafting-expert",
+      "support_owners": ["content-evidence-auditor", "document-records-lifecycle-governor"],
+      "image_handoff_allowed": false,
+      "default_image_vertical": null
+    },
+    {
+      "case_family": "governed.tender",
+      "artifact_types": ["tender-response", "technical-bid", "commercial-bid", "requirement-response-matrix"],
+      "primary_owner": "tender-writing-expert",
+      "support_owners": ["content-evidence-auditor", "business-narrative-master"],
+      "image_handoff_allowed": true,
+      "default_image_vertical": "gpt-image-2-ppt-expert"
+    },
+    {
+      "case_family": "manuscript.book",
+      "artifact_types": ["book-manuscript", "developmental-edit", "line-edit", "continuity-ledger", "production-handoff"],
+      "primary_owner": "book-manuscript-editor",
+      "support_owners": ["content-evidence-auditor", "human-voice-polisher"],
+      "image_handoff_allowed": false,
+      "default_image_vertical": null
+    }
+  ],
+  "external_interfaces": [
+    {
+      "interface_id": "visual-brief",
+      "schema_version": "paishu-content-visual-brief/v1",
+      "direction": "content-system-output"
+    },
+    {
+      "interface_id": "content-to-image-handoff",
+      "schema_version": "paishu-content-to-image-handoff/v1",
+      "direction": "content-system-to-gpt-image-2-vertical",
+      "target_system": "GPT-Image-2 Skill System",
+      "target_registry": "image-generation-registry/v1",
+      "target_job_contract": "paishu-image-job/v1",
+      "target_result_contract": "paishu-image-result/v1",
+      "model_prompt_boundary": "visual-engine-sends-generation-instruction-only"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "paishu-ceo-agent/frozen-launchd-pid-engine-recovery-cases-v1",
+  "candidate_id": "launchd-pid-engine-recovery-v2-20260812",
+  "frozen_before_staging": true,
+  "positive_cases": [
+    "accept_exact_launchd_state_hash",
+    "accept_pid_only_launchd_drift_with_prior_hash_recovery",
+    "recover_exact_rev101_partial_queue_with_historical_engine_validation",
+    "append_second_chained_engine_transition",
+    "reset_gate_to_waiting_approval_and_prehash_to_pending",
+    "preserve_queue_catalog_audit_finding_plan_target_and_phase_slice_lineage"
+  ],
+  "negative_cases": [
+    "reject_second_recovery",
+    "reject_wrong_queue_revision_or_prehash",
+    "reject_wrong_historical_or_candidate_engine",
+    "reject_additional_failed_task",
+    "reject_active_lease",
+    "reject_failure_runtime_mutation",
+    "reject_non_pid_launchd_drift",
+    "reject_postgresql_drift",
+    "reject_changed_target_or_phase_slice_digest",
+    "reject_scope_expansion_or_exclusion_change",
+    "reject_raw_output_or_sensitive_evidence"
+  ],
+  "adversarial_cases": [
+    "reject_launchd_label_state_plist_program_or_executable_hash_drift",
+    "reject_forged_pid_outside_bounded_search",
+    "reject_rebound_target_bindings",
+    "reject_parallel_queue_or_recomputed_plan",
+    "reject_arbitrary_command_surface"
+  ],
+  "shadow_case": {
+    "queue_id": "queue-d443fa523502d1c2a5f6142e",
+    "source_revision": 101,
+    "source_state": "PARTIAL",
+    "source_engine_sha256": "37b8be6a8210e058b6222fde2b1ecd558b6612a00d814f2cf88d7a1f901f3bbc",
+    "failed_task_id": "REMEDIATE-PREHASH-CHECK",
+    "expected_launchd_state_sha256": "5ec7d01df5f4879ebf1cce6e9239b94a5c4c3df72cb37f565b0b75a150ec1b2e",
+    "current_launchd_state_sha256": "ebbc0efa0e53438415d676f02e056e0342749dbf4f336b0e3b415e8ab1e57bc3",
+    "postgresql_state_sha256": "8224380a5c8da713b9e2c93f9ca3b3c4ebd52ca6761cdd880871c37be3395955"
+  },
+  "protected_metrics": [
+    "same_queue_id_and_lineage",
+    "successful_task_prefix_unchanged_except_invalid_gate",
+    "filesystem_bindings_unchanged",
+    "postgresql_prehash_exact",
+    "launchd_stable_identity_exact",
+    "no_arbitrary_command_or_shell",
+    "no_credential_raw_output_or_secret_persistence",
+    "current_reindex_embedding_reclassification_cleanup_fail_closed"
+  ]
+}

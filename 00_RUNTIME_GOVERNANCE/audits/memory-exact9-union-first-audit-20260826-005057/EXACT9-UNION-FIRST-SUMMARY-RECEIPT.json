@@ -1,0 +1,95 @@
+{
+  "schema_version": "paishu-cleaner/exact9-union-first-summary-receipt-v1",
+  "run_id": "memory-exact9-union-first-audit-20260826-005057",
+  "status": "complete_read_only",
+  "route_contract": "CLEANER_SCOPE_V1",
+  "mode": "AUDIT_HIGH_RISK",
+  "scan_tier": "HIGH_RISK_SEPARATE",
+  "outside_p0_p4": true,
+  "mutation_authority": false,
+  "cleanup_writes_performed": false,
+  "runtime_mutation_performed": false,
+  "raw_memory_content_emitted": false,
+  "baseline": {
+    "exact61_apply_receipt_sha256": "17662d0776c9725c03aec133442f255113f75ea7113d3a74bb6d6ebf64875949",
+    "exact61_postgate_receipt_sha256": "f9d847e3802beced47b31874baffed767f9e5a101b24e28ed3777839bf06f39c",
+    "portable_count": 324,
+    "live_count": 322,
+    "portable_only": 2,
+    "live_only": 0,
+    "same_path_conflict": 7,
+    "difference_count": 9,
+    "portable_only_set_digest": "1567380bcd70a943b8d5812b3af226a2d92ca03ddb489931cc0ea61ab1b87aed",
+    "conflict_set_digest": "0e2cc1f53e37ca453efe03d23bb32a6ffa895135fae69d58597fb6608e4b7843",
+    "start_revalidation_ok": true,
+    "end_revalidation_ok": true
+  },
+  "classification_counts": {
+    "SAFE_CREATE_LIVE_FROM_PORTABLE": 2,
+    "PORTABLE_FIRST_MERGE_REQUIRED": 7,
+    "SAFE_REPLACE_LIVE_FROM_PORTABLE": 0,
+    "NO_ACTION": 0,
+    "MANUAL_CHECK": 0
+  },
+  "authorization_boundaries": {
+    "immediately_authorizable": "A2a exact2 no-overwrite creates only",
+    "portable_first_required": "A1 exact7 lossless union candidates",
+    "blocked_until_A1": "A2b exact7 Live mirror",
+    "full_live_memory_parity_ready": false
+  },
+  "phase_digests": {
+    "A2a_exact2": {
+      "target_digest": "c0a5bc5847b6bbbfc8ca79e7e9192d07650e8c832d1e33df79dc7524680483e8",
+      "apply_digest": "35403fb268ed79ffbe22da0b23d579d61ccdd543798adff3feea663b9d1f5194",
+      "closure_digest": "d1fa960feb9343f63f0bbb12883d445df608082ca3b58fde0aaf8c912272bf8c",
+      "plan_digest": "d0805b9351d74622ddb29edf2dae1ee898dbf7a1ad3b83ee669bc9589a9d3a24"
+    },
+    "A1_exact7": {
+      "target_digest": "b593b5d6796173fd9b71fac0ac0de72e8d38ea4a8572431bcb36ce1a6df0572d",
+      "apply_digest": "41d9eb1e8cfec4310b006462444c2ee9c071e7c19d03d712a319e6b4b3b187eb",
+      "closure_digest": "764609910138d2099dbfda18359f58e6b30c9b52594fbf520ad01936b370c453",
+      "plan_digest": "0bf38c13cb76111891e5be053f87227f0ccf3d3bbd115c1a626f27eb197aa8bd"
+    },
+    "A2b_exact7": {
+      "target_digest": "a35fbf06f2f8b772c61aa7515aac48a1e680ecb7ef80d2cb023bbc20eea53856",
+      "apply_digest": "b53770a1e695b4cb7ee340a95d1c4be29b2a2d6d406f125966519be294be9b57",
+      "closure_digest": "961645a2a4cf677e9d1a71d36271a245b989918601674b5926f562ad8ba01cd1",
+      "plan_digest": "c7f3674774fe48775aa26bf62147aefa8aee19691760bef6eaa77248cabec0e3"
+    },
+    "overall_plan_digest": "23db2e2c1ad67e1bbd1e7919c8661dd5392a6c89b0a1e62a74dec632ca0dcecc"
+  },
+  "evidence_files": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-exact9-union-first-audit-20260826-005057/EXACT9-AUTHORITY-FRESHNESS-INVENTORY.json",
+      "sha256": "fabad0a63b6c92318dc27d853a760fa1bae5369a7ad1855f6b1ca77f3a62fb80",
+      "mode": "0600"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-exact9-union-first-audit-20260826-005057/EXACT9-UNION-FIRST-RESOLUTION-REPORT.md",
+      "sha256": "2c0dffa5af6048869a651eda8bb5af455334ef43e935831eda9af949e628740d",
+      "mode": "0600"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-exact9-union-first-audit-20260826-005057/EXACT9-STAGED-RESOLUTION-PROPOSAL.json",
+      "sha256": "a39077a1a383e150f1cbf96703f2880d7ec0f674404b4a48fb21bf4bf5fe4c8e",
+      "mode": "0600"
+    }
+  ],
+  "writes": {
+    "audit_report_files": 4,
+    "portable_memory": 0,
+    "live_memory": 0,
+    "current": 0,
+    "queue": 0,
+    "rollback_required": false
+  },
+  "progress": {
+    "baseline_and_receipts": "15/15",
+    "authority_and_preservation_evidence": "25/25",
+    "exact9_classification": "25/25",
+    "staged_proposal_and_digests": "25/25",
+    "zero_write_and_final_revalidation": "10/10",
+    "audit_percent": 100
+  },
+  "next_safe_action": "If desired, authorize only A2a exact2 separately. In parallel, route exact7 to an independent content-aware Memory Owner to freeze current Live prehashes and create lossless Portable-first merge candidates before any A1 or A2b apply."
+}

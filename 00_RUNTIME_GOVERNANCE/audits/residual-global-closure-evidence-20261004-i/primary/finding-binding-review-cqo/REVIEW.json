@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "mode": "bounded_readonly_observation",
+  "mutation_authority": false,
+  "repair_execution_approved": false,
+  "backend_model_verified": false,
+  "actual_evidence": {
+    "G15_outcome": "MANUAL_CHECK",
+    "collector_status": "MANUAL_CHECK",
+    "collector_revision": 46,
+    "exit_code": 1,
+    "finding_signal": true,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e35e6dbe8b5fd075fb7626464c78d57a56c91d9b8ee051572105e7e3e4d51b6a",
+    "error": "ValueError: rights_zip_inventory",
+    "G15_finding_signal_field_present": false,
+    "G15_reference_prefix": "native:"
+  },
+  "pure_function_reproduction": {
+    "method": "Extracted actual AST function, minimal in-memory Queue with actual G15 result and collector receipt; no Queue file loaded or modified.",
+    "actual_refs_findings": [],
+    "synthetic_recognized_reference_findings": [
+      "G15-CURRENT-PACKAGE-FRESHNESS"
+    ],
+    "synthetic_case_is_not_repair_or_recorded_evidence": true
+  },
+  "source_findings": [
+    {
+      "function": "findings_from_current_evidence",
+      "path": "scripts/generate_audit_artifacts.py",
+      "lines": "185-280",
+      "facts": [
+        "G15 typed specification exists at208-211.",
+        "232-243 splits reference once and looks up first segment as task ID; native:AUDIT-* resolves native.",
+        "257-265 supports result/record true signal, exact recognized signal references, or referenced collector finding_signal; MANUAL_CHECK/prose alone does not synthesize Finding."
+      ]
+    },
+    {
+      "function": "_read_findings / validate_current_lineage",
+      "path": "scripts/task_queue_parts/part_13.py",
+      "lines": "160-188",
+      "facts": [
+        "Typed reader accepts valid G15-prefixed rows with domain/lifecycle fields; this is parsing support, not append authorization.",
+        "Current lineage checks all seven artifacts plus FINDINGS snapshot; changing bound findings causes drift."
+      ]
+    },
+    {
+      "function": "record_audit_supplement / validate_audit_supplements",
+      "path": "scripts/task_queue_parts/part_13.py",
+      "lines": "207-269",
+      "facts": [
+        "Requires REMEDIATE; validates special supplement before mutating Queue; protects immutable hashes and prohibits same bound audit IDs."
+      ]
+    },
+    {
+      "function": "source_lineage / bindings / preflight / validate_supplement",
+      "path": "scripts/generate_fresh_audit_supplement.py",
+      "lines": "103-155,251-268",
+      "facts": [
+        "Requires both primary and post-remediation immutable audit lineages.",
+        "Recomputes only current custom-Agent parity G01-CUSTOM-AGENT-PARITY-* target bindings.",
+        "Not a general G15 package-drift supplemental Finding channel. Affected G15 status does not create a G15 Finding."
+      ]
+    },
+    {
+      "function": "continue_to_remediate",
+      "path": "scripts/task_queue_parts/part_09.py",
+      "lines": "607-687",
+      "facts": [
+        "Requires terminal validated AUDIT/CLOSEOUT COMPLETE or constrained PARTIAL, strict artifact validation, no active leases/tasks, no prior continuation/plan/approval, current lineage and exact authorization.",
+        "Continuation preserves the bound audit; cannot itself discover or add missing G15 to its immutable FINDINGS."
+      ]
+    },
+    {
+      "function": "successor_from_complete_audit",
+      "path": "scripts/task_queue_parts/part_09.py",
+      "lines": "342-415",
+      "facts": [
+        "Existing sequential AUDIT successor entry preserves predecessor bytes, requires validated complete-audit successor source and new run ID, binds old lineage and initializes same Queue ID.",
+        "This review did not validate current q90 eligibility or authorize selection/execution of a successor path."
+      ]
+    }
+  ],
+  "supported_conclusion": "G15 collection evidence exists and reports a real rights_zip_inventory mismatch. Finding omission is attributable to the evidence-reference/task-ID binding format in this observed path; no claim that G15 is nonexistent or that package is healthy.",
+  "limitations": [
+    "q90 strict7 bound-only-G08 is parent-provided context, not independently read in this bounded review.",
+    "Collector exception proves inventory inequality, not exact affected targets, valid new authorization or a completed rebuild plan.",
+    "No existing result or bound audit artifact may be retrospectively rewritten by this review.",
+    "Root decides authorized re-audit/sequential same-ID successor/continuation after checking full native eligibility."
+  ],
+  "readset_sha256": {
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/next6-source-apply/native-i/AUDIT-G15-RESULT.json": "2eea4683615cfcb6b742bd4d37dfbd9aec092539cd78ceaf899ea6031b024333",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/next6-source-apply/native-i/AUDIT-PACKAGE-FRESHNESS-NATIVE-RECEIPT.json": "a4d9065a4c8b1dfab3cbb9e8e695bd49231b4a8a6801bec4cb041ad19f547f53",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/next6-source-apply/native-i/AUDIT-PACKAGE-FRESHNESS-command10.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/next6-source-apply/native-i/AUDIT-PACKAGE-FRESHNESS-command10.stderr": "e35e6dbe8b5fd075fb7626464c78d57a56c91d9b8ee051572105e7e3e4d51b6a",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py": "c470051629d74a8f50fa0a4ae5bd2c9a730c581854b3216e81a02fdeb531a9a0",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_13.py": "ba9b8b7987f69488e83f4660ae08a4ba974b72620d18504cc193ad562dd17042",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py": "e2fd1dc492108ebffde8219cf3ae5a77329d857100b53e77e6fbba0d2f5f5130",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_fresh_audit_supplement.py": "350b938d10495b26ca6530f95f7fe38ade032c4e8fedfc748e9fe686b9d8a233"
+  },
+  "Source_Live_Current_Queue_boundAudit_Memory_Root_writes": 0
+}

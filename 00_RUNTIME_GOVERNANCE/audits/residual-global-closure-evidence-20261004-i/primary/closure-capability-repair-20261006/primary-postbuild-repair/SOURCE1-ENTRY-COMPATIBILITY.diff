@@ -1,0 +1,23 @@
+--- Source057/task_queue.py
++++ candidate/task_queue.py
+@@ -46,7 +46,19 @@
+             if (_postbuild_loaded is None or _PartsPath(_postbuild_loaded.__file__).resolve()
+                     != _PartsPath(__file__).with_name(_postbuild_module_name).resolve()):
+                 raise RuntimeError('postbuild imported module path drift')
+-        _postbuild_bootstrap(_postbuild_sys.modules[__name__])
++        _postbuild_runtime = _postbuild_sys.modules.get(__name__)
++        if _postbuild_runtime is None:
++            # Preserve existing importlib callers that omit sys.modules registration.
++            from types import SimpleNamespace as _postbuild_namespace
++            _postbuild_runtime = _postbuild_namespace(**globals())
++            _postbuild_bootstrap(_postbuild_runtime)
++            for _postbuild_binding in ('load_queue', 'handler_argv', 'validate_queue_data',
++                                       'current_profile_exit_gate', 'V8_ROOT_PROFILE_CONTEXT',
++                                       'POSTBUILD_NATIVE_BRIDGE'):
++                if hasattr(_postbuild_runtime, _postbuild_binding):
++                    globals()[_postbuild_binding] = getattr(_postbuild_runtime, _postbuild_binding)
++        else:
++            _postbuild_bootstrap(_postbuild_runtime)
+         if __name__ == '__main__':
+             raise SystemExit(main())
+     else:

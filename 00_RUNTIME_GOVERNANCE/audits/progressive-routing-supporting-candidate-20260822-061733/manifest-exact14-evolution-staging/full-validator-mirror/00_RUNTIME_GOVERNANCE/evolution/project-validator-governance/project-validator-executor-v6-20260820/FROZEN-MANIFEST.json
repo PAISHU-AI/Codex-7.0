@@ -1,0 +1,77 @@
+{
+  "schema_version": "paishu/project-validator-executor-v6",
+  "transaction_id": "project-validator-executor-v6-20260820",
+  "frozen_before_staging": true,
+  "state": "FROZEN",
+  "authority": {
+    "approved": false,
+    "mutation_authority": false,
+    "runtime_mutation": false
+  },
+  "existing_targets": [
+    {
+      "path": "00_RUNTIME_GOVERNANCE/contracts/project-validator-evolution-contract.md",
+      "sha256": "9af864fe181be40635a1cc17d6a5187df059661536378b78a11e615d26f1dde3"
+    },
+    {
+      "path": "scripts/project_validator_evolution_promotion.py",
+      "sha256": "89fc93d807127322849c3c1dc406438f50be0001f1b396de0e42af8c37b9cf6e"
+    },
+    {
+      "path": "scripts/validate_paishu_ceo_agent.py",
+      "sha256": "db190f327936b7e58f3f2b18cf47f503a4eae7a692eb12943593d02697df14e6"
+    },
+    {
+      "path": "tests/test_validate_paishu_ceo_agent_preservation.py",
+      "sha256": "622f6f12dbd7f3f6b83225b8572f2e6f914753f9b7524f37e4a136c5d72f13e6"
+    }
+  ],
+  "new_staging_targets": [
+    "staging/schemas/project-validator-evolution-waiting-v1.schema.json",
+    "staging/schemas/project-validator-evolution-authorization-v1.schema.json",
+    "staging/schemas/project-validator-evolution-receipt-v1.schema.json",
+    "staging/scripts/project_validator_evolution_promotion.py",
+    "staging/tests/test_project_validator_evolution_promotion.py"
+  ],
+  "lifecycle": {
+    "validate_waiting": {
+      "approved": false,
+      "mutation_authority": false,
+      "writes_targets": false
+    },
+    "validate_authorization": {
+      "approved": true,
+      "mutation_authority": true,
+      "writes_targets": false
+    },
+    "apply": {
+      "requires_validated_authorization": true,
+      "writes_targets": true,
+      "atomic_replace": true,
+      "rollback_on_failure": true,
+      "receipt_required": true
+    }
+  },
+  "cases": [
+    "waiting_positive",
+    "waiting_authority_rejected",
+    "authorization_positive",
+    "authorization_identity_rejected",
+    "apply_requires_authorization",
+    "path_escape",
+    "prehash_drift",
+    "posthash_mismatch",
+    "partial_rollback",
+    "receipt_binding"
+  ],
+  "prohibited_mutations": [
+    "actual_validator",
+    "actual_preservation_test",
+    "portable",
+    "live",
+    "current",
+    "queue",
+    "global_agents",
+    "memory"
+  ]
+}

@@ -1,0 +1,11 @@
+--- scripts/verify_restored_runtime.sh
++++ task-owned/candidate
+@@ -209,7 +209,7 @@
+ project = Path.cwd()
+ engine_path = project / "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py"
+ validator = project / "scripts/validate_paishu_ceo_agent.py"
+-if hashlib.sha256(validator.read_bytes()).hexdigest() != "83f4e64c91b7f51669779da8b9d9ed8bad55a5e93b60f091cbaf6d25ea9b7900":
++if hashlib.sha256(validator.read_bytes()).hexdigest() != "0fa781a028d8306de064d1cd92c59345df0abfd4dc9bed2031ddd62eb96f3cfd":
+     raise SystemExit("ceo_validator_source_drift")
+ spec = importlib.util.spec_from_file_location("restore_queue_engine", engine_path)
+ engine = importlib.util.module_from_spec(spec); spec.loader.exec_module(engine)

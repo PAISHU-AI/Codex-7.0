@@ -1,0 +1,106 @@
+{
+  "schema_version": "paishu-ceo-agent/knowledge-governance-a4-plan-v1",
+  "plan_id": "A4-PAISHU-CEO-LIVE-AND-VECTOR-SYNC-20260719-V2",
+  "created_at": "2026-07-19T02:10:19Z",
+  "action_class": "A4",
+  "requires_completed_plan": "A3-PAISHU-CEO-KNOWLEDGE-GOVERNANCE-20260719-V2",
+  "live_agent_targets": [
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md",
+      "pre_hash": "sha256:a6cfc4e9b4801fc4440bb3ee9270a49212fc007f5bad1551b21819f0de4e8085",
+      "post_hash": "sha256:7ff3a2b6ff1e6e4d5c7552ade4db49a5a0bff40014ef4c59de18d3eb2ee6dd1c"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/knowledge-governance-contract.md",
+      "pre_hash": "missing",
+      "post_hash": "sha256:0b1140027d8d61e7ffc397432a9f3c2ea5dcc058e0413d53e7b988ec5bca80e4"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+      "pre_hash": "sha256:8ffe8a35277a6dd1e41cd6481e399e6095633e4bd521cd5a7ac8aa793774691c",
+      "post_hash": "sha256:baa70a8ff8e66018ca25d9c1885779779718056c4527831d483cf54596549708"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/contracts/executable-task-catalog.json",
+      "pre_hash": "sha256:3f139aa99893ed83171ef088036e9945380663bef1538604a5aa2b8d70b1306f",
+      "post_hash": "sha256:c39fae2c9a11a9d9424ee5365784bed96ea305a3bd2bd7e1292458ce05dc6067"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/knowledge_governance.py",
+      "pre_hash": "missing",
+      "post_hash": "sha256:bb1e63b84573043d582b71becd9f2a34e1c020d5eb9af3c989136d0a2a86ca83"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_hash": "sha256:dd5a0b87ecab64da0b6e011f9bfbb9fe175248f8f161ebb6045f699321e8914e",
+      "post_hash": "sha256:261feb465dcd26e36b7ed4506b78c274520ce0f2c3c62313b612f374c3fd82d7"
+    },
+    {
+      "target": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py",
+      "pre_hash": "sha256:4cd4b8b2e711e7af3ac1302c28f04ee824544648e5362d9bf750ed6949c02922",
+      "post_hash": "sha256:f72161b68bf56664b1df2aa01dd6661a2a9fd156613c29c0a2124637b1a43911"
+    }
+  ],
+  "vector_binding": {
+    "service_origin": "http://127.0.0.1:8765",
+    "collection": "paishu-global-v2",
+    "source_root": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "source_file_count": 29,
+    "source_tree_sha256": "sha256:eb356ef7bb82b1c0bef10047e284dc462d0a45e7679833c45e8dad0b663f04c5",
+    "publish_manifest_sha256": "sha256:444866ec428c85a8ac1f3c9b2b3db1460d46fe6a29aac21f157fc5b5a5bb0e16",
+    "normalized_source_manifest_digest": "sha256:0278709bde3967d895692de2d581d340f05d651dd8b81a4b2a0410e3794ea9da",
+    "database_manifest_pre_digest": "sha256:07526f326fd7a58c8332bf07973175f328eeef09950db86820cb513138f5eaae",
+    "database_documents_before": 37,
+    "missing_documents_before": 0,
+    "changed_documents_before": 29,
+    "disabled_database_extras_before": 8,
+    "enabled_database_extras_before": 0
+  },
+  "backup_binding": {
+    "script": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/app/scripts/backup_local_database.sh",
+    "script_sha256": "sha256:b0a4293786c1d6f0870edf42962896b770ee04cc127d7ccc234ba45dafdecde0",
+    "output_directory": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/backups",
+    "operation": "create one new mode-0600 custom-format dump and validate it with pg_restore --list",
+    "retention_override": "PAISHU_KB_BACKUP_RETENTION_DAYS=99999",
+    "automatic_restore": false
+  },
+  "ingest_binding": {
+    "cli": "/Users/hinchamtsang/Library/Application Support/PAISHU/knowledge-service/venv/bin/paishu-kb",
+    "cli_sha256": "sha256:8f12853c63072fd5481a512702bb53c63afecdf288d16fb04ec81ba1217f17a3",
+    "operation": "ingest the exact bound source root into paishu-global-v2",
+    "owner": "PAISHU Knowledge Steward",
+    "access_tier": "internal",
+    "status": "active",
+    "language": "zh-CN"
+  },
+  "apply_order": [
+    "verify A3 completion and all A4 pre-hashes",
+    "mirror only the seven bound PAISHU CEO files from canonical Portable to Live",
+    "verify byte-identical hashes for those seven files",
+    "create and validate one fresh database dump without retention deletion",
+    "recheck the bound source and database manifest digests",
+    "ingest the exact source root into paishu-global-v2",
+    "rerun the same Agent-owned G10 gate",
+    "run health, source-backed search, stale review, service tests, and PAISHU CEO validator"
+  ],
+  "required_postconditions": {
+    "active_collections": ["paishu-global-v2"],
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "disabled_database_extras": 8,
+    "enabled_database_extras": 0,
+    "vector_status": "synced_with_disabled_extras",
+    "live_bound_files_byte_identical": true,
+    "knowledge_audit_mutations": 0
+  },
+  "forbidden_operations": [
+    "delete any knowledge document",
+    "enable or disable any knowledge document",
+    "create, rename, or delete a collection",
+    "restore or replace the database automatically",
+    "copy credentials into the workspace",
+    "sync Cleaner Agent",
+    "rebuild or replace PAISHU-Codex-Current"
+  ],
+  "failure_policy": "Stop on the first precondition or postcondition failure. Preserve the validated dump, perform no automatic restore, and use idempotent forward reingest or a separately approved recovery plan."
+}

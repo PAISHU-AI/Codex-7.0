@@ -1,0 +1,67 @@
+{
+  "revision": 12,
+  "pre_sha256": "a39e04836d6fd186ad12aa08dd4c1d126a6db8b7a739ac6222a20e6b1e5fc709",
+  "post_sha256": "671af5ae2c4b691c84aa4b63310d92a6165ec2cb6a6b09edd3633a2465cdf4bb",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-role-activation",
+      "exit_code": 0,
+      "stdout_bytes": 3558,
+      "stderr_bytes": 0,
+      "stdout_sha256": "bd763edc1fd1aeca79e97a3520316f1f00d14e6c9a0f29bca751d595a469e46c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_role_activation_contract.py"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G04",
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-role-activation",
+      "id": "STATUS-ROLE-ROUTING",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot role activation and display contract"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-ROLE-ROUTING",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

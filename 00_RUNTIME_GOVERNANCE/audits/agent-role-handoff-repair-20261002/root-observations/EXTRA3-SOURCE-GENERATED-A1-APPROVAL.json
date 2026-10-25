@@ -1,0 +1,66 @@
+{
+  "schema": "paishu/root-extra3-source-generated-exact-a1-v1",
+  "approved": true,
+  "addendum_sha256": "1c35143a5006810a842ce680c9b47d326445ab3d984bedb7f745b86e107ce8c1",
+  "targets": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json",
+      "pre_sha256": "63d96ea8dc44842a9598838f6c5e82961d5cec9176a4f2c4e8162b825345cabd",
+      "mode": 420,
+      "approval": "separate exact generated target approval required"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-source-review.md",
+      "pre_sha256": "4a8c43fe3b0028a379275f7697b5c34b52928a71c56b8a2c264c9c3dddc1337f",
+      "mode": 420,
+      "approval": "separate exact generated target approval required"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json",
+      "pre_sha256": "1b33aed86a50782019f5a55544ff59caca7b5370fa6b45c9350275009e7a7769",
+      "mode": 420,
+      "approval": "separate exact generated target approval required"
+    }
+  ],
+  "argv": {
+    "source_review": [
+      "python3",
+      "-B",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py"
+    ],
+    "snapshot": [
+      "node",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-skill-lifecycle.mjs",
+      "--codex-home",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex",
+      "--write-snapshot"
+    ]
+  },
+  "script_hashes": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py",
+      "sha256": "27c36a67e23527e73c1466f90493533a4a4de23f02b457654027f365f178da64"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/scripts/audit-skill-lifecycle.mjs",
+      "sha256": "94cb3276f3a24531bb236d8fe859237db60acfe0cb803f546bbb5bcecac50830"
+    }
+  ],
+  "conditions": [
+    "only after actual Source29 verified success",
+    "recheck exact target prestate before writes",
+    "record each actual stdout stderr exit and posthash",
+    "lifecycle no allowlist change; suspicious finding blocks snapshot and linked continuation",
+    "source review preserve before-sharing limitation",
+    "Root must bind any further target before new write"
+  ],
+  "excluded": [
+    "Live snapshot",
+    "other Home writes",
+    "derived14",
+    "Current6",
+    "Host Memory",
+    "full public grant"
+  ],
+  "purpose": "refresh source licence metadata and source inventory after authorized six Skill promotion"
+}

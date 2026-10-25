@@ -1,0 +1,45 @@
+{
+  "schema_version": "paishu-ceo-agent/queue-supersede-request-v1",
+  "operation": "supersede",
+  "decision": "waiting_user_confirmation",
+  "request_scope": "terminate only the bound old queue as superseded; then permit a separately initialized fresh REMEDIATE successor",
+  "mutation_authority": false,
+  "old_queue": {
+    "queue_id": "queue-efed2f3aa166b2851531eb1c",
+    "run_id": "validated-successor-20260722",
+    "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260722-validated-successor.json",
+    "binding_revision": 95,
+    "queue_pre_sha256": "ef05e5b39f8bb61f0aa7a7010f23b0aadb4878164d4fc7915b7e1762e87c56aa",
+    "state": "WAITING_APPROVAL",
+    "current_stage": "REMEDIATE"
+  },
+  "lineage_bindings": {
+    "catalog_sha256": "df004b45f62b6d178736e3bc7fa8f41519fefc2639cb4c5736902ab392438208",
+    "capability_registry_sha256": "c9c0a57757d731d4399cbad34e233a4d7bfe7843061cb123391d102921376d7c",
+    "engine_sha256": "07a4a3930f838be0503c5ae5cce18b843c5cc1be0bea9e2ed16f27b7d1a1fbd9",
+    "audit_id": "audit-20260722-235900",
+    "audit_artifact_set_sha256": "c0221ceaa3fa13e0d256a483e33e35f00c6bb229e6b4c9bac69cddc820519d3b",
+    "finding_snapshot_sha256": "d4ab5ded620b7f44663fb48c65e54f32f7bf2db6dee5dd54ea81bff236f04e51",
+    "plan_digest": "90fc9aa94cd2e635345b6c15a4e0ec52614595d7b4c126e4edb88d068ef79967",
+    "target_bindings_digest": "6c93d2768e995d40f31fbea7f1c4df113fd37f4453acdd66090ac4a94cba2103",
+    "phase_slice_bindings_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "preserved_successful_result_count": 48,
+    "preserved_successful_result_set_sha256": "5998ab80e2d528936b2f293b07ac1e75dc8fabe6d14e7bf707f00fffabcc5c3a"
+  },
+  "required_confirmation": {
+    "action_class": "A3",
+    "exact_action": "Run task_queue.py supersede against this unchanged old ledger using a newly generated mode-0600 queue-supersede-authorization-v2 packet.",
+    "expires_on_any_drift": true,
+    "does_not_authorize": [
+      "Portable changes",
+      "Live synchronization",
+      "Current rebuild",
+      "memory mutation",
+      "fresh-audit execution",
+      "successor queue initialization",
+      "A4 action"
+    ]
+  },
+  "next_after_confirmed_supersede": "Create a new queue with new identity and immutable predecessor-lineage record; run a fresh evidence-only G01-G15 audit; then freeze G08/G09/G14/G15 exact pre-hashes without reading secret contents.",
+  "created_at": "2026-07-22T22:28:57+08:00"
+}

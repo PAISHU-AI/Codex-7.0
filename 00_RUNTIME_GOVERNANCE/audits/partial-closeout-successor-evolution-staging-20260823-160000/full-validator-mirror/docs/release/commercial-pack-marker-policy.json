@@ -1,0 +1,221 @@
+{
+  "version": 2,
+  "scan_roots": [
+    "START_HERE.md",
+    "RESTORE_ON_NEW_MAC.md",
+    "README.md",
+    "AGENTS.md",
+    ".ai_project.md",
+    "docs",
+    "scripts",
+    "skill_system/codex-v5",
+    "portable-runtime/.codex/skills/yonghu-preferences"
+  ],
+  "allow_paths": [
+    ".git",
+    "node_modules",
+    "output",
+    "输出/PPT与演示/outputs",
+    "downloaded-source",
+    "downloaded-skills",
+    "skill_staging",
+    "docs/release/commercial-pack-marker-policy.json"
+  ],
+  "error_patterns": [
+    {
+      "id": "private-key",
+      "pattern": "-----BEGIN (RSA |DSA |EC |OPENSSH |)PRIVATE KEY-----"
+    },
+    {
+      "id": "hardcoded-api-key-assignment",
+      "pattern": "(api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret)\\s*[:=]\\s*['\\\"][A-Za-z0-9_./+=-]{20,}['\\\"]"
+    },
+    {
+      "id": "remote-shell-pipe",
+      "pattern": "(curl|wget)[^\\n|;]*(\\||>)\\s*(bash|sh|zsh|powershell)"
+    },
+    {
+      "id": "browser-profile-cache",
+      "pattern": "(Chrome|Chromium|Firefox|Safari).{0,80}(Profile|Cookies|Login Data|Session Storage)"
+    }
+  ],
+  "warning_patterns": [
+    {
+      "id": "placeholder-copy",
+      "pattern": "\\b(TBD|TODO|placeholder|lorem ipsum)\\b"
+    },
+    {
+      "id": "fixed-ending-residue",
+      "pattern": "fixed ending|fixed_ending|ending phrase"
+    },
+    {
+      "id": "owner-profile-residue",
+      "pattern": "owner-specific|personal overlay|private profile"
+    }
+  ],
+  "error_allow": [
+    {
+      "file": "scripts/audit_asset_pack_profile.py",
+      "rule": "browser-profile-cache",
+      "reason": "Profile-pack audit script intentionally contains the browser cache marker regex it uses to block packaged browser state.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    }
+  ],
+  "warning_allow": [
+    {
+      "file": "docs/governance/external-skill-assetization-gate.md",
+      "rule": "owner-profile-residue",
+      "reason": "Policy document intentionally names non-transferable owner/profile overlay categories.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "docs/release/commercial-pack-content-audit.md",
+      "rule": "placeholder-copy",
+      "reason": "Audit policy documentation intentionally describes placeholder-language review.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "docs/skills/taste-skill-diff-absorption-2026-07-05.md",
+      "rule": "placeholder-copy",
+      "reason": "Decision record intentionally forbids placeholder shortcuts in full implementations.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/INDEX.md",
+      "rule": "fixed-ending-residue",
+      "reason": "User communication preference index intentionally references ending phrase behavior.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/communication-style.md",
+      "rule": "fixed-ending-residue",
+      "reason": "Installed user communication preference intentionally stores ending phrase behavior.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+            "file": "skill_system/codex-v5/codex-prompt-v6.0-full.md",
+      "rule": "fixed-ending-residue",
+      "reason": "Runtime prompt intentionally routes ending phrase lookup to communication-style.md.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+            "file": "skill_system/codex-v5/codex-prompt-v6.0-runtime.md",
+      "rule": "fixed-ending-residue",
+      "reason": "Runtime prompt intentionally routes ending phrase lookup to communication-style.md.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": ".ai_project.md",
+      "rule": "placeholder-copy",
+      "reason": "The indexed desktop prototype accurately discloses a video-generation placeholder; it is not unfinished package copy.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "docs/desktop/guanghe-super-agent-desktop-20260706.md",
+      "rule": "placeholder-copy",
+      "reason": "The desktop runbook accurately records the prototype video-generation placeholder for maintenance scope.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "portable-runtime/.codex/skills/yonghu-preferences/references/owner.json",
+      "rule": "fixed-ending-residue",
+      "reason": "The fixed ending is a deliberate owner-local overlay, not package residue or a secret.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/role-rule-governor-style.md",
+      "rule": "owner-profile-residue",
+      "reason": "This routing rule deliberately prohibits owner-specific prompts in skills-only distributions.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/skill-lifecycle-governance-style.md",
+      "rule": "owner-profile-residue",
+      "reason": "This lifecycle rule deliberately requires owner preferences to remain in overlays instead of default files.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "scripts/audit_asset_pack_profile.py",
+      "rule": "fixed-ending-residue",
+      "reason": "Profile-pack audit script intentionally verifies sanitized fixed-ending metadata in derivative packages.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "scripts/build_asset_pack.py",
+      "rule": "fixed-ending-residue",
+      "reason": "Asset-pack builder intentionally writes sanitized fixed-ending metadata for colleague derivative packages.",
+      "owner": "Rule Governor",
+      "expires": "2027-07-10"
+    },
+    {
+      "file": "docs/knowledge/graph-index.md",
+      "rule": "owner-profile-residue",
+      "reason": "Knowledge graph governance index intentionally classifies owner/profile overlay boundaries.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "docs/knowledge/project-graph.json",
+      "rule": "owner-profile-residue",
+      "reason": "Machine-readable knowledge graph intentionally preserves owner/profile overlay classification metadata.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "docs/memory/evidence/index.jsonl",
+      "rule": "fixed-ending-residue",
+      "reason": "Memory evidence ledger intentionally records sanitized fixed-ending governance references without granting runtime authority.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "docs/memory/evidence/index.jsonl",
+      "rule": "owner-profile-residue",
+      "reason": "Memory evidence ledger intentionally records owner/profile governance classifications as redacted evidence metadata.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "docs/memory/invalidations.jsonl",
+      "rule": "fixed-ending-residue",
+      "reason": "Memory invalidation ledger intentionally references fixed-ending evidence records for supersession tracking.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "scripts/build_asset_pack.py",
+      "rule": "owner-profile-residue",
+      "reason": "Asset-pack builder intentionally enforces owner-profile sanitation rules for derivative packages.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "scripts/build_whitelabel_colleague_packs.py",
+      "rule": "placeholder-copy",
+      "reason": "Whitelabel pack builder intentionally names placeholder-copy checks while generating governed derivative packages.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    },
+    {
+      "file": "scripts/build_whitelabel_colleague_packs.py",
+      "rule": "fixed-ending-residue",
+      "reason": "Whitelabel pack builder intentionally verifies fixed-ending residue sanitation in derivative packages.",
+      "owner": "Rule Governor",
+      "expires": "2027-08-10"
+    }
+  ]
+}

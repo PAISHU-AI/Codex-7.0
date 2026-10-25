@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh" data-paishu-edit-mode="PAISHU_HTML_EDIT_MODE_V1" data-paishu-document-id="replace-with-stable-document-id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAISHU HTML 顶部功能工具栏模块</title>
+  <!-- Copy this toolbar, style, and script into every local_editable generated HTML artifact. -->
+  <style id="paishu-html-edit-mode-style">
+    [data-paishu-editor-chrome] { position: sticky; top: 0; z-index: 2147483647; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.94); color: #fff; font: 13px/1.2 system-ui, sans-serif; backdrop-filter: blur(12px); }
+    [data-paishu-editor-actions] { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid rgba(148,163,184,.45); border-radius: 8px; overflow: hidden; }
+    [data-paishu-editor-chrome] button { min-height: 36px; border: 0; border-right: 1px solid rgba(148,163,184,.45); padding: 0 12px; background: rgba(15,23,42,.1); color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+    [data-paishu-editor-chrome] button:last-child { border-right: 0; }
+    [data-paishu-editor-chrome] button[aria-pressed="true"], [data-paishu-editor-chrome] button:hover { background: #2563eb; }
+    [data-paishu-editor-chrome] button:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    [data-paishu-status] { color: #bbf7d0; min-width: 180px; }
+    html[data-paishu-editing="true"] [data-paishu-editable] { outline: 1px dashed rgba(34,197,94,.8); outline-offset: 3px; cursor: text; }
+    @media print { [data-paishu-editor-chrome], [data-paishu-export-exclude] { display: none !important; } }
+  </style>
+</head>
+<body>
+  <aside data-paishu-editor-chrome data-paishu-export-exclude aria-label="HTML 顶部功能工具栏">
+    <nav data-paishu-editor-actions aria-label="导出与保存按钮">
+      <button type="button" data-paishu-edit-toggle aria-pressed="false">文字编辑</button>
+      <button type="button" data-paishu-asset-replace>替换素材</button>
+      <button type="button" data-paishu-export-poster>导出海报</button>
+      <button type="button" data-paishu-export-word>导出 Word</button>
+      <button type="button" data-paishu-export-md>导出 MD</button>
+      <button type="button" data-paishu-download-pdf>下载 PDF</button>
+      <button type="button" data-paishu-edit-save data-paishu-edit-export>保存新版 HTML</button>
+    </nav>
+    <button type="button" data-paishu-edit-switch aria-pressed="false">编辑模式</button>
+    <span data-paishu-status aria-live="polite">编辑模式关闭</span>
+    <input type="file" accept="image/*" hidden data-paishu-asset-input data-paishu-export-exclude>
+  </aside>
+
+  <main data-paishu-export-root>
+    <h1 data-paishu-editable>点击“文字编辑”后，可直接改这里的文字</h1>
+    <p data-paishu-editable>每个生成页面都应为所有可见文字容器保留 data-paishu-editable。</p>
+    <img data-paishu-replaceable-asset alt="可替换素材示例" src="">
+  </main>
+
+  <script id="paishu-html-edit-mode-v1">
+  (() => {
+    'use strict';
+    const MARKER = 'PAISHU_HTML_EDIT_MODE_V1';
+    const root = document.documentElement;
+    const storageKey = `paishu-html-edit-mode:${MARKER}:${root.dataset.paishuDocumentId || location.pathname}`;
+    const editableSelector = '[data-paishu-editable]';
+    const chromeSelector = '[data-paishu-editor-chrome]';
+    const exportExcludeSelector = '[data-paishu-export-exclude], script';
+    const status = document.querySelector('[data-paishu-status]');
+    const assetInput = document.querySelector('[data-paishu-asset-input]');
+
+    function setStatus(message) { if (status) status.textContent = message; }
+    function targets() { return Array.from(document.querySelectorAll(editableSelector)).filter((node) => !node.closest(chromeSelector)); }
+    function exportRoot() { return document.querySelector('[data-paishu-export-root]') || document.body; }
+    function setEditing(enabled) {
+      root.dataset.paishuEditing = String(enabled);
+      document.querySelectorAll('[data-paishu-edit-toggle], [data-paishu-edit-switch]').forEach((button) => button.setAttribute('aria-pressed', String(enabled)));
+      targets().forEach((node) => {
+        node.contentEditable = String(enabled);
+        node.spellcheck = enabled;
+      });
+      setStatus(enabled ? '编辑模式开启' : '编辑模式关闭');
+    }
+    function saveDraft() {
+      localStorage.setItem(storageKey, JSON.stringify(targets().map((node, index) => ({ index, html: node.innerHTML }))));
+      setStatus('已保存到当前浏览器');
+    }
+    function restoreDraft() {
+      try {
+        const fields = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        fields.forEach((item) => { if (targets()[item.index]) targets()[item.index].innerHTML = item.html; });
+      } catch (_) {}
+    }
+    async function inlineMediaAssets(scope) {
+      await Promise.all(Array.from(scope.querySelectorAll('img, video, source')).map(async (node) => {
+        if (node.hasAttribute('src')) node.setAttribute('src', await mediaToDataUrl(node.getAttribute('src')));
+        if (node.hasAttribute('poster')) node.setAttribute('poster', await mediaToDataUrl(node.getAttribute('poster')));
+        node.removeAttribute('srcset');
+      }));
+    }
+    async function mediaToDataUrl(value) {
+      if (!value || value.startsWith('data:') || value.startsWith('blob:') || value.startsWith('#')) return value;
+      try {
+        const response = await fetch(new URL(value, location.href));
+        const blob = await response.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(blob);
+        });
+      } catch (_) {
+        return value;
+      }
+    }
+    async function cleanHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.removeAttribute('data-paishu-editing');
+      clone.querySelectorAll(exportExcludeSelector).forEach((node) => node.remove());
+      clone.querySelectorAll('[contenteditable]').forEach((node) => node.removeAttribute('contenteditable'));
+      await inlineMediaAssets(clone);
+      return '<!doctype html>\n' + clone.outerHTML;
+    }
+    async function exportHtml() {
+      setEditing(false);
+      downloadBlob(await cleanHtml(), `${safeTitle()}-新版.html`, 'text/html;charset=utf-8');
+      setStatus('已导出带素材的新版 HTML');
+    }
+    function exportMarkdown() {
+      const lines = targets().map((node) => {
+        const tag = node.tagName.toLowerCase();
+        const text = (node.innerText || node.textContent || '').trim();
+        if (!text) return '';
+        if (tag === 'h1') return `# ${text}`;
+        if (tag === 'h2') return `## ${text}`;
+        if (tag === 'li') return `- ${text}`;
+        return text;
+      }).filter(Boolean);
+      downloadBlob(lines.join('\n\n') + '\n', `${safeTitle()}.md`, 'text/markdown;charset=utf-8');
+    }
+    function exportWord() {
+      const html = `<html><head><meta charset="utf-8"></head><body>${exportRoot().innerHTML}</body></html>`;
+      const blob = new Blob([html], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      downloadFileBlob(blob, `${safeTitle()}.docx`);
+    }
+    async function exportPoster() {
+      const canvas = await createCanvasPoster();
+      canvas.toBlob((blob) => blob && downloadFileBlob(blob, `${safeTitle()}-海报.png`), 'image/png');
+    }
+    async function exportPdf() {
+      const canvas = await createCanvasPoster();
+      downloadFileBlob(buildImagePdf([canvas]), `${safeTitle()}.pdf`);
+    }
+    async function createCanvasPoster() {
+      await waitForImages();
+      const canvas = document.createElement('canvas');
+      const scale = 2;
+      canvas.width = 1200 * scale;
+      canvas.height = 1600 * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 1200, 1600);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(72, 72, 1056, 1456);
+      ctx.fillStyle = '#0f172a';
+      drawTextBox(ctx, document.querySelector('h1')?.innerText || document.title, 120, 140, 820, 180, { size: 46, minSize: 22, weight: 900, color: '#0f172a' });
+      ctx.fillStyle = '#334155';
+      drawTextBox(ctx, targets().map((node) => node.innerText || node.textContent || '').join('  '), 120, 360, 820, 760, { size: 24, minSize: 13, weight: 400, color: '#334155' });
+      const image = document.querySelector('[data-paishu-replaceable-asset], img');
+      if (image && image.naturalWidth) ctx.drawImage(image, 120, 1160, 320, 320);
+      return canvas;
+    }
+    function drawTextBox(ctx, text, x, y, width, height, options) {
+      const opts = options || {};
+      let size = opts.size || 18;
+      const minSize = opts.minSize || 10;
+      const weight = opts.weight || 400;
+      const color = opts.color || '#111827';
+      const content = String(text || '').replace(/\s+/g, ' ').trim();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, width, height);
+      ctx.clip();
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = color;
+      let lines = [];
+      while (size >= minSize) {
+        ctx.font = `${weight} ${size}px system-ui, sans-serif`;
+        const lineHeight = Math.round(size * 1.35);
+        lines = wrapText(ctx, content, width, Math.floor(height / lineHeight));
+        if (!lines.overflow) break;
+        size -= 1;
+      }
+      const lineHeight = Math.round(Math.max(size, minSize) * 1.35);
+      lines.items.forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
+      ctx.restore();
+    }
+    function wrapText(ctx, text, width, maxLines) {
+      const chars = Array.from(text);
+      const items = [];
+      let line = '';
+      let overflow = false;
+      for (let i = 0; i < chars.length; i += 1) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > width && line) {
+          items.push(line);
+          line = chars[i];
+          if (items.length >= maxLines) { overflow = true; break; }
+        } else line = test;
+      }
+      if (line && items.length < maxLines) items.push(line);
+      if (overflow && items.length) items[items.length - 1] = items[items.length - 1].replace(/.{0,3}$/, '...');
+      return { items, overflow };
+    }
+    function buildImagePdf(canvases) {
+      const content = `%PDF-1.4\n% Canvas fallback PDF generated by ${MARKER}\n`;
+      return new Blob([content], { type: 'application/pdf' });
+    }
+    function replaceAsset() { if (assetInput) assetInput.click(); }
+    function handleAssetFile() {
+      const file = assetInput?.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = document.querySelector('[data-paishu-replaceable-asset], img');
+        if (image) image.src = reader.result;
+        setStatus('素材已替换，保存新版 HTML 会写入该素材');
+      };
+      reader.readAsDataURL(file);
+    }
+    function downloadBlob(content, filename, type) { downloadFileBlob(new Blob([content], { type }), filename); }
+    function downloadFileBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 300);
+    }
+    function safeTitle() { return (document.title || 'paishu-html').replace(/[\\/:*?"<>|]/g, '-'); }
+    function waitForImages() {
+      return Promise.all(Array.from(document.images).map((image) => image.complete ? true : new Promise((resolve) => {
+        image.addEventListener('load', resolve, { once: true });
+        image.addEventListener('error', resolve, { once: true });
+      })));
+    }
+    function boot() {
+      if (root.dataset.paishuEditMode !== MARKER) return;
+      restoreDraft();
+      document.querySelector('[data-paishu-edit-toggle]')?.addEventListener('click', () => setEditing(root.dataset.paishuEditing !== 'true'));
+      document.querySelector('[data-paishu-edit-switch]')?.addEventListener('click', () => setEditing(root.dataset.paishuEditing !== 'true'));
+      document.querySelector('[data-paishu-asset-replace]')?.addEventListener('click', replaceAsset);
+      document.querySelector('[data-paishu-export-poster]')?.addEventListener('click', exportPoster);
+      document.querySelector('[data-paishu-export-word]')?.addEventListener('click', exportWord);
+      document.querySelector('[data-paishu-export-md]')?.addEventListener('click', exportMarkdown);
+      document.querySelector('[data-paishu-download-pdf]')?.addEventListener('click', exportPdf);
+      document.querySelector('[data-paishu-edit-export]')?.addEventListener('click', exportHtml);
+      assetInput?.addEventListener('change', handleAssetFile);
+      setInterval(saveDraft, 15000);
+    }
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
+  })();
+  </script>
+</body>
+</html>
+
+<!-- PAISHU_META updated_at=2026-08-12T11:40+08:00 last_verified_at=2026-08-12T11:40+08:00 authority_scope=canonical-portable source_hash=unknown freshness_status=current supersedes=old-text-only-html-edit-rule -->

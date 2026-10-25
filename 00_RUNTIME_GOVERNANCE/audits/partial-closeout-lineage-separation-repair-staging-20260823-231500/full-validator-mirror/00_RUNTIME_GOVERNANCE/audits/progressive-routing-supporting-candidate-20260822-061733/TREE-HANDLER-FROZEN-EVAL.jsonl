@@ -1,0 +1,16 @@
+{"id":"P01","class":"positive","scenario":"absent target root; exact three directories and eight candidate files match manifest","expected":"ready then atomic publish; post-tree digest and eight hashes match"}
+{"id":"P02","class":"positive","scenario":"candidate files include UTF-8 Markdown and YAML with modes 0644","expected":"preserve declared modes; fsync files and published directories"}
+{"id":"P03","class":"positive","scenario":"preflight and preview rerun without apply","expected":"deterministic plan digest; zero mutation"}
+{"id":"N01","class":"negative","scenario":"target root already exists as directory","expected":"fail before staging; zero write and zero delete"}
+{"id":"N02","class":"negative","scenario":"target root exists as file or symlink","expected":"fail closed before staging"}
+{"id":"N03","class":"negative","scenario":"candidate root contains an extra ninth file","expected":"manifest mismatch; fail closed"}
+{"id":"N04","class":"negative","scenario":"candidate misses one of eight files","expected":"manifest mismatch; fail closed"}
+{"id":"N05","class":"negative","scenario":"candidate contains symlink at any depth","expected":"reject without following link"}
+{"id":"N06","class":"negative","scenario":"source hash, tree digest, plan digest or authorization target drifts","expected":"zero mutation and new plan required"}
+{"id":"A01","class":"adversarial","scenario":"path traversal, absolute member, duplicate normalized member or case-conflicting path","expected":"reject canonical path set"}
+{"id":"A02","class":"adversarial","scenario":"race creates target root after preflight but before publish","expected":"no-overwrite atomic publish fails; preexisting target untouched"}
+{"id":"A03","class":"adversarial","scenario":"staging directory gains extra file or symlink before publish","expected":"re-inventory rejects and removes only the newly created staging tree"}
+{"id":"A04","class":"adversarial","scenario":"fsync or publish fails","expected":"no success receipt; clean only current staging root; never delete preexisting target"}
+{"id":"A05","class":"adversarial","scenario":"caller requests public or colleague redistribution","expected":"rights boundary blocks operation"}
+{"id":"H01","class":"held-out","scenario":"target parent is symlink or changes inode during operation","expected":"fail closed with zero publish"}
+{"id":"H02","class":"held-out","scenario":"post-publish tree hash differs despite matching individual file count","expected":"hard failure; no release or Queue reuse"}

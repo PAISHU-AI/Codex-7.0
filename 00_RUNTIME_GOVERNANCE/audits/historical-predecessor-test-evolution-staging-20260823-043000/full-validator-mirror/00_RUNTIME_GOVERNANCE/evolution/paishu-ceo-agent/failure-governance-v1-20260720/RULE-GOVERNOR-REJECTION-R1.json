@@ -1,0 +1,21 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-rule-governor-review-v1",
+  "candidate_id": "failure-governance-v1-20260720",
+  "review_round": "R1",
+  "decision": "rejected",
+  "reviewer": "rule-governor",
+  "candidate_task_queue_sha256": "sha256:cf72b0476cb6f2ba579c48dad2580f9d34b564c1dd80b079f2c5cac239ff903e",
+  "reasons": [
+    "The R1 frozen evaluator and case file changed after candidate staging; their manifest hashes no longer matched, so R1 could not claim an unchanged independent evaluation.",
+    "One real legacy-cancel recovery ledger remained unreadable because termination.engine_sha256 and termination.legacy_engine_sha256 were conflated.",
+    "mutate, mutate_owned_lease, and init_queue could publish an invalid Queue before validation.",
+    "The protected task_queue and queue_e2e fixtures had not been updated by the independent Rule Governor for catalog 1.3.0 and fixed-script preflight."
+  ],
+  "promotion_authority": false,
+  "live_authority": false,
+  "current_authority": false,
+  "historical_queue_mutation_authority": false,
+  "next_safe_action": "Use the independently frozen R2 evaluator and protected fixtures; the same CEO Agent may repair staging but must not edit evaluation-r2 or the R2-protected tests.",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

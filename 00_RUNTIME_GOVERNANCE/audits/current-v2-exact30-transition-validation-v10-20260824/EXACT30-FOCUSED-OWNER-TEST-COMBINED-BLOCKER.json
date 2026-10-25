@@ -1,0 +1,78 @@
+{
+  "schema_version": "paishu-rule-governor/current-v2-exact30-focused-owner-test-blocker-v1",
+  "status": "BLOCKED_FOCUSED_OWNER_TEST",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 97,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "transition": {
+    "ledger_sha256": "4b4ff38b86476f316b1dce7d8b2ce2e8d7d08efe7e324e0d2c2ce5499954b315",
+    "receipt_sha256": "2dae1084ea02c2c0fcc4cae0facce3ce09b13b9745c4b47410822308b37e1d30",
+    "pre": 30,
+    "unchanged": 24,
+    "resolved": 6,
+    "unresolved": 0,
+    "unexpected": 0,
+    "missing_unmapped": 0,
+    "raw_values_emitted": false
+  },
+  "candidates": {
+    "candidate_count": 2,
+    "language_counts": {
+      "sh": 1,
+      "md": 1
+    },
+    "candidate_set_digest": "f0029c58244ea04981f03be1cab022a59a8016d42c511e9419b606570d1b7d0b",
+    "bytes_modified_in_v10": false
+  },
+  "forced_stop": {
+    "gate": "focused_owner_tests",
+    "test_run_count": 1,
+    "result": "FAILED_ASSERTION",
+    "failure_detail_redacted": true,
+    "retry_performed": false,
+    "test_scope_expanded": false
+  },
+  "tests": {
+    "transition_reclassification_runs": 1,
+    "transition_reclassification_passed": 1,
+    "focused_owner_test_runs": 1,
+    "focused_owner_test_passed": 0,
+    "portable_overlay_validators": 0,
+    "full_runtime_overlay_validators": 0,
+    "temporary_package_builds": 0
+  },
+  "unreached": [
+    "Portable-only overlay validator",
+    "full runtime overlay validator",
+    "temporary Current-v2 build",
+    "exact5/exact7/print8 package gates",
+    "ZIP/Memory/Manifest/runtime/white-label/checksum gates",
+    "Canonical Source promotion proposal"
+  ],
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new v10 isolated staging directory",
+    "transition validator source",
+    "hash-only transition ledger",
+    "transition receipt",
+    "this combined blocker"
+  ],
+  "rollback": "not_required_no_candidate_or_runtime_mutation",
+  "next_boundary": "The single failed focused-owner assertion must be re-frozen as an exact test identity before any overlay validation; the v10 test may not be retried."
+}

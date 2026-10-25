@@ -1,0 +1,26 @@
+--- 26afFrozenCaller
++++ finalGuardedV2
+@@ -50,12 +50,12 @@
+  for r in plan['preserve_source112']:
+   s=state(Path(r['path']));assert s['sha256']==r['sha256'] and s['mode']==r['mode']
+ def publish(r,p,data,published):
+- fd=parentfd(p);tmp='.'+p.name+'.source3-'+secrets.token_hex(12)
++ assert digest(data)==r['post_sha256'];fd=parentfd(p);tmp='.'+p.name+'.source3-'+secrets.token_hex(12)
+  try:
+   f=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,int(r['expected_mode'],8),dir_fd=fd)
+   with os.fdopen(f,'wb') as handle:
+    handle.write(data);handle.flush();os.fchmod(handle.fileno(),int(r['expected_mode'],8));os.fsync(handle.fileno())
+-  verifyparent(p,fd);before=state_at(p,fd);assert (None if before is None else before['sha256'])==r['pre_sha256']
++  verifyparent(p,fd);before=state_at(p,fd);assert (None if before is None else before['sha256'])==r['pre_sha256'];assert before is None or before['mode']==int(r['expected_mode'],8)
+   if r['pre_sha256'] is None:os.link(tmp,p.name,src_dir_fd=fd,dst_dir_fd=fd,follow_symlinks=False)
+   else:os.replace(tmp,p.name,src_dir_fd=fd,dst_dir_fd=fd)
+   published.append(str(p))
+@@ -75,7 +75,7 @@
+   payloads=[]
+   for r in rows:
+    p=P/r['target'];assert p.is_relative_to(P/'portable-runtime/.codex/skills') or p==P/'00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json';guard(p);s=state(p);assert (None if s is None else s['sha256'])==r['pre_sha256'];assert s is None or s['mode']==int(r['expected_mode'],8)
+-   cp=P/r['payload'];assert cp.is_relative_to(O.parent/'license-next6-evidence/primary-repair-v2') and sha(cp)==r['post_sha256'];payloads.append((r,p,cp.read_bytes()))
++   cp=P/r['payload'];assert cp.is_relative_to(O.parent/'license-next6-evidence/primary-repair-v2') and sha(cp)==r['post_sha256'];data=cp.read_bytes();assert digest(data)==r['post_sha256'];payloads.append((r,p,data))
+   for r in plan['new_parent_directories']:
+    p=Path(r['path']);guard(p);assert p.is_relative_to(P/'portable-runtime/.codex/skills') and not p.exists();s=p.parent.lstat();assert stat.S_IMODE(s.st_mode)==r['parent_mode'] and (s.st_dev,s.st_ino)==(r['parent_dev'],r['parent_ino'])
+   review=P/'00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json';old=json.loads(review.read_bytes());new=json.loads(next(bs for r,p,bs in payloads if p==review));names={'structured-text-pipeline','vercel-deploy'};assert {k:v for k,v in old.items() if k!='records'}=={k:v for k,v in new.items() if k!='records'} and [r for r in old['records'] if r['name']not in names]==[r for r in new['records'] if r['name']not in names]

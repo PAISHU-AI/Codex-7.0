@@ -1,0 +1,53 @@
+{
+  "closure_gate": "a supported hold or repeatable quiescence proof must exist before any exact63 replay can claim durable parity",
+  "current_release_authorized": false,
+  "exact63_replay_authorized": false,
+  "forbidden": [
+    "blind exact63 replay",
+    "exact61 rerun",
+    "exact2 rerun",
+    "Portable write",
+    "Live write",
+    "Current",
+    "Queue",
+    "release",
+    "config change",
+    "kill process",
+    "disable service",
+    "restore apply"
+  ],
+  "mutation_authority": false,
+  "required_next_read_only_action": {
+    "minimum_external_state_change": "supported Codex Host restart/reinitialization; no process kill, config edit, service disablement, or Memory write is authorized here",
+    "operation": "supported-host-memory-quiescence-probe",
+    "requirements": [
+      "restart or otherwise reinitialize the Codex Host through a supported user action so current generate_memories=false is loaded before Memory startup",
+      "observe one complete Host Memory startup/turn boundary",
+      "prove no pending/running/leased memory job and no new memory_consolidate_global completion",
+      "prove the 261-file Live tree remains byte/path stable during the observation window",
+      "only then freeze a new exact63 target/prehash plan; do not reuse prior authorization"
+    ]
+  },
+  "root_cause": {
+    "background_task_ruled_out": "no independent memory worker process was observed; Host job is in-process and persisted in memories_1.sqlite",
+    "classification": "PROBABLE_CODEX_HOST_MANAGED_MEMORY_RECONCILIATION",
+    "confidence": "high-mechanism-correlation-but-not-per-file-attribution",
+    "manual_check": true,
+    "not_proved": [
+      "the exact syscall actor for each of the 63 removals",
+      "the precise deletion timestamp",
+      "a supported Host hold/transactional mirror barrier"
+    ],
+    "project_script_ruled_out": "for the bound exact61/exact2/exact7 entries; only transaction-local cleanup/rollback unlink sites exist",
+    "proved": [
+      "A2b exact7 transaction succeeded and its source contains no broad exact63 deletion path",
+      "Codex memory_consolidate_global completed before A2b",
+      "Live rollout file count equals the 143-row Host stage1 managed set",
+      "all 139 Live files exposing thread_id map to Host stage1 rows",
+      "Codex binary contains memory consolidation and startup-pruning lifecycle markers",
+      "no standalone memory worker argv or project background script was observed"
+    ]
+  },
+  "schema_version": "paishu-memory/post-a2b-repair-closure-proposal-v1",
+  "status": "manual_check_waiting_host_lifecycle_quiescence"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "primary-finding-binding-first-observation/v1",
+  "queue_revision": 90,
+  "queue_sha256": "9e85df01400a6edf49cf4540e65188d84fb2ba0172e0c56afdd12af81f633299",
+  "artifact_hashes": {
+    "REMEDIATION-PLAN.md": "38ce2072504363d46fef5d926c847c024832d7e9e138c249309f3630bdc1b04a",
+    "G01-G15-STATUS.json": "c44899939af6e54e224559402233535972aadc83a7be8d8ecfb23f9314debeb4",
+    "GLOBAL-AUDIT-REPORT.md": "9c7e6450d540125858689f2babc69034de6a814010c3b9261595efbe0a289d4b",
+    "FINDINGS.jsonl": "ecd4f38959b71316beb2841d710edea18bbf96174728a2285aaf3d2b59201cd2",
+    "INVENTORY-PARITY.json": "187a827ee4f4df23e6cf2d277f32171566bd481f920ce822c626747c8d2c24b8",
+    "EVIDENCE-INDEX.jsonl": "51b70463aad56c164380f2ae7df326b8ea28b5103a7d3a9cbb264115ae253c1e",
+    "VALIDATION-SUMMARY.md": "793efff756b0b8de8ab49e211db1fea3711c85068b6ddee4a816b7836c9dd414"
+  },
+  "actual_collector_error": "rights_zip_inventory",
+  "actual_collector_exit": 1,
+  "actual_stderr_sha256": "e35e6dbe8b5fd075fb7626464c78d57a56c91d9b8ee051572105e7e3e4d51b6a",
+  "finding_omission_cause": "AUDIT-G15 stored evidence_refs native:AUDIT-PACKAGE-FRESHNESS:<hash>; generator resolves first token native instead of actual task id",
+  "bound_artifacts_changed": false,
+  "historical_domain_results_changed": false,
+  "supported_path_readset": {
+    "generator_signal": "generate_audit_artifacts.py:232-243",
+    "immutable_lineage": "task_queue_parts/part_13.py:182-188",
+    "supplement_api": "task_queue_parts/part_13.py:244-269 (REMEDIATE only)",
+    "supplement_scope": "generate_fresh_audit_supplement.py:103-127,251 (dual audit lineage; custom-Agent parity only)",
+    "retry_api": "task_queue_parts/part_12.py:348-363 (FAILED/BLOCKED only; successful validator cannot retry)",
+    "normal_continuation": "task_queue_parts/part_09.py:607-673 (terminal validated audit; preserves actual lineage)",
+    "sequential_complete_audit_successor": "task_queue_parts/part_09.py:342-395 (new run/audit, exact preserved predecessor; must Root review gates)"
+  }
+}

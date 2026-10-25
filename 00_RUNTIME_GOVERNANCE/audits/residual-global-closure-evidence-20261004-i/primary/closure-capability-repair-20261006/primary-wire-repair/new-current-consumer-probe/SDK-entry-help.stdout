@@ -1,0 +1,13 @@
+usage: task_queue.py [-h]
+                     {_typed-postgres-probe,validate-catalog,init,successor-from-terminated,successor-from-complete-audit,create-remediation-successor-from-partial-closeout,inspect,next,validate-queue,recover-post-exact14-finalization,claim,complete,approve,execute,retry,retry-restore,cancel,supersede,recover-superseded-cancel,terminate-invalid-expired-a3-lease,double-expired-a3-terminal-supersede-v1,terminate-catalog-drift-successor,reconcile,enqueue-findings,record-audit-supplement,record-manual-check-supplement,bind-prebinding-scope,accept-healthy-current,adopt-external-receipt,bind-phase-slices,compatible-resume-engine,recover-pid-prehash-engine,continue-to-remediate} ...
+
+Durable STATUS -> AUDIT -> REMEDIATE control-plane queue. The engine
+deliberately exposes no generic command runner. A catalog may name only a
+handler in ``HANDLER_BUILDERS`` and every handler expands to fixed argv. Queue
+files contain redacted summaries and hashes, never command output.
+
+positional arguments:
+  {_typed-postgres-probe,validate-catalog,init,successor-from-terminated,successor-from-complete-audit,create-remediation-successor-from-partial-closeout,inspect,next,validate-queue,recover-post-exact14-finalization,claim,complete,approve,execute,retry,retry-restore,cancel,supersede,recover-superseded-cancel,terminate-invalid-expired-a3-lease,double-expired-a3-terminal-supersede-v1,terminate-catalog-drift-successor,reconcile,enqueue-findings,record-audit-supplement,record-manual-check-supplement,bind-prebinding-scope,accept-healthy-current,adopt-external-receipt,bind-phase-slices,compatible-resume-engine,recover-pid-prehash-engine,continue-to-remediate}
+
+options:
+  -h, --help            show this help message and exit

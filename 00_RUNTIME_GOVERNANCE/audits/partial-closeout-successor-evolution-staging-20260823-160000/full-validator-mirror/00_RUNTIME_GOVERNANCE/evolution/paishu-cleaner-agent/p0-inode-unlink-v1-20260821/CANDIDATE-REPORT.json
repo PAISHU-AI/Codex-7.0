@@ -1,0 +1,55 @@
+{
+  "schema_version": "paishu/cleaner-p0-inode-unlink-candidate-report-v1",
+  "candidate_id": "p0-inode-unlink-v1-20260821",
+  "status": "WAITING_APPROVAL",
+  "recorded_at": "2026-08-20T17:10:35Z",
+  "frozen_manifest": {
+    "path": "FROZEN-MANIFEST.json",
+    "sha256": "f5132064d237063d88a6ba604915c68ca8ad073978f3efa1c9f6178c91ac35c3"
+  },
+  "candidate_files": [
+    {
+      "path": "staging/paishu-cleaner-agent/scripts/cleanup_engine.py",
+      "sha256": "b38b85f0d6e1f52d4ef7c15981c6cfcc2ac728b3b88291a9ed6ecf96d49c20bd",
+      "size_bytes": 149170
+    },
+    {
+      "path": "staging/paishu-cleaner-agent/contracts/cleanup-safety-contract.md",
+      "sha256": "34c33fa007f3f41be9b119fd1ed09b69c53413504508bb4906694bbfb70830c2",
+      "size_bytes": 11801
+    },
+    {
+      "path": "integration-staging/paishu-cleaner-agent/tests/test_cleanup_engine.py",
+      "sha256": "588cb78ac03ab1432c7219ed77a32118906a9dc7a0a8f2f60e4765eeb5929271",
+      "size_bytes": 59062
+    }
+  ],
+  "behavior": {
+    "supported_target": "single-link regular-file P0 only",
+    "transaction": "same-directory random quarantine rename -> moved inode and stable content fingerprint verification -> name binding recheck -> unlink",
+    "fingerprint_mismatch": "restore same inode when original name is free",
+    "restore_conflict": "preserve isolated inode and return blocked",
+    "missing": "idempotent no-op",
+    "directories": "blocked",
+    "plan_expansion": false,
+    "cli_mutation_enabled": false,
+    "note": "The existing CLI does not manufacture mutation_authority; promotion requires a separately reviewed host/platform authority adapter."
+  },
+  "validation": {
+    "compile": "passed",
+    "tests": "59/59 passed",
+    "fixture_mutation_only": true,
+    "real_p0_targets": "11 read-only bindings; apply not invoked; unchanged"
+  },
+  "scope_boundaries": {
+    "portable_modified": false,
+    "live_modified": false,
+    "real_cleanup_performed": false,
+    "real_targets_deleted": 0,
+    "current_modified": false,
+    "global_agents_modified": false,
+    "memory_modified": false
+  },
+  "promotion_authorized": false,
+  "mutation_authority": false
+}

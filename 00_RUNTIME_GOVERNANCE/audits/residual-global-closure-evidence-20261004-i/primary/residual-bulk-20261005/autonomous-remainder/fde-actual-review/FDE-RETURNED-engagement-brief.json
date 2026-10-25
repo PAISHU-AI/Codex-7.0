@@ -1,0 +1,88 @@
+{
+  "schema_version": "paishu-fde-agent/engagement-brief-v1",
+  "run_id": "fde-review-remainder39-20261005",
+  "engagement_id": "paishu-internal-runtime-remainder39-20261005",
+  "primary_owner": "paishu-cto-agent",
+  "target_user": "PAISHU，真实内部项目用户",
+  "problem_statement": "39 条历史 MANUAL_CHECK 需要与当前覆盖事实区分，且不能改写历史记录。",
+  "desired_outcome": "只读审查 companion、Queue 和七份 Root 回执，报告支持事实、证据限制及下一条件。",
+  "current_workflow": [
+    "CTO 提供有界 REVIEW R0 handoff。",
+    "FDE 实际读取并核验批准文件的字节哈希。",
+    "FDE 返回 partial；CTO 与 Primary/Root 独立验收并接管未完成核对。"
+  ],
+  "baseline": {
+    "observed_state": "handoff 与19个批准文件均匹配冻结 SHA；首次 canonical record lookup 失败，未产生逐条 status/hash 核对结果。",
+    "evidence_status": "partial",
+    "measures": [
+      "companion39行；独立唯一ID与Queue完整集合比较未完成",
+      "七份Root JSON已审实质字段",
+      "0文件写入/外部调用/重试"
+    ]
+  },
+  "success_metrics": [
+    {
+      "name": "source integrity",
+      "pass_condition": "19批准文件哈希一致",
+      "evidence_source": "b36f9f、3cd9b8 exit0"
+    },
+    {
+      "name": "record reconciliation",
+      "pass_condition": "39唯一ID/status/canonicalSHA全部核对",
+      "evidence_source": "338716 exit1，本轮未完成"
+    },
+    {
+      "name": "authority",
+      "pass_condition": "无文件/账号/Queue/Memory/Source/Live/Current写入",
+      "evidence_source": "实际只读工具"
+    }
+  ],
+  "scope": {
+    "in_scope": [
+      "19批准文件/handoff/强制bootstrap",
+      "39声明的回执级审查",
+      "四份返回型receipt"
+    ],
+    "out_of_scope": [
+      "递归引用证据",
+      "Source953/ZIP/CRC/知识源/Memory正文",
+      "历史回填/安装/发布/账号操作",
+      "IMPLEMENT/INTEGRATE/OPERATE",
+      "子Agent/Skill调度"
+    ],
+    "target_systems": [
+      "local workspace evidence files only"
+    ]
+  },
+  "systems": [
+    "K Queue",
+    "CURRENT-REMAINDER39 companion",
+    "seven Root JSON receipts"
+  ],
+  "data_classes": [
+    "internal"
+  ],
+  "constraints": [
+    "REVIEW R0/read_only",
+    "15tools/600seconds/3turns/0retries",
+    "返回JSON、不创建文件",
+    "独立验收未执行"
+  ],
+  "assumptions": [
+    "可信Primary转交CTO handoff/Root授权",
+    "Root回执支持其历史scoped接受，不重新证明底层物理生产"
+  ],
+  "acceptance_criteria": [
+    "批准文件哈希匹配",
+    "原记录核对不能把未完成标passed",
+    "allowlist外声明保留partial",
+    "Parent接管首失败修复与独立验收"
+  ],
+  "source_evidence": [
+    "ACTUAL-CTO-FDE-HANDOFF.json#sha256=20361744da64cd1e3bf8cf6d9cbb6f1a1f759c04c0bec0fe47bf6a23300e618d",
+    "ACTUAL-ENGAGEMENT-BRIEF.json#sha256=125a171bd2c975e05fe2783305e478e87a5c4089b87661eb007378bfcb19f84f",
+    "CURRENT-REMAINDER39-DISPOSITION.json#sha256=c5c74568a5e54d76acd9c8fa74a37adc7f65072e50b026507b083da6bf79ac78",
+    "KQueue#sha256=4160f538f0264924ead217a418b692f4f09806495c01a773ff715b3c8a6edbd0"
+  ],
+  "risk_tier": "R0"
+}

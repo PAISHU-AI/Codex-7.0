@@ -1,0 +1,68 @@
+{
+  "schema_version": "paishu-rule-governor/reference-body-overlay-validation-blocker-v1",
+  "status": "MANUAL_CHECK_OVERLAY_VALIDATION_NONZERO",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 97,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "transaction_validator": {
+    "validator_sha256": "49e216c04d2184efdad205d5104b6ad7bfcb0d48aa4556f0896e4bff67e95b26",
+    "contract_sha256": "77634bbc4573e4ea073a77e067c849cb5897583edd7aa47aff1290188c858541",
+    "test_set_sha256": "58ec456d17d7dab6a37bbbdae23ba63bc88152dc3fc55e3413245ba25d08c3b0",
+    "transaction_scoped": true,
+    "promotion_performed": false,
+    "validator_modified_after_freeze": false
+  },
+  "focused_tests": {
+    "positive_count": 2,
+    "positive_passed": 2,
+    "negative_count": 8,
+    "negative_passed": 8,
+    "total_count": 10,
+    "total_passed": 10,
+    "raw_output_emitted": false
+  },
+  "overlay_validation": {
+    "baseline_run_count": 1,
+    "candidate_run_count": 1,
+    "at_least_one_nonzero": true,
+    "individual_return_codes_persisted": false,
+    "validation_receipt_created": false,
+    "retry_performed": false,
+    "failure_class": "OVERLAY_VALIDATION_NONZERO_EVIDENCE_INCOMPLETE"
+  },
+  "phase3": {
+    "portable_overlay_runs": 0,
+    "full_runtime_overlay_runs": 0,
+    "temporary_package_builds": 0,
+    "status": "NOT_STARTED"
+  },
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "v9_candidate_modified": false,
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "raw_output_emitted": false,
+  "actual_write_scope": [
+    "new v13 isolated staging directory",
+    "transaction-scoped validator",
+    "validator contract",
+    "focused test-set",
+    "v13 freeze-and-run executor",
+    "this combined blocker"
+  ],
+  "rollback": "temporary overlays released; no real state rollback required",
+  "next_boundary": "The frozen overlay invocations require a new evidence-capture transaction that records each return code and output hashes before evaluating pass/fail; v13 may not be retried."
+}

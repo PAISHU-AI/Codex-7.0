@@ -1,0 +1,74 @@
+{
+  "schema_version": "paishu-rule-governor/current-v2-temp-current-exact5-context-drift-blocker-v1",
+  "status": "BLOCKED_EXACT5_REDACTION_CONTEXT_DRIFT",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 98,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "focused_gate": {
+    "occurrence_ledger_sha256": "ec77416891b5e027cddce60d64666115f7f0f01711252f116856383f871ade60",
+    "result_receipt_sha256": "96dc9a02915bab29d112b69d11af026473cf729cd0dde4d4192d04edcbc8e041",
+    "test_count": 13,
+    "test_passed": 13,
+    "baseline_passed": true,
+    "candidate_passed": true
+  },
+  "overlay_gate": {
+    "receipt_sha256": "c63839ab89e9dc1b404ef7e83e620525f3a88b931613bc0b8fbcd7416260d2b9",
+    "decision_sha256": "81fd1c82b51cb40bd682c17a610d0a6c93813290f2ece91f9523979507e7dfa6",
+    "portable_only_runs": 1,
+    "portable_only_passed": 1,
+    "full_runtime_runs": 1,
+    "full_runtime_passed": 1,
+    "temporary_overlays_released": true
+  },
+  "temporary_current_build": {
+    "build_run_count": 1,
+    "result": "FAILED",
+    "failure_gate": "exact5_package_only_redaction_context",
+    "error_code": "EXACT5_REDACTION_CONTEXT_DRIFT",
+    "temporary_build_directory_exists": true,
+    "temporary_file_count": 1,
+    "real_current_write": false,
+    "retry_performed": false,
+    "alternate_locator_used": false
+  },
+  "unreached_package_gates": {
+    "exact5_redaction_passed": 0,
+    "exact7_private_exclusion_runs": 0,
+    "print_image_exact8_exclusion_runs": 0,
+    "zip_integrity_runs": 0,
+    "memory_parity_runs": 0,
+    "manifest_runtime_parity_runs": 0,
+    "white_label_runs": 0,
+    "installer_syntax_runs": 0,
+    "checksum_runs": 0,
+    "promotion_proposal_created": false
+  },
+  "raw_values_emitted": false,
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "v9_candidates_unchanged": true,
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "v17 transaction staging artifacts",
+    "temporary runtime overlay artifacts released after validation",
+    "one partial temporary Current build file",
+    "this combined blocker"
+  ],
+  "rollback": "not_required_real_state_unchanged; partial temporary build retained as failed evidence",
+  "next_boundary": "The frozen exact5 locator must be re-bound to the candidate-modified package member with a new context hash and unchanged record identity before a new single build attempt."
+}

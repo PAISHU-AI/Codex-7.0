@@ -1,0 +1,149 @@
+{
+  "schema_version": "paishu-rule-governor/agent-portable-promotion-proposal-v1",
+  "proposal_id": "FINDING-GENERATOR-PORTABLE-PROMOTION-20260823-030000-V2",
+  "status": "WAITING_APPROVAL",
+  "action_class": "A1",
+  "mutation_authority": false,
+  "authorized_now": false,
+  "runtime_mutation_performed": false,
+  "handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "EVOLVE_AGENT",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION"
+  },
+  "source_lineage": {
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "run_id": "run-20260823-020000-progressive-routing-full-closure-fresh-successor",
+    "queue_revision": 105,
+    "queue_sha256": "634ba05704e66818d7cbb713b99a414289ca707ed94fd157b03a0ce49f73b057",
+    "audit_id": "audit-20260823-020000",
+    "artifact_set_sha256": "e732ae061157592361c557ccc8cb745b69deb8e1520bd186f49066f4d6deaad4",
+    "finding_snapshot_sha256": "6d2e06ce04e31836b07b38b96a43a8625809174b206a16885823473f4125adcf"
+  },
+  "target_bindings": [
+    {
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/candidate/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "pre_sha256": "24e27a69ef84a5f72187929a3b6cdb115d96c7a6d6155395ad50af634f25de2b",
+      "post_sha256": "c470051629d74a8f50fa0a4ae5bd2c9a730c581854b3216e81a02fdeb531a9a0",
+      "mode": "0644",
+      "operation": "atomic-replace"
+    },
+    {
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/candidate/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+      "pre_sha256": "123dbbd3a50269863ea26820b9ad5cf66ab24a571b4dc6d5896bfe0252dddb12",
+      "post_sha256": "ced425dbb9d1fddf227a7fa614b75243f263ffe34c39bf1d8affbfec3e9454a2",
+      "mode": "0644",
+      "operation": "atomic-replace"
+    }
+  ],
+  "digests": {
+    "target_set_sha256": "fd2d8808e47ddbb15b313c811aad52e70a5a3f595b2826127551eefc4eba705f",
+    "apply_sha256": "855438204d7aebb7d4d5701d0ce3ac9fa66f454b8a6b1e8f5d8fd3ecefbca731",
+    "candidate_tree_sha256": "1f3e0b33154d7bab5ddc0814987aa7eade3792952467b2888f6c1ae3fc53f67e",
+    "closure_sha256": "48c6e3ce6decf3ef1597074bc11e2cb21277f75a0754329e4ad7176f85728054",
+    "plan_sha256": "38d20fc723afe5226e90c8620e1fadee71d81ea8c35cfccc54538ca004ea93d8"
+  },
+  "digest_inputs": {
+    "target_order": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py"
+    ],
+    "closure_required_gates": [
+      "focused-17",
+      "strict-seven-artifact",
+      "portable-only-full-786",
+      "routing-35",
+      "governance-master-8",
+      "syntax",
+      "secret-scan"
+    ],
+    "plan_prohibited": [
+      "Live",
+      "Current",
+      "Queue",
+      "Audit originals",
+      "Manifest",
+      "Memory",
+      "Skill",
+      "delete",
+      "install",
+      "provider",
+      "publish",
+      "permission",
+      "restore apply"
+    ]
+  },
+  "digest_spec": {
+    "canonical_json": "UTF-8, sorted keys, compact separators, no trailing newline",
+    "target_set": "sha256(canonical_json({schema_version:'paishu-rule-governor/target-set-v1',targets:[ordered absolute target paths]}))",
+    "apply": "sha256(canonical_json({schema_version:'paishu-rule-governor/apply-bindings-v1',bindings:target_bindings}))",
+    "candidate_tree": "sha256(canonical_json({files:{absolute source path:post_sha256}}))",
+    "closure": "sha256(canonical_json({schema_version,target_set_sha256,apply_sha256,candidate_tree_sha256,required_gates}))",
+    "plan": "sha256(canonical_json({schema_version,action_class,operation,target_set_sha256,apply_sha256,closure_sha256,rollback,prohibited}))"
+  },
+  "validation": {
+    "evaluation_report": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/finding-generation-evolution-staging-20260823-030000/FINDING-GENERATOR-EVALUATION-REPORT.json",
+    "focused": "17/17",
+    "fresh_g05_replay": "G01,G08,G15 only",
+    "strict_seven_artifact": "pass",
+    "portable_only_full_overlay": "786 tests; 35/35 routing; 8/8 Governance Master; errors=0",
+    "syntax": "pass",
+    "secret_scan": "pass"
+  },
+  "apply_contract": {
+    "writer": "independent Rule Governor",
+    "preflight": "reverify proposal file SHA, both source posthashes, both target prehashes/modes/no-symlink/parents and all protected bindings",
+    "operation": "one preimage-bound atomic replace per exact target",
+    "rollback": "restore both bound preimages on any apply or postgate failure",
+    "postgates": [
+      "2/2 source-to-Portable byte parity",
+      "focused generator tests",
+      "strict seven-artifact generation and validation",
+      "full Portable-only CEO validator",
+      "syntax and secret scan",
+      "Queue rev105 and Audit originals unchanged"
+    ]
+  },
+  "dependency_order": [
+    "independent Rule Governor preflight",
+    "capture two bound preimages",
+    "atomic replace generate_audit_artifacts.py",
+    "atomic replace test_generate_audit_artifacts.py",
+    "2/2 byte parity",
+    "focused and strict seven-artifact validation",
+    "full Portable-only CEO validation",
+    "receipt and stop at Live A2 boundary"
+  ],
+  "prohibited": [
+    "Live",
+    "Current",
+    "Queue rev105",
+    "Audit or Finding originals",
+    "Manifest",
+    "Memory",
+    "Skill",
+    "delete",
+    "install",
+    "provider",
+    "publish",
+    "permission change",
+    "restore apply"
+  ],
+  "unique_authorization_sentence": "我批准独立 Rule Governor 按 FINDING-GENERATOR-PORTABLE-PROMOTION-PROPOSAL-V2 的当前文件 SHA、target-set fd2d8808e47ddbb15b313c811aad52e70a5a3f595b2826127551eefc4eba705f、apply 855438204d7aebb7d4d5701d0ce3ac9fa66f454b8a6b1e8f5d8fd3ecefbca731、closure 48c6e3ce6decf3ef1597074bc11e2cb21277f75a0754329e4ad7176f85728054 和 plan 38d20fc723afe5226e90c8620e1fadee71d81ea8c35cfccc54538ca004ea93d8，原子提升其中两个 Canonical Portable targets；不得写 Live、Current、Queue、Audit 原件、Manifest、Memory 或 Skill。",
+  "source_evidence": {
+    "original_proposal_sha256": "145df77daf6283c79f39a8d33d882920d56d8776bcee5086ddc7d29bc392f818",
+    "prior_compensation_receipt_sha256": "98e9754083d5f6cea4be825a702c14cb95f7f0f662e3d4c88790614d1b169c4b",
+    "historical_test_promotion_receipt_sha256": "4afd364df709ebbdf5f073130529cf86d3e642763b2fe6fc861f171e5c661091",
+    "historical_test_post_sha256": "19a2a2af544975a654775ca406361a7ea4ae4f8e278f765547e192ae2e49f445"
+  },
+  "refreeze": {
+    "reason": "historical predecessor test-only Portable promotion completed",
+    "target_set_unchanged": true,
+    "apply_unchanged": true,
+    "candidate_tree_unchanged": true,
+    "real_combined_full_gate": "786"
+  }
+}

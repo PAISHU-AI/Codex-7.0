@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py", line 690, in <module>
+    main()
+    ~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py", line 637, in main
+    profile = engine.current_profile_exit_gate(args.current_memory_profile_queue, PROJECT)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 837, in current_profile_exit_gate
+    queue = load_queue(queue_path)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py", line 10, in load_queue
+    validate_queue_data(
+    ~~~~~~~~~~~~~~~~~~~^
+        value,
+        ^^^^^^
+    ...<6 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_08.py", line 616, in validate_queue_data
+    validate_result(stored_result, task_id, record, queue)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_10.py", line 545, in validate_result
+    validate_fresh_memory_settlement(value.get("memory_settlement"), outcome)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py", line 40, in validate_fresh_memory_settlement
+    return _v8_profile().validate_settlement(value, outcome)
+           ~~~~~~~~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_17.py", line 14, in _v8_profile
+    from current_profile_v8 import CurrentProfileV8
+ModuleNotFoundError: No module named 'current_profile_v8'

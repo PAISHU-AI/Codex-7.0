@@ -1,0 +1,66 @@
+{
+  "schema_version": "paishu-rule-governor/portable-promotion-compensation-receipt-v1",
+  "proposal_sha256": "145df77daf6283c79f39a8d33d882920d56d8776bcee5086ddc7d29bc392f818",
+  "status": "COMPENSATED",
+  "mutation_authority": false,
+  "runtime_mutation_performed": true,
+  "final_runtime_diff": false,
+  "rollback_used": true,
+  "bindings": {
+    "target_set_sha256": "fd2d8808e47ddbb15b313c811aad52e70a5a3f595b2826127551eefc4eba705f",
+    "apply_sha256": "855438204d7aebb7d4d5701d0ce3ac9fa66f454b8a6b1e8f5d8fd3ecefbca731",
+    "closure_sha256": "164562e924db5d770fad015dfc3070c089ee20841d1531bf85bc7dea7146aca1",
+    "plan_sha256": "2736b0dcdc699d0f56773f63f8e76ad742cc78d9de4e0d1c9b5eb6e45276657d"
+  },
+  "preflight": "PASS",
+  "apply": {
+    "target_count": 2,
+    "posthash_parity": true,
+    "unexpected_targets": 0
+  },
+  "postgates": {
+    "focused_generator_tests": "17/17 PASS",
+    "fresh_g05_replay": "PASS",
+    "temporary_seven_artifact_generation_and_strict_validation": "PASS",
+    "routing": "35/35 PASS",
+    "governance_master": "8/8 PASS",
+    "catalog": "1.4.0/104/15 PASS",
+    "registry": "5/17 PASS",
+    "full_real_portable_validator": "FAIL: 1 unrelated historical predecessor fixture error among 785 discovered tests",
+    "syntax": "PASS",
+    "secret_scan": "PASS"
+  },
+  "first_failed_gate": {
+    "test_id": "test_historical_predecessor_validator.HistoricalPredecessorValidatorTests.test_exact_historical_predecessor_is_eligible",
+    "error_class": "QueueError",
+    "error_code": "CATALOG_DRIFT_SUCCESSOR_TERMINAL",
+    "redacted_reason": "The test expects the preserved Queue to remain rev111 nonterminal, while Phase A legally terminated it as rev112 CANCELLED/CLOSEOUT before this promotion transaction."
+  },
+  "compensation": {
+    "restored": [
+      {
+        "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py",
+        "restored_sha256": "24e27a69ef84a5f72187929a3b6cdb115d96c7a6d6155395ad50af634f25de2b",
+        "mode": "0644"
+      },
+      {
+        "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py",
+        "restored_sha256": "123dbbd3a50269863ea26820b9ad5cf66ab24a571b4dc6d5896bfe0252dddb12",
+        "mode": "0644"
+      }
+    ],
+    "complete": true
+  },
+  "protected_poststate": {
+    "queue_rev105_sha256": "634ba05704e66818d7cbb713b99a414289ca707ed94fd157b03a0ce49f73b057",
+    "audit_tree_sha256": "be9e28cf03680a753eacc324b8d69067bf3d8f076b30a627a127360e57a8453e",
+    "finding_snapshot_sha256": "6d2e06ce04e31836b07b38b96a43a8625809174b206a16885823473f4125adcf",
+    "live_agent_tree_sha256": "bdd78eeeda1b09155c483daa2e2654fecaa0ef2d783fa9c0ea7855eb5ef20c12",
+    "current_tree_sha256": "c585c7e6b2fcbfa97ae99c93b003bf1848a79454eae5715ea314f5ff6c94877c",
+    "manifest_tree_sha256": "4d74d6c136b8956f60f9cb0e61424bf8a788428206be3e79f4883710344c682a",
+    "runtime_version_sha256": "f18cffb592430ed6452a6868fd9ea38efa949fd3635fb710d28d250d9452243f",
+    "unchanged": true
+  },
+  "live_a2_proposal_created": false,
+  "next_boundary": "Freeze a separate test-only historical-predecessor fixture correction that no longer treats the intentionally superseded rev112 Queue as a rev111 eligible source; then rerun a new Finding-generator Portable promotion transaction under fresh hashes."
+}

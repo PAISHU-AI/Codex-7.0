@@ -1,0 +1,24 @@
+{
+  "schema_version": "paishu-ceo-agent/exact14-task-queue-overlay-v1",
+  "status": "design-only-not-applicable-directly",
+  "base_sha256": "22a44e0d2d7d8ae7ebdecc57b37d0c8afeb6692f718922e1ce52b69e0c23ecd0",
+  "required_changes": [
+    "register generate-runtime-governance-manifests-exact14 builder",
+    "add exact14 preflight profile that validates queue-bound plan and authorization before claim",
+    "bind exact 14 realpaths/prehashes/modes, generator hash, Queue/Audit/catalog/engine identities and installed-by-route absence",
+    "pass canonical absolute plan and mode-0600 authorization to exact_manifest_transaction.py",
+    "parse successful stdout/receipt and require 14 posthashes, rollback_used=false, legacy_deleted=false and no extra outputs before SUCCEEDED",
+    "record only redacted receipt hashes in Queue"
+  ],
+  "missing_current_interfaces": [
+    "A2 command approval fields for plan/authorization paths",
+    "execute CLI arguments or Queue ledger fields for exact14 plan/authorization",
+    "manifest receipt validation and settlement hook"
+  ],
+  "invariants": {
+    "A1_A2_bridge_unchanged": true,
+    "approval_thresholds_unchanged": true,
+    "non_manifest_handler_semantics_unchanged": true,
+    "legacy_catalog_reconstruction_preserved": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "paishu-rule-governor/current-v2-exact30-candidate-target-grouping-blocker-v1",
+  "status": "BLOCKED_TARGET_GROUPING_DRIFT",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 96,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "phase1": {
+    "status": "PASS",
+    "evidence_map_sha256": "b073845081be831148519a5c97199c26a3acb50194782ce62adbfa4a051e667c",
+    "transformation_map_sha256": "fcfef8500070de91c3e4047cda60079507674c7ff7a18a51ef60d08e1d7d8f9d",
+    "candidate_proposal_sha256": "2a14339a63cd0ed3204792245d1c29103fb1c43babfd2c592951117de54f0876",
+    "record_count": 30,
+    "classification_counts": {
+      "env_reference": 2,
+      "nonliteral_expression": 22,
+      "safe_placeholder": 3,
+      "config_literal": 3,
+      "real_or_unresolved": 0
+    },
+    "raw_values_emitted": false
+  },
+  "phase2_forced_stop": {
+    "gate": "changed_record_to_source_target_grouping",
+    "changed_record_count": 6,
+    "expected_unique_changed_source_count": 4,
+    "actual_unique_changed_source_count": 2,
+    "error_code": "CHANGED_TARGET_GROUPING_DRIFT",
+    "candidate_root_created": false,
+    "candidate_count": 0,
+    "retry_performed": false,
+    "grouping_relaxed": false
+  },
+  "unreached": [
+    "candidate field diff",
+    "language syntax and parser gates",
+    "exact30 candidate reclassification",
+    "focused owner tests",
+    "Portable-only overlay validator",
+    "full runtime overlay validator",
+    "temporary Current-v2 build",
+    "package and checksum gates",
+    "promotion proposal"
+  ],
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new v7 isolated staging directory",
+    "Phase1 evidence map",
+    "Phase1 transformation map",
+    "mutation_authority=false candidate proposal",
+    "v7 execution sources",
+    "this combined blocker"
+  ],
+  "rollback": "not_required_no_candidate_or_runtime_apply",
+  "next_boundary": "The six frozen transformations must be re-frozen against their actual two-source grouping before candidate generation; this v7 candidate phase may not be retried."
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "paishu-cio/g12-bounded-findings-v1",
+  "checked_at": "2026-10-04T16:11:30.902884+00:00",
+  "new_source_review_items": 4,
+  "not_queue_findings": true,
+  "Source_edit": false,
+  "runtime_mutation": false,
+  "findings": [
+    {
+      "id": "G12-RECORD-REPLAY-NOT-IDEMPOTENT",
+      "severity": "bounded_contract_caveat",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/repetition_store.py",
+      "lines": "344-378",
+      "evidence_type": "actual Source control-flow review; no record call",
+      "fact": "record_fingerprint uses INSERT and converts any UNIQUE IntegrityError to duplicate or conflicting fingerprint evidence; it does not compare-and-noop same evidence.",
+      "implication": "Never retry blindly after uncertain outcome; exact event/source existence needs authorized redacted query."
+    },
+    {
+      "id": "G12-TWO-RECORDS-NOT-ATOMIC",
+      "severity": "bounded_contract_caveat",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/repetition_store.py",
+      "lines": "344-378,438-447",
+      "evidence_type": "actual Source control-flow review",
+      "fact": "One command validates one fingerprint and commits one SQLite transaction. Two independent CLI calls do not share atomicity.",
+      "implication": "Second failure leaves first committed; no rollback/deletion or invented recovery authority."
+    },
+    {
+      "id": "G12-READONLY-NOT-RAW-EXPORT",
+      "severity": "capability_boundary",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/repetition_store.py",
+      "lines": "331-341,381-423",
+      "evidence_type": "Source + mocked SQL-routing instrumented case; not private DB invocation",
+      "fact": "candidates selects grouped redacted columns under mode=ro and PRAGMA query_only. It is aggregate qualification, not exact per-event duplicate query, raw Memory export or model attestation.",
+      "implication": "Public candidate API cannot alone close replay-preflight or Host Memory byte reconciliation."
+    },
+    {
+      "id": "G12-RECOVERY-INIT-SEPARATE",
+      "severity": "excluded_mutation",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/repetition_store.py",
+      "lines": "282-328",
+      "evidence_type": "actual Source control-flow review",
+      "fact": "init creates schema/file and failure path removes newly created file; it rejects an existing database.",
+      "implication": "Existing Host database must not be initialized as a repair fallback."
+    }
+  ],
+  "actual_read_api_probes": 6,
+  "probe_scope": "two exact existing redacted fingerprints, invalid thresholds, missing database fail closed; one SQL-route mock explicitly labelled",
+  "not_proved": "exhaustive installed-script recovery/idempotency, write behavior or Host DB state"
+}

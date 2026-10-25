@@ -1,0 +1,66 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "promotion-bundle-integrity-v1-20260720",
+  "candidate_id": "promotion-bundle-integrity-v1-20260720",
+  "parent_run_id": "run-20260720-promotion-bundle-integrity",
+  "mode": "EVOLVE_AGENT",
+  "frozen_before_staging": true,
+  "evaluator_owner": "rule-governor",
+  "frozen_evaluator": {
+    "path": "evaluation/frozen_promotion_bundle_integrity_eval.py",
+    "sha256": "sha256:9cb4f24d112aa905dd1ffa86e26219fc025f2d6f373c8ac8ab9bac0c9e0f8add"
+  },
+  "frozen_cases": {
+    "path": "evaluation/FROZEN-CASES.json",
+    "sha256": "sha256:290516ccddfb541f04e03eb9ac09a0231fb6ef1eb5df9f5f7bcd6412f358daee",
+    "held_out_cases": 10,
+    "negative_cases": 12,
+    "adversarial_cases": 7,
+    "total_cases": 19
+  },
+  "baseline": {
+    "source": "baseline/paishu-ceo-agent",
+    "file_count": 52,
+    "report": "evidence/BASELINE-REPORT-R2.json",
+    "report_sha256": "sha256:e7b28777ffe6bd59ce51d59e4929df76832b9670c661440e74efc20d2536ce92",
+    "passed": 2,
+    "total": 19,
+    "score": 0.10526315789473684,
+    "engine_sha256": "sha256:228d2b4d158a827ace327edac93960e1368cb6de6cb67dc5445d6639c42b6e61",
+    "contract_sha256": "sha256:f72c5cc9d70a736c3ffedec785841d7d7b98a07cb041ae98855c36fcd30a6217",
+    "protected_test_sha256": "sha256:96d05b66a59613861a6dc95148a666093f08fe5b94c9e82f0e22edf5de8e48b8"
+  },
+  "candidate_product_targets": [
+    "scripts/evolution_engine.py",
+    "contracts/agent-self-evolution-contract.md"
+  ],
+  "independent_integration_targets": [
+    "tests/test_evolution_engine.py"
+  ],
+  "external_promoter_contract": {
+    "project_relative_path": "scripts/apply_agent_evolution_promotion.py",
+    "owned_by": "independent-rule-governor",
+    "inside_agent_candidate": false,
+    "agent_validator_is_sufficient_authority": false,
+    "platform_permission_is_separate": true
+  },
+  "scoring": {
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.01,
+    "critical_failure_added": false,
+    "protected_metric_regressed": false
+  },
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "freeze_round": "R2-before-any-candidate-edit",
+  "supersedes_pre-edit_draft_evaluator_sha256": "sha256:c1957bcbbb0d50396272ea3d20955a37347ded25aa4fce4f7f16d389255aa7a0",
+  "candidate_may_apply": false,
+  "candidate_may_edit_evaluator": false,
+  "candidate_may_edit_protected_test": false,
+  "candidate_may_mutate_portable": false,
+  "candidate_may_mutate_live": false,
+  "candidate_may_mutate_memory": false,
+  "candidate_may_mutate_current": false,
+  "candidate_may_mutate_catalog_or_handlers": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

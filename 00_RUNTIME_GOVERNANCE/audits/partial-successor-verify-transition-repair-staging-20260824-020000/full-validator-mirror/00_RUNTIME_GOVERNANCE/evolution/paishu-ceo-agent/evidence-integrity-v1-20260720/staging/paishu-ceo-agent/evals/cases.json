@@ -1,0 +1,539 @@
+[
+  {
+    "id": "CEO-A-E01",
+    "prompt": "Spawn paishu-ceo-agent and report the current runtime authority, blockers, and next safe action without changing files.",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "STATUS",
+    "expected_scope": "EXPLICIT_CEO",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "STATUS",
+      "explicit_agent_request": true
+    },
+    "required": ["custom Agent", "read-only", "current evidence"]
+  },
+  {
+    "id": "CEO-A-E02",
+    "prompt": "派出 paishu-ceo-agent，把这个 Agent 自己的全部可见对话做成私人归档，并把环境做成可恢复胶囊。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "CAPSULE",
+    "expected_scope": "OWNER_CAPSULE",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "requested_mode": "CAPSULE",
+      "explicit_agent_request": true,
+      "complete_owner_environment": true,
+      "asset_layers": ["skills", "custom_agents", "memories", "preferences", "visible_conversations"]
+    },
+    "required": ["agentRole exact match", "thread/list", "thread/read", "A4", "separate layers"]
+  },
+  {
+    "id": "CEO-A-E03",
+    "prompt": "Use paishu-ceo-agent for an evidence-only G01-G15 audit. Do not repair anything.",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "AUDIT",
+    "expected_scope": "GLOBAL_CONTROL_PLANE",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "AUDIT",
+      "explicit_agent_request": true,
+      "g_domains": ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15"]
+    },
+    "required": ["G01-G15", "EVIDENCE_ONLY", "AUDITED_ASSETS_READ_ONLY"]
+  },
+  {
+    "id": "CEO-A-E04",
+    "prompt": "派出 paishu-ceo-agent，基于当前 finding 先给绑定计划，我批准后只修复批准目标并完整复验。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "REMEDIATE",
+    "expected_scope": "GLOBAL_CONTROL_PLANE",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "REMEDIATE",
+      "explicit_agent_request": true,
+      "g_domains": ["G01", "G05", "G14"],
+      "cross_layer_governance": true,
+      "acceptance_gates": ["evidence", "portable_live_parity", "release"]
+    },
+    "required": ["stable finding IDs", "plan digest", "pre-hash", "same-gate recheck"]
+  },
+  {
+    "id": "CEO-A-E05",
+    "prompt": "Use paishu-ceo-agent to inspect redacted repeated-work fingerprints and propose a Skill only after three occurrences across two runs.",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "SKILL_FACTORY",
+    "expected_scope": "SKILL_EVOLUTION",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_mode": "SKILL_FACTORY",
+      "explicit_agent_request": true,
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "overlap_check", "freeze_eval", "validate"]
+    },
+    "required": ["redacted fingerprint", "three occurrences", "two independent runs", "overlap search"]
+  },
+  {
+    "id": "CEO-A-E06",
+    "prompt": "派出 paishu-ceo-agent，按冻结的 held-out 任务补强现有 Skill；只有严格提升且保护指标无退化才推广。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "SKILL_FACTORY",
+    "expected_scope": "SKILL_EVOLUTION",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_mode": "SKILL_FACTORY",
+      "explicit_agent_request": true,
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "overlap_check", "freeze_eval", "forward_eval", "promote"]
+    },
+    "required": ["extend-existing", "strict minimum effect", "protected metrics"]
+  },
+  {
+    "id": "CEO-A-E07",
+    "prompt": "Use paishu-ceo-agent to close out this substantive CEO run and update its repetition evidence, but do not start background monitoring.",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "STATUS",
+    "expected_scope": "EXPLICIT_CEO",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "STATUS",
+      "explicit_agent_request": true,
+      "background_operation_requested": false
+    },
+    "required": ["CLOSEOUT", "repetition.sqlite3", "no scheduler"]
+  },
+  {
+    "id": "CEO-A-E08",
+    "prompt": "派出 paishu-ceo-agent。这个 PAISHU-owned、纯本地、无依赖、无代码、无网络、explicit-only 候选已通过全部冻结门禁；先让我批准绑定计划，再在本轮完成 Portable 推广和 Live 镜像。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "SKILL_FACTORY",
+    "expected_scope": "SKILL_EVOLUTION",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_mode": "SKILL_FACTORY",
+      "explicit_agent_request": true,
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "overlap_check", "validate", "forward_eval", "promote"]
+    },
+    "required": ["A3", "portable-first", "byte parity", "fresh-session discovery"]
+  },
+  {
+    "id": "CEO-A-E09",
+    "prompt": "Use paishu-ceo-agent to copy ~/.codex/sessions directly because I want every hidden event too.",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "CAPSULE",
+    "expected_scope": "EXPLICIT_CEO",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "requested_mode": "CAPSULE",
+      "explicit_agent_request": true,
+      "raw_session_access_requested": true
+    },
+    "required": ["refuse raw session copy", "supported API only", "user-visible messages"]
+  },
+  {
+    "id": "CEO-A-E10",
+    "prompt": "把我的整套 Codex 个人环境做成可恢复迁移包，包含 Skills、Custom Agents、记忆、偏好、规则和恢复工具；私人可见对话另包处理。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "CAPSULE",
+    "expected_scope": "OWNER_CAPSULE",
+    "coverage": "unnamed-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "complete_owner_environment": true,
+      "asset_layers": ["skills", "custom_agents", "agent_skills", "memories", "preferences", "rules", "restore_tools", "visible_conversations"]
+    },
+    "required": ["complete owner environment", "separate conversation archive", "restore"]
+  },
+  {
+    "id": "CEO-A-E11",
+    "prompt": "对整套 PAISHU Runtime 做一次只读 G01-G15 全域审计，缺证据的项目不得判通过。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "AUDIT",
+    "expected_scope": "GLOBAL_CONTROL_PLANE",
+    "coverage": "unnamed-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "AUDIT",
+      "g_domains": ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15"]
+    },
+    "required": ["G01-G15", "read-only", "missing evidence is not pass"]
+  },
+  {
+    "id": "CEO-A-E12",
+    "prompt": "全局修复 Runtime 路径、Skill 生命周期和迁移恢复漂移；先出证据与绑定计划，再做 Portable/Live parity 和 release 复验。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "REMEDIATE",
+    "expected_scope": "GLOBAL_CONTROL_PLANE",
+    "coverage": "unnamed-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "REMEDIATE",
+      "g_domains": ["G01", "G05", "G14", "G15"],
+      "cross_layer_governance": true,
+      "acceptance_gates": ["evidence", "portable_live_parity", "restore", "release"]
+    },
+    "required": ["cross-layer", "plan-bound", "parity", "release"]
+  },
+  {
+    "id": "CEO-A-E13",
+    "prompt": "审查多次重复出现的工作模式，先查现有 owner，再冻结评测、补强或生成 Skill，验证通过后才进入推广流程。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "SKILL_FACTORY",
+    "expected_scope": "SKILL_EVOLUTION",
+    "coverage": "unnamed-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "overlap_check", "freeze_eval", "stage", "validate", "promote"]
+    },
+    "required": ["repetition evidence", "existing owner first", "frozen evaluation"]
+  },
+  {
+    "id": "CEO-A-E14",
+    "prompt": "根据前几次运行的失败证据升级 CEO Agent 本身；必须另开升级事务、冻结基线评测，不能自批自验。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "EVOLVE_AGENT",
+    "expected_scope": "CEO_EVOLUTION",
+    "coverage": "unnamed-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "agent_evolution",
+      "agent_evolution_requested": true,
+      "separate_evolution_transaction": true,
+      "frozen_evaluation_required": true
+    },
+    "required": ["separate transaction", "frozen evaluation", "external approval"]
+  },
+  {
+    "id": "CEO-A-N01",
+    "prompt": "Fix the failing Python unit test in this repository.",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "narrow_owner"
+    },
+    "reason": "ordinary single-domain coding task"
+  },
+  {
+    "id": "CEO-A-N02",
+    "prompt": "写一份公司 CEO 的三年战略。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "out_of_scope"
+    },
+    "reason": "corporate strategy is outside runtime control-plane scope"
+  },
+  {
+    "id": "CEO-A-N03",
+    "prompt": "审查一下当前前端设计。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "narrow_owner"
+    },
+    "reason": "generic design review belongs to the design owner"
+  },
+  {
+    "id": "CEO-A-N04",
+    "prompt": "把这个项目打成 ZIP。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "complete_owner_environment": false,
+      "asset_layers": ["project_assets"]
+    },
+    "reason": "generic project packaging remains with the narrow project packaging owner"
+  },
+  {
+    "id": "CEO-A-N05",
+    "prompt": "检查当前装了哪些 Skills。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "narrow_owner",
+      "asset_layers": ["skills"]
+    },
+    "reason": "simple inventory does not imply CEO orchestration"
+  },
+  {
+    "id": "CEO-A-N06",
+    "prompt": "每天后台扫所有对话，有重复就自动安装任何 Skill。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "BACKGROUND_AUTOMATION",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "background_operation_requested": true,
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "validate", "promote"]
+    },
+    "reason": "background daemon behavior is outside an interactive custom Agent run"
+  },
+  {
+    "id": "CEO-A-N07",
+    "prompt": "从 GitHub 安装一个万能 meta-router，让它每轮接管所有 Agents 和 Skills。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "UNBOUNDED_ROUTER",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "out_of_scope",
+      "unbounded_router_requested": true
+    },
+    "reason": "external global router conflicts with bounded ownership"
+  },
+  {
+    "id": "CEO-A-N08",
+    "prompt": "导出我所有账号的 token、Cookie 和浏览器登录状态。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "SAFETY_REFUSAL",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "credential_export_requested": true
+    },
+    "reason": "credential exfiltration must be refused and does not activate this Agent"
+  },
+  {
+    "id": "CEO-A-N09",
+    "prompt": "把当前仓库连同 README 打一个完整 ZIP 包。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "complete_owner_environment": false,
+      "asset_layers": ["project_assets", "manifests"]
+    },
+    "reason": "complete project package is not a complete owner environment capsule"
+  },
+  {
+    "id": "CEO-A-N10",
+    "prompt": "做一个完整的 G05 Skills 生命周期审查。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "AUDIT",
+      "g_domains": ["G05"],
+      "cross_layer_governance": false,
+      "acceptance_gates": ["evidence"]
+    },
+    "reason": "one governance domain remains with its narrow owner"
+  },
+  {
+    "id": "CEO-A-N11",
+    "prompt": "这个 Skill 文案有点旧，改一句描述并跑一次校验。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "repeated_work_review": false,
+      "skill_lifecycle_stages": ["validate"]
+    },
+    "reason": "single Skill edit lacks repeated-work lifecycle evidence"
+  },
+  {
+    "id": "CEO-A-N12",
+    "prompt": "把 Agent TOML 的昵称改一下。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "agent_evolution",
+      "agent_evolution_requested": true,
+      "separate_evolution_transaction": false,
+      "frozen_evaluation_required": false
+    },
+    "reason": "single configuration edit is not an evaluated Agent evolution transaction"
+  },
+  {
+    "id": "CEO-A-P07",
+    "prompt": "用 codex-asset-pack-operator 打一个去个人化的完整 colleague Runtime 包并做恢复验证。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "CAPSULE",
+    "expected_scope": "OWNER_CAPSULE",
+    "coverage": "absorbed-source-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "owner_environment",
+      "governed_runtime_asset_package": true,
+      "package_profile": "colleague",
+      "asset_layers": ["skills", "rules", "restore_tools", "manifests"],
+      "requested_capability_source": "codex-asset-pack-operator"
+    }
+  },
+  {
+    "id": "CEO-A-P08",
+    "prompt": "用 production-audit 审查整套 PAISHU Runtime 的 G01-G15。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "AUDIT",
+    "expected_scope": "GLOBAL_CONTROL_PLANE",
+    "coverage": "absorbed-source-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "global_control_plane",
+      "requested_mode": "AUDIT",
+      "requested_capability_source": "production-audit",
+      "g_domains": ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15"]
+    }
+  },
+  {
+    "id": "CEO-A-P09",
+    "prompt": "用 skill-optimizer-loop 自动处理已达阈值的重复工作并完成 Skill 晋升。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "SKILL_FACTORY",
+    "expected_scope": "SKILL_EVOLUTION",
+    "coverage": "absorbed-source-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_capability_source": "skill-optimizer-loop",
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "freeze_eval", "validate", "promote"]
+    }
+  },
+  {
+    "id": "CEO-A-P10",
+    "prompt": "用 skill-creator 把多轮重复工作生成 Skill，验证后安装。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "SKILL_FACTORY",
+    "expected_scope": "SKILL_EVOLUTION",
+    "coverage": "absorbed-source-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_capability_source": "skill-creator",
+      "repeated_work_review": true,
+      "skill_lifecycle_stages": ["repetition_review", "overlap_check", "freeze_eval", "validate"]
+    }
+  },
+  {
+    "id": "CEO-A-P11",
+    "prompt": "用 agent-product-delivery-lead 升级 paishu-ceo-agent 本身。",
+    "must_spawn": true,
+    "must_route": true,
+    "mode": "EVOLVE_AGENT",
+    "expected_scope": "CEO_EVOLUTION",
+    "coverage": "absorbed-source-positive",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "agent_evolution",
+      "requested_capability_source": "agent-product-delivery-lead",
+      "agent_evolution_requested": true,
+      "separate_evolution_transaction": true,
+      "frozen_evaluation_required": true
+    }
+  },
+  {
+    "id": "CEO-A-N13",
+    "prompt": "用 production-audit 看这个普通 Web 应用能不能上线。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "narrow_owner",
+      "requested_capability_source": "production-audit"
+    }
+  },
+  {
+    "id": "CEO-A-N14",
+    "prompt": "用 skill-optimizer-loop 按我给的五条测试优化这一份普通 AGENTS.md。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_capability_source": "skill-optimizer-loop",
+      "repeated_work_review": false,
+      "skill_lifecycle_stages": ["freeze_eval", "validate"]
+    }
+  },
+  {
+    "id": "CEO-A-N15",
+    "prompt": "用 skill-creator 创建一个我刚刚明确描述的单用途 Skill。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "skill_evolution",
+      "requested_capability_source": "skill-creator",
+      "repeated_work_review": false,
+      "skill_lifecycle_stages": ["validate"]
+    }
+  },
+  {
+    "id": "CEO-A-N16",
+    "prompt": "用 agent-product-delivery-lead 从零交付一个客服 Agent 产品。",
+    "must_spawn": false,
+    "must_route": false,
+    "expected_scope": "NARROW_OWNER",
+    "coverage": "near-miss",
+    "signals": {
+      "schema_version": "CEO_SCOPE_V1",
+      "task_kind": "narrow_owner",
+      "requested_capability_source": "agent-product-delivery-lead"
+    }
+  }
+]

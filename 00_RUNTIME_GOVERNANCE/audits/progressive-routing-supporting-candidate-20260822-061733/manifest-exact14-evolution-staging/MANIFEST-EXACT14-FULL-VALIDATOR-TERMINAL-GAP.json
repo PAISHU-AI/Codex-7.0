@@ -1,0 +1,73 @@
+{
+  "schema_version": "paishu-ceo-agent/full-validator-terminal-gap-v1",
+  "status": "blocked_evaluation",
+  "mutation_authority": false,
+  "promotion_ready": false,
+  "handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "EVOLVE_AGENT",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION"
+  },
+  "predecessor_gap_sha256": "853e260d4807f92fa240c08f34e1630f4db4b1246cd19c93b0edf0218a6b0063",
+  "target_set_digest": "b2d6b7b8e4a13d8fe89d07dfeedfe25cb41f19e3a3d16f2af6000f33f4bf24fb",
+  "evaluation_plan_digest": "18caaa1eba593b53a1b0012cd20a5fb97b717c5b415847aaa28b26f678686470",
+  "bounded_validator": {
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "elapsed_seconds": 137.924,
+    "exit_code": 1,
+    "terminal_green": false,
+    "result_sha256": "25ea765ec6eaee4b8c09a550656e913a7b8043925c025ee1169597a63434c3ba",
+    "stdout_sha256": "cfaf80f3f4422f3b9f24268a7331be341e00cb6528ca5a6f2e3faca2ee83c90f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "validator_summary": {
+    "portable_only": true,
+    "g_domain_count": 15,
+    "queue_task_count": 104,
+    "queue_domain_owner_count": 15,
+    "internal_capability_count": 5,
+    "unit_test_count": 767,
+    "unit_test_result": "FAILED (failures=1, errors=10)",
+    "routing_eval": "35/35",
+    "governance_master_eval": "8/8",
+    "warnings": 0
+  },
+  "confirmed_findings": [
+    {
+      "id": "FULL-GAP-01",
+      "class": "candidate_contract",
+      "evidence": "The exact14 Agent-owned wrapper resolves outside the E2E temporary project root, while the current exact14 writer preflight confines Python scripts to that project root.",
+      "required_correction": "Constrain the wrapper to the Queue-bound Agent root while independently constraining all manifest targets and parents to the project root."
+    },
+    {
+      "id": "FULL-GAP-02",
+      "class": "candidate_regression_fixture",
+      "evidence": "The existing failure-governance test still requires the stable handler preflight profile value project-writer-manifests, but the candidate changes it to project-writer-manifests-exact14.",
+      "required_correction": "Preserve the stable profile identifier or update the existing regression target under a new exact hash-bound candidate; full-suite green is mandatory either way."
+    },
+    {
+      "id": "FULL-GAP-03",
+      "class": "mirror_fixture_portability",
+      "evidence": "Copied historical Queue fixtures retain absolute source-path bindings and produced termination Queue path binding mismatch inside the relocated mirror.",
+      "required_correction": "Separate candidate failures from relocation-only fixtures using a validator-supported root-rebinding fixture or a fresh isolated Queue fixture; do not rewrite canonical historical evidence."
+    },
+    {
+      "id": "FULL-GAP-04",
+      "class": "evidence_completeness",
+      "evidence": "The current full validator retains only a bounded tail of unit-test failure output. The exact identities of all ten errors are not present in the terminal JSON.",
+      "required_correction": "Use a fresh bounded diagnostic plan that emits a structured failing-test list without rerunning this already-settled full gate indefinitely."
+    }
+  ],
+  "decision": "No Portable promotion proposal may be frozen from this candidate state.",
+  "forbidden": [
+    "Canonical Portable apply",
+    "Live sync",
+    "Current rebuild",
+    "global Queue mutation",
+    "real exact14 manifest transaction",
+    "deletion or installed-by-route cleanup"
+  ],
+  "next_safe_action": "Freeze a new narrow staging-only correction and structured diagnostic plan for FULL-GAP-01 through FULL-GAP-04, then perform one fresh bounded complete validation."
+}

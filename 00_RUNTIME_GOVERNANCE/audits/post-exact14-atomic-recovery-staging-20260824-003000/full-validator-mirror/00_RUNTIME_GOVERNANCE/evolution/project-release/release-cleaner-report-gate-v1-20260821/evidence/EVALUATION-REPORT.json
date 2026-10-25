@@ -1,0 +1,45 @@
+{
+  "schema_version": "paishu/project-release-evaluation-report-v1",
+  "candidate_id": "release-cleaner-report-gate-v1-20260821",
+  "candidate_manifest_sha256": "3f9c3876bcfeea1055ad81f30917b52561499498f0c21db7accbfea8de77b646",
+  "source_report": {
+    "path": "00_RUNTIME_GOVERNANCE/cleanup/current-release-residue-s1-20260821/SCAN-REPORT-V3.json",
+    "sha256": "12217d22378ed8282add9681a26f1f5babb5cfab6fc79979bef00852c478cfff",
+    "candidate_manifest_sha256": "a0060f35e37fc61b821a34eb276e28ae77ce45d7566b818d154ff11895de56e4",
+    "counts": {"P0": 11, "P1": 0, "P2": 0, "P3": 14, "P4": 31},
+    "expected_gate_result_without_receipt": "P0_RECEIPT_REQUIRED"
+  },
+  "fixed_fixtures": [
+    {"case": "valid_exact_report", "result": "PASS"},
+    {"case": "report_missing", "result": "PASS", "expected_error": "CLEANER_REPORT_MISSING"},
+    {"case": "report_hash_drift", "result": "PASS", "expected_error": "CLEANER_REPORT_HASH_DRIFT"},
+    {"case": "candidate_manifest_drift", "result": "PASS", "expected_error": "CLEANER_REPORT_MANIFEST_DRIFT"},
+    {"case": "p0_without_receipt_blocks", "result": "PASS", "expected_error": "P0_RECEIPT_REQUIRED"},
+    {"case": "p3_always_blocks", "result": "PASS", "expected_error": "CLEANER_REPORT_P3_BLOCK"},
+    {"case": "p4_parent_overlap_deduplicated", "result": "PASS", "note": "exact descendant plus explicit exact-parent declaration only; parent P3 remains blocking"},
+    {"case": "p4_without_parent_proof_blocks", "result": "PASS", "expected_error": "CLEANER_REPORT_P4_WITHOUT_PARENT_PROOF"},
+    {"case": "unknown_priority_blocks", "result": "PASS", "expected_error": "CLEANER_REPORT_PRIORITY_UNKNOWN"},
+    {"case": "stale_receipt_blocks", "result": "PASS", "expected_error": "P0_RECEIPT_STALE_TARGET_PRESENT"},
+    {"case": "zero_actionable_passes", "result": "PASS", "actionable_count": 0},
+    {"case": "no_cleanup_authority", "result": "PASS", "cleanup_authority": false, "mutation_performed": false}
+  ],
+  "test_command": "python3 -B integration-staging/tests/test_post_delivery_closeout_contract.py -v",
+  "test_result": {"tests_run": 14, "failures": 0, "errors": 0},
+  "syntax_checks": {"bash_n": "PASS", "python_import": "PASS"},
+  "contract": {
+    "report_path_and_sha256_required": true,
+    "schema_and_complete_s1_scope_required": true,
+    "exact_candidate_manifest_recomputed": true,
+    "p0_requires_exact_success_receipt_and_absent_targets": true,
+    "p1_p2_block": true,
+    "p3_always_blocks": true,
+    "p4_only_deduplicates_with_exact_parent_p3_proof": true,
+    "unknown_stale_missing_fail_closed": true,
+    "zero_actionable_passes": true,
+    "cleanup_authority": false
+  },
+  "actual_target_mutation_performed": false,
+  "cleanup_performed": false,
+  "current_mutated": false,
+  "result": "PASS"
+}

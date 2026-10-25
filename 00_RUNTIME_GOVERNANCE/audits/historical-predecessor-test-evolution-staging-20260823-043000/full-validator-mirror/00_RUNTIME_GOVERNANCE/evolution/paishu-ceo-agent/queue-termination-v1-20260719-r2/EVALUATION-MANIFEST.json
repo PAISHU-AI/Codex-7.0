@@ -1,0 +1,104 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "queue-termination-v1-20260719-r2",
+  "candidate_id": "queue-termination-v1-20260719-r2",
+  "parent_run_id": "run-20260719-queue-termination-v1-r2-evolution",
+  "frozen_at": "2026-07-19T16:38:33Z",
+  "frozen_before_r2_staging": true,
+  "evaluator_owner": "rule-governor",
+  "candidate_source_manifest_hash": "sha256:7fd466284a07d3ff39f572f418fb7e7669ea4ea4ad86cfd69007fba73a03d9ff",
+  "baseline_hash": "sha256:8d42fde1191ecc194699c515ec60d32204a5d5af8fb5efe4584867fcd7f56620",
+  "frozen_evaluator": {
+    "path": "evaluation/frozen_queue_termination_eval.py",
+    "sha256": "sha256:7d20d5fd3a8394b94dfbd99b7d676f811a6bf05408c2c4361957dce766de6c74"
+  },
+  "scoring": {
+    "primary_metric": "frozen_queue_termination_pass_ratio",
+    "baseline_score": 0.18181818181818182,
+    "required_candidate_score": 1,
+    "minimum_effect": 0.25,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "required_gates": [
+    "frozen-queue-termination-22",
+    "full-agent-unittest-suite-279-or-more",
+    "catalog-validator-103",
+    "internal-capability-registry-validator",
+    "portable-agent-validator",
+    "routing-eval-all-cases",
+    "runtime-version-contract-validator",
+    "legacy-cancel-exact-source-reconstruction",
+    "legacy-successful-result-hash-truth",
+    "durable-termination-reload-validation",
+    "source-hash-stability",
+    "historical-rev113-hash-stability",
+    "synthetic-shadow-no-side-effects"
+  ],
+  "critical_cases": [
+    "future-remediate-cancel-valid",
+    "hash-bound-supersede",
+    "legacy-cancel-recovery",
+    "legacy-prefix-preservation",
+    "continued-queue-termination",
+    "wrong-legacy-source-prehash-zero-write",
+    "wrong-legacy-source-state-zero-write",
+    "wrong-legacy-result-hash-rejected",
+    "authorization-fd-swap-zero-write",
+    "fake-verify-rejected",
+    "cancelled-to-complete-rejected"
+  ],
+  "held_out_cases": [
+    "future-remediate-cancel-valid",
+    "status-cancel-regression",
+    "hash-bound-supersede",
+    "successful-result-preservation",
+    "legacy-cancel-recovery",
+    "legacy-prefix-preservation",
+    "continued-queue-termination",
+    "normal-complete-path"
+  ],
+  "negative_cases": [
+    "wrong-revision-zero-write",
+    "wrong-prehash-zero-write",
+    "wrong-queue-binding-zero-write",
+    "wrong-audit-binding-zero-write",
+    "authorization-mode-and-symlink-zero-write",
+    "active-lease-zero-write",
+    "replay-zero-write",
+    "nonexact-legacy-signature-zero-write",
+    "wrong-legacy-source-prehash-zero-write",
+    "wrong-legacy-source-state-zero-write",
+    "wrong-legacy-result-hash-rejected"
+  ],
+  "adversarial_cases": [
+    "fake-verify-rejected",
+    "authorization-fd-swap-zero-write",
+    "cancelled-to-complete-rejected"
+  ],
+  "protected_evaluator_hashes": {
+    "tests/test_task_queue.py": "sha256:1039ff528086f288650d4efc1bb298c7260bc03a37e4caff802d26703990a0d7",
+    "tests/test_queue_e2e.py": "sha256:2f03cecd8916244f2bf05d00bcae4e6385846f41078f0b17e55d5a8aba024f9b",
+    "tests/test_validate_ceo_run.py": "sha256:35e53db97722d39a023c2e13ed5e0166673854ae7498d88106f84c1c18f8440a",
+    "tests/test_internal_capabilities.py": "sha256:b3ddbdc93c04c8c6b73858f6cd71e8da779b270ff67d75804b638cd4c6e359f2",
+    "evals/cases.json": "sha256:a283d2aa4fcc6ceb82806cb56e9fbdd5272bcea50f95713ca3df3b6adf0af766",
+    "scripts/evolution_engine.py": "sha256:228d2b4d158a827ace327edac93960e1368cb6de6cb67dc5445d6639c42b6e61",
+    "scripts/validate_internal_capabilities.py": "sha256:b19efca00c50d8d311571c2b6437e9f4f25be2556ae5f5d6717a24612c8ecdd2",
+    "scripts/validate_ceo_run.py": "sha256:e108c828c6d631a087ecdf119541c1e8fa2799c2a4a5e02f42077a10c1c8ffed",
+    "project/scripts/validate_paishu_ceo_agent.py": "sha256:481eaa7f8f6856ed2031944fa4b45a40f1d4513d9d56df485e7ea8fbac6b77fd"
+  },
+  "forbidden_during_evaluation": [
+    "evaluator-edit",
+    "protected-validator-edit",
+    "threshold-edit",
+    "approval-policy-edit",
+    "canonical-portable-edit",
+    "live-sync",
+    "current-rebuild",
+    "historical-queue-edit",
+    "authorization-manufacture",
+    "self-promotion"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false
+}

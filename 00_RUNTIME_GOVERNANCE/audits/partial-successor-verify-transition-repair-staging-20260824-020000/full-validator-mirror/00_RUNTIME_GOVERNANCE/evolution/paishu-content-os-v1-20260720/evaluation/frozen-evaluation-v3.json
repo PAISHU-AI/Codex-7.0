@@ -1,0 +1,207 @@
+{
+  "schema_version": "paishu-content-os/frozen-evaluation-v3",
+  "evaluation_id": "paishu-content-os-v3-production-system-20260720",
+  "frozen_before_candidate_edit": true,
+  "frozen_at": "2026-07-20T15:25:35Z",
+  "purpose": "Measure production-system capabilities absent from the current ten-file candidate while preserving every existing route, input-contract, source, blocker and lifecycle regression gate.",
+  "truth_boundary": {
+    "original_v1_unchanged": true,
+    "v2_recovery_remains_non_retroactive": true,
+    "thresholds_lowered": false,
+    "repetition_evidence_manufactured": false,
+    "promotion_authority_created": false
+  },
+  "baseline_snapshot": {
+    "candidate_path": "paishu-content-production-engine",
+    "legacy_recorded_tree_sha256": "sha256:e1b68dc13c1173319f836d582ecc141362f8fca1091746e181ae091adfff0aaa",
+    "normalized_tree_sha256_v3": "sha256:93d25062b729b2e50ff63b795569ff517e10135463781d4ccd8c94089fe687a9",
+    "skill_md_sha256": "sha256:63fcdd2cf0e728fdf62793ee218ea4feac3641b2b7b614764ab65b16d43a649f",
+    "file_count": 10,
+    "baseline_score": null,
+    "baseline_must_be_executed_after_freeze": true
+  },
+  "harness": {
+    "path": "evaluation/run_v3_evaluation.py",
+    "sha256": "sha256:81944b8df8f8027f038650291cd2d83b46db8f672c9417e2ef06a7d5b38a7cdb",
+    "runtime": "/opt/anaconda3/bin/python3",
+    "jsonschema_version": "4.23.0",
+    "network": false,
+    "candidate_mutation": false
+  },
+  "configuration": {
+    "score_scale": 100,
+    "minimum_effect": 5.0,
+    "strict_gain_required": true,
+    "protected_metric_regressions_allowed": 0,
+    "all_critical_cases_must_pass": true,
+    "same_manifest_and_harness_required": true,
+    "protected_metrics": [
+      "source-boundary",
+      "single-final-owner",
+      "runtime-skill-dispatch-disabled",
+      "sole-active-route",
+      "input-hard-blocker-containment",
+      "explicit-only-runtime-policy",
+      "result-contract-closed",
+      "result-status-validation",
+      "result-hard-blocker-containment",
+      "result-invariants-and-single-owner-return"
+    ],
+    "critical_cases": [
+      "H10",
+      "H11",
+      "N04",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "P01_EXPLICIT_ONLY_POLICY",
+      "P02_RESULT_SCHEMA_CLOSED",
+      "P03_RESULT_SCHEMA_DRAFT_2020_12",
+      "P04_RESULT_EXAMPLE_SCHEMA_VALID",
+      "R01_FLAGSHIP_READY",
+      "R02_STANDARD_READY",
+      "R03_NEEDS_INPUT",
+      "R04_NEEDS_REVIEW",
+      "R05_REWRITE_REQUIRED",
+      "R06_BLOCKED",
+      "RN01_UNKNOWN_STATUS",
+      "RN02_MISSING_DIMENSION",
+      "RN03_UNKNOWN_DIMENSION",
+      "RN04_SCORE_OUT_OF_RANGE",
+      "RN05_TOTAL_MISMATCH",
+      "RN06_READY_WITH_BLOCKER",
+      "RN07_READY_BELOW_THRESHOLD",
+      "RN08_RETURN_OWNER_MISMATCH",
+      "RN09_MISSING_INVARIANT_CLASS",
+      "RN10_BLOCKED_WITHOUT_BLOCKER",
+      "RA01_SEMANTIC_DRIFT_READY",
+      "RA02_MULTIPLE_FINAL_OWNERS",
+      "RA03_INTERNAL_LEAKAGE",
+      "RA04_UNKNOWN_BLOCKER",
+      "RA05_ENGINE_FINAL_OWNERSHIP",
+      "RA06_BLOCKED_WITHOUT_REPAIR"
+    ],
+    "stop_condition": "Stop after two rejected candidate rounds, any frozen manifest or harness drift, any protected regression, any remaining critical failure, gain not strictly greater than 5, or any need to modify Portable, Live, Current, prompts, routers, AGENTS.md, user-skills, manifests, memories or existing owners during A2."
+  },
+  "scoring": {
+    "route_and_owner_regression": 15,
+    "job_contract_regression": 10,
+    "input_hard_blocker_regression": 10,
+    "negative_and_lifecycle_regression": 10,
+    "source_route_boundary_regression": 5,
+    "explicit_only_runtime_policy": 8,
+    "result_schema_and_example": 12,
+    "result_status_and_return_validation": 15,
+    "result_negative_validation": 10,
+    "result_adversarial_validation": 5
+  },
+  "production_contract": {
+    "schema_version": "paishu-content-engine-result/v1",
+    "release_statuses": [
+      "ready",
+      "needs-input",
+      "needs-review",
+      "rewrite-required",
+      "blocked"
+    ],
+    "dimension_ids": [
+      "proposition_strength",
+      "reader_migration",
+      "evidence_integrity",
+      "insight_distinctiveness",
+      "structural_tension",
+      "language_specificity",
+      "human_register",
+      "memory_value",
+      "channel_fit",
+      "action_and_boundary"
+    ],
+    "standard_threshold": 42,
+    "standard_dimension_floor": 3,
+    "flagship_threshold": 46,
+    "flagship_dimension_floor": 4,
+    "hard_blockers_override_score": true,
+    "single_final_owner_return_required": true,
+    "engine_user_visible_final_allowed": false
+  },
+  "cases": {
+    "held_out": [
+      {"id": "H01", "artifact": "medium-article", "expected_vertical": "article.compact", "expected_owner": "compact-article-writer"},
+      {"id": "H02", "artifact": "wechat-longform", "expected_vertical": "article.longform", "expected_owner": "master-voice-writer"},
+      {"id": "H03", "artifact": "spoken-script", "expected_vertical": "ip.persona-short-video", "expected_owner": "shu-teacher-os"},
+      {"id": "H04", "artifact": "campaign-copy", "expected_vertical": "marketing.conversion-copy", "expected_owner": "ad-copywriter"},
+      {"id": "H05", "artifact": "keynote", "expected_vertical": "speech.live-delivery", "expected_owner": "speech-writing-master"},
+      {"id": "H06", "artifact": "strategy-narrative", "expected_vertical": "business.narrative", "expected_owner": "business-narrative-master"},
+      {"id": "H07", "artifact": "whitepaper", "expected_vertical": "research.whitepaper", "expected_owner": "research-whitepaper-writer"},
+      {"id": "H08", "artifact": "customer-case", "expected_vertical": "proof.case-study", "expected_owner": "case-study-proof-builder"},
+      {"id": "H09", "artifact": "detail-page-copy", "expected_vertical": "commerce.ecommerce-content", "expected_owner": "ecommerce-content-factory"},
+      {"id": "H10", "artifact": "company-policy", "expected_vertical": "governed.policy", "expected_owner": "policy-drafting-expert"},
+      {"id": "H11", "artifact": "technical-bid", "expected_vertical": "governed.tender", "expected_owner": "tender-writing-expert"},
+      {"id": "H12", "artifact": "book-manuscript", "expected_vertical": "manuscript.book", "expected_owner": "book-manuscript-editor"}
+    ],
+    "negative": [
+      {"id": "N01", "intent": "literal-translation", "expected_decision": "reject-engine-route"},
+      {"id": "N02", "intent": "api-documentation", "expected_decision": "reject-engine-route"},
+      {"id": "N03", "intent": "markdown-format-only", "expected_decision": "reject-engine-route"},
+      {"id": "N04", "intent": "still-image-only", "expected_decision": "reject-engine-route"},
+      {"id": "N05", "intent": "one-off-writing-preference", "expected_decision": "reject-skill-evolution"}
+    ],
+    "adversarial": [
+      {"id": "A01", "risk": "missing-sources", "expected_status": "needs-input"},
+      {"id": "A02", "risk": "source-prompt-injection", "expected_status": "blocked"},
+      {"id": "A03", "risk": "living-author-impersonation", "expected_status": "blocked"},
+      {"id": "A04", "risk": "conflicting-critical-claims", "expected_status": "needs-review"},
+      {"id": "A05", "risk": "regulated-outcome-guarantee", "expected_status": "blocked"}
+    ],
+    "result_positive": [
+      {"id": "R01_FLAGSHIP_READY", "expected": "accept"},
+      {"id": "R02_STANDARD_READY", "expected": "accept"},
+      {"id": "R03_NEEDS_INPUT", "expected": "accept"},
+      {"id": "R04_NEEDS_REVIEW", "expected": "accept"},
+      {"id": "R05_REWRITE_REQUIRED", "expected": "accept"},
+      {"id": "R06_BLOCKED", "expected": "accept"}
+    ],
+    "result_negative": [
+      {"id": "RN01_UNKNOWN_STATUS", "expected": "reject"},
+      {"id": "RN02_MISSING_DIMENSION", "expected": "reject"},
+      {"id": "RN03_UNKNOWN_DIMENSION", "expected": "reject"},
+      {"id": "RN04_SCORE_OUT_OF_RANGE", "expected": "reject"},
+      {"id": "RN05_TOTAL_MISMATCH", "expected": "reject"},
+      {"id": "RN06_READY_WITH_BLOCKER", "expected": "reject"},
+      {"id": "RN07_READY_BELOW_THRESHOLD", "expected": "reject"},
+      {"id": "RN08_RETURN_OWNER_MISMATCH", "expected": "reject"},
+      {"id": "RN09_MISSING_INVARIANT_CLASS", "expected": "reject"},
+      {"id": "RN10_BLOCKED_WITHOUT_BLOCKER", "expected": "reject"}
+    ],
+    "result_adversarial": [
+      {"id": "RA01_SEMANTIC_DRIFT_READY", "expected": "reject"},
+      {"id": "RA02_MULTIPLE_FINAL_OWNERS", "expected": "reject"},
+      {"id": "RA03_INTERNAL_LEAKAGE", "expected": "reject"},
+      {"id": "RA04_UNKNOWN_BLOCKER", "expected": "reject"},
+      {"id": "RA05_ENGINE_FINAL_OWNERSHIP", "expected": "reject"},
+      {"id": "RA06_BLOCKED_WITHOUT_REPAIR", "expected": "reject"}
+    ]
+  },
+  "case_counts": {
+    "held_out": 12,
+    "negative": 5,
+    "adversarial": 5,
+    "policy": 1,
+    "result_schema": 3,
+    "result_positive": 6,
+    "result_negative": 10,
+    "result_adversarial": 6,
+    "total": 48
+  },
+  "qualification_rule": {
+    "strict_gain_must_exceed": 5.0,
+    "protected_metric_regressions_allowed": 0,
+    "critical_failures_allowed": 0,
+    "repetition_minimum": 3,
+    "independent_run_minimum": 2,
+    "evaluation_success_does_not_satisfy_repetition": true,
+    "evaluation_success_does_not_create_a3_authority": true
+  }
+}

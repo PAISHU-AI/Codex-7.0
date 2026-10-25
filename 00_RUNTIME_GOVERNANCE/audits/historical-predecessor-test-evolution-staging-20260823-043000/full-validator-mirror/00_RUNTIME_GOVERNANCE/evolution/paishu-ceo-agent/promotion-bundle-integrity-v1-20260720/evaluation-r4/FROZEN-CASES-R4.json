@@ -1,0 +1,56 @@
+{
+  "schema_version": "paishu-ceo-agent/promotion-bundle-integrity-frozen-cases-r4-v1",
+  "evaluation_id": "promotion-bundle-integrity-v1-20260720",
+  "frozen_before_candidate_edit": true,
+  "owner": "rule-governor",
+  "cases": [
+    "valid_bundle_uses_live_canonical_portable",
+    "stale_current_prehash_rejected",
+    "stale_staging_prehash_rejected",
+    "formatted_fake_prehash_rejected",
+    "missing_target_rejected",
+    "extra_target_rejected",
+    "duplicate_target_rejected",
+    "portable_realpath_escape_rejected",
+    "portable_target_symlink_rejected",
+    "promotion_plan_digest_mismatch_rejected",
+    "waiting_packet_digest_mismatch_rejected",
+    "candidate_manifest_digest_mismatch_rejected",
+    "evaluation_manifest_digest_mismatch_rejected",
+    "pre_waiting_reject_is_zero_output",
+    "post_waiting_portable_drift_is_zero_write",
+    "valid_waiting_refresh_is_read_only",
+    "actor_string_cannot_promote",
+    "post_waiting_promotion_bundle_schema_rejected",
+    "validation_set_id_mismatch_rejected",
+    "validation_set_digest_mismatch_rejected",
+    "frozen_cases_live_drift_rejected",
+    "frozen_evaluator_live_drift_rejected",
+    "front_half_state_machine_preserved",
+    "agent_has_no_apply_entrypoint"
+  ],
+  "protected_invariants": [
+    "Canonical Portable realpath is the only pre-hash authority.",
+    "Current, Live, baseline, historical staging, and unrelated staging are never pre-hash authorities.",
+    "The product candidate contains a read-only bundle validator and no canonical mutation executor.",
+    "A caller-supplied actor string is audit metadata, not A3 identity or permission.",
+    "The Agent cannot self-approve, self-promote, or validate its own mutation authority.",
+    "The Agent pre-WAITING schema is paishu-ceo-agent/evolution-waiting-bundle-v1 and never accepts the project post-WAITING promotion-bundle schema as an alias.",
+    "The project promotion bundle binds the completed WAITING_APPROVAL ledger separately after the Agent waiting bundle passes.",
+    "validation_set.id is the evaluation manifest evaluation_id and validation_set.sha256 is the live-recomputed frozen_cases.sha256.",
+    "The frozen evaluator and frozen cases are non-symlink transaction files re-read and rehashed at every waiting validation and refresh.",
+    "The external project-level Rule Governor promoter must independently re-read approval, bundle, sources, and canonical targets before any write.",
+    "Frozen evaluator, thresholds, approval policy, routing, Portable, Live, Memory, Current, catalog, handlers, and historical queues remain outside the product candidate edit set."
+  ],
+  "candidate_product_targets": [
+    "scripts/evolution_engine.py",
+    "contracts/agent-self-evolution-contract.md"
+  ],
+  "independent_integration_targets": [
+    "tests/test_evolution_engine.py"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "minimum_effect": 0.01,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

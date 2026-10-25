@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py", line 424, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py", line 377, in main
+    selection.validate_zip(archive, source_inventory)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 198, in validate_zip
+    need(actual==expected,'zip_inventory');return {'source_selection_sha256':self.digest,'selected_skill_count':self.selected_skill_count,'excluded_roots':list(ROOTS),'zip_sha256':sha(Path(archive).read_bytes())}
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/rights_source_selection.py", line 25, in need
+    if not ok:raise ValueError('rights_'+code)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: rights_zip_inventory

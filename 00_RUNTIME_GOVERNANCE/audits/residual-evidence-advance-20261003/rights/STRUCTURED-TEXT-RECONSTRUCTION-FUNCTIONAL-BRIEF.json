@@ -1,0 +1,46 @@
+{
+  "task_id": "structured-text-independent-reconstruction-stage",
+  "Owner": "paishu-cto-agent",
+  "mode": "EXECUTE",
+  "Primary": "/root/sol_remediate",
+  "phase": "staged_candidate_no_Source_promotion",
+  "child_writes": 0,
+  "artifact_writer": "Primary persists returned candidate file payloads into rights/structured-text-candidate/",
+  "Source_old_readset": [
+    {
+      "path": "portable-runtime/.codex/skills/structured-text-pipeline/SKILL.md",
+      "sha256": "2cd8c6e31aeb3393102b3a3faa8ba39891a0d68c71332a897b423c73b2ac0fe3"
+    },
+    {
+      "path": "portable-runtime/.codex/skills/structured-text-pipeline/agents/openai.yaml",
+      "sha256": "689f4f36d96d6930f98c84140b27569c14c21eff592c372485ed70d76602784f"
+    }
+  ],
+  "provenance_boundary": "Old whole rights unknown. Read original only to compare functional contract. Copy no unknown prose/code; new code/docs/authorship separately task-owned and Root prospective licence decision needed before promotion. Preserve technical name and semantic scope with independently written description; do not assert old author claim proves title.",
+  "required_feature_comparison": [
+    "at least10 stable chunks when available; repeated anchors/schema first",
+    "stable deterministic path; semi-stable confidence/reasons; free-form schema-guided LLM planning remains explicit (no live provider run)",
+    "normalization/parsing/scoring/fallback/audit separately explained with original source-span mapping",
+    "target schema before extraction; mandatory fields/types/enums/dates; bounded input",
+    "exact source_ref+source_span references; no fabricated original/source dates/relationships/approval",
+    "fact/judgment/action independent labels; mixed units supported or explicitly waiting_input not silently weakened",
+    "date validity and related_id validation only if actual source establishes; unknown omitted/rejected",
+    "explicit confidence reasons and review_required; no low confidence ->active authoritative record",
+    "reject missing fields/duplicateIDs/impossibledate/unresolvedspans/unsupported relation",
+    "metrics total=accepted+rejected; actual fallback executions vs pending-fallback explicitly separate",
+    "normalization whitespace/OCR case preserves traceability",
+    "deterministic repeat output and documented failure examples",
+    "raw parsed output is source material only, no KB/vector/publication/memory writes"
+  ],
+  "minimum_candidate_files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "scripts/parser.py",
+    "tests/test_parser.py"
+  ],
+  "execution_boundary": "Do NOT execute any proposed/new/vendor/business code yet. Return actual complete source text and bounded pure standardlib test plan/fixtures/commands/environment. Primary materializes and Root hash-reviews before one actual run. No networking/provider/accounts/git/package install/source/live/current/queue/HostMemory writes; no subagents.",
+  "acceptance": "Complete actual file closure + independent semantic comparison no capability loss; actual frozen tests with10 stable positives and required independent negatives; CQO review actual output and CCO licence scope/Root independently accepts later. Candidate-only claims honest; no public grant."
+}

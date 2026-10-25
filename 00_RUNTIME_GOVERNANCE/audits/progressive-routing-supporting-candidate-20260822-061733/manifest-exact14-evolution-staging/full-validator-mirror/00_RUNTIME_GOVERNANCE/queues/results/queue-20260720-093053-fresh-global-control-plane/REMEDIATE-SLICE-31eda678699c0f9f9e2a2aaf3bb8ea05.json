@@ -1,0 +1,24 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-31eda678699c0f9f9e2a2aaf3bb8ea05",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Deleted exactly the 136 approval-bound G13 .pyc/.pyo files after a complete hash/type/inode preflight. The durable receipt is COMPLETE, every frozen target remains absent, directories were preserved, and a same-plan rerun returned ALREADY_APPLIED. A broader post-apply scan found seven pre-existing service bytecode files outside this slice's frozen target set; they were not deleted and must be rebound by the next fresh audit rather than silently expanding this plan.",
+  "evidence_refs": [
+    "finding:G13-GENERATED-BYTECODE-RESIDUE",
+    "slice:slice-fdaa1e5340af5b6a31be0307df777bd4",
+    "plan-sha256:8f90a47617607d40d30623a7b9e4a4e164e455fa10daaf1e5f107e0903195fec",
+    "authorization-sha256:0abceda7e3a80f529dd1e22d97fe6f33d16bdf419baad49fb75c41198a6aa945",
+    "receipt-sha256:26fbf90018dfd3de3f3f1746f1a5b1fadc15909d1b5a421f0c4d499a16f4cd23"
+  ],
+  "verification_evidence": [
+    "plan preview target_count=136 and mutation_performed=false",
+    "first apply status=APPLIED target_count=136",
+    "same-plan rerun status=ALREADY_APPLIED mutation_performed=false",
+    "receipt state=COMPLETE completed_targets=136 mode=0600",
+    "remaining frozen target count=0",
+    "post-apply global scan: seven unbound service .pyc files remain for fresh rebinding"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true
+}

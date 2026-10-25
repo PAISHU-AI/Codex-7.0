@@ -1,0 +1,39 @@
+--- first-child/postbuild_resume.py
++++ Primary/postbuild_resume.py
+@@ -58,6 +58,10 @@
+         self.metadata = runtime.current_profile_memory_snapshot
+         self.project = Path(context['project_root'])
+         self.path = Path(context['queue_path'])
++        self.evidence = Path(context['evidence_directory'])
++        need(self.evidence.is_absolute() and self.evidence.resolve() == self.evidence
++             and self.evidence.is_relative_to(self.project / '00_RUNTIME_GOVERNANCE/audits')
++             and self.evidence.is_dir() and not self.evidence.is_symlink(), 'evidence_directory')
+         need(self.project.is_absolute() and self.project.resolve() == self.project,
+              'project_path')
+         need(self.path.parent == self.project / '00_RUNTIME_GOVERNANCE/queues'
+@@ -255,6 +259,14 @@
+             completed = runner(argv, cwd=str(self.project), stdin=subprocess.DEVNULL,
+                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=rec['definition']['timeout_seconds'], check=False)
+             stdout, stderr, code = completed.stdout, completed.stderr, completed.returncode
++            # Save exact command outputs before any result validation or parsing.
++            label = task_id + '-' + sha(f['settlement'])[:12] + '-attempt' + str(rec['attempts'] + 1)
++            outputs = [self.evidence / (label + suffix) for suffix in ('.stdout', '.stderr')]
++            need(not any(path.exists() or path.is_symlink() for path in outputs), 'evidence_collision')
++            for path, data in zip(outputs, (stdout, stderr)):
++                with path.open('xb') as stream:
++                    stream.write(data)
++                path.chmod(0o600)
+             need(type(code) is int and 0 <= code <= 255, 'command_exit_range')
+             outcome = 'SUCCEEDED' if code == 0 else 'FAILED'
+             evidence = {'handler': rec['definition']['handler'], 'argv': argv, 'exit_code': code,
+@@ -263,7 +275,9 @@
+                         'stderr_sha256': hashlib.sha256(stderr).hexdigest()}
+             result = {'schema_version': self.r.RESULT_SCHEMA, 'task_id': task_id, 'outcome': outcome,
+                       'redacted_summary': 'Postbuild fixed VERIFY command exited with code ' + str(code),
+-                      'evidence_refs': [], 'sensitive_data_included': False,
++                      'evidence_refs': ['postbuild-stdout-sha256:' + hashlib.sha256(stdout).hexdigest(),
++                                        'postbuild-stderr-sha256:' + hashlib.sha256(stderr).hexdigest()],
++                      'sensitive_data_included': False,
+                       'raw_session_content_included': False, 'runtime_mutation': False}
+             self.r.validate_result(result, task_id, rec, view)
+         # No command, source, Current, or metadata drift may be hidden after run.

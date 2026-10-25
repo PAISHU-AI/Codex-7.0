@@ -1,0 +1,54 @@
+{
+  "revision": 78,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "AUDIT-AUTOMATION-SCRIPTS",
+        "STATUS-CAPABILITY-SURFACES"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G12"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G12",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G12 Automation and Scripts"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G12",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Public schema shows memory/status v2Ready boolean and v2ConsolidatedThreads uint32 but no raw-byte compare/export contract; no RPC was sent; tools availability does not establish every connector/account/resource grant or privacy boundary.",
+      "evidence_refs": [
+        "native:AUDIT-AUTOMATION-SCRIPTS:d36bdc2d8cffcb36d8bedb9799d49c48c503014283da7edea108e13a441a881e",
+        "native:STATUS-CAPABILITY-SURFACES:9f4cec68e717f01b09a59f8533340832fb6fdcc2cb3e13dc00efae9c7b79ee7d",
+        "Root-I-Live188:e325d6a3d8b27ed34801d4b0ff9cde16c0b3c17690d9b9b125136e4425d4f660",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-G-Host-schema:a38e0325f579baebce36d66adc35f0cdf67bc0cd36373cc90a0a9b174c32ade3"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "1b44900be587d6a55db98345734c4edcd2c7f979a12feb025213442214008fef"
+}

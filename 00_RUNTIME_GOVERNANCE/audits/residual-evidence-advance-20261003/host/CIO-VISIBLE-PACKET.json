@@ -1,0 +1,181 @@
+{
+  "schema": "residual-evidence-advance/cio-supported-channels-review-v1",
+  "owner": "paishu-cio-agent",
+  "Primary": "/root/sol_remediate",
+  "mode": "REVIEW",
+  "status": "manual_check",
+  "review_work": "complete_pending_Primary_acceptance",
+  "mutation_authority": false,
+  "identity": {
+    "actual_developer_identity": "paishu-cio-agent",
+    "matched_before_case_reads": true,
+    "subagents": 0
+  },
+  "scope": {
+    "findings": ["G08-HOST-MEMORY226", "G11-ALL-AGENT-SEMANTIC-SCOPE"],
+    "work": "新增特定公开接口语义审查",
+    "not_remeasured": ["protected raw226", "old6 accounts", "notebook953", "full104 method inventory"],
+    "raw226": "沿用前次最终观察；本轮没有重测，不主张当前差异仍为226"
+  },
+  "binary_freshness": {
+    "path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "size_bytes": 240151088,
+    "mtime_ns": 1790923184060169549,
+    "sha256": "1180e2d56ea06ec583092acd933345685da3441cb1769a436d76dbf320613e75",
+    "matches_prior_review": true,
+    "schema_regenerated": false,
+    "basis": "相同二进制，复用已生成314 schema；仅核对新增特定接口文件及其哈希"
+  },
+  "tool_surface": {
+    "own_name_specific_observation": [],
+    "patterns": ["memory", "memories", "attestation", "backend_identity"],
+    "Primary_observation": {
+      "path": "00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/TOOL-SURFACE-NAME-OBSERVATION.json",
+      "observed_at": "2026-10-03 03:59:44 UTC",
+      "available_tool_count": 666,
+      "dedicated_name_matches": []
+    },
+    "meaning": "当前暴露的 callable 名称没有专用接口；不推断整个 Host 内部不存在此类 API"
+  },
+  "G08": {
+    "status": "manual_check",
+    "advance": "确认 installed binary 未漂移，未出现可证明 exact-byte settlement 的新增 exposed interface",
+    "installed_capability": {
+      "MEMORY_import_category": "沿用昨日已验证证据",
+      "exact_byte_Portable_Host_reconciliation": "本有界审查未识别到受支持协议",
+      "external_import": "不同来源和目标范围，不能替代 raw reconciliation"
+    },
+    "no_substitutes": ["externalAgentConfig/import", "Memory reset", "filesystem overwrite", "append notes", "background consolidation", "Current isolation acceptance relabelled as raw parity"],
+    "next_step": {
+      "type": "unavailable_boundary",
+      "action": "停止 G08 执行分支，保留 raw parity 未验收。只有 Host 暴露明确的 exact-byte reconciliation/settlement 接口及目标语义后，才提交新冻结计划。",
+      "executable_mutation_now": false
+    }
+  },
+  "G11_backend": {
+    "status": "manual_check",
+    "requested_model": "gpt-6.1-sol",
+    "requested_reasoning": "medium",
+    "runtime_backend": "unknown",
+    "specific_new_semantics": [
+      {
+        "interface": "attestation/generate",
+        "direction": "server-initiated request to the desktop client",
+        "installed_schema": "ServerRequest.json 中注册，ClientRequest.json 没有此调用方法",
+        "params": "空 object",
+        "response": "required token:string，说明为 opaque client attestation token",
+        "initialization": "requestAttestation opt-in；用途标注为 upstream x-oai-attestation",
+        "conclusion": "这是上游使用的 client attestation 请求，不能根据名字把它当作 inference backend/model attestation。没有生成或读取 token。"
+      },
+      {
+        "interface": "model/list",
+        "installed_schema": "ModelListResponse.data 是 model catalog，包含 model/id、默认 effort、支持 effort、service tiers 等",
+        "official_semantics": "模型选择目录可能 bundled/cached，不能作为 entitlement 或本 runtime 实际 backend 的证明",
+        "conclusion": "未调用；即使有 catalog response，也不足以把 requested Sol6.1 medium 升格为本轮实际 backend"
+      },
+      {
+        "interface": "ThreadStartResponse / ThreadReadResponse",
+        "installed_schema": "Thread.model 与 Thread.reasoningEffort 明确说明为 current configured/latest persisted，且不是 per-turn execution telemetry",
+        "conclusion": "model、modelProvider、reasoningEffort 的配置返回值不足以单独证明实际执行 backend"
+      },
+      {
+        "interface": "TurnStartResponse / TurnCompletedNotification",
+        "installed_schema": "Turn 字段为 id/items/status/error/startedAt/completedAt/durationMs/itemsView，没有 per-turn executed model/backend identity 字段",
+        "conclusion": "完成状态及时间只能证明生命周期；不能补足本 runtime 的 backend correspondence"
+      },
+      {
+        "interface": "InitializeResponse",
+        "installed_schema": "codexHome/platformFamily/platformOs/userAgent",
+        "conclusion": "这些识别本地运行目标及 client，不能证明 inference backend"
+      },
+      {
+        "interface": "ThreadTokenUsageUpdatedNotification",
+        "installed_schema": "threadId/turnId/tokenUsage",
+        "conclusion": "token usage 通知不是 backend identity receipt"
+      }
+    ],
+    "acceptance_threshold": {
+      "allowed_evidence": "受支持 Host/provider 返回元数据，且可验证对应此 runtime/thread/turn 的实际执行",
+      "cryptographic_signature_required": false,
+      "insufficient": ["配置", "模型目录", "Agent 自述", "名字为 attestation 的 client token"]
+    },
+    "logs_branch": {
+      "status": "stopped",
+      "reason": "没有已验证、绑定 exact path 且保证不含 bodies 的 supported metadata-safe log schema/whitelist",
+      "reads": 0,
+      "sessions_reads": 0,
+      "thread_bodies_reads": 0,
+      "private_raw_logs_reads": 0,
+      "note": "thread/read includeTurns=false 可限制 turns，但 Thread 仍含 preview；不能将其假称为纯 backend 元数据安全通道。本轮未调用。"
+    },
+    "next_step": {
+      "type": "unavailable_boundary",
+      "action": "保留 backend unknown，结束本次有界检查。只有可用的 Host/provider execution metadata 接口明确支持当前 runtime correspondence 时才读取其白名单字段；不生成 attestation、不启动新会话、不探测账号。",
+      "executable_attestation_now": false
+    }
+  },
+  "official_documentation": {
+    "fetched_pages": 2,
+    "installed_and_upstream_separated": true,
+    "sources": [
+      {
+        "url": "https://developers.openai.com/codex/app-server",
+        "redirect": "https://learn.chatgpt.com/docs/app-server",
+        "relevant_lines": [1082, 1087, 1183, 1229, 1290],
+        "supports": "requestAttestation 是 server-initiated attestation/generate；desktop hosts 返回 opaque token。model/list 为可用模型及能力目录。"
+      },
+      {
+        "url": "https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server",
+        "supports": "在该文档指定的 provider 配置下 model/list 可返回 bundled client catalog，不能当 entitlement 检查。",
+        "limit": "该公开说明不证明当前安装使用这一配置，也不证明本任务实际 backend。"
+      }
+    ],
+    "official_source_mutations": 0,
+    "provider_API_invocations": 0
+  },
+  "readset_hashes": {
+    "live_prefix": "/Users/hinchamtsang/.codex/",
+    "live": {
+      "skills/yonghu-preferences/references/runtime-manifest.json": "bccf92c98ec85301f277dc72549b49546761d4d11226cb26759eb5d9495a1d68",
+      "skills/yonghu-preferences/user-skills/INDEX.md": "3cc5a6a211b368779d2427a0aeac4f1cf227370684c41a563801f6a922a526d7",
+      "skills/yonghu-preferences/user-skills/routing-core.md": "94ebc718fe1818961b08a277e3c2bb6db89eebb85233c00373c752d2f8f2915c",
+      "skills/yonghu-preferences/user-skills/communication-style.md": "1074ffb1d0c6e620db3da6438478453d2cedb09707b2b45c81a0f2a2146ed6ac",
+      "skills/paishu-prompt-trace-guard/assets/HOST_RULES.md": "72143d4945be7914e58a72092d4248de01f50a25ddb0cf073cf396fecb0ca599",
+      "agents/paishu-cio-agent/AGENT_RUNTIME.md": "a299865cd591dd3a1df26e08cacfc41d2a3144296075855a16500286af8ad7fe",
+      "agents/paishu-cio-agent/contracts/executive-owner-contract.md": "ebd0ef7bf13c94ef5a40cf3e3196db35d30d1a5c30b0cddfc363f013cc47e49d",
+      "skills/.system/openai-docs/SKILL.md": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45"
+    },
+    "project_prefix": "/Users/hinchamtsang/GPT Codex PAISHU HONE /",
+    "project": {
+      "00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/BRIEF.json": "dfb1a21bb690a9ef4a293aad6b26729def9009f8796d56b3dc73fa2299041c9d",
+      "00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/TOOL-SURFACE-NAME-OBSERVATION.json": "45235475043d75acc68fdd6ecb1ec0c575160a46563c1ca510c59fc8153ead9a",
+      "00_RUNTIME_GOVERNANCE/audits/four-residual-resolution-20261002/memory-channel/MEMORY-CHANNEL-REVIEW.json": "faa184e6de669497238459987edda9620d92e0a8fb65244e9c6d3abc1181b664"
+    },
+    "schema_prefix": "00_RUNTIME_GOVERNANCE/audits/four-residual-resolution-20261002/memory-channel/installed-app-server-schema/",
+    "schemas": {
+      "AttestationGenerateParams.json": "b85df8f169cfbca98724df3a5f7550fc4649fa69b23f5160aafdb52e027133a8",
+      "AttestationGenerateResponse.json": "2eb86b2a37bca01a8cb5d0822f28cf13d46dd106c8b1d38e7ba097e436b5ab30",
+      "ClientRequest.json": "1c7fec8758deb95ffe967060130e8d1ddb7a0a5a437ee9b64086dddbed8f5831",
+      "ServerRequest.json": "f339be472737a0003efa25fba2e6e6c9237e621cd065b6d6995c51256e9dc1fb",
+      "v1/InitializeParams.json": "b55124e7c0f36a1789396daa5578217a92be67f053903696236686e59f6f212e",
+      "v1/InitializeResponse.json": "62ad689c2cb6379913c1d72749cfd8de5089d35760214123518eb92eef11acc9",
+      "v2/ModelListResponse.json": "bfbb3ee9f6e203e0b767587c17de94b9cb42f712d0d8168afbbbc3fcb4492f30",
+      "v2/ThreadStartResponse.json": "70d9c9a3a064edb76662ec7cd066d142ed9252b768272bc3a7d00788386755c0",
+      "v2/ThreadReadParams.json": "dfe040c6ac71d30795b8be3f3ff232e66f362a37f883b491e5d1ea367f470db4",
+      "v2/ThreadReadResponse.json": "3a0aaf9cff80796d07130b85723ca825f9203796d15c878f452083cf9f9a6f0a",
+      "v2/ThreadTokenUsageUpdatedNotification.json": "aba4f6c7e4a19b2b842c08ee793b57000c07dafd57b922ad0d8e7c76609108c2",
+      "v2/TurnStartResponse.json": "12c5151421bb061297c9790ff795a44aa4b9bdb91fbb68012dcf0a08cf4198b1",
+      "v2/TurnCompletedNotification.json": "016870158603b0f84bd9f8f65f927161c9fd5128e5ec632087616462dc44e085"
+    }
+  },
+  "execution_notes": [
+    "最初按 handoff 的 audits/ 简写定位失败；随后 rg --files 找到实际 00_RUNTIME_GOVERNANCE/audits/，没有改写或创建替代路径。",
+    "memory registry 关键词 quick pass 无命中；没有使用历史个人记忆事实。",
+    "旧 review 首次全文输出被截断；后续仅提取其非全量目录字段，没有重复方法清点。",
+    "OpenAI Docs 完整 SKILL.md 已读；遵循本 handoff 明确的 local-first，官方页只补充语义。",
+    "没有读 config/auth、tokens、sessions 或私有日志。"
+  ],
+  "changed_artifacts": [],
+  "writes": {"child_files": 0, "HostMemory": 0, "Source": 0, "Live": 0, "Current": 0, "Queue": 0, "external": 0},
+  "Primary_next_action": "验收并把本完整 visible packet 持久化到已授权 host/ 证据目录。G08 与 G11 backend 保持 manual_check，不据此关闭 finding。"
+}

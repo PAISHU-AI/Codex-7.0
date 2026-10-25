@@ -1,0 +1,52 @@
+--- accepted-CIO-caller
++++ record_completed_run_observation.py
+@@ -1,13 +1,13 @@
+ """Candidate only: execute after exact Root A2 and independent platform permission.
+ No Source change; records current task once, queries only its exact redacted row,
+-then verifies a duplicate attempt fails closed. This is not Source no-op idempotence.
++without replay. New completed-run observation; historical Queue tasks are not updated.
+ """
+ import argparse,sys,json,pathlib,hashlib,stat,importlib.util
+ sys.dont_write_bytecode=True
+ DB=pathlib.Path('/Users/hinchamtsang/.codex/agent-state/paishu-ceo-agent/repetition.sqlite3')
+ SOURCE=pathlib.Path('/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/repetition_store.py')
+ SOURCE_SHA='07ccc02c51eeb6f303a799f224109077df120920c4cd55030d434739e9a61e25'
+-DB_SHA='2802e1e6a5fa7e8359abee90d857966309c8239682e08c2e2bcdcf7928e2482e'
++DB_SHA='d6a49dd886ef3d24009a2d9b8cf0a167ef789c6712b135f46ce8309f38d00d9c'
+ def digest(p):
+  h=hashlib.sha256()
+  with p.open('rb') as stream:
+@@ -20,6 +20,7 @@
+  ap.add_argument('--plan',required=True);ap.add_argument('--approval',required=True);ap.add_argument('--fingerprint',required=True)
+  args=ap.parse_args();planpath=pathlib.Path(args.plan);approvalpath=pathlib.Path(args.approval);fingerpath=pathlib.Path(args.fingerprint)
+  for p in [planpath,approvalpath,fingerpath]:require(p.is_absolute() and p.is_file() and not p.is_symlink(),'exact absolute regular input required')
++ require(stat.S_IMODE(approvalpath.stat().st_mode)==0o600,'approval mode drift')
+  plan=json.loads(planpath.read_text());approval=json.loads(approvalpath.read_text())
+  require(plan['execution_ready'] is True,'Root final plan not ready')
+  require(approval.get('action_class')=='A2' and approval.get('operation')=='record-bounded-current-task-repetition' and approval.get('approved') is True,'exact Root A2 approval missing')
+@@ -39,6 +40,8 @@
+  require(rootpath.is_absolute() and rootpath.is_file() and not rootpath.is_symlink(),'Root accepted receipt missing')
+  require(receipt['status']=='accepted' and digest(rootpath)==receipt['sha256'],'Root acceptance receipt drift')
+  require(plan['final_fingerprint_sha256']==digest(fingerpath),'fingerprint drift')
++ for watch in plan['protected_readset']:
++  require(digest(pathlib.Path(watch['path']))==watch['sha256'],'protected file drift')
+  spec=importlib.util.spec_from_file_location('pinned_repetition_record',SOURCE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+  fp=m.validate_fingerprint(json.loads(fingerpath.read_text()))
+  require(fp['event_id']==plan['new_event_id'] and fp['run_id']==plan['new_run_id'],'new event/run drift')
+@@ -55,12 +58,10 @@
+  sig=m.record_fingerprint(DB,fp)
+  expectedrow=(fp['event_id'],fp['run_id'],fp['observed_at'],sig,fp['goal_class'],fp['output_type'],json.dumps(fp['workflow_steps'],separators=(',',':')),json.dumps(fp['owner_capabilities'],separators=(',',':')),fp['validation_status'],fp['failure_category'],fp['source_ref_hash'],0)
+  require(exact_rows()==[expectedrow],'first record exact verification failed; stop without cleanup')
+- try:m.record_fingerprint(DB,fp)
+- except m.StoreError as exc:
+-  require(str(exc)=='duplicate or conflicting fingerprint evidence','unexpected replay failure')
+- else:raise RuntimeError('unexpected replay success; stop without cleanup')
+- require(exact_rows()==[expectedrow],'replay changed exact row; stop without cleanup')
+- print(json.dumps({'ok':True,'recorded':1,'replay':'duplicate-rejected','exact_row_count':1,'source_idempotent_noop':False,'database_post_sha256':digest(DB),'Source_Live_Current_Queue_Memory_write':False,'raw_rows_retained':False}))
++ for watch in plan['protected_readset']:
++  require(digest(pathlib.Path(watch['path']))==watch['sha256'],'protected file post drift')
++ require(stat.S_IMODE(DB.lstat().st_mode)==0o600,'DB post mode drift')
++ print(json.dumps({'ok':True,'recorded':1,'record_calls':1,'duplicate_test_performed':False,'exact_row_count':1,'source_idempotent_noop':False,'database_post_sha256':digest(DB),'Source_Live_Current_Queue_Memory_write':False,'raw_rows_retained':False}))
+ if __name__=='__main__':
+  try:main()
+  except Exception as exc:

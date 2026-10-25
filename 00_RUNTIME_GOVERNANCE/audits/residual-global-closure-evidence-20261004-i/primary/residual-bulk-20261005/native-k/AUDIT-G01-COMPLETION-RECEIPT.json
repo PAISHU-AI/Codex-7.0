@@ -1,0 +1,56 @@
+{
+  "revision": 58,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "STATUS-RUNTIME-VERSION",
+        "STATUS-RUNTIME-PARITY",
+        "AUDIT-PREFLIGHT"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G01"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G01",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G01 Runtime and Paths"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G01",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Canonical Source and Live code match with338 Skill metadata; runtime/parity collectors retain raw managed Host Memory and package freshness distinctions. Bounded Source acceptance is not global runtime maturity.",
+      "evidence_refs": [
+        "native:STATUS-RUNTIME-VERSION:c24d5f02973bad50553b41e96aa83e9f785663c4af3033c8c02e7c1d0dd0233c",
+        "native:STATUS-RUNTIME-PARITY:113a3b631e0ebb00f943c096d8ba9c27a4c8acb2f1c05b6d922467f2da7c6d76",
+        "native:AUDIT-PREFLIGHT:c891a1a9fb821b0f9fc36b7076a79b5bca444245949b5e7af66f2b9232f43cb0",
+        "Root-Source4:9bacb1965e9f2dc1f5ae8bc39472d5e4695ccc68d9fcbf8072467ba84528113f",
+        "Root-workflow-coverage18:f4a95258f171508151fb7d5eb86d31cd0b59224dce1bcb78592a4e8a2ec6872f",
+        "Root-repetition-exact-event:c81273b9101de36d3ca47d5bfd1984e05abcc63f07c04bcda4e9682f6d20da91"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "19cba06accec6b14297c895f75e4c4a4625f30f352eb47128b3f347770988fe1"
+}

@@ -1,0 +1,312 @@
+"""Exact postbuild metadata rebind and append-only VERIFY attempts.
+
+Candidate only. The trusted controller is supplied by the Root/Host caller,
+never constructed from Queue content. Original SDK validation is retained.
+"""
+from __future__ import annotations
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from current_profile_v8 import read_bound, strict_json
+
+FIELD = 'postbuild_resume'
+SCHEMA = 'paishu/postbuild-verify-resume-v1'
+AUTH_SCHEMA = 'paishu/root-postbuild-verify-resume-v1'
+SETTLEMENT = 'VERIFY-POST-FRESH-MEMORY-SETTLEMENT'
+BUILD = 'VERIFY-BUILD-CURRENT-PACKAGE'
+TASKS = ('VERIFY-RUNTIME-PARITY', 'VERIFY-RESTORE', 'VERIFY-PACKAGE-FRESHNESS',
+         'VERIFY-CHECKSUM', 'VERIFY-RELEASE', 'VERIFY-FINAL-STATUS')
+HANDLERS = ('audit-portable-runtime', 'verify-restored-runtime', 'audit-current-package-freshness',
+            'verify-current-checksum', 'final-release-check', None)
+
+def packed(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False,
+                      allow_nan=False).encode()
+
+def sha(value):
+    return hashlib.sha256(packed(value)).hexdigest()
+
+def need(ok, message):
+    if not ok:
+        raise ValueError('postbuild_' + message)
+
+
+def delta(old, new):
+    result = {}
+    for side in ('portable_entries', 'live_entries'):
+        a = {r['path']: r for r in old[side]}
+        b = {r['path']: r for r in new[side]}
+        result[side] = [{'path': p, 'before': a.get(p), 'after': b.get(p)}
+                        for p in sorted(set(a) | set(b)) if a.get(p) != b.get(p)]
+    return result
+
+
+class PostbuildResume:
+    """Caller-owned context and metadata transport are separate trust inputs.
+
+    context is a frozen Root plan: project/queue path and ID, revision/preSHA,
+    Root profile envelope SHA, exact task definition hashes, Source/Live code
+    pins, six post-build bytes, authorization relative path and SHA, and the
+    SDK candidate engine SHA. production sampler is the existing SDK current_profile_memory_snapshot.
+    It returns hashes/names/modes/sizes; no bodies are retained or externalized.
+    """
+    def __init__(self, runtime, context):
+        self.r = runtime
+        self.c = copy.deepcopy(context)
+        self.metadata = runtime.current_profile_memory_snapshot
+        self.project = Path(context['project_root'])
+        self.path = Path(context['queue_path'])
+        self.evidence = Path(context['evidence_directory'])
+        need(self.evidence.is_absolute() and self.evidence.resolve() == self.evidence
+             and self.evidence.is_relative_to(self.project / '00_RUNTIME_GOVERNANCE/audits')
+             and self.evidence.is_dir() and not self.evidence.is_symlink(), 'evidence_directory')
+        need(self.project.is_absolute() and self.project.resolve() == self.project,
+             'project_path')
+        need(self.path.parent == self.project / '00_RUNTIME_GOVERNANCE/queues'
+             and self.path.resolve() == self.path and self.path.suffix == '.json', 'queue_path')
+        need(tuple(context['tasks']) == TASKS, 'task_family')
+        need(set(context['definition_sha256']) == set(TASKS), 'definition_pins')
+        need(set(context['current_post_hashes']) == set(runtime._current_exact_six(
+             {'project_root': str(self.project)})), 'current_six')
+        need(context['metadata_transport'] == 'host-supported-metadata-only', 'metadata_transport')
+        need(context['source_code_hashes'] and context['live_code_hashes'], 'source_live_pins')
+        need({'scripts/audit_portable_runtime.py', 'scripts/audit_asset_pack_freshness.py',
+              'scripts/verify_colleague_pack_checksum.sh', 'scripts/final_release_check.sh'}
+             <= set(context['source_code_hashes']), 'handler_source_pins')
+        for relative in context['source_code_hashes']:
+            need(relative.startswith(('scripts/', 'portable-runtime/.codex/agents/')),
+                 'source_pin_scope')
+        need(context['authorization_relative_path'].startswith('00_RUNTIME_GOVERNANCE/audits/')
+             and '/root-observations/' in context['authorization_relative_path'], 'root_authorization_path')
+        self.authorization = strict_json(read_bound(self.project,
+            context['authorization_relative_path'], context['authorization_sha256'], private=True))
+        expected = {'schema_version': AUTH_SCHEMA, 'decision': 'approved',
+                    'scope': 'postbuild-fixed-verify-only',
+                    'context_sha256': sha({k: v for k, v in context.items()
+                                           if k != 'authorization_sha256'}),
+                    'host_memory_write_authorized': False,
+                    'source_current_write_authorized': False,
+                    'public_distribution_authorized': False,
+                    'issued_at': self.authorization.get('issued_at'),
+                    'expires_at': self.authorization.get('expires_at')}
+        need(self.authorization == expected, 'root_authorization')
+        self._pins()
+
+    def _pins(self):
+        c, r = self.c, self.r
+        read_bound(self.project, c['authorization_relative_path'], c['authorization_sha256'], private=True)
+        start = r.parse_time(self.authorization['issued_at'], 'postbuild start')
+        end = r.parse_time(self.authorization['expires_at'], 'postbuild expiry')
+        need(start <= r.parse_time(r.now(), 'postbuild now') < end, 'expired')
+        need(r.engine_sha256() == c['engine_sha256'], 'engine_pin')
+        for relative, digest in c['source_code_hashes'].items():
+            read_bound(self.project, relative, digest)
+        live = Path(c['live_projection_root'])
+        need(live.is_absolute() and live.resolve() == live, 'live_root')
+        for relative, binding in c['live_code_hashes'].items():
+            need(relative.startswith('agents/') and set(binding) == {'source_relative', 'sha256'}
+                 and c['source_code_hashes'].get(binding['source_relative']) == binding['sha256'], 'live_pin_scope')
+            read_bound(live, relative, binding['sha256'])
+        for target, digest in c['current_post_hashes'].items():
+            read_bound(self.project, Path(target).relative_to(self.project).as_posix(), digest)
+
+    def _base(self, queue):
+        need(queue['queue_id'] == self.c['queue_id']
+             and queue['project_root'] == str(self.project), 'queue_identity')
+        need(queue['target_mode'] == 'REMEDIATE' and queue['current_stage'] == 'VERIFY'
+             and queue['state'] not in {'COMPLETE', 'CANCELLED', 'PARTIAL'}
+             and not queue.get('cancel_requested') and not queue.get('termination'), 'terminal')
+        need(all(t.get('lease') is None for t in queue['tasks'].values()), 'active_lease')
+        need(queue['tasks'][BUILD]['status'] == 'SUCCEEDED'
+             and queue['tasks']['VERIFY-RESTORE']['status'] == 'SUCCEEDED', 'build_restore')
+        for task, handler in zip(TASKS, HANDLERS):
+            rec = queue['tasks'][task]
+            need(sha(rec['definition']) == self.c['definition_sha256'][task], 'definition_drift')
+            need(rec['definition']['stage'] == 'VERIFY' and rec['definition']['action_class'] == 'A1'
+                 and rec['definition']['handler'] == handler, 'task_kind')
+        self._pins()
+        profile = self.r._v8_profile(queue)
+        need(profile.sha256 == self.c['root_profile_sha256'], 'root_profile')
+        profile.policy()  # existing exact Source selection/code parity guard
+        return profile
+
+    def snapshot(self, queue):
+        value = self.r.validate_profile_snapshot(copy.deepcopy(self.metadata(queue)))
+        need(value['raw_memory_parity'] is False, 'rawparity_upgrade')
+        return value
+
+    def guard(self, queue, settlement, *, check_metadata=True):
+        profile = self._base(queue)
+        profile.validate_settlement(settlement, 'SUCCEEDED')
+        need(settlement['source_selection'] == profile.source_binding(), 'source_binding')
+        if check_metadata:need(settlement['after'] == self.snapshot(queue), 'metadata_drift')
+        need(settlement['profile_binding'] == self.r.v5_profile_binding(self.project, profile.policy()),
+             'source_live_projection_drift')
+        return profile
+
+    def rebind(self, queue, raw_queue_sha256):
+        """Pure candidate transformation; SDK transaction supplies exact raw hash."""
+        need(FIELD not in queue, 'already_rebound')
+        need(queue['revision'] == self.c['revision']
+             and raw_queue_sha256 == self.c['queue_pre_sha256'], 'revision_prestate')
+        profile = self._base(queue)
+        need(queue['tasks'][TASKS[0]]['status'] == 'FAILED'
+             and queue['tasks'][TASKS[0]]['attempts'] == 1, 'original_failure')
+        old = queue['tasks'][SETTLEMENT]['result']['memory_settlement']
+        # Historical settlement is a committed Root-accepted value, never
+        # reinterpreted using the upgraded Source/profile context.
+        need(self.r.sha256_bytes(self.r.canonical_json(old)) == self.c['historical_settlement_sha256'],
+             'historical_settlement_binding')
+        self.r.validate_profile_snapshot(old['before'])
+        self.r.validate_profile_snapshot(old['after'])
+        need(old['before'] == old['after'] and old['actor_attribution'] == 'unknown'
+             and old['durable_memory_union_authorized'] is False, 'historical_settlement_shape')
+        first, second = self.snapshot(queue), self.snapshot(queue)
+        need(first == second, 'stable_new_pair')
+        source = profile.source_binding()
+        binding = self.r.v5_profile_binding(self.project, profile.policy())
+        need(first != old['after'] or source != old['source_selection']
+             or binding != old['profile_binding']
+             or self.c['current_post_hashes'] != self.c['historical_current_post_hashes'],
+             'unchanged_epoch')
+        new = dict(schema_version=old['schema_version'], agent_runtime_mutation=False,
+                   observed_changes=False, actor_attribution='unknown',
+                   before=first, after=second, settlement_status='current_profile_ready',
+                   successor_required=False, durable_memory_union_authorized=False,
+                   audit_evidence_refs=list(self.c['new_pair_evidence_refs']),
+                   profile_binding=binding, source_selection=source,
+                   current_pre_hashes=dict(self.c['new_current_pre_hashes']))
+        self.guard(queue, new)
+        result = copy.deepcopy(queue)
+        result[FIELD] = {'schema_version': SCHEMA, 'context_sha256': sha(self.c),
+                        'authorization_sha256': self.c['authorization_sha256'],
+                        'original_tasks_sha256': sha(queue['tasks']),
+                        'original_events': copy.deepcopy(queue['events']),
+                        'original_failure': copy.deepcopy(queue['tasks'][TASKS[0]]),
+                        'old_settlement_sha256': sha(old), 'settlement': new,
+                        'old_new_delta': delta(old['after'], new['after']),
+                        'actor_attribution': 'unknown', 'attempts': []}
+        return result
+
+    def validate(self, queue, *, check_metadata=True):
+        if FIELD not in queue:
+            return queue
+        f = queue[FIELD]
+        need(set(f) == {'schema_version', 'context_sha256', 'authorization_sha256',
+             'original_tasks_sha256', 'original_events', 'original_failure',
+             'old_settlement_sha256', 'settlement', 'old_new_delta', 'actor_attribution', 'attempts'},
+             'extension_fields')
+        need(f['schema_version'] == SCHEMA and f['context_sha256'] == sha(self.c)
+             and f['authorization_sha256'] == self.c['authorization_sha256'], 'context')
+        need(sha(queue['tasks']) == f['original_tasks_sha256']
+             and queue['tasks'][TASKS[0]] == f['original_failure'], 'historical_tasks_changed')
+        need(queue['events'][:len(f['original_events'])] == f['original_events'], 'historical_events_changed')
+        old = queue['tasks'][SETTLEMENT]['result']['memory_settlement']
+        need(sha(old) == f['old_settlement_sha256'] and f['actor_attribution'] == 'unknown'
+             and f['old_new_delta'] == delta(old['after'], f['settlement']['after']), 'old_settlement_delta')
+        self.guard(queue, f['settlement'], check_metadata=check_metadata)
+        attempts = f['attempts']
+        need(isinstance(attempts, list) and len(attempts) <= len(TASKS), 'attempt_budget')
+        for i, row in enumerate(attempts):
+            need(row['task_id'] == TASKS[i] and row['binding_sha256'] == sha(f['settlement'])
+                 and row['attempt'] == queue['tasks'][TASKS[i]]['attempts'] + 1, 'attempt_order')
+            need(not i or attempts[i-1]['status'] == 'SUCCEEDED', 'failed_predecessor')
+            need(row['status'] in {'SUCCEEDED', 'FAILED'}, 'attempt_outcome')
+            self.r.validate_result(row['result'], row['task_id'], queue['tasks'][row['task_id']], queue)
+            need(row['result']['outcome'] == row['status'], 'attempt_result')
+            e = row['command_evidence']
+            if i < len(TASKS) - 1:
+                need(e['handler'] == HANDLERS[i] and row.get('post_command_guard', 'matched') in {'matched', 'metadata_drift'}
+                     and row['status'] == ('SUCCEEDED' if e['exit_code'] == 0 and row.get('post_command_guard', 'matched') == 'matched' else 'FAILED'),
+                     'command_outcome')
+                need(e['argv'] == self.r.handler_argv(self.view_for_validation(queue, i), row['task_id'], self.path), 'command_argv')
+        return queue
+
+    def view_for_validation(self, queue, count):
+        result = copy.deepcopy(queue)
+        f = result.pop(FIELD)
+        result['tasks'][SETTLEMENT]['result']['memory_settlement'] = copy.deepcopy(f['settlement'])
+        if self.c.get('new_build_evidence') is not None:
+            result['tasks'][BUILD]['result'] = copy.deepcopy(self.c['new_build_evidence']['result'])
+        for row in f['attempts'][:count]:
+            result['tasks'][row['task_id']].update(status=row['status'], result=row['result'],
+                command_evidence=row['command_evidence'], attempts=row['attempt'], lease=None)
+        return result
+
+    def view(self, queue, active_task=None, *, check_metadata=True):
+        if FIELD not in queue:
+            return copy.deepcopy(queue)
+        self.validate(queue,check_metadata=check_metadata)
+        result = copy.deepcopy(queue)
+        f = result.pop(FIELD)
+        result['tasks'][SETTLEMENT]['result']['memory_settlement'] = copy.deepcopy(f['settlement'])
+        if self.c.get('new_build_evidence') is not None:
+            result['tasks'][BUILD]['result'] = copy.deepcopy(self.c['new_build_evidence']['result'])
+        for row in f['attempts']:
+            result['tasks'][row['task_id']].update(status=row['status'], result=row['result'],
+                command_evidence=row['command_evidence'], attempts=row['attempt'], lease=None)
+        if active_task is not None:
+            need(active_task == TASKS[len(f['attempts'])], 'active_task_order')
+            rec = result['tasks'][active_task]
+            rec.update(status='RUNNING', lease={'token': 'postbuild-attempt-context'}, result=None)
+        return result
+
+    def attempt(self, queue, task_id, runner=subprocess.run, final_result=None):
+        """No generic retry; one fresh attempt per fixed task and epoch.
+
+        SDK caller persists returned Queue under locked/revision/prehash mutation.
+        raw stdout/stderr are returned to the caller for exact private evidence.
+        The SDK's canonical handler and preflight are used without custom argv.
+        """
+        self.validate(queue)
+        f = queue[FIELD]
+        need(len(f['attempts']) < len(TASKS) and task_id == TASKS[len(f['attempts'])], 'task_order')
+        need(not f['attempts'] or f['attempts'][-1]['status'] == 'SUCCEEDED', 'previous_failure')
+        view = self.view(queue, task_id)
+        rec = view['tasks'][task_id]
+        need(rec['attempts'] < rec['definition']['max_attempts'], 'budget')
+        for dep in rec['definition']['depends_on']:
+            need(view['tasks'][dep]['status'] == 'SUCCEEDED', 'dependency')
+        if task_id == TASKS[-1]:
+            need(isinstance(final_result, dict), 'final_result_required')
+            result = self.r.validate_result(final_result, task_id, rec, view)
+            stdout, stderr, evidence = b'', b'', None
+            outcome = result['outcome']
+            need(outcome in {'SUCCEEDED', 'FAILED'}, 'final_outcome')
+        else:
+            argv = self.r.handler_argv(view, task_id, self.path)
+            self.r.preflight_handler_argv(view, task_id, argv, self.path)
+            completed = runner(argv, cwd=str(self.project), stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=rec['definition']['timeout_seconds'], check=False)
+            stdout, stderr, code = completed.stdout, completed.stderr, completed.returncode
+            # Save exact command outputs before any result validation or parsing.
+            label = task_id + '-' + sha(f['settlement'])[:12] + '-attempt' + str(rec['attempts'] + 1)
+            outputs = [self.evidence / (label + suffix) for suffix in ('.stdout', '.stderr')]
+            need(not any(path.exists() or path.is_symlink() for path in outputs), 'evidence_collision')
+            for path, data in zip(outputs, (stdout, stderr)):
+                with path.open('xb') as stream:
+                    stream.write(data)
+                path.chmod(0o600)
+            need(type(code) is int and 0 <= code <= 255, 'command_exit_range')
+            outcome = 'SUCCEEDED' if code == 0 else 'FAILED'
+            evidence = {'handler': rec['definition']['handler'], 'argv': argv, 'exit_code': code,
+                        'stdout_bytes': len(stdout), 'stderr_bytes': len(stderr),
+                        'stdout_sha256': hashlib.sha256(stdout).hexdigest(),
+                        'stderr_sha256': hashlib.sha256(stderr).hexdigest()}
+            result = {'schema_version': self.r.RESULT_SCHEMA, 'task_id': task_id, 'outcome': outcome,
+                      'redacted_summary': 'Postbuild fixed VERIFY command exited with code ' + str(code),
+                      'evidence_refs': ['postbuild-stdout-sha256:' + hashlib.sha256(stdout).hexdigest(),
+                                        'postbuild-stderr-sha256:' + hashlib.sha256(stderr).hexdigest()],
+                      'sensitive_data_included': False,
+                      'raw_session_content_included': False, 'runtime_mutation': False}
+            self.r.validate_result(result, task_id, rec, view)
+        # No command, source, Current, or metadata drift may be hidden after run.
+        self.guard(queue, f['settlement'])
+        candidate = copy.deepcopy(queue)
+        candidate[FIELD]['attempts'].append({'task_id': task_id, 'attempt': queue['tasks'][task_id]['attempts'] + 1,
+            'binding_sha256': sha(f['settlement']), 'status': outcome, 'result': result,
+            'command_evidence': evidence})
+        self.validate(candidate)
+        return candidate, stdout, stderr

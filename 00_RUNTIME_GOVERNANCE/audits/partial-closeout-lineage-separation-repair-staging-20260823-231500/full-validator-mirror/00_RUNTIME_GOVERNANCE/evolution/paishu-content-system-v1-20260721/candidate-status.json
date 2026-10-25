@@ -1,0 +1,137 @@
+{
+  "schema_version": "paishu-content-system/candidate-status-v1",
+  "system": "PAISHU Content System",
+  "asset_decision": "evolve-existing-candidate",
+  "source_candidate": "PAISHU Content OS",
+  "engine_candidate": "paishu-content-system-engine",
+  "active_route": "PAISHU Source Route",
+  "stage": "A4",
+  "status": "A4_CURRENT_REBUILT_RELEASE_GATE_BLOCKED_BY_PREEXISTING_GLOBAL_AUDIT",
+  "updated_at": "2026-07-21T00:00:00Z",
+  "mutation_authority": true,
+  "promotion_authority": true,
+  "portable_mutation": true,
+  "live_sync": true,
+  "current_rebuild": true,
+  "preserve_systems": [
+    "gpt-image-2-visual-engine",
+    "image-generation-registry/v1",
+    "paishu-image-job/v1",
+    "paishu-image-result/v1"
+  ],
+  "architecture": {
+    "content_ecosystem_registry": "paishu-content-system-engine/generated/content-system-registry-v1.json",
+    "content_vertical_count": 12,
+    "support_owner_count": 7,
+    "suite_count": 4,
+    "routing_positive_cases": 26,
+    "routing_negative_cases": 8,
+    "handoff_example_count": 4,
+    "default_image_vertical_count": 10,
+    "external_system_interfaces": [
+      "paishu-content-visual-brief/v1",
+      "paishu-content-to-image-handoff/v1"
+    ],
+    "single_final_owner_required": true,
+    "content_system_direct_image_invocation_allowed": false,
+    "gpt_image_2_engine_internal_change_allowed": false
+  },
+  "a3_promotion": {
+    "target_path": "portable-runtime/.codex/skills/paishu-content-system-engine",
+    "target_tree_sha256": "sha256:ed02dd6c8fe2f449c91aa74d82173804e2490d316d0b07fe20f6d179c7d73fea",
+    "target_file_count": 17,
+    "source_target_tree_match": true,
+    "explicit_only_policy": true,
+    "primary_executable_mode": "SKILL_FACTORY",
+    "outcome_scope": "SKILL_EVOLUTION"
+  },
+  "a4_live_sync": {
+    "status": "A4_LIVE_SYNC_COMPLETED_DISCOVERY_PENDING",
+    "portable_index_updated": true,
+    "live_index_updated": true,
+    "live_skill_target_created": true,
+    "source_portable_live_tree_match": true,
+    "tree_sha256": "sha256:76e65cd1f7b9f207714efe050a06c21986afed540f099905a65fe3ff6ab061d3",
+    "tree_file_count": 18,
+    "license_file_added": true,
+    "license_sha256": "sha256:8559c83be69bc312bc5aad1ad4eebad7029cd51dd1fc94b1abcfeff9982e11fb",
+    "fresh_session_discovery": "failed_available_skills_after_xattr_cleanup",
+        "fresh_session_thread_id": "019f84f1-d8af-7c52-8eb3-fa004a1d1053",
+        "previous_fresh_session_thread_id": "019f84e3-7f4c-7093-9a89-b44e2551aaa1",
+    "latest_manual_fresh_session_result": {
+      "discovered": false,
+      "explicit_only": true,
+      "readable": true,
+      "license_readable": true,
+      "probable_blocker": "Live skill files are readable but still carry com.apple.provenance when written by the Codex host process"
+    },
+    "external_terminal_xattr_cleanup": {
+      "completed": true,
+      "checked_by_codex": true,
+      "xattr_lr_output": "empty",
+      "paths_checked": [
+        "$HOME/.codex/skills/paishu-content-system-engine",
+        "portable-runtime/.codex/skills/paishu-content-system-engine",
+        "00_RUNTIME_GOVERNANCE/evolution/paishu-content-system-v1-20260721/paishu-content-system-engine"
+      ]
+    },
+    "post_xattr_manual_fresh_session_result": {
+      "discovered": false,
+      "explicit_only": true,
+      "readable": true,
+      "license_readable": true,
+      "diagnosis": "Available Skills may omit explicit-only support engines by host design; compare against gpt-image-2-visual-engine and structured-output-workbench before treating this as a blocker"
+    },
+    "available_skills_control_test": {
+      "conclusion": "available-skills-omits-explicit-only-support-engines",
+      "same_class_explicit_only_controls_omitted": [
+        "gpt-image-2-visual-engine",
+        "structured-output-workbench",
+        "vector-retrieval-workbench",
+        "llm-training-workbench"
+      ],
+      "intent_routed_controls_visible": [
+        "gpt-image-2-poster-studio",
+        "paishu-content-asset-guidelines"
+      ],
+      "revised_current_rebuild_gate": "passed"
+    },
+    "current_rebuild": "completed",
+    "current_package": {
+      "path": "PAISHU-Codex-Current",
+      "zip": "PAISHU-Codex-Current.zip",
+      "sha256": "bd223cdecc509fa67047b3d80356f2245bae11246b29eb1331d881f4a8d78fcf",
+      "content_system_present": true
+    },
+    "release_gate": {
+      "restore_guard": "pass",
+      "package_freshness": "pass",
+      "checksum": "pass",
+      "release_boundary_regressions": "pass",
+      "final_release_check": "blocked-by-preexisting-audit-portable-runtime-memory-drift-and-sensitive-name-hits",
+      "content_system_specific_blocker": false
+    }
+  },
+  "validation": {
+    "candidate_validator": "paishu-content-system-engine/scripts/validate_content_system.py",
+    "focused_tests": "paishu-content-system-engine/tests/test_content_system.py",
+    "required_before_a3": [
+      "validate-content-system",
+      "focused unit tests",
+      "A2 readiness report",
+      "source/security/lifecycle review",
+      "Content OS supersession note",
+      "A3 request draft",
+      "Content OS validator",
+      "content/office P0-P2 suite validators",
+      "ecommerce six-blades validator",
+      "GPT-Image-2 validator when an image registry or vertical manifest target changes",
+      "portable route and lifecycle audits"
+    ]
+  },
+  "open_gates": [
+        "fresh-session Available Skills check remains false after LICENSE addition and external xattr cleanup",
+        "control check needed: determine whether explicit-only support engines are intentionally omitted from Available Skills",
+    "Current rebuild remains blocked until a refreshed Codex session discovers the skill"
+  ]
+}

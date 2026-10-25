@@ -1,0 +1,89 @@
+{
+  "audit_mode": "read_only",
+  "evidence_digest": "sha256:bf128cade035a85f343cbf9d52920a44b50dd4250638f91ee11ad05820489005",
+  "findings": [
+    {
+      "action_class": "A4",
+      "code": "KG-VECTOR-CONTENT-DRIFT",
+      "evidence": {
+        "changed_documents": 29,
+        "missing_documents": 0
+      },
+      "message": "Vector documents do not match the current governed publish source.",
+      "projection_id": "paishu-global-v2",
+      "root_id": "paishu-project-knowledge",
+      "severity": "high"
+    }
+  ],
+  "ok": false,
+  "repair_plan": [
+    {
+      "action_class": "A4",
+      "approval_required": true,
+      "changed_documents": 29,
+      "collection": "paishu-global-v2",
+      "database_manifest_digest": "sha256:07526f326fd7a58c8332bf07973175f328eeef09950db86820cb513138f5eaae",
+      "forbidden_operations": [
+        "delete_document",
+        "enable_document",
+        "disable_document",
+        "create_collection",
+        "delete_collection"
+      ],
+      "id": "VECTOR-SYNC-paishu-project-knowledge-paishu-global-v2",
+      "missing_documents": 0,
+      "operation": "reingest-governed-source",
+      "projection_id": "paishu-global-v2",
+      "required_preconditions": [
+        "exact source-root realpath and pre-hash binding",
+        "fresh PostgreSQL dump with pg_restore --list validation",
+        "same-collection post-ingest parity audit"
+      ],
+      "retain_disabled_extras": true,
+      "root_id": "paishu-project-knowledge",
+      "source_document_count": 29,
+      "source_manifest_digest": "sha256:0278709bde3967d895692de2d581d340f05d651dd8b81a4b2a0410e3794ea9da"
+    }
+  ],
+  "roots": [
+    {
+      "id": "paishu-project-knowledge",
+      "metadata_complete": 29,
+      "metadata_records": 29,
+      "path": "knowledge-retrieval",
+      "vector_projections": [
+        {
+          "collection": "paishu-global-v2",
+          "id": "paishu-global-v2",
+          "publish_records": 29,
+          "source_manifest_digest": "sha256:0278709bde3967d895692de2d581d340f05d651dd8b81a4b2a0410e3794ea9da"
+        }
+      ]
+    }
+  ],
+  "schema_version": "paishu-ceo-agent/knowledge-governance-audit-v1",
+  "summary": {
+    "finding_count": 1,
+    "metadata_complete": 29,
+    "metadata_records": 29,
+    "mutations": 0,
+    "publish_records": 29,
+    "roots_discovered": 1,
+    "vector_projections": 1
+  },
+  "vector_projections": [
+    {
+      "changed_documents": 29,
+      "collection": "paishu-global-v2",
+      "database_documents": 37,
+      "disabled_extras": 8,
+      "enabled_extras": 0,
+      "missing_documents": 0,
+      "projection_id": "paishu-global-v2",
+      "root_id": "paishu-project-knowledge",
+      "source_documents": 29,
+      "status": "drifted",
+      "unknown_extras": 0
+    }
+  ]
+}

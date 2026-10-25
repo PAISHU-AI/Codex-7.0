@@ -1,0 +1,484 @@
+--- a/scripts/build_asset_pack.py
++++ b/scripts/build_asset_pack.py
+@@ -869,8 +869,10 @@
+ 
+ 
+ def build(profile: str, output_root: Path, suffix: str, replace: bool) -> Path:
+-    from rights_source_selection import public_preflight
+-    public_preflight(PROJECT)
++    from public_distribution_preflight import public_preflight
++    selection = public_preflight(PROJECT, "public" if profile == "personal" else "colleague")
++    if profile == "colleague":
++        selection.require_skills(VECTOR_KNOWLEDGE_SKILLS)
+     if not PORTABLE_RUNTIME.is_dir():
+         raise SystemExit(f"missing_portable_runtime={PORTABLE_RUNTIME}")
+     if profile == "personal":
+@@ -886,7 +888,7 @@
+     payload.mkdir(parents=True)
+ 
+     # All transformations below happen only inside this fresh staging directory.
+-    copy_item(PORTABLE_RUNTIME, payload)
++    selection.copy_runtime(payload / "portable-runtime", copy_tree)
+     if profile == "personal":
+         for item in (
+             "skill_system/codex",
+@@ -928,6 +930,7 @@
+         sanitize_colleague_copy(payload)
+         write_checksum_inventory(payload / VECTOR_KNOWLEDGE_KIT)
+ 
++    selection.recheck()
+     write_payload_profile(payload, profile, input_fingerprint)
+     write_external_readme(delivery, package_name, profile)
+     zip_payload(delivery, payload)
+--- a/scripts/build_whitelabel_colleague_packs.py
++++ b/scripts/build_whitelabel_colleague_packs.py
+@@ -938,8 +938,10 @@
+ 
+ 
+ def main() -> int:
+-    from rights_source_selection import public_preflight
+-    public_preflight(PROJECT)
++    from public_distribution_preflight import public_preflight
++    selection = public_preflight(PROJECT, "colleague")
++    from build_asset_pack import VECTOR_KNOWLEDGE_SKILLS
++    selection.require_skills(VECTOR_KNOWLEDGE_SKILLS)
+     args = parse_args()
+     output_root = Path(args.output_root).resolve()
+     base_suffix = f"{args.date}-whitelabel-base"
+@@ -979,6 +981,7 @@
+         if build_result.returncode:
+             return build_result.returncode
+ 
++        selection.recheck()
+         base_payload = find_base_payload(base_delivery)
+         packs = [
+             build_platform_pack(base_payload, white_delivery, "Mac"),
+--- a/scripts/public_distribution_preflight.py
++++ b/scripts/public_distribution_preflight.py
+@@ -0,0 +1,176 @@
++"""Read-only, exact-source eligibility gate for public Skill distribution.
++
++An externally reviewed policy digest is required. This validates the binding of
++that decision; neither a license label nor this module grants distribution rights.
++Internal Current selection is deliberately a separate contract.
++"""
++
++from __future__ import annotations
++
++import argparse
++import datetime as dt
++import os
++import shutil
++from pathlib import Path
++
++import rights_source_selection as source
++
++
++ROOTS = ("portable-runtime/.codex/skills", "portable-runtime/.agents/skills")
++POLICY_FIELDS = {"schema", "project_root", "scope", "issued_at", "expires_at",
++                 "source_review_sha256", "selected", "mutation_authority"}
++ENTRY_FIELDS = {"path", "record_sha256", "inventory", "components", "eligibility"}
++COMPONENT_FIELDS = {"path", "sha256", "source", "license", "notice"}
++REVIEW_FIELDS = {"generated_at", "policy", "active_route", "record_count", "records"}
++RECORD_FIELDS = {"name", "kind", "path", "active_route", "compatibility_group",
++                 "origin", "source_review", "local_use_ok", "redistribution_status",
++                 "license", "license_evidence", "attribution_evidence"}
++
++
++def evidence(project: Path, value: object) -> None:
++    source.exact(value, {"path", "sha256"})
++    relative = value["path"]
++    source.need(isinstance(relative, str) and relative and
++                not Path(relative).is_absolute() and ".." not in Path(relative).parts,
++                "public_evidence_path")
++    raw = source.read(project / relative, project)
++    source.need(raw and source.sha(raw) == value["sha256"], "public_evidence_drift")
++
++
++def review_records(project: Path, expected: str) -> dict[str, dict]:
++    raw = source.read(project / source.REVIEW, project)
++    source.need(source.sha(raw) == expected, "public_review_drift")
++    value = source.decode(raw)
++    source.exact(value, REVIEW_FIELDS)
++    records = value["records"]
++    source.need(isinstance(records, list) and type(value["record_count"]) is int and
++                value["record_count"] == len(records) and
++                value["active_route"] == "PAISHU Source Route", "public_review_shape")
++    result = {}
++    names = set()
++    for record in records:
++        source.exact(record, RECORD_FIELDS)
++        source.need(all(isinstance(record[k], str) for k in RECORD_FIELDS - {"local_use_ok"})
++                    and type(record["local_use_ok"]) is bool, "public_record_shape")
++        path = record["path"]
++        source.need(path not in result and record["name"] not in names, "public_duplicate_record")
++        result[path] = record
++        names.add(record["name"])
++    return result
++
++
++class Selection:
++    def __init__(self, project: Path, policy_path: Path, digest: str, scope: str):
++        self.project = Path(project)
++        source.need(self.project.is_absolute() and self.project.resolve() == self.project,
++                    "public_project")
++        source.pathcheck(self.project, self.project, True)
++        self.path, self.digest, self.scope = Path(policy_path), digest, scope
++        raw = source.read(self.path, self.project)
++        source.need(source.sha(raw) == digest, "public_untrusted_policy")
++        policy = source.decode(raw)
++        source.exact(policy, POLICY_FIELDS)
++        source.need(policy["schema"] == "paishu/public-distribution-selection-v1" and
++                    policy["project_root"] == str(self.project) and scope in {"public", "colleague"}
++                    and policy["scope"] == scope and policy["mutation_authority"] is False,
++                    "public_scope")
++        source.need(source.utc(policy["issued_at"]) <= dt.datetime.now(dt.timezone.utc) <
++                    source.utc(policy["expires_at"]), "public_expiry")
++        records = review_records(self.project, policy["source_review_sha256"])
++        selected = policy["selected"]
++        source.need(isinstance(selected, list) and selected, "public_empty_selection")
++        self.selected = {}
++        for entry in selected:
++            source.exact(entry, ENTRY_FIELDS)
++            relative = entry["path"]
++            source.need(isinstance(relative, str) and any(
++                relative.startswith(root + "/") and len(Path(relative).parts) == len(Path(root).parts) + 1
++                for root in ROOTS) and relative not in self.selected, "public_skill_path")
++            record = records.get(relative)
++            source.need(record is not None and source.sha(source.packed(record)) == entry["record_sha256"]
++                        and record["local_use_ok"] is True and
++                        record["active_route"] == "PAISHU Source Route" and
++                        record["license"].strip(), "public_record_binding")
++            source.need(entry["eligibility"] == "reviewed-distribution-eligible" and
++                        record["redistribution_status"] == "reviewed-license-and-attribution" and
++                        record["license_evidence"] and "#" not in record["license_evidence"] and
++                        record["attribution_evidence"],
++                        "public_unproven_rights")
++            rows = source.inventory(self.project / relative)
++            source.need(rows and any(row["path"] == "SKILL.md" for row in rows) and
++                        rows == entry["inventory"], "public_tree_drift")
++            components = entry["components"]
++            source.need(isinstance(components, list) and len(components) == len(rows),
++                        "public_component_coverage")
++            bindings = {}
++            for component in components:
++                source.exact(component, COMPONENT_FIELDS)
++                path = component["path"]
++                source.need(isinstance(path, str) and path not in bindings, "public_component_duplicate")
++                bindings[path] = component["sha256"]
++                for kind in ("source", "license", "notice"):
++                    evidence(self.project, component[kind])
++                source.need(component["source"]["sha256"] == component["sha256"] and
++                            component["license"]["path"] == record["license_evidence"] and
++                            component["notice"]["path"] == record["attribution_evidence"],
++                            "public_source_license_binding")
++            source.need(bindings == {row["path"]: row["sha256"] for row in rows},
++                        "public_component_binding")
++            self.selected[relative] = rows
++
++    def recheck(self) -> "Selection":
++        return type(self)(self.project, self.path, self.digest, self.scope)
++
++    def require_skills(self, names: tuple[str, ...]) -> None:
++        source.need(all(f"{ROOTS[0]}/{name}" in self.selected for name in names),
++                    "public_required_skill_excluded")
++
++    def copy_runtime(self, destination: Path, copy_tree) -> None:
++        self.recheck()
++        for root in ROOTS:
++            (destination / Path(root).relative_to("portable-runtime")).mkdir(parents=True, exist_ok=True)
++        runtime = self.project / "portable-runtime"
++        for folder in sorted(runtime.iterdir()):
++            if folder.name in {".codex", ".agents"}:
++                for child in sorted(folder.iterdir()):
++                    if child.name != "skills":
++                        target = destination / folder.name / child.name
++                        if child.is_dir():
++                            copy_tree(child, target)
++                        else:
++                            target.parent.mkdir(parents=True, exist_ok=True)
++                            shutil.copy2(child, target)
++            else:
++                target = destination / folder.name
++                if folder.is_dir():
++                    copy_tree(folder, target)
++                else:
++                    target.parent.mkdir(parents=True, exist_ok=True)
++                    shutil.copy2(folder, target)
++        for relative in self.selected:
++            target = destination / Path(relative).relative_to("portable-runtime")
++            copy_tree(self.project / relative, target)
++            source.need(source.inventory(target) == self.selected[relative], "public_copy_drift")
++        self.recheck()
++
++
++def public_preflight(project: Path, scope: str = "colleague") -> Selection:
++    path = os.environ.get("PAISHU_PUBLIC_SELECTION")
++    digest = os.environ.get("PAISHU_PUBLIC_SELECTION_SHA256")
++    source.need(bool(path) and bool(digest), "public_policy_required")
++    return Selection(Path(project), Path(path), digest, scope).recheck()
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--project", type=Path, required=True)
++    parser.add_argument("--scope", choices=("public", "colleague"), required=True)
++    args = parser.parse_args()
++    selection = public_preflight(args.project, args.scope)
++    print(source.packed({"scope": selection.scope, "selected_skills": len(selection.selected),
++                         "policy_sha256": selection.digest, "mutation_authority": False}).decode())
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/tests/test_public_distribution_preflight.py
++++ b/tests/test_public_distribution_preflight.py
+@@ -0,0 +1,247 @@
++"""Focused synthetic source/policy and real builder early-boundary checks."""
++import copy
++import datetime as dt
++import importlib.util
++import json
++import os
++from pathlib import Path
++import shutil
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++HERE = Path(__file__).resolve().parents[1]
++PROJECT = HERE.parents[3] if HERE.name == "public-guard-candidate" else HERE
++sys.path[:0] = [str(HERE / "scripts"), str(PROJECT / "scripts")]
++import public_distribution_preflight as gate
++import rights_source_selection as source
++
++
++def load_builder(name):
++    spec = importlib.util.spec_from_file_location(name, HERE / "scripts" / (name + ".py"))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++class PublicGateTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(dir=HERE)
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name).resolve()
++        self.review = self.root / source.REVIEW
++        self.review.parent.mkdir(parents=True)
++        self.records = []
++        self.entries = []
++        for name in ("allowed", "excluded"):
++            relative = gate.ROOTS[0] + "/" + name
++            folder = self.root / relative
++            (folder / "references").mkdir(parents=True)
++            (folder / "SKILL.md").write_text("---\nname: " + name + "\n---\nSkill body\n")
++            (folder / "references/component.py").write_text("VALUE = 7\n")
++            (folder / "LICENSE").write_text("Synthetic reviewed permission document; fixture only\n")
++            (folder / "NOTICE").write_text("Synthetic copyright and source mapping; fixture only\n")
++            record = {key: "" for key in gate.RECORD_FIELDS}
++            record.update(name=name, kind="portable-canonical-skill", path=relative,
++                          active_route="PAISHU Source Route", origin="portable-runtime-canonical",
++                          local_use_ok=True, redistribution_status="reviewed-license-and-attribution",
++                          license="Synthetic", license_evidence=relative + "/LICENSE",
++                          attribution_evidence=relative + "/NOTICE")
++            self.records.append(record)
++            rows = source.inventory(folder)
++            components = [{"path": row["path"], "sha256": row["sha256"],
++                           "source": {"path": relative + "/" + row["path"], "sha256": row["sha256"]},
++                           "license": {"path": record["license_evidence"], "sha256": source.sha((folder / "LICENSE").read_bytes())},
++                           "notice": {"path": record["attribution_evidence"], "sha256": source.sha((folder / "NOTICE").read_bytes())}}
++                          for row in rows]
++            self.entries.append({"path": relative, "record_sha256": source.sha(source.packed(record)),
++                                 "inventory": rows, "components": components,
++                                 "eligibility": "reviewed-distribution-eligible"})
++        self.write_review()
++        self.policy = {"schema": "paishu/public-distribution-selection-v1", "project_root": str(self.root),
++                       "scope": "colleague", "issued_at": "2020-01-01T00:00:00+00:00",
++                       "expires_at": "2099-01-01T00:00:00+00:00", "mutation_authority": False,
++                       "source_review_sha256": source.sha(self.review.read_bytes()), "selected": self.entries}
++        self.policy_path = self.root / "policy.json"
++
++    def write_review(self):
++        self.review.write_bytes(source.packed({"generated_at": "2026-10-02T00:00:00", "policy": "fixture",
++                                              "active_route": "PAISHU Source Route", "record_count": len(self.records),
++                                              "records": self.records}))
++
++    def selection(self, scope="colleague"):
++        self.policy_path.write_bytes(source.packed(self.policy))
++        return gate.Selection(self.root, self.policy_path, source.sha(self.policy_path.read_bytes()), scope)
++
++    def test_empty_and_missing_policy(self):
++        with patch.dict(os.environ, {}, clear=True), self.assertRaisesRegex(ValueError, "public_policy_required"):
++            gate.public_preflight(self.root)
++        self.policy["selected"] = []
++        with self.assertRaisesRegex(ValueError, "public_empty_selection"):
++            self.selection()
++
++    def test_all_licensed_bound_components(self):
++        self.assertEqual(len(self.selection().recheck().selected), 2)
++
++    def test_unproven_and_attribution_only_rejected(self):
++        for status in ("manual-review-required", "license-recorded-review-before-sharing", "internal-only", "not-distribute"):
++            with self.subTest(status=status):
++                self.records[0]["redistribution_status"] = status
++                self.write_review()
++                self.policy["source_review_sha256"] = source.sha(self.review.read_bytes())
++                self.entries[0]["record_sha256"] = source.sha(source.packed(self.records[0]))
++                with self.assertRaisesRegex(ValueError, "public_unproven_rights"):
++                    self.selection()
++
++    def test_stale_record_tree_and_evidence(self):
++        original = self.review.read_bytes()
++        self.review.write_bytes(original + b" ")
++        with self.assertRaisesRegex(ValueError, "public_review_drift"):
++            self.selection()
++        self.review.write_bytes(original)
++        component = self.root / self.entries[0]["path"] / "references/component.py"
++        component.write_text("VALUE = 8\n")
++        with self.assertRaisesRegex(ValueError, "public_tree_drift"):
++            self.selection()
++
++    def test_bad_shape_duplicate_record_component_and_missing_component(self):
++        self.records.append(copy.deepcopy(self.records[0]))
++        self.write_review()
++        self.policy["source_review_sha256"] = source.sha(self.review.read_bytes())
++        with self.assertRaisesRegex(ValueError, "public_duplicate_record"):
++            self.selection()
++        self.records.pop()
++        self.write_review()
++        self.policy["source_review_sha256"] = source.sha(self.review.read_bytes())
++        components = self.entries[0]["components"]
++        self.entries[0]["components"] = components[:-1]
++        with self.assertRaisesRegex(ValueError, "public_component_coverage"):
++            self.selection()
++        self.entries[0]["components"] = components
++        duplicate = copy.deepcopy(components)
++        duplicate[-1] = copy.deepcopy(duplicate[0])
++        self.entries[0]["components"] = duplicate
++        with self.assertRaisesRegex(ValueError, "public_component_duplicate"):
++            self.selection()
++        self.entries[0]["components"] = components
++        self.records[0]["local_use_ok"] = "true"
++        self.write_review()
++        self.policy["source_review_sha256"] = source.sha(self.review.read_bytes())
++        with self.assertRaisesRegex(ValueError, "public_record_shape"):
++            self.selection()
++        self.records[0]["local_use_ok"] = True
++        self.write_review()
++        self.policy["source_review_sha256"] = source.sha(self.review.read_bytes())
++        self.policy["unknown"] = True
++        with self.assertRaisesRegex(ValueError, "rights_fields"):
++            self.selection()
++
++    def test_internal_scope_and_expiry_rejected(self):
++        self.policy["scope"] = "current-internal-only"
++        with self.assertRaisesRegex(ValueError, "public_scope"):
++            self.selection()
++        self.policy["scope"] = "colleague"
++        self.policy["expires_at"] = "2021-01-01T00:00:00+00:00"
++        with self.assertRaisesRegex(ValueError, "public_expiry"):
++            self.selection()
++
++    def test_public_scope_is_exact_and_recheck_prevents_stale_copy(self):
++        self.policy["scope"] = "public"
++        selection = self.selection("public")
++        with self.assertRaisesRegex(ValueError, "public_scope"):
++            self.selection("colleague")
++        (self.root / self.entries[0]["path"] / "SKILL.md").write_text("changed")
++        destination = self.root / "never-created"
++        with self.assertRaisesRegex(ValueError, "public_tree_drift"):
++            selection.copy_runtime(destination, shutil.copytree)
++        self.assertFalse(destination.exists())
++
++    def test_license_evidence_and_source_binding_are_checked(self):
++        self.entries[0]["components"][0]["license"]["sha256"] = "0" * 64
++        with self.assertRaisesRegex(ValueError, "public_evidence_drift"):
++            self.selection()
++        self.entries[0]["components"][0]["license"]["sha256"] = source.sha(
++            (self.root / self.entries[0]["path"] / "LICENSE").read_bytes())
++        component = next(row for row in self.entries[0]["components"] if row["path"] == "SKILL.md")
++        component["source"] = component["license"]
++        with self.assertRaisesRegex(ValueError, "public_source_license_binding"):
++            self.selection()
++
++    def test_real_project_missing_and_valid_internal_policy_denied_zero_write(self):
++        output = self.root / "real-project-output"
++        builders = (load_builder("build_asset_pack"), load_builder("build_whitelabel_colleague_packs"))
++        for module in builders:
++            module.PROJECT = PROJECT
++        with patch.dict(os.environ, {}, clear=True):
++            with self.assertRaisesRegex(ValueError, "public_policy_required"):
++                builders[0].build("colleague", output, "fixture", False)
++            with self.assertRaisesRegex(ValueError, "public_policy_required"):
++                builders[1].main()
++        observation_path = PROJECT / "00_RUNTIME_GOVERNANCE/audits/four-residual-resolution-20261002/rights-evidence/PUBLIC-FAILCLOSED-OBSERVATION.json"
++        observation = json.loads(observation_path.read_bytes())
++        internal_path = Path(observation["policy"])
++        digest = observation["policy_sha256"]
++        from rights_source_selection_v3 import Selection as InternalSelection
++        internal = InternalSelection(PROJECT, internal_path, digest).recheck()
++        self.assertEqual(internal.policy["scope"], "current-internal-only")
++        with patch.dict(os.environ, {"PAISHU_PUBLIC_SELECTION": str(internal_path),
++                                     "PAISHU_PUBLIC_SELECTION_SHA256": digest}, clear=True):
++            with self.assertRaises(ValueError):
++                builders[0].build("colleague", output, "fixture", False)
++            with self.assertRaises(ValueError):
++                builders[1].main()
++        self.assertFalse(output.exists())
++
++    def test_selected_excludes_unproven_bytes_and_agent_skill_root(self):
++        self.records[1]["redistribution_status"] = "manual-review-required"
++        self.write_review()
++        self.policy["source_review_sha256"] = source.sha(self.review.read_bytes())
++        self.policy["selected"] = self.entries[:1]
++        extra = self.root / gate.ROOTS[1] / "unproven"
++        extra.mkdir(parents=True)
++        (extra / "SKILL.md").write_text("never selected")
++        selection = self.selection()
++        destination = self.root / "derivative"
++        selection.copy_runtime(destination, lambda a, b: shutil.copytree(a, b, dirs_exist_ok=True))
++        self.assertTrue((destination / ".codex/skills/allowed/references/component.py").is_file())
++        self.assertFalse((destination / ".codex/skills/excluded").exists())
++        self.assertFalse((destination / ".agents/skills/unproven").exists())
++        with self.assertRaisesRegex(ValueError, "public_required_skill_excluded"):
++            selection.require_skills(("excluded",))
++
++    def test_real_builder_entrypoints_fail_before_zero_output_write(self):
++        asset = load_builder("build_asset_pack")
++        white = load_builder("build_whitelabel_colleague_packs")
++        output = self.root / "output"
++        asset.PROJECT, asset.PORTABLE_RUNTIME = self.root, self.root / "portable-runtime"
++        white.PROJECT = self.root
++        with patch.dict(os.environ, {}, clear=True):
++            for profile in ("personal", "colleague"):
++                with self.assertRaisesRegex(ValueError, "public_policy_required"):
++                    asset.build(profile, output, "fixture", False)
++            with patch.object(sys, "argv", ["builder", "--output-root", str(output)]):
++                with self.assertRaisesRegex(ValueError, "public_policy_required"):
++                    white.main()
++        self.assertFalse(output.exists())
++
++    def test_bound_but_required_vector_skill_excluded_denies_before_staging(self):
++        self.selection()
++        output = self.root / "excluded-output"
++        environment = {"PAISHU_PUBLIC_SELECTION": str(self.policy_path),
++                       "PAISHU_PUBLIC_SELECTION_SHA256": source.sha(self.policy_path.read_bytes())}
++        asset = load_builder("build_asset_pack")
++        white = load_builder("build_whitelabel_colleague_packs")
++        asset.PROJECT, asset.PORTABLE_RUNTIME = self.root, self.root / "portable-runtime"
++        white.PROJECT = self.root
++        with patch.dict(os.environ, environment, clear=True):
++            with self.assertRaisesRegex(ValueError, "public_required_skill_excluded"):
++                asset.build("colleague", output, "fixture", False)
++            with patch.object(sys, "argv", ["builder", "--output-root", str(output)]):
++                with self.assertRaisesRegex(ValueError, "public_required_skill_excluded"):
++                    white.main()
++        self.assertFalse(output.exists())
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

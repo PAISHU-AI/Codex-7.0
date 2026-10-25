@@ -1,0 +1,343 @@
+{
+  "audit_tasks": [
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": null,
+      "kind": "agent-inspection",
+      "task_id": "AUDIT-AUTOMATION-SCRIPTS"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-commercial-content",
+      "kind": "command",
+      "task_id": "AUDIT-COMMERCIAL-CONTENT"
+    },
+    {
+      "depends_on": [
+        "STATUS-RUNTIME-VERSION",
+        "STATUS-RUNTIME-PARITY",
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G01"
+    },
+    {
+      "depends_on": [
+        "STATUS-RUNTIME-VERSION",
+        "STATUS-RUNTIME-PARITY",
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G02"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PROJECT-RULES",
+        "STATUS-RUNTIME-VERSION"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G03"
+    },
+    {
+      "depends_on": [
+        "STATUS-ROLE-ROUTING"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G04"
+    },
+    {
+      "depends_on": [
+        "STATUS-SKILL-LIFECYCLE",
+        "AUDIT-SKILL-TIERS",
+        "AUDIT-SKILL-FRONTMATTER",
+        "AUDIT-SKILL-SOURCE-REVIEW"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G05"
+    },
+    {
+      "depends_on": [
+        "STATUS-AGENT-INTEGRITY",
+        "STATUS-ROLE-ROUTING",
+        "AUDIT-SKILL-ROUTES"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G06"
+    },
+    {
+      "depends_on": [
+        "AUDIT-GLOBAL-MEMORY"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G07"
+    },
+    {
+      "depends_on": [
+        "AUDIT-GLOBAL-MEMORY",
+        "STATUS-RUNTIME-PARITY",
+        "STATUS-MEMORY-EVIDENCE"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G08"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PROJECT-MEMORY",
+        "STATUS-MEMORY-EVIDENCE"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G09"
+    },
+    {
+      "depends_on": [
+        "AUDIT-KNOWLEDGE",
+        "STATUS-MEMORY-EVIDENCE",
+        "AUDIT-SKILL-SOURCE-REVIEW"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G10"
+    },
+    {
+      "depends_on": [
+        "STATUS-CAPABILITY-SURFACES",
+        "AUDIT-TOOLS-APPS",
+        "STATUS-RUNTIME-PARITY"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G11"
+    },
+    {
+      "depends_on": [
+        "AUDIT-AUTOMATION-SCRIPTS",
+        "STATUS-CAPABILITY-SURFACES"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G12"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PRIVACY",
+        "STATUS-RUNTIME-PARITY",
+        "STATUS-MEMORY-EVIDENCE"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G13"
+    },
+    {
+      "depends_on": [
+        "AUDIT-RESTORE-DRY-RUN",
+        "AUDIT-PACKAGE-FRESHNESS"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G14"
+    },
+    {
+      "depends_on": [
+        "STATUS-RUNTIME-PARITY",
+        "AUDIT-RESTORE-DRY-RUN",
+        "AUDIT-PACKAGE-FRESHNESS",
+        "AUDIT-COMMERCIAL-CONTENT"
+      ],
+      "handler": null,
+      "kind": "domain-assessment",
+      "task_id": "AUDIT-G15"
+    },
+    {
+      "depends_on": [
+        "AUDIT-SYNTHESIZE"
+      ],
+      "handler": null,
+      "kind": "aggregate",
+      "task_id": "AUDIT-GENERATE-ARTIFACTS"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-memory-system",
+      "kind": "command",
+      "task_id": "AUDIT-GLOBAL-MEMORY"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-knowledge-governance",
+      "kind": "command",
+      "task_id": "AUDIT-KNOWLEDGE"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-current-package-freshness",
+      "kind": "command",
+      "task_id": "AUDIT-PACKAGE-FRESHNESS"
+    },
+    {
+      "depends_on": [
+        "STATUS-NEXT-TASK"
+      ],
+      "handler": null,
+      "kind": "aggregate",
+      "task_id": "AUDIT-PREFLIGHT"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT",
+        "STATUS-RUNTIME-PARITY"
+      ],
+      "handler": "audit-portable-runtime",
+      "kind": "command",
+      "task_id": "AUDIT-PRIVACY"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-project-memory",
+      "kind": "command",
+      "task_id": "AUDIT-PROJECT-MEMORY"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-project-agents",
+      "kind": "command",
+      "task_id": "AUDIT-PROJECT-RULES"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "restore-dry-run",
+      "kind": "command",
+      "task_id": "AUDIT-RESTORE-DRY-RUN"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-skill-frontmatter",
+      "kind": "command",
+      "task_id": "AUDIT-SKILL-FRONTMATTER"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "verify-skill-routes",
+      "kind": "command",
+      "task_id": "AUDIT-SKILL-ROUTES"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "check-skill-source-review",
+      "kind": "command",
+      "task_id": "AUDIT-SKILL-SOURCE-REVIEW"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": "audit-skill-execution-tiers",
+      "kind": "command",
+      "task_id": "AUDIT-SKILL-TIERS"
+    },
+    {
+      "depends_on": [
+        "AUDIT-G01",
+        "AUDIT-G02",
+        "AUDIT-G03",
+        "AUDIT-G04",
+        "AUDIT-G05",
+        "AUDIT-G06",
+        "AUDIT-G07",
+        "AUDIT-G08",
+        "AUDIT-G09",
+        "AUDIT-G10",
+        "AUDIT-G11",
+        "AUDIT-G12",
+        "AUDIT-G13",
+        "AUDIT-G14",
+        "AUDIT-G15"
+      ],
+      "handler": null,
+      "kind": "aggregate",
+      "task_id": "AUDIT-SYNTHESIZE"
+    },
+    {
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "handler": null,
+      "kind": "agent-inspection",
+      "task_id": "AUDIT-TOOLS-APPS"
+    },
+    {
+      "depends_on": [
+        "AUDIT-GENERATE-ARTIFACTS"
+      ],
+      "handler": "validate-audit-artifacts",
+      "kind": "command",
+      "task_id": "AUDIT-VALIDATE-ARTIFACTS"
+    }
+  ],
+  "authorization_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-single-envelope-20260823-020000/PHASE-B-AUDIT-EXECUTION-AUTHORIZATION.json",
+  "closure": {
+    "audit_directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260823-020000",
+    "catalog_sha256": "fc769a2166a2aef675688eb067279c4e1bd1698cf241483ef4c45b9bb394f283",
+    "engine_sha256": "68927167655036e458719a6be2748194c66d5b89056e34b1d3711ad85441d3e6",
+    "expected_files": [
+      "EVIDENCE-INDEX.jsonl",
+      "FINDINGS.jsonl",
+      "G01-G15-STATUS.json",
+      "GLOBAL-AUDIT-REPORT.md",
+      "INVENTORY-PARITY.json",
+      "REMEDIATION-PLAN.md",
+      "VALIDATION-SUMMARY.md"
+    ],
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "queue_pre_sha256": "439aedd10e1ac78b2ee8f9fe6e5dfd33bd70df85efe542d75569ff1773a69839",
+    "revision": 24,
+    "run_id": "run-20260823-020000-progressive-routing-full-closure-fresh-successor"
+  },
+  "digests": {
+    "apply_digest": "c18a281bde933733d6f3506f5959e0e3e06c3d07722fd84ac7745099faff5ccc",
+    "closure_digest": "22ff45d670cfd53780d88d9f210059a9bc6501d7541e2dac6f29b2f789bc8d31",
+    "plan_digest": "4eb86a40e398e2b11ada92da8bfd86e4883626075297603e0228bac55630dc28",
+    "target_set_digest": "b5d770ded6ee3cc409d8c4d3c330d615edd3ffef67175ee2e9e1b8c1a8aedf64"
+  },
+  "mutation_authority": false,
+  "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-020000-progressive-routing-full-closure-fresh-successor.json",
+  "receipt_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-single-envelope-20260823-020000/PHASE-B-AUDIT-EXECUTION-RECEIPT.json",
+  "schema_version": "paishu-rule-governor/single-envelope-fresh-audit-proposal-v1",
+  "status": "AUTHORIZED_BY_SINGLE_ENVELOPE",
+  "stop_conditions": [
+    "any task FAILED or BLOCKED",
+    "strict seven artifacts fail validation",
+    "new P0/P1 or unavailable independent Finding",
+    "Queue/catalog/engine/audit path drift"
+  ]
+}

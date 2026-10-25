@@ -1,0 +1,29 @@
+{
+  "schema_version":"paishu-global-audit/inventory-v1",
+  "audit_id":"audit-20260807-093000",
+  "generated_at":"2026-08-07T09:26:03+08:00",
+  "static_inventory_coverage_percent":100,
+  "assets":[
+    {"asset_id":"ASSET-01-PROJECT","layer":"project","asset_type":"governed-surface","locator":"AGENTS.md / docs / knowledge-retrieval","state":"stale","static_validation":"pass","evidence_ids":["EV-G03"]},
+    {"asset_id":"ASSET-02-CANONICAL-PORTABLE","layer":"canonical_portable","asset_type":"governed-surface","locator":"portable-runtime/","state":"current","static_validation":"pass","evidence_ids":["EV-G06"]},
+    {"asset_id":"ASSET-03-LIVE-RUNTIME","layer":"live_runtime","asset_type":"governed-surface","locator":"$HOME/.codex and $HOME/.agents","state":"drift","static_validation":"pass","evidence_ids":["EV-G06","EV-G08"]},
+    {"asset_id":"ASSET-04-SYSTEM","layer":"system","asset_type":"governed-surface","locator":"system-provided managed surfaces","state":"current","static_validation":"pass","evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"asset_id":"ASSET-05-PLUGIN","layer":"plugin","asset_type":"governed-surface","locator":"Codex Desktop plugin layer","state":"ambiguous","static_validation":"pass","evidence_ids":["EV-G11"]},
+    {"asset_id":"ASSET-06-OVERLAY","layer":"overlay","asset_type":"governed-surface","locator":"temporary and queue result artifacts","state":"current","static_validation":"pass","evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"asset_id":"ASSET-07-PACKAGE","layer":"package","asset_type":"governed-surface","locator":"Asset package ZIP/Current","state":"stale","static_validation":"pass","evidence_ids":["EV-G15"]},
+    {"asset_id":"ASSET-08-REGISTRY","layer":"registry","asset_type":"governed-surface","locator":"paishu-ceo-agent contracts","state":"stale","static_validation":"pass","evidence_ids":["EV-G15"]},
+    {"asset_id":"ASSET-09-APP","layer":"app","asset_type":"governed-surface","locator":"Codex Desktop foreground session","state":"ambiguous","static_validation":"pass","evidence_ids":["EV-G11"]}
+  ],
+  "layers":[
+    {"layer":"project","state":"stale","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G03"]},
+    {"layer":"canonical_portable","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G06"]},
+    {"layer":"live_runtime","state":"drift","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G06","EV-G08"]},
+    {"layer":"system","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"layer":"plugin","state":"ambiguous","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G11"]},
+    {"layer":"overlay","state":"current","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-GLOBAL-QUEUE"]},
+    {"layer":"package","state":"stale","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G15"]},
+    {"layer":"registry","state":"stale","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G15"]},
+    {"layer":"app","state":"ambiguous","inventory_count":1,"statically_validated_count":1,"evidence_ids":["EV-G11"]}
+  ],
+  "parity_summary":{"status":"manual_check","reason":"FDE is absent from Live; six Live-only memories remain; Current is stale and its exact-target contract conflicts with the builder surface.","evidence_ids":["EV-G06","EV-G08","EV-G15"]}
+}

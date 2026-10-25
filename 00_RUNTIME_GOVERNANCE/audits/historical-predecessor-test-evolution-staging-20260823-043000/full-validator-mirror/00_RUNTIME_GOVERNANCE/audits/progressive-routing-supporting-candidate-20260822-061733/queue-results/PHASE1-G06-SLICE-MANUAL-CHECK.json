@@ -1,0 +1,33 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-da11f8381efb122c4347a95cd4af074f",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "The G06 slice transaction was safely settled after all six G06 create targets were rolled back to missing. Its persisted plan bundle was plan-wide, so this technical settlement receipt binds only the already-settled four-scanner G12 post-state. It does not claim G06 remediation success: no G06 target remains, runtime-version is unchanged, and post-audit must retain G06 as open/manual_check.",
+  "evidence_refs": [
+    "rollback:all-six-g06-targets-absent",
+    "queue-validate:ok-after-rollback",
+    "g12-posthash:17496beb6b963a8abeebedd8d61b1f09fcc73ff45097e46ef08bfa5e21fd9254",
+    "runtime-version:unchanged",
+    "blocker:plan-bundle-overbinding"
+  ],
+  "runtime_mutation": true,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "verification_evidence": [
+    "all six G06 create targets are absent; four G12 scanner targets match the approved post-hash; current Queue validation passes"
+  ],
+  "a3_no_overwrite_post_hash_receipt": {
+    "schema_version": "paishu-ceo-agent/a3-no-overwrite-post-hash-receipt-v1",
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "task_id": "REMEDIATE-SLICE-da11f8381efb122c4347a95cd4af074f",
+    "approval_bundle_sha256": "4b73908bfefa790bb70d97f72608f34b3eca3a69435c8f7d43948c46dfec67bf",
+    "prehash_digest": "ca71f9fcf82b36972db730f6d5affcd561ab0cd1cfe7ce13e4af93e329122800",
+    "lease_token_sha256": "40706686fad69da5aa15285a884c3d4f681ffc4f481a02e55c799fc42e78ba9b",
+    "post_hashes": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/skill-forge/scripts/audit_next_read.py": "17496beb6b963a8abeebedd8d61b1f09fcc73ff45097e46ef08bfa5e21fd9254",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/ad-copywriter/scripts/audit_next_read.py": "17496beb6b963a8abeebedd8d61b1f09fcc73ff45097e46ef08bfa5e21fd9254",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/master-voice-writer/scripts/audit_next_read.py": "17496beb6b963a8abeebedd8d61b1f09fcc73ff45097e46ef08bfa5e21fd9254",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/sdse-strategic-diagnosis/scripts/audit_next_read.py": "17496beb6b963a8abeebedd8d61b1f09fcc73ff45097e46ef08bfa5e21fd9254"
+    }
+  }
+}

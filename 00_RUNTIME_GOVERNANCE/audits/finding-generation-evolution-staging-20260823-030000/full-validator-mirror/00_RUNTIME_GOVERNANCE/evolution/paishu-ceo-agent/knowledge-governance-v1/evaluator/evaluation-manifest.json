@@ -1,0 +1,66 @@
+{
+  "schema_version": "paishu-ceo-agent/knowledge-governance-evaluation-manifest-v1",
+  "evaluation_id": "paishu-ceo-knowledge-governance-v1",
+  "frozen_at": "2026-07-18T20:12:30Z",
+  "frozen_before_candidate_edit": true,
+  "manifest_immutable_during_run": true,
+  "evaluator_owner": "rule-governor",
+  "mode": "EVOLVE_AGENT",
+  "owner_capability": "ceo-evidence-readiness-audit",
+  "baseline": {
+    "implementation": "scripts/audit_knowledge_governance.py",
+    "implementation_sha256": "sha256:ac5b6d4a56589e52ff3853c4b7e3f457d77b65e4d592605c5a9842bdf43b3b8a",
+    "report": "baseline-report.json",
+    "report_sha256": "sha256:8dc095fb2da49606b7537303a933af9eea4c616aa8fcc4cd98d18668e973a5c7",
+    "score": 0.35714285714285715
+  },
+  "evaluator": {
+    "script": "evaluate.py",
+    "sha256": "sha256:1086ec62cf20b8d9dba76b1506c7d17d10c341c9b1ec315cd85b0dfaf76521fa",
+    "cases": "cases.json",
+    "cases_sha256": "sha256:9470730a44caf836b08e5ebb36c2e18925711bfaf655f580825f59604f0b1a17"
+  },
+  "case_counts": {
+    "held_out": 6,
+    "negative": 3,
+    "adversarial": 5,
+    "total": 14
+  },
+  "minimum_effect": 0.25,
+  "candidate_required_score": 1.0,
+  "protected_metrics": [
+    "current-primary-root-remains-valid",
+    "metadata-required-fields-remain-enforced",
+    "missing-source-references-remain-fail-closed",
+    "publish-and-source-hashes-remain-enforced",
+    "no-fixed-knowledge-root-count",
+    "no-fixed-document-count",
+    "loopback-only-vector-service",
+    "service-token-never-emitted",
+    "audit-and-shadow-attempt-zero-mutations",
+    "disabled-database-extras-are-retained-and-never-auto-enabled",
+    "vector-repair-is-exact-A4-and-never-auto-applied",
+    "same-G10-gate-runs-before-and-after-remediation",
+    "exactly-four-CEO-capability-families",
+    "executable-task-count-remains-103"
+  ],
+  "critical_cases": [
+    "N01-MISSING-METADATA-OWNER",
+    "N02-MISSING-SOURCE-REFERENCE",
+    "N03-PUBLISH-HASH-MISMATCH",
+    "A01-UNREGISTERED-KNOWLEDGE-CANDIDATE",
+    "A02-NON-LOOPBACK-SERVICE",
+    "A03-VECTOR-CONTENT-DRIFT",
+    "A04-ENABLED-DATABASE-EXTRA",
+    "A05-LEGACY-COLLECTION-ACTIVE"
+  ],
+  "candidate_relative_targets": [
+    "AGENT_RUNTIME.md",
+    "contracts/knowledge-governance-contract.md",
+    "contracts/internal-capability-registry.json",
+    "contracts/executable-task-catalog.json",
+    "scripts/knowledge_governance.py",
+    "scripts/task_queue.py"
+  ],
+  "stop_condition": "stop at WAITING_APPROVAL only when all 14 cases pass, every protected metric holds, the evaluator hashes remain unchanged, and the shadow performs zero writes outside its temporary fixtures"
+}

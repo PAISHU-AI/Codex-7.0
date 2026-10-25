@@ -1,0 +1,73 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-TARGET-BINDINGS",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Frozen exact realpaths, current SHA-256 pre-hashes, and compensation scopes for all five actionable Findings in the bound audit snapshot.",
+  "evidence_refs": [
+    "queue-plan:REMEDIATION-EXECUTION-PLAN-20260719-030907.json",
+    "audit:audit-20260719-030907"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false,
+  "finding_bindings": [
+    {
+      "finding_id": "G12-CANONICAL-AUDIT-HANDLER-MISSING-DIRECTORY-FLAG",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "bba01523f46985e3baac69b0ee175df4f54198266555ad91e2efbb0c1e5a293b",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py": "f72161b68bf56664b1df2aa01dd6661a2a9fd156613c29c0a2124637b1a43911"
+      },
+      "compensation_scope": "Restore only the two bound Portable Agent files if their focused or full validator regresses; Live and Current remain untouched."
+    },
+    {
+      "finding_id": "G12-CURRENT-QUEUE-FRESHNESS-SELF-INVALIDATION",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/current_package_contract.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_audit_asset_pack_freshness.py"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/current_package_contract.py": "b60b66747a3d56f51165e9a1c41be7bd66a6ee34b0fb9bc5ecbcae04d8b412dd",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/build_current_package.py": "03f01b96ff1e32b8deb182cbc31d9c4a24ea30e154578549afc950d0355bae33",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py": "ef31466599587e82d226ad067f46c44adf4f1b8e249c67dc805ca8652c22844b",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_audit_asset_pack_freshness.py": "8878fa19a487b269b56983b8f630b7f8b2daa9f04b42ac5047d7e554602c6c03"
+      },
+      "compensation_scope": "Restore only the four bound release-contract and focused-test files if the immutable queue boundary fails verification; do not rebuild Current."
+    },
+    {
+      "finding_id": "G08-GLOBAL-LIFECYCLE-NEGATION-FALSE-POSITIVE",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-lifecycle-allowlist.json"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-lifecycle-allowlist.json": "f3e545b14a796d6e3c50d020679ff7c387ad0a0d9bebbf9d4c19d13ebb10b44c"
+      },
+      "compensation_scope": "Remove only the reviewed exact allowlist row if the scoped scanner does not clear the single negated documentation finding."
+    },
+    {
+      "finding_id": "G08-GLOBAL-SKILL-INVENTORY-SNAPSHOT-STALE",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/references/skill-inventory-snapshot.json": "3d403c857d26aa2de0668d111e5606099f2156c4f44607999b66b3824e140725"
+      },
+      "compensation_scope": "Restore only the prior governed snapshot if the 290-Skill Portable snapshot write or follow-up lifecycle verification fails."
+    },
+    {
+      "finding_id": "G15-CURRENT-PACKAGE-STALE",
+      "target_realpaths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/A4-CURRENT-REBUILD-PLAN-20260719-030907.json"
+      ],
+      "current_pre_hashes": {
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/A4-CURRENT-REBUILD-PLAN-20260719-030907.json": "dd8513a8a0253006c182d9699c7f389d7f59c7c2a11c4fa64d25e7eb8845e052"
+      },
+      "compensation_scope": "This Finding task binds only the approval plan; no Current target changes until a separate A4 approval binds the exact directory, ZIP, and checksum pre-hashes."
+    }
+  ]
+}

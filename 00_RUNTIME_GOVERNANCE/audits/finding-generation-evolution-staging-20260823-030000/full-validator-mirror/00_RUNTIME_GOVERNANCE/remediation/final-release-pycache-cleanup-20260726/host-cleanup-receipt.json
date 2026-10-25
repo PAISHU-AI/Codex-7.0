@@ -1,0 +1,60 @@
+{
+  "schema": "paishu-host/exact-cleanup-receipt-v1",
+  "created_at": "2026-07-26T23:18:49+08:00",
+  "authorization_source": "user request: 继续修复 release blockers",
+  "reason": "final_release_check reported two cleanup residue blockers under scripts/__pycache__",
+  "cleaner_boundary": {
+    "mutation_authority": false,
+    "agent_scan_run_id": "345f18a1-2aa9-4687-9de4-a71d7d9ad51f",
+    "agent_scan_plan_sha256": "16cf97adef183fb730f812ff01c5dce041d308e622895c3707c72e13ea575bd1",
+    "local_s2_run_id": "88429f52-b8bc-4b75-9e07-4ffeae32bd29",
+    "local_s2_plan_sha256": "2732367fe619f9b3357253a7fad749f5936da18c2f614877838281046b370ab7",
+    "classification": "P3 report-only; host exact cleanup used separate user-scoped release-blocker authorization"
+  },
+  "deleted_targets": [
+    {
+      "path": "scripts/__pycache__/current_package_contract.cpython-314.pyc",
+      "type": "regular_file",
+      "pre_size_bytes": 8102,
+      "pre_allocated_bytes": 8192,
+      "pre_mtime": "2026-07-26T23:13:45+08:00",
+      "pre_dev": 16777230,
+      "pre_inode": 213314527,
+      "pre_mode": "100644",
+      "pre_nlink": 1,
+      "pre_fingerprint": "lstat-sha256:3263657f81d495668902a4a526c299cd3592b88f8f38948a8c323b22b8c4b200",
+      "delete_command": "rm scripts/__pycache__/current_package_contract.cpython-314.pyc",
+      "post_exists": false
+    },
+    {
+      "path": "scripts/__pycache__",
+      "type": "directory",
+      "pre_size_bytes": 96,
+      "pre_allocated_bytes": 0,
+      "pre_mtime": "2026-07-26T23:13:45+08:00",
+      "pre_dev": 16777230,
+      "pre_inode": 213314526,
+      "pre_mode": "40755",
+      "pre_nlink": 3,
+      "pre_fingerprint": "lstat-sha256:a1b2342411d29e05c9e484e784169c1146786f668c3a5ebfc8c1b93cef672e2c",
+      "pre_children": [
+        "current_package_contract.cpython-314.pyc"
+      ],
+      "delete_command": "rmdir scripts/__pycache__",
+      "post_exists": false
+    }
+  ],
+  "safety": {
+    "recursive_delete": false,
+    "glob_delete": false,
+    "archive_or_trash_created": false,
+    "provider_action": false,
+    "external_write": false,
+    "workspace_only": true
+  },
+  "post_validation": {
+    "file_absent": true,
+    "directory_absent": true,
+    "find_scripts_pycache_output_empty": true
+  }
+}

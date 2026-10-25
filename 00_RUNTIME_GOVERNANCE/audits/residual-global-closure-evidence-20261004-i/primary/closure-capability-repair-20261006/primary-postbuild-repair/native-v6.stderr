@@ -1,0 +1,44 @@
+test_actual_nonzero_preserves_failure (__main__.NativeTests.test_actual_nonzero_preserves_failure) ... ok
+test_authority_and_source_current_rejections (__main__.NativeTests.test_authority_and_source_current_rejections) ... ok
+test_child_load_and_effective_aggregate (__main__.NativeTests.test_child_load_and_effective_aggregate) ... ok
+test_full_base_and_lease_rejections (__main__.NativeTests.test_full_base_and_lease_rejections) ... ok
+test_metadata_drift_after_real_command (__main__.NativeTests.test_metadata_drift_after_real_command) ... ERROR
+test_no_context_child_rejects (__main__.NativeTests.test_no_context_child_rejects) ... ok
+test_source_upgrade_same_host_pair (__main__.NativeTests.test_source_upgrade_same_host_pair) ... ok
+test_timeout_original_stdio_saved (__main__.NativeTests.test_timeout_original_stdio_saved) ... ok
+test_unknown_child_authority_rejects (__main__.NativeTests.test_unknown_child_authority_rejects) ... ok
+
+======================================================================
+ERROR: test_metadata_drift_after_real_command (__main__.NativeTests.test_metadata_drift_after_real_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 141, in test_metadata_drift_after_real_command
+    q=self.run_task(q,pb.TASKS[0])
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 279, in execute
+    return self._finish(task,started['revision'],current_sha,out,err,code,producer,active['token'],result)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 180, in _finish
+    expected_argv=self.r.handler_argv(self.effective(q,active=True,check_metadata=False),task,self.ctl.path) if task != TASKS[-1] else []
+                                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 92, in effective
+    view=self.ctl.view(plain,task)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 241, in view
+    self.validate(queue)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 209, in validate
+    self.guard(queue, f['settlement'], check_metadata=check_metadata)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 144, in guard
+    if check_metadata:need(settlement['after'] == self.snapshot(queue), 'metadata_drift')
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_metadata_drift
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.191s
+
+FAILED (errors=1)

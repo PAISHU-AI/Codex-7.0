@@ -1,0 +1,266 @@
+--- docs/memory/invalidations.jsonl
++++ docs/memory/invalidations.jsonl
+@@ -1605,3 +1605,4 @@
+ {"id":"inv.2026-10-01.validator-inner-budget.001","target_id":"ev.2026-09-17.current-restore-closure.003","invalidated_at":"2026-09-30T16:06:02.575266+00:00","authority_scope":"project","freshness_status":"historical-evidence","reason":"Root approved one literal developer unit-test timeout180→600; exact current Source SHA changed83f→0fa. Historical package-runtime assertion remains preserved and is not freshly reverified; only its current Source-byte applicability is invalidated. Current native Source validation is separate evidence, not a historical restore acceptance.","evidence":["00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/ROOT-G14-INNER-BUDGET-SOURCE1-APPROVAL.json","00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/source-repair-plan/G14-INNER-BUDGET-SOURCE1-APPLY-RECEIPT.json","00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/g14-successor-evidence/STATUS-AGENT-INTEGRITY.json"]}
+ {"id":"inv.2026-10-01.release-test2-source-applicability.001","target_id":"ev.2026-09-16.v7-project-memory-closure.035","replacement_id":"ev.2026-10-01.release-test2-project-boundary.001","invalidated_at":"2026-10-01T03:51:12.592753+08:00","authority_scope":"project","freshness_status":"historical-evidence","reason":"Rootfd0410 approved7d919→49dceb change to current applicability/guard semantics of tests/test_active_consumer_docs_contract.py. Oldcapture no longer proves currentSource bytes; historicalV7 success is preserved, not falsified or reverified. Replacement records only current Projectboundary130 observation, not nativeRelease acceptance.","evidence":["00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/generator-successor-evidence/ROOT-RELEASE-TEST2-RECOVERY-APPROVAL-196.json","00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/generator-successor-evidence/PROJECT-RELEASE-BOUNDARY-ACTUAL-SOURCE.stdout.txt","00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/generator-successor-evidence/PROJECT-RELEASE-BOUNDARY-ACTUAL-SOURCE.stderr.txt","00_RUNTIME_GOVERNANCE/audits/sol-remediation-20260930/release-boundary-successor-evidence/CIO-G09-RELEASE-TEST2-LEDGER-CANDIDATE.json"]}
+ {"id": "inv.2026-10-01.cleaner-governance-source-applicability.001", "target_id": "ev.2026-07-21.g09.014", "replacement_id": "ev.2026-10-01.cleaner-governance-current-boundary.001", "invalidated_at": "2026-10-01T06:12:42.417542+00:00", "authority_scope": "project", "freshness_status": "historical-evidence", "reason": "Actual Root-approved documentation consistency edits changed Cleaner governance Source c77f→ecd4. Old captured record no longer proves present bytes; historical seven-category/zeroauthority assertions are retained without re-verifying old run. Replacement limited to actual current registeredCLI/defaultfalse and documentation boundary observation.", "evidence": ["00_RUNTIME_GOVERNANCE/audits/residual-closure-20261001/SOURCE-DOC3-ACTUAL-RECEIPT.json", "00_RUNTIME_GOVERNANCE/audits/residual-closure-20261001/root-observations/ROOT-SOURCE-DOC3-ACTUAL-ACCEPTANCE.json", "00_RUNTIME_GOVERNANCE/audits/residual-closure-20261001/CLEANER-CALLING-PATH-AND-CONSISTENCY-DISPOSITION.json"]}
++{"id":"inv.2026-10-06.postbuild-validator-environment-source-applicability.001","target_id":"ev.2026-10-01.validator-inner-budget.001","invalidated_at":"2026-10-06T12:23:37.244970+00:00","authority_scope":"project","freshness_status":"historical-evidence","reason":"Root-approved real-consumer Source9 added postbuild Root-context and consumer-view isolation to scripts/validate_paishu_ceo_agent.py. The historical record retains its original observation and source hash; it no longer proves current Source bytes. This invalidation does not assert new Release success, change prior test outcomes, grant runtime or Host Memory acceptance, or replace the historical evidence.","evidence":["00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/root-observations/ROOT-RESUME-20261006-SOURCE9-PHYSICAL-ACCEPTANCE.json","00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-caller-dependency-repair/RELEASE-MEMORY-EVIDENCE-DIAGNOSIS.stdout"]}
+--- scripts/final_release_check.sh
++++ scripts/final_release_check.sh
+@@ -78,7 +78,10 @@
+ python3 scripts/validate_asset_package_delivery_surfaces.py >/dev/null
+ python3 scripts/audit_skill_lifecycle.py > "$LIFECYCLE_JSON"
+ python3 scripts/audit_commercial_pack_content.py > "$COMMERCIAL_JSON"
+-python3 scripts/audit_project_memory_evidence.py > "$EVIDENCE_JSON"
++if ! python3 scripts/audit_project_memory_evidence.py > "$EVIDENCE_JSON"; then
++  cat "$EVIDENCE_JSON" >&2
++  fail "project memory evidence audit failed; original findings above"
++fi
+ python3 scripts/audit_knowledge_governance.py > "$KNOWLEDGE_GOVERNANCE_JSON"
+ python3 scripts/validate_knowledge_skill_closed_loop.py > "$KNOWLEDGE_CLOSED_LOOP_JSON"
+ # BEGIN INTERNAL CURRENT SOURCE REVIEW
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py
+@@ -60,6 +60,7 @@
+         return base
+ 
+     def validate(self,q,*,check_metadata=True):
++        self.release_source_document_pins()
+         if FIELD not in q:
+             need(canonical(self.r,q)==self.c['original_queue_canonical_sha256'],'initial_whole_queue_changed')
+             return q
+@@ -226,6 +227,94 @@
+         need(approval==expected,'caller_repair_independent_approval')
+         return True
+ 
++    def release_source_document_pins(self):
++        """Recheck exact governance dependencies before and after every attempt."""
++        repair=self.c.get('release_source_applicability_repair')
++        if repair is None:return
++        need(isinstance(repair,dict) and set(repair)=={'approval_relative_path','approval_sha256',
++            'previous_context_relative_path','previous_context_sha256'},'release_repair_shape')
++        need(repair['approval_relative_path'].startswith('00_RUNTIME_GOVERNANCE/audits/')
++             and '/root-observations/' in repair['approval_relative_path'],'release_repair_root_path')
++        approval=strict_json(read_bound(self.ctl.project,repair['approval_relative_path'],
++            repair['approval_sha256'],private=True))
++        item=approval['invalidation']
++        need(item['path']=='docs/memory/invalidations.jsonl','release_repair_invalidation_path')
++        read_bound(self.ctl.project,item['path'],item['post_sha256'])
++        read_bound(self.ctl.project,'docs/memory/evidence/index.jsonl',approval['source_index_sha256'])
++        read_bound(self.ctl.project,item['receipt_relative_path'],item['receipt_sha256'])
++
++    def release_source_applicability_repair(self, old, pre_sha):
++        """One independently approved failed-Release source applicability repair."""
++        repair=self.c.get('release_source_applicability_repair')
++        if repair is None:return False
++        need(isinstance(repair,dict) and set(repair)=={'approval_relative_path','approval_sha256',
++            'previous_context_relative_path','previous_context_sha256'},'release_repair_shape')
++        for key in ('approval_relative_path','previous_context_relative_path'):
++            need(repair[key].startswith('00_RUNTIME_GOVERNANCE/audits/') and
++                 '/root-observations/' in repair[key],'release_repair_root_path')
++        previous=strict_json(read_bound(self.ctl.project,repair['previous_context_relative_path'],
++            repair['previous_context_sha256'],private=True))
++        need(sha(previous)==old['context_sha256'],'release_repair_previous_context')
++        failed=old['attempts'][-1];ce=failed['command_evidence']
++        need(len(old['attempts'])==5 and all(a['status']=='SUCCEEDED' for a in old['attempts'][:4])
++             and failed['task_id']=='VERIFY-RELEASE' and failed['status']=='FAILED'
++             and failed['post_command_guard']=='matched' and ce['handler']=='final-release-check'
++             and ce['exit_code']==1 and ce['argv']==['bash',str(self.ctl.project/'scripts/final_release_check.sh'),
++             '--package','PAISHU-Codex-Current'],'release_repair_failed_release_required')
++        approval=strict_json(read_bound(self.ctl.project,repair['approval_relative_path'],
++            repair['approval_sha256'],private=True))
++        fields={'schema_version','decision','scope','queue_id','queue_sha256','previous_epoch_sha256',
++            'previous_context_sha256','failed_command_evidence_sha256','old_release_source_sha256',
++            'new_release_source_sha256','invalidation','source_index_sha256','current_post_hashes',
++            'host_memory_write_authorized','source_current_write_authorized'}
++        need(isinstance(approval,dict) and set(approval)==fields,'release_repair_approval_shape')
++        item=approval['invalidation']
++        need(isinstance(item,dict) and set(item)=={'path','pre_sha256','post_sha256','prefix_size',
++            'appended_record_sha256','retired_source_sha256','receipt_relative_path','receipt_sha256'},'release_repair_invalidation_shape')
++        need(item['path']=='docs/memory/invalidations.jsonl' and type(item['prefix_size']) is int
++             and item['prefix_size']>0,'release_repair_invalidation_path')
++        raw=read_bound(self.ctl.project,item['path'],item['post_sha256'])
++        prefix=raw[:item['prefix_size']];suffix=raw[item['prefix_size']:]
++        need(hashlib.sha256(prefix).hexdigest()==item['pre_sha256'] and prefix.endswith(b'\n')
++             and suffix.endswith(b'\n') and suffix.count(b'\n')==1
++             and hashlib.sha256(suffix).hexdigest()==item['appended_record_sha256'],
++             'release_repair_append_only')
++        record=strict_json(suffix)
++        need(record.get('target_id')=='ev.2026-10-01.validator-inner-budget.001'
++             and record.get('id')=='inv.2026-10-06.postbuild-validator-environment-source-applicability.001'
++             and 'replacement_id' not in record and record.get('authority_scope')=='project'
++             and record.get('freshness_status')=='historical-evidence','release_repair_retirement_scope')
++        index=read_bound(self.ctl.project,'docs/memory/evidence/index.jsonl',approval['source_index_sha256'])
++        target=[strict_json(line) for line in index.splitlines() if line.strip()]
++        target=[row for row in target if row.get('id')==record['target_id']]
++        need(len(target)==1 and target[0].get('source')=='scripts/validate_paishu_ceo_agent.py'
++             and target[0].get('source_hash')=='sha256:'+item['retired_source_sha256']
++             and item['retired_source_sha256']!=self.c['source_code_hashes']['scripts/validate_paishu_ceo_agent.py'],
++             'release_repair_original_source_claim')
++        receipt=strict_json(read_bound(self.ctl.project,item['receipt_relative_path'],item['receipt_sha256']))
++        expected_receipt={'schema_version':'paishu/source-applicability-invalidation-receipt-v1',
++            'target_relative_path':item['path'],'pre_sha256':item['pre_sha256'],'post_sha256':item['post_sha256'],
++            'prefix_size':item['prefix_size'],'appended_record_sha256':item['appended_record_sha256'],
++            'source_index_sha256':approval['source_index_sha256'],'retired_source_sha256':item['retired_source_sha256'],
++            'original_evidence_record_unchanged':True}
++        need(receipt==expected_receipt,'release_repair_actual_append_receipt')
++        path='scripts/final_release_check.sh'
++        need(self.current_upgrade is not None and previous['current_post_hashes']!=self.c['current_post_hashes']
++             and previous['source_code_hashes'][path]!=self.c['source_code_hashes'][path],
++             'release_repair_new_source_current_required')
++        expected={'schema_version':'paishu/root-postbuild-release-source-applicability-repair-v1',
++            'decision':'approved','scope':'fixed-release-source-applicability-repair','queue_id':self.c['queue_id'],
++            'queue_sha256':pre_sha,'previous_epoch_sha256':sha(old),
++            'previous_context_sha256':repair['previous_context_sha256'],
++            'failed_command_evidence_sha256':sha(ce),
++            'old_release_source_sha256':previous['source_code_hashes'][path],
++            'new_release_source_sha256':self.c['source_code_hashes'][path],
++            'invalidation':item,'source_index_sha256':approval['source_index_sha256'],
++            'current_post_hashes':self.c['current_post_hashes'],
++            'host_memory_write_authorized':False,'source_current_write_authorized':False}
++        need(approval==expected,'release_repair_independent_approval')
++        return True
++
+     def renew(self, revision, pre_sha):
+         """New Root-bound epoch; retain the complete prior extension as history.
+ 
+@@ -246,13 +335,16 @@
+             history.append(archived)
+             need(len(history)<=2 and sha(history)==self.c.get('epoch_history_sha256'), 'renewal_history_binding')
+             base=self.base(q)
++            need(not (self.c.get('caller_dependency_repair') and self.c.get('release_source_applicability_repair')),'exclusive_repair_scope')
+             if self.c.get('caller_dependency_repair') is not None:self.caller_dependency_repair(old,pre_sha)
++            if self.c.get('release_source_applicability_repair') is not None:self.release_source_applicability_repair(old,pre_sha)
+             candidate=self.ctl.rebind(base,self.c['queue_pre_sha256'])
+             new=candidate[FIELD]
+             need(new['settlement']['after'] != old['settlement']['after']
+                  or new['settlement']['source_selection'] != old['settlement']['source_selection']
+                  or new['settlement']['profile_binding'] != old['settlement']['profile_binding']
+-                 or self.caller_dependency_repair(old,pre_sha), 'renewal_unchanged_epoch')
++                 or self.caller_dependency_repair(old,pre_sha)
++                 or self.release_source_applicability_repair(old,pre_sha), 'renewal_unchanged_epoch')
+             new['native_frame']={**copy.deepcopy(frame),'epoch_history':history,'active_attempt':None}
+             candidate=copy.deepcopy(q);candidate[FIELD]=new
+             self.r.append_event(candidate,'POSTBUILD_METADATA_EPOCH_RENEWED',None,
+--- portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
++++ portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py
+@@ -32,7 +32,7 @@
+             exec(_part_code, globals(), globals())
+         finally:
+             globals()['__name__'] = _postbuild_original_name
+-        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '6ef87aa866014b1311b0fc2168a01517ecc0574e631847edd150883d4fed3cb9', 'postbuild_resume_bridge.py': 'bf75046a211022a38982efc3a575c64c189d0a797c779ce674344dc5aaacf198', 'postbuild_resume_cli.py': 'e4780ba73a41074112bcbee55816395d844d1de5bb228fd4b05e2591b1e62e79'}
++        _POSTBUILD_MODULE_SHA256 = {'postbuild_resume.py': '6ef87aa866014b1311b0fc2168a01517ecc0574e631847edd150883d4fed3cb9', 'postbuild_resume_bridge.py': '2b7d835152b957aaee1eca6375560bc88884272a0297ed86e988b0795ba2b9ab', 'postbuild_resume_cli.py': 'e4780ba73a41074112bcbee55816395d844d1de5bb228fd4b05e2591b1e62e79'}
+         import sys as _postbuild_sys
+         for _postbuild_module_name, _postbuild_expected in _POSTBUILD_MODULE_SHA256.items():
+             _postbuild_path = _PartsPath(__file__).with_name(_postbuild_module_name)
+--- tests/test_postbuild_release_source_applicability_repair.py
++++ tests/test_postbuild_release_source_applicability_repair.py
+@@ -0,0 +1,108 @@
++"""Exact failed-Release retirement, real children and immutable old epoch."""
++import copy,hashlib,json,subprocess,sys,unittest
++from pathlib import Path
++D=Path(__file__).resolve().parent;P=D.parent
++sys.path[:0]=[str(D),str(P/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts')]
++import test_postbuild_resume_native as n
++import postbuild_resume as pb
++from postbuild_resume_bridge import NativeBridge
++r=n.r
++
++class ReleaseRepairTests(n.NativeTests):
++    def setup_failed_release(self):
++        script=self.root/'scripts/final_release_check.sh'
++        script.write_text('#!/bin/sh\necho historical_source_hash_mismatch >&2\nexit 1\n')
++        validator=self.root/'scripts/validate_paishu_ceo_agent.py';validator.write_text('# current isolated validator\n')
++        self.context['source_code_hashes'].update({str(x.relative_to(self.root)):hashlib.sha256(x.read_bytes()).hexdigest() for x in (script,validator)})
++        self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install()
++        q=self.bind()
++        for task in pb.TASKS[:5]:q=self.run_task(q,task)
++        self.assertEqual(q[pb.FIELD]['attempts'][-1]['status'],'FAILED')
++        self.old=copy.deepcopy(q[pb.FIELD]);self.old_raw=self.qpath.read_bytes()
++        previous=self.auth.with_name('previous-release-context.json');previous.write_bytes(pb.packed(self.context));previous.chmod(0o600)
++        doc=self.root/'docs/memory/invalidations.jsonl';doc.parent.mkdir(parents=True);prefix=b'{"id":"preserved-history"}\n'
++        record={'id':'inv.2026-10-06.postbuild-validator-environment-source-applicability.001','target_id':'ev.2026-10-01.validator-inner-budget.001','authority_scope':'project','freshness_status':'historical-evidence'}
++        suffix=pb.packed(record)+b'\n';doc.write_bytes(prefix+suffix)
++        index=doc.parent/'evidence/index.jsonl';index.parent.mkdir();index.write_bytes(pb.packed({'id':record['target_id'],'source':'scripts/validate_paishu_ceo_agent.py','source_hash':'sha256:'+'f'*64})+b'\n')
++        script.write_text('#!/bin/sh\necho repaired_source_applicability\n')
++        self.context['source_code_hashes'][str(script.relative_to(self.root))]=hashlib.sha256(script.read_bytes()).hexdigest()
++        old_currents=copy.deepcopy(self.context['current_post_hashes']);self.context['current_post_hashes']={}
++        for name in old_currents:
++            target=Path(name);target.write_bytes(b'actual synthetic rebuilt Current\n');self.context['current_post_hashes'][name]=hashlib.sha256(target.read_bytes()).hexdigest()
++        self.context['new_current_pre_hashes']=old_currents
++        result={'task_id':pb.BUILD,'outcome':'SUCCEEDED','runtime_mutation':True,'current_build_settlement_receipt':{'current_post_hashes':self.context['current_post_hashes']}}
++        evidence={'schema_version':'paishu/root-postbuild-new-current-evidence-v1','decision':'accepted','queue_id':self.q['queue_id'],'source_epoch_hashes':self.context['source_code_hashes'],'current_post_hashes':self.context['current_post_hashes'],'actual_build_result':result,'actual_build_command_sha256':'c'*64,'no_source_or_memory_write':True}
++        ep=self.auth.with_name('new-current.json');ep.write_bytes(pb.packed(evidence));ep.chmod(0o600)
++        self.context.update(source_epoch_changed=True,new_current_acceptance_relative_path=str(ep.relative_to(self.root)),new_current_acceptance_sha256=hashlib.sha256(ep.read_bytes()).hexdigest(),new_build_evidence={'result':result})
++        receipt={'schema_version':'paishu/source-applicability-invalidation-receipt-v1','target_relative_path':str(doc.relative_to(self.root)),'pre_sha256':hashlib.sha256(prefix).hexdigest(),'post_sha256':hashlib.sha256(doc.read_bytes()).hexdigest(),'prefix_size':len(prefix),'appended_record_sha256':hashlib.sha256(suffix).hexdigest(),'source_index_sha256':hashlib.sha256(index.read_bytes()).hexdigest(),'retired_source_sha256':'f'*64,'original_evidence_record_unchanged':True}
++        rp=self.auth.with_name('actual-invalidation-receipt.json');rp.write_bytes(pb.packed(receipt));rp.chmod(0o600)
++        item={k:receipt[k] for k in ('pre_sha256','post_sha256','prefix_size','appended_record_sha256','retired_source_sha256')};item.update(path=str(doc.relative_to(self.root)),receipt_relative_path=str(rp.relative_to(self.root)),receipt_sha256=hashlib.sha256(rp.read_bytes()).hexdigest())
++        archived=copy.deepcopy(self.old);archived['native_frame'].pop('epoch_history')
++        self.context.update(renewal_revision=q['revision'],renewal_queue_sha256=r.sha256_file(self.qpath),previous_epoch_sha256=pb.sha(self.old),epoch_history_sha256=pb.sha([archived]))
++        self.proof={'schema_version':'paishu/root-postbuild-release-source-applicability-repair-v1','decision':'approved','scope':'fixed-release-source-applicability-repair','queue_id':self.context['queue_id'],'queue_sha256':r.sha256_file(self.qpath),'previous_epoch_sha256':pb.sha(self.old),'previous_context_sha256':hashlib.sha256(previous.read_bytes()).hexdigest(),'failed_command_evidence_sha256':pb.sha(self.old['attempts'][-1]['command_evidence']),'old_release_source_sha256':json.loads(previous.read_bytes())['source_code_hashes']['scripts/final_release_check.sh'],'new_release_source_sha256':self.context['source_code_hashes']['scripts/final_release_check.sh'],'invalidation':item,'source_index_sha256':receipt['source_index_sha256'],'current_post_hashes':self.context['current_post_hashes'],'host_memory_write_authorized':False,'source_current_write_authorized':False}
++        self.proof_path=self.auth.with_name('release-repair-approval.json')
++        self.context['release_source_applicability_repair']={'approval_relative_path':str(self.proof_path.relative_to(self.root)),'approval_sha256':'pending','previous_context_relative_path':str(previous.relative_to(self.root)),'previous_context_sha256':self.proof['previous_context_sha256']}
++        self.doc,self.index,self.receipt=doc,index,rp;self.freeze();return q
++
++    def freeze(self):
++        self.proof_path.write_bytes(pb.packed(self.proof));self.proof_path.chmod(0o600)
++        self.context['release_source_applicability_repair']['approval_sha256']=hashlib.sha256(self.proof_path.read_bytes()).hexdigest()
++        self.reauthorize();self.meta_save();self.bridge=NativeBridge(r,self.context).install()
++
++    def test_same_pair_real_children_preserve_failed_release(self):
++        q=self.setup_failed_release();same=copy.deepcopy(self.new);events=copy.deepcopy(q['events'])
++        q=self.bridge.renew(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(q[pb.FIELD]['settlement']['after'],same)
++        self.assertEqual(q[pb.FIELD]['native_frame']['epoch_history'][0]['attempts'],self.old['attempts'])
++        for task in pb.TASKS:q=self.run_task(q,task)
++        self.assertEqual(q['tasks'],self.q['tasks']);self.assertEqual(q['events'][:len(events)],events)
++        self.assertTrue(all(x['status']=='SUCCEEDED' for x in q[pb.FIELD]['attempts']))
++        self.assertEqual(self.bridge.aggregate(q)['historical_parity_status'],'FAILED')
++        self.assertFalse(self.bridge.aggregate(q)['raw_memory_parity'])
++
++    def test_independent_wrong_proof_rejected_without_write(self):
++        q=self.setup_failed_release()
++        for field in ('previous_epoch_sha256','queue_sha256','failed_command_evidence_sha256','old_release_source_sha256'):
++            with self.subTest(field=field):
++                old=self.proof[field];self.proof[field]='e'*64;self.freeze()
++                with self.assertRaises(ValueError):self.bridge.renew(q['revision'],r.sha256_file(self.qpath))
++                self.assertEqual(self.qpath.read_bytes(),self.old_raw);self.proof[field]=old
++
++    def test_prefix_index_receipt_and_paths_fail_closed(self):
++        q=self.setup_failed_release()
++        for path in (self.doc,self.index,self.receipt):
++            original=path.read_bytes();path.write_bytes(original+b' ')
++            with self.assertRaises(ValueError):self.bridge.renew(q['revision'],r.sha256_file(self.qpath))
++            self.assertEqual(self.qpath.read_bytes(),self.old_raw);path.write_bytes(original)
++        self.proof['invalidation']['path']='../invalidations.jsonl';self.freeze()
++        with self.assertRaises(ValueError):self.bridge.renew(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(self.qpath.read_bytes(),self.old_raw)
++
++    def test_non_release_failure_or_same_current_cannot_repair(self):
++        q=self.setup_failed_release();wrong=copy.deepcopy(self.old);wrong['attempts'][-1]['task_id']='VERIFY-RESTORE'
++        with self.assertRaisesRegex(ValueError,'failed_release_required'):self.bridge.release_source_applicability_repair(wrong,r.sha256_file(self.qpath))
++        self.bridge.current_upgrade=None
++        with self.assertRaisesRegex(ValueError,'new_source_current_required'):self.bridge.renew(q['revision'],r.sha256_file(self.qpath))
++        self.assertEqual(self.qpath.read_bytes(),self.old_raw)
++
++    def test_dependencies_rechecked_before_each_active_lease(self):
++        q=self.setup_failed_release();q=self.bridge.renew(q['revision'],r.sha256_file(self.qpath));before=self.qpath.read_bytes()
++        self.index.write_bytes(self.index.read_bytes()+b' ')
++        with self.assertRaises(ValueError):self.run_task(q,pb.TASKS[0])
++        self.assertEqual(self.qpath.read_bytes(),before);self.assertIsNone(q[pb.FIELD]['native_frame']['active_attempt'])
++
++    def test_failed_producer_json_emitted_by_real_release_block(self):
++        source=(P/'scripts/final_release_check.sh').read_text()
++        begin=source.index('if ! python3 scripts/audit_project_memory_evidence.py')
++        block=source[begin:source.index('\nfi',begin)+3]
++        scripts=self.root/'scripts';(scripts/'audit_project_memory_evidence.py').write_text('import json;print(json.dumps({"ok":False,"findings":[{"error":"source hash mismatch"}]}));raise SystemExit(1)')
++        argv=['bash','-c','set -euo pipefail; EVIDENCE_JSON=diagnostic.json; fail(){ echo "FAIL: $*" >&2; exit 1; };'+block]
++        actual=subprocess.run(argv,cwd=self.root,capture_output=True)
++        self.assertEqual(actual.returncode,1);self.assertIn(b'"source hash mismatch"',actual.stderr)
++        self.assertIn(b'project memory evidence audit failed',actual.stderr);self.assertEqual(actual.stdout,b'')
++
++for name in n.NativeTests.__dict__:
++    if name.startswith('test_'):setattr(ReleaseRepairTests,name,None)
++if __name__=='__main__':
++    suite=unittest.TestSuite(ReleaseRepairTests(name) for name,value in ReleaseRepairTests.__dict__.items() if name.startswith('test_') and callable(value))
++    result=unittest.TextTestRunner(verbosity=2).run(suite);raise SystemExit(not result.wasSuccessful())

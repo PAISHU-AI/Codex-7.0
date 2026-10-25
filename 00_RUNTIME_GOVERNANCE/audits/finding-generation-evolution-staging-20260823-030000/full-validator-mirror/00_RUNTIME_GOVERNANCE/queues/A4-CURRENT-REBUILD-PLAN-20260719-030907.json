@@ -1,0 +1,92 @@
+{
+  "schema_version": "paishu-ceo-agent/a4-current-rebuild-plan-v1",
+  "run_id": "run-20260719-030907-remediate",
+  "queue_id": "queue-e2286506a4f6a410f582b50c",
+  "catalog_sha256": "sha256:3f139aa99893ed83171ef088036e9945380663bef1538604a5aa2b8d70b1306f",
+  "queue_revision_at_preparation": 0,
+  "authorization_status": "waiting_approval",
+  "executable_approval_packet": false,
+  "approval_packet_reason": "The durable queue has not reached VERIFY-BUILD-CURRENT-PACKAGE. A task-approval-v1 packet must bind the then-current queue revision, plan digest, target-bindings digest, and unchanged pre-hashes.",
+  "plan_digest": "sha256:339fdba0e2d4b605287660f4d258c1d6a5544c33a5ac3ce38ba08d172c0cb1aa",
+  "plan": {
+    "finding_id": "G15-CURRENT-PACKAGE-STALE-AFTER-MEMORY-REPAIR",
+    "domain": "G15",
+    "severity": "high",
+    "status": "open",
+    "scope": "package",
+    "owner": "ceo-runtime-asset-governance",
+    "action_class": "A4",
+    "finding_action": "approval_required",
+    "reason": "Current directory and ZIP are stale for the three host-repaired project-memory source files while the existing checksum still matches the stale ZIP.",
+    "source_post_hashes": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/governance/gpt-image-2-skill-system.md": "79ca1d36a67cdf102dd4b2fc77924c99b79aed48d9574940b5118fb47b4b1220",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/knowledge/project-graph.json": "7cfc140a57a9015219f18efc8289a25e6ab0bc9d9cfff7da91da93c199802054",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/evidence/index.jsonl": "2e4f279dd11f659072fe6f901374fcb848a596476537d89d8fb744d727e5ee25"
+    },
+    "target_realpaths": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.zip",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.SHA256.txt"
+    ],
+    "current_pre_hashes": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current": "b9f6a8672144f086d3d30e07e78f6a06a04a6723ebd81f937d02212beb74e9db",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.zip": "fe451605739bfd51a0cf0d2b6243c02fab868ba64d4c28506c10e3d3a01a4188",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.SHA256.txt": "a5e624044533fc9e916966797ba0baf89c9fc80eb99bf6d3474374c8fb4473d2"
+    },
+    "action": {
+      "argv": [
+        "python3",
+        "scripts/build_current_package.py"
+      ],
+      "working_directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+      "effect": "Replace the exact Current directory, ZIP, and checksum with a rebuild from canonical project and Portable sources.",
+      "live_runtime_sync": false,
+      "cleanup": false,
+      "external_side_effect": false,
+      "data_leaves_device": false
+    },
+    "validation": [
+      "python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+      "bash scripts/verify_colleague_pack_checksum.sh PAISHU-Codex-Current.SHA256.txt",
+      "bash scripts/restore_on_new_mac.sh --dry-run",
+      "python3 scripts/audit_portable_runtime.py",
+      "bash scripts/final_release_check.sh --package PAISHU-Codex-Current"
+    ],
+    "approval_invalidation": [
+      "Any target pre-hash changes",
+      "Any plan digest changes",
+      "Any queue revision or target-bindings digest mismatch when the executable approval is minted",
+      "Any scope expansion to Live synchronization, cleanup, deletion, permission, authentication, or remote action"
+    ],
+    "compensation_scope": "No rollback package is authorized. If the build or verification fails, stop and retain the current transaction state without deleting additional assets."
+  },
+  "host_evidence": [
+    {
+      "id": "HOST-EVIDENCE-PROJECT-MEMORY-AUDIT-POST-FIX",
+      "command": "node $HOME/.codex/skills/yonghu-preferences/scripts/audit-project-memory.mjs --cwd .",
+      "exit_code": 0,
+      "summary": "Standard metadata headings and five KG source hashes are repaired."
+    },
+    {
+      "id": "HOST-EVIDENCE-MEMORY-EVIDENCE-POST-FIX",
+      "command": "project memory evidence audit",
+      "exit_code": 0,
+      "summary": "The two directly affected evidence hashes are current."
+    },
+    {
+      "id": "HOST-EVIDENCE-KNOWLEDGE-GOVERNANCE-POST-FIX",
+      "command": "knowledge governance audit",
+      "exit_code": 0,
+      "summary": "Knowledge governance passes after source-hash refresh."
+    },
+    {
+      "id": "HOST-EVIDENCE-CURRENT-FRESHNESS-STALE",
+      "command": "python3 scripts/audit_asset_pack_freshness.py --package PAISHU-Codex-Current",
+      "exit_code": 1,
+      "summary": "Current directory and ZIP are stale for exactly three changed source files; the checksum still matches the existing ZIP."
+    }
+  ],
+  "runtime_mutation_performed": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

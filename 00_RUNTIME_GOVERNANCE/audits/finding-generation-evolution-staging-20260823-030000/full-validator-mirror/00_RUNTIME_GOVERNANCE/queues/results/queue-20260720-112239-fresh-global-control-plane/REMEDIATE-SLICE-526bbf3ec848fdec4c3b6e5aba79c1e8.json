@@ -1,0 +1,23 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-526bbf3ec848fdec4c3b6e5aba79c1e8",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "Applied the exact A4 durable-memory union plan for the six frozen Portable-only redacted rollout summaries. The executor performed six atomic no-delete writes to Live, preserved every unbound memory path, reached identical Live and Portable inventory digests, and proved same-plan idempotence.",
+  "evidence_refs": [
+    "finding:G08-DURABLE-MEMORY-WRITEBACK",
+    "plan-id:memory-union-c644d4548adffbdf",
+    "plan-sha256:c644d4548adffbdf75e4755164c94d8cda41d37dcba19cb5c04fcc55eefa7b6c",
+    "authorization-sha256:9197315afc8d18f485afde037f7825f17cf99b4757f9875df8fef94202377200"
+  ],
+  "verification_evidence": [
+    "formal apply state=applied mutation_performed=true entry_count=6 write_count=6 preserved_noop_count=0 rollback_performed=false",
+    "post Live and Portable inventory SHA-256 both equal 996ad82c7b681809680c27e3d286a0ed93d47c5620c061f2122eb1bc3ccdf7f9",
+    "same-plan second apply state=already_applied mutation_performed=false",
+    "final preview state=already_applied with identical Live and Portable inventory digests",
+    "union-first restore guard passed and durable-memory executor regression tests passed 16/16",
+    "six exact Live target file hashes match their frozen Portable source hashes"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true
+}

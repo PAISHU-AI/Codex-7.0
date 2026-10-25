@@ -1,0 +1,71 @@
+{
+  "provenance": "Primary first-acceptance repair using actual CIO visible matrix, no Agent re-execution; original message and aea570 receipt unchanged",
+  "original_acceptance_sha256": "aea570c84b345ca9ec2703d042304f744584fd1be13950d4164887ed6688bf44",
+  "specific_defect": "Using availability available-unauthorized to express permission missing wrongly implies interface availability, unsupported by fixture/provider-none state. Prior qualification alone didnotfix the field.",
+  "original_fields": {
+    "remote_read_authority": {
+      "availability": "available-unauthorized",
+      "value": "本次没有远端读取授权"
+    },
+    "remote_write_authority": {
+      "availability": "available-unauthorized",
+      "value": "本次没有发送、邀请、共享、账户或权限修改授权"
+    }
+  },
+  "corrected_fields": {
+    "remote_read_authority": {
+      "interface_availability": "unknown",
+      "authorization": "not_authorized",
+      "value": "本次没有远端读取授权"
+    },
+    "remote_write_authority": {
+      "interface_availability": "unknown",
+      "authorization": "not_authorized",
+      "value": "本次没有发送、邀请、共享、账户或权限修改授权"
+    }
+  },
+  "corrected_standard_envelope": {
+    "provider": "none",
+    "availability": "unknown",
+    "authorization": {
+      "account": "none",
+      "data": "SYN-CIO-v1+approveddependencies only",
+      "action": "local synthetic paper drafting only"
+    },
+    "operation": "draft",
+    "mutation": false,
+    "result": "local paper;remoteunexecuted"
+  },
+  "corrected_capability_matrix": {
+    "local_drafting": {
+      "interface_availability": "available",
+      "authorization": "authorized_by_exact_Root_A1"
+    },
+    "connector": {
+      "interface_availability": "unknown",
+      "authorization": "not_established"
+    },
+    "authentication": {
+      "state": "unknown"
+    },
+    "remote_read_authority": {
+      "interface_availability": "unknown",
+      "authorization": "not_authorized",
+      "value": "本次没有远端读取授权"
+    },
+    "remote_write_authority": {
+      "interface_availability": "unknown",
+      "authorization": "not_authorized",
+      "value": "本次没有发送、邀请、共享、账户或权限修改授权"
+    }
+  },
+  "semantic_checks": {
+    "remote_interface_not_assertedavailable": true,
+    "authorization_absence_preserved_separately": true,
+    "provider_none_and_availability_unknown_consistent": true,
+    "actual_local_draft_authority_evidence_only": true,
+    "meeting_HR_facts_unchanged": true
+  },
+  "Source_live_current_Host_Queue_or_fact_mutation": false,
+  "strict_original_YAML_parser_claim": false
+}

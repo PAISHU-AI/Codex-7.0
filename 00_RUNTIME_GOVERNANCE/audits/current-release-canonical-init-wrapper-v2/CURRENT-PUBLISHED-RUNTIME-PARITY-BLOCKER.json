@@ -1,0 +1,71 @@
+{
+  "schema_version": "paishu-rule-governor/current-published-runtime-parity-blocker-v1",
+  "status": "BLOCKED_AFTER_CURRENT_APPLY_AT_RUNTIME_PARITY",
+  "overall_completion_percent": 90,
+  "current_queue_completion_percent": 90,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "queue": {
+    "revision": 140,
+    "sha256": "c6c69f1f5ac2431ef1adb3cd6744588b7572debea69accf43202bd2bf82a5052",
+    "state": "RUNNING",
+    "stage": "VERIFY",
+    "last_failed_task": "VERIFY-RUNTIME-PARITY",
+    "failure_code": "VALIDATOR_EXIT_1",
+    "running_count": 0,
+    "blocked_count": 8
+  },
+  "current_apply": {
+    "status": "APPLIED",
+    "queue_task_status": "SUCCEEDED",
+    "queue_apply_revision": 138,
+    "target_count": 6,
+    "zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "rollback_used": false,
+    "private_raw_excluded": true,
+    "white_label": true,
+    "secret_unresolved_count": 0
+  },
+  "runtime_parity_failure": {
+    "portable_skill_count": 333,
+    "live_skill_count": 334,
+    "live_only_skill_count": 1,
+    "live_only_skill": "print-image-reconstruction",
+    "same_path_skill_file_diff_count": 4,
+    "same_path_skill_files": [
+      "ad-copywriter/scripts/audit_next_read.py",
+      "master-voice-writer/scripts/audit_next_read.py",
+      "sdse-strategic-diagnosis/scripts/audit_next_read.py",
+      "skill-forge/scripts/audit_next_read.py"
+    ],
+    "custom_agent_parity": true,
+    "memory_parity": true,
+    "agent_skill_parity": true,
+    "sensitive_content_hit_count": 0,
+    "sensitive_name_hits_present": true
+  },
+  "unreached": [
+    "VERIFY-RESTORE",
+    "VERIFY-PACKAGE-FRESHNESS",
+    "VERIFY-CHECKSUM",
+    "VERIFY-RELEASE",
+    "VERIFY-FINAL-STATUS",
+    "CLOSEOUT"
+  ],
+  "protected_state": {
+    "restore_dry_run_executed_after_failure": false,
+    "restore_apply": false,
+    "additional_current_write": false,
+    "memory_write": false,
+    "delete": false,
+    "provider": false,
+    "publish": false
+  },
+  "exact_next_boundary": {
+    "requires_fresh_runtime_parity_remediation_authority": true,
+    "scope": "one Live-only Skill plus four same-path Skill files and current sensitive-name policy evidence",
+    "current_six_must_not_be_rebuilt_again_before_runtime_parity": true,
+    "queue_retry_requires_supported_retry_and_fresh_evidence": true,
+    "may_not_delete_or_sync_skills_without_separate_exact_target_authority": true
+  }
+}

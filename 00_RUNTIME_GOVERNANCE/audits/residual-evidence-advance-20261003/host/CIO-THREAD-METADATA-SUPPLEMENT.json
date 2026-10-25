@@ -1,0 +1,64 @@
+{
+  "schema": "residual-evidence-advance/cio-thread-metadata-supplement-v1",
+  "owner": "paishu-cio-agent",
+  "mode": "REVIEW",
+  "status": "manual_check",
+  "supplement_review": "complete_pending_Primary_acceptance",
+  "original_packet": "preserved; not rewritten",
+  "mutation_authority": false,
+  "observation": {
+    "source": "enabled Host ALL_TOOLS metadata; exact two names only",
+    "tools_called": 0,
+    "thread_ids_guessed": 0,
+    "chat_enumeration": 0,
+    "body_log_UI_RPC_reads": 0,
+    "child_writes": 0
+  },
+  "interfaces": [
+    {
+      "name": "mcp__codex_app__read_thread",
+      "description": "Read recent status and turn summaries for one thread or chat without opening it. Use page cursors from earlier responses to read older turns.",
+      "input_schema": {
+        "threadId": "required string",
+        "hostId": "optional string; host id returned by create_thread or list_threads",
+        "cursor": "optional string; cursor for older turns",
+        "includeOutputs": "optional boolean; includes truncated tool or command outputs",
+        "maxOutputCharsPerItem": "optional number; character limit for included output/chat message",
+        "turnLimit": "optional number; maximum turns"
+      },
+      "documented_response": "Promise<CallToolResult>; recent status and turn summaries",
+      "known": "hostId 是选择目标 host 的输入，不是已验证本轮 backend 的返回字段。",
+      "not_documented": [
+        "当前 runtime 的实际 executed model",
+        "当前 turn 的实际 provider/backend",
+        "将 execution metadata 绑定到当前 Agent runtime 的返回字段"
+      ],
+      "scope_limit": "includeOutputs=false、turnLimit 或 maxOutputCharsPerItem 不构成 documented metadata-only 或 attestation 模式；本轮不调用。"
+    },
+    {
+      "name": "mcp__codex_app__list_threads",
+      "description": "List threads and chats across the app. pinnedThreads contains every pinned thread; threads contains non-pinned threads in recency order. Entries include backing kind, status, unread state, project context, source-provided title, and retrieval summary when available.",
+      "input_schema": {
+        "limit": "optional number; limits non-pinned thread summaries, pinned threads always returned in full"
+      },
+      "documented_response": "Promise<CallToolResult>; pinnedThreads and threads with the described summary fields",
+      "known": "此接口用于跨 app 线程发现；没有 documented own-runtime-only selector。",
+      "not_documented": [
+        "当前 runtime 的实际 executed model",
+        "每轮实际 provider/backend",
+        "execution metadata 与当前 Agent runtime 的 correspondence"
+      ],
+      "scope_limit": "调用会枚举线程，超出此次补充边界；即使 limit 很小，pinned threads 仍完整返回。本轮不调用。"
+    }
+  ],
+  "comparison": {
+    "installed_Thread": "已读 schema 明确 model/reasoningEffort 是 configured/latest persisted，不是 per-turn execution telemetry。",
+    "installed_Turn": "已读公开 Turn response 没有实际 executed model/provider 字段。",
+    "enabled_app_interfaces": "这两个接口的公开描述与输入 schema 没有增加可用于证明实际执行 backend 的 documented metadata field。",
+    "generic_return_type": "CallToolResult 的具体输出内容未在本描述中完整定型；这不等于已证明整个 Host 没有相关字段或内部能力。"
+  },
+  "conclusion": "在当前 exact scope 下，这两个接口不能建立 backend attestation；保留 requested gpt-6.1-sol/medium 与 actual backend unknown 的区别。",
+  "safe_next_supported_input": null,
+  "next_action": "结束此补充分支。没有 genuine documented executed-model field 可据此给出安全查询输入；等待 Host 提供明确支持当前 runtime execution correspondence 的接口契约后再单独审核。",
+  "changed_artifacts": []
+}

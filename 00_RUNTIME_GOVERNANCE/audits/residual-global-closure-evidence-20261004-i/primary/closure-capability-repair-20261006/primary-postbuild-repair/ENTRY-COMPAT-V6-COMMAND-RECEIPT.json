@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import sys,unittest,importlib.util,json,tempfile;from pathlib import Path;sys.path[:0]=['/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v6/tests', '/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v6/portable-runtime/.codex/agents/paishu-ceo-agent/scripts'];spec=importlib.util.spec_from_file_location('unregistered_legacy_sdk','/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v6/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py');r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r);assert 'unregistered_legacy_sdk' not in sys.modules;assert callable(r._v8_profile);assert r.load_queue is r.validate_queue_data.__globals__['load_queue'];tmp=tempfile.TemporaryDirectory(prefix='paishu-unregistered-',dir='/private/tmp');q=Path(tmp.name)/'q.json';q.write_text('{\"postbuild_resume\": {}}');rejected=False\ntry:r.load_queue(q)\nexcept r.QueueError as e:rejected='Root context absent' in str(e)\nassert rejected;tmp.cleanup();print(json.dumps({'unregistered_legacy_import':True,'global_loader_synced':True,'unregistered_without_Root_context_rejected':True}));suite=unittest.TestSuite();[suite.addTests(unittest.defaultTestLoader.loadTestsFromName(m)) for m in ['test_postbuild_resume','test_postbuild_resume_native']];result=unittest.TextTestRunner(verbosity=2).run(suite);raise SystemExit(0 if result.wasSuccessful() else 1)"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 10.267946243286133,
+  "stdout_sha256": "72b1dd7ea2ece3580658470398a76723baeff247f5edb9eac7bc66f5a7b648e2",
+  "stderr_sha256": "2a031d135e7cf763a567a95bfb43a730c70539a7091c0637df70b8a6156f6593"
+}

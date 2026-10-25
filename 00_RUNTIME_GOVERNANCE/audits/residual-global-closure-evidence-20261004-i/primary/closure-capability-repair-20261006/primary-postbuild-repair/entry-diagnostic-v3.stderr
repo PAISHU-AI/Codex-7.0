@@ -1,0 +1,54 @@
+test_child_load_and_effective_aggregate (test_postbuild_resume_native.NativeTests.test_child_load_and_effective_aggregate) ... SYNTHETIC CHILD STDERR: Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json,importlib.util;from pathlib import Path;sys.path[:0]=['/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/tests', '/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts'];import test_postbuild_resume_native as helper;spec=importlib.util.spec_from_file_location('child_actual_sdk','/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py');r=importlib.util.module_from_spec(spec);sys.modules[spec.name]=r;spec.loader.exec_module(r);m=json.loads(Path('/private/tmp/paishu-postbuild-test-ottphha5/synthetic-transport.json').read_text());helper.install_synthetic_transports(r,m);q=r.load_queue(Path(m['context']['queue_path']));result=r.current_profile_exit_gate(Path(m['context']['queue_path']),Path(m['context']['project_root']));print(json.dumps({'revision':q['revision'],'historical_failed':q['tasks']['VERIFY-RUNTIME-PARITY']['status'],'result':result,'entry_bootstrap':hasattr(r,'POSTBUILD_NATIVE_BRIDGE'),'root_v8_context':r.V8_ROOT_PROFILE_CONTEXT}))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 123, in loader
+    def loader(path):return bridge.load(path)
+                            ~~~~~~~~~~~^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 115, in load
+    self.validate(value)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 78, in validate
+    self.ctl.validate(protected,check_metadata=check_metadata)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 209, in validate
+    self.guard(queue, f['settlement'], check_metadata=check_metadata)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 144, in guard
+    if check_metadata:need(settlement['after'] == self.snapshot(queue), 'metadata_drift')
+                                                  ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 136, in snapshot
+    value = self.r.validate_profile_snapshot(copy.deepcopy(self.metadata(queue)))
+                                                           ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 640, in current_profile_memory_snapshot
+    return snapshot_current_profile_memory(project / "portable-runtime/.codex/memories", codex_home / "memories")
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 621, in snapshot_current_profile_memory
+    before = (named_memory_inventory(portable), named_memory_inventory(live))
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_15.py", line 598, in named_memory_inventory
+    raise QueueError("v3 memory root is not canonical")
+child_actual_sdk.QueueError: v3 memory root is not canonical
+
+ERROR
+
+======================================================================
+ERROR: test_child_load_and_effective_aggregate (test_postbuild_resume_native.NativeTests.test_child_load_and_effective_aggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/tests/test_postbuild_resume_native.py", line 78, in test_child_load_and_effective_aggregate
+    q=self.run_task(q,task)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/tests/test_postbuild_resume_native.py", line 70, in run_task
+    result=self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 272, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 196, in start
+    need(not i or f['attempts'][-1]['status']=='SUCCEEDED','failed_predecessor')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v3/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_failed_predecessor
+
+----------------------------------------------------------------------
+Ran 1 test in 0.713s
+
+FAILED (errors=1)

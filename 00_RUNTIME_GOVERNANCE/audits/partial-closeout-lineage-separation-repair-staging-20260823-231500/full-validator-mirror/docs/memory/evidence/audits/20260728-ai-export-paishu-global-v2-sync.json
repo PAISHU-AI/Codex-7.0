@@ -1,0 +1,73 @@
+{
+  "schema_version": "paishu/vector-sync-evidence-v1",
+  "captured_at": "2026-07-28T01:58:00+08:00",
+  "source_line": "AIEXP-20260727 extracted review assets and existing governed KB assets",
+  "collection": "paishu-global-v2",
+  "approval": {
+    "user_approved": true,
+    "approval_text": "同步到paishu-global-v2",
+    "action_class": "A2",
+    "mutation_authority": "vector_upsert_only"
+  },
+  "preconditions": {
+    "service_health": "ok",
+    "fresh_backup": "created",
+    "backup_path_redacted": "knowledge-service/backups/paishu_knowledge-20260728-014558.dump",
+    "source_root": "knowledge-retrieval/10_GOVERNANCE/vector-publish",
+    "publish_document_count": 69
+  },
+  "projection": {
+    "builder": "scripts/build_vector_publish_root.py",
+    "manifest": "knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml",
+    "included": 69,
+    "excluded": 6,
+    "active_documents_in_publish": 37,
+    "review_documents_in_publish": 32,
+    "review_policy": "review assets were upserted as status=review and remain excluded from default retrieval"
+  },
+  "ingest_result": {
+    "operation": "per-document /v1/documents/upsert",
+    "collection": "paishu-global-v2",
+    "changed_or_metadata_refreshed": 69,
+    "skipped": 0,
+    "failed": 0,
+    "forbidden_operations_performed": []
+  },
+  "post_ingest_audit": {
+    "ok": true,
+    "finding_count": 0,
+    "metadata_records": 65,
+    "metadata_complete": 65,
+    "publish_records": 69,
+    "source_documents": 69,
+    "database_documents": 77,
+    "disabled_extras": 8,
+    "enabled_extras": 0,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "unknown_extras": 0,
+    "status": "synced_with_disabled_extras",
+    "source_manifest_digest": "sha256:970b658abd546e27da7013722da7ddf670590a69e1938f4d10811d2ea7c8cab2",
+    "evidence_digest": "sha256:ba02cf0db9c0e9afdbb75c1275dab32d4810bd68446cf984479161deac5bd24b"
+  },
+  "smoke_tests": [
+    {
+      "query": "智能体系统提示词需求采集",
+      "result_summary": "default retrieval returned active documents only; the review/confidential exact asset did not appear"
+    },
+    {
+      "query": "电商六把刀",
+      "top_result_title": "电商六把刀",
+      "top_result_source_uri": "knowledge-retrieval/10_GOVERNANCE/vector-publish/39_电商六把刀.md",
+      "top_result_access_tier": "internal"
+    }
+  ],
+  "sensitive_data_included": false,
+  "raw_secret_included": false,
+  "source_authority_preserved": true,
+  "notes": [
+    "Canonical source remains knowledge-retrieval/.",
+    "Vector collection is a derived retrieval projection only.",
+    "No Portable Runtime, Live Runtime, Skill, Agent, source deletion, enable/disable, collection creation, or collection deletion was performed."
+  ]
+}

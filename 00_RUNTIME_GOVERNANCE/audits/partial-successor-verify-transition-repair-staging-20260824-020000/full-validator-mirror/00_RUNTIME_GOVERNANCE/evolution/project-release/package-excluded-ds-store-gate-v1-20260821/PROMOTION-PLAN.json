@@ -1,0 +1,32 @@
+{
+  "schema": "paishu-project-release/package-excluded-ds-store-gate-promotion-plan-v1",
+  "candidate_id": "package-excluded-ds-store-gate-v1-20260821",
+  "status": "FROZEN_NOT_APPROVED",
+  "mutation_authority": false,
+  "apply_available": false,
+  "target_intent": [
+    "scripts/final_release_check.sh",
+    "scripts/clean_after_delivery.py",
+    "scripts/current_package_contract.py",
+    "tests/test_post_delivery_closeout_contract.py",
+    "tests/test_current_package_contract.py",
+    "tests/test_current_only_asset_policy.py",
+    "tests/test_active_consumer_docs_contract.py"
+  ],
+  "required_promotion_behavior": [
+    "bind fresh pre-hashes before any write",
+    "integrate the read-only evaluator without changing Cleaner report or P0 receipt validation",
+    "emit tolerated warning only for regular non-symlink .DS_Store residue",
+    "bind the Current package contract and exact ZIP exclusion proof",
+    "preserve blockers for pyc, pyo, cache directories, unknown residue, symlinks and drift",
+    "run focused fixtures and actual release regressions",
+    "stop before Current rebuild"
+  ],
+  "excluded": [
+    "cleanup mutation authority",
+    "residue deletion or movement",
+    "Portable or Live synchronization",
+    "Current build or overwrite",
+    "provider action"
+  ]
+}

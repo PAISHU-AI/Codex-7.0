@@ -1,0 +1,25 @@
+{
+  "caller_sha256": "26af1dd04874180507d0da56027365a86ea41be0104449753ae586cfac5cdb36",
+  "scope": "only four real native filesystem operations in unique owned tempfile; no main/auth/Source/Home action",
+  "checks": [
+    {
+      "case": "exclusive create + actual link/unlink/postSHA/mode/directory fsync",
+      "passed": true
+    },
+    {
+      "case": "existing create-only leaf rejects and preserves bytes",
+      "passed": true
+    },
+    {
+      "case": "replace prehash mismatch rejects and preserves leaf",
+      "passed": true
+    },
+    {
+      "case": "existing parent symlink rejected without destination write",
+      "passed": true
+    }
+  ],
+  "temporary_fixture_removed": true,
+  "Source_Home_Queue_Current_Memory_writes": 0,
+  "not_a_Runtime_Source_apply_acceptance": true
+}

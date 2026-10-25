@@ -1,0 +1,60 @@
+{
+  "schema_version": "paishu-rule-governor/current-six-staging-import-blocker-v1",
+  "status": "BLOCKED_AT_FIRST_ISOLATED_BUILD_FAILURE",
+  "overall_completion_percent": 78,
+  "current_queue_completion_percent": 80,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "validator_repair_completion_percent": 100,
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260824-current-release-final-closure.json",
+    "revision": 135,
+    "sha256": "f590d84e2559051cb1a4c1a29d247b2b8f858b1c33b62496f011e91d01fd31c7",
+    "state": "WAITING_APPROVAL",
+    "current_stage": "VERIFY",
+    "task_id": "VERIFY-BUILD-CURRENT-PACKAGE",
+    "task_status": "WAITING_APPROVAL",
+    "lease_count": 0
+  },
+  "completed": {
+    "canonical_init": true,
+    "STATUS": true,
+    "primary_audit_strict7": true,
+    "primary_finding_count": 0,
+    "post_audit_strict7": true,
+    "fresh_registry_discovery": true,
+    "fresh_memory_settlement": "SUCCEEDED",
+    "memory_difference_count": 0
+  },
+  "first_failure": {
+    "operation": "isolated Current exact-six staging build",
+    "error": "ModuleNotFoundError: No module named current_package_contract",
+    "root_cause": "The staging wrapper loaded scripts/build_current_package.py by file location without placing the canonical scripts directory on the import path before the builder imported its sibling current_package_contract module.",
+    "current_write_started": false,
+    "queue_approval_written": false,
+    "queue_claimed": false,
+    "rollback_required": false,
+    "rollback_used": false
+  },
+  "staging_state": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/current-release-canonical-init-wrapper-v2/current-six-staging",
+    "mode": "0700",
+    "file_count": 0,
+    "empty": true,
+    "no_current_artifact_generated": true
+  },
+  "protected_state": {
+    "current_write": false,
+    "memory_write": false,
+    "delete": false,
+    "provider": false,
+    "install": false,
+    "restore_apply": false
+  },
+  "exact_next_boundary": {
+    "queue_pre_revision": 135,
+    "queue_pre_sha256": "f590d84e2559051cb1a4c1a29d247b2b8f858b1c33b62496f011e91d01fd31c7",
+    "required_fix": "Use an isolated wrapper that imports the canonical scripts directory explicitly before loading build_current_package.py, reuses the existing empty staging directory without deleting it, and performs no Current write until exact-six postgates pass.",
+    "task_must_remain_waiting_approval_until_staging_green": true
+  }
+}

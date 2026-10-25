@@ -1,0 +1,22 @@
+{
+  "schema_version": "paishu-ceo-agent/progressive-validator-portable-validation-failure-v1",
+  "status": "portable_applied_validation_failed",
+  "mutation_authority": false,
+  "proposal_sha256": "52a7c7210706286edbac22da06a94aacc041708c0c79ebaa880e0d94c6ec6f85",
+  "portable_posthashes": {
+    "scripts/validate_progressive_routing.py": "7b3e412d4647a7f8e99da7a087b68213ea6017c57ea49d25b1c4adf4891c0871",
+    "tests/test_progressive_routing.py": "7f7be2ae85167ae5f31151a626a2a7ad648fea12333acd85defe8312f5c19ed5"
+  },
+  "focused_tests": {"passed": 12, "failed": 1, "total": 13},
+  "failure": {
+    "test": "test_cli_missing_root_returns_manual_check",
+    "root_cause": "The candidate test assumes the validator always runs outside Portable and requires no-argument CLI failure. In canonical Portable layout, no-argument resolution is intentionally backward-compatible and succeeds.",
+    "required_fix": "Run the missing-root CLI assertion against a temporary non-Portable copy of the validator, while separately keeping the Portable no-argument success assertion."
+  },
+  "validator_logic_status": "other 12 focused cases pass",
+  "live_phase_started": false,
+  "manifest_changed": false,
+  "current_changed": false,
+  "global_queue_changed": false,
+  "next_safe_action": "Freeze a new exact test-only Portable correction candidate and digest; apply and rerun 13/13 plus full Portable validator before Live."
+}

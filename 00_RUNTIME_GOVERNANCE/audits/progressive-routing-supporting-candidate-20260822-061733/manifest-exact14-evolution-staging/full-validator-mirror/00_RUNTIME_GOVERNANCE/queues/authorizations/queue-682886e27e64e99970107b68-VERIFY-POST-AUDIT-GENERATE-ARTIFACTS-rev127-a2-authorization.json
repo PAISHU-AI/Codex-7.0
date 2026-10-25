@@ -1,0 +1,67 @@
+{
+  "authorization": {
+    "approval_evidence": "user_explicit_a2_authorization_current_turn",
+    "authorization_digest": "a3dff16d2672cf8ff6175f219735e2f0a594a1fc90ace4e166efc8ae4b8ebcd5",
+    "decision": "approved",
+    "issued_at": "2026-07-22T23:40:00+08:00",
+    "plan_digest": "6b0bb916283a52d2acf4b593c116725970ad943745b8a1d197e21eca719f3dd6",
+    "reason": "User explicitly authorized only the current A2 task and its isolated post-audit evidence writes."
+  },
+  "plan": {
+    "action_class": "A2",
+    "inputs": [
+      {
+        "pre_mode": 420,
+        "pre_sha256": "4930df635421bc3cc5b277079871acfb2bee8832b9cfd95e939f4e73a4506f9b",
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/generate_audit_artifacts.py"
+      },
+      {
+        "pre_mode": 420,
+        "pre_sha256": "ec420711abaeaefd652b30a61ff5c9ea9aa01c59962b0da087ba5ac589c670b2",
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_generate_audit_artifacts.py"
+      }
+    ],
+    "operation": "verify-post-audit-generate-and-strict-validate-artifacts",
+    "output_binding": {
+      "expected_artifacts": [
+        "G01-G15-STATUS.json",
+        "FINDINGS.jsonl",
+        "EVIDENCE-INDEX.jsonl",
+        "INVENTORY-PARITY.json",
+        "GLOBAL-AUDIT-REPORT.md",
+        "REMEDIATION-PLAN.md",
+        "VALIDATION-SUMMARY.md"
+      ],
+      "pre_state": "absent",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260722-223501"
+    },
+    "plan_digest": "6b0bb916283a52d2acf4b593c116725970ad943745b8a1d197e21eca719f3dd6",
+    "queue_binding": {
+      "catalog_sha256": "df004b45f62b6d178736e3bc7fa8f41519fefc2639cb4c5736902ab392438208",
+      "phase_slice_bindings_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "queue_id": "queue-682886e27e64e99970107b68",
+      "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260722-223348-fresh-remediate-successor.json",
+      "queue_revision": 127,
+      "queue_sha256": "8607bff68e082de867028e76e61a739f1dfd772b537b95ed4b367eb1f7822ebc"
+    },
+    "scope": {
+      "audit_artifact_evidence_writes_only": true,
+      "current": false,
+      "delete": false,
+      "install": false,
+      "live": false,
+      "memory": false,
+      "queue_claim_complete_only": true,
+      "rebuild": false,
+      "remediation_apply": false,
+      "sync": false
+    },
+    "verification": [
+      "queue validate-queue",
+      "generator preflight",
+      "focused generator tests",
+      "strict seven-artifact validator"
+    ]
+  },
+  "schema_version": "paishu-ceo-agent/a2-authorization-bundle-v1"
+}

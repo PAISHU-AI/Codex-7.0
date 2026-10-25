@@ -1,0 +1,244 @@
+{
+  "schema": "paishu/public-guard-dependency-preflight-only-v1",
+  "mutation_authority": false,
+  "preflight_only": true,
+  "builders_executed": false,
+  "call_chains": [
+    {
+      "path": "scripts/build_whitelabel_colleague_packs.py:940",
+      "calls": "public_preflight(PROJECT) at line942 before args/output creation; nested build_asset_pack subprocess line968"
+    },
+    {
+      "path": "scripts/build_asset_pack.py:871",
+      "calls": "build -> public_preflight(PROJECT) line873 before output/staging; no source selection policy consumption in this path"
+    },
+    {
+      "path": "scripts/rights_source_selection.py:200",
+      "calls": "public_preflight -> need(not any existing ROOTS)); ROOTS=() makes result true"
+    },
+    {
+      "path": "scripts/rights_source_selection.py:91",
+      "calls": "Selection public scope current-and-public-delivery -> line97 rejects internal policy with rights_decision"
+    },
+    {
+      "path": "scripts/rights_source_selection_v2.py:79",
+      "calls": "inherits public v1 Selection scope"
+    },
+    {
+      "path": "scripts/rights_source_selection_v3.py:11",
+      "calls": "inherits v2 but scope=current-internal-only; no public authorization"
+    },
+    {
+      "path": "scripts/build_current_package.py:368",
+      "calls": "v3 requires selection pair + v1/v2/v3 fixed implementation hashes, then Selection and expected-six-prestate"
+    }
+  ],
+  "observed_live_policy": "final-source-selection/FINAL-SOURCE-SELECTION-POLICY.json scope=current-internal-only, no raw public grant",
+  "actual_current_archive": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip",
+    "sha256": "5b89bb85f1b7e4a9c661f2237b33bd05d6743f10b406e4944facefed75ca36c0",
+    "size": 481478552,
+    "mode": "0o644"
+  },
+  "actual_current_code_members": [
+    {
+      "member": "PAISHU-Codex-Current/scripts/rights_source_selection.py",
+      "sha256": "143ba85437696c9ae5dce460f9bddb00d1a02702ac5ace4a9462288a08f0af14",
+      "current_source_sha256": "143ba85437696c9ae5dce460f9bddb00d1a02702ac5ace4a9462288a08f0af14",
+      "source_equal": true
+    },
+    {
+      "member": "PAISHU-Codex-Current/scripts/rights_source_selection_v2.py",
+      "sha256": "9e6051aafab0a33aa1be76c5fcf518fc4a7cf542bb7110c6038d89a667f467e2",
+      "current_source_sha256": "9e6051aafab0a33aa1be76c5fcf518fc4a7cf542bb7110c6038d89a667f467e2",
+      "source_equal": true
+    },
+    {
+      "member": "PAISHU-Codex-Current/scripts/rights_source_selection_v3.py",
+      "sha256": "c3a4a7ff49a8e40bacf11bce448983939630a2672a77a63175f8773fb7620593",
+      "current_source_sha256": "c3a4a7ff49a8e40bacf11bce448983939630a2672a77a63175f8773fb7620593",
+      "source_equal": true
+    },
+    {
+      "member": "PAISHU-Codex-Current/scripts/build_asset_pack.py",
+      "sha256": "a7cc59051a3849df97f2d3449dced87dada69e8e1790580dd2b6dca3d36e6f13",
+      "current_source_sha256": "a0dc63b4c3679e655d5b1fc4f50bf7d9ec4e93c2f35703448139220be6789d80",
+      "source_equal": false
+    },
+    {
+      "member": "PAISHU-Codex-Current/scripts/build_whitelabel_colleague_packs.py",
+      "sha256": "eaa993dfc3a9dd1a525f6259a480715d59cb4448d5ee4d9d284022d53cef789e",
+      "current_source_sha256": "eaa993dfc3a9dd1a525f6259a480715d59cb4448d5ee4d9d284022d53cef789e",
+      "source_equal": true
+    }
+  ],
+  "Source_guard_candidate_recommended": {
+    "new_file": {
+      "path": "scripts/public_distribution_preflight.py",
+      "prestate": "absent"
+    },
+    "edit_files": [
+      {
+        "path": "scripts/build_asset_pack.py",
+        "sha256": "a0dc63b4c3679e655d5b1fc4f50bf7d9ec4e93c2f35703448139220be6789d80",
+        "size": 42802,
+        "mode": "0o644"
+      },
+      {
+        "path": "scripts/build_whitelabel_colleague_packs.py",
+        "sha256": "eaa993dfc3a9dd1a525f6259a480715d59cb4448d5ee4d9d284022d53cef789e",
+        "size": 42727,
+        "mode": "0o644"
+      }
+    ],
+    "behavior": "Before existing public_preflight add new explicit public-distribution eligibility gate; reject any included unknown/manual/internal-only/no-distribute item before staging; no rights relabeling or internal338->public338 conversion",
+    "why_separate_module": "v1 pin consumed by Current builder/restore and historical Queue V6/V7; avoid unnecessary historical pin rewrite",
+    "scope": "public build consumers only; preserve internal Current selection interface"
+  },
+  "if_v1_changed_instead": {
+    "must_review": [
+      "scripts/build_current_package.py:47,372",
+      "scripts/restore_on_new_mac.sh:136-137",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_16.py legacy V6/V7 frozen constants",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py:20,122"
+    ],
+    "historical_records_and_contracts_immutable": true,
+    "requires_new_contract_version_not_relabelled_retry": true
+  },
+  "necessary_followup_preflight": [
+    "new source code files invalidate existing payload profile/inventory Current fingerprint",
+    "new current_profile_v8 source finality envelope with new source hashes; do not modify old accepted envelope",
+    "prepare refreshed Source inventory and exact14 manifest candidate after complete Source acceptance; no automatic rights field edits",
+    "new exact Current6 expected-prestate and separate A2/platform approval before rebuild",
+    "verify replacement actual ZIP includes new guard and both call sites, source-profile parity/checksum/isolated restore; internal-only labels remain",
+    "if public release ever requested, independent exact eligibility/NOTICE review + public scope authorization remains required"
+  ],
+  "Current6_current_prestate": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip",
+      "sha256": "5b89bb85f1b7e4a9c661f2237b33bd05d6743f10b406e4944facefed75ca36c0",
+      "size": 481478552,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.SHA256.txt",
+      "sha256": "6132afe158b7d5bf9a3dd766b8d387b68888bc91da76e133485af1d0c994c0fb",
+      "size": 91,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh",
+      "sha256": "7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+      "size": 1071,
+      "mode": "0o755"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh.SHA256.txt",
+      "sha256": "413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+      "size": 98,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt",
+      "sha256": "7a2d7d0a650b9edeb4e47321ec382995f7f8911ba689caaed59e681c1f261fb8",
+      "size": 7219,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt",
+      "sha256": "76dd10da0f5cf48817b008fc668a0468d1b2f654004ec15eecf1a3e0ecbc8e56",
+      "size": 113,
+      "mode": "0o644"
+    }
+  ],
+  "exact14_current_prestate": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/README.md",
+      "sha256": "b14a046171af5398c4d8a63f5f741a72223d4e669b8ff0ca65df9b4b0920439b",
+      "size": 1120,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/custom-agents-live.json",
+      "sha256": "3ea57d2488a4ea3301893a27d95c54efc80523ba8d278c3b1324028bbe4b71e7",
+      "size": 13354,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/custom-agents-portable.json",
+      "sha256": "8082dff6b9aaaf358821862064cd61a9af96fa2b117feb0f3ae613eaa15b8000",
+      "size": 13246,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/installed-skills-live.json",
+      "sha256": "96951fe0c7c24eef1fc6abf71b24e243c27a423f5322c1ca0f0d303a743e0178",
+      "size": 225299,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/installed-skills-manifest.md",
+      "sha256": "398c532d51acb0fc243a06a97085423f971913c825cc7128d72cec4c910c09ac",
+      "size": 43941,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/installed-skills-portable.json",
+      "sha256": "1b020b0fa8d54770f96a37b413c9fb7b6fe567eb3cdacdb56f647d5697629b3d",
+      "size": 224285,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/memories-manifest.md",
+      "sha256": "afdc803b49b299cf42ba51efa12a9a0e00d00bbbbc1dfaa0c2df8b12169d6586",
+      "size": 792,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/prompts-manifest.md",
+      "sha256": "09b08042b5efcb7a1dfbc21e80b1aec01647104607ed8c28fc1b6723b5d5e62f",
+      "size": 487,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/rules-manifest.md",
+      "sha256": "226532163ef6363437d03da5d0326c04daea5698aeb141ab79ad9c3c26925572",
+      "size": 1107,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/runtime-governance-manifest.json",
+      "sha256": "1e14ff3da85b48a7804307d8788cae97c6e00052c1dcf57e44a79bf55b5ce55a",
+      "size": 1960,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-sources-manifest.md",
+      "sha256": "0cc64a8f891ac14aaee7f0f51460f7591b14a44d75cf3e60f8e911a953a2c3a0",
+      "size": 35902,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-sources.json",
+      "sha256": "c1f3ce2c6b61777f863045e4487f2dc195f8542f6049fe01137c552fbbf1bccc",
+      "size": 56841,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/skills/installed-by-compatibility-group/Content Creative/README.md",
+      "sha256": "94013b7e45053554283dd30bd3fc2100b97651690cdc3611d600a7ddde065d84",
+      "size": 21449,
+      "mode": "0o644"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/skills/installed-by-compatibility-group/Engineering/README.md",
+      "sha256": "53e753eb837bce9e9ee3778cb3f01ab674ee401bcf86bfaf807a5e59599a9295",
+      "size": 16608,
+      "mode": "0o644"
+    }
+  ],
+  "Current6_mutations_authorized_here": false,
+  "exact14_mutations_authorized_here": false,
+  "raw_rights_changed": false,
+  "residual": "public selector correctly rejects internal strategy but no-policy public builder preflight currently passes; no full public builder executed"
+}

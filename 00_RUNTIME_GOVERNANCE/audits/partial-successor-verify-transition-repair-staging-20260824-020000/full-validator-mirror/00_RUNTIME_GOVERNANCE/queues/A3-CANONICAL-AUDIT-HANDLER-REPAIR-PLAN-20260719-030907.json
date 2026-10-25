@@ -1,0 +1,83 @@
+{
+  "schema_version": "paishu-ceo-agent/external-repair-approval-request-v1",
+  "status": "waiting_approval",
+  "queue_id": "queue-e2286506a4f6a410f582b50c",
+  "run_id": "run-20260719-030907-remediate",
+  "queue_revision": 90,
+  "queue_state": "PARTIAL",
+  "catalog_sha256": "3f139aa99893ed83171ef088036e9945380663bef1538604a5aa2b8d70b1306f",
+  "audit_id": "audit-20260719-030907",
+  "audit_directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260719-030907",
+  "audit_lineage_bound": false,
+  "direct_strict_validator_pass": true,
+  "artifact_hashes": {
+    "GLOBAL-AUDIT-REPORT.md": "cbd29bcc9f3f6508b07682a2766b40e0281647379455bbe3822baa86e6770b03",
+    "G01-G15-STATUS.json": "45f61f77105360a27b84b77575ca8acba1753ebc79c3876764082aefb1d7dac5",
+    "FINDINGS.jsonl": "cd1f70a17548ffb0eea0142841bd90ed02f027b05ed1ee2edaf2a272d543f2f3",
+    "EVIDENCE-INDEX.jsonl": "fd9b8d85670de8c87264fa165fc400335ad6a2b7a6d5ecd40d4ae78dbdf45676",
+    "INVENTORY-PARITY.json": "cafd38ad08c2ebbbc4f2cfa02df43ace9e62fca994fa39f3f6dc951a816cbd3f",
+    "REMEDIATION-PLAN.md": "9aed95a15a3f62336ca7ab7216602d0566fa0e06e6a600ba98d681501724bd8f",
+    "VALIDATION-SUMMARY.md": "8514e19a2c522cb3caf1496db31bbabf46e0f8a9c27ae058e33b4a19ed70928e"
+  },
+  "finding_ids": [
+    "G12-CANONICAL-AUDIT-HANDLER-MISSING-DIRECTORY-FLAG"
+  ],
+  "action_class": "A3",
+  "plan_payload": {
+    "finding_ids": [
+      "G12-CANONICAL-AUDIT-HANDLER-MISSING-DIRECTORY-FLAG"
+    ],
+    "action_class": "A3",
+    "targets": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py"
+    ],
+    "pre_hashes": {
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py": "dd5a0b87ecab64da0b6e011f9bfbb9fe175248f8f161ebb6045f699321e8914e",
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py": "4cd4b8b2e711e7af3ac1302c28f04ee824544648e5362d9bf750ed6949c02922"
+    },
+    "changes": [
+      "Insert the literal --directory argument before queue audit_directory in validate-audit-artifacts handler argv.",
+      "Insert the literal --directory argument before queue post_audit_directory in validate-post-audit-artifacts handler argv.",
+      "Add a focused regression asserting both exact handler argv shapes; do not change validator semantics, approval policy, catalog, thresholds, or other handlers."
+    ],
+    "validation": [
+      "python3 -B portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_task_queue.py",
+      "python3 -B scripts/validate_paishu_ceo_agent.py",
+      "direct strict validation of the bound seven-artifact directory",
+      "retry and execute AUDIT-VALIDATE-ARTIFACTS in queue-e2286506a4f6a410f582b50c"
+    ],
+    "compensation_scope": "If focused validation fails, stop before retrying the queue and restore only the two exact Portable target preimages under the parent governor.",
+    "external_side_effect": false,
+    "data_leaves_device": false
+  },
+  "plan_digest": "fc8b1a7e94e16e66b217898361e7bb19cf1b0ad5a12e1d74cc87bd77687c9746",
+  "exact_patch": {
+    "task_queue.py": [
+      "For validate-audit-artifacts, insert --directory immediately before q[audit_directory].",
+      "For validate-post-audit-artifacts, insert --directory immediately before q[post_audit_directory]."
+    ],
+    "test_task_queue.py": [
+      "Assert both handler argv arrays contain the validator path, then --directory, then the exact bound audit path."
+    ]
+  },
+  "post_patch_sequence": [
+    "Verify both pre-hashes still match before applying.",
+    "Apply only the exact two-target Portable patch under a separate parent Rule Governor.",
+    "Run the focused queue test and complete Agent validator.",
+    "Regenerate the same seven artifacts with this Finding marked fixed and recompute all seven hashes.",
+    "Run: python3 portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py retry --queue '/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260719-030907-remediate.json' --task-id AUDIT-VALIDATE-ARTIFACTS --expected-revision 90",
+    "Then execute the same task at the resulting revision 91 through task_queue.py.",
+    "Confirm audit_lineage and finding_snapshot_sha256 are bound before enqueueing findings."
+  ],
+  "risk": "This changes active custom-Agent executable code. A malformed argv change could disable both pre- and post-audit gates; therefore the Agent cannot self-promote this repair or bypass the failed queue task.",
+  "forbidden_without_separate_approval": [
+    "Live mirror sync",
+    "Current rebuild or replacement",
+    "deletion or cleanup",
+    "permission or authorization change",
+    "remote action"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

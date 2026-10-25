@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json,importlib.util;from pathlib import Path;sys.path[:0]=['/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair', '/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts'];import test_native_bridge as helper;spec=importlib.util.spec_from_file_location('child_actual_sdk','/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py');r=importlib.util.module_from_spec(spec);sys.modules[spec.name]=r;spec.loader.exec_module(r);m=json.loads(Path('/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/native-run-v2/test_child_load_and_effective_aggregate/synthetic-transport.json').read_text());helper.install_synthetic_transports(r,m);import postbuild_resume_cli as cli;cli.bootstrap(r);q=r.load_queue(Path(m['context']['queue_path']));result=r.current_profile_exit_gate(Path(m['context']['queue_path']),Path(m['context']['project_root']));print(json.dumps({'revision':q['revision'],'historical_failed':q['tasks']['VERIFY-RUNTIME-PARITY']['status'],'result':result}))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 110, in loader
+    def loader(path):return bridge.load(path)
+                            ~~~~~~~~~~~^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 102, in load
+    self.validate(value)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 76, in validate
+    self.ctl.validate(protected)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 199, in validate
+    self.guard(queue, f['settlement'])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 142, in guard
+    profile.validate_settlement(settlement, 'SUCCEEDED')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/current_profile_v8.py", line 130, in validate_settlement
+    self.recheck()
+    ^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'recheck'

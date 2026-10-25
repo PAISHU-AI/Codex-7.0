@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-02T02:16:00.206297+00:00",
+  "local_source_inspected_first": true,
+  "live_CEO_TOML_sha256": "fbb2c144bcf6dee706cf32429a0c9ec9fceca202c10b31db037aa4bda40fe167",
+  "live_CEO_agent_limits": {
+    "max_threads": 4,
+    "max_depth": 2,
+    "job_max_runtime_seconds": 900,
+    "interrupt_message": true
+  },
+  "current_exposed_collaboration_actions": [
+    "spawn_agent",
+    "followup_task",
+    "send_message",
+    "interrupt_agent",
+    "list_agents",
+    "wait_agent"
+  ],
+  "exposed_close_or_release_agent_action": false,
+  "official_sources": [
+    {
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+      "observed_current_claims": [
+        "Documented config limit counts concurrently open spawned-agent threads, excluding primary.",
+        "max_threads remains a legacy alias.",
+        "Docs describe asking Codex to close completed subagent threads."
+      ]
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "observed_current_claims": [
+        "agents.max_concurrent_threads_per_session limits concurrently open spawned threads.",
+        "agents.max_threads is a legacy alias."
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/responses-multi-agent",
+      "observed_current_claims": [
+        "Hosted Responses multi-agent limits active subagent turns and exposes six collaboration actions."
+      ]
+    }
+  ],
+  "separate_products_not_collapsed": true,
+  "bounded_inference": "A completed/low-active roster does not independently establish that local Codex open-thread admission capacity was released. This is a possible explanation, not proven Host implementation/root cause.",
+  "unsupported_actions_performed": [],
+  "no_API_keys_accounts_hidden_calls_or_config_changes": true,
+  "safe_next_action": "Only approved same-role single admission retry after actual completed-state change; further rejection stops all spawns. No exposed release method is assumed."
+}

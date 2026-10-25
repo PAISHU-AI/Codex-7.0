@@ -1,0 +1,68 @@
+{
+  "revision": 46,
+  "pre_sha256": "c5c3622aff0513cece20fdcd9a92d1bbfb29c3f0bd9d7be56f7243fe5776e7a0",
+  "post_sha256": "f4be3ee87ae3b71fb61be7a7af617bd589c2fcb6da8987fdb8a488cf77a13d25",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "check-skill-source-review",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1365,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7b06da57e4fe185a46eefe1cca2f709c9ed89542b07270e97043e89c63b932b9",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py",
+        "--check"
+      ],
+      "finding_signal": true
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G05",
+        "G10",
+        "G13"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "check-skill-source-review",
+      "id": "AUDIT-SKILL-SOURCE-REVIEW",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Verify source, license, and attribution review freshness"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-SKILL-SOURCE-REVIEW",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

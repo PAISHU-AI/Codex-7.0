@@ -1,0 +1,47 @@
+test_actual_nonzero_preserves_failure (__main__.NativeTests.test_actual_nonzero_preserves_failure) ... ok
+test_child_load_and_effective_aggregate (__main__.NativeTests.test_child_load_and_effective_aggregate) ... ERROR
+test_full_base_and_lease_rejections (__main__.NativeTests.test_full_base_and_lease_rejections) ... ok
+test_no_context_child_rejects (__main__.NativeTests.test_no_context_child_rejects) ... ok
+test_source_upgrade_same_host_pair (__main__.NativeTests.test_source_upgrade_same_host_pair) ... ERROR
+test_timeout_original_stdio_saved (__main__.NativeTests.test_timeout_original_stdio_saved) ... ok
+
+======================================================================
+ERROR: test_child_load_and_effective_aggregate (__main__.NativeTests.test_child_load_and_effective_aggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 71, in test_child_load_and_effective_aggregate
+    q=self.run_task(q,task)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 67, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 204, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 152, in start
+    need(not i or f['attempts'][-1]['status']=='SUCCEEDED','failed_predecessor')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_failed_predecessor
+
+======================================================================
+ERROR: test_source_upgrade_same_host_pair (__main__.NativeTests.test_source_upgrade_same_host_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 91, in test_source_upgrade_same_host_pair
+    q=self.bind();self.assertEqual(q[pb.FIELD]['settlement']['before'],self.old);self.assertEqual(q[pb.FIELD]['old_new_delta']['live_entries'],[])
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/test_native_bridge.py", line 66, in bind
+    def bind(self):return self.bridge.rebind(180,r.sha256_file(self.qpath))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume_bridge.py", line 140, in rebind
+    candidate=self.ctl.rebind(q,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 167, in rebind
+    need(first == second and first != old['after'], 'stable_new_pair')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_stable_new_pair
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.418s
+
+FAILED (errors=2)

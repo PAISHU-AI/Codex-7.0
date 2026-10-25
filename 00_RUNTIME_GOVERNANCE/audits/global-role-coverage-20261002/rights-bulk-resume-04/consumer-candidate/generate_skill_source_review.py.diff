@@ -1,0 +1,113 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/generate_skill_source_review.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/global-role-coverage-20261002/rights-bulk-resume-04/consumer-candidate/generate_skill_source_review.py
+@@ -203,6 +203,10 @@
+         except (json.JSONDecodeError, OSError) as exc:
+             errors.append(f"invalid-manifest:{exc}")
+ 
++    if not isinstance(actual, dict):
++        errors.append("invalid-manifest-shape")
++        actual = {}
++
+     if selection is not None:
+         from rights_source_selection import NAMES
+         records=[r for r in records if r["name"] not in NAMES]
+@@ -211,6 +215,9 @@
+         actual["record_count"]=len(actual["records"])
+     expected_by_name = {record["name"]: record for record in records}
+     actual_records = actual.get("records", []) if isinstance(actual, dict) else []
++    if not isinstance(actual_records, list):
++        errors.append("invalid-manifest-record-shape")
++        actual_records = []
+     actual_by_name = {
+         record.get("name"): record
+         for record in actual_records
+@@ -259,6 +266,55 @@
+     }
+ 
+ 
++
++def check_internal_current(records: list[dict], policy_path: Path, policy_sha256: str) -> dict[str, object]:
++    """Verify local Current source metadata without making a redistribution decision."""
++    import rights_source_selection as source_base
++    from rights_source_selection_v3 import Selection
++
++    raw = check_manifest(records)
++    selection = Selection(PROJECT, policy_path, policy_sha256).recheck()
++    actual = source_base.decode((OUT / "skill-source-review.json").read_bytes())
++    selected_roots = {row["path"].split("/", 1)[0] for row in selection.selected}
++    expected = [row for row in records if Path(row["path"]).name in selected_roots]
++    observed = actual.get("records", [])
++    errors: list[str] = []
++    if actual.get("active_route") != ACTIVE_SOURCE_ROUTE or type(actual.get("record_count")) is not int or actual.get("record_count") != len(records):
++        errors.append("internal-manifest-header-mismatch")
++    if not isinstance(observed, list) or any(not isinstance(row, dict) for row in observed):
++        errors.append("internal-manifest-record-shape")
++        observed = []
++    if any(not isinstance(row.get("name"), str) for row in observed):
++        errors.append("internal-manifest-name-shape")
++        observed = []
++    observed_names = [row.get("name") for row in observed]
++    if len(set(observed_names)) != len(observed_names) or set(observed_names) != {row["name"] for row in records}:
++        errors.append("internal-manifest-name-set-mismatch")
++    actual_by_name = {row.get("name"): row for row in observed}
++    for row in records:
++        if actual_by_name.get(row["name"]) != row:
++            errors.append("internal-manifest-record-mismatch:" + row["name"])
++    if len(expected) != selection.selected_skill_count:
++        errors.append("internal-selected-record-count-mismatch")
++    for row in expected:
++        if row.get("local_use_ok") is not True or actual_by_name.get(row["name"], {}).get("local_use_ok") is not True:
++            errors.append("internal-local-use-unapproved:" + row["name"])
++    selection.recheck()
++    return {
++        "ok": not errors,
++        "scope": "current-internal-only-source-metadata",
++        "source_selection_sha256": selection.digest,
++        "selected_source_inventory_sha256": selection.policy["selected_source_inventory_sha256"],
++        "source_review_manifest_sha256": selection.policy["source_review_manifest_sha256"],
++        "record_count": len(expected),
++        "reviewed_license_attribution_count": raw["reviewed_license_attribution_count"],
++        "attribution_without_license": raw["attribution_without_license"],
++        "raw_source_review": raw,
++        "rights_granted": False,
++        "redistribution_authorized": False,
++        "errors": errors,
++    }
++
+ def md_table(headers: list[str], rows: list[list[str]]) -> str:
+     out = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
+     out.extend("| " + " | ".join(str(cell).replace("\n", " ") for cell in row) + " |" for row in rows)
+@@ -268,13 +324,23 @@
+ def parse_args() -> argparse.Namespace:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--check", action="store_true", help="Validate the generated manifest without writing files.")
+-    return parser.parse_args()
++    parser.add_argument("--internal-current-selection", type=Path)
++    parser.add_argument("--internal-current-selection-sha256")
++    args = parser.parse_args()
++    if bool(args.internal_current_selection) != bool(args.internal_current_selection_sha256):
++        parser.error("internal Current source selection requires paired path and SHA-256")
++    if args.internal_current_selection and not args.check:
++        parser.error("internal Current source selection is read-only --check only")
++    return args
+ 
+ 
+ def main() -> None:
+     args = parse_args()
+-    OUT.mkdir(parents=True, exist_ok=True)
+     records = build_records()
++    if args.check and args.internal_current_selection:
++        result = check_internal_current(records, args.internal_current_selection, args.internal_current_selection_sha256)
++        print(json.dumps(result, ensure_ascii=False, indent=2))
++        raise SystemExit(0 if result["ok"] else 1)
+     if args.check:
+         result = check_manifest(records)
+         from rights_source_selection import from_environment
+@@ -286,6 +352,7 @@
+         print(json.dumps(result, ensure_ascii=False, indent=2))
+         raise SystemExit(0 if result["ok"] else 1)
+ 
++    OUT.mkdir(parents=True, exist_ok=True)
+     data = manifest_payload(records)
+     (OUT / "skill-source-review.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+ 

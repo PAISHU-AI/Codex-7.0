@@ -1,0 +1,29 @@
+--- first-repair/postbuild_resume.py
++++ dual-context/postbuild_resume.py
+@@ -49,8 +49,8 @@
+     context is a frozen Root plan: project/queue path and ID, revision/preSHA,
+     Root profile envelope SHA, exact task definition hashes, Source/Live code
+     pins, six post-build bytes, authorization relative path and SHA, and the
+-    SDK candidate engine SHA. metadata_provider returns hash/name/mode/size
+-    metadata only; it MUST NOT fall back to reading memory bodies or diff -qr.
++    SDK candidate engine SHA. production sampler is the existing SDK current_profile_memory_snapshot.
++    It returns hashes/names/modes/sizes; no bodies are retained or externalized.
+     """
+     def __init__(self, runtime, context):
+         self.r = runtime
+@@ -155,7 +155,14 @@
+         need(queue['tasks'][TASKS[0]]['status'] == 'FAILED'
+              and queue['tasks'][TASKS[0]]['attempts'] == 1, 'original_failure')
+         old = queue['tasks'][SETTLEMENT]['result']['memory_settlement']
+-        profile.validate_settlement(old, 'SUCCEEDED')
++        # Historical settlement is a committed Root-accepted value, never
++        # reinterpreted using the upgraded Source/profile context.
++        need(self.r.sha256_bytes(self.r.canonical_json(old)) == self.c['historical_settlement_sha256'],
++             'historical_settlement_binding')
++        self.r.validate_profile_snapshot(old['before'])
++        self.r.validate_profile_snapshot(old['after'])
++        need(old['before'] == old['after'] and old['actor_attribution'] == 'unknown'
++             and old['durable_memory_union_authorized'] is False, 'historical_settlement_shape')
+         first, second = self.snapshot(queue), self.snapshot(queue)
+         need(first == second and first != old['after'], 'stable_new_pair')
+         new = copy.deepcopy(old)

@@ -1,0 +1,65 @@
+{
+  "schema_version": "paishu-content-os/vertical-engine-integration-v1",
+  "system": "PAISHU Content OS",
+  "active_route": "PAISHU Source Route",
+  "engine_skill": "paishu-content-production-engine",
+  "engine_job_schema": "paishu-content-job/v1",
+  "engine_result_schema": "paishu-content-engine-result/v1",
+  "activation_contract": {
+    "host_selects_primary_vertical_before_engine": true,
+    "allowed_invocation_modes": [
+      "user-explicit-content-os",
+      "host-controlled-support-after-primary-owner-selection"
+    ],
+    "implicit_global_router": false,
+    "runtime_skill_dispatch": false,
+    "engine_is_support_only": true,
+    "vertical_remains_single_final_owner": true
+  },
+  "closed_loop": [
+    "host-selects-one-registered-vertical-owner",
+    "host-evaluates-the-content-os-support-gate",
+    "selected-vertical-compiles-paishu-content-job-v1",
+    "host-invokes-the-explicit-support-engine",
+    "engine-validates-and-returns-paishu-content-engine-result-v1",
+    "selected-vertical-validates-return-owner-and-invariants",
+    "selected-vertical-emits-the-only-user-visible-final"
+  ],
+  "router_hook": {
+    "required": true,
+    "target_relative_path": "yonghu-preferences/user-skills/skill-router-style.md",
+    "marker": "PAISHU-CONTENT-OS-INTEGRATION:router:v1",
+    "must_enumerate_all_verticals": true
+  },
+  "vertical_hook": {
+    "required": true,
+    "marker_prefix": "PAISHU-CONTENT-OS-INTEGRATION:vertical:v1:",
+    "must_bind_vertical_id": true,
+    "must_bind_primary_owner": true,
+    "must_compile_job_schema": true,
+    "must_accept_only_result_schema": true,
+    "must_retain_single_final_owner": true
+  },
+  "verticals": [
+    {"vertical_id": "article.compact", "owner_skill": "compact-article-writer"},
+    {"vertical_id": "article.longform", "owner_skill": "master-voice-writer"},
+    {"vertical_id": "ip.persona-short-video", "owner_skill": "shu-teacher-os"},
+    {"vertical_id": "marketing.conversion-copy", "owner_skill": "ad-copywriter"},
+    {"vertical_id": "business.narrative", "owner_skill": "business-narrative-master"},
+    {"vertical_id": "speech.live-delivery", "owner_skill": "speech-writing-master"},
+    {"vertical_id": "research.whitepaper", "owner_skill": "research-whitepaper-writer"},
+    {"vertical_id": "proof.case-study", "owner_skill": "case-study-proof-builder"},
+    {"vertical_id": "commerce.ecommerce-content", "owner_skill": "ecommerce-content-factory"},
+    {"vertical_id": "governed.policy", "owner_skill": "policy-drafting-expert"},
+    {"vertical_id": "governed.tender", "owner_skill": "tender-writing-expert"},
+    {"vertical_id": "manuscript.book", "owner_skill": "book-manuscript-editor"}
+  ],
+  "negative_controls": [
+    "registry-owner-declaration-alone-is-not-an-invocation-path",
+    "engine-folder-presence-alone-is-not-an-invocation-path",
+    "router-hook-without-all-twelve-owner-hooks-is-not-ready",
+    "owner-hook-without-router-hook-is-not-ready",
+    "engine-may-not-select-or-dispatch-a-vertical",
+    "engine-may-not-emit-the-user-visible-final"
+  ]
+}

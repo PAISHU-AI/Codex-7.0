@@ -1,0 +1,351 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+
+MODE="dry-run"
+
+usage() {
+  cat <<'USAGE'
+Usage:
+  scripts/restore_on_new_mac.sh --dry-run
+  scripts/restore_on_new_mac.sh --apply
+
+Default:
+  --dry-run prints the exact restore actions without changing $HOME.
+
+Apply mode:
+  Restores portable-runtime/ only after a union-first preflight proves that
+  no target-only or same-path conflicting asset would be overwritten.
+  Codex-managed .system skills, repository-local memory .git metadata, and
+  transient Python __pycache__ directories are excluded from the comparison and
+  copy.
+USAGE
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run)
+      MODE="dry-run"
+      shift
+      ;;
+    --apply)
+      MODE="apply"
+      shift
+      ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "unknown_arg=$1" >&2
+      usage >&2
+      exit 1
+      ;;
+  esac
+done
+
+if ! command -v rsync >/dev/null 2>&1; then
+  echo "missing_required_command=rsync" >&2
+  exit 1
+fi
+
+for required in \
+  "portable-runtime/.codex/skills" \
+  "portable-runtime/.codex/memories" \
+  "portable-runtime/.codex/agents" \
+  "portable-runtime/.agents/skills"
+do
+  if [[ ! -d "$required" ]]; then
+    echo "missing_required_runtime_dir=$required" >&2
+    exit 1
+  fi
+done
+
+ACTIVE_RUNTIME_PROMPT="$(python3 -c 'import json; print(json.load(open("00_RUNTIME_GOVERNANCE/state/runtime-version.json", encoding="utf-8"))["active_prompt_files"]["runtime"])')"
+ACTIVE_RUNTIME_PROMPT_PATH="skill_system/codex-v5/$ACTIVE_RUNTIME_PROMPT"
+if [[ ! -f "$ACTIVE_RUNTIME_PROMPT_PATH" ]]; then
+  echo "missing_active_runtime_prompt=$ACTIVE_RUNTIME_PROMPT_PATH" >&2
+  exit 1
+fi
+
+run_cmd() {
+  if [[ "$MODE" == "dry-run" ]]; then
+    printf 'DRY-RUN:'
+    printf ' %q' "$@"
+    printf '\n'
+  else
+    "$@"
+  fi
+}
+
+union_preflight_dir() {
+  local source="$1"
+  local target="$2"
+  local excluded_root_names="$3"
+  local preservation_contract="${4:-}"
+
+  python3 -B - "$source" "$target" "$excluded_root_names" "$preservation_contract" <<'PY'
+from __future__ import annotations
+
+import filecmp
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path, PurePosixPath
+
+
+source = Path(sys.argv[1])
+target = Path(sys.argv[2])
+excluded = {name for name in sys.argv[3].split(",") if name}
+contract_arg = sys.argv[4]
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def is_safe_relative(raw: str, *, min_parts: int = 1) -> bool:
+    posix = PurePosixPath(raw)
+    return (
+        not posix.is_absolute()
+        and ".." not in posix.parts
+        and "." not in posix.parts
+        and len(posix.parts) >= min_parts
+    )
+
+
+def load_preserved_live_only_files() -> dict[str, dict[str, int | str]]:
+    if not contract_arg:
+        return {}
+    contract_path = Path(contract_arg)
+    try:
+        payload = json.loads(contract_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    expected = {
+        "authority": "portable-runtime",
+        "surface": "custom_agents",
+        "source_root": "portable-runtime/.codex/agents",
+        "target_root": "$HOME/.codex/agents",
+        "delete_authority": False,
+        "conflicts_allowed": False,
+        "symlink_allowed": False,
+    }
+    if any(payload.get(key) != value for key, value in expected.items()):
+        return {}
+    if payload.get("schema_version") != "paishu-runtime-preservation-contract-v2":
+        return {}
+    rows = payload.get("preserved_live_only_files")
+    if not isinstance(rows, list):
+        return {}
+    allowed: dict[str, dict[str, int | str]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            return {}
+        relative = row.get("relative_path")
+        source_path = row.get("source_path")
+        expected_sha256 = row.get("expected_sha256")
+        max_bytes = row.get("max_bytes")
+        target_canonical_path = row.get("target_canonical_path")
+        if not (
+            isinstance(relative, str)
+            and isinstance(source_path, str)
+            and isinstance(expected_sha256, str)
+            and isinstance(max_bytes, int)
+            and isinstance(target_canonical_path, str)
+        ):
+            return {}
+        if not (
+            is_safe_relative(relative, min_parts=2)
+            and is_safe_relative(source_path)
+            and is_safe_relative(target_canonical_path, min_parts=2)
+            and len(expected_sha256) == 64
+            and all(ch in "0123456789abcdef" for ch in expected_sha256)
+            and 0 < max_bytes <= 2048
+        ):
+            return {}
+        source_file = Path(source_path)
+        if (
+            not source_file.is_file()
+            or source_file.is_symlink()
+            or source_file.stat().st_size > max_bytes
+            or sha256_file(source_file) != expected_sha256
+        ):
+            return {}
+        allowed[PurePosixPath(relative).as_posix()] = {
+            "expected_sha256": expected_sha256,
+            "max_bytes": max_bytes,
+            "source_path": source_path,
+            "target_canonical_path": target_canonical_path,
+        }
+    return allowed
+
+
+def inventory(root: Path) -> dict[str, tuple[str, Path]]:
+    items: dict[str, tuple[str, Path]] = {}
+    if not root.exists():
+        return items
+    if not root.is_dir() or root.is_symlink():
+        items["."] = ("invalid-root", root)
+        return items
+
+    def walk(directory: Path, prefix: PurePosixPath) -> None:
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                relative = prefix / entry.name
+                if relative.parts and any(part in excluded for part in relative.parts):
+                    continue
+                path = Path(entry.path)
+                key = relative.as_posix()
+                if entry.is_symlink():
+                    items[key] = ("symlink", path)
+                elif entry.is_dir(follow_symlinks=False):
+                    items[key] = ("directory", path)
+                    walk(path, relative)
+                elif entry.is_file(follow_symlinks=False):
+                    items[key] = ("file", path)
+                else:
+                    items[key] = ("other", path)
+
+    walk(root, PurePosixPath())
+    return items
+
+
+source_items = inventory(source)
+target_items = inventory(target)
+allowed_live_only = load_preserved_live_only_files()
+raw_target_only = sorted(set(target_items) - set(source_items))
+accepted_target_only = []
+target_only = []
+for key in raw_target_only:
+    target_kind, target_path = target_items[key]
+    allowed = allowed_live_only.get(key)
+    if (
+        allowed
+        and target_kind == "file"
+        and not target_path.is_symlink()
+        and target_path.stat().st_size <= allowed["max_bytes"]
+        and sha256_file(target_path) == allowed["expected_sha256"]
+    ):
+        accepted_target_only.append(key)
+    else:
+        target_only.append(key)
+conflicts: list[str] = []
+
+for key in sorted(set(source_items) & set(target_items)):
+    source_kind, source_path = source_items[key]
+    target_kind, target_path = target_items[key]
+    if source_kind != target_kind:
+        conflicts.append(key)
+    elif source_kind == "file" and not filecmp.cmp(source_path, target_path, shallow=False):
+        conflicts.append(key)
+    elif source_kind == "symlink" and os.readlink(source_path) != os.readlink(target_path):
+        conflicts.append(key)
+    elif source_kind in {"invalid-root", "other"}:
+        conflicts.append(key)
+
+label = source.as_posix()
+if accepted_target_only:
+    print(
+        f"union_preflight_accepted_target_only={label} "
+        f"count={len(accepted_target_only)}"
+    )
+if target_only or conflicts:
+    print(
+        f"union_preflight_failed={label} "
+        f"target_only={len(target_only)} conflicting={len(conflicts)}"
+    )
+    raise SystemExit(1)
+
+print(f"union_preflight_ok={label}")
+PY
+}
+
+union_conflicts=0
+if ! union_preflight_dir "portable-runtime/.codex/skills" "$HOME/.codex/skills" ".system,__pycache__"; then
+  union_conflicts=$((union_conflicts + 1))
+fi
+if ! union_preflight_dir "portable-runtime/.codex/memories" "$HOME/.codex/memories" ".git,__pycache__"; then
+  union_conflicts=$((union_conflicts + 1))
+fi
+if ! union_preflight_dir "portable-runtime/.codex/agents" "$HOME/.codex/agents" "__pycache__" "00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json"; then
+  union_conflicts=$((union_conflicts + 1))
+fi
+if ! union_preflight_dir "portable-runtime/.agents/skills" "$HOME/.agents/skills" "__pycache__"; then
+  union_conflicts=$((union_conflicts + 1))
+fi
+
+if [[ -e "$HOME/.codex/AGENTS.md" ]]; then
+  if [[ ! -f "$HOME/.codex/AGENTS.md" ]] || ! cmp -s "$ACTIVE_RUNTIME_PROMPT_PATH" "$HOME/.codex/AGENTS.md"; then
+    echo "union_preflight_failed=active-runtime-prompt target_only=0 conflicting=1"
+    union_conflicts=$((union_conflicts + 1))
+  else
+    echo "union_preflight_ok=active-runtime-prompt"
+  fi
+else
+  echo "union_preflight_ok=active-runtime-prompt"
+fi
+
+if [[ "$union_conflicts" -ne 0 ]]; then
+  echo "restore_union_review_required=1 conflict_groups=$union_conflicts"
+  echo "restore_dry_run_ready=0"
+  if [[ "$MODE" == "apply" ]]; then
+    echo "restore_aborted_before_mutation=1" >&2
+    exit 1
+  fi
+  echo "Apply is blocked until target-only and conflicting assets are reviewed and reconciled."
+  exit 1
+fi
+
+restore_dir() {
+  local source="$1"
+  local target="$2"
+  local excluded_root_names="$3"
+
+  run_cmd mkdir -p "$(dirname "$target")"
+  run_cmd mkdir -p "$target"
+
+  # Codex provisions `.system` itself, and Python cache directories are
+  # execution residue. Preserve/ignore excluded roots instead of restoring them.
+  if [[ -n "$excluded_root_names" ]]; then
+    local rsync_args=(-a)
+    local excluded_root_name
+    IFS=',' read -ra excluded_root_name_list <<< "$excluded_root_names"
+    for excluded_root_name in "${excluded_root_name_list[@]}"; do
+      if [[ -n "$excluded_root_name" ]]; then
+        rsync_args+=(--exclude "$excluded_root_name")
+      fi
+    done
+    run_cmd rsync "${rsync_args[@]}" "$source/" "$target/"
+    return
+  fi
+
+  run_cmd rsync -a "$source/" "$target/"
+}
+
+echo "== PAISHU Codex new Mac restore =="
+echo "mode=$MODE"
+echo "project_root=$PROJECT_ROOT"
+
+restore_dir "portable-runtime/.codex/skills" "$HOME/.codex/skills" ".system,__pycache__"
+restore_dir "portable-runtime/.codex/memories" "$HOME/.codex/memories" ".git,__pycache__"
+restore_dir "portable-runtime/.codex/agents" "$HOME/.codex/agents" "__pycache__"
+restore_dir "portable-runtime/.agents/skills" "$HOME/.agents/skills" "__pycache__"
+run_cmd mkdir -p "$HOME/.codex"
+run_cmd cp "$ACTIVE_RUNTIME_PROMPT_PATH" "$HOME/.codex/AGENTS.md"
+
+if [[ "$MODE" == "apply" ]]; then
+  bash scripts/verify_restored_runtime.sh
+  echo "restore_complete=1"
+else
+  echo "restore_dry_run_ready=1"
+  echo "restore_dry_run_complete=1"
+  echo "To apply on the target Mac, run: scripts/restore_on_new_mac.sh --apply"
+fi

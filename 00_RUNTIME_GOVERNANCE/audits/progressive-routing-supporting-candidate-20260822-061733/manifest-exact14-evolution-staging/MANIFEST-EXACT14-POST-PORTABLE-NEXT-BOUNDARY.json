@@ -1,0 +1,50 @@
+{
+  "schema_version": "paishu-ceo-agent/post-portable-next-boundary-v1",
+  "status": "waiting_separate_authorizations",
+  "mutation_authority": false,
+  "direct_dispatch": false,
+  "portable_receipt": "MANIFEST-EXACT14-PORTABLE-PROMOTION-RECEIPT.json",
+  "ordered_boundaries": [
+    {
+      "id": "LIVE-AGENT-SYNC-A2",
+      "action_class": "A2",
+      "platform_permission_required": "HOME write",
+      "target_count": 9,
+      "live_preflight_digest": "9d5a9b48894863c46ff90f74eef7e8d059244780bb31d495804a5a2bc0f37737",
+      "semantics": "four no-overwrite creates and five preimage-bound replacements from verified Portable",
+      "authorized": false
+    },
+    {
+      "id": "FRESH-LIVE-DISCOVERY-AND-PARITY",
+      "action_class": "A1",
+      "depends_on": ["LIVE-AGENT-SYNC-A2"],
+      "required": true,
+      "authorized": false
+    },
+    {
+      "id": "GLOBAL-QUEUE-FRESH-REBIND",
+      "action_class": "A2",
+      "queue_id": "queue-6b1f72a1c5752c433a764046",
+      "queue_revision": 111,
+      "queue_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+      "reason": "The preserved Queue is bound to an older catalog lineage and cannot inherit the new engine/catalog authority retroactively.",
+      "required_semantics": "fresh audit or contract-supported hash-bound successor/rebind; old Queue remains read-only until then",
+      "authorized": false
+    },
+    {
+      "id": "EXACT14-MANIFEST-PLAN-A2",
+      "action_class": "A2",
+      "depends_on": ["FRESH-LIVE-DISCOVERY-AND-PARITY", "GLOBAL-QUEUE-FRESH-REBIND"],
+      "real14_current_digest": "850859315e46e14fc5dd6968c83a4fa28a23e4f7aef9530e9753307aa1885908",
+      "required_semantics": "fresh mode-0600 plan and authorization bound to the current Queue revision/SHA, catalog, engine, Audit lineage, exact fourteen prehashes, and installed-by-route absence",
+      "authorized": false
+    }
+  ],
+  "forbidden": [
+    "reuse of the Portable promotion authorization",
+    "Live write without exact A2 and HOME platform permission",
+    "retroactive mutation of Queue rev111",
+    "Manifest refresh before fresh Queue binding",
+    "Current rebuild, deletion, installation, provider action, publication, permission change, or restore apply"
+  ]
+}

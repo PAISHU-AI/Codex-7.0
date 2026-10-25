@@ -1,0 +1,14 @@
+# Bounded historical-engine contract draft (not implemented)
+
+The true Stage A executing engine has its own digest. Historical packet origin_engine is a separate immutable evidence identity. Do not replace engine_sha256(), use a runtime proxy, rewrite Source inventory, modify approvals, inherit approval, import retired engines, or broaden compatibility.
+
+Read/patch targets for a later separately approved candidate:
+- part_05.py terminal-source context: bind origin engine to independent ROOT-PRETERMINAL-HISTORY-FREEZE + complete Queue prehash/revision/path/task/result/event prefixes and original transition receipt hashes.
+- part_08.py stored approval loop: the generic override, two-transition late_historic callback, and termination-marker repeated stored_remediation callback must all use one narrowly scoped historical context. Origin BUILD approval is from verified origin engine and not the old receipt approval map; validate it against independent preterminal approval/result hashes, exact-six and complete native receipt. Other historical approval records remain bound to full old receipt hashes.
+- part_17.py terminal-only stored_engine/late_historic/successor link/continuation adapters: pass historical_origin_engine explicitly, independently of executing_stage_engine; normal dispatch unchanged.
+- late_claim_correction.py packet/proof/historic_engine/first_marker_view: pure historical proof path checks packet new_engine against independently frozen origin identity and its original source_file_bindings; active packet path continues comparing to actual executing engine. Do not use a runtime.engine_sha256 replacement. Exact original authorization bytes, accepted receipt, old proof, event/task/approval hashes and Root preterminal freeze all remain required.
+- scope_engine_handover.py marker_old_engine uses an explicit historical origin parameter if the existing first-marker view requires it; no import of old executable engine. Any required new source target requires separate approval.
+
+Acceptance: origin and executing identities differ and are accurately reported; native terminal source validates only exact source hash/revision/path and full history. Terminal rev+1 compares approved preserved successful-result hashes and original task/event prefix. Fresh same-ID successor retains marker only, no execution/approval inheritance. Reject changed origin identity, absent/changed independent Root freeze, source row substitution, any approval/result/event drift, missing BUILD origin approval, exact-six/posthash drift, leased/nonCLOSEOUT/nonterminal source, use on active load/claim/apply/build or global/env injection. Active V8 Root/profile/epoch strict checks remain.
+
+This is PLAN only. Current four-part candidate will fail authentic historical engine verification before epoch repair; do not silently implement this draft to force the probe green.

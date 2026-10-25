@@ -1,0 +1,36 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-plan-v1",
+  "transaction_id": "fresh-session-host-handoff-schema-v1-20260720",
+  "mode": "EVOLVE_AGENT",
+  "action_class": "A3",
+  "queue_context": "queue-d987e28837ec529a4ffd2540",
+  "problem": "The CEO routing policy exposes top-level scope, mode, delegate, and reason, while the host-facing contract describes a handoff using partially informal names. A fresh task can therefore omit route_contract or rename reason instead of transmitting match_reason, preventing deterministic CEO discovery and invocation.",
+  "bounded_fix": "Add a machine-readable handoff object for delegated decisions with exactly route_contract, mode, match_reason, and scope; copy the top-level decision reason byte-for-byte into match_reason; retain the top-level reason for compatibility; freeze non-delegating handoff=null behavior; and make Portable routing, runtime/full prompts, project rules, and the Portable audit require the exact schema.",
+  "target_pre_hashes": {
+    "AGENTS.md": "a7772f49523f4ab65132be57c0d79b6605f5c5975bf63532280bb10aa57790ee",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/AGENT_RUNTIME.md": "b86fefcabaf03adbcf9ad19a8fd387b030872d5cd630bb1a046f9c5cc9340648",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/control-plane-contract.md": "4bb35e41bb1c72fe47c83a770ebfb4e5d84b63c224f89dbeccb5949e1f4f821a",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/routing_policy.py": "ecaa00288dc493b18c8b25e1374363d494804602ee7801f7927f6708e6f78739",
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_routing_policy.py": "c9e75980df3c92594d1683bb7919cdb475d96e8ddede4fa335cf6c15fdb938e5",
+    "portable-runtime/.codex/skills/yonghu-preferences/user-skills/routing-core.md": "ce8ef4e4603e10b8864aca652fef72ea05faa5f61e050f1853e45126bce1d1cb",
+    "scripts/audit_portable_runtime.py": "62b757b3b01afbc3077d3573f6168a46dd01d3011751ef094db6f52bb87a767e",
+    "skill_system/codex-v5/codex-prompt-v5.5-full.md": "9a0b913d23de7669f5467e66186d1a056137811dbdd4245d7459e6fab68c5b70",
+    "skill_system/codex-v5/codex-prompt-v5.5-runtime.md": "3ba0ceecc98e0f96672a7041f5fc3e6cdb4038cc0a38021d1a070369945dd28b",
+    "tests/test_current_only_asset_policy.py": "d963fffcef7ec49ebfcf7a8fe498b70b0d4630df4faed5fc4781858940a1fbde"
+  },
+  "forbidden_expansion": [
+    "Do not modify Live runtime, Live custom-Agent assets, Home global AGENTS.md, or Current artifacts.",
+    "Do not advance or rewrite the durable foreground queue and do not create or modify post-audit artifacts.",
+    "Do not update project evidence ledgers; report any stale evidence read-only to the parent owner.",
+    "Do not remove or rename the compatible top-level reason field and do not manufacture a handoff for a non-delegating decision."
+  ],
+  "required_verification": [
+    "Delegating RouteDecision.to_dict emits a handoff object with exactly route_contract, mode, match_reason, and scope.",
+    "Delegating handoff.match_reason equals the compatible top-level reason and the other fields equal the selected routing decision.",
+    "Non-delegating decisions retain delegate=false and emit handoff=null.",
+    "Portable routing-core, runtime prompt, full prompt, project AGENTS, Agent runtime, and control-plane contract require direct copying of the four-field handoff.",
+    "The Portable audit freezes the exact handoff schema across Portable routing-core, runtime prompt, full prompt, and routing_policy.py.",
+    "Focused tests, Portable audit, runtime version contract, role activation contract, CEO validator, and Cleaner validator pass without bytecode output.",
+    "Project evidence freshness is checked read-only and any stale rows are reported without ledger mutation."
+  ]
+}

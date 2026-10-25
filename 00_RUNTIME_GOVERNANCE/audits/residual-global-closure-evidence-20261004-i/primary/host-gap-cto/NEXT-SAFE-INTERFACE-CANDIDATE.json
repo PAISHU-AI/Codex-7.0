@@ -1,0 +1,49 @@
+{
+  "schema_version": "paishu/next-safe-host-interface-candidate-v1",
+  "executed": false,
+  "scope": "offline-public-schema-only",
+  "rpc_payloads": [],
+  "checks": [
+    {
+      "method": "memory/status",
+      "direction": "ClientRequest",
+      "expectation": "readiness/counts only; reject as exact byte reconciliation evidence"
+    },
+    {
+      "method": "attestation/generate",
+      "direction": "ServerRequest",
+      "expectation": "opaque client attestation token; reject as server executed-backend certificate"
+    },
+    {
+      "method": "modelProvider/capabilities/read",
+      "direction": "ClientRequest",
+      "expectation": "capability bounds only; do not infer actual execution"
+    },
+    {
+      "method": "model/rerouted",
+      "direction": "ServerNotification",
+      "expectation": "one reroute declaration, not full inference chain"
+    }
+  ],
+  "execution_authority": "no RPC permitted in this batch",
+  "missing_interface_requirement": {
+    "memory": [
+      "authority_scope",
+      "snapshot_generation",
+      "complete_inventory",
+      "hash_algorithm",
+      "expected_and_observed_digest",
+      "coverage_receipt"
+    ],
+    "backend": [
+      "trusted_issuer",
+      "thread_id",
+      "turn_id",
+      "request_id",
+      "executed_model_version_provider_backend",
+      "routing_chain",
+      "verification_method"
+    ]
+  },
+  "requirements_are_proposals_not_existing_schema": true
+}

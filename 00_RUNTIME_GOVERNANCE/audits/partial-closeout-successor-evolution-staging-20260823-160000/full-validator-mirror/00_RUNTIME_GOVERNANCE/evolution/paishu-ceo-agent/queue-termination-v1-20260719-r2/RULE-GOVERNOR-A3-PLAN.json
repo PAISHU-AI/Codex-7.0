@@ -1,0 +1,71 @@
+{
+  "schema_version": "paishu-ceo-agent/rule-governor-plan-v1",
+  "candidate_id": "queue-termination-v1-20260719-r2",
+  "parent_candidate_id": "queue-termination-v1-20260719",
+  "candidate_hash": "sha256:e6f231ecc078bc381760f306bf093862b2dc4c600b5aa22a9869ad75e37ef571",
+  "candidate_manifest_sha256": "sha256:c05895ff416d8e7bf15f70dd3135b5f3de5c45aedef0546addeb00faf4a97bc1",
+  "manifest_hash": "sha256:e3b53fd1aae2bba3ff7acf4bf3624d938f34d84112ba88edbf15c7a00271284b",
+  "action_class": "A3",
+  "status": "waiting_approval",
+  "actor": "rule-governor",
+  "portable_first": true,
+  "exact_targets": [
+    {
+      "target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "source_relative_path": "staging/paishu-ceo-agent/scripts/task_queue.py",
+      "pre_sha256": "sha256:db93e931afcac2f91914f7e429d2c261a55ba38de6ca635eeb5df69820b36b63",
+      "candidate_sha256": "sha256:0733a4f10914478544c6872e121dee73387961f5dffe14adc306f132de535bf2"
+    },
+    {
+      "target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/status-audit-remediate-queue.md",
+      "source_relative_path": "staging/paishu-ceo-agent/contracts/status-audit-remediate-queue.md",
+      "pre_sha256": "sha256:2a7feadc33a085605319c9504b4fc300c50adfd43abea5c501a8e0599d95755d",
+      "candidate_sha256": "sha256:3987bece5ca071b9c04fd850fe9ae55070167f6adaa74c8d82f7491371cbb3d0"
+    }
+  ],
+  "unchanged_release_binding": {
+    "target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/internal-capability-registry.json",
+    "required_sha256": "sha256:c9c0a57757d731d4399cbad34e233a4d7bfe7843061cb123391d102921376d7c"
+  },
+  "required_post_apply_gates": [
+    "candidate source hashes match",
+    "canonical target pre-hashes match",
+    "frozen evaluator 22/22",
+    "full Agent tests at least 279/279",
+    "catalog 103 and 15 domain owners",
+    "internal capability registry validator",
+    "portable-only Agent validator",
+    "runtime V5.5 contract validator",
+    "read-only exact rev113 source reconstruction",
+    "legacy successful-result hashes recomputed from stored results",
+    "durable termination reload validation"
+  ],
+  "legacy_recovery_boundary": {
+    "queue_id": "queue-a78963fd9e06194f740be9e2",
+    "queue_revision": 113,
+    "queue_sha256": "sha256:4c3d3baf8f8c43f23eb73eb691e3879d735f2ac1b002dc904aebbfd6ce40bb10",
+    "existing_authorization_sha256": "sha256:1f826846a69ec91ec574d392c75617557ba7e685bab837a7f644d52238351cdf",
+    "existing_authorization_status": "rejected_under_r2_result_hash_truth_gate",
+    "required_result_hashes": {
+      "REMEDIATE-SLICE-904171b592ee3e859e59165843b50303": "sha256:3a9ad021a86dfe2440e4e8d9a7a5d0d6b84781eb1c38b75d1d468c4732546e5e",
+      "REMEDIATE-SLICE-426ee434676c257a83de7280f8a97161": "sha256:7c4ec7ef9bc149e969157e5b8f34c492861ec2fc73f57704cb57c4abef2b2389"
+    },
+    "corrected_authorization_issued": false,
+    "recovery_execution_authorized": false,
+    "execute_in_this_transaction": false
+  },
+  "subsequent_separate_actions": [
+    "A separate Rule Governor independently reviews this R2 hash-bound candidate and obtains current plan-bound A3 approval before Portable apply.",
+    "After Portable promotion and verification, independently issue a new exact mode-0600 legacy authorization whose two result hashes equal the stored-result canonical hashes; the rejected authorization cannot be reused.",
+    "Only with that new exact authorization and current Queue pre-hash may a later transaction recover rev113 to a durable rev114 termination marker.",
+    "A4 Live byte-identical synchronization remains separately approval-bound.",
+    "Fresh-session discovery, A4 Current rebuild, final release gates, and a fresh GLOBAL_CONTROL_PLANE queue remain later steps."
+  ],
+  "approval_granted": false,
+  "portable_apply_authority": false,
+  "live_authority": false,
+  "current_authority": false,
+  "historical_queue_mutation_authority": false,
+  "authorization_manufacture_authority": false,
+  "sensitive_data_included": false
+}

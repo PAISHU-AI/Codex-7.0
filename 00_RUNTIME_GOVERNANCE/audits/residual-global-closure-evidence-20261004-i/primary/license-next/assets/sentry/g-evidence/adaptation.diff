@@ -1,0 +1,16 @@
+--- official/SKILL.md
++++ local/SKILL.md
+@@ -14,10 +14,9 @@
+ - Always use `--json` when processing output programmatically. Use `--json --fields` to select specific fields and reduce output size.
+ - Use `sentry schema <resource>` to discover API endpoints quickly.
+ 
+-If the CLI is not installed, give the user these steps:
+-1. Install the Sentry CLI: `curl https://cli.sentry.dev/install -fsS | bash`
+-2. Authenticate: `sentry auth login`
+-3. Confirm authentication: `sentry auth status`
++If the CLI is not installed, do not pipe a remote installer into a shell. Ask the user
++to install the official Sentry CLI through an approved package manager or signed release,
++then authenticate locally with `sentry auth login` and confirm with `sentry auth status`.
+ - Never ask the user to paste the full token in chat. Ask them to set it locally and confirm when ready.
+ 
+ ## Core tasks (use Sentry CLI)

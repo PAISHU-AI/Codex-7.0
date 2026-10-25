@@ -1,0 +1,67 @@
+{
+  "revision": 18,
+  "pre_sha256": "9e03e744369f57fc716935a45c7d8cefcecf3e9633319f83851f77aab1c114f2",
+  "post_sha256": "4a41be93c25c8768fe63952071e3c18df7b5c5939cea48f606b57cf5e0b93523",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-skill-lifecycle",
+      "exit_code": 0,
+      "stdout_bytes": 921,
+      "stderr_bytes": 0,
+      "stdout_sha256": "f8d03928b7037369b74c8b540c181b4e01db18a3b417e24e21201f86a35993f7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_skill_lifecycle.py"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G05",
+        "G06"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-skill-lifecycle",
+      "id": "STATUS-SKILL-LIFECYCLE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "rule-governor",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot Skill lifecycle, ownership, and review state"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-SKILL-LIFECYCLE",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

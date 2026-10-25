@@ -1,0 +1,45 @@
+{
+  "schema_version": "paishu-rule-governor/post-audit-generator-sequencing-blocker-v1",
+  "status": "BLOCKED_AT_FIRST_ZERO_WRITE_PREFLIGHT_FAILURE",
+  "stage_weighted_completion_percent": 80,
+  "completed": {
+    "mode_correction_portable2": true,
+    "mode_correction_live2": true,
+    "fresh_raw_and_packet_validation": true,
+    "verify_findings": "SUCCEEDED",
+    "post_audit_preflight": "SUCCEEDED",
+    "post_audit_domain_succeeded_count": 14,
+    "post_audit_domain_manual_check_count": 1,
+    "post_audit_synthesize": "SUCCEEDED"
+  },
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json",
+    "revision": 57,
+    "sha256": "923caf6e49e20f8e8dc7c46132467c3ee4e191675f490928dcd03aa0bd00eb8f",
+    "current_stage": "VERIFY",
+    "next_task": "VERIFY-POST-AUDIT-GENERATE-ARTIFACTS",
+    "next_task_status": "READY",
+    "next_task_lease": null
+  },
+  "first_forced_stop": {
+    "operation": "generate_audit_artifacts.py --preflight before generator claim",
+    "result": "GenerationError",
+    "root_cause": "For a REMEDIATE post-audit, the generator preflight contract requires VERIFY-POST-AUDIT-GENERATE-ARTIFACTS to be RUNNING with a current active lease; the task was correctly still READY and lease-free.",
+    "queue_write": false,
+    "audit_artifact_write": false,
+    "runtime_target_write": false,
+    "rollback_required": false,
+    "rollback_used": false
+  },
+  "protected_state": {
+    "post_audit_directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260823-230000",
+    "post_audit_directory_absent": true,
+    "generator_sha256": "c470051629d74a8f50fa0a4ae5bd2c9a730c581854b3216e81a02fdeb531a9a0",
+    "validator_sha256": "d75e443ce026a89218aa63095c55a121d93cc34269559b586a384f7989d5a765",
+    "exact14_target_write": false,
+    "cleanup_write": false,
+    "durable_memory_write": false,
+    "current_write": false
+  },
+  "required_resume": "Freeze a new exact child proposal that first claims VERIFY-POST-AUDIT-GENERATE-ARTIFACTS at rev57, then run the generator preflight under that active lease, generate the seven artifacts once, validate them, and complete the same lease."
+}

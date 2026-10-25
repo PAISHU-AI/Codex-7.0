@@ -1,0 +1,22 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/live15/apply_live15_exact.py
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/live15-primary-repair/apply_live15_exact.py
+@@ -17,8 +17,8 @@
+ SOURCE = PROJECT / 'portable-runtime/.codex'
+ LIVE = Path('/Users/hinchamtsang/.codex')
+ EVIDENCE = PROJECT / '00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003'
+-PLAN = EVIDENCE / 'primary-v3/live15/LIVE15-EXACT-MIRROR-PLAN.json'
+-PLAN_SHA256 = '1de0adc03189c92de8cacdf30ddacbaa3fe8d71f63df73747fba874cfbf143b3'
++PLAN = EVIDENCE / 'primary-v3/live15-primary-repair/LIVE15-EXACT-MIRROR-PLAN.json'
++PLAN_SHA256 = 'f68daba0e9733e46a4b5f3d2aba3844e5d91dcdb3df813daff7889038713b0c4'
+ O_DIRECTORY = os.O_DIRECTORY
+ AUTH_FIELDS = {
+     'schema', 'operation', 'approved', 'action_class', 'plan_sha256',
+@@ -141,7 +141,7 @@
+         'finding_snapshot_sha256': queue.get('finding_snapshot_sha256'),
+         'plan_digest': queue.get('plan_digest'),
+         'target_bindings_digest': queue.get('target_bindings_digest'),
+-        'phase_slice_bindings_digest': queue.get('phase_slice_bindings_digest'),
++        'phase_slice_bindings_digest': queue['phase_slices_digest'],
+     }
+ 
+ 

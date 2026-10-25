@@ -1,0 +1,58 @@
+{
+  "status": "partial",
+  "disposition": "blocked_on_license_discovery_precedence",
+  "blocking": [
+    {
+      "id": "ORIGINAL2-1",
+      "severity": "high",
+      "finding": "Both new root LICENSE-PAISHU-CONTRIBUTIONS.txt sort before LICENSE.txt. Neither Skill frontmatter supplies license. Existing license_evidence() picks first root license file and identify_license returns MIT for sidecar. Narrow new-contribution license would therefore become whole-row license evidence during normal regeneration.",
+      "owner": "Primary",
+      "minimal_repair": "Move/rename scoped contribution notice to avoid overriding upstream root LICENSE discovery, update links and exact notice/sidecar hashes, and re-freeze plan. Alternatively separately authorize a generator scope fix."
+    }
+  ],
+  "checks": [
+    {
+      "name": "render-deploy",
+      "two_ranges_reproduce_exact_final": true,
+      "three_full_diffs_exact": true,
+      "other_original_tree_files_exact": 20,
+      "frontmatter_preserved": true,
+      "new_paragraph_sha256": "35deceedda28bf65a2d0bf4eda935a2f4db97a31e851cad7b4df364b1d64cb3e",
+      "new_notice_sha256": "ae7359eb729e9cd4d86b45e5193899a320dfca759493b03c41e09983787dca36",
+      "generator_first_license_filename": "LICENSE-PAISHU-CONTRIBUTIONS.txt"
+    },
+    {
+      "name": "sentry",
+      "two_ranges_reproduce_exact_final": true,
+      "three_full_diffs_exact": true,
+      "other_original_tree_files_exact": 4,
+      "frontmatter_preserved": true,
+      "new_paragraph_sha256": "ecf586cc747f56b302b10a3642e03c70aa9c826ae064ad701ecec0d5bc4bda21",
+      "new_notice_sha256": "ae7359eb729e9cd4d86b45e5193899a320dfca759493b03c41e09983787dca36",
+      "generator_first_license_filename": "LICENSE-PAISHU-CONTRIBUTIONS.txt"
+    }
+  ],
+  "plan_sha256": "331ff7c60c227da225f81e5fa0d3cc275b06c233e02a002cb69c698b8693b3cf",
+  "four_payload_sha256": {
+    "portable-runtime/.codex/skills/render-deploy/SKILL.md": "12d7ed4a59fcaf07f66fb1a5dd8dd8bb88f83bbff0c8d681b90b03564113074c",
+    "portable-runtime/.codex/skills/render-deploy/LICENSE-PAISHU-CONTRIBUTIONS.txt": "65b55063852a6b11a92dee26cc2c571509a93e29f575711a95144b4d471909fa",
+    "portable-runtime/.codex/skills/sentry/SKILL.md": "7505917558b9198a21508224743490365248fbb540629d638c068cd2dff55866",
+    "portable-runtime/.codex/skills/sentry/LICENSE-PAISHU-CONTRIBUTIONS.txt": "564274b91976e1959eba6a597cc73905ac3b054c5e44fb6b773de51d395fbc77"
+  },
+  "workflow_read": "skill-install-workflow.md lines35-51; management ownership does not transfer upstream copyright, new owned/licensable contributions may use selected MIT only in scope",
+  "content_assessment": [
+    "New paragraph and notice are exactly hash-scoped by full MIT sidecar; upstream Apache and historical local text expressly excluded.",
+    "Original unknown installation blocks replaced prospectively; no retrospective authorization claimed.",
+    "Function triggers and other body content protected by exact range reproduction and three complete diffs. Sentry local auth login/status and token protection preserved.",
+    "Official captured pages contain package-manager guidance; new signed-release route is conditional requirement, not claim a signed release currently exists. No install/auth run."
+  ],
+  "conditions": [
+    "Future transaction must choose actual-current combined prestate or notice177-dependent prestate explicitly; cannot mix revisions.",
+    "Sidecar filename integration issue must close before candidate acceptance; no SourceReview elevation authorized.",
+    "Other upstream tree blob association reused from prior exact I review plus fresh local byte equality for these 2 scopes only."
+  ],
+  "mutation_authority": false,
+  "promotion_approved": false,
+  "backend_model_verified": false,
+  "Source_Live_Current_Queue_Memory_Root_UI_writes": 0
+}

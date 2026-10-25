@@ -1,0 +1,113 @@
+{
+  "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+  "plan": {
+    "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+    "operation": "apply-phase1-progressive-routing-shadow-only",
+    "action_class": "A3",
+    "plan_digest": "2c95951fe45e69054bc9080d56c70aa3b0be9c7daf8c308298237d1f9b193bcb",
+    "queue_binding": {
+      "queue_id": "queue-6b1f72a1c5752c433a764046",
+      "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260822-061733-progressive-routing-audit.json",
+      "queue_revision": 115,
+      "queue_sha256": "2620e7ef6b3c7b80839797923e0c57edc35534a702a55a1c38e3bd3182b665f2",
+      "catalog_sha256": "021de2a6bab32c20f82152464a8691e6126f0a56e7843659485394633f8d8d32",
+      "queue_plan_digest": "2c95951fe45e69054bc9080d56c70aa3b0be9c7daf8c308298237d1f9b193bcb",
+      "queue_target_bindings_digest": "438aa85baa45048f981ccd52b1799d241ff9bba2ca376e0ba7d4d7f840f2b286",
+      "phase_slice_bindings_digest": "ea4f8fa431acd88cebe33213f70a6bc4d1b38ee279bd00d014e1780e012f82b1"
+    },
+    "scope": {
+      "portable_only": true,
+      "live": false,
+      "memory": false,
+      "current": false,
+      "delete": false,
+      "install": false,
+      "sync": false,
+      "queue_mutation": false,
+      "remediation_apply": false,
+      "post_audit_generator": false
+    },
+    "targets": [
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-registry-v1.schema.json",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l1-v1.schema.json",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/contracts/schemas/progressive-routing-node-receipt-l2-v1.schema.json",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_progressive_routing.py",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/skill-forge/scripts/audit_next_read.py",
+        "pre_sha256": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/ad-copywriter/scripts/audit_next_read.py",
+        "pre_sha256": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/master-voice-writer/scripts/audit_next_read.py",
+        "pre_sha256": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/sdse-strategic-diagnosis/scripts/audit_next_read.py",
+        "pre_sha256": "2f30cd9d6c8f5b1671e98a99191d42ba85306414b03ba84ca027504aa8526f19",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      }
+    ],
+    "implementation": [
+      "Create six exact Canonical Portable Shadow-only Registry/Schema/validator/test files",
+      "Repair only four exact Skill-local audit_next_read.py targets",
+      "Keep runtime-version.json unchanged because the candidate is not a direct Runtime dependency",
+      "Do not activate production routing or touch Live/Current"
+    ],
+    "verification": [
+      "Revalidate Queue/catalog/registry/engine and every target precondition",
+      "Run Schema, Registry graph, L1/L2 receipt and scanner focused tests",
+      "Run canonical .codex positive and nonexistent/empty/wrong-root/read-error/out-of-root negative cases",
+      "Run current routing-controls baseline and frozen 33-case Shadow comparison where supported",
+      "Generate and validate a fresh post-audit"
+    ]
+  },
+  "authorization": {
+    "status": "approved",
+    "decision": "approved",
+    "reason": "User explicitly approved the exact Shadow-only Phase 1 frozen plan and its Portable-only exclusions.",
+    "plan_digest": "2c95951fe45e69054bc9080d56c70aa3b0be9c7daf8c308298237d1f9b193bcb",
+    "authorization_digest": "a0af862b0da0c364fff105513b664ed91d7864366c79b12610164aa20449e88f"
+  }
+}

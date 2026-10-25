@@ -1,0 +1,66 @@
+test_e2e_handlers_and_original_history (test_postbuild_resume.Tests.test_e2e_handlers_and_original_history) ... ok
+test_negative_order_history_and_failed_attempt (test_postbuild_resume.Tests.test_negative_order_history_and_failed_attempt) ... ok
+test_negative_revision_queue_and_lease (test_postbuild_resume.Tests.test_negative_revision_queue_and_lease) ... ok
+test_negative_source_current_live_and_auth_drift (test_postbuild_resume.Tests.test_negative_source_current_live_and_auth_drift) ... ok
+test_negative_unstable_and_rawparity (test_postbuild_resume.Tests.test_negative_unstable_and_rawparity) ... ok
+test_actual_nonzero_preserves_failure (test_postbuild_resume_native.NativeTests.test_actual_nonzero_preserves_failure) ... ok
+test_authority_and_source_current_rejections (test_postbuild_resume_native.NativeTests.test_authority_and_source_current_rejections) ... ok
+test_child_load_and_effective_aggregate (test_postbuild_resume_native.NativeTests.test_child_load_and_effective_aggregate) ... ERROR
+test_failed_epoch_renewal_preserves_entire_previous_commitment (test_postbuild_resume_native.NativeTests.test_failed_epoch_renewal_preserves_entire_previous_commitment) ... ok
+test_full_base_and_lease_rejections (test_postbuild_resume_native.NativeTests.test_full_base_and_lease_rejections) ... ok
+test_metadata_drift_after_real_command (test_postbuild_resume_native.NativeTests.test_metadata_drift_after_real_command) ... FAIL
+test_no_context_child_rejects (test_postbuild_resume_native.NativeTests.test_no_context_child_rejects) ... ok
+test_source_upgrade_same_host_pair (test_postbuild_resume_native.NativeTests.test_source_upgrade_same_host_pair) ... ERROR
+test_timeout_original_stdio_saved (test_postbuild_resume_native.NativeTests.test_timeout_original_stdio_saved) ... ok
+test_unknown_child_authority_rejects (test_postbuild_resume_native.NativeTests.test_unknown_child_authority_rejects) ... ok
+
+======================================================================
+ERROR: test_child_load_and_effective_aggregate (test_postbuild_resume_native.NativeTests.test_child_load_and_effective_aggregate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/tests/test_postbuild_resume_native.py", line 73, in test_child_load_and_effective_aggregate
+    q=self.run_task(q,task)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/tests/test_postbuild_resume_native.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 272, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 196, in start
+    need(not i or f['attempts'][-1]['status']=='SUCCEEDED','failed_predecessor')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_failed_predecessor
+
+======================================================================
+ERROR: test_source_upgrade_same_host_pair (test_postbuild_resume_native.NativeTests.test_source_upgrade_same_host_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/tests/test_postbuild_resume_native.py", line 95, in test_source_upgrade_same_host_pair
+    for t in pb.TASKS:q=self.run_task(q,t)
+                        ~~~~~~~~~~~~~^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/tests/test_postbuild_resume_native.py", line 69, in run_task
+    def run_task(self,q,t):return self.bridge.execute(t,q['revision'],r.sha256_file(self.qpath),self.env)
+                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 272, in execute
+    started=self.start(task,revision,pre_sha)
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume_bridge.py", line 196, in start
+    need(not i or f['attempts'][-1]['status']=='SUCCEEDED','failed_predecessor')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/postbuild_resume.py", line 33, in need
+    raise ValueError('postbuild_' + message)
+ValueError: postbuild_failed_predecessor
+
+======================================================================
+FAIL: test_metadata_drift_after_real_command (test_postbuild_resume_native.NativeTests.test_metadata_drift_after_real_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-global-closure-evidence-20261004-i/primary/closure-capability-repair-20261006/primary-postbuild-repair/entry-stage-v2/tests/test_postbuild_resume_native.py", line 143, in test_metadata_drift_after_real_command
+    self.assertEqual(q[pb.FIELD]['attempts'][0]['command_evidence']['exit_code'],0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.310s
+
+FAILED (failures=1, errors=2)

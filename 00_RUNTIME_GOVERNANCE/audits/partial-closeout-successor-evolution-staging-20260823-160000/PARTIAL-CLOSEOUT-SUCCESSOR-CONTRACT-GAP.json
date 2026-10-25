@@ -1,0 +1,49 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-gap-v1",
+  "status": "BLOCKED_BEFORE_CANDIDATE",
+  "mutation_authority": false,
+  "runtime_mutation_performed": false,
+  "source": {
+    "queue_id": "queue-6b1f72a1c5752c433a764046",
+    "run_id": "run-20260823-finding-generator-fresh-audit-successor",
+    "revision": 117,
+    "sha256": "518dbd74999c96ae008ab410151b51f8e1892e197c66794423b977c514a8f42b",
+    "state": "PARTIAL",
+    "stage": "CLOSEOUT",
+    "lease_count": 0,
+    "audit_artifact_set_sha256": "ac83835068bdeb6332d57eeda8ccc535b8633c3e7ad62c8c2aa659d9802587ab",
+    "finding_snapshot_sha256": "0ed805cb54b8751a6dd6729278d3edbb2fff3fdb3485d6dfd6ec33f6039ba5a8",
+    "plan_digest": "d99ef1fb447977b4f38901d3777cebf39b7dbff83b8f09050c2dd72d57a4ad76",
+    "target_bindings_digest": "58103dfb9c5406619df6cf64028c7475fb6c66bf5970d4ae666c6da647a0c831",
+    "phase_slice_bindings_digest": "3a5e2a41827db63cfd44879db1f64969fcd269f82d1ec6d2ec2c01f94da65069"
+  },
+  "blocking_invariants": [
+    "validate_queue_data requires the complete current fixed-task catalog; a successor cannot contain only the G15 slice and downstream tasks.",
+    "phase-slice-binding-v1 requires depends_on exactly REMEDIATE-PREHASH-CHECK; removing that edge for a rev0 successor is rejected.",
+    "REMEDIATE-PREHASH-CHECK depends on the approval gate, while target bindings and phase slices require the predecessor plan lineage.",
+    "Cloning rev117 would inherit terminal states, approvals or cancelled/blocked state, which the requested contract explicitly forbids.",
+    "Marking unrelated fixed tasks SUCCEEDED would manufacture terminal evidence; deleting them or changing their definitions would violate catalog 1.4.0/104."
+  ],
+  "minimum_safe_design": {
+    "required_machine_contract": "partial-closeout-remediation-successor-link-v1",
+    "required_semantics": [
+      "Bind immutable predecessor Queue/Audit/Finding/plan/target/phase digests.",
+      "Create a fresh 104-task ledger from current catalog definitions rather than cloning predecessor task records.",
+      "Engine-generate explicit not_applicable successor receipts for every out-of-scope fixed task without copying predecessor results.",
+      "Reconstruct only the G15 parent/slice binding from the immutable predecessor and require fresh approval/prehash evidence.",
+      "Keep G08 report_only_unbound and reject every additional dynamic Finding.",
+      "Add a validator branch that proves the exact generated skip set and forbids arbitrary dependency edits.",
+      "Retain the delegated fixed exact14 prerequisite and close G15 only after strict receipt plus fourteen poststates."
+    ],
+    "likely_candidate_targets": [
+      "portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_e2e.py",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_queue_persistence_safety.py"
+    ],
+    "catalog_change_required": false,
+    "catalog_semantics_must_remain": "1.4.0 / 104 tasks"
+  },
+  "candidate_created": false,
+  "promotion_proposal_created": false,
+  "protected_state_unchanged": true
+}

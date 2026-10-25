@@ -1,0 +1,65 @@
+{
+  "schema_version": "paishu-rule-governor/current-v2-exact30-language-aware-powershell-parser-blocker-v1",
+  "status": "MANUAL_CHECK",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 96,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "bindings": {
+    "source_remediation_proposal_sha256": "73bd8119a77a0d1fafa483826ba6415493ff089262a9bdc81f5636f64d7cc7af",
+    "first_syntax_blocker_sha256": "12e2b393a3037b3d53ea0a86976c156b8a62403db7a3f14d001875205e217b5e",
+    "canonical_source_target_count": 16,
+    "prehash_match_count": 16,
+    "regular_file_count": 16,
+    "symlink_count": 0,
+    "mode_counts": {
+      "0644": 14,
+      "0755": 2
+    }
+  },
+  "isolated_staging": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/current-v2-exact30-language-aware-v2-staging-20260824",
+    "mode": "0700",
+    "created_from_absent": true,
+    "candidate_count": 0,
+    "old_failed_candidates_reused": false
+  },
+  "forced_stop": {
+    "gate": "powershell_real_parser",
+    "pwsh_available": false,
+    "structural_parser_substitution_allowed": false,
+    "candidate_generation_started": false,
+    "reason": "The authorized workflow requires a real PowerShell parser for the PowerShell candidate and mandates immediate manual_check when it is unavailable."
+  },
+  "unreached": [
+    "language-aware candidate generation",
+    "16-file field diff",
+    "language syntax and parser gates",
+    "exact30 hash-only reclassification",
+    "focused owner tests",
+    "Portable-only and full runtime validators",
+    "temporary Current-v2 build",
+    "final secret unresolved0 gate",
+    "promotion proposal"
+  ],
+  "real_write_scope": [
+    "new isolated staging directory",
+    "this blocker artifact"
+  ],
+  "rollback": "not_required",
+  "protected_state": {
+    "actual_source_unchanged": true,
+    "canonical_portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "next_boundary": "Run the same frozen v2 plan in an environment with a real PowerShell parser, or explicitly authorize removal of the PowerShell target from the candidate scope and re-freeze the record set."
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "paishu-content-system/a3-request-draft-v1",
+  "system": "PAISHU Content System",
+  "stage": "A3_APPROVED_NARROW_PORTABLE_PROMOTION",
+  "mutation_authority": true,
+  "approval_bound": true,
+  "platform_permission_bound": true,
+  "recommended_scope": "narrow-explicit-only-engine-promotion",
+  "rationale": "Promote the ecosystem support engine as an explicit-only Portable Skill first, while deferring broad router hooks and 12 vertical owner hooks until runtime call-path evidence is separately proven.",
+  "source_candidate_root": "00_RUNTIME_GOVERNANCE/evolution/paishu-content-system-v1-20260721/paishu-content-system-engine",
+  "candidate_payload_tree_sha256": "sha256:ed02dd6c8fe2f449c91aa74d82173804e2490d316d0b07fe20f6d179c7d73fea",
+  "candidate_payload_file_count": 17,
+  "exact_targets": [
+    {
+      "target_path": "portable-runtime/.codex/skills/paishu-content-system-engine",
+      "action": "create-new-explicit-only-skill",
+      "pre_hash_status": "captured",
+      "expected_pre_state": "absent"
+    }
+  ],
+  "deferred_targets": [
+    {
+      "target_path": "portable-runtime/.codex/skills/yonghu-preferences/user-skills/skill-router-style.md",
+      "reason": "defer broad router hook until explicit-only engine is verified"
+    },
+    {
+      "target_path": "portable-runtime/.codex/skills/<12-content-vertical-owner>/SKILL.md",
+      "reason": "defer owner hooks until call-path integration is proven with exact tests"
+    },
+    {
+      "target_path": "portable-runtime/.codex/skills/gpt-image-2-visual-engine/**",
+      "reason": "out of scope; GPT-Image-2 system remains unchanged"
+    }
+  ],
+  "required_a3_evidence": [
+    "fresh exact target pre-hash or absence proof",
+    "candidate payload tree hash refreshed at A3 time",
+    "source-security-lifecycle review",
+    "A2 readiness report",
+    "content system validator pass",
+    "content system unit tests pass",
+    "GPT-Image-2 validator pass with unchanged engine",
+    "content/office P0-P2 validators pass",
+    "ecommerce six-blades validator pass",
+    "portable route and lifecycle audit after staged target selection"
+  ],
+  "a4_exclusions": [
+    "Live sync",
+    "fresh-session discovery",
+    "Current rebuild",
+    "checksum",
+    "restore",
+    "final release"
+  ]
+}

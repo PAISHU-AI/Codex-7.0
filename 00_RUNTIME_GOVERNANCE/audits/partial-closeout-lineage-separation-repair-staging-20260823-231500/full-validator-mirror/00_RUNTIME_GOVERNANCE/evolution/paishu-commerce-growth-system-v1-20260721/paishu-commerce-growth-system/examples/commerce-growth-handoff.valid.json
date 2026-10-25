@@ -1,0 +1,46 @@
+{
+  "schema_version": "paishu-commerce-growth-handoff/v1",
+  "source_system": "PAISHU Commerce Growth System",
+  "mutation_authority": false,
+  "final_owner": "commerce-operations-workbench",
+  "support_owners": [
+    "extract-ecommerce-review-pains",
+    "pdp-cro-audit",
+    "budget-forecasting"
+  ],
+  "task_slices": [
+    {
+      "slice": "review pain and angle map",
+      "owner": "extract-ecommerce-review-pains",
+      "handoff": "extract customer objections without publishing content"
+    },
+    {
+      "slice": "PDP and feed blockers",
+      "owner": "pdp-cro-audit",
+      "handoff": "identify local optimization issues without remote store edits"
+    },
+    {
+      "slice": "sales-growth handoff",
+      "owner": "ecommerce-content-factory",
+      "handoff": "handoff copy/image constraints to content owners"
+    }
+  ],
+  "forbidden_actions": [
+    "remote store action",
+    "ad spend or budget mutation",
+    "financial or legal advice",
+    "provider authentication",
+    "permission mutation",
+    "Portable/Live/Current mutation"
+  ],
+  "validation_gates": [
+    "commerce boundary eval",
+    "content/image handoff check",
+    "portable runtime audit"
+  ],
+  "stop_conditions": [
+    "remote provider login required",
+    "ad spend requested",
+    "licensed advice requested"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "paishu-ceo-agent/knowledge-governance-execution-result-v1",
+  "executed_at": "2026-07-19T02:55:24Z",
+  "approval_binding": "sha256:ee8e398932cff6b8f06bcd5a5f4d49ae74d3897c33cf4dd81adeb2f3b926d9af",
+  "state": "APPLIED_SCOPE_VERIFIED_RELEASE_PENDING",
+  "a3": {
+    "plan_id": "A3-PAISHU-CEO-KNOWLEDGE-GOVERNANCE-20260719-V2",
+    "promoted_targets": 12,
+    "portable_first": true,
+    "frozen_evaluation": "14/14",
+    "agent_tests": "249/249",
+    "capability_families": 4,
+    "catalog_tasks": 103,
+    "catalog_domain_owners": 15
+  },
+  "a4": {
+    "plan_id": "A4-PAISHU-CEO-LIVE-AND-VECTOR-SYNC-20260719-V2",
+    "live_targets": 7,
+    "live_parity": true,
+    "backup_basename": "paishu_knowledge-20260719-104432.dump",
+    "backup_mode": "0600",
+    "backup_bytes": 4125166,
+    "pg_restore_list": "passed",
+    "collection": "paishu-global-v2",
+    "ingested": 29,
+    "skipped": 0,
+    "failed": 0,
+    "source_manifest_digest": "sha256:0278709bde3967d895692de2d581d340f05d651dd8b81a4b2a0410e3794ea9da",
+    "database_manifest_post_digest": "sha256:2ddafc57b0564a9e311d32a361e26e25d6a8ed1ef78f4bf22d188f1d38b559b5",
+    "source_documents": 29,
+    "database_documents": 37,
+    "missing_documents": 0,
+    "changed_documents": 0,
+    "disabled_database_extras": 8,
+    "enabled_database_extras": 0,
+    "vector_status": "synced_with_disabled_extras",
+    "knowledge_audit_mutations": 0
+  },
+  "validation": {
+    "service_health": "ok",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "embedding_dimensions": 768,
+    "active_collections": [
+      "paishu-global-v2"
+    ],
+    "source_backed_search": "passed",
+    "stale_documents": 0,
+    "service_tests": "7/7",
+    "paishu_ceo_agent_validator": "passed",
+    "knowledge_findings": 0
+  },
+  "release_boundary": {
+    "candidate_ledger_state": "VERIFYING",
+    "source_only_release_gate": "blocked_by_preexisting_out_of_scope_runtime_drift",
+    "known_blockers": [
+      "paishu-cleaner-agent is Portable-only",
+      "two user-skill files differ between Portable and Live",
+      "Live and Portable memory roots require union-first reconciliation",
+      "PAISHU-Codex-Current was explicitly excluded from this A4 plan and is stale"
+    ],
+    "forbidden_scope_expansion_observed": false,
+    "current_package_rebuilt": false
+  }
+}

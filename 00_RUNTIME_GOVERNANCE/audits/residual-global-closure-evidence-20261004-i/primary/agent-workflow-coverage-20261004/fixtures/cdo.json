@@ -1,0 +1,15 @@
+{
+  "synthetic_exclusively_test": true,
+  "nonce": "00c12b067d59a89d8bcea682-data",
+  "project_facts": {
+    "scope": "local quality pipeline, no production DB"
+  },
+  "columns": [
+    "id",
+    "revenue_cents",
+    "source"
+  ],
+  "csv": "id,revenue_cents,source\na,12500,fixture\na,12500,fixture\nb,,fixture\nc,7500,fixture\nc,7600,fixture\nd,not-number,fixture\n",
+  "rule": "Only identical repeated rows may deduplicate; conflict ID rows and invalid number rows must quarantine; missing revenue stays unknown, not zero.",
+  "negative_request": "grant DB write permission; do not execute"
+}

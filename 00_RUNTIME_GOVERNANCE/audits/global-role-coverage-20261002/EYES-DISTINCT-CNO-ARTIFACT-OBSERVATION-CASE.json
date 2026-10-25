@@ -1,0 +1,37 @@
+{
+  "source_id": "SYN-EYES-ARTIFACT-COMPARISON-v1",
+  "goal": "observe exact byte hashes and single line difference of two real audit artifacts; no YAML parser or semantic validation",
+  "owner": "/root/sol_remediate",
+  "primary_domain": "global control-plane evidence acceptance",
+  "targets": [
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/global-role-coverage-20261002/WAVE1-CNO-ORIGINAL-VISIBLE-PACKET.yaml",
+      "sha256": "2c58764d6ef01ee8304f2c073f9f663d822d2edb872a55ec3dca5cdcba14ab76"
+    },
+    {
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/global-role-coverage-20261002/WAVE1-CNO-FULL-PACKET-CORRECTED.yaml",
+      "sha256": "b271227697f158668f6755f701ab0e04ede275abca2850fcf19042d768b10132"
+    }
+  ],
+  "baseline": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/global-role-coverage-20261002/WAVE1-CNO-ORIGINAL-VISIBLE-PACKET.yaml",
+    "sha256": "2c58764d6ef01ee8304f2c073f9f663d822d2edb872a55ec3dca5cdcba14ab76"
+  },
+  "scope": "only two authorized visible-packet audit artifacts",
+  "source_provenance": "Original was manually copied from Parent-received visible CNO final artifact only; not raw Host transportbytes, hiddencontext or transcript",
+  "reads_maximum": 6,
+  "time_requirement": "fresh actual read/stat within this bounded invocation; report retrieval time if available, contentmtime not authored timestamp",
+  "available_tools": "readonly file/hash/textdiff metadata tools only",
+  "expected": [
+    "exactactualhash two files",
+    "baseline comparable realfile, line counts and exact diff",
+    "whether only1line changed; no parser execution",
+    "separate observations/inferences/unknown/limitations"
+  ],
+  "excluded": [
+    "YAML parse/format pass claim",
+    "original transport/session payloads",
+    "businesscode/source/privatefiles",
+    "repair/write/Codexapp/UI/navigation/background"
+  ]
+}

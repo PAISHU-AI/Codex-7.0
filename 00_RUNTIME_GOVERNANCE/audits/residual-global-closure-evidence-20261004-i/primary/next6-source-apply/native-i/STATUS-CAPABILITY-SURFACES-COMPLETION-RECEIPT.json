@@ -1,0 +1,61 @@
+{
+  "revision": 20,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G11",
+        "G12"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "STATUS-CAPABILITY-SURFACES",
+      "inspection_protocol": {
+        "controlled_failure_exit_code": 1,
+        "empty_stdout_error_code": "CAPABILITY_MATRIX_EMPTY_OUTPUT",
+        "empty_stdout_exit_code": 3,
+        "entrypoint": "scripts/validate_capability_matrix.py",
+        "stdout_schema": "paishu-ceo-agent/capability-matrix-inspection-receipt-v1",
+        "success_exit_code": 0
+      },
+      "kind": "agent-inspection",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Resolve installed, enabled, visible, invocable, executable, and E2E capability states"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-CAPABILITY-SURFACES",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Host registered names and prior F17 bounded duties plus one boundary remain named historical samples only. No I full18 workflow, backend identity, anonymous selection or global privacy proof. Public MemoryStatus fields v2Ready boolean and v2ConsolidatedThreads uint32 do not expose raw Memory byte reconciliation.",
+      "evidence_refs": [
+        "Root-I-source3:6b3d7a670ec5e6bf659e6dc5328f386b57edffb7d32909a2e8b8a568c47a8826",
+        "Root-I-Live188:e325d6a3d8b27ed34801d4b0ff9cde16c0b3c17690d9b9b125136e4425d4f660",
+        "Root-I-profile:512a09ecf8ab591f728f8140006934f6a2be41ae4f89d4ff43fa973cd05efe95",
+        "native:QUEUE-INIT:38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "6bc0453bb4c709caf5906db44ec454010a7964b6792b51fd7b2e8ecfa9dc00ee"
+}

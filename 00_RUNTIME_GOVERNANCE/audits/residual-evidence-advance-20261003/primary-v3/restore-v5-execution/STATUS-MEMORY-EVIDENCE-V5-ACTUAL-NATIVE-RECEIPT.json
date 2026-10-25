@@ -1,0 +1,68 @@
+{
+  "revision": 6,
+  "pre_sha256": "c7d0e0e1487699c79e5acf5479895c2dfb343d0c64de2481b47cbfac8334ade5",
+  "post_sha256": "2d5fb505753bbf252ff331ea563addd6ce26b65f8b0ddc7b864c3663cf5002c5",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-project-memory-evidence",
+      "exit_code": 1,
+      "stdout_bytes": 530,
+      "stderr_bytes": 0,
+      "stdout_sha256": "9a6c7a33e39f7f7fc1eb460bd13aa2bde31f559aa792153250e438173afe15a8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_project_memory_evidence.py"
+      ],
+      "finding_signal": true
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "STATUS",
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "command_semantics": "collector",
+      "depends_on": [
+        "QUEUE-INIT"
+      ],
+      "domains": [
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-project-memory-evidence",
+      "id": "STATUS-MEMORY-EVIDENCE",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "project-owner",
+      "required": true,
+      "stage": "STATUS",
+      "timeout_seconds": 180,
+      "title": "Snapshot project evidence and invalidation health"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "STATUS-MEMORY-EVIDENCE",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  }
+}

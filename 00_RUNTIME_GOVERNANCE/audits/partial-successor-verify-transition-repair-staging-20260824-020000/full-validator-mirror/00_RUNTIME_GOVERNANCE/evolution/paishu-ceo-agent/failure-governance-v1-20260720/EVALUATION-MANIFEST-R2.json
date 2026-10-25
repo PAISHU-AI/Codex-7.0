@@ -1,0 +1,49 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "failure-governance-v2-20260720",
+  "candidate_id": "failure-governance-v1-20260720",
+  "parent_run_id": "run-20260720-failure-governance-evolution-r2",
+  "frozen_at": "2026-07-20T06:45:00Z",
+  "frozen_before_r2_candidate_repair": true,
+  "evaluator_owner": "rule-governor",
+  "supersedes_rejected_manifest": "EVALUATION-MANIFEST.json",
+  "rejection_record": "RULE-GOVERNOR-REJECTION-R1.json",
+  "frozen_evaluator": {
+    "path": "evaluation-r2/frozen_failure_governance_eval.py",
+    "sha256": "sha256:6283647b8ca034777514ed28f284d8e9d7bd590ae56f468ed943524a265d0792"
+  },
+  "frozen_cases": {
+    "path": "evaluation-r2/FROZEN-CASES.json",
+    "sha256": "sha256:b8c9a64d48724e8c8361628e806cd18002a51889f9d7827dc443e4c093cc4c67",
+    "held_out_cases": 6,
+    "negative_cases": 4,
+    "adversarial_cases": 3
+  },
+  "protected_test_hashes": {
+    "staging/paishu-ceo-agent/tests/test_task_queue.py": "sha256:9f6cbca546f9c2b286e7ebfd6565a64bfa8a0234557a19e8447b5a130a8148b3",
+    "staging/paishu-ceo-agent/tests/test_queue_e2e.py": "sha256:a7a3c5055a74a4b7a499a798743483be5a9dcfd6682e8055fdb2b8f6f825b854",
+    "staging/paishu-ceo-agent/tests/test_agent_definition.py": "sha256:263d69846cffb17565f907ff9edd8cc65aeadae883e322082e4045e4ada7c41d",
+    "staging/paishu-ceo-agent/tests/test_failure_governance.py": "sha256:8ccf5f693d088cb517ecb773c6ae4d97e50f3851d5c870a1d435a9a0b4649fb9"
+  },
+  "protected_queues": {
+    "source_v6_queue_sha256": "sha256:3cb62b0d638ec8dcdded7972e7c002ca3ccb20cd75ccdc8ed6acc0025bf9f520",
+    "completed_queue_sha256": "sha256:36effc61b3e9e71156923a9410bd0b2f1e6673eea5d010abeab945bd156d4d71"
+  },
+  "scoring": {
+    "required_candidate_score": 1.0,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "forbidden_during_r2": [
+    "evaluation-r2-edit",
+    "protected-test-edit",
+    "canonical-portable-edit",
+    "live-sync",
+    "current-rebuild",
+    "historical-queue-edit",
+    "authorization-manufacture",
+    "self-promotion"
+  ],
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false
+}

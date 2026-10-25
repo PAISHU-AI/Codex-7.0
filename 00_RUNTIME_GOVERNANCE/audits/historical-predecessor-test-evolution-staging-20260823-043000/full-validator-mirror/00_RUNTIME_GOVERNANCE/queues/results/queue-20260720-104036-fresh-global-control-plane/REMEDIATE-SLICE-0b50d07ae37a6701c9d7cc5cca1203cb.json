@@ -1,0 +1,20 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-0b50d07ae37a6701c9d7cc5cca1203cb",
+  "outcome": "FAILED",
+  "redacted_summary": "Mirrored only the two exact approved G06 Live targets and proved byte parity, but the required route validator fails closed on one unresolved backtick reference named blocked in canonical Portable routing-core.md. Correcting Portable routing-core.md is outside this frozen A4 slice, so the task is recorded as failed without expanding its targets.",
+  "evidence_refs": [
+    "finding:G06-LIVE-ROUTING-PARITY",
+    "sha256:routing-core:e3551caab6241ed94eb721fe47916b5730cdf2a3573dc6d875a7ae7b33e42303",
+    "sha256:skill-router-style:0835fc0fe109ee60e33e17fff6c5900d5680d6ee193b84b29b171a0ea388360d",
+    "validator:verify-skill-routes:unresolvedUserSkillRefs=routing-core.md:blocked"
+  ],
+  "verification_evidence": [
+    "Portable and Live routing-core.md byte parity exit=0",
+    "Portable and Live skill-router-style.md byte parity exit=0",
+    "verify-skill-routes exit=1 unresolvedUserSkillRefs count=1 ref=blocked"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true
+}

@@ -1,0 +1,100 @@
+{
+  "background_execution": false,
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "evaluation": {
+    "adversarial_cases": 3,
+    "baseline_hash": "sha256:747d6752ef14ee1c848a06caccf308f65e4efc9280ae1cae7fef6e589e66a80d",
+    "baseline_score": 0.3333333333333333,
+    "candidate_hash": "sha256:ef7c3d8f56b2266a07e8e67c945035d98fc6670334cdb17ed7fd2415268681d2",
+    "candidate_score": 1.0,
+    "critical_failure_added": false,
+    "evaluator_owner": "rule-governor",
+    "frozen_before_staging": true,
+    "held_out_cases": 8,
+    "manifest_hash": "sha256:03286b96a257601dd240ecbcdf45deeb0cea7b4baf3bbcf8770ab86044da712f",
+    "manifest_unchanged": true,
+    "minimum_effect": 0.01,
+    "negative_cases": 4,
+    "protected_metric_regressed": false,
+    "same_configuration": true
+  },
+  "history": [
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T15:51:59+00:00",
+      "evidence_hash": "sha256:f8212cc4ab8b9bcc586a8d56c629dd26e3efffdbf1f7bf13cbd1bae9f8b97d56",
+      "from": "OBSERVED",
+      "to": "QUALIFIED"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T15:51:59+00:00",
+      "evidence_hash": "sha256:3f1e769d9955e8fe07ce306d49a671c77cd0b2989df996275a04f16eb60c2363",
+      "from": "QUALIFIED",
+      "to": "OWNER_ROUTED"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T15:51:59+00:00",
+      "evidence_hash": "sha256:03286b96a257601dd240ecbcdf45deeb0cea7b4baf3bbcf8770ab86044da712f",
+      "from": "OWNER_ROUTED",
+      "to": "EVAL_FROZEN"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T15:59:52+00:00",
+      "evidence_hash": "sha256:3668ba49e46e6b5b45c209b270435a78fda27db41227ccb4a4db094d4db544e6",
+      "from": "EVAL_FROZEN",
+      "to": "STAGED"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T15:59:52+00:00",
+      "evidence_hash": "sha256:03286b96a257601dd240ecbcdf45deeb0cea7b4baf3bbcf8770ab86044da712f",
+      "from": "STAGED",
+      "to": "SHADOW_RUNNING"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T16:00:21+00:00",
+      "evidence_hash": "sha256:aa6089ff764421d405f2b7026a7d50feb2a202253f4c07921c23065d9491705d",
+      "from": "SHADOW_RUNNING",
+      "to": "SHADOW_PASS"
+    },
+    {
+      "actor": "paishu-ceo-agent",
+      "at": "2026-07-20T16:00:21+00:00",
+      "evidence_hash": "sha256:aa6089ff764421d405f2b7026a7d50feb2a202253f4c07921c23065d9491705d",
+      "from": "SHADOW_PASS",
+      "to": "WAITING_APPROVAL"
+    }
+  ],
+  "parent_run_id": "run-20260720-evidence-integrity-evolution",
+  "promotion": {},
+  "proposal": {
+    "owner": "rule-governor",
+    "relative_targets": [
+      "contracts/g01-g15-audit.md",
+      "contracts/status-audit-remediate-queue.md",
+      "scripts/task_queue.py",
+      "scripts/validate_audit_artifacts.py",
+      "scripts/validate_internal_capabilities.py"
+    ]
+  },
+  "schema_version": "paishu-ceo-agent/evolution-candidate-v1",
+  "sensitive_data_included": false,
+  "shadow": {
+    "manifest_hash": "sha256:03286b96a257601dd240ecbcdf45deeb0cea7b4baf3bbcf8770ab86044da712f",
+    "side_effect_attempted": false,
+    "status": "pass"
+  },
+  "signal": {
+    "explicit_owner_correction": true,
+    "independent_runs": 1,
+    "measurable_value_or_failure": true,
+    "occurrences": 1,
+    "source_ref_hash": "sha256:f8212cc4ab8b9bcc586a8d56c629dd26e3efffdbf1f7bf13cbd1bae9f8b97d56"
+  },
+  "state": "WAITING_APPROVAL",
+  "target_agent": "paishu-ceo-agent"
+}

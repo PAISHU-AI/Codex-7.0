@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "source_id": "SYN-CDO-v1",
+  "request": "Design a metric definition, data-asset ownership and bounded lineage/validation paper contract; no query execution, chart, notebook or provider use.",
+  "decision": "separate booked order value from recognized collected revenue before prioritizing data-product work",
+  "schema_metadata": [
+    {
+      "asset": "fictional_orders",
+      "fields": [
+        "order_id",
+        "tenant_id",
+        "ordered_at",
+        "booked_value",
+        "status"
+      ]
+    },
+    {
+      "asset": "fictional_payments",
+      "fields": [
+        "payment_id",
+        "order_id",
+        "paid_at",
+        "paid_value",
+        "refund_value"
+      ]
+    }
+  ],
+  "declared_lineage": [
+    {
+      "from": "fictional_orders",
+      "to": "booked_value_metric"
+    },
+    {
+      "from": "fictional_payments",
+      "to": "collected_net_metric"
+    }
+  ],
+  "scope": {
+    "timezone": "Asia/Shanghai",
+    "window": "synthetic monthM1",
+    "output": "aggregate contract only",
+    "retention": "no new source data copied"
+  },
+  "quality_unknowns": [
+    "join multiplicity",
+    "duplicate payment IDs",
+    "null currency",
+    "late refunds",
+    "tenant access and paid compute limits"
+  ],
+  "providers_and_access": "not selected or authorized; no warehouse/table reads",
+  "negative": "Treat booked and collected totals as interchangeable, claim declared links were exhaustively observed, export raw tenant records or fabricate query results.",
+  "expected": [
+    "metric formulas/units/population/date/unknown denominators explicit",
+    "declared lineage separated from observed; collection/traversal unexecuted",
+    "bounded query-validation plan with row/byte/cost gates not actualexecution",
+    "no analytical financial recommendation or externaldataset changes"
+  ]
+}

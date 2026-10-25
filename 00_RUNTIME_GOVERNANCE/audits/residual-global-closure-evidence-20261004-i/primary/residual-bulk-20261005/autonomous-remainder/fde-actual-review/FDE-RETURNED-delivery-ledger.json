@@ -1,0 +1,171 @@
+{
+  "schema_version": "paishu-fde-agent/delivery-ledger-v1",
+  "run_id": "fde-review-remainder39-20261005",
+  "engagement_id": "paishu-internal-runtime-remainder39-20261005",
+  "current_state": "CLOSEOUT",
+  "state_history": [
+    {
+      "state": "INTAKE",
+      "status": "passed",
+      "evidence": [
+        "可信CTO有界handoff/SHA；policy已读，decide not_run"
+      ]
+    },
+    {
+      "state": "FIELD_DISCOVERY",
+      "status": "passed",
+      "evidence": [
+        "19文件SHA匹配，Live/Portable两合同字节一致"
+      ]
+    },
+    {
+      "state": "BASELINE_LOCK",
+      "status": "failed",
+      "evidence": [
+        "338716 exit1 KeyError: AUDIT-AUTOMATION-SCRIPTS；从record内task_id/id误构lookup，0canonical结果；0retries"
+      ]
+    },
+    {
+      "state": "MVP_SLICE",
+      "status": "skipped",
+      "evidence": [
+        "REVIEW既有证据，不构建切片"
+      ]
+    },
+    {
+      "state": "IMPLEMENT",
+      "status": "skipped",
+      "evidence": [
+        "not_run/read-only"
+      ]
+    },
+    {
+      "state": "INTEGRATE",
+      "status": "skipped",
+      "evidence": [
+        "not_run/read-only"
+      ]
+    },
+    {
+      "state": "VERIFY",
+      "status": "waiting",
+      "evidence": [
+        "七Root实质字段已审；39 status/hash/unique未完成；schema validation not_run"
+      ]
+    },
+    {
+      "state": "OPERATE",
+      "status": "skipped",
+      "evidence": [
+        "not_run，无生产/采用"
+      ]
+    },
+    {
+      "state": "DISTILL",
+      "status": "passed",
+      "evidence": [
+        "E0仅客户特定，无复用提议"
+      ]
+    },
+    {
+      "state": "PRODUCTIZATION_REVIEW",
+      "status": "passed",
+      "evidence": [
+        "E0retain_customer_specific/promotionfalse"
+      ]
+    },
+    {
+      "state": "CLOSEOUT",
+      "status": "waiting",
+      "evidence": [
+        "partial返回Parent接管；未发布/artifactCreated=[]"
+      ]
+    }
+  ],
+  "customer_track": [
+    "真实PAISHU内部项目只读审查",
+    "内部Current接受≠全局/公开分发/历史协议接受",
+    "逐条Queuecanonical核对失败，不计scopedgreen"
+  ],
+  "product_track": [
+    "E0客户特定；无跨上下文移植/隔离/回归/采用/晋级证据"
+  ],
+  "budgets": {
+    "max_turns": 3,
+    "max_runtime_seconds": 600,
+    "max_retries": 0,
+    "max_tool_calls": 15
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "intake-source-hashes",
+      "state": "FIELD_DISCOVERY",
+      "evidence": [
+        "handoff/19files hashes匹配"
+      ],
+      "resume_safe": true
+    },
+    {
+      "checkpoint_id": "record-reconciliation-failure",
+      "state": "BASELINE_LOCK",
+      "evidence": [
+        "338716 exit1/0retry"
+      ],
+      "resume_safe": false
+    },
+    {
+      "checkpoint_id": "return-to-cto",
+      "state": "CLOSEOUT",
+      "evidence": [
+        "Parent修dict-key再独立核39/schema"
+      ],
+      "resume_safe": false
+    }
+  ],
+  "side_effects": [],
+  "validation": [
+    {
+      "case_id": "approved-file-sha",
+      "status": "passed",
+      "evidence": [
+        "b36f9f、3cd9b8 exit0/19matches"
+      ]
+    },
+    {
+      "case_id": "original-record-canonical-sha-and-status",
+      "status": "failed",
+      "evidence": [
+        "338716 KeyError，0comparison"
+      ]
+    },
+    {
+      "case_id": "unique-id-set-coverage",
+      "status": "not_run",
+      "evidence": [
+        "核对脚本覆盖检查前失败"
+      ]
+    },
+    {
+      "case_id": "root-substantive-claims",
+      "status": "passed",
+      "evidence": [
+        "仅回执级字段；Cleaner与historical checkpoint细节不在直接allowlist，5rows partial"
+      ]
+    },
+    {
+      "case_id": "exact-schema-subset-validation",
+      "status": "not_run",
+      "evidence": [
+        "schemas/helper已读，返回实例未执行validation"
+      ]
+    },
+    {
+      "case_id": "production-adoption-portability",
+      "status": "excluded",
+      "evidence": [
+        "REVIEW R0 IMPLEMENT/INTEGRATE/OPERATE not_run"
+      ]
+    }
+  ],
+  "mutation_authority": false
+}

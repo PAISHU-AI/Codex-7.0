@@ -1,0 +1,119 @@
+{
+  "actions_not_taken": [
+    "No Portable memory writes.",
+    "No Live memory writes.",
+    "No Current rebuild.",
+    "No Live sync.",
+    "No cleanup or deletion.",
+    "No provider action.",
+    "No queue approval, claim, phase-slice bind, successor creation, or parent queue mutation."
+  ],
+  "actions_taken": [
+    "Read Kimi v7 terminal output.",
+    "Read task_queue.py help and relevant read-only code constraints for bind-phase-slices, approval gate, successor-from-terminated, init, enqueue-findings, and target bindings.",
+    "Validated parent queue remained ok=true at revision 95 before report writing.",
+    "Wrote this mutation_authority=false report and status note only."
+  ],
+  "automation_id": "kimi",
+  "compliant_successor_queue": {
+    "engine_evidence": [
+      "successor-from-terminated requires predecessor state CANCELLED, cancel_requested=true, and a superseded termination marker with successor_required=true; current queue is WAITING_APPROVAL revision 95.",
+      "init --target-mode REMEDIATE requires new audit and post-audit directories, not the existing bound audit directory.",
+      "enqueue-findings reads canonical FINDINGS.jsonl from the bound audit directory; preserving the original finding snapshot enqueues all active findings, while narrowing FINDINGS.jsonl would change the snapshot and violate Kimi v7 lineage requirements.",
+      "apply_target_bindings requires target bindings to cover every actionable Finding exactly, so a partial G08-only binding is not native-compliant."
+    ],
+    "parent_queue_marked": false,
+    "reason": "No queue-native operation can create a G08-only REMEDIATE successor from the current nonterminal queue while preserving the same FINDINGS snapshot and leaving other findings waiting.",
+    "supported": false
+  },
+  "created_at": "2026-07-31T03:36:35+08:00",
+  "disposition": "FAIL_CLOSED",
+  "findings_checked": {
+    "G08-DURABLE-MEMORY-DRIFT-20260731": {
+      "action_class": "A3",
+      "approval_present": false,
+      "finding_action": "approval_required",
+      "status": "PENDING",
+      "target_count": 70,
+      "targets_bound": true,
+      "task_id": "REMEDIATE-FINDING-G08-DURABLE-MEMORY-DRIFT-20260731"
+    },
+    "G09-PROJECT-MEMORY-EVIDENCE-20260731": {
+      "action_class": "A3",
+      "approval_present": false,
+      "finding_action": "approval_required",
+      "status": "PENDING",
+      "target_count": 6,
+      "targets_bound": true,
+      "task_id": "REMEDIATE-FINDING-G09-PROJECT-MEMORY-EVIDENCE-20260731"
+    },
+    "G10-KNOWLEDGE-EVIDENCE-FRESHNESS-20260731": {
+      "action_class": "A3",
+      "approval_present": false,
+      "finding_action": "approval_required",
+      "status": "PENDING",
+      "target_count": 3,
+      "targets_bound": true,
+      "task_id": "REMEDIATE-FINDING-G10-KNOWLEDGE-EVIDENCE-FRESHNESS-20260731"
+    },
+    "G14-RESTORE-NOT-READY-20260731": {
+      "action_class": "A3",
+      "approval_present": false,
+      "finding_action": "approval_required",
+      "status": "PENDING",
+      "target_count": 5,
+      "targets_bound": true,
+      "task_id": "REMEDIATE-FINDING-G14-RESTORE-NOT-READY-20260731"
+    },
+    "G15-CURRENT-PACKAGE-STALE-20260731": {
+      "action_class": "A3",
+      "approval_present": false,
+      "finding_action": "approval_required",
+      "status": "PENDING",
+      "target_count": 1,
+      "targets_bound": true,
+      "task_id": "REMEDIATE-FINDING-G15-CURRENT-PACKAGE-STALE-20260731"
+    }
+  },
+  "kimi_v7_target": "G08-only memory drift remediation slice for 50 drift entries; keep G09/G10/G14/G15 unapproved; stop before VERIFY.",
+  "missing_capability": "Need a queue-native G08-only partial approval/execution primitive, or an explicit engine-supported narrowed successor operation that preserves audit lineage/finding snapshot without approving G09/G10/G14/G15.",
+  "mutation_authority": false,
+  "native_partial_approval": {
+    "engine_evidence": [
+      "bind_phase_slices requires gate WAITING_APPROVAL, prehash PENDING, current REMEDIATE queue, and request authority bindings.",
+      "bind_phase_slices requires the request to partition every frozen parent target exactly.",
+      "validate_approval for REMEDIATE-APPROVAL-GATE requires every approval_required actionable Finding to be present in phase_slice_bindings.",
+      "phase-slice child tasks depend on REMEDIATE-PREHASH-CHECK, which depends on REMEDIATE-APPROVAL-GATE; child execution cannot bypass the gate."
+    ],
+    "g08_parent_target_realpaths": 70,
+    "reason": "Current approval contract is queue-wide at REMEDIATE-APPROVAL-GATE. Even after binding G08 phase slices, gate approval requires every approval_required Finding to have immutable phase-slice children, so G09/G10/G14/G15 cannot remain unapproved while G08 executes.",
+    "supported": false
+  },
+  "queue": {
+    "audit_id": "audit-20260731-031253",
+    "catalog_sha256": "6f90d974fbe88b4481b3ac6d2dd145bb353166fde2bc6162c444bb832bf30ba5",
+    "finding_snapshot_sha256": "4b97c778b2eda9f2ed7e38144d3fb5289ff21e9f8547915439588200e56491a2",
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260731-031253-global-remediate.json",
+    "phase_slice_bindings_count": 0,
+    "phase_slice_bindings_digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "plan_digest": "f9c05ddaec59b7c552f1656598f201c1462ec92f79ac55df24189f84afa6d4b2",
+    "queue_id": "queue-13e1ad8c3d9dc968ef2c5968",
+    "revision": 95,
+    "run_id": "global-remediate-20260731-031253",
+    "sha256": "61ab8846c2dc9a4951684f017671c98da4e25fb285dd788610a87f8878a19916",
+    "state": "WAITING_APPROVAL",
+    "target_bindings_digest": "f285ebff705446f7425848d11430d3b1817c5e136424dcd990ab8e8708e4d9f9",
+    "target_mode": "REMEDIATE"
+  },
+  "raw_session_content_included": false,
+  "schema_version": "paishu-codex/kimi-v7-capability-preflight-v1",
+  "sensitive_data_included": false,
+  "validation": {
+    "pre_report_validate_queue": {
+      "ok": true,
+      "revision": 95,
+      "state": "WAITING_APPROVAL",
+      "task_count": 98
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "paishu/cleaner-forward-fix-shadow-evaluation-v1",
+  "candidate_id": "approved-pycache-self-open-forward-fix-v2-20260822",
+  "baseline": {
+    "cleanup_engine_sha256": "32e26d3f2d45ebaed246ae77c89ed413f519f9858c4afb434051be1261ce0feb",
+    "failure": "the baseline interleaves open checking with retained no-follow file and ancestor descriptors, so later directory lsof +D can observe the apply process itself"
+  },
+  "candidate": {
+    "cleanup_engine_sha256": "9997b237705fd4b9735550d12ba641a1b6ee575b50e7098e0d7311bb9cdb4cad",
+    "change": "strict two-phase whole-plan preflight: conclusive external-open evidence before any retained target or ancestor descriptor, followed by no-follow identity and membership binding"
+  },
+  "protected_metrics": {
+    "external_open_detection": "pass",
+    "unknown_open_state_fail_closed": "pass",
+    "ten_target_zero_write_on_preflight_failure": "pass",
+    "file_then_directory_order": "pass",
+    "partial_receipt_and_resume": "pass",
+    "no_current_pid_ignore": "pass",
+    "no_scope_expansion": "pass"
+  },
+  "shadow_pass": true,
+  "runtime_mutation_performed": false
+}

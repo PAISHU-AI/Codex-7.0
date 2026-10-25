@@ -1,0 +1,72 @@
+{
+  "schema_version": "paishu-rule-governor/post-exact14-recovery-phase1-blocker-v1",
+  "status": "BLOCKED_BEFORE_PROMOTION",
+  "stage_weighted_completion_percent": 48,
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json",
+    "sha256": "65a3b01d11babca97ae0036368a3d0cb4deb823fc571cf46999331db3ea8ade3",
+    "revision": 17,
+    "task": "REMEDIATE-REFRESH-MANIFESTS",
+    "status": "RUNNING",
+    "lease_token_sha256": "8b7800b9f994588d6a0a01c16b48695f983fa76172545357ff559b2c40b05450"
+  },
+  "candidate_scope": [
+    {"path":"scripts/task_queue.py","sha256":"0cd39b58d572f1de92211224d2b9906492f83ffb8391f1997d6cc8d9029d51b2"},
+    {"path":"tests/test_queue_engine_exact14.py","sha256":"984ddc8b13e7e5cd73f8bea2ab558cbee807b28fa0ebca7ef0297ea9ace25774"},
+    {"path":"tests/test_queue_persistence_safety.py","sha256":"3f1b303067b3d911ac60f41dc249f7630ccb31be05e05b8ac0c0a0025496be11"}
+  ],
+  "implemented_contract": {
+    "operation": "recover-post-exact14-finalization",
+    "generator_rerun": false,
+    "target_write": false,
+    "source_binding": "Queue/revision/SHA/lease/expiry/plan/auth/target-set/14-poststates/stdout-hash",
+    "atomic_outcome": "strict receipt + command evidence + fixed task SUCCEEDED + delegated G15 settlement + lease clear",
+    "zero_write_drift": true
+  },
+  "focused_validation": {
+    "status": "PASS",
+    "count": "2/2",
+    "cases": [
+      "post-exact14 raw RUNNING Queue settles atomically without generator rerun",
+      "authorization drift leaves Queue bytes unchanged"
+    ]
+  },
+  "full_validation": {
+    "status": "FAIL",
+    "expected_count": 800,
+    "error_count": 2,
+    "errors": [
+      {
+        "test": "test_partial_closeout_successor_accepts_fresh_plan_target_and_phase_receipts",
+        "reason": "The test uses the real project predecessor and its pre-exact14 target hashes, but the authorized exact14 transaction has already advanced the real manifests to poststate."
+      },
+      {
+        "test": "test_existing_partial_closeout_successor_survives_engine_promotion",
+        "reason": "The test discovers the real current successor, now rev17 RUNNING after exact14 target apply; its stored prehash-bound approval cannot be validated as a rev0 fixture before atomic recovery settlement."
+      }
+    ],
+    "candidate_regression": false,
+    "fixture_state_drift": true
+  },
+  "scope_conflict": {
+    "current_max3_excludes": "tests/test_queue_e2e.py",
+    "unsafe_workarounds_rejected": [
+      "restore fourteen targets to old prestate",
+      "modify real Queue for tests",
+      "skip full suite",
+      "promote with failing full validator"
+    ]
+  },
+  "required_resolution": {
+    "new_foreground_scope_expansion": "Allow tests/test_queue_e2e.py or a frozen self-contained fixture owned by an authorized test target.",
+    "test_requirement": "Successor progression and engine-promotion tests must not depend on mutable real project Queue/Manifest state.",
+    "recovery_candidate_logic_change_required": false
+  },
+  "promotion_performed": false,
+  "live_sync_performed": false,
+  "platform_permission_requested": false,
+  "real_queue_mutation_performed": false,
+  "exact14_targets_rewritten": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

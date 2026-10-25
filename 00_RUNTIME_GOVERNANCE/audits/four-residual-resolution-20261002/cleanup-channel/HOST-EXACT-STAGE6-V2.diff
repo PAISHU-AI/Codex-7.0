@@ -1,0 +1,37 @@
+--- HOST-EXACT-STAGE6-CANDIDATE.py
++++ HOST-EXACT-STAGE6-V2.py
+@@ -102,13 +102,33 @@
+                 and proof.get('authority_evidence_reference'), 'approval binding missing')
+         if role == 'root-a2':
+             require(proof.get('host_higher_priority_contract_allows') is True
+-                    and proof.get('task_owned_project_scan_exception_acknowledged') is True
++                    and proof.get('scan_receipt_sha256') == plan['scan_receipt']['sha256']
+                     and proof.get('best_effort_name_race_accepted') is True
+                     and proof.get('replacement_reference_unique_content_cleared') is True,
+                     'Root must independently settle contract/use/race evidence')
+         else:
+             require(proof.get('independent_platform_permission') is True,
+                     'platform approval must be independent')
++    # Real registered read-only scan is prerequisite; it grants no deletion authority.
++    for key in ('scan_report', 'scan_receipt'):
++        binding = plan[key]
++        require(hashlib.sha256(Path(binding['path']).read_bytes()).hexdigest()
++                == binding['sha256'], 'scan evidence drift')
++    scan = read_json(plan['scan_report']['path'])
++    scan_receipt = read_json(plan['scan_receipt']['path'])
++    require(scan.get('schema') == 'paishu-cleaner/scan-report-v2'
++            and scan.get('mode') == 'SCAN' and scan.get('scan_tier') == 'S1_FAST'
++            and scan.get('mutation_authority') is False
++            and scan.get('cleanup_writes_performed') is False
++            and len(scan.get('roots', [])) == 1
++            and scan['roots'][0]['path'] == ROOT
++            and scan.get('scan_errors') == []
++            and scan['summary']['budget']['status'] == 'complete'
++            and scan['summary']['budget']['entries_seen'] == 6
++            and scan['summary']['budget']['pending_roots'] == []
++            and scan_receipt.get('exit_code') == 0
++            and scan_receipt['NATIVE-STAGE6-SCAN.json']['sha256']
++                == plan['scan_report']['sha256'], 'actual exact-root scan required')
+     # Relevant source/contract drift invalidates the reviewed execution tuple.
+     for source in plan['source_bindings']:
+         path = Path(source['path'])

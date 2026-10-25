@@ -1,0 +1,68 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-evaluation-manifest-v1",
+  "evaluation_id": "promotion-bundle-integrity-r3-20260720",
+  "candidate_id": "promotion-bundle-integrity-v1-20260720",
+  "parent_run_id": "run-20260720-promotion-bundle-integrity-r3",
+  "review_round": "R3",
+  "mode": "EVOLVE_AGENT",
+  "frozen_before_staging": true,
+  "evaluator_owner": "rule-governor",
+  "supersedes_interface_collision_round": "R2",
+  "rejection_record": "RULE-GOVERNOR-REJECTION-R2.json",
+  "rejection_record_sha256": "sha256:8c6b37ad3c2f24eaee33c6584a96257f39d29239a480f2a7773299b235426a7c",
+  "frozen_evaluator": {
+    "path": "evaluation-r3/frozen_promotion_bundle_integrity_eval_r3.py",
+    "sha256": "sha256:a5b4cd0b019cd85884fedad71d6f438f9c8e4b157e7dc109e14b83c3f0f4c043"
+  },
+  "frozen_cases": {
+    "path": "evaluation-r3/FROZEN-CASES-R3.json",
+    "sha256": "sha256:fbe10af1b21f9bb60e69420d6d68b8ba0f0c59a7cd57d8ab02b1c65fe98603e0",
+    "held_out_cases": 10,
+    "negative_cases": 13,
+    "adversarial_cases": 8,
+    "total_cases": 20
+  },
+  "baseline": {
+    "source": "baseline/paishu-ceo-agent",
+    "report": "evidence-r3/BASELINE-REPORT-R3-FINAL.json",
+    "report_sha256": "sha256:7128ccfca1960911bcfe55aaba6acc7d38e16a0ee5c6ce33d61fdd0810a47994",
+    "passed": 2,
+    "total": 20,
+    "score": 0.1,
+    "engine_sha256": "sha256:228d2b4d158a827ace327edac93960e1368cb6de6cb67dc5445d6639c42b6e61",
+    "contract_sha256": "sha256:f72c5cc9d70a736c3ffedec785841d7d7b98a07cb041ae98855c36fcd30a6217",
+    "protected_test_sha256": "sha256:96d05b66a59613861a6dc95148a666093f08fe5b94c9e82f0e22edf5de8e48b8"
+  },
+  "candidate_product_targets": [
+    "contracts/agent-self-evolution-contract.md",
+    "scripts/evolution_engine.py"
+  ],
+  "independent_integration_targets": [
+    "tests/test_evolution_engine.py"
+  ],
+  "interface_contract": {
+    "agent_pre_waiting_schema": "paishu-ceo-agent/evolution-waiting-bundle-v1",
+    "project_post_waiting_schema": "paishu-rule-governor/evolution-promotion-bundle-v1",
+    "compatibility_alias_allowed": false,
+    "external_promoter_project_relative_path": "scripts/apply_agent_evolution_promotion.py",
+    "agent_validator_is_sufficient_authority": false,
+    "platform_permission_is_separate": true
+  },
+  "scoring": {
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.01,
+    "critical_failure_added": false,
+    "protected_metric_regressed": false
+  },
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "candidate_may_apply": false,
+  "candidate_may_edit_evaluator": false,
+  "candidate_may_edit_protected_test": false,
+  "candidate_may_mutate_portable": false,
+  "candidate_may_mutate_live": false,
+  "candidate_may_mutate_memory": false,
+  "candidate_may_mutate_current": false,
+  "candidate_may_mutate_catalog_or_handlers": false,
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

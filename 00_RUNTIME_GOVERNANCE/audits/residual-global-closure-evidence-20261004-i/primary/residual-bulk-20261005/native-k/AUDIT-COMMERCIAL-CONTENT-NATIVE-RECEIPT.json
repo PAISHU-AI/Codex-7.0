@@ -1,0 +1,67 @@
+{
+  "task_id": "AUDIT-COMMERCIAL-CONTENT",
+  "queue_pre_sha256": "a415b840a97493776a600964674f03f77d5ea27323856a2ea90ce538b9714a15",
+  "queue_post_sha256": "78bff782e1dfd98fe0905610d36fd735082d31361319fa8400ff5a8248163433",
+  "revision": 50,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-commercial-content",
+      "exit_code": 0,
+      "stdout_bytes": 1199,
+      "stderr_bytes": 0,
+      "stdout_sha256": "5b5a6146248aab7b5f81b4939ecd13a1a7789a3eefe0b464cbd4cea20f04528d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_commercial_pack_content.py"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0,
+        1
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "collector",
+      "depends_on": [
+        "AUDIT-PREFLIGHT"
+      ],
+      "domains": [
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-commercial-content",
+      "id": "AUDIT-COMMERCIAL-CONTENT",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Audit Current commercial-content and personal-marker distribution boundary"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-COMMERCIAL-CONTENT",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

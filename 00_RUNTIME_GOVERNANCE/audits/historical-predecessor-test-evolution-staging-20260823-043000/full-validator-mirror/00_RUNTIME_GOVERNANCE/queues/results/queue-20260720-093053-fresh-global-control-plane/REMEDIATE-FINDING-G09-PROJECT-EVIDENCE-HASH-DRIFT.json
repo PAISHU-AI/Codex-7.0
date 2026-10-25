@@ -1,0 +1,19 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-FINDING-G09-PROJECT-EVIDENCE-HASH-DRIFT",
+  "outcome": "FAILED",
+  "redacted_summary": "Failed closed because the approved G09 target binding is incomplete. It binds docs/memory/evidence/index.jsonl and the explanatory docs/knowledge/graph-index.md, but the 13 actual stale graph source hashes are stored in unbound docs/knowledge/project-graph.json. The evidence lifecycle also requires appending current evidence and invalidating old capture-time records in unbound docs/memory/invalidations.jsonl; silently rewriting old hashes would violate the project evidence contract. No G09 file was mutated. This queue must not enter its apply barrier, VERIFY, or CLOSEOUT; a replacement fresh lineage must rebind the three actual state files.",
+  "evidence_refs": [
+    "finding:G09-PROJECT-EVIDENCE-HASH-DRIFT",
+    "path:00_RUNTIME_GOVERNANCE/queues/results/queue-20260720-093053-fresh-global-control-plane/REMEDIATE-TARGET-BINDINGS.json",
+    "path:docs/memory/evidence/index.jsonl",
+    "path:docs/memory/invalidations.jsonl:not-bound",
+    "path:docs/knowledge/project-graph.json:not-bound",
+    "path:docs/knowledge/graph-index.md:explanatory-only",
+    "command:python3 -B scripts/audit_project_memory_evidence.py:exit-1:five-mismatches",
+    "command:audit-project-memory.mjs --require-knowledge:exit-1:thirteen-graph-mismatches"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": false
+}

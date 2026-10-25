@@ -1,0 +1,23 @@
+{
+  "schema_version": "paishu-ceo-agent/task-result-v1",
+  "task_id": "REMEDIATE-SLICE-904171b592ee3e859e59165843b50303",
+  "outcome": "SUCCEEDED",
+  "redacted_summary": "The one approved G14 project target now performs a complete read-only union preflight before any restore write. Apply mode aborts before mutation when a target-only path, a type/content conflict, or an active-prompt conflict exists; clean targets use non-deleting rsync while preserving Codex-managed .system and repository-local memory .git metadata.",
+  "evidence_refs": [
+    "finding:G14-RESTORE-UNION-FIRST",
+    "slice:slice-d2c24e967afba32f6cf611e5214d9579",
+    "target:scripts/restore_on_new_mac.sh",
+    "post-sha256:17699521b0964b6a7169f45079acbdf7c1182f3907aa030680483b1d3e649e1a"
+  ],
+  "verification_evidence": [
+    "bash -n scripts/restore_on_new_mac.sh: exit 0",
+    "current-home dry-run: four conflict groups reported and no restore command executed",
+    "clean temporary HOME dry-run: all five union preflights passed and emitted only non-deleting restore actions",
+    "target-only temporary memory sentinel apply: exit 1 with restore_aborted_before_mutation=1",
+    "target-only sentinel remained the sole governed file with sha256 01a7acb3df6d6071b7182e2bcedda05b56a6d1c50ab092718079ec4c601dd822",
+    "restore script contains neither --delete nor rm -rf"
+  ],
+  "sensitive_data_included": false,
+  "raw_session_content_included": false,
+  "runtime_mutation": true
+}

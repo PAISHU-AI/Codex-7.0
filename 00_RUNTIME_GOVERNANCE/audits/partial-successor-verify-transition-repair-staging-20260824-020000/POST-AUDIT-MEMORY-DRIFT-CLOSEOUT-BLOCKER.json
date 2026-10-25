@@ -1,0 +1,64 @@
+{
+  "schema_version": "paishu-rule-governor/post-audit-memory-drift-closeout-blocker-v1",
+  "status": "PARTIAL_CLOSEOUT_MEMORY_SUCCESSOR_REQUIRED",
+  "stage_weighted_completion_percent": 90,
+  "completed": {
+    "post_audit_generator_claim_once": true,
+    "lease_bound_preflight": true,
+    "strict7_generated_once": true,
+    "strict7_validated": true,
+    "generator_same_lease_completed": true,
+    "post_audit_lineage_recorded": true,
+    "fresh_registry_discovery": true,
+    "memory_settlement_lease_cleared": true
+  },
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260823-partial-closeout-remediation-successor.json",
+    "revision": 65,
+    "sha256": "475fe7579119c9df04f71f3b04069f67b88176012bf0f64d606e425bf0e50e84",
+    "state": "PARTIAL",
+    "current_stage": "CLOSEOUT",
+    "running_count": 0,
+    "blocked_downstream_count": 13
+  },
+  "post_audit": {
+    "directory": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/PAISHU-Codex-Global-Audit-20260823-230000",
+    "audit_id": "audit-20260823-230000",
+    "artifact_count": 7,
+    "artifact_set_sha256": "f3ad013582f2fb75bf344561ca1e2a9888db80e6b02e60a603b68bc6dab2cd2f",
+    "strict_validator": "pass",
+    "overall_verdict": "launchable"
+  },
+  "first_stop_and_stable_settlement": {
+    "initial_complete_result": "rejected zero-write because the task requires fresh-memory-settlement-v2 direct inventory evidence",
+    "direct_inventory_difference_count": 64,
+    "portable_digest": "sha256:4ffdb3aba512fdba768c95e21d9038acee016f4e675867b44b4abc2bc073a3bf",
+    "live_digest": "sha256:a1d53d55c9374df37ee2fd4d17598d5ff1faae13ceb514b85ca61d0a727a9bcb",
+    "agent_runtime_mutation": false,
+    "host_side_effect_observed": false,
+    "settlement_status": "drift",
+    "successor_required": true,
+    "durable_memory_union_authorized": false,
+    "final_task_status": "MANUAL_CHECK",
+    "lease_cleared": true
+  },
+  "unreached": [
+    "VERIFY-BUILD-CURRENT-PACKAGE",
+    "VERIFY-RUNTIME-PARITY",
+    "VERIFY-RESTORE",
+    "VERIFY-PACKAGE-FRESHNESS",
+    "VERIFY-CHECKSUM",
+    "VERIFY-RELEASE",
+    "VERIFY-FINAL-STATUS",
+    "REMEDIATE-CLOSEOUT"
+  ],
+  "protected_state": {
+    "current_write": false,
+    "restore_apply": false,
+    "durable_memory_write": false,
+    "exact14_target_write": false,
+    "cleanup_delete": false,
+    "provider_action": false
+  },
+  "required_resume": "Create a fresh governed memory-drift successor; do not unblock Current by mutating or unioning durable memory inside this Queue."
+}

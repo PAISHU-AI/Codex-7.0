@@ -1,0 +1,87 @@
+{
+  "schema_version": "paishu-rule-governor/current-release-status-batch-next-state-blocker-v1",
+  "status": "BLOCKED_AT_FIRST_BATCH_EXPECTATION_FAILURE",
+  "overall_completion_percent": 24,
+  "current_queue_completion_percent": 18,
+  "status_stage_completion_percent": 83,
+  "validator_repair_completion_percent": 100,
+  "queue": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260824-current-release-final-closure.json",
+    "queue_id": "queue-20260824-current-release-final-closure",
+    "run_id": "run-20260824-current-release-final-closure",
+    "revision": 20,
+    "sha256": "186b389751472d37b62b41cb1f0a1e4d2bae18d7ab4a0f1dec5842a83ddd3a83",
+    "state": "RUNNING",
+    "current_stage": "STATUS",
+    "running_count": 0,
+    "lease_count": 0
+  },
+  "completed": {
+    "canonical_init": true,
+    "raw_validator": true,
+    "packet_validator": true,
+    "packet_validator_repair_portable": true,
+    "packet_validator_repair_live": true,
+    "status_terminal_task_count": 10,
+    "status_succeeded_count": 5,
+    "status_manual_check_count": 5,
+    "status_capability_inspection_succeeded": true
+  },
+  "status_results": {
+    "SUCCEEDED": [
+      "STATUS-AGENT-INTEGRITY",
+      "STATUS-CAPABILITY-SURFACES",
+      "STATUS-ROLE-ROUTING",
+      "STATUS-RUNTIME-VERSION",
+      "STATUS-SKILL-LIFECYCLE"
+    ],
+    "MANUAL_CHECK": [
+      "STATUS-MEMORY-EVIDENCE",
+      "STATUS-PACKAGE-FRESHNESS",
+      "STATUS-RESTORE-READINESS",
+      "STATUS-RUNTIME-PARITY",
+      "STATUS-USER-PREFERENCES"
+    ],
+    "READY": [
+      "STATUS-AUTHORITY-DRIFT-FRESHNESS"
+    ],
+    "PENDING": [
+      "STATUS-NEXT-TASK"
+    ]
+  },
+  "first_failure": {
+    "operation": "exact STATUS batch terminal assertion",
+    "reason": "The batch incorrectly asserted that AUDIT-PREFLIGHT must be READY at revision 20. The canonical graph first requires STATUS-AUTHORITY-DRIFT-FRESHNESS and then STATUS-NEXT-TASK.",
+    "queue_write_failure": false,
+    "queue_valid": true,
+    "lease_left_running": false,
+    "rollback_required": false,
+    "rollback_used": false
+  },
+  "current_ready_tasks": [
+    "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+    "AUDIT-G04"
+  ],
+  "cross_stage_action_taken_after_failure": false,
+  "audit_state": {
+    "primary_audit_directory_absent": true,
+    "post_audit_directory_absent": true,
+    "audit_task_claimed": false
+  },
+  "protected_state": {
+    "memory_write": false,
+    "current_write": false,
+    "restore_apply": false,
+    "delete": false,
+    "provider": false,
+    "install": false
+  },
+  "exact_next_boundary": {
+    "queue_pre_revision": 20,
+    "queue_pre_sha256": "186b389751472d37b62b41cb1f0a1e4d2bae18d7ab4a0f1dec5842a83ddd3a83",
+    "next_task": "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+    "then_task": "STATUS-NEXT-TASK",
+    "audit_task_must_not_preempt_status": true,
+    "after_status": "continue fresh AUDIT and classify the five collector MANUAL_CHECK results without treating missing evidence as pass"
+  }
+}

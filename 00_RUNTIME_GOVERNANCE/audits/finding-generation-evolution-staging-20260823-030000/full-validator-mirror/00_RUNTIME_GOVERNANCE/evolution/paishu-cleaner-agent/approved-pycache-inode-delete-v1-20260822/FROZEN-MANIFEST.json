@@ -1,0 +1,77 @@
+{
+  "schema_version": "paishu/cleaner-approved-pycache-evolution-manifest-v1",
+  "candidate_id": "approved-pycache-inode-delete-v1-20260822",
+  "created_at": "2026-08-22T00:00:00+08:00",
+  "route_contract": "CEO_SCOPE_V1",
+  "parent_mode": "REMEDIATE",
+  "evolution_phase": "EVOLVE_AGENT_SAFE_FRONT_HALF",
+  "scope": "GLOBAL_CONTROL_PLANE",
+  "candidate_root": "00_RUNTIME_GOVERNANCE/evolution/paishu-cleaner-agent/approved-pycache-inode-delete-v1-20260822",
+  "exact_candidate_targets": [
+    {
+      "path": "portable-runtime/.codex/agents/paishu-cleaner-agent/scripts/cleanup_engine.py",
+      "pre_sha256": "b38b85f0d6e1f52d4ef7c15981c6cfcc2ac728b3b88291a9ed6ecf96d49c20bd",
+      "candidate_sha256": "32e26d3f2d45ebaed246ae77c89ed413f519f9858c4afb434051be1261ce0feb"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-cleaner-agent/contracts/cleanup-safety-contract.md",
+      "pre_sha256": "34c33fa007f3f41be9b119fd1ed09b69c53413504508bb4906694bbfb70830c2",
+      "candidate_sha256": "c01065a0d2a0d8fbd700eb61ffa7012c313f828c5db76892e3d4b6933a545059"
+    },
+    {
+      "path": "portable-runtime/.codex/agents/paishu-cleaner-agent/tests/test_cleanup_engine.py",
+      "pre_sha256": "617d45ef1341acb94dc046b4227a60280002ff680fa5bfe43dcbc08f7eea3b0e",
+      "candidate_sha256": "dc5454d01bf4315e7e01243ef8a5f52331bf061f80c182394a8d7de3d09efc80"
+    }
+  ],
+  "candidate_tree_hashes": {
+    "staging_normalized_sha256": "aa723caa9624954f3869a611a397b169863fd224ac67bc3bd5d7cb419b082cb9",
+    "staging_file_count": 3,
+    "integration_staging_normalized_sha256": "70be2d2a214ef1066e6e6e99707f242e1e7be3ecbd7d19f691231214553a8bec",
+    "integration_staging_file_count": 15,
+    "hash_excludes": ["__pycache__", "*.pyc"]
+  },
+  "excluded_candidate_residue": {
+    "classification": "excluded_candidate_residue_non_authorized_target",
+    "path": "00_RUNTIME_GOVERNANCE/evolution/paishu-cleaner-agent/approved-pycache-inode-delete-v1-20260822/integration-staging/paishu-cleaner-agent/scripts/__pycache__/cleanup_engine.cpython-314.pyc",
+    "sha256": "41cca79e4795f33c7078f5e4f5a406560861b3b078914d0a1e3e147131495ba5",
+    "size": 227891,
+    "deleted": false,
+    "authorized": false,
+    "included_in_tree_hash": false,
+    "future_rule": "After any approved promotion, a fresh Cleaner SCAN must resample it and present it as a new exact candidate; the old eight-target authorization never covers it."
+  },
+  "capability": {
+    "name": "apply-approved-pycache-v1",
+    "source_report_schema": "paishu-cleaner/scan-report-v2",
+    "plan_schema": "paishu-cleaner/approved-pycache-plan-v1",
+    "approval_schema": "paishu-cleaner/approved-pycache-user-approval-v1",
+    "platform_permission_schema": "paishu-cleaner/approved-pycache-platform-permission-v1",
+    "receipt_schema": "paishu-cleaner/approved-pycache-apply-receipt-v1",
+    "file_scope": "single-link regular .pyc directly under exact __pycache__",
+    "directory_scope": "exact approved empty __pycache__ only",
+    "mutation_order": "canonical sorted files then canonical sorted directories",
+    "partial_failure": "stop and emit exact completed-prefix receipt; same-plan resume requires that receipt"
+  },
+  "forbidden": [
+    "rm-rf",
+    "rmtree",
+    "rename",
+    "quarantine",
+    "glob",
+    "environment-expansion",
+    "arbitrary-argv",
+    "P1-batch-delete",
+    "P3-delete",
+    "Portable-promotion",
+    "Live-sync",
+    "Current-rebuild",
+    "Queue-write",
+    "Memory-write",
+    "cleanup-of-the-eight-real-targets"
+  ],
+  "approved": false,
+  "mutation_authority": false,
+  "platform_permission": false,
+  "promotion_authority": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "paishu-global-audit/status-v1",
+  "audit_id": "audit-20260809-024243",
+  "generated_at": "2026-08-09T03:10:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "phase": "EVIDENCE_ONLY",
+  "mutation_policy": "AUDITED_ASSETS_READ_ONLY",
+  "artifact_write": "ISOLATED_OUTPUT_ONLY",
+  "remediation": "FORBIDDEN_UNTIL_EXPLICITLY_AUTHORIZED",
+  "audited_assets_modified": false,
+  "state_sync_status": "not_updated_read_only_audit",
+  "overall_verdict": "risky",
+  "domains": [
+    {"id":"G01","name":"Runtime authority and Queue execution","status":"fail","summary":"A preserved Queue recorded a non-zero collector as success, and Portable and Live Queue-engine hashes differ.","evidence_ids":["EV-G01-QUEUE-PSEUDOSUCCESS","EV-G01-PORTABLE-ENGINE","EV-G01-LIVE-ENGINE","EV-G01-REGRESSION"],"critical_runtime":true},
+    {"id":"G02","name":"Runtime inventory and source coverage","status":"manual_check","summary":"Only bounded source coverage was available.","evidence_ids":["EV-G10-ARCHIVE-PARTIAL"],"critical_runtime":true,"reason":"No supported complete archived-history listing or pagination receipt was available."},
+    {"id":"G03","name":"Closeout and durable-memory boundary","status":"pass","summary":"Current closeout policy distinguishes a proposal from a memory sync or cleanup action.","evidence_ids":["EV-G03-CLOSEOUT-BOUNDARY"],"critical_runtime":false},
+    {"id":"G04","name":"Execution surface scope","status":"manual_check","summary":"No provider or account surface was accessed.","evidence_ids":["EV-G15-PUBLICATION-BOUNDARY"],"critical_runtime":false,"reason":"Provider-side state was deliberately out of scope."},
+    {"id":"G05","name":"Portable and Live parity","status":"manual_check","summary":"A Queue-engine hash difference was observed without an authorized Live repair.","evidence_ids":["EV-G01-PORTABLE-ENGINE","EV-G01-LIVE-ENGINE"],"critical_runtime":true,"reason":"A2 Live synchronization was not authorized."},
+    {"id":"G06","name":"Control-plane validation","status":"pass","summary":"Focused Queue-engine regression tests and the catalog validator passed after the A1 correction.","evidence_ids":["EV-G01-REGRESSION","EV-G01-CATALOG"],"critical_runtime":true},
+    {"id":"G07","name":"User preference evidence","status":"manual_check","summary":"No preference asset was changed or reclassified.","evidence_ids":["EV-G13-SOURCE-BOUNDARY"],"critical_runtime":false,"reason":"This bounded correction did not audit user-preference content."},
+    {"id":"G08","name":"Project documentation consistency","status":"manual_check","summary":"Only directly relevant policy documents were checked.","evidence_ids":["EV-G03-CLOSEOUT-BOUNDARY","EV-G15-PUBLICATION-BOUNDARY"],"critical_runtime":false,"reason":"No complete project-documentation audit was run."},
+    {"id":"G09","name":"Operational claim traceability","status":"manual_check","summary":"The current correction record is traceable, but historical operational evidence remains partial.","evidence_ids":["EV-G10-THREAD-ITEM22","EV-G10-ARCHIVE-PARTIAL"],"critical_runtime":false,"reason":"Historical source coverage is incomplete."},
+    {"id":"G10","name":"Historical evidence and claim scope","status":"fail","summary":"A user-visible response treated memory-derived leads as confirmed historical events without original-thread coverage.","evidence_ids":["EV-G10-THREAD-ITEM22","EV-G10-ARCHIVE-PARTIAL"],"critical_runtime":false},
+    {"id":"G11","name":"Capability boundary","status":"manual_check","summary":"No provider capability was invoked.","evidence_ids":["EV-G12-READONLY-GUARD"],"critical_runtime":false,"reason":"Only local read-only validation was in scope."},
+    {"id":"G12","name":"Read-only command discipline","status":"pass","summary":"The Queue control now records accepted non-zero collectors as manual review rather than success.","evidence_ids":["EV-G12-READONLY-GUARD","EV-G01-REGRESSION"],"critical_runtime":false},
+    {"id":"G13","name":"Privacy and source attribution","status":"pass","summary":"The correction retains only redacted receipts and excludes raw conversation storage and secrets.","evidence_ids":["EV-G13-SOURCE-BOUNDARY","EV-G10-THREAD-ITEM22"],"critical_runtime":true},
+    {"id":"G14","name":"Restore readiness","status":"manual_check","summary":"No restore operation was run.","evidence_ids":["EV-G14-RESTORE-NOT-RUN"],"critical_runtime":false,"reason":"Restore is outside this A1 correction scope."},
+    {"id":"G15","name":"Publication and package truthfulness","status":"manual_check","summary":"Current policy distinguishes local preview, Portable-only work, and provider publication.","evidence_ids":["EV-G15-PUBLICATION-BOUNDARY"],"critical_runtime":true,"reason":"No provider publication or Current build was performed or verified."}
+  ],
+  "maturity_dimensions": [
+    {"id":"authority_resolved","status":"pass","summary":"Portable is treated as canonical and Live as a separate mirror.","evidence_ids":["EV-G01-PORTABLE-ENGINE","EV-G01-LIVE-ENGINE"]},
+    {"id":"discoverable","status":"manual_check","summary":"Fresh-session discovery was not run.","evidence_ids":["EV-G14-RESTORE-NOT-RUN"],"reason":"No fresh-session check was authorized."},
+    {"id":"loadable","status":"manual_check","summary":"Live parity was not repaired.","evidence_ids":["EV-G01-LIVE-ENGINE"],"reason":"A2 approval is required before Live validation."},
+    {"id":"routable","status":"pass","summary":"The canonical catalog validates with 104 tasks and 15 owner domains.","evidence_ids":["EV-G01-CATALOG"]},
+    {"id":"invocable","status":"manual_check","summary":"Provider capabilities were not invoked.","evidence_ids":["EV-G12-READONLY-GUARD"],"reason":"External execution is out of scope."},
+    {"id":"executable","status":"pass","summary":"Focused local Queue-engine tests passed.","evidence_ids":["EV-G01-REGRESSION"]},
+    {"id":"verifiable","status":"pass","summary":"The preserved Queue now has a specific non-success validation diagnostic.","evidence_ids":["EV-G01-QUEUE-PSEUDOSUCCESS"]},
+    {"id":"reproducible","status":"manual_check","summary":"Historical conversation coverage is partial.","evidence_ids":["EV-G10-ARCHIVE-PARTIAL"],"reason":"Supported history coverage cannot be claimed complete."},
+    {"id":"deliverable","status":"manual_check","summary":"No Current package or provider publication was built.","evidence_ids":["EV-G15-PUBLICATION-BOUNDARY"],"reason":"A2 boundaries were not crossed."},
+    {"id":"governed","status":"pass","summary":"The correction is pre-hash-bound, source-scoped, and redacted.","evidence_ids":["EV-G13-SOURCE-BOUNDARY","EV-G01-REGRESSION"]}
+  ],
+  "authority_map": [
+    {"layer":"project","authority":"project rules","location":"workspace governance documents","state":"current","evidence_ids":["EV-G03-CLOSEOUT-BOUNDARY"]},
+    {"layer":"canonical_portable","authority":"canonical source","location":"Portable Queue engine","state":"current","evidence_ids":["EV-G01-PORTABLE-ENGINE"]},
+    {"layer":"live_runtime","authority":"execution mirror","location":"Live Queue engine","state":"drift","evidence_ids":["EV-G01-LIVE-ENGINE"]},
+    {"layer":"system","authority":"local execution runtime","location":"canonical Python runtime","state":"current","evidence_ids":["EV-G01-REGRESSION"]},
+    {"layer":"plugin","authority":"not used","location":"plugin surface","state":"ambiguous","evidence_ids":["EV-G13-SOURCE-BOUNDARY"]},
+    {"layer":"overlay","authority":"user-skill overlay","location":"runtime controls","state":"current","evidence_ids":["EV-G12-READONLY-GUARD"]},
+    {"layer":"package","authority":"delivery derivative","location":"Current package surface","state":"ambiguous","evidence_ids":["EV-G15-PUBLICATION-BOUNDARY"]},
+    {"layer":"registry","authority":"internal capability registry","location":"Canonical Portable registry","state":"current","evidence_ids":["EV-G01-CATALOG"]},
+    {"layer":"app","authority":"supported user-visible thread API","location":"Codex app receipt boundary","state":"ambiguous","evidence_ids":["EV-G10-THREAD-ITEM22","EV-G10-ARCHIVE-PARTIAL"]}
+  ],
+  "coverage": {
+    "g01_g15":{"completed":15,"total":15,"coverage_percent":100},
+    "static_inventory":{"inventoried_assets":9,"statically_validated_assets":9,"total_assets":9,"coverage_percent":100},
+    "safe_runtime":{"tested":4,"manual_check":2,"unavailable":0,"total":6,"coverage_percent":100}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "revision": 190,
+  "pre_sha256": "89757b355fcee117e14b44fd3498e149b2b301f51e9b8f6c1c82ec994b9c5977",
+  "post_sha256": "72c22cc6dabb279f5c63d263b84f741557cb61ed5620c2eb1652230c40498550",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-portable-runtime",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 2016,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3b3e5f95c13b8d34d0070de5fdd8d627cd826baf95d4837992b9a8232ad4ab7d",
+      "error_class": "validator",
+      "error_code": "VALIDATOR_EXIT_1"
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G01",
+        "G08",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-portable-runtime",
+      "id": "VERIFY-RUNTIME-PARITY",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "runtime-owner",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify affected Portable and Live runtime parity"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-RUNTIME-PARITY",
+      "outcome": "FAILED",
+      "redacted_summary": "Allowlisted handler exited with code 1.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "FAILED"
+  }
+}

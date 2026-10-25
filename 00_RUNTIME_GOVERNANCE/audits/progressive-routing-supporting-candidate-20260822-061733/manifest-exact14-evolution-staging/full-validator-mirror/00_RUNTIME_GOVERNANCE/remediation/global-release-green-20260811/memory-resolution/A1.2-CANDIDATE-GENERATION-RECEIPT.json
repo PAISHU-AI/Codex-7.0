@@ -1,0 +1,185 @@
+{
+  "schema_version": "paishu-ceo-agent/a1.2-candidate-generation-receipt-v1",
+  "receipt_status": "complete_pending_independent_read_only_review",
+  "receipt_created_at": "2026-08-12T01:38:35+08:00",
+  "transaction": {
+    "action_class": "A1",
+    "scope": "candidate_generation_only",
+    "user_authorized_boundary": "no-delete, union-first, per-item minimization/de-identification candidate generation only",
+    "candidate_outputs_are": "proposal_only",
+    "portable_promotion_status": "not_authorized",
+    "independent_review_status": "pending"
+  },
+  "plan_and_preflight_bindings": {
+    "successor_preflight_report": {
+      "path": "memory-resolution/A1.2-CANDIDATE-GENERATION-SUCCESSOR-CURRENT-HASH-REPORT.md",
+      "sha256": "d0d960a4d7273aa810367d3b2f8484b6e10181e9bb27ee5be628bbd6db7deb36"
+    },
+    "required_frozen_plans": [
+      {
+        "path": "memory-resolution/A1.2-MINIMIZATION-DEIDENTIFICATION-FROZEN-PLAN.md",
+        "sha256": "3b5d4c7be8d03ae11dec818e7d684680ad50cc9204745573351e2a15ebfe51c1"
+      },
+      {
+        "path": "memory-resolution/A1.2-CANDIDATE-GENERATION-FROZEN-PLAN.md",
+        "sha256": "c5c3b5c260c150c1ceb90fa371b42c2a978430f8e5ef19c668cb5a06ff9f25df"
+      }
+    ],
+    "upstream_inputs": [
+      {
+        "path": "memory-resolution/A1.2-MINIMIZATION-DEIDENTIFICATION-CURRENT-HASH-REPORT.md",
+        "sha256": "dc59a24f65267b02cefaa77bf76e5b1bcb6ea6881b3f6762b3a2ade0047e5fba"
+      },
+      {
+        "path": "memory-resolution/A1.1-MEMORY-DECISIONS.jsonl",
+        "sha256": "4fe52230762783d5f84a5eb1c9de61219e26f808129fccbe95e264ce7146ae92"
+      },
+      {
+        "path": "memory-resolution/A1.1-CCO-SEMANTIC-REVIEW.json",
+        "sha256": "05a090fc7843b72eb685e374cedd10cd818a1505c2507a1cded81544dc3e98e6"
+      }
+    ],
+    "preflight_result": {
+      "verified_at": "2026-08-12T01:30:45+08:00",
+      "successor_and_upstream_bindings_matched": true,
+      "six_source_and_portable_preconditions_matched": true,
+      "candidate_output_directory_was_absent": true,
+      "generation_receipt_was_absent": true,
+      "fail_closed_on_drift": true
+    }
+  },
+  "cco_owner_evidence": {
+    "handoff_path": "CEO-to-CCO bounded semantic-minimization task",
+    "owner_agent": "paishu-cco-agent",
+    "support_task": "cco_memory_semantic_review",
+    "owner_scope": "restricted-memory semantic minimization and de-identification only",
+    "owner_reported_checks": {
+      "six_source_hashes_rechecked": true,
+      "six_portable_preconditions_rechecked": true,
+      "schema_quota_and_negative_checks_passed": true,
+      "excluded_rows_not_read_extracted_or_written": true
+    },
+    "not_an_external_certification": true
+  },
+  "generated_outputs": [
+    {
+      "decision_id": "a1.1.memory.001",
+      "allowed_read_unit": "one manually bounded output-governance rule proposition",
+      "source_fingerprint": "a6c796ccd00b7ade2d74faa0a641c4775b7dba65512685b4a7243d262657b936",
+      "portable_precondition": "absent",
+      "artifact_path": "memory-resolution/a1.2-candidates/a1.1.memory.001.sanitized-minimal-candidate.json",
+      "artifact_sha256": "5ea987f6bb736eb7240471df14a79fe8eb037671e8b9789f7fd09aa8c0003780",
+      "artifact_kind": "sanitized_candidate",
+      "candidate_status": "proposal_only",
+      "portable_promotion_status": "not_authorized",
+      "redaction_negative_checks": "pass"
+    },
+    {
+      "decision_id": "a1.1.memory.002",
+      "allowed_read_unit": "one manually bounded memory-governance rule proposition",
+      "source_fingerprint": "2ebb6783acf853c40dabd505e4829dd5e6fb2fb55c14a3872ed765aec980658d",
+      "portable_precondition": "absent",
+      "artifact_path": "memory-resolution/a1.2-candidates/a1.1.memory.002.sanitized-minimal-candidate.json",
+      "artifact_sha256": "76dd070c677d581153d7aab125687f03d0ebd94cd122fc2c5d9823dd60154717",
+      "artifact_kind": "sanitized_candidate",
+      "candidate_status": "proposal_only",
+      "portable_promotion_status": "not_authorized",
+      "redaction_negative_checks": "pass"
+    },
+    {
+      "decision_id": "a1.1.memory.013",
+      "allowed_read_unit": "one manually bounded current-preference proposition",
+      "source_fingerprint": "cf26411d0c2c6adfa01cfdc8235fe472fd9835f1680191f7196243927aaf3d12",
+      "portable_precondition": "40df72b094e5ab36250595e08b0eb9d7b9a638858ab2e7c05ac2527c77b8d54c",
+      "artifact_path": "memory-resolution/a1.2-candidates/a1.1.memory.013.sanitized-minimal-candidate.json",
+      "artifact_sha256": "4abbe6c0da1aaed8c1a02c1f43e1a4e836c51303ec7422fa2139030be0192efb",
+      "artifact_kind": "sanitized_candidate",
+      "candidate_status": "proposal_only",
+      "portable_promotion_status": "not_authorized",
+      "redaction_negative_checks": "pass"
+    },
+    {
+      "decision_id": "a1.1.memory.008",
+      "allowed_read_unit": "human-selected segment fingerprints only; zero selected in this transaction",
+      "source_fingerprint": "6e7daee05e87459041cd9e26572e079907f82a128139300655cd7c94800efab9",
+      "portable_precondition": "d9b97a6a7bdffcc7ddec359965ba75252b76d64c83619e0d5eb1fddc8654bf34",
+      "artifact_path": "memory-resolution/a1.2-candidates/a1.1.memory.008.segment-fingerprint-union-proposal.json",
+      "artifact_sha256": "7eccff2e20061de2e1a1a32081a1bd0ccfd9d879360ab7c746cfbf574a95ff16",
+      "artifact_kind": "segment_fingerprint_union_proposal",
+      "candidate_status": "proposal_only",
+      "portable_promotion_status": "not_authorized",
+      "redaction_negative_checks": "pass"
+    },
+    {
+      "decision_id": "a1.1.memory.009",
+      "allowed_read_unit": "human-selected segment fingerprints only; zero selected in this transaction",
+      "source_fingerprint": "5479f8014f690f3488a75694c0e4348ae39fe10a355c9c25bfe1456669b909d2",
+      "portable_precondition": "1bdfd6a8218c1e83fb3618d7d478e5a45724e16174000388bd6192b76fba54c5",
+      "artifact_path": "memory-resolution/a1.2-candidates/a1.1.memory.009.segment-fingerprint-union-proposal.json",
+      "artifact_sha256": "736bedaae02209827e15c20834ee0d00370ec4fff6e6304a32fbdcdfccfe814a",
+      "artifact_kind": "segment_fingerprint_union_proposal",
+      "candidate_status": "proposal_only",
+      "portable_promotion_status": "not_authorized",
+      "redaction_negative_checks": "pass"
+    },
+    {
+      "decision_id": "a1.1.memory.011",
+      "allowed_read_unit": "human-selected segment fingerprints only; zero selected in this transaction",
+      "source_fingerprint": "8a01d891e01b2e5cce153e316b61e587193483237cea2d76512c7055248f8d7e",
+      "portable_precondition": "6f6199dcc2bd3890dc3971cd947241d0be5b9160e96237edd2c4672591d0638a",
+      "artifact_path": "memory-resolution/a1.2-candidates/a1.1.memory.011.segment-fingerprint-union-proposal.json",
+      "artifact_sha256": "fc27b2c776b3df093c4ecf0f739d2380a8aecea215f2a5f8b71dd38a6aa9f28e",
+      "artifact_kind": "segment_fingerprint_union_proposal",
+      "candidate_status": "proposal_only",
+      "portable_promotion_status": "not_authorized",
+      "redaction_negative_checks": "pass"
+    }
+  ],
+  "coverage": {
+    "sanitized_candidates": 3,
+    "zero_selected_union_proposals": 3,
+    "total_in_scope": 6,
+    "excluded_full_record_rows": [
+      "a1.1.memory.003",
+      "a1.1.memory.004",
+      "a1.1.memory.005",
+      "a1.1.memory.006",
+      "a1.1.memory.007",
+      "a1.1.memory.010",
+      "a1.1.memory.012"
+    ],
+    "excluded_rows_attestation": "not read, extracted, written, or represented by an output artifact in this transaction"
+  },
+  "post_generation_validation": {
+    "method": "deterministic local schema, coverage, source-hash, portable-precondition, quota, and negative-pattern validation",
+    "result": "pass",
+    "bindings_checked": 6,
+    "source_hashes_checked": 6,
+    "portable_preconditions_checked": 6,
+    "candidate_schema_coverage": 6,
+    "sensitive_pattern_check": "pass",
+    "no_raw_source_text_in_receipt": true,
+    "promotion_receipt_remains_absent": true
+  },
+  "explicit_non_actions": {
+    "portable_promotion_or_merge": false,
+    "live_sync_or_mutation": false,
+    "current_rebuild_or_mutation": false,
+    "evidence_index_or_invalidation_write": false,
+    "queue_action": false,
+    "a1_3_action": false,
+    "a2_action": false,
+    "deletion_or_cleaner_action": false,
+    "provider_remote_or_permission_action": false,
+    "release_or_restore_claim": false
+  },
+  "next_safe_action": "independent read-only review of the six proposal-only artifacts and this receipt; no candidate may auto-promote",
+  "paishu_meta": {
+    "updated_at": "2026-08-12T01:38:35+08:00",
+    "last_verified_at": "2026-08-12T01:38:35+08:00",
+    "authority_scope": "project_remediation_evidence",
+    "freshness_status": "current_at_receipt_creation",
+    "supersedes": null,
+    "superseded_by": null
+  }
+}

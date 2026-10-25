@@ -1,0 +1,59 @@
+{
+  "revision": 84,
+  "record": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": null,
+    "definition": {
+      "action_class": "A1",
+      "applies_to": [
+        "AUDIT",
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "depends_on": [
+        "STATUS-RUNTIME-PARITY",
+        "AUDIT-RESTORE-DRY-RUN",
+        "AUDIT-PACKAGE-FRESHNESS",
+        "AUDIT-COMMERCIAL-CONTENT"
+      ],
+      "domain_owner": true,
+      "domains": [
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": null,
+      "id": "AUDIT-G15",
+      "kind": "domain-assessment",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "AUDIT",
+      "timeout_seconds": 180,
+      "title": "Assess G15 Sync and Deliverability"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "AUDIT-G15",
+      "outcome": "MANUAL_CHECK",
+      "redacted_summary": "I current freshness is assessed from actual H collector outcomes below; no G15 stale finding is invented to obtain a rebuild. Mandatory14 and healthy or ordinary fixed6 follow real post14 evidence and exact Root decisions. Actual AUDIT-PACKAGE-FRESHNESS status=MANUAL_CHECK; command evidence is bound below.",
+      "evidence_refs": [
+        "native:STATUS-RUNTIME-PARITY:113a3b631e0ebb00f943c096d8ba9c27a4c8acb2f1c05b6d922467f2da7c6d76",
+        "native:AUDIT-RESTORE-DRY-RUN:6b31b23d000235c97ca6da627630c9ac1fa9fb081ec3b7857b6a6aed43aa1fac",
+        "native:AUDIT-PACKAGE-FRESHNESS:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native:AUDIT-COMMERCIAL-CONTENT:5b5a6146248aab7b5f81b4939ecd13a1a7789a3eefe0b464cbd4cea20f04528d",
+        "Root-I-Live188:e325d6a3d8b27ed34801d4b0ff9cde16c0b3c17690d9b9b125136e4425d4f660",
+        "Root-bounded18:57884cd0bfe98488c254036c1801e0ffbda8ea43b98c010a220b7128d097ef71",
+        "Root-G-Host-schema:a38e0325f579baebce36d66adc35f0cdf67bc0cd36373cc90a0a9b174c32ade3"
+      ],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "MANUAL_CHECK"
+  },
+  "queue_sha256": "4662397bca408c9dd333228e9a78e36268f98608f0f0537ec12b723f2de60b85"
+}

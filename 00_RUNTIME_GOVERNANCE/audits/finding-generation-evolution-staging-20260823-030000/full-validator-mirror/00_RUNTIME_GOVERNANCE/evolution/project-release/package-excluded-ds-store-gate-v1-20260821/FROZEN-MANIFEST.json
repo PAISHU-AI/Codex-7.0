@@ -1,0 +1,134 @@
+{
+  "schema": "paishu-project-release/package-excluded-ds-store-gate-frozen-v1",
+  "candidate_id": "package-excluded-ds-store-gate-v1-20260821",
+  "created_at": "2026-08-21T00:00:00+08:00",
+  "authority_scope": "project-release-candidate-staging-only",
+  "status": "FROZEN",
+  "mutation_authority": false,
+  "apply_available": false,
+  "approved": false,
+  "source_route": "PAISHU Source Route",
+  "owned_root": "00_RUNTIME_GOVERNANCE/evolution/project-release/package-excluded-ds-store-gate-v1-20260821",
+  "policy_intent": {
+    "allow": "A release-only tolerated warning when every remaining residue is a regular non-symlink .DS_Store and the Current package contract plus ZIP hygiene prove .DS_Store exclusion.",
+    "block": [
+      "__pycache__",
+      ".pyc",
+      ".pyo",
+      "unknown residue",
+      "directory residue",
+      "symlink residue",
+      "package-contract exclusion drift",
+      "any .DS_Store ZIP member"
+    ],
+    "cleanup_authority": false,
+    "cleaner_report_contract_preserved": true,
+    "p0_receipt_contract_preserved": true
+  },
+  "frozen_targets": [
+    {
+      "path": "scripts/final_release_check.sh",
+      "sha256": "e8886bac77a89c4db91d40de64d8e846dc4a72c3b1037ff10280dcf141084b79",
+      "size": 25339,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/clean_after_delivery.py",
+      "sha256": "905405ebcbed2928accd0bc31ca0fe56fb9fa91cb12ab1da4eb1d5995b8e1915",
+      "size": 12209,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/current_package_contract.py",
+      "sha256": "ab2be0a0232a65ec0f5da754afd068ce5bbcc1d8268d9989bd1526a82482a5cb",
+      "size": 10865,
+      "mode": "0644"
+    },
+    {
+      "path": "tests/test_post_delivery_closeout_contract.py",
+      "sha256": "089ba26eb0264242dc6b268861f20976fb6c09b573f6ea5070a1fc769f7b7cdd",
+      "size": 10934,
+      "mode": "0644"
+    },
+    {
+      "path": "tests/test_current_package_contract.py",
+      "sha256": "6ba50ce12d665d9241e92e693dbbc00c862968ba0d6c58b72e422e2255442066",
+      "size": 9344,
+      "mode": "0644"
+    },
+    {
+      "path": "tests/test_current_only_asset_policy.py",
+      "sha256": "caea7584e58061a3d370de786a564fe46c54f816461583672edb96c4b9ec81b9",
+      "size": 10859,
+      "mode": "0644"
+    },
+    {
+      "path": "tests/test_active_consumer_docs_contract.py",
+      "sha256": "21f378af43b6467e426ce9d6be276bd52cf9fb86059ee8497f542d752beccd13",
+      "size": 8024,
+      "mode": "0644"
+    }
+  ],
+  "actual_residue_snapshot": {
+    "captured_read_only": true,
+    "candidate_count": 4,
+    "items": [
+      {
+        "path": "输出/.DS_Store",
+        "sha256": "88be52481de046d75d0bfb427d2d4e345c5e3ab33086beae40a4eb7705160478",
+        "size": 10244,
+        "mode": "0644",
+        "regular": true,
+        "symlink": false
+      },
+      {
+        "path": "输出/开发原型/.DS_Store",
+        "sha256": "5fae09956845b5a601364a549ae3c01bd5323e60bf95f0aecb60a6c21dc24b34",
+        "size": 6148,
+        "mode": "0644",
+        "regular": true,
+        "symlink": false
+      },
+      {
+        "path": "输出/开发输出/.DS_Store",
+        "sha256": "1f2221205b5e0174592b921264c89ebb52273d91aba2016ed0fdc4bbdd66905c",
+        "size": 8196,
+        "mode": "0644",
+        "regular": true,
+        "symlink": false
+      },
+      {
+        "path": "输出/资产包工作区/.DS_Store",
+        "sha256": "3336dbf32f05e24bd998175a25efd2fdcfd9e2f9b6f4f9bbb2cd044c4ba108b9",
+        "size": 10244,
+        "mode": "0644",
+        "regular": true,
+        "symlink": false
+      }
+    ],
+    "note": "The previously reported fifth path was absent at freeze time; fixtures still cover five regular .DS_Store files as required."
+  },
+  "required_fixtures": [
+    "five_current_ds_store_pass",
+    "one_pyc_block",
+    "directory_block",
+    "symlink_block",
+    "mixed_block",
+    "package_contract_drift_block",
+    "zip_contains_ds_store_block",
+    "zero_residue_pass",
+    "no_mutation"
+  ],
+  "excluded_actions": [
+    "modify actual scripts",
+    "modify actual tests",
+    "modify Current",
+    "delete or move residue",
+    "write Portable or Live runtime",
+    "grant cleanup authority"
+  ],
+  "terminal_states": [
+    "WAITING_APPROVAL",
+    "REJECTED"
+  ]
+}

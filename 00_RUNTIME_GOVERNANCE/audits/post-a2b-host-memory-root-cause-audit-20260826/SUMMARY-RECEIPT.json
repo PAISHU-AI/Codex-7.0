@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "EVENT-TIMELINE.json": "b04af7e30f505e78b2cb7947f3bb70a3aa4c04dccbe2213c6d7b51ad6e967dcf",
+    "MECHANISM-EVIDENCE.json": "5a78082be6a799b7412b19d9d1d6a2fe341cfe6e6dab705ea0946da462b5c521",
+    "REPAIR-CLOSURE-PROPOSAL.json": "fe269ee83b66dbbb6431e8f2e11d9ad38df6b59b7d237dfecba1402f87b1e1b8",
+    "ROOT-CAUSE-REPORT.md": "a6d90a436a82f9917c43e68550c85f0343760afe6c2edb0003808fe65b75887e"
+  },
+  "classification": "PROBABLE_CODEX_HOST_MANAGED_MEMORY_RECONCILIATION",
+  "confidence": "high-mechanism-correlation-but-not-per-file-attribution",
+  "mutation_authority": false,
+  "next_safe_action": {
+    "minimum_external_state_change": "supported Codex Host restart/reinitialization; no process kill, config edit, service disablement, or Memory write is authorized here",
+    "operation": "supported-host-memory-quiescence-probe",
+    "requirements": [
+      "restart or otherwise reinitialize the Codex Host through a supported user action so current generate_memories=false is loaded before Memory startup",
+      "observe one complete Host Memory startup/turn boundary",
+      "prove no pending/running/leased memory job and no new memory_consolidate_global completion",
+      "prove the 261-file Live tree remains byte/path stable during the observation window",
+      "only then freeze a new exact63 target/prehash plan; do not reuse prior authorization"
+    ]
+  },
+  "progress": {
+    "evidence_binding": "20/20",
+    "mechanism_audit": "35/35",
+    "overall": "95/100_manual_check",
+    "repair_boundary": "15/15",
+    "timeline_and_attribution": "25/25"
+  },
+  "raw_values_emitted": false,
+  "rollback": "not_required_read_only_audit",
+  "schema_version": "paishu-memory/post-a2b-root-cause-summary-receipt-v1",
+  "status": "manual_check",
+  "writes": {
+    "audit_evidence": 5,
+    "current": 0,
+    "live": 0,
+    "memory": 0,
+    "portable": 0,
+    "queue": 0
+  }
+}

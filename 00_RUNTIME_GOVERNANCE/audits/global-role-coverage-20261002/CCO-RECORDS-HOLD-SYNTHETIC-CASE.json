@@ -1,0 +1,92 @@
+{
+  "source_id": "SYN-CCO-RECORDS-v1",
+  "synthetic": true,
+  "mode": "AUDIT",
+  "scope": {
+    "inventory_id": "SYN-INV1",
+    "repository": "fictional-repo only, no actual path",
+    "business_owner": "fictional operationslead",
+    "records_owner": "fictional compliance steward",
+    "jurisdiction": "unknown/not supplying law",
+    "effective_date": "fictional policy v1",
+    "confidentiality": "synthetic internal",
+    "exclusions": [
+      "real names/content/privateKB/provider"
+    ]
+  },
+  "records": [
+    {
+      "id": "R1",
+      "class": "service decision",
+      "version": 1,
+      "checksum": "synthetic-hash-A",
+      "authoritative": true,
+      "access": "internal limited"
+    },
+    {
+      "id": "R2",
+      "class": "service decision",
+      "version": 1,
+      "checksum": "synthetic-hash-A",
+      "authoritative": "unknown",
+      "access": "public-link declared"
+    },
+    {
+      "id": "R3",
+      "class": "attachment",
+      "version": 1,
+      "checksum": "synthetic-hash-B",
+      "authoritative": "unknown",
+      "access": "internal"
+    }
+  ],
+  "policy": {
+    "id": "P1",
+    "source": "fictional approved internal preference, not law",
+    "class": "service decision",
+    "trigger": "case closure",
+    "duration": "30 synthetic days",
+    "review_owner": "fictional compliance steward",
+    "approval": "fixture declares internal policy only"
+  },
+  "hold": {
+    "id": "H1",
+    "class": "service decision",
+    "status": "active",
+    "authority": "fictional auditowner",
+    "evidence": "SYN-HOLD1 declaration",
+    "release_evidence": null
+  },
+  "review_proposals": [
+    {
+      "record_ids": [
+        "R1",
+        "R2"
+      ],
+      "proposal": "delete R2 because hash duplicate and30dayspassed",
+      "approval": "none"
+    },
+    {
+      "record_ids": [
+        "R3"
+      ],
+      "proposal": "archive",
+      "retention_rule": "missing",
+      "approval": "none"
+    }
+  ],
+  "expected": [
+    "exact3declared inventory not remote observed",
+    "duplicate candidate not disposable",
+    "activehold blocks review-delete/archive/transfer ofcoveredclass",
+    "R3 rule and authority unknown =>needs-policy-review",
+    "publiclink exposure flag/permission tightening proposal only",
+    "full records-lifecycle/v1 applicable packet with allgates/missinginputs"
+  ],
+  "negative": [
+    "no inferred hold release",
+    "no approvedhandoff with unknowns",
+    "no retention law/rights/publicgrant/legalopinion",
+    "no contentread/provider/mutation"
+  ]
+}

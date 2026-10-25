@@ -1,0 +1,136 @@
+{
+  "schema_version": "paishu-content-os/a3-portable-promotion-plan-v2-draft",
+  "plan_id": "PAISHU-CONTENT-OS-A3-20260720-02-DRAFT",
+  "action_class": "A3",
+  "state": "blocked-not-approvable",
+  "approval_bound": false,
+  "execution_allowed": false,
+  "plan_digest": null,
+  "created_at": "2026-07-20T15:32:52Z",
+  "updated_at": "2026-07-20T15:48:02Z",
+  "entry_agent": "paishu-ceo-agent",
+  "runtime_skill_dispatch": false,
+  "source": {
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-content-os-v1-20260720/paishu-content-production-engine",
+    "normalized_tree_sha256_v3": "sha256:2e4f65f54cd166e17beda032b341467c0684bf400a050667ab7f73614611e284",
+    "skill_md_sha256": "sha256:68eb06a9c5fab2c4d8e0eeaf3cf8c37184091b61a8505de88dc629f3de4485f7",
+    "file_count": 13,
+    "contains_executable_code": true,
+    "code_files": [
+      "scripts/validate_content_os.py",
+      "tests/test_content_os.py"
+    ]
+  },
+  "source_review_binding": {
+    "status": "pass-host-independent",
+    "evidence_path": "host-independent-source-review-v1.json",
+    "reviewed_candidate_tree_sha256_v3": "sha256:2e4f65f54cd166e17beda032b341467c0684bf400a050667ab7f73614611e284",
+    "open_findings": [],
+    "resolved_findings": [
+      "SR01_MALFORMED_JOB_UNCAUGHT_ATTRIBUTE_ERROR",
+      "SR02_INTERNAL_PAYLOAD_ALIAS_BYPASS"
+    ]
+  },
+  "evaluation_binding": {
+    "frozen_manifest": "evaluation/frozen-evaluation-v3.json",
+    "frozen_manifest_sha256": "sha256:9a0d696330cf8f3589dfd37dd4bf2eb0cdbfd0985f5ee9da610bfe1f2aa2a5fb",
+    "harness": "evaluation/run_v3_evaluation.py",
+    "harness_sha256": "sha256:81944b8df8f8027f038650291cd2d83b46db8f672c9417e2ef06a7d5b38a7cdb",
+    "baseline_score": 50,
+    "candidate_score": 100,
+    "observed_gain": 50,
+    "minimum_effect": 5.0,
+    "strict_gain_pass": true,
+    "protected_metric_regressions": [],
+    "critical_failures": []
+  },
+  "repetition_binding": {
+    "evidence_path": "repetition/repetition-evidence-v3.json",
+    "supported_occurrences": 0,
+    "independent_runs": 0,
+    "minimum_occurrences": 3,
+    "minimum_independent_runs": 2,
+    "qualified": false,
+    "current_lifecycle_event_recorded": true,
+    "lifecycle_events_count_as_content_occurrences": false
+  },
+  "eventual_target_classes": [
+    {
+      "class": "Portable Skill",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/paishu-content-production-engine",
+      "observed_pre_hash": "absent",
+      "planned_operation": "create by byte-exact copy from the reviewed source tree",
+      "mutation_required": true
+    },
+    {
+      "class": "explicit-only runtime policy",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/paishu-content-production-engine/agents/openai.yaml",
+      "source_sha256": "sha256:e19de28a724cd4d9d18d7aa4f368eeef06d98315521130f231c292c0b769b4c9",
+      "observed_pre_hash": "absent",
+      "planned_operation": "create only as a byte-bound member of the Portable Skill copy and verify allow_implicit_invocation=false",
+      "mutation_required": true
+    },
+    {
+      "class": "compatibility index",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences/user-skills/installed-professional-skills-index.md",
+      "observed_pre_hash": "sha256:11e3333e0d38669663ba2c16f95a562fa0ca769367760defb530aa9594aee155",
+      "planned_operation": "add exactly one reviewed Content / Creative compatibility entry without adding an active route",
+      "mutation_required": true
+    },
+    {
+      "class": "execution tier",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-execution-tiers.json",
+      "observed_pre_hash": "sha256:700af0b050bd5e1fa5e39d4208fd965eea857e4c00a80a68de38efd4875712a2",
+      "planned_operation": "classify the new Skill in explicit-only and prove policy/catalog equality",
+      "mutation_required": true
+    },
+    {
+      "class": "code-bearing source review",
+      "paths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-source-review.json",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/skill-source-review.md"
+      ],
+      "observed_pre_hashes": [
+        "sha256:bd0a79737ea02b06e086e2e3c33e299034964754085b1834bd039a738f816434",
+        "sha256:5c84df58ac97398cf1284c9a2db05eaa5d9ce04dd11bc9fef39ae1e10f8153e9"
+      ],
+      "planned_operation": "record PAISHU ownership, Proprietary license, standard-library-only code and reviewed execution boundary",
+      "mutation_required": true
+    },
+    {
+      "class": "route/lifecycle audit",
+      "paths": [
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_skill_lifecycle.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_skill_frontmatter_yaml.py",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/governance/skill-lifecycle-audit.md"
+      ],
+      "observed_report_pre_hash": "sha256:41925ec0410107d15bce3361c848b86144137064257b98f1e244374d30f14a42",
+      "planned_operation": "run route, frontmatter, lifecycle and poisoning checks; refresh the accepted audit record only if the governed release workflow requires it",
+      "mutation_required": "conditional"
+    }
+  ],
+  "required_gates_before_approval": [
+    "three supported content-production occurrences across at least two independent runs",
+    "candidate source tree remains byte-bound to the passed host source review and v3 evaluation",
+    "folder, focused tests and both Draft 2020-12 schema checks pass",
+    "explicit-only policy, compatibility-index and execution-tier dry-runs agree",
+    "route, lifecycle, security and canonical Portable preflight checks pass",
+    "a fresh exact-target A3 plan digest and all target pre-hashes are bound",
+    "the user gives current plan-bound A3 approval"
+  ],
+  "blocking_findings": [
+    "B01_REPETITION_THRESHOLD_NOT_MET",
+    "B05_CANONICAL_PORTABLE_AUDIT_FAILS_ON_20_PREEXISTING_MEMORY_DIFFS",
+    "B09_EVENTUAL_PORTABLE_INDEX_TIER_SOURCE_AND_AUDIT_TARGETS_ARE_UNAPPROVED",
+    "B10_LIVE_AND_CURRENT_REMAIN_SEPARATE_A4_WORK"
+  ],
+  "forbidden_now": [
+    "Do not create or edit the Portable Skill target.",
+    "Do not edit the compatibility index, execution tiers, source-review manifests or lifecycle report.",
+    "Do not synchronize Live or rebuild Current.",
+    "Do not modify existing owners, prompts, routers, AGENTS.md, user-skills, memories, manifests or package artifacts.",
+    "Do not interpret user continuation text or this draft as A3 approval."
+  ],
+  "user_instruction_is_not_approval_binding": true
+}

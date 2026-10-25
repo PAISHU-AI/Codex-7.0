@@ -1,0 +1,99 @@
+{
+  "schema_version": "paishu-rule-governor/agent-portable-promotion-proposal-v1",
+  "proposal_id": "HISTORICAL-PREDECESSOR-TEST-ONLY-PORTABLE-PROMOTION-20260823-043000",
+  "status": "WAITING_APPROVAL",
+  "action_class": "A1",
+  "mutation_authority": false,
+  "authorized_now": false,
+  "runtime_mutation_performed": false,
+  "handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "EVOLVE_AGENT",
+    "match_reason": "ceo_upgrade_requires_separate_evaluated_run",
+    "scope": "CEO_EVOLUTION"
+  },
+  "source_bindings": {
+    "compensation_receipt_sha256": "98e9754083d5f6cea4be825a702c14cb95f7f0f662e3d4c88790614d1b169c4b",
+    "immutable_rev111_fixture_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/evolution/paishu-ceo-agent/historical-predecessor-validator-v1-20260823/full-validator-mirror/00_RUNTIME_GOVERNANCE/queues/queue-20260822-160500-progressive-routing-full-closure-successor.json",
+    "immutable_rev111_fixture_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "terminated_rev112_queue_sha256": "9be6a9ccbada9416238584f491709d863757e24d524bdf1fe5bb1181bba441c8",
+    "fresh_rev105_queue_sha256": "634ba05704e66818d7cbb713b99a414289ca707ed94fd157b03a0ce49f73b057",
+    "task_queue_sha256": "68927167655036e458719a6be2748194c66d5b89056e34b1d3711ad85441d3e6"
+  },
+  "target_bindings": [
+    {
+      "target": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_historical_predecessor_validator.py",
+      "source": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/historical-predecessor-test-evolution-staging-20260823-043000/candidate/paishu-ceo-agent/tests/test_historical_predecessor_validator.py",
+      "pre_sha256": "1f5b583aca10b55644c14acff1d724510efbca8739f67902f134bb204e6c1f5f",
+      "post_sha256": "19a2a2af544975a654775ca406361a7ea4ae4f8e278f765547e192ae2e49f445",
+      "mode": "0644",
+      "operation": "atomic-replace"
+    }
+  ],
+  "digests": {
+    "target_set_sha256": "ebfc9f41bb68ecfea6c643ce5b5acf355ff9cf408480e014b8a603b632c99bb3",
+    "apply_sha256": "0ae114fcc2c1683564a28422a84c04b25fa2e132752fb7b3f49e2318012db2fb",
+    "candidate_tree_sha256": "4c498a80611264adc10a41c4aa7023840c6301be269bab9eda934fd361c83228",
+    "closure_sha256": "e4be2ea9a4c6582b1d08b845f42b79946431e49f040d1379dc527afbd77e63e2",
+    "plan_sha256": "fe1220554f7b676afcc5e7678ef8f7817756fd6137725c2ceacc1ba7116b74c0"
+  },
+  "digest_inputs": {
+    "target_order": [
+      "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_historical_predecessor_validator.py"
+    ],
+    "closure_required_gates": [
+      "focused-historical-10",
+      "legacy-catalog-drift",
+      "exact14-12",
+      "transaction-nonmanifest-12",
+      "finding-generator-compat-17",
+      "portable-only-full-786",
+      "routing-35",
+      "governance-master-8",
+      "syntax",
+      "secret-scan"
+    ],
+    "plan_prohibited": [
+      "task_queue.py",
+      "Live",
+      "Current",
+      "Queue",
+      "Audit originals",
+      "Finding originals",
+      "Manifest",
+      "Memory",
+      "Skill",
+      "delete",
+      "install",
+      "provider",
+      "publish",
+      "permission",
+      "restore apply"
+    ]
+  },
+  "digest_spec": "UTF-8 canonical JSON with sorted keys, compact separators and no trailing newline; target/apply/candidate-tree/closure/plan objects use the same schemas and field order-independent projections as the prior Rule Governor proposal.",
+  "apply_contract": {
+    "writer": "independent Rule Governor",
+    "preflight": "Reverify proposal file SHA, one source posthash, one target prehash/mode/no-symlink/parent, immutable rev111 fixture SHA, rev112/rev105 Queue SHA and protected surfaces.",
+    "operation": "one preimage-bound atomic replace",
+    "rollback": "restore the single bound preimage on any apply or postgate failure",
+    "postgates": [
+      "one-target source-to-Portable byte parity",
+      "focused historical tests 10/10",
+      "rev112 terminal rejection",
+      "exact14 and nonmanifest regressions",
+      "full real Portable-only CEO validator",
+      "syntax and secret scan",
+      "task_queue, Queue, Audit and other protected hashes unchanged"
+    ]
+  },
+  "dependency_order": [
+    "independent Rule Governor preflight",
+    "capture one bound preimage",
+    "atomic replace test_historical_predecessor_validator.py",
+    "focused and regression tests",
+    "full real Portable-only validation",
+    "receipt and stop at Finding-generator promotion reauthorization boundary"
+  ],
+  "unique_authorization_sentence": "我批准独立 Rule Governor 按 HISTORICAL-PREDECESSOR-TEST-ONLY-PORTABLE-PROMOTION-PROPOSAL 的当前文件 SHA、target-set ebfc9f41bb68ecfea6c643ce5b5acf355ff9cf408480e014b8a603b632c99bb3、apply 0ae114fcc2c1683564a28422a84c04b25fa2e132752fb7b3f49e2318012db2fb、closure e4be2ea9a4c6582b1d08b845f42b79946431e49f040d1379dc527afbd77e63e2 和 plan fe1220554f7b676afcc5e7678ef8f7817756fd6137725c2ceacc1ba7116b74c0，原子提升唯一 Canonical Portable 测试目标；不得修改 task_queue.py、Live、Current、Queue、Audit/Finding 原件、Manifest、Memory 或 Skill。"
+}

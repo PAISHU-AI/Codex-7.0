@@ -1,0 +1,21 @@
+{
+  "schema_version": "paishu-rule-governor/promoter-evolution-plan-v1",
+  "candidate_id": "noop-promotion-finalization-v1-20260813",
+  "state": "WAITING_APPROVAL",
+  "reviewer_required": "independent-rule-governor",
+  "action_class": "A1",
+  "target_bindings_digest": "sha256:f969192bf37d9a0f3665ee0cba9e5b47925ae26605099511bba86183d995bb75",
+  "ordered_actions": [
+    "revalidate waiting bundle and all artifact hashes",
+    "revalidate exact target pre-state hashes, sizes, modes, and regular-file identity",
+    "apply only the two project-canonical source targets atomically",
+    "run candidate tests, canonical tests, validator, and no-op adversarial suite with bytecode disabled",
+    "issue a separate exact historical-finalization authorization bound to the original terminal receipt and two temps",
+    "invoke the promoted finalize-terminal-noop-temps command",
+    "verify both exact temps absent, all formal targets unchanged, and Portable-Live Agent parity"
+  ],
+  "forbidden": ["Current", "unbounded cleanup", "unreferenced deletion", "vector rebuild", "external embedding", "legacy reclassification", "queue reuse"],
+  "approval_granted": false,
+  "mutation_authority": false,
+  "platform_permission_separate": true
+}

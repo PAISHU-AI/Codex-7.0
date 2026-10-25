@@ -1,0 +1,34 @@
+--- /Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/final_release_check.sh
++++ /Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/global-role-coverage-20261002/rights-bulk-resume-04/consumer-candidate/final_release_check.sh
+@@ -20,6 +20,12 @@
+   echo "FAIL: $*" >&2
+   exit 1
+ }
++
++# BEGIN EARLY INTERNAL CURRENT SOURCE SCOPE
++if [[ "${PAISHU_RIGHTS_SELECTION_SCOPE:-}" == "current-internal-only" ]]; then
++  [[ "$PACKAGE_NAME" == "PAISHU-Codex-Current" && -n "${PAISHU_CURRENT_PROFILE_QUEUE:-}" ]] || fail "internal source review requires Current package and Queue"
++fi
++# END EARLY INTERNAL CURRENT SOURCE SCOPE
+ 
+ RUNTIME_VERSION="$(python3 -c 'import json; print(json.load(open("00_RUNTIME_GOVERNANCE/state/runtime-version.json", encoding="utf-8"))["runtime_version"])')"
+ echo "== PAISHU Codex V${RUNTIME_VERSION} final release check =="
+@@ -75,7 +81,17 @@
+ python3 scripts/audit_project_memory_evidence.py > "$EVIDENCE_JSON"
+ python3 scripts/audit_knowledge_governance.py > "$KNOWLEDGE_GOVERNANCE_JSON"
+ python3 scripts/validate_knowledge_skill_closed_loop.py > "$KNOWLEDGE_CLOSED_LOOP_JSON"
+-python3 scripts/generate_skill_source_review.py --check > "$SOURCE_REVIEW_JSON"
++# BEGIN INTERNAL CURRENT SOURCE REVIEW
++if [[ "${PAISHU_RIGHTS_SELECTION_SCOPE:-}" == "current-internal-only" ]]; then
++  [[ "$PACKAGE_NAME" == "PAISHU-Codex-Current" && -n "${PAISHU_CURRENT_PROFILE_QUEUE:-}" ]] || fail "internal source review requires Current package and Queue"
++  [[ -n "${PAISHU_RIGHTS_SELECTION:-}" && -n "${PAISHU_RIGHTS_SELECTION_SHA256:-}" ]] || fail "internal source review requires paired policy"
++  python3 scripts/generate_skill_source_review.py --check \
++    --internal-current-selection "$PAISHU_RIGHTS_SELECTION" \
++    --internal-current-selection-sha256 "$PAISHU_RIGHTS_SELECTION_SHA256" > "$SOURCE_REVIEW_JSON"
++else
++  python3 scripts/generate_skill_source_review.py --check > "$SOURCE_REVIEW_JSON"
++fi
++# END INTERNAL CURRENT SOURCE REVIEW
+ python3 -B scripts/validate_ecommerce_six_blades.py > "$ECOMMERCE_SIX_BLADES_JSON"
+ python3 -B scripts/validate_content_office_p0_skills.py > "$CONTENT_OFFICE_P0_JSON"
+ python3 -B scripts/validate_content_office_p1_skills.py > "$CONTENT_OFFICE_P1_JSON"

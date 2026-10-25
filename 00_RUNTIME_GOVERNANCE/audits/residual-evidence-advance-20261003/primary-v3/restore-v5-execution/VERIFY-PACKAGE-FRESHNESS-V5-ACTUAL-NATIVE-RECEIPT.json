@@ -1,0 +1,71 @@
+{
+  "revision": 181,
+  "pre_sha256": "8b2fc828d4acd620cfc8f1215116912d945a25c65d5d430e2e50ce5f84e1c2f2",
+  "post_sha256": "564f5c007897cc87ae8cb0a1b16f0a46b7c51f085bef1c4e0050c0d94e14c82f",
+  "task": {
+    "approval": null,
+    "attempts": 1,
+    "command_evidence": {
+      "handler": "audit-current-package-freshness",
+      "exit_code": 0,
+      "stdout_bytes": 957,
+      "stderr_bytes": 0,
+      "stdout_sha256": "47e691b878e8a846e1caba0c961a77561573ac7cd0db3c98c164d5ad4b767a30",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_asset_pack_freshness.py",
+        "--package",
+        "PAISHU-Codex-Current",
+        "--internal-current-selection",
+        "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/fresh-current-source-selection-final/FRESH-SOURCE-SELECTION-POLICY.json",
+        "--internal-current-selection-sha256",
+        "9c2580fb2190747abc45dca1d8a3955a6ec4c41fabd71ece101604ce64c48647"
+      ],
+      "finding_signal": false
+    },
+    "definition": {
+      "accepted_exit_codes": [
+        0
+      ],
+      "action_class": "A1",
+      "applies_to": [
+        "REMEDIATE"
+      ],
+      "capability_id": "ceo-runtime-asset-governance",
+      "command_semantics": "gate",
+      "depends_on": [
+        "VERIFY-BUILD-CURRENT-PACKAGE"
+      ],
+      "domains": [
+        "G14",
+        "G15"
+      ],
+      "failure_policy": "block_dependents",
+      "handler": "audit-current-package-freshness",
+      "id": "VERIFY-PACKAGE-FRESHNESS",
+      "kind": "command",
+      "max_attempts": 2,
+      "output_contract": "redacted-evidence-v1",
+      "owner": "ceo-runtime-asset-governance",
+      "required": true,
+      "stage": "VERIFY",
+      "timeout_seconds": 180,
+      "title": "Verify Current directory and ZIP freshness"
+    },
+    "dynamic_depends_on": [],
+    "lease": null,
+    "result": {
+      "schema_version": "paishu-ceo-agent/task-result-v1",
+      "task_id": "VERIFY-PACKAGE-FRESHNESS",
+      "outcome": "SUCCEEDED",
+      "redacted_summary": "Allowlisted handler exited with code 0.",
+      "evidence_refs": [],
+      "sensitive_data_included": false,
+      "raw_session_content_included": false,
+      "runtime_mutation": false
+    },
+    "status": "SUCCEEDED"
+  }
+}

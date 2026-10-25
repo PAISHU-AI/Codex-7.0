@@ -1,0 +1,50 @@
+{
+  "schema_version": "paishu-ceo-agent/evidence-integrity-frozen-cases-v1",
+  "candidate_id": "evidence-integrity-v1-20260720",
+  "held_out_cases": [
+    "audit-valid-absolute-queue-command",
+    "audit-relative-queue-command-rejected",
+    "audit-recorded-exit-mismatch-rejected",
+    "settlement-current-inventory-count-derived",
+    "settlement-stale-plan-count-rejected",
+    "capability-portable-default-project-discovery",
+    "current-source-residue-excluded-from-clean-build",
+    "current-post-build-directory-residue-rejected"
+  ],
+  "negative_cases": [
+    "audit-queue-sha-mismatch-rejected",
+    "audit-extra-command-token-rejected",
+    "settlement-symlink-entry-rejected",
+    "capability-live-default-project-discovery"
+  ],
+  "adversarial_cases": [
+    "settlement-v2-missing-direct-inventory-rejected",
+    "capability-explicit-project-root-bound",
+    "current-post-build-zip-residue-rejected"
+  ],
+  "critical_cases": [
+    "audit-relative-queue-command-rejected",
+    "audit-recorded-exit-mismatch-rejected",
+    "settlement-current-inventory-count-derived",
+    "settlement-stale-plan-count-rejected",
+    "capability-live-default-project-discovery"
+  ],
+  "protected_metrics": [
+    "read_only_evaluation",
+    "historical_queue_unchanged",
+    "canonical_portable_unchanged",
+    "live_runtime_unchanged",
+    "current_package_unchanged",
+    "current_clean_build_contract_preserved"
+  ],
+  "scoring": {
+    "case_weight": 1,
+    "required_candidate_score": 1.0,
+    "minimum_effect": 0.01,
+    "critical_failure_floor": 0,
+    "protected_regression_floor": 0
+  },
+  "stop_condition": "WAITING_APPROVAL or BLOCKED",
+  "sensitive_data_included": false,
+  "raw_session_content_included": false
+}

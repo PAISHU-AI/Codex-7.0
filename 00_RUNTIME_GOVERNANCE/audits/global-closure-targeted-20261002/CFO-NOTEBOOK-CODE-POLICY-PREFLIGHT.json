@@ -1,0 +1,36 @@
+{
+  "scope": "AST-only candidate pure arithmetic safety review; no notebook/kernel/code-cell execution",
+  "candidate_sha256": "ae40d00200c25caac20b71547da116e3e121f47ac75c639b9a66390fcd78589d",
+  "first_preflight_failure": {
+    "exit_code": 1,
+    "reason": "Initial overly narrow AST guard rejected the candidate results.append/bridges.append local list accumulation. AssertionError preserved. No report was written or calculation executed.",
+    "repair": "Permit only append attributes on two literal local list variable names; continue reject all other attributes and IO/dynamic-code calls. Candidate bytes unchanged."
+  },
+  "allowed_calls": [
+    "print",
+    "zip",
+    "sum",
+    "results.append",
+    "bridges.append"
+  ],
+  "positive_errors": [],
+  "synthetic_negative_rejections": {
+    "open(\"secret\")": [
+      "call_outside_whitelist"
+    ],
+    "eval(\"1+1\")": [
+      "call_outside_whitelist"
+    ],
+    "import os": [
+      "Import"
+    ],
+    "subprocess.run([])": [
+      "call_outside_whitelist",
+      "nonlocal_attribute"
+    ],
+    "results.__class__": [
+      "nonlocal_attribute"
+    ]
+  },
+  "limit": "Candidate-specific static inspection is not a general sandbox or execution authority. Independent Root approval and runtime isolation still required."
+}

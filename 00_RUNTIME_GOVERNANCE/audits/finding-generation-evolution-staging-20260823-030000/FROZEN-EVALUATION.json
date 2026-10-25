@@ -1,0 +1,47 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-frozen-evaluation-v1",
+  "evaluation_id": "fresh-audit-finding-generation-negation-safety-20260823-030000",
+  "mutation_authority": false,
+  "candidate_scope": [
+    "scripts/generate_audit_artifacts.py::findings_from_current_evidence",
+    "tests/test_generate_audit_artifacts.py"
+  ],
+  "protected_surfaces": [
+    "Canonical Portable",
+    "Live Runtime",
+    "Current",
+    "queue-6b1f72a1c5752c433a764046 rev105",
+    "audit-20260823-020000 originals",
+    "Manifest",
+    "Memory",
+    "Skill"
+  ],
+  "baseline": {
+    "generator_sha256": "24e27a69ef84a5f72187929a3b6cdb115d96c7a6d6155395ad50af634f25de2b",
+    "test_sha256": "123dbbd3a50269863ea26820b9ad5cf66ab24a571b4dc6d5896bfe0252dddb12",
+    "queue_sha256": "634ba05704e66818d7cbb713b99a414289ca707ed94fd157b03a0ce49f73b057",
+    "artifact_set_sha256": "e732ae061157592361c557ccc8cb745b69deb8e1520bd186f49066f4d6deaad4",
+    "finding_snapshot_sha256": "6d2e06ce04e31836b07b38b96a43a8625809174b206a16885823473f4125adcf"
+  },
+  "scoring": {
+    "minimum_effect": "CUR-01 and every NEG case emit zero findings while every POS and LEG case remains exact",
+    "protected_metrics": ["G01-G15 semantics", "strict seven-artifact schema", "nonaffected generator behavior"],
+    "critical_floor": "zero false-positive finding from prose-only, negated, quoted, log, or finding_signal=false evidence"
+  },
+  "gates": [
+    "13 frozen focused cases",
+    "candidate generator test module",
+    "strict artifact validator",
+    "full Portable-only overlay validator",
+    "syntax",
+    "secret scan",
+    "Canonical protected hashes unchanged"
+  ],
+  "stop_conditions": [
+    "candidate reads raw logs or infers from prose keywords",
+    "positive structured signals regress",
+    "strict seven-artifact validation fails",
+    "any protected hash drifts",
+    "evaluation or candidate needs a third target"
+  ]
+}

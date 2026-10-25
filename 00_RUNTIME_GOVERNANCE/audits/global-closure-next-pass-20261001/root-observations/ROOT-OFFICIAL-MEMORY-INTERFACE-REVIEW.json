@@ -1,0 +1,31 @@
+{
+  "schema": "global-closure/official-memory-interface-review-v1",
+  "observed_at": "2026-10-01 12:10:43 UTC",
+  "authority_scope": "read-only official public documentation review; actual installed Host capability remains separate",
+  "sources": [
+    {
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/memories/README.md",
+      "publisher": "OpenAI",
+      "finding": "The documented filesystem Memory write path is managed by the Phase 1/Phase 2 pipeline; this is not a byte-exact Portable restore contract."
+    },
+    {
+      "url": "https://developers.openai.com/codex/app-server",
+      "resolved_url": "https://learn.chatgpt.com/docs/app-server",
+      "publisher": "OpenAI",
+      "finding": "Documented externalAgentConfig/import itemType enumeration covers AGENTS_MD, CONFIG, SKILLS, PLUGINS, MCP_SERVER_CONFIG, SUBAGENTS, HOOKS, COMMANDS, SESSIONS. Memory is not listed."
+    }
+  ],
+  "not_proven": [
+    "No claim that the installed Host has every upstream interface.",
+    "No claim that undocumented or future interfaces cannot exist.",
+    "No supported exact-byte bulk Memory reconciliation interface was identified in this bounded review."
+  ],
+  "unsafe_substitutions_not_executed": [
+    "generic filesystem overwrite of Host memories",
+    "memory reset or deletion",
+    "provider or configuration changes",
+    "new root session or background consolidation trigger"
+  ],
+  "mutation_authority": false,
+  "Host_memory_writes": 0
+}

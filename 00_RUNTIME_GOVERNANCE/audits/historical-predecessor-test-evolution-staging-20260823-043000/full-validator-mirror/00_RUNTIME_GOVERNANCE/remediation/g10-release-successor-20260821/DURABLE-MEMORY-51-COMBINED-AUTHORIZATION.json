@@ -1,0 +1,819 @@
+{
+  "action_target_summary": {
+    "Current_rebuild_targets": 6,
+    "Live_mirror_targets": 49,
+    "P1_portable_promotions": 2,
+    "P3_portable_candidate_promotions": 3,
+    "read_only_validation_chains": 4,
+    "total_mutating_action_targets": 60
+  },
+  "approved": false,
+  "authorization_request_digest": "sha256:558d40497abceaea1c7100db97d84f65cb017cd9f298c20e751d97877eaaf929",
+  "candidate_manifest_file_sha256": "sha256:9ab44080a717fd97c54df4a1d9c3201b8ed69894718130870564ff128a23d62e",
+  "candidate_tree_digest": "sha256:4a5136db5f6f797fb8af78efb70da7db3ab655063de8c3cb1888e48c7baea822",
+  "combined_target_digest": "sha256:f9faa6c735b343a8432cbe2c1ec7506f222b9f9610d9fd30274e5ae3bac21809",
+  "created_at": "2026-08-21T22:37:30+08:00",
+  "decision": "pending_user_approval",
+  "exclusions": [
+    "delete",
+    "cleanup",
+    "secret output or persistence",
+    "session or raw transcript export",
+    "external provider calls",
+    "account or permission changes",
+    "background execution",
+    "symlinks",
+    "scope expansion",
+    "Queue mutation or reuse of old approval"
+  ],
+  "execution_order": [
+    "P1 promote2 Live-only to Portable no-overwrite",
+    "P3 promote3 verified candidates to Portable with rollback",
+    "mirror49 Canonical Portable to Live",
+    "parity and settlement",
+    "Current6 rebuild",
+    "freshness checksum restore restored-runtime",
+    "G10 required audit and lexical source_uri validation",
+    "final release",
+    "closeout"
+  ],
+  "expires_on_drift": true,
+  "fail_closed_conditions": [
+    "any source target candidate plan authorization or inventory hash drift",
+    "P1 target no longer absent",
+    "candidate coverage below 100%",
+    "privacy validation no longer pass",
+    "candidate tree digest drift",
+    "rollback preimage unavailable",
+    "Live platform permission missing",
+    "Current platform permission missing",
+    "G10 localhost permission missing",
+    "provider route requested",
+    "execution order changed"
+  ],
+  "memory_actions": {
+    "P1_promote_live_only_2": {
+      "action_class": "A1",
+      "entries": [
+        {
+          "content_class": "redacted-rollout-summary",
+          "operation": "atomic-copy-no-overwrite",
+          "privacy_scan": "pass",
+          "relative_path": "rollout_summaries/2026-08-21T03-25-39-7sOa-output_cache_exit_consolidation_and_project_memory_sync.md",
+          "source_mode": 420,
+          "source_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-21T03-25-39-7sOa-output_cache_exit_consolidation_and_project_memory_sync.md",
+          "source_sha256": "sha256:a27cacbbef453c4bb1821b70fc303264e27a9dcdd5337f24925569618674d7b1",
+          "source_size": 9843,
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-21T03-25-39-7sOa-output_cache_exit_consolidation_and_project_memory_sync.md"
+        },
+        {
+          "content_class": "redacted-rollout-summary",
+          "operation": "atomic-copy-no-overwrite",
+          "privacy_scan": "pass",
+          "relative_path": "rollout_summaries/2026-08-21T05-13-36-lAfq-partial_historical_conversation_integrity_audit_aborted.md",
+          "source_mode": 420,
+          "source_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-21T05-13-36-lAfq-partial_historical_conversation_integrity_audit_aborted.md",
+          "source_sha256": "sha256:3d5623f02597163330c283eef6b5fb2651c95b2b9f9f16fb8265b986579f0ac5",
+          "source_size": 5009,
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-21T05-13-36-lAfq-partial_historical_conversation_integrity_audit_aborted.md"
+        }
+      ],
+      "platform_permission_after_user_approval": "separate_preflight_if_host_requires_workspace_write_escalation",
+      "requires_user_approval": true,
+      "target_count": 2,
+      "target_digest": "sha256:1b052ba8f25aa13cbfdcf0d9ee9963631457460463c1fbb38fa4a9df3a429d53"
+    },
+    "P3_promote_candidate_3": {
+      "action_class": "A1",
+      "candidate_tree_digest": "sha256:4a5136db5f6f797fb8af78efb70da7db3ab655063de8c3cb1888e48c7baea822",
+      "entries": [
+        {
+          "candidate_mode": 384,
+          "candidate_post_sha256": "sha256:0b123af1cfbdf6295a0cc3996af8c74cab71f710b0ec09f44ef33e7f3e62c069",
+          "candidate_source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/remediation/g10-release-successor-20260821/staging-memory-union/candidate/MEMORY.md",
+          "live_observed_sha256": "sha256:11216c88d766c9708c0726afc01ac8cc0a12bbd98bd0cfbcd9928a6dc7fb7a58",
+          "operation": "atomic-replace-portable-after-separate-exact-approval",
+          "portable_pre_sha256": "sha256:7e4f97da8000046872976cff86a44449517584ce61d629916cc7fe49e8de90dc",
+          "portable_target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/MEMORY.md",
+          "relative_path": "MEMORY.md"
+        },
+        {
+          "candidate_mode": 384,
+          "candidate_post_sha256": "sha256:ddc22eb4a351dad14efc6da22bbf337c25a727e81032f56eed5423a98fe3af46",
+          "candidate_source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/remediation/g10-release-successor-20260821/staging-memory-union/candidate/memory_summary.md",
+          "live_observed_sha256": "sha256:0c0f2509139bd80d60b08f5285d62d8d81f2405cdd6a5669c997f7d9f7b494b4",
+          "operation": "atomic-replace-portable-after-separate-exact-approval",
+          "portable_pre_sha256": "sha256:5c62cd94ea981af81716c75ecfdfeb6f5dd4c2193492413347550c6d71add05e",
+          "portable_target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/memory_summary.md",
+          "relative_path": "memory_summary.md"
+        },
+        {
+          "candidate_mode": 384,
+          "candidate_post_sha256": "sha256:4ed9c20ef7198fc17bd5f27cf0b6d5cbfd21ef2940076454e81af6a7568914af",
+          "candidate_source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/remediation/g10-release-successor-20260821/staging-memory-union/candidate/raw_memories.md",
+          "live_observed_sha256": "sha256:203eef1a4002884e90ee2f55bf2dce37e9e7b3695ea0ce3eed0a03eed5c33ae5",
+          "operation": "atomic-replace-portable-after-separate-exact-approval",
+          "portable_pre_sha256": "sha256:cee4ed625306c06e7fac41e542a30fac3416e66e2fe623349e137e90f4b047b3",
+          "portable_target_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/raw_memories.md",
+          "relative_path": "raw_memories.md"
+        }
+      ],
+      "platform_permission_after_user_approval": "separate_preflight_if_host_requires_workspace_write_escalation",
+      "requires_user_approval": true,
+      "rollback_preimage_digest": "sha256:aa1d31bd21063871b05526eea5e17b814464cfdc5e1610ed24ef1d57402d6d93",
+      "target_count": 3,
+      "target_digest": "sha256:18831ca7d0f52602edce2d4f62034b9fe38b1947e458f02c9d45f9d44bedddfd"
+    },
+    "mirror_portable_to_live_49": {
+      "action_class": "A2",
+      "entries": [
+        {
+          "expected_source_origin": "post-candidate-promotion-canonical-portable",
+          "expected_source_sha256": "sha256:0b123af1cfbdf6295a0cc3996af8c74cab71f710b0ec09f44ef33e7f3e62c069",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "MEMORY.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/MEMORY.md",
+          "target_precondition": {
+            "kind": "file",
+            "mode": 384,
+            "sha256": "sha256:11216c88d766c9708c0726afc01ac8cc0a12bbd98bd0cfbcd9928a6dc7fb7a58",
+            "size": 521539
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/MEMORY.md"
+        },
+        {
+          "expected_source_origin": "post-candidate-promotion-canonical-portable",
+          "expected_source_sha256": "sha256:ddc22eb4a351dad14efc6da22bbf337c25a727e81032f56eed5423a98fe3af46",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "memory_summary.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/memory_summary.md",
+          "target_precondition": {
+            "kind": "file",
+            "mode": 420,
+            "sha256": "sha256:0c0f2509139bd80d60b08f5285d62d8d81f2405cdd6a5669c997f7d9f7b494b4",
+            "size": 9269
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/memory_summary.md"
+        },
+        {
+          "expected_source_origin": "post-candidate-promotion-canonical-portable",
+          "expected_source_sha256": "sha256:4ed9c20ef7198fc17bd5f27cf0b6d5cbfd21ef2940076454e81af6a7568914af",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "raw_memories.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/raw_memories.md",
+          "target_precondition": {
+            "kind": "file",
+            "mode": 384,
+            "sha256": "sha256:203eef1a4002884e90ee2f55bf2dce37e9e7b3695ea0ce3eed0a03eed5c33ae5",
+            "size": 690916
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/raw_memories.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:c5b6a9a614376a230536075029753424d83e4246562a2eb325d131c8bd29b3c2",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-02T16-41-00-mo5O-human_ai_semantic_translator_skill_create_install_release.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-02T16-41-00-mo5O-human_ai_semantic_translator_skill_create_install_release.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-02T16-41-00-mo5O-human_ai_semantic_translator_skill_create_install_release.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:8ee29c77a4e9403ac24deab644288db2a1e309bd771cde3aaebb2dbcc3066812",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-02T16-41-00-mo5O-install_gpt_image_2_ppt_expert_skill_and_sync_portable_route.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-02T16-41-00-mo5O-install_gpt_image_2_ppt_expert_skill_and_sync_portable_route.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-02T16-41-00-mo5O-install_gpt_image_2_ppt_expert_skill_and_sync_portable_route.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:d9a157545ed39996efc6ffc2b6fdda0a67ccaf039f20d2fbcfcc9a7ee1e9a989",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-02T16-41-00-mo5O-mvp_slice_builder_installation_and_portable_source_memory.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-02T16-41-00-mo5O-mvp_slice_builder_installation_and_portable_source_memory.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-02T16-41-00-mo5O-mvp_slice_builder_installation_and_portable_source_memory.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:a509812aa0733ed467f493669481ab4621a57c53a960e36595dc40dc0ee57241",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-02T21-32-51-KyhL-frontmatter_compatibility_cleanup_and_shell_startup_explanat.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-02T21-32-51-KyhL-frontmatter_compatibility_cleanup_and_shell_startup_explanat.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-02T21-32-51-KyhL-frontmatter_compatibility_cleanup_and_shell_startup_explanat.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:fbec2d647b3f3ccb35735305818efef2eeb4df6fd39f3b8d37ba6851d4e8b149",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-03T15-05-11-uWb2-paishu_high_order_executive_instructions_upgrade.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-03T15-05-11-uWb2-paishu_high_order_executive_instructions_upgrade.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-03T15-05-11-uWb2-paishu_high_order_executive_instructions_upgrade.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:e37339517bf1446cb858a08afab4c4a6651943e6d98c156301ea6e6cfc42316c",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-04T08-09-01-xGVj-commercial_content_three_skill_chain_memory_and_rule.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-04T08-09-01-xGVj-commercial_content_three_skill_chain_memory_and_rule.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-04T08-09-01-xGVj-commercial_content_three_skill_chain_memory_and_rule.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:18da36904cf51ea159de2b439d618503b97e8b68e1eaf1e6caf7223144ea162a",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-05T14-45-05-AU3l-taste_skill_install_value_assessment.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-05T14-45-05-AU3l-taste_skill_install_value_assessment.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-05T14-45-05-AU3l-taste_skill_install_value_assessment.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:e1cde8e5ebee402dd71a066d2e56202d69d8cdd9f780459f1fb27ca6263a534f",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-05T19-57-14-ncwh-final_global_review_legacy_owner_marker_closeout.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-05T19-57-14-ncwh-final_global_review_legacy_owner_marker_closeout.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-05T19-57-14-ncwh-final_global_review_legacy_owner_marker_closeout.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:28b736028c9353d0551d8a9601ba538da22d75a51e10aff79218ff3bf7a9b168",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-06T03-35-43-J9u1-ip_agent_web_prototype_content_standard_and_guanghe_source_l.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-06T03-35-43-J9u1-ip_agent_web_prototype_content_standard_and_guanghe_source_l.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-06T03-35-43-J9u1-ip_agent_web_prototype_content_standard_and_guanghe_source_l.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:5700ee2ff0a93c203d0a0bf8f30e6515d06a158556eb46cffb97e7a538c7e784",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-06T03-35-43-J9u1-ip_agent_web_prototype_plus_frontend_interaction_debug.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-06T03-35-43-J9u1-ip_agent_web_prototype_plus_frontend_interaction_debug.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-06T03-35-43-J9u1-ip_agent_web_prototype_plus_frontend_interaction_debug.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:db156f31108c2bbd1d5b0e2b9442a6e877f9b0b3536d3e1206196b72536870d1",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-07T13-44-29-d8Dh-output_folder_long_memory_and_global_install_verification.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-07T13-44-29-d8Dh-output_folder_long_memory_and_global_install_verification.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-07T13-44-29-d8Dh-output_folder_long_memory_and_global_install_verification.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:1a1538bbf5c941ee38f0965d909b98df3d0c232b454e367797d3b56572498905",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-09T21-05-44-bKHb-personal_and_colleague_pack_download_links.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-09T21-05-44-bKHb-personal_and_colleague_pack_download_links.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-09T21-05-44-bKHb-personal_and_colleague_pack_download_links.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:da7835e372618af5bc92182face67befc1896562acb356c633a556bd84280fba",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-10T13-25-46-ZFzM-asset_pack_manager_daily_baseline_v1_6.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-10T13-25-46-ZFzM-asset_pack_manager_daily_baseline_v1_6.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-10T13-25-46-ZFzM-asset_pack_manager_daily_baseline_v1_6.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:ac65e5af58c097f94ed35aae29dde984745a9f785ba569f2dc5722e63286f426",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-10T20-54-39-o7eg-paishu_global_audit_and_package_repair.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-10T20-54-39-o7eg-paishu_global_audit_and_package_repair.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-10T20-54-39-o7eg-paishu_global_audit_and_package_repair.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:2f6d9271ca4751c738f2fbb700bdaa53b906dd916f46c70a1671b00b93b08ac2",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-15T17-02-06-kRe4-codex_skin_studio_gpt_image2_theme_plugin.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-15T17-02-06-kRe4-codex_skin_studio_gpt_image2_theme_plugin.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-15T17-02-06-kRe4-codex_skin_studio_gpt_image2_theme_plugin.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:0658dbeb1f2c293b8a17a4f2ef15409c382f913ab81c1e221c44e13dcfffd87f",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-15T17-50-45-uOZA-codex_paishu_carbon_skin_install_and_export.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-15T17-50-45-uOZA-codex_paishu_carbon_skin_install_and_export.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-15T17-50-45-uOZA-codex_paishu_carbon_skin_install_and_export.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:17380cdc773117714c80cd3753abf748504057f9dacee38dba89fc1141fd6303",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-15T17-58-41-5j8P-codex_skin_studio_all_themes_preview.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-15T17-58-41-5j8P-codex_skin_studio_all_themes_preview.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-15T17-58-41-5j8P-codex_skin_studio_all_themes_preview.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:0c184cf839b9f8693dfd365907838a9a3353006dc9d5bd68ee5246e456aebbf0",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-16T10-16-10-vUCo-codex_dream_skin_install_audit_and_start_attempt.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-16T10-16-10-vUCo-codex_dream_skin_install_audit_and_start_attempt.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-16T10-16-10-vUCo-codex_dream_skin_install_audit_and_start_attempt.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:af122a6a187014fa60bf974ca32b933ace4e8e2d4878d95e0da2c5a8c633b11b",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-17T04-03-34-DxWT-multimodal_prompt_skill_primary_support_contract.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-17T04-03-34-DxWT-multimodal_prompt_skill_primary_support_contract.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-17T04-03-34-DxWT-multimodal_prompt_skill_primary_support_contract.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:305d9273e6a503003d7b993252c1d5e307df35d68bca0ca9b20b962a83f3b1b7",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-17T06-31-48-tIxx-paishu_global_runtime_audit_remediation_package_closure_2026.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-17T06-31-48-tIxx-paishu_global_runtime_audit_remediation_package_closure_2026.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-17T06-31-48-tIxx-paishu_global_runtime_audit_remediation_package_closure_2026.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:4cc3a62ac736e3cb59f7ac26f23a849cd0f5b6d13771da0a2e0209419866aa0f",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-17T15-13-43-WB3T-fish_oil_six_blades_no_persistent_knowledge_base.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-17T15-13-43-WB3T-fish_oil_six_blades_no_persistent_knowledge_base.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-17T15-13-43-WB3T-fish_oil_six_blades_no_persistent_knowledge_base.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:dbdf66a101b40a6bec093a2f8a7a6abbc460f25b0be802889cc7cf96aea2c313",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-18T09-12-13-Jrip-build_and_release_paishu_ceo_agent_single_entry_governance.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-18T09-12-13-Jrip-build_and_release_paishu_ceo_agent_single_entry_governance.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-18T09-12-13-Jrip-build_and_release_paishu_ceo_agent_single_entry_governance.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:8797d43719e1c9158def7bfb1785fc7914ec62fb90f7ea8c31a1a6b191af4532",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-18T15-25-21-0FRv-pai_zong_nb_selective_skill_intake_release.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-18T15-25-21-0FRv-pai_zong_nb_selective_skill_intake_release.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-18T15-25-21-0FRv-pai_zong_nb_selective_skill_intake_release.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:b61f4e5975d4f6dcd7154a95472f50da5c67efcc40a8d5f221c8877af5c97175",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-20T13-39-45-vnln-content_production_upgrade_and_portable_a3_agent_promotion.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-20T13-39-45-vnln-content_production_upgrade_and_portable_a3_agent_promotion.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-20T13-39-45-vnln-content_production_upgrade_and_portable_a3_agent_promotion.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:12350a96919c10ecfecd00ac29df956052e5051bc02abd67bc1bc744fb5ee106",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-20T14-19-30-Y7cN-v6_read_only_ceo_governance_master_routing_verification.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-20T14-19-30-Y7cN-v6_read_only_ceo_governance_master_routing_verification.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-20T14-19-30-Y7cN-v6_read_only_ceo_governance_master_routing_verification.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:a5f7328d9d025e15b7d5c36649e1ed74590cd6db723ae65bd5d44f18a38be5ff",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-20T14-19-31-joU6-v6_cleaner_s1_fast_routing_negative_controls.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-20T14-19-31-joU6-v6_cleaner_s1_fast_routing_negative_controls.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-20T14-19-31-joU6-v6_cleaner_s1_fast_routing_negative_controls.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:dfeac2b06d23a3dbeb29968edd13e948e86bab6e1b81c334c27268a3708cb87e",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-20T15-08-27-J6RS-fresh_session_runtime_status_routing_probe.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-20T15-08-27-J6RS-fresh_session_runtime_status_routing_probe.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-20T15-08-27-J6RS-fresh_session_runtime_status_routing_probe.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:843c0af18fff06c7bb3da8febffa4a8b2b5d2928a5783360c28412cd5135a0c6",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-20T15-08-27-McRu-v6_successor_cleaner_s1_routing_probe.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-20T15-08-27-McRu-v6_successor_cleaner_s1_routing_probe.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-20T15-08-27-McRu-v6_successor_cleaner_s1_routing_probe.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:da327491f8b6e15c4dc934b82458cf544a1adcacc1d348d23c656d69eee3d6ca",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-21T08-01-56-rVrv-token_rank_archive_sync_and_localhost_endpoint_recovery.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-21T08-01-56-rVrv-token_rank_archive_sync_and_localhost_endpoint_recovery.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-21T08-01-56-rVrv-token_rank_archive_sync_and_localhost_endpoint_recovery.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:0a1f7b33b065cc08042c99dc654989ea94e9acf588b1fe23c13f273c2b285720",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-21T08-01-56-rVrv-token_rank_archive_sync_overwrite_fix.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-21T08-01-56-rVrv-token_rank_archive_sync_overwrite_fix.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-21T08-01-56-rVrv-token_rank_archive_sync_overwrite_fix.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:992769a3689d74555ebe798c9a5c111e1f73736c05710e7b702127aca9415b6c",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-21T08-01-56-rVrv-znt_token_rank_install_and_sync.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-21T08-01-56-rVrv-znt_token_rank_install_and_sync.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-21T08-01-56-rVrv-znt_token_rank_install_and_sync.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:4d5cb2b982bcdecbbb07926516490bd1158df1d7c430e33e94f8ec42ed7d1ef0",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-22T05-03-02-vWtu-paishu_business_methodology_knowledge_base_and_skill_linkage.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-22T05-03-02-vWtu-paishu_business_methodology_knowledge_base_and_skill_linkage.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-22T05-03-02-vWtu-paishu_business_methodology_knowledge_base_and_skill_linkage.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:f3b3a0f0308e7954e31b4f09d5761aa54e9206abbc0a6212ffce83d5b8614d66",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-22T09-07-03-Vprb-paishu_personal_ip_knowledge_base_vector_sync.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-22T09-07-03-Vprb-paishu_personal_ip_knowledge_base_vector_sync.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-22T09-07-03-Vprb-paishu_personal_ip_knowledge_base_vector_sync.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:4eece09aee8de0c1abb0d5eedf839f9b9ae3b1a0386aff722fac3a5efa7f02ba",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-23T01-01-33-5YYU-daily_ecommerce_article_9_html_docx_delivery.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-23T01-01-33-5YYU-daily_ecommerce_article_9_html_docx_delivery.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-23T01-01-33-5YYU-daily_ecommerce_article_9_html_docx_delivery.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:403a4cd0bfa9397f2c4884bdc7f2f38cd61079bb745e23d85bcaff88b8208727",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-30T17-48-03-qe3v-kimi_code_reinstall_and_login_diagnosis.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-30T17-48-03-qe3v-kimi_code_reinstall_and_login_diagnosis.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-30T17-48-03-qe3v-kimi_code_reinstall_and_login_diagnosis.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:41e44da37e7837119d08e68d0ee4131b09e2d3112c44efc49621ded1fc2f536e",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-31T01-42-12-post_delivery_right_sidebar_codex_experiment_rollback.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-31T01-42-12-post_delivery_right_sidebar_codex_experiment_rollback.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-31T01-42-12-post_delivery_right_sidebar_codex_experiment_rollback.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:ed54fb31748fc87dc0ed1b73a7b258414e34c7783423263cab9bc7d6fca66612",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-31T02-38-02-post_delivery_x_twitter_codex_playbook_pdf_report.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-31T02-38-02-post_delivery_x_twitter_codex_playbook_pdf_report.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-31T02-38-02-post_delivery_x_twitter_codex_playbook_pdf_report.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:7e3ab6c04d92cd9afc9c330c11aaa5b718022ac0ccb23dbc20cd56fe5ed774d0",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-31T06-27-46-post_delivery_current_rebuild_release_closure.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-31T06-27-46-post_delivery_current_rebuild_release_closure.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-31T06-27-46-post_delivery_current_rebuild_release_closure.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:4167b5e96b922ef922cbe86c62fbf02c9431e7e4841b69e60ba45b0f3c8ce0fe",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-07-31T10-29-33-SK7K-seedance_25_sound_design_and_knowledge_base_video_prompts.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-07-31T10-29-33-SK7K-seedance_25_sound_design_and_knowledge_base_video_prompts.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-07-31T10-29-33-SK7K-seedance_25_sound_design_and_knowledge_base_video_prompts.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:1788be61ce0faea05559be8f5c7aea26b9f4bb076d7606aad896106d40cb2883",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-02T13-49-15-rKN1-kimi_first_pptx_carrier_governance_package_update.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-02T13-49-15-rKN1-kimi_first_pptx_carrier_governance_package_update.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-02T13-49-15-rKN1-kimi_first_pptx_carrier_governance_package_update.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:3c3666aa8814cfff6c317efcc88181bffaf09ba9c9a3c3b08125257f9c37e281",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-05T16-41-05-gu40-content_result_cards_and_final_delivery_consolidation.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-05T16-41-05-gu40-content_result_cards_and_final_delivery_consolidation.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-05T16-41-05-gu40-content_result_cards_and_final_delivery_consolidation.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:ae742e5735541889a39f7bc0d6e9c0021b30c9add52bc183252c9c2495133ce4",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-09T05-17-06-rRE8-yuezhi_audit_agent_docx_plan.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-09T05-17-06-rRE8-yuezhi_audit_agent_docx_plan.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-09T05-17-06-rRE8-yuezhi_audit_agent_docx_plan.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:56fb479c7b356fbf16771dd403196aade32232dd1daaeff8f5ec5084fdea139b",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-09T06-35-08-UIRB-health_reports_knowledge_base_delivery_and_pdf_retention.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-09T06-35-08-UIRB-health_reports_knowledge_base_delivery_and_pdf_retention.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-09T06-35-08-UIRB-health_reports_knowledge_base_delivery_and_pdf_retention.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:ad8c685d1c065932a05525c2a0c9134c544bb025f1e9b2831913dff16d916c9f",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-09T19-11-19-nMOZ-courseware_integration_knowledge_asset_pending_vector_sync.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-09T19-11-19-nMOZ-courseware_integration_knowledge_asset_pending_vector_sync.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-09T19-11-19-nMOZ-courseware_integration_knowledge_asset_pending_vector_sync.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:40d982e2e2805349638edeb672d49e4bacd16470d1b3b9e7eede9eb26021e782",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-11T05-58-30-BpsM-colleague_package_rebuild_and_post_install_runtime_audit_ins.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-11T05-58-30-BpsM-colleague_package_rebuild_and_post_install_runtime_audit_ins.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-11T05-58-30-BpsM-colleague_package_rebuild_and_post_install_runtime_audit_ins.md"
+        },
+        {
+          "expected_source_origin": "current-canonical-portable",
+          "expected_source_sha256": "sha256:e90659796adadc3b93d9b1180e367153009f3afaa007f3807ee0d4f0c5c23a41",
+          "operation": "atomic-copy-no-delete",
+          "relative_path": "rollout_summaries/2026-08-11T05-58-30-BpsM-rebuild_permanent_current_mac_win_asset_packages.md",
+          "source_realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories/rollout_summaries/2026-08-11T05-58-30-BpsM-rebuild_permanent_current_mac_win_asset_packages.md",
+          "target_precondition": {
+            "kind": "absent"
+          },
+          "target_realpath": "/Users/hinchamtsang/.codex/memories/rollout_summaries/2026-08-11T05-58-30-BpsM-rebuild_permanent_current_mac_win_asset_packages.md"
+        }
+      ],
+      "platform_permission_after_user_approval": "required_separate_exact_Live_permission",
+      "requires_user_approval": true,
+      "target_count": 49,
+      "target_digest": "sha256:846eb0cccea52999a0363547f89024f9dd1a04e26ec6052ebd0073098b1ce8eb"
+    },
+    "parity_and_settlement": {
+      "action_class": "A1",
+      "expected_equal": true,
+      "expected_file_count": 317,
+      "expected_live_inventory_sha256": "sha256:5abe33a10f16d17766a6576a794f7124c9be9e2c733df539ffefeaeca6ad7232",
+      "expected_portable_inventory_sha256": "sha256:5abe33a10f16d17766a6576a794f7124c9be9e2c733df539ffefeaeca6ad7232",
+      "mutation_authority": false
+    }
+  },
+  "mutation_authority": false,
+  "operation": "request-combined-user-approval",
+  "plan_id": "memory-union-d5256bc4b6432155",
+  "plan_sha256": "sha256:d5256bc4b643215507cc675b72e6a4b76f8e8814594e24e6c32e3ab378a876b5",
+  "platform_permission_contract": {
+    "permission_must_bind_current_prehashes": true,
+    "separate_permission_requests_required_after_user_approval": [
+      "Portable P1/P3 if host boundary requires",
+      "exact Live mirror49",
+      "exact Current rebuild6",
+      "localhost token read for G10 validator"
+    ],
+    "user_approval_is_not_platform_permission": true
+  },
+  "privacy_validation_file_sha256": "sha256:24babc2a0502e011b5f45b7b25cea20a7f1fee31a4c60be9aa2db864a0b0c085",
+  "raw_session_content_included": false,
+  "release_actions": {
+    "Current_rebuild_6": {
+      "action_class": "A2",
+      "entries": [
+        {
+          "operation": "replace-by-canonical-current-builder",
+          "precondition": {
+            "kind": "file",
+            "mode": 420,
+            "sha256": "sha256:04f29a57896ce255a50ea607a5f30d2844776ee97d5f961a443c0863b0c49133",
+            "size": 261944127
+          },
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.zip"
+        },
+        {
+          "operation": "replace-by-canonical-current-builder",
+          "precondition": {
+            "kind": "file",
+            "mode": 420,
+            "sha256": "sha256:364724407941743d21bc2c0e2cbc38040305524aa7c92c993f74c7a880004967",
+            "size": 91
+          },
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.SHA256.txt"
+        },
+        {
+          "operation": "replace-by-canonical-current-builder",
+          "precondition": {
+            "kind": "file",
+            "mode": 493,
+            "sha256": "sha256:7d565e8c682e1c2b3f2f33c0c64024dc32f04e29ba1e2f62fa7272e8c33668f6",
+            "size": 1071
+          },
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh"
+        },
+        {
+          "operation": "replace-by-canonical-current-builder",
+          "precondition": {
+            "kind": "file",
+            "mode": 420,
+            "sha256": "sha256:413c994ab3580ab47852644ed19fa1a06f18adfc52fe680c1b9e2cf83673e767",
+            "size": 98
+          },
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.install.sh.SHA256.txt"
+        },
+        {
+          "operation": "replace-by-canonical-current-builder",
+          "precondition": {
+            "kind": "file",
+            "mode": 420,
+            "sha256": "sha256:7feda192de2ca4e2e81792e08c8036983c33d97be7cc5ae1ddeb0f5fca86524e",
+            "size": 40456
+          },
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt"
+        },
+        {
+          "operation": "replace-by-canonical-current-builder",
+          "precondition": {
+            "kind": "file",
+            "mode": 420,
+            "sha256": "sha256:5143153e438b57b3cba30fd22da72c66ef01cd350c8f94f8f461a90d1b5a5870",
+            "size": 113
+          },
+          "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /输出/资产包工作区/Current/PAISHU-Codex-Current.system-prompt-runtime.txt.SHA256.txt"
+        }
+      ],
+      "platform_permission_after_user_approval": "required_separate_exact_Current_permission",
+      "target_count": 6,
+      "target_digest": "sha256:3b63cc42835aacb3cc8f1ceaa7e53eb9191e4e61246cab4c24a74475989382fb"
+    },
+    "G10_validation": {
+      "action_class": "A1",
+      "collection": "paishu-global-v4-siliconflow-qwen3-text06b",
+      "platform_permission_after_user_approval": "required_separate_localhost-token-read permission",
+      "provider_called": false,
+      "required_audit_evidence_digest": "sha256:6aab9479e46f3048d4ec250ca7bea5445e7a4688fcc9b6567e3824e4ae293303",
+      "requires_real_source_uri": true,
+      "retrieval_mode": "lexical"
+    },
+    "final_release_and_closeout": {
+      "action_class": "A1",
+      "mutation_authority": false,
+      "ordered_checks": [
+        "final_release_check",
+        "Queue-independent redacted release receipt",
+        "closeout"
+      ]
+    },
+    "post_build_validation": {
+      "action_class": "A1",
+      "mutation_authority": false,
+      "ordered_checks": [
+        "package freshness",
+        "checksum",
+        "restore dry-run ready=1",
+        "restored-runtime"
+      ]
+    }
+  },
+  "request_id": "combined-558d40497abceaea",
+  "schema_version": "paishu-ceo-agent/durable-memory-current-combined-authorization-request-v1",
+  "sensitive_data_included": false,
+  "source_51_prehash_digest": "sha256:25b073cbd94a4ee62eae6cdd991379a9cb00b40ab6ed99fca454721de9bf7384",
+  "source_51_target_set_digest": "sha256:bd7ee6a57dc25de54516531604e99911a81981a1a3e2cb04585b3b1b2445bcdb",
+  "unique_coverage_file_sha256": "sha256:6efe4f8778cfb3acfdd80613538951aeac50011cee8220b3f8c501e5e3be5f12"
+}

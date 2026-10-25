@@ -1,0 +1,16 @@
+{
+  "schema_version":"paishu/release-cleaner-report-gate-evolution-v1",
+  "candidate_id":"release-cleaner-report-gate-v1-20260821",
+  "frozen_before_staging":true,
+  "source_report":{"path":"00_RUNTIME_GOVERNANCE/cleanup/current-release-residue-s1-20260821/SCAN-REPORT-V3.json","sha256":"12217d22378ed8282add9681a26f1f5babb5cfab6fc79979bef00852c478cfff","p0":11,"p3":14,"p4":31},
+  "existing_targets":[
+    {"path":"scripts/final_release_check.sh","sha256":"f6ba8e87693735918d735c7b51bd8cd693e3775e701740be2b54dfad13ebe9fc"},
+    {"path":"scripts/clean_after_delivery.py","sha256":"4428de2befab00120774258e4dfdd023dcf362e71e9f9aa22dc2bbb5a05cbef4"},
+    {"path":"tests/test_post_delivery_closeout_contract.py","sha256":"cbd94b74c649044caae250398512f7478191161b085f6a362d1f72236af2f5d0"},
+    {"path":"tests/test_current_only_asset_policy.py","sha256":"caea7584e58061a3d370de786a564fe46c54f816461583672edb96c4b9ec81b9"},
+    {"path":"tests/test_active_consumer_docs_contract.py","sha256":"21f378af43b6467e426ce9d6be276bd52cf9fb86059ee8497f542d752beccd13"}
+  ],
+  "candidate_targets":["staging/scripts/final_release_check.sh","staging/scripts/clean_after_delivery.py","integration-staging/tests/test_post_delivery_closeout_contract.py","integration-staging/tests/test_current_only_asset_policy.py","integration-staging/tests/test_active_consumer_docs_contract.py"],
+  "cases":["valid_exact_report","report_missing","report_hash_drift","candidate_manifest_drift","p0_without_receipt_blocks","p3_always_blocks","p4_parent_overlap_deduplicated","p4_without_parent_proof_blocks","unknown_priority_blocks","stale_receipt_blocks","zero_actionable_passes","no_cleanup_authority"],
+  "approved":false,"mutation_authority":false,"actual_release_target_mutation_forbidden":true
+}

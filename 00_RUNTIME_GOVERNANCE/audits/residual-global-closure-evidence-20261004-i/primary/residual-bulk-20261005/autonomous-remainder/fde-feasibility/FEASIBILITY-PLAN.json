@@ -1,0 +1,275 @@
+{
+  "schema": "cto-fde-feasibility/plan-v1",
+  "status": "complete",
+  "feasibility": "permitted_internal_customer_review_conditional_on_companion_and_root_acceptance",
+  "actual_fde_run": "not_run",
+  "primary_owner": "paishu-cto-agent",
+  "customer": "PAISHU, actual internal user of this workspace",
+  "project": "/Users/hinchamtsang/GPT Codex PAISHU HONE ",
+  "mode": "REVIEW",
+  "risk_tier": "R0",
+  "data_classes": [
+    "internal"
+  ],
+  "no_external_customer_claim": true,
+  "baseline": {
+    "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20261005-residual-bulk-source4-successor-k.json",
+    "revision": 200,
+    "sha256": "4160f538f0264924ead217a418b692f4f09806495c01a773ff715b3c8a6edbd0",
+    "state": "PARTIAL",
+    "counts": {
+      "BLOCKED": 0,
+      "CANCELLED": 0,
+      "FAILED": 0,
+      "MANUAL_CHECK": 39,
+      "PENDING": 0,
+      "READY": 0,
+      "RUNNING": 0,
+      "SKIPPED": 6,
+      "SUCCEEDED": 57,
+      "WAITING_APPROVAL": 0
+    },
+    "manual_task_ids": [
+      "AUDIT-AUTOMATION-SCRIPTS",
+      "AUDIT-CLOSEOUT",
+      "AUDIT-CLOSEOUT-REPETITION-RECORD",
+      "AUDIT-G01",
+      "AUDIT-G04",
+      "AUDIT-G05",
+      "AUDIT-G06",
+      "AUDIT-G07",
+      "AUDIT-G08",
+      "AUDIT-G10",
+      "AUDIT-G11",
+      "AUDIT-G12",
+      "AUDIT-G13",
+      "AUDIT-G15",
+      "AUDIT-GLOBAL-MEMORY",
+      "AUDIT-PACKAGE-FRESHNESS",
+      "AUDIT-PRIVACY",
+      "AUDIT-SKILL-SOURCE-REVIEW",
+      "AUDIT-TOOLS-APPS",
+      "REMEDIATE-CLOSEOUT",
+      "REMEDIATE-CLOSEOUT-REPETITION-RECORD",
+      "STATUS-AUTHORITY-DRIFT-FRESHNESS",
+      "STATUS-CAPABILITY-SURFACES",
+      "STATUS-NEXT-TASK",
+      "STATUS-PACKAGE-FRESHNESS",
+      "STATUS-RUNTIME-PARITY",
+      "STATUS-USER-PREFERENCES",
+      "VERIFY-FINAL-STATUS",
+      "VERIFY-FINDINGS",
+      "VERIFY-POST-AUDIT-G01",
+      "VERIFY-POST-AUDIT-G04",
+      "VERIFY-POST-AUDIT-G05",
+      "VERIFY-POST-AUDIT-G06",
+      "VERIFY-POST-AUDIT-G08",
+      "VERIFY-POST-AUDIT-G11",
+      "VERIFY-POST-AUDIT-G12",
+      "VERIFY-POST-AUDIT-G13",
+      "VERIFY-POST-AUDIT-G14",
+      "VERIFY-POST-AUDIT-G15"
+    ]
+  },
+  "selected_field_problem": "PAISHU needs current, evidence-bound residual dispositions despite 39 historical MANUAL_CHECK records. Review the actual newly produced CURRENT-REMAINDER39-DISPOSITION companion for coverage, supported claims and actionable next conditions without rewriting history.",
+  "minimum_slice": {
+    "entry": "Root-accepted companion exact path and SHA plus CTO structured handoff",
+    "core_action": "read-only reconciliation of all 39 old manual task IDs to current companion and bounded linked evidence",
+    "visible_result": "FDE review report with discrepancies, outcome metrics, explicit residual conditions, three required receipts and E0 optional fourth receipt",
+    "evidence": "per-row exact IDs and path/hash references; schema checks and independent CTO acceptance"
+  },
+  "scope": {
+    "now": [
+      "review all 39 IDs against frozen companion",
+      "validate source-backed dispositions and next safe action",
+      "return field review and receipts to CTO"
+    ],
+    "next": [
+      "CTO independently validates returned receipts and reconciles IDs before Primary acceptance"
+    ],
+    "later": [
+      "separately governed internal adoption or reuse evidence if explicitly requested"
+    ],
+    "not_now": [
+      "Queue edits",
+      "Source953/CRC recapture",
+      "Portable/Live writes",
+      "Current/build/package reads or writes",
+      "Host memory",
+      "UI/hooks",
+      "provider access",
+      "external communication",
+      "cleanup/deletion",
+      "SG target guessing",
+      "new child Agents"
+    ]
+  },
+  "budget": {
+    "max_turns": 3,
+    "max_runtime_seconds": 600,
+    "max_retries": 0,
+    "max_tool_calls": 15
+  },
+  "success_cases": [
+    {
+      "id": "S1",
+      "criterion": "manual_task_ids count is exactly39; companion covers each once with no omitted or duplicate ID"
+    },
+    {
+      "id": "S2",
+      "criterion": "every current disposition has evidence references and distinguishes historical status from current finding"
+    },
+    {
+      "id": "S3",
+      "criterion": "57 succeeded/39 manual/6 skipped baseline retained, no whole-runtime green or new FDE adoption claim"
+    },
+    {
+      "id": "S4",
+      "criterion": "returned engagement, ledger, closeout JSON passes exact existing closed schemas; run/engagement IDs match"
+    }
+  ],
+  "failure_case": {
+    "id": "F1",
+    "criterion": "if a bound source hash drifts or companion missing, stop and return manual_check/waiting_input; do not repair history"
+  },
+  "edge_case": {
+    "id": "E1",
+    "criterion": "already satisfied residual stays an evidence-bound current disposition; original MANUAL_CHECK remains historical; SG lacks target evidence and stays excluded"
+  },
+  "independent_check": [
+    "CTO rehashes exact Queue and companion after run; drift invalidates acceptance",
+    "CTO compares set of returned row IDs with 39 frozen Queue manual IDs and verifies no duplicate",
+    "CTO validates all receipt JSON against actual draft2020-12 schemas, using installed jsonschema if available; if absent report manual_check, not passed",
+    "CTO verifies referenced files exist and hashes match; inspect linked result text only where needed to support current claims",
+    "CTO confirms genuine FDE spawned identity/session evidence, actual tools read actual files, no mock/passive index-only substitute",
+    "Primary/Root decides acceptance; FDE completion alone never changes Queue or release state"
+  ],
+  "required_receipt_fields": {
+    "delivery-closeout-v1": [
+      "schema_version",
+      "run_id",
+      "engagement_id",
+      "mode",
+      "status",
+      "release_state",
+      "changed_artifacts",
+      "validation",
+      "success_metric_results",
+      "side_effect_evidence",
+      "productization_candidate_ids",
+      "residual_risks",
+      "next_safe_action",
+      "authorities"
+    ],
+    "delivery-ledger-v1": [
+      "schema_version",
+      "run_id",
+      "engagement_id",
+      "current_state",
+      "state_history",
+      "customer_track",
+      "product_track",
+      "budgets",
+      "checkpoints",
+      "side_effects",
+      "validation",
+      "mutation_authority"
+    ],
+    "engagement-brief-v1": [
+      "schema_version",
+      "run_id",
+      "engagement_id",
+      "primary_owner",
+      "target_user",
+      "problem_statement",
+      "desired_outcome",
+      "current_workflow",
+      "baseline",
+      "success_metrics",
+      "scope",
+      "systems",
+      "data_classes",
+      "constraints",
+      "assumptions",
+      "acceptance_criteria",
+      "source_evidence",
+      "risk_tier"
+    ],
+    "productization-candidate-v1": [
+      "schema_version",
+      "candidate_id",
+      "run_id",
+      "engagement_id",
+      "maturity_stage",
+      "customer_specific_elements",
+      "reusable_hypothesis",
+      "stable_interface",
+      "independent_context_count",
+      "portability_tests",
+      "configuration_isolated",
+      "regression_suite_passed",
+      "owner_accepted",
+      "prohibited_material",
+      "contains_customer_secrets",
+      "evidence",
+      "decision",
+      "product_owner",
+      "promotion_authority"
+    ]
+  },
+  "receipt_maturity": {
+    "default": "E0",
+    "candidate_receipt": "not_required when no reuse proposed; if four receipts are required by intake consumer, use E0 retain_customer_specific, independent_context_count=1, portability_tests=[], configuration_isolated=false, regression_suite_passed=false, owner_accepted=false, promotion_authority=false; reusable_hypothesis says no reusable claim proposed",
+    "release_state": "not_released",
+    "production_adoption_reliability_metrics": "not_run / unmeasured"
+  },
+  "tools": [
+    "exec_command bounded Python read/hash/reconciliation without -m scripts or broad audit",
+    "FDE final return contains JSON receipts and review text; registered TOML sandbox_mode=read-only forbids direct file-write assumption",
+    "CTO/Primary materializes accepted output only into newly separately assigned evidence subtree; no persistent hooks"
+  ],
+  "mandatory_handoff_fields": [
+    "run_id",
+    "engagement_id",
+    "primary_owner=paishu-cto-agent",
+    "invocation=cto_bounded_handoff",
+    "mode=REVIEW",
+    "target_user=PAISHU internal project user",
+    "problem_statement",
+    "desired_outcome",
+    "source_refs exact paths+hashes",
+    "baseline metrics+evidence",
+    "scope now/next/later/not_now",
+    "acceptance cases S1-S4/F1/E1",
+    "systems and data_classes=internal",
+    "risk_tier=R0",
+    "action_classes=read_only",
+    "budgets/checkpoints/stop_conditions",
+    "forbidden_actions",
+    "output contract",
+    "return_to=CTO"
+  ],
+  "spawn_prerequisites": [
+    "Root accepts concrete plan",
+    "Primary assigns free slot, no competing ownership",
+    "Companion complete at exact path with bound SHA and rows",
+    "CTO retains actual Owner role and emits exact typed handoff",
+    "current discoverability verified by actual Host Agent spawn, not disk existence"
+  ],
+  "currently_missing": [
+    "new CURRENT-REMAINDER39-DISPOSITION companion exact path and hash",
+    "Root plan acceptance and available slot"
+  ],
+  "authority": {
+    "mutation_authority": false,
+    "skill_dispatch_authority": false,
+    "product_promotion_authority": false,
+    "live_sync_authority": false,
+    "current_rebuild_authority": false
+  },
+  "limits": [
+    "No rule requires an external commercial customer; this conclusion is supported by internal enum and target_user/user text, and remains a contract interpretation",
+    "A real REVIEW delivers inspection and next conditions; it does not prove implement/integrate/operate/adoption or E2/E3 reuse",
+    "No relevant memory facts used; memory quick search was unrelated and stopped"
+  ]
+}

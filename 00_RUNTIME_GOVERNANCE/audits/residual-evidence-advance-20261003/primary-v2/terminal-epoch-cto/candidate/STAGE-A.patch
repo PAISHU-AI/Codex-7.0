@@ -1,0 +1,191 @@
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_05.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_05.py
+@@ -63,6 +63,58 @@
+     }
+ 
+ 
++def _terminal_v8_argv_replay_context(queue, path):
++    """Bind one eligible historical argv replay; never authorize active work."""
++    tasks = queue.get("tasks", {}) if isinstance(queue, dict) else {}
++    result = (tasks.get("VERIFY-POST-FRESH-MEMORY-SETTLEMENT", {}).get("result") or {})
++    value = result.get("memory_settlement")
++    if not isinstance(value, dict) or value.get("schema_version") != FRESH_MEMORY_SETTLEMENT_SCHEMA_V8:
++        return None
++    if (
++        queue.get("current_stage") != "CLOSEOUT"
++        or not isinstance(tasks, dict)
++        or not tasks
++        or any(not isinstance(record, dict) or record.get("lease") is not None
++               for record in tasks.values())
++    ):
++        return None
++    marker = queue.get("termination")
++    partial = (
++        queue.get("state") == "PARTIAL"
++        and queue.get("cancel_requested") is False
++        and marker is None
++    )
++    cancelled = (
++        queue.get("state") == "CANCELLED"
++        and queue.get("cancel_requested") is True
++        and isinstance(marker, dict)
++        and marker.get("schema_version") == TERMINATION_SCHEMA
++        and marker.get("operation") == "terminate-queue"
++        and marker.get("disposition") == "superseded"
++        and marker.get("reason_code") == "approved-supersede"
++        and marker.get("source_state") == "PARTIAL"
++        and marker.get("source_current_stage") == "CLOSEOUT"
++        and marker.get("queue_id") == queue.get("queue_id")
++        and marker.get("run_id") == queue.get("run_id")
++        and marker.get("queue_path") == str(path)
++        and type(marker.get("source_revision")) is int
++        and queue.get("revision") == marker["source_revision"] + 1
++        and marker.get("termination_revision") == queue.get("revision")
++        and all(record.get("status") in TERMINAL for record in tasks.values())
++    )
++    if not (partial or cancelled):
++        return None
++    if (not isinstance(path, Path) or not path.is_absolute()
++        or path.resolve() != path or path.is_symlink() or not path.is_file()
++        or stat.S_IMODE(path.stat().st_mode) != 0o600):
++        raise QueueError("terminal V8 argv replay requires its exact canonical Queue path")
++    return (
++        "terminal-v8-argv-replay-v1", str(path), queue.get("queue_id"),
++        queue.get("run_id"), queue.get("revision"),
++        sha256_bytes(canonical_json(queue)), sha256_bytes(canonical_json(result)),
++    )
++
++
+ def validate_queue_termination_source(
+     queue: dict[str, Any],
+     path: Path,
+@@ -91,6 +143,7 @@
+         _allow_historical_approval_targets=True,
+         _successor_engine_sha256=historical_successor_engine_sha256,
+         _allow_historical_terminal_engine=True,
++        _terminal_v8_argv_context=_terminal_v8_argv_replay_context(queue, path),
+     )
+ 
+ 
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_08.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_08.py
+@@ -254,6 +254,7 @@
+     _catalog_drift_engine_sha256: str | None = None,
+     _historical_command_argv: dict[str, list[str]] | None = None,
+     _historical_predecessor_result_hashes: dict[str, str] | None = None,
++    _terminal_v8_argv_context: tuple | None = None,
+ ) -> dict[str, Any]:
+     if not isinstance(queue, dict) or queue.get("schema_version") != QUEUE_SCHEMA:
+         raise QueueError("queue schema_version mismatch")
+@@ -391,6 +392,11 @@
+         )
+     ):
+         raise QueueError("historical predecessor target-receipt context is invalid")
++    if _terminal_v8_argv_context is not None:
++        expected_context = _terminal_v8_argv_replay_context(queue, path)
++        if (not _allow_historical_terminal_engine or not _allow_historical_approval_targets
++            or expected_context is None or _terminal_v8_argv_context != expected_context):
++            raise QueueError("terminal V8 argv context is invalid or drifted")
+     legacy_profile = LEGACY_COMPLETE_CATALOGS.get(queue.get("catalog_sha256", ""))
+     if _allow_legacy_catalog and (
+         _approval_engine_sha256 is None
+@@ -544,7 +550,13 @@
+             expected_argv = (
+                 _historical_command_argv.get(task_id)
+                 if _historical_command_argv is not None
+-                else handler_argv(queue, task_id, path)
++                else handler_argv(
++                    queue, task_id, path,
++                    _terminal_v8_argv_context=(
++                        _terminal_v8_argv_context
++                        if task_id == "VERIFY-PACKAGE-FRESHNESS" else None
++                    ),
++                )
+             )
+             if expected_argv is None:
+                 raise QueueError(f"unsupported historical successful command: {task_id}")
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_09.py
+@@ -269,6 +269,7 @@
+     audit_directory: Path,
+ ) -> dict[str, Any]:
+     """Atomically create a fresh STATUS -> AUDIT ledger from a superseded terminal Queue."""
++    from current_profile_v8 import ProfileError
+     if (
+         not predecessor_path.is_absolute()
+         or not predecessor_path.is_file()
+@@ -281,7 +282,9 @@
+     with locked(predecessor_path):
+         try:
+             predecessor = load_queue(predecessor_path)
+-        except QueueError:
++        except (QueueError, ProfileError) as exc:
++            if isinstance(exc, ProfileError) and str(exc) != "v8 Host memory drift":
++                raise
+             predecessor = read_private_json_with_sha(predecessor_path)[0]
+             try:
+                 # A regular load intentionally uses the current engine.  This
+@@ -289,6 +292,8 @@
+                 # bounded historical validator, never an active Queue.
+                 validate_queue_termination_source(predecessor, predecessor_path)
+             except QueueError:
++                if isinstance(exc, ProfileError):
++                    raise
+                 marker = predecessor.get("termination") if isinstance(predecessor, dict) else None
+                 if (
+                     not isinstance(marker, dict)
+--- a/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py
++++ b/portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue_parts/part_11.py
+@@ -636,7 +636,10 @@
+     return mutate(path, revision, operation)[0]
+ 
+ 
+-def handler_argv(queue: dict[str, Any], task_id: str, queue_path: Path | None = None) -> list[str]:
++def handler_argv(
++    queue: dict[str, Any], task_id: str, queue_path: Path | None = None,
++    *, _terminal_v8_argv_context: tuple | None = None,
++) -> list[str]:
+     record = queue["tasks"].get(task_id)
+     if not record or record["definition"].get("kind") != "command":
+         raise QueueError(f"task is not an allowlisted command: {task_id}")
+@@ -646,12 +649,39 @@
+         raise QueueError(f"unknown handler: {handler}")
+     argv = builder(Path(queue["project_root"]), queue)
+     settlement = (queue.get("tasks", {}).get("VERIFY-POST-FRESH-MEMORY-SETTLEMENT", {}).get("result") or {}).get("memory_settlement")
++    if _terminal_v8_argv_context is not None and (
++        task_id != "VERIFY-PACKAGE-FRESHNESS"
++        or not isinstance(settlement, dict)
++        or settlement.get("schema_version") != FRESH_MEMORY_SETTLEMENT_SCHEMA_V8
++    ):
++        raise QueueError("terminal V8 argv context is restricted to package freshness")
+     if task_id == "VERIFY-RUNTIME-PARITY" and isinstance(settlement, dict) and settlement.get("schema_version") in {FRESH_MEMORY_SETTLEMENT_SCHEMA_V3,FRESH_MEMORY_SETTLEMENT_SCHEMA_V4,FRESH_MEMORY_SETTLEMENT_SCHEMA_V5,FRESH_MEMORY_SETTLEMENT_SCHEMA_V6,FRESH_MEMORY_SETTLEMENT_SCHEMA_V7,FRESH_MEMORY_SETTLEMENT_SCHEMA_V8}:
+         if queue_path is None:
+             raise QueueError("v3 runtime parity requires its exact Queue path")
+         argv.extend(["--current-memory-profile-queue", str(queue_path.absolute())])
+     if task_id == "VERIFY-PACKAGE-FRESHNESS" and isinstance(settlement, dict) and settlement.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V8:
+-        validate_v8_profile_live_binding(queue, settlement)
++        if _terminal_v8_argv_context is None:
++            validate_v8_profile_live_binding(queue, settlement)
++        else:
++            expected_context = _terminal_v8_argv_replay_context(queue, queue_path)
++            if expected_context is None or _terminal_v8_argv_context != expected_context:
++                raise QueueError("terminal V8 argv context drifted")
++            # Full trusted Root/settlement validation stays in force. Only the
++            # active Host epoch comparison is omitted for this historical argv.
++            profile = _v8_profile(queue)
++            profile.validate_settlement(settlement, "SUCCEEDED")
++            if set(settlement["current_pre_hashes"]) != set(_current_exact_six(queue)):
++                raise QueueError("terminal V8 exact-six targets drifted")
++            policy = profile.policy()
++            import sys
++            previous_path = list(sys.path)
++            try:
++                sys.path.insert(0, str(profile.project / "scripts"))
++                projected = v5_profile_binding(profile.project, policy)
++            finally:
++                sys.path[:] = previous_path
++            if settlement["profile_binding"] != projected:
++                raise QueueError("terminal V8 projection drifted")
+         source = settlement["source_selection"]
+         argv.extend(["--internal-current-selection", source["path"], "--internal-current-selection-sha256", source["sha256"]])
+     if task_id == "VERIFY-PACKAGE-FRESHNESS" and isinstance(settlement, dict) and settlement.get("schema_version") == FRESH_MEMORY_SETTLEMENT_SCHEMA_V7:

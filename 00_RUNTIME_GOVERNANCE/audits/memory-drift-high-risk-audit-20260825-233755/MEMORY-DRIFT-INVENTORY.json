@@ -1,0 +1,149 @@
+{
+  "schema_version": "paishu-cleaner/high-risk-memory-drift-inventory-v1",
+  "run_id": "memory-drift-high-risk-audit-20260825-233755",
+  "status": "blocked_drift",
+  "route_contract": "CLEANER_SCOPE_V1",
+  "mode": "AUDIT_HIGH_RISK",
+  "scan_tier": "HIGH_RISK_SEPARATE",
+  "outside_p0_p4": true,
+  "mutation_authority": false,
+  "cleanup_writes_performed": false,
+  "runtime_mutation_performed": false,
+  "raw_memory_content_read": false,
+  "raw_values_emitted": false,
+  "target_roots": {
+    "portable": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/memories",
+    "live": "/Users/hinchamtsang/.codex/memories"
+  },
+  "audited_semantics": {
+    "audit_script": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+    "audit_script_sha256": "bd91ca63490be804f86163a9eaee25086e7a5ad850f915739b648d06f2d1fc4b",
+    "file_count_semantics": "regular files below each root, excluding .git descendants",
+    "diff_excludes": [
+      ".git",
+      ".system",
+      ".DS_Store",
+      "__pycache__",
+      ".pytest_cache",
+      "*.pyc",
+      "*.pyo",
+      "skill-inventory-snapshot.json"
+    ],
+    "important_limit": "audit_portable_runtime.py stores only run_diff(...)[0:50]; 50 is a display cap, not an exact difference count",
+    "content_comparison": "not_run because diff -qr reads Memory contents and AUDIT_HIGH_RISK is metadata-only"
+  },
+  "current_metadata_inventory": {
+    "portable_file_count": 324,
+    "live_file_count": 261,
+    "common_relative_paths": 261,
+    "portable_only_relative_paths": 63,
+    "live_only_relative_paths": 0,
+    "minimum_same_path_byte_differences_proven_by_size": 7,
+    "minimum_total_diff_lines_under_diff_qr_semantics": 70,
+    "exact_total_diff_lines": "not_computed_after_required drift stop",
+    "symlink_count_portable": 0,
+    "symlink_count_live": 0,
+    "metadata_read_errors_portable": 0,
+    "metadata_read_errors_live": 0,
+    "path_set_digest_sha256": "2fc4b7a595e0b983db6077b7c21896c5eeefae7b3221bf85e312b8240ef8dfc9",
+    "portable_metadata_tree_digest_sha256": "6b72bd60c3bb29d2b152f73d8244a024e09f3d5010c320af8caa3db1408837dd",
+    "live_metadata_tree_digest_sha256": "accd1b3dfc7247f3b4c4649bbebefe81ce62460d631ca4a54e8cbe47a69a5239",
+    "content_tree_digest": "not_computed_by_high_risk_cleaner_contract"
+  },
+  "classification_counts_at_stop": {
+    "Portable-only": 63,
+    "Live-only": 0,
+    "same-path-byte-difference": "at_least_7",
+    "generated_cache_temporary_or_excluded": 0,
+    "authority_unknown_or_manual_check": 7
+  },
+  "portable_only_correlation": {
+    "all_under": "rollout_summaries/",
+    "exact69_plan": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-exact69-portable-to-live-20260825/MEMORY-EXACT69-PORTABLE-TO-LIVE-PLAN.json",
+    "exact69_plan_sha256": "5aebec6ea1f025fdade2c3b25d60bb35dd49cfb133188f3a195432cf4444cb5f",
+    "planned_create_targets_currently_missing": 61,
+    "planned_create_target_set_digest_sha256": "e92b08d4dacd8ac28dff7d57f52a9939c3a663aa37a937ba5a2c5df2182b4e39",
+    "planned_create_targets_currently_present": 0,
+    "additional_portable_only_paths": [
+      "rollout_summaries/2026-07-24T18-46-04-DqoP-global_runtime_drift_audit_and_repair_20260725.md",
+      "rollout_summaries/2026-07-26T01-01-17-fpWz-ecommerce_wechat_article_12_delivery.md"
+    ],
+    "authority_scope": "canonical_portable",
+    "unique_content_status": "unknown",
+    "recommended_action": "hold; obtain a new owner-governed Memory resolution audit before any mirror action"
+  },
+  "same_path_size_drift_records": [
+    {
+      "relative_path": "MEMORY.md",
+      "portable": {"size": 535764, "mode": "0600", "mtime_ns": 1787348911169877278, "symlink": false},
+      "live": {"size": 537747, "mode": "0600", "mtime_ns": 1787659071898418040, "symlink": false},
+      "authority_scope": "canonical_aggregate_hard_block",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    },
+    {
+      "relative_path": "memory_summary.md",
+      "portable": {"size": 17850, "mode": "0600", "mtime_ns": 1787327179634653399, "symlink": false},
+      "live": {"size": 8799, "mode": "0644", "mtime_ns": 1787659217996032523, "symlink": false},
+      "authority_scope": "canonical_aggregate_hard_block",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    },
+    {
+      "relative_path": "raw_memories.md",
+      "portable": {"size": 796836, "mode": "0600", "mtime_ns": 1787327179636436152, "symlink": false},
+      "live": {"size": 642616, "mode": "0600", "mtime_ns": 1787658931968286998, "symlink": false},
+      "authority_scope": "unique_memory_risk",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    },
+    {
+      "relative_path": "rollout_summaries/2026-08-21T05-08-37-MGov-global_runtime_memory_root_fix_fusion_and_release_2026_08_22.md",
+      "portable": {"size": 642, "mode": "0600", "mtime_ns": 1787519401637628740, "symlink": false},
+      "live": {"size": 13453, "mode": "0600", "mtime_ns": 1787658931961593220, "symlink": false},
+      "authority_scope": "durable_memory_evidence",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    },
+    {
+      "relative_path": "rollout_summaries/2026-08-21T05-13-36-lAfq-partial_historical_conversation_integrity_audit_aborted.md",
+      "portable": {"size": 5009, "mode": "0644", "mtime_ns": 1787327045589313246, "symlink": false},
+      "live": {"size": 5007, "mode": "0644", "mtime_ns": 1787658931961694971, "symlink": false},
+      "authority_scope": "durable_memory_evidence",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    },
+    {
+      "relative_path": "rollout_summaries/2026-08-21T14-31-12-bgCl-explain_agent_memory_hub_architecture_value.md",
+      "portable": {"size": 601, "mode": "0600", "mtime_ns": 1787519401638159936, "symlink": false},
+      "live": {"size": 4202, "mode": "0600", "mtime_ns": 1787658931961767598, "symlink": false},
+      "authority_scope": "durable_memory_evidence",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    },
+    {
+      "relative_path": "rollout_summaries/2026-08-21T19-59-18-BbgC-readonly_prompt_slimming_comparison_and_routing_safety_matri.md",
+      "portable": {"size": 607, "mode": "0600", "mtime_ns": 1787519401638648258, "symlink": false},
+      "live": {"size": 12274, "mode": "0600", "mtime_ns": 1787658931961845016, "symlink": false},
+      "authority_scope": "durable_memory_evidence",
+      "freshness": "live_mtime_newer_but_authority_not_inferred",
+      "classification": "authority_unknown_or_manual_check",
+      "recommended_action": "preserve_both; owner review required"
+    }
+  ],
+  "receipt_reconciliation": {
+    "exact69_receipt": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/memory-exact69-portable-to-live-20260825/MEMORY-EXACT69-PORTABLE-TO-LIVE-RECEIPT.json",
+    "exact69_receipt_current_sha256": "fe782a662b1badf4b7b1d338349ac36b5dd2a3a1881b0047f76c255b5baf8bbd",
+    "receipt_claimed_at_2026_08_24T21_45_58Z": {"portable_count": 324, "live_count": 324, "difference_count": 0},
+    "current": {"portable_count": 324, "live_count": 261, "portable_only": 63, "minimum_same_path_differences": 7},
+    "observation": "post-receipt host-side effect observed; mechanism and authority are not inferred from metadata"
+  },
+  "stop_reason": "expected exact difference_count 50 drifted; current metadata proves 63 path-only items and at least 7 additional same-path byte differences",
+  "resolution_boundary": "independent Memory owner authorization and a fresh content-aware governed audit are required; no resolution action is authorized here"
+}

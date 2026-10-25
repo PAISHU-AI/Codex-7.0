@@ -1,0 +1,84 @@
+{
+  "schema_version": "paishu-rule-governor/current-v2-exact2-shell-syntax-blocker-v1",
+  "status": "BLOCKED_SHELL_SYNTAX",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "overall_completion_percent": 96,
+  "current_queue_completion_percent": 94,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "preflight": {
+    "status": "PASS",
+    "changed_record_count": 6,
+    "retain_record_count": 24,
+    "actual_target_count": 2,
+    "target_languages": [
+      "Shell",
+      "Markdown"
+    ],
+    "record_set_unchanged": true,
+    "classification_unchanged": true,
+    "source_prehash_match_count": 2
+  },
+  "candidate_generation": {
+    "candidate_count": 2,
+    "language_counts": {
+      "sh": 1,
+      "md": 1
+    },
+    "candidate_set_digest": "882ca77a3e22c8ed86cf06dbeab310678a513adde1036bab04f00e3e08083ff1",
+    "actual_source_write": false,
+    "raw_values_emitted": false
+  },
+  "forced_stop": {
+    "gate": "shell_real_syntax_parser",
+    "parser": "bash -n",
+    "parser_count": 1,
+    "parser_result": "FAILED",
+    "error_code": "SHELL_SYNTAX_FAILURE",
+    "retry_performed": false,
+    "candidate_repair_performed": false
+  },
+  "artifacts_not_created": [
+    "corrected candidate proposal",
+    "grouping field diff",
+    "candidate validation receipt",
+    "overlay validator receipts",
+    "temporary Current-v2 package",
+    "promotion proposal"
+  ],
+  "tests": {
+    "preflight_binding_checks": 4,
+    "grouping_checks": 4,
+    "candidate_count_checks": 3,
+    "shell_syntax_checks": 1,
+    "shell_syntax_passed": 0,
+    "markdown_structure_checks": 0,
+    "focused_owner_tests": 0,
+    "portable_overlay_validators": 0,
+    "full_runtime_overlay_validators": 0,
+    "temporary_package_builds": 0
+  },
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new v8 isolated staging directory",
+    "v8 execution source",
+    "two isolated candidates",
+    "this combined blocker"
+  ],
+  "rollback": "not_required_no_real_source_or_runtime_apply",
+  "next_boundary": "The frozen three-record Shell transformation requires a new syntax-aware span strategy; the failed v8 candidates may not be repaired or promoted under this plan."
+}

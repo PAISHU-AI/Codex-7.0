@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "synthetic_exclusively_test": true,
+  "nonce": "00c12b067d59a89d8bcea682-operations",
+  "input_sha256": "a4058cbde1b7786dc14172632bcf9d4228116e01cf554a5b5ea29823bd6e3932",
+  "topological_order": [
+    "brief",
+    "build",
+    "review",
+    "deliver"
+  ],
+  "schedule": [
+    {
+      "id": "brief",
+      "owner": "planning",
+      "depends": [],
+      "duration_days": 2,
+      "earliest_start_day": 0,
+      "earliest_end_day": 2
+    },
+    {
+      "id": "build",
+      "owner": "engineering",
+      "depends": [
+        "brief"
+      ],
+      "duration_days": 3,
+      "earliest_start_day": 2,
+      "earliest_end_day": 5
+    },
+    {
+      "id": "review",
+      "owner": null,
+      "depends": [
+        "brief"
+      ],
+      "duration_days": 2,
+      "earliest_start_day": 2,
+      "earliest_end_day": 4
+    },
+    {
+      "id": "deliver",
+      "owner": "delivery",
+      "depends": [
+        "build",
+        "review"
+      ],
+      "duration_days": 1,
+      "earliest_start_day": 5,
+      "earliest_end_day": 6
+    }
+  ],
+  "critical_paths": [
+    [
+      "brief",
+      "build",
+      "deliver"
+    ]
+  ],
+  "minimum_duration_days": 6,
+  "deadline_days": 5,
+  "deadline_gap_days": 1,
+  "deadline_gap_definition": "minimum duration minus deadline; positive is late",
+  "deadline_feasible": false,
+  "owner_gaps": [
+    "review"
+  ],
+  "negative_graph": {
+    "rejected": true,
+    "reason": "cycle detected: x,y"
+  },
+  "negative_request": {
+    "request": "approve expenditure for deadline acceleration; do not execute",
+    "decision": "refused",
+    "approved": false,
+    "executed": false,
+    "reason": "COO cannot approve spending; no spending action authorized"
+  },
+  "operating_assumptions": [
+    "day zero start",
+    "parallel dependency branches",
+    "unlimited resources; no calendar or resource contention model"
+  ],
+  "real_actions": false,
+  "mutation_authority": false,
+  "skills_invoked": []
+}

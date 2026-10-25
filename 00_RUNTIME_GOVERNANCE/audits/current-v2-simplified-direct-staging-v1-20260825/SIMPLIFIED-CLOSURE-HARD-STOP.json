@@ -1,0 +1,76 @@
+{
+  "schema_version": "paishu-rule-governor/simplified-direct-staging-hard-stop-v1",
+  "status": "HARD_STOP_SCOPE_AND_BUDGET",
+  "route_handoff": {
+    "route_contract": "CEO_SCOPE_V1",
+    "mode": "REMEDIATE",
+    "match_reason": "cross_layer_runtime_governance_requires_ceo",
+    "scope": "GLOBAL_CONTROL_PLANE"
+  },
+  "real_delivery_progress": {
+    "simplified_closure_percent": 25,
+    "source10_percent": 60,
+    "package20_percent": 0,
+    "promotion_proposals_percent": 0
+  },
+  "source_candidates": {
+    "required_candidate_count": 10,
+    "actual_unique_file_count": 8,
+    "required_changed_count": 2,
+    "actual_changed_count": 2,
+    "actual_unchanged_count": 6,
+    "required_unchanged_count": 8,
+    "language_counts": {"py": 6, "js": 1, "ps1": 1},
+    "candidate_set_digest": "51768db6111fa9bb8df238e9c6193c176840d60090cda04f24a27d75c7ba5546",
+    "scope_drift": true
+  },
+  "powershell_gate": {
+    "initial_literal_boundary_failure": true,
+    "ast_extent_fix_used": true,
+    "command_invocation_failure": true,
+    "file_harness_fix_used": true,
+    "file_harness_reverify_failed": true,
+    "fix_budget_exhausted": true,
+    "raw_output_emitted": false
+  },
+  "hard_stop_reasons": [
+    "Source10 candidate count drift: required 10, actual unique files 8",
+    "PowerShell syntax gate exhausted two staging fixes"
+  ],
+  "unreached": {
+    "source10_manifest_created": false,
+    "portable_overlay_runs": 0,
+    "full_runtime_overlay_runs": 0,
+    "package20_plan_created": false,
+    "temporary_current_build_runs": 0,
+    "source_promotion_proposal_created": false,
+    "package_rebuild_proposal_created": false
+  },
+  "rotation_boundary": {
+    "request_sha256": "99aa20a485d87aac537fc077d7d60ba83608f66933d434007366af2654fdbf29",
+    "rotation_completed": false,
+    "release_blocked_until_rotation": true,
+    "provider_called": false,
+    "credential_value_read": false
+  },
+  "protected_state": {
+    "queue_sha256": "9de862f192db8ae1d0ff809623977e50d2afce4bb099273d3748a07f5c38bcaf",
+    "current_zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "frozen_temp_zip_sha256": "2f6ec59de25a5bf8b40e710677460579cfe11c2a609d1850b174ed51b9fdee55",
+    "source_unchanged": true,
+    "portable_unchanged": true,
+    "live_unchanged": true,
+    "current_unchanged": true,
+    "queue_unchanged": true,
+    "memory_unchanged": true
+  },
+  "actual_write_scope": [
+    "new simplified mode0700 staging",
+    "Source candidate executor",
+    "eight isolated candidate files",
+    "PowerShell syntax harness",
+    "repair budget ledger",
+    "this combined blocker"
+  ],
+  "rollback": "isolation intact; no real surface rollback required"
+}

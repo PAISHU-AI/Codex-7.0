@@ -1,0 +1,24 @@
+--- scripts/validate_paishu_ceo_agent.py
++++ task-owned/candidate/validate_paishu_ceo_agent.py
+@@ -194,13 +194,19 @@
+         return 0, f"missing test directory: {display_path(tests_dir)}"
+     try:
+         with tempfile.TemporaryDirectory(prefix="paishu-v3-contract-test-") as scratch:
+-            test_env = None
++            # Developer fixture tests must not inherit a production Root context.
++            root_context_keys = {
++                "PAISHU_CURRENT_PROFILE_PROJECT", "PAISHU_CURRENT_PROFILE_QUEUE_ID",
++                "PAISHU_CURRENT_PROFILE_ENVELOPE", "PAISHU_CURRENT_PROFILE_ENVELOPE_SHA256",
++            }
++            test_env = {key: value for key, value in os.environ.items()
++                        if key not in root_context_keys}
+             historical = historical_v3_contract_fixture()
+             if historical is not None:
+                 fixture = Path(scratch) / "current_package_contract_v3.py"
+                 fixture.write_bytes(historical)
+                 fixture.chmod(0o600)
+-                test_env = {**os.environ, "PAISHU_CURRENT_PROFILE_TEST_SOURCE": str(fixture)}
++                test_env = {**test_env, "PAISHU_CURRENT_PROFILE_TEST_SOURCE": str(fixture)}
+             result = subprocess.run(
+                 [
+                     sys.executable,

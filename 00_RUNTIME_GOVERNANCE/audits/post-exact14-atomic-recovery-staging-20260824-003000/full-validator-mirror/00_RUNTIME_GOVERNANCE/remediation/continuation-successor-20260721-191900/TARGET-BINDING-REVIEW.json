@@ -1,0 +1,139 @@
+{
+  "approval_authority": false,
+  "candidate_targets": {
+    "active_runtime_prompt": {
+      "pre_hash": "sha256:d747af5ee9f8a6a4e365e6f4f1f6b21510554aadf2b95eeca1f6ddcce54373b5",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /skill_system/codex-v5/codex-prompt-v6.0-runtime.md"
+    },
+    "content_os_doc": {
+      "pre_hash": "sha256:c67acf84c1b83101ae03e0462000c1f6cee7732e304ad0c89893151c5ac1a762",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/governance/paishu-content-os.md"
+    },
+    "content_os_manifest": {
+      "pre_hash": "sha256:c12cf11cb8d4ff865e7cbb18ed7d74e9f97698655d1f81097ce33c44f4011a8c",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/manifests/paishu-content-os-asset-registration-v1.json"
+    },
+    "current_package_debug_report": {
+      "pre_hash": "sha256:b8c3e5eb22206e7e7dee0f177eb316ef5214690fa59cbee70ddcb9329825ec13",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/maintenance/debug-reports/current-package-freshness-contract-20260721.md"
+    },
+    "current_package_dir": {
+      "pre_hash": "sha256:df0651f10814a18a38ba038bedd074f2eac4b34e9f33492ed5e1c6d185761037",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current"
+    },
+    "current_package_sha": {
+      "pre_hash": "sha256:64ad132e788d3f2d7f166a2c4de824ac2902dff7f45096f283acb5536c53ce88",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.SHA256.txt"
+    },
+    "current_package_zip": {
+      "pre_hash": "sha256:442501e7e97d8b131450b4c1dfd32b4c37542f8444b08d00241660858e834354",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /PAISHU-Codex-Current.zip"
+    },
+    "docs_index": {
+      "pre_hash": "sha256:ad4c6486f1ef8e014f6968c501fe9d9ddc74dd7c829b56391ad64a33740b3067",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/INDEX.md"
+    },
+    "knowledge_root": {
+      "pre_hash": "sha256:c39a61da8ba77f0d888c4b9cd688fdb113a7c7993a5130b0bfce95c0d6bf1981",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval"
+    },
+    "live_agents_prompt": {
+      "pre_hash": "sha256:de4f0c3d0bac211ac71581f8aa547d868c4fdaf54546782ccd9a0a13c9d86db9",
+      "realpath": "/Users/hinchamtsang/.codex/AGENTS.md"
+    },
+    "memory_evidence": {
+      "pre_hash": "sha256:4a15ca0290c84dd5853605c658db6c708f189e74682acd98ed93685cde247d3b",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/evidence/index.jsonl"
+    },
+    "memory_invalidations": {
+      "pre_hash": "sha256:3ae12ca49caef13a61f85da08ca87f0c3b3e714628a7c6ab2220d6b31fbd6dbd",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/memory/invalidations.jsonl"
+    },
+    "vector_manifest": {
+      "pre_hash": "sha256:444866ec428c85a8ac1f3c9b2b3db1460d46fe6a29aac21f157fc5b5a5bb0e16",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/vector-publish-manifest.yml"
+    },
+    "vector_publish_dir": {
+      "pre_hash": "sha256:e3b5836b3ef80a2d5c76d1fd87b61ca654d11be287846a48aa6e66bce6e33b1c",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /knowledge-retrieval/10_GOVERNANCE/vector-publish"
+    },
+    "vector_service_doc": {
+      "pre_hash": "sha256:9204d3444d4f2f717f32dbcfafe8b816daea1e601a1504382fd7ca15c7f0f60e",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /docs/knowledge/global-vector-knowledge-service.md"
+    },
+    "yonghu_preferences": {
+      "pre_hash": "sha256:3ec87a0258e48646aa49b6930fde27f417f4e91705d3f4c1057393b4da31753f",
+      "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/skills/yonghu-preferences"
+    }
+  },
+  "created_at": "2026-07-21T19:47:14+08:00",
+  "finding_assessment": [
+    {
+      "binding_status": "candidate_requires_phase_slice",
+      "candidate_target_keys": [
+        "live_agents_prompt",
+        "active_runtime_prompt"
+      ],
+      "finding_id": "G13-PORTABLE-RUNTIME-AUDIT-SIGNAL",
+      "phase_note": "Live prompt write would be A4; project runtime prompt is source evidence, not necessarily a mutation target."
+    },
+    {
+      "binding_status": "candidate_requires_phase_slice",
+      "candidate_target_keys": [
+        "live_agents_prompt",
+        "active_runtime_prompt"
+      ],
+      "finding_id": "G14-RESTORE-DRY-RUN-SIGNAL",
+      "phase_note": "Same active-runtime-prompt conflict; Live target requires platform permission."
+    },
+    {
+      "binding_status": "candidate_requires_current_build_gate",
+      "candidate_target_keys": [
+        "current_package_dir",
+        "current_package_zip",
+        "current_package_sha",
+        "content_os_manifest",
+        "content_os_doc",
+        "current_package_debug_report"
+      ],
+      "finding_id": "G15-CURRENT-PACKAGE-FRESHNESS-SIGNAL",
+      "phase_note": "Current package replacement is not ordinary A3; package build gate/A4 path required."
+    },
+    {
+      "binding_status": "not_locally_bindable_without_vector_service_evidence",
+      "candidate_target_keys": [
+        "knowledge_root",
+        "vector_manifest",
+        "vector_publish_dir",
+        "vector_service_doc"
+      ],
+      "finding_id": "G10-KNOWLEDGE-GOVERNANCE-SIGNAL",
+      "phase_note": "Audit says vector evidence unavailable; local files alone do not prove service-state remediation."
+    },
+    {
+      "binding_status": "candidate_needs_owner_review",
+      "candidate_target_keys": [
+        "current_package_debug_report",
+        "docs_index",
+        "yonghu_preferences"
+      ],
+      "finding_id": "G08-GLOBAL-MEMORY-AUDIT-SIGNAL",
+      "phase_note": "Memory audit combines lifecycle and project documentation findings; must split before binding."
+    },
+    {
+      "binding_status": "current_recheck_passed_no_mutation_target",
+      "candidate_target_keys": [
+        "memory_evidence",
+        "memory_invalidations"
+      ],
+      "finding_id": "G09-PROJECT-MEMORY-AUDIT-SIGNAL",
+      "phase_note": "Current project evidence audit returned ok=true; do not bind a fake mutation target."
+    }
+  ],
+  "mutation_authority": false,
+  "queue_id": "queue-bb9e1da4c797ae4654d5ae9f",
+  "queue_revision": 95,
+  "recommended_next_action": "Do not approve REMEDIATE-APPROVAL-GATE yet. Split findings into exact A3/A4 phase-slice requests, or regenerate a narrower audit with current passing G09 removed and G08/G10 separated.",
+  "schema_version": "paishu-target-binding-review/v1",
+  "summary": "Read-only target-binding review after REMEDIATE-TARGET-BINDINGS reached MANUAL_CHECK. This packet does not approve or execute remediation."
+}

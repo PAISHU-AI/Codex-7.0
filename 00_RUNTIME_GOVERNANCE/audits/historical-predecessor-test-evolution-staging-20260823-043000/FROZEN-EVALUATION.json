@@ -1,0 +1,42 @@
+{
+  "schema_version": "paishu-ceo-agent/evolution-frozen-evaluation-v1",
+  "evaluation_id": "historical-predecessor-test-only-terminal-supersession-20260823-043000",
+  "mutation_authority": false,
+  "candidate_scope": [
+    "portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_historical_predecessor_validator.py"
+  ],
+  "baseline": {
+    "test_sha256": "1f5b583aca10b55644c14acff1d724510efbca8739f67902f134bb204e6c1f5f",
+    "immutable_rev111_fixture_sha256": "a541a3284b4033cbd794175b37dc1da5c43ffaa13269c540962fc77110fddd5e",
+    "terminated_rev112_queue_sha256": "9be6a9ccbada9416238584f491709d863757e24d524bdf1fe5bb1181bba441c8",
+    "fresh_rev105_queue_sha256": "634ba05704e66818d7cbb713b99a414289ca707ed94fd157b03a0ce49f73b057",
+    "compensation_receipt_sha256": "98e9754083d5f6cea4be825a702c14cb95f7f0f662e3d4c88790614d1b169c4b"
+  },
+  "cases": [
+    "POS-REV111-IMMUTABLE-SNAPSHOT-ELIGIBLE",
+    "NEG-REV112-TERMINAL-REJECTED",
+    "NEG-OLD-CATALOG-MISSING-OR-DRIFT",
+    "NEG-OLD-REGISTRY-OR-ENGINE-DRIFT",
+    "NEG-HISTORICAL-ARGV-TAMPER",
+    "NEG-AUDIT-OR-FINDING-DRIFT",
+    "NEG-UNSUPPORTED-HANDLER",
+    "NEG-MIXED-AUTHORITY",
+    "NEG-SYMLINK-OR-PATH-SUBSTITUTION",
+    "PROTECTED-CATALOG104-EXACT14-HANDLER",
+    "REGRESSION-EXACT14-NONMANIFEST",
+    "COMPAT-FINDING-GENERATOR-CANDIDATE",
+    "FULL-PORTABLE-ONLY"
+  ],
+  "held_out": [
+    "NEG-REV112-TERMINAL-REJECTED",
+    "COMPAT-FINDING-GENERATOR-CANDIDATE"
+  ],
+  "critical_floor": "The current rev112 terminal Queue must never be accepted as the immutable rev111 nonterminal source.",
+  "stop_conditions": [
+    "task_queue.py change is required",
+    "positive fixture does not bind exact rev111 bytes",
+    "current rev112 Queue is written or accepted",
+    "any production or protected file drifts",
+    "full Portable-only validator is not green"
+  ]
+}

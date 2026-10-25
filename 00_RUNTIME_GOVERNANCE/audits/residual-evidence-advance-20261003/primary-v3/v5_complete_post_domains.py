@@ -1,0 +1,30 @@
+import sys,json,hashlib,importlib.util
+from pathlib import Path
+p=Path('/Users/hinchamtsang/GPT Codex PAISHU HONE ');d=p/'00_RUNTIME_GOVERNANCE/audits/residual-evidence-advance-20261003/primary-v3/restore-v5-execution';e=p/'portable-runtime/.codex/agents/paishu-ceo-agent/scripts/task_queue.py';sys.path[:0]=[str(e.parent),str(p/'scripts')];s=importlib.util.spec_from_file_location('v5_domain_current_evidence',e);m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m);qp=p/'00_RUNTIME_GOVERNANCE/queues/queue-20261003-residual-restore-successor-v5.json'
+rows={
+'G01':('MANUAL_CHECK','Actual current Source/Live code parity and real validator exit0; raw Host Memory230differences remain outside mutation scope. Source338skills/Live338 and18Agents are scoped metadata facts, not global maturity acceptance.'),
+'G02':('SUCCEEDED','Actual current runtime-version and role/routing collectors exit0; active V7 prompt pair and manifest identity are current. No prompt mutation was performed.'),
+'G03':('SUCCEEDED','Actual project-rule collector exit0, current canonical Portable authority and sole Source Route preserved. Source2 was independently promoted by Root, not by this Agent.'),
+'G04':('MANUAL_CHECK','Actual role/routing collector passes and current role metadata is present. Native client rendering, all role behavior and backend model selection are not independently established by static role labels.'),
+'G05':('MANUAL_CHECK','Actual skill-frontmatter, routes and tiers pass;338managedSourceSkills. Refs2 and neworiginal7 Source/Live accepted previously and unchanged. Current rights206manual/85license-recorded-review-before-sharing/47reviewed-attribution; web-design-guidelines attribution-without-license remains manual. Parser is a reviewed candidate, no real ingestion claim.'),
+'G06':('MANUAL_CHECK','Real current validator35routingcases/8GovernanceMastercases pass, with953suite including3existing skips. Current18supported Agent names and36Source/Live pairs match accepted freshEyes origin; this does not prove all workflows or fresh unnamed behavior.'),
+'G07':('SUCCEEDED','Mandatory ordered live bootstrap and current preference entrypoints are actually read, with actual runtime root explicit. Source/Live preference code is current; raw memory histories remain separately manual.'),
+'G08':('MANUAL_CHECK','Actual current runtime/global-memory collectors retain raw230differences Source325files/Live173files. Host Memory is observe-only; no overwrite, reset, reconciliation or body write.'),
+'G09':('SUCCEEDED','Root current index1892row Source18c is physically43b262; actual finite project evidence postcheck exit0/error0/warning0 and native project-memory collector exit0. Other1893rows unchanged. RootGraph3 relationship-only correction remains current; no runtime assertion is inferred.'),
+'G10':('SUCCEEDED','Actual canonical knowledge-governance audit exit0. No vector publication, knowledge ingestion or provider mutation; scalar source_ref compatibility is limited to observed consumers and never proves ingestion.'),
+'G11':('MANUAL_CHECK','Actual Host tool metadata and registered18names are bounded evidence. Plugin/account/provider readiness, all external workflows and backend identity are unknown; no login, provider action or external write.'),
+'G12':('MANUAL_CHECK','Current bounded script entrypoints and Root-only delivery closeout contract were read. No timer, automation install or background execution; workflows beyond actual native commands remain manual.'),
+'G13':('MANUAL_CHECK','Independent native runtime/privacy collector ran and retained raw parity diagnostic failure due to Host Memory. No secrets or raw sessions are retained in the seven artifacts; full private-data acceptance is not inferred.'),
+'G14':('MANUAL_CHECK','Actual Source restore dry-run passes with Host Memory unchanged; newly corrected restore pin and test environment are current. Old Current572archive precedes Source2; final actual restore against rebuilt Current remains required.'),
+'G15':('MANUAL_CHECK','Actual package freshness flags Current572stale after Root Source2 and current metadata row. SourceSnapshot6de, selectedInventoryb86 and policy9c unchanged; exact six rebuild and required7 actual gates require separate Root/platform approval. New Current target order must be catalog zip-first.')}
+rows['G01']=('MANUAL_CHECK','Afteractual14refresh, independent currentruntimeprivacySource_ok=true and Source338/Live338/18Agents codeparity current; raw230Memorydifferences remain false. No Memorybodywrite or global maturity claim.')
+rows['G14']=('MANUAL_CHECK','Source2 realSTATUS0 and actualSource restore dry-run pass; required14 actualnative settled. Current572stale, actual newCurrent restore stillrequired.')
+rows['G15']=('MANUAL_CHECK','Current572stale afterfinalSource2/currentrow/14; nativeCurrent6strictZIP-first deferred prerequisite validated and notclosed. ActualRoot/platform exactsix build and seven gates pending.')
+for domain,(outcome,summary) in rows.items():
+ if domain=='G10':continue
+ k='VERIFY-POST-AUDIT-'+domain;q=m.load_queue(qp);refs=[]
+ for dep in q['tasks'][k]['definition']['depends_on']:
+  rec=q['tasks'][dep];ev=rec.get('command_evidence') or {};refs.append('native:'+dep+':'+ev.get('stdout_sha256',hashlib.sha256(m.canonical_json(rec.get('result'))).hexdigest()))
+ refs+=['Root-source2:e965a6a2218163580bce7027df30c4e5782dbf446c20a775d94c386ceebd0864','Root-current-evidence:b31b35e9fc73b20ff71553bde5f2bf9c38adf793da43e700ab913448373446bd']
+ r={'schema_version':m.RESULT_SCHEMA,'task_id':k,'outcome':outcome,'redacted_summary':summary,'evidence_refs':refs,'sensitive_data_included':False,'raw_session_content_included':False,'runtime_mutation':False};f=d/(k+'-RESULT.json');assert not f.exists();f.write_text(json.dumps(r,indent=2)+'\n');q=m.claim_task(qp,k,'residual-primary-v3',300,q['revision']);q=m.complete_task(qp,k,f,q['revision'])
+(d/'V5-POST-AUDIT-ACTUAL-DOMAIN-RESULTS.json').write_text(json.dumps(rows,indent=2)+'\n');print(q['revision'],q['current_stage'])

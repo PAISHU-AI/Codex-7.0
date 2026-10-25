@@ -1,0 +1,22 @@
+--- notice177-to-final/before/SKILL.md
++++ notice177-to-final/after/SKILL.md
+@@ -3,7 +3,7 @@
+ description: Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their application on Render's cloud platform.
+ ---
+ 
+-> Modified file notice: This file was adapted from OpenAI Skills commit 49f948faa9258a0c61caceaf225e179651397431. Local installation guidance replaces remote-script execution with approved package-manager or signed-release guidance. This notice records the modification for Apache-2.0 Section 4(b); it does not establish ownership or redistribution permission for the local contribution.
++> Modified file notice: The installation guidance paragraph is new PAISHU material, Copyright (c) 2026 PAISHU, licensed only as specified in LICENSE-PAISHU-CONTRIBUTIONS.txt. It replaces the upstream installation paragraph from OpenAI Skills commit 49f948faa9258a0c61caceaf225e179651397431. All other upstream material retains its original Apache-2.0 terms; see LICENSE.txt.
+ 
+ 
+ # Deploy to Render
+@@ -109,9 +109,7 @@
+ ```bash
+ render --version
+ ```
+-If not installed, do not pipe a remote script into a shell. Ask the user to install the
+-official Render CLI through an approved package manager or a signed release, verify its
+-checksum when one is published, and then rerun the version check.
++Treat a missing Render executable as a prerequisite that the user must resolve. Point the user to https://render.com/docs/cli and offer a package-manager route only when it is approved for the target machine. A direct-download route requires an official release with a verified signature; check any publisher-provided checksum as well. An unsigned download does not satisfy that route. Do not execute a downloaded installation script or stream remote content into a shell. Once the user reports that installation is complete, repeat the existing version check before proceeding.
+ 
+ **4. MCP Setup (if MCP isn't configured)**
+ 

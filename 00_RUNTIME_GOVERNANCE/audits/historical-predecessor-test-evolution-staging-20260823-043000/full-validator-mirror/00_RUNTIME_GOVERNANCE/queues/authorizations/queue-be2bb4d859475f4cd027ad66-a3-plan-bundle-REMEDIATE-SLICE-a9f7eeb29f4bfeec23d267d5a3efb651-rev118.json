@@ -1,0 +1,82 @@
+{
+  "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+  "plan": {
+    "schema_version": "paishu-ceo-agent/a3-plan-authorization-bundle-v1",
+    "operation": "REMEDIATE-G01-G05-PORTABLE-REPAIR-PLAN",
+    "action_class": "A3",
+    "plan_digest": "d7c386a093cd33906f4df638b2f4c496711316d0dba3bfbc17ee46c968abe36b",
+    "queue_binding": {
+      "queue_id": "queue-be2bb4d859475f4cd027ad66",
+      "queue_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/queues/queue-20260726-213500-r115-engine-repair-successor.json",
+      "queue_revision": 118,
+      "queue_sha256": "b77043293a806252855066791c656de4e274edaf207dd7ad8ac52a0e8529a2f6",
+      "catalog_sha256": "6f90d974fbe88b4481b3ac6d2dd145bb353166fde2bc6162c444bb832bf30ba5",
+      "queue_plan_digest": "d7c386a093cd33906f4df638b2f4c496711316d0dba3bfbc17ee46c968abe36b",
+      "queue_target_bindings_digest": "89c52c9f9198f8caf8e1d030baa857644364ea70e5d836559aee24c20fbe1670",
+      "phase_slice_bindings_digest": "6bc1373dba162242e14b70cb274077074cb0872fee0a67287b94e59fda74a407"
+    },
+    "scope": {
+      "portable_only": true,
+      "live": false,
+      "memory": false,
+      "current": false,
+      "delete": false,
+      "install": false,
+      "sync": false,
+      "queue_mutation": false,
+      "remediation_apply": false,
+      "post_audit_generator": false
+    },
+    "targets": [
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/state/runtime-preservation-contract.json",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/audit_portable_runtime.py",
+        "pre_sha256": "da17e0280995574d82750ab1d9c6e7ae1691dca90df8ae63056b0e4667d703fd",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /scripts/restore_on_new_mac.sh",
+        "pre_sha256": "9f422b0498e7b3ac3582d9d3602fe7e35992680e96bda8945ca6b0da6b0758ea",
+        "pre_mode": 493,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_restore_readiness.py",
+        "pre_sha256": "52190005a42abdb7859b77877de688f2393e86fbd5943622af60e929afb3fa00",
+        "pre_mode": 420,
+        "target_parent_directory": null
+      },
+      {
+        "realpath": "/Users/hinchamtsang/GPT Codex PAISHU HONE /tests/test_runtime_preservation.py",
+        "pre_sha256": "missing",
+        "pre_mode": null,
+        "target_parent_directory": null
+      }
+    ],
+    "implementation": [
+      "Add an exact no-delete preserve contract for the two explicit Live-only Agent files.",
+      "Repair Portable parity and restore validators to accept only those exact regular-file Live-only targets and keep all other target-only/conflict evidence blocking.",
+      "Add regression coverage for accepted preserve targets, generic target-only blocking, conflicts, and symlink rejection.",
+      "Do not modify Live, memories, Current, package artifacts, or external services in this A3 bundle."
+    ],
+    "verification": [
+      "Run the new preservation regression tests and existing restore readiness tests.",
+      "Re-run Portable parity, restore dry-run, freshness, and checksum gates after the Portable repair.",
+      "Require a separate A4 exact-target approval and platform permission for the five Live skill mirrors.",
+      "Retain the two Live-only Agent files byte-for-byte and never delete them."
+    ]
+  },
+  "authorization": {
+    "status": "approved",
+    "decision": "approved",
+    "reason": "User authorized direct closure of the frozen no-delete A3 Portable repair slice; scope remains the five exact Portable targets and excludes Live, memory, Current, deletion, installation, and external services.",
+    "plan_digest": "d7c386a093cd33906f4df638b2f4c496711316d0dba3bfbc17ee46c968abe36b",
+    "authorization_digest": "820c91642d95bd5707b0b26ee86630f66c3673ee131d609c24d985dc0853b018"
+  }
+}

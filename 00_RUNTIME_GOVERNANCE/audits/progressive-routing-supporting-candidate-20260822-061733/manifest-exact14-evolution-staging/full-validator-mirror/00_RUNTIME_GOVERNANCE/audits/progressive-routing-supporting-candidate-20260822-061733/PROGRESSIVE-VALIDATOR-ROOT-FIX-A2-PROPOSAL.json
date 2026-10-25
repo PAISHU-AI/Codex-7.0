@@ -1,0 +1,112 @@
+{
+  "caller_audit": {
+    "human_cli_callers": "must add --project-root only for Live/non-Portable context",
+    "other_runtime_callers": [],
+    "required_code_callers": [
+      "tests/test_progressive_routing.py"
+    ]
+  },
+  "candidate_validation": {
+    "focused_tests": "13/13 pass",
+    "live_explicit_overlay": "pass; shadow 12/11 and zero graph errors",
+    "live_missing_root": "manual_check fail-closed",
+    "secret_hits": 0,
+    "syntax": "pass"
+  },
+  "design": {
+    "environment_fallback": false,
+    "explicit_option": "--project-root ABSOLUTE_CANONICAL_PATH",
+    "failure": "nonzero with resolution_status=manual_check and manual_check=true",
+    "guess_users_root": false,
+    "home_scan": false,
+    "live_requires_explicit": true,
+    "markers": [
+      "AGENTS.md",
+      "00_RUNTIME_GOVERNANCE/state/runtime-version.json",
+      "portable-runtime/.codex/agents/paishu-ceo-agent/contracts/progressive-routing-registry.json"
+    ],
+    "portable_default_compatible": true,
+    "source_paths_confined_to_resolved_root": true
+  },
+  "exact_targets": [
+    {
+      "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/progressive-validator-root-fix-staging/scripts/validate_progressive_routing.py",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/scripts/validate_progressive_routing.py",
+      "phase": "portable_a1",
+      "post_sha256": "7b3e412d4647a7f8e99da7a087b68213ea6017c57ea49d25b1c4adf4891c0871",
+      "pre_mode": 420,
+      "pre_sha256": "82425707e83f782519e7a64d9c77d651bbc5dee735281aee53ab0898361a6a72"
+    },
+    {
+      "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/progressive-validator-root-fix-staging/tests/test_progressive_routing.py",
+      "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /portable-runtime/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py",
+      "phase": "portable_a1",
+      "post_sha256": "7f7be2ae85167ae5f31151a626a2a7ad648fea12333acd85defe8312f5c19ed5",
+      "pre_mode": 420,
+      "pre_sha256": "a0e4629fa00bd7dda47b874ced424b8d66099a8538676baf68ff8940f18d908a"
+    },
+    {
+      "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/progressive-validator-root-fix-staging/scripts/validate_progressive_routing.py",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/scripts/validate_progressive_routing.py",
+      "phase": "live_a2",
+      "post_sha256": "7b3e412d4647a7f8e99da7a087b68213ea6017c57ea49d25b1c4adf4891c0871",
+      "pre_mode": 420,
+      "pre_sha256": "82425707e83f782519e7a64d9c77d651bbc5dee735281aee53ab0898361a6a72"
+    },
+    {
+      "candidate_path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/progressive-validator-root-fix-staging/tests/test_progressive_routing.py",
+      "path": "/Users/hinchamtsang/.codex/agents/paishu-ceo-agent/tests/test_progressive_routing.py",
+      "phase": "live_a2",
+      "post_sha256": "7f7be2ae85167ae5f31151a626a2a7ad648fea12333acd85defe8312f5c19ed5",
+      "pre_mode": 420,
+      "pre_sha256": "a0e4629fa00bd7dda47b874ced424b8d66099a8538676baf68ff8940f18d908a"
+    }
+  ],
+  "forbidden": [
+    "no other Portable/Live Agent file",
+    "no Memory/Skill/Current/global Queue",
+    "no manifest in this transaction",
+    "no delete/install/provider/publish/permission change/restore apply"
+  ],
+  "frozen_eval": {
+    "adversarial": 4,
+    "held_out": 2,
+    "negative": 5,
+    "path": "/Users/hinchamtsang/GPT Codex PAISHU HONE /00_RUNTIME_GOVERNANCE/audits/progressive-routing-supporting-candidate-20260822-061733/PROGRESSIVE-VALIDATOR-ROOT-FIX-EVAL.jsonl",
+    "positive": 3,
+    "sha256": "62f84143df9cba20a22ed68836a885062bd835d3207767aed58e2ee490873ff2"
+  },
+  "mutation_authority": false,
+  "plan_digest": "17221d7f2572feca5539d644fbda7cca771366e1fe0b4434ad9b9fc9941028d0",
+  "platform_boundary": {
+    "live_phase": "separate A2 HOME permission exact two files",
+    "live_post_gate": "default CEO validator, explicit-root Live Registry validator and fresh-session discovery",
+    "manifest_phase": "later separate exact A2",
+    "portable_phase": "A1 exact two files",
+    "portable_post_gate": "full Portable-only CEO validator all-green"
+  },
+  "problem": "Live validator derives project root from its installation path and resolves outside the PAISHU workspace.",
+  "proposal_id": "progressive-validator-root-fix-20260822",
+  "recommended_unique_authorization_sentence": "我批准 progressive validator project-root correction 的分阶段实施：绑定4-target digest ad12a583d05a0d224159a5952708fb12b0d865dbd898726efb90b9f7df087e8c、plan digest 17221d7f2572feca5539d644fbda7cca771366e1fe0b4434ad9b9fc9941028d0、validator/test candidate posthashes与proposal逐项prehash；先A1写Portable两文件并通过13/13及完整Portable CEO validator，再单独申请HOME A2同步Live两文件并用显式 --project-root 验证Live Shadow Registry/fresh discovery，之后停在manifest A2；禁止HOME扫描、猜测/Users、隐式环境root、其他Portable/Live/Memory/Skill/Current/Queue写入、删除/安装/provider/发布/改权限/restore apply，任一marker/hash/路由验证漂移即恢复本阶段两份preimage并停止。",
+  "required_sequence": [
+    "Portable exact two-file apply",
+    "Portable full validator and 13 focused tests",
+    "Live exact two-file sync with --project-root discovery command",
+    "fresh-session Agent discovery and routing baseline",
+    "separate manifest A2"
+  ],
+  "rollback": "each phase captures two preimages and restores only those two exact files on validation failure",
+  "schema_version": "paishu-ceo-agent/progressive-validator-root-resolution-proposal-v1",
+  "status": "waiting_phased_A1_A2",
+  "stop_conditions": [
+    "any prehash/source/candidate drift",
+    "project root marker or identity mismatch",
+    "any HOME scan or guessed root behavior",
+    "Portable default caller regression",
+    "Live explicit-root validation failure",
+    "production routing ceases shadow",
+    "task_queue/runtime-version/global Queue change"
+  ],
+  "target_count": 4,
+  "target_set_digest": "ad12a583d05a0d224159a5952708fb12b0d865dbd898726efb90b9f7df087e8c"
+}

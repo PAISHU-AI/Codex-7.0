@@ -1,0 +1,25 @@
+--- official/render-deploy/SKILL.md
++++ candidate/render-deploy/SKILL.md
+@@ -2,6 +2,9 @@
+ name: render-deploy
+ description: Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their application on Render's cloud platform.
+ ---
++
++> Modified file notice: This file was adapted from OpenAI Skills commit 49f948faa9258a0c61caceaf225e179651397431. Local installation guidance replaces remote-script execution with approved package-manager or signed-release guidance. This notice records the modification for Apache-2.0 Section 4(b); it does not establish ownership or redistribution permission for the local contribution.
++
+ 
+ # Deploy to Render
+ 
+@@ -106,9 +109,9 @@
+ ```bash
+ render --version
+ ```
+-If not installed, offer to install:
+-- macOS: `brew install render`
+-- Linux/macOS: `curl -fsSL https://raw.githubusercontent.com/render-oss/cli/main/bin/install.sh | sh`
++If not installed, do not pipe a remote script into a shell. Ask the user to install the
++official Render CLI through an approved package manager or a signed release, verify its
++checksum when one is published, and then rerun the version check.
+ 
+ **4. MCP Setup (if MCP isn't configured)**
+ 

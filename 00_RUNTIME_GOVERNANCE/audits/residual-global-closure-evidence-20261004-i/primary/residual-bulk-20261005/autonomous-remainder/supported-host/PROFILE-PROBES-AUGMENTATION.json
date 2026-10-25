@@ -1,0 +1,109 @@
+{
+  "schema": "paishu-cio/profile-probes-augmentation-v1",
+  "created_at_utc": "2026-10-05T03:38:13.198Z",
+  "owner": "paishu-cio-agent",
+  "route_contract": "CEO_SCOPE_V1",
+  "scope": "bounded five new profile metadata probes; permissions method description-only",
+  "status": "partial",
+  "mutation_authority": false,
+  "profile_probes": [
+    {
+      "name": "mcp__codex_apps__github_get_profile",
+      "callable": true,
+      "params": {},
+      "called_at_utc": "2026-10-05T03:37:54.724Z",
+      "status": "success",
+      "error_category": "none",
+      "auth": "unknown",
+      "permission_scope": "unknown",
+      "raw_retained": false
+    },
+    {
+      "name": "mcp__codex_apps__gmail_get_profile",
+      "callable": true,
+      "params": {},
+      "called_at_utc": "2026-10-05T03:37:54.725Z",
+      "status": "success",
+      "error_category": "none",
+      "auth": "unknown",
+      "permission_scope": "unknown",
+      "raw_retained": false
+    },
+    {
+      "name": "mcp__codex_apps__google_calendar_get_profile",
+      "callable": true,
+      "params": {},
+      "called_at_utc": "2026-10-05T03:37:54.725Z",
+      "status": "success",
+      "error_category": "none",
+      "auth": "unknown",
+      "permission_scope": "unknown",
+      "raw_retained": false
+    },
+    {
+      "name": "mcp__codex_apps__google_contacts_get_profile",
+      "callable": true,
+      "params": {},
+      "called_at_utc": "2026-10-05T03:37:54.725Z",
+      "status": "success",
+      "error_category": "none",
+      "auth": "unknown",
+      "permission_scope": "unknown",
+      "raw_retained": false
+    },
+    {
+      "name": "mcp__codex_apps__google_drive_get_profile",
+      "callable": true,
+      "params": {},
+      "called_at_utc": "2026-10-05T03:37:54.725Z",
+      "status": "success",
+      "error_category": "none",
+      "auth": "unknown",
+      "permission_scope": "unknown",
+      "raw_retained": false
+    }
+  ],
+  "provenance": {
+    "discovery": "Exact name equality against runtime ALL_TOOLS",
+    "invocation": "functions.exec; Promise.all; await tools[e.name]({}) once each",
+    "success_expression": "await returned without exception AND r?.isError !== true",
+    "executed_expression": "const failure=r?.isError===true; status:failure?'returned_error':'success'; catch status='call_failed'",
+    "params": {},
+    "repeat_attempts": 0,
+    "output_reference": "functions.exec beginning const results=await Promise.all(load(\"cio_profiles_available\").map(...)); returned Script completed / Wall time 1.9 seconds; no chunk_id exposed",
+    "call_time_utc": "2026-10-05T03:37:54.724Z through 2026-10-05T03:37:54.725Z"
+  },
+  "permissions_observation": {
+    "method": "mcp__codex_apps__plugin_management_get_app_permissions",
+    "callable": true,
+    "description_read_in_full": true,
+    "call_performed": false,
+    "call_count": 0,
+    "update_performed": false,
+    "supported_scope": "Inspect one named ChatGPT plugin's global/default and plugin-specific permission settings; exact app_id required",
+    "oauth_admin_scope_supported": false,
+    "broad_target_supported": false,
+    "accepted_claim": "A supported single-plugin UI/default-permission observation capability is present; it is distinct from OAuth/admin scopes",
+    "source_description": "Manage plugins, settings, permissions, and connections. Prefer available built-in tools or connected plugins when they fit the task. Proactively search for plugins when an external app, account, or service would materially help, even if the user did not request a plugin. Search before claiming a service is unavailable or suggesting manual workarounds. Do not suggest plugins for native web search, image generation, memory, or sites unless a specific external provider or missing capability is needed.\n\nInspect one named ChatGPT plugin's global/default and plugin-specific permission settings. Use when the user asks what the plugin may read, write, or do, whether it must ask first, or whether it inherits the default. For a missing/broad target such as my plugins, all, or Google, make no call and ask which plugin. Never pass global. Do not use for OAuth/admin scopes, install/connect/undo requests, ordinary plugin use, or npm/Chrome/code plugins. This tool is part of plugin `Plugin Management`.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__plugin_management_get_app_permissions(args: {\n  // ChatGPT plugin reference to inspect. May be a plugin id, connector id, platform slug, or unambiguous user-facing plugin name. It must identify one plugin; never pass all, global, Google, or another broad/generic target.\n  app_id: string;\n}): Promise<CallToolResult>; };\n```"
+  },
+  "original_receipt": {
+    "path": "SUPPORTED-HOST-RECEIPT.json",
+    "sha256": "d440daab67d0a8f2a0885d00a208cd63a9eb2adb74e5b1e0fe55fc1980a0b60d",
+    "unchanged": true,
+    "ambiguous_phrase": "without exception or isError=true",
+    "correction": "Actual success condition was no exception AND r?.isError !== true; this augmentation records clarification without rewriting original receipt."
+  },
+  "privacy": {
+    "retained": "allowlisted callable/status/auth unknown/scope unknown fields only",
+    "raw_retained": false,
+    "identity_email_ids_retained": false,
+    "query_filter_used": false,
+    "email_body_contacts_drive_files_read": false
+  },
+  "boundaries": [
+    "Profile metadata success does not attest authentication, OAuth scopes, privacy/DLP, all accounts or full production workflows.",
+    "UI/default/plugin permission observation and OAuth/admin scope verification are separate scopes.",
+    "No new documentation research, CLI/schema generation, private response output, permission call/update or old-probe retry."
+  ],
+  "next_safe_action": "Primary/Root independently accept scoped redacted metadata and description evidence; retain unresolved broader acceptance."
+}

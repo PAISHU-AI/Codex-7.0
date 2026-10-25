@@ -1,0 +1,76 @@
+--- scripts/generate_skill_source_review.py
++++ candidate/scripts/generate_skill_source_review.py
+@@ -105,7 +105,7 @@
+     candidates = sorted(
+         path
+         for path in references.iterdir()
+-        if path.is_file() and "source-attribution" in path.name.lower()
++        if path.is_file() and "source-attribution" in path.name.lower() and read_text(path).strip()
+     )
+     return str(candidates[0].relative_to(PROJECT)) if candidates else ""
+ 
+@@ -178,6 +178,10 @@
+                 **status,
+             }
+         )
++    from skill_ownership_declarations import load_ownership
++    ownership = load_ownership(PROJECT, OUT / "skill-ownership-declarations.json")
++    for record in records:
++        record.update(ownership.get(record["name"], {}))
+     return records
+ 
+ 
+@@ -238,6 +242,13 @@
+         "license",
+         "license_evidence",
+         "attribution_evidence",
++        "rights_holder",
++        "ownership_basis",
++        "ownership_review_status",
++        "ownership_scope",
++        "ownership_evidence",
++        "independent_historical_authorship",
++        "third_party_rights_granted",
+     )
+     for name in sorted(set(actual_by_name) & set(expected_by_name)):
+         expected = expected_by_name[name]
+@@ -261,6 +272,8 @@
+         "reviewed_license_attribution_count": sum(
+             record.get("redistribution_status") == "reviewed-license-and-attribution" for record in records
+         ),
++        "declared_owner_count": sum(record.get("ownership_basis") == "user_declaration" and record.get("ownership_review_status") == "reviewed_user_declaration" for record in records),
++        "ownership_is_independent_authorship": False,
+         "attribution_without_license": attribution_without_license,
+         "errors": errors,
+     }
+@@ -308,6 +321,8 @@
+         "source_review_manifest_sha256": selection.policy["source_review_manifest_sha256"],
+         "record_count": len(expected),
+         "reviewed_license_attribution_count": raw["reviewed_license_attribution_count"],
++        "declared_owner_count": raw["declared_owner_count"],
++        "ownership_is_independent_authorship": False,
+         "attribution_without_license": raw["attribution_without_license"],
+         "raw_source_review": raw,
+         "rights_granted": False,
+@@ -363,6 +378,10 @@
+             record.get("active_route", record.get("compatibility_group", "Unassigned")),
+             record["path"],
+             record["redistribution_status"],
++            record.get("rights_holder", ""),
++            record.get("ownership_basis", ""),
++            record.get("ownership_review_status", ""),
++            record.get("ownership_scope", {}).get("path", ""),
+         ]
+         for record in records
+     ]
+@@ -372,8 +391,8 @@
+         "Owner: Rule Governor.\n"
+         "Update Trigger: Skill source packages, installed runtime mirrors, compatibility groups, or source-review policy changes.\n"
+         "Validation: Re-run `python3 scripts/generate_skill_source_review.py`.\n\n"
+-        "Local use and redistribution are separate decisions. A skill can be safe for local runtime use while still needing manual review before commercial or colleague distribution.\n\n"
+-        + md_table(["Name", "Kind", "Active Route / Compatibility Group", "Path", "Redistribution"], rows)
++        "Local use, declared ownership and redistribution are separate decisions. Reviewed user declarations identify PAISHU as holder only for the stated material scope; they do not prove independent historical authorship or change third-party licenses.\n\n"
++        + md_table(["Name", "Kind", "Active Route / Compatibility Group", "Path", "Redistribution", "Declared Holder", "Ownership Basis", "Ownership Review", "Ownership Scope"], rows)
+         + "\n"
+     )
+     (OUT / "skill-source-review.md").write_text(md, encoding="utf-8")

@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-01T01:20:32.167603+00:00",
+  "plan_sha256": "69ca631750bfe88a801b04a2df6c15c55f4ecbd4b3349629f74a409581168d6d",
+  "actual_spawn_calls": [
+    {
+      "tool": "collaboration.spawn_agent",
+      "agent_type": "paishu-cto-agent",
+      "task_name": "/root/sol_remediate/fresh_cto_probe",
+      "model_requested": "gpt-6.1-sol",
+      "reasoning_effort_requested": "medium",
+      "fork_turns": "none",
+      "actual_tool_return": {
+        "task_name": "/root/sol_remediate/fresh_cto_probe"
+      },
+      "provenance": "actual parent tool return; creation parameters do not independently identify backend model"
+    },
+    {
+      "tool": "collaboration.spawn_agent",
+      "agent_type": "paishu-agent-eyes-agent",
+      "model_requested": "gpt-6.1-sol",
+      "reasoning_effort_requested": "medium",
+      "fork_turns": "none",
+      "actual_tool_return": "collab spawn failed: agent thread limit reached",
+      "status": "manual_check",
+      "workaround_or_retry": false
+    }
+  ],
+  "CTO_actual_return": {
+    "status": "completed",
+    "fixture_sha256": "2583efee9f726de3350a6548becfef44b6d8eeab29c9f11850b7ba0f28876e21",
+    "bytes": 56,
+    "lines": 2,
+    "exact_two_lines_match": true,
+    "actual_read_tool": "functions.exec -> tools.exec_command -> Python read_bytes",
+    "agent_reported_chunk_id": "149a24",
+    "agent_reported_exit_code": 0,
+    "agent_identity": "paishu-cto-agent",
+    "backend_model_independently_verified": false,
+    "Skill_network_writes_recursive_spawn": false
+  },
+  "Primary_acceptance": {
+    "fixture_now_sha256": "2583efee9f726de3350a6548becfef44b6d8eeab29c9f11850b7ba0f28876e21",
+    "fixture_unchanged": true,
+    "fresh_CTO_observation": "accepted actual parent spawn + completed independent file read and exact baseline",
+    "fresh_Eyes_observation": "not executed; Host capacity rejection",
+    "all_Agents_semantic_routing_proven": false,
+    "Root_independent_acceptance": "pending"
+  },
+  "Source_Live_Current_Queue_HostMemory_writes": false
+}

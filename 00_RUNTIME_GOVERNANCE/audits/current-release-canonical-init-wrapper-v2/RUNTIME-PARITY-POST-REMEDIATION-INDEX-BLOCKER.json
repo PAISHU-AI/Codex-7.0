@@ -1,0 +1,58 @@
+{
+  "schema_version": "paishu-rule-governor/runtime-parity-post-remediation-index-blocker-v1",
+  "status": "BLOCKED_FRESH_RUNTIME_INDEX_AND_SENSITIVE_NAME_POLICY",
+  "overall_completion_percent": 92,
+  "current_queue_completion_percent": 90,
+  "status_completion_percent": 100,
+  "audit_completion_percent": 100,
+  "queue": {
+    "revision": 140,
+    "sha256": "c6c69f1f5ac2431ef1adb3cd6744588b7572debea69accf43202bd2bf82a5052",
+    "last_failed_task": "VERIFY-RUNTIME-PARITY",
+    "lease_count": 0,
+    "retry_performed": false
+  },
+  "completed_remediation": {
+    "portable_print_image_tree_file_count": 8,
+    "portable_print_image_tree_digest": "b52572a683065161a9284931f74fc2b1cc3c290a9244b91cbbc4d544df1be012",
+    "live_scanner_target_count": 4,
+    "live_scanner_post_sha256": "17496beb6b963a8abeebedd8d61b1f09fcc73ff45097e46ef08bfa5e21fd9254",
+    "skills_portable_count": 334,
+    "skills_live_count": 334,
+    "skill_byte_parity": true,
+    "custom_agent_parity": true,
+    "memory_parity": true,
+    "agent_skill_parity": true
+  },
+  "fresh_runtime_blockers": {
+    "unassigned_skill_count": 1,
+    "unassigned_skill": "print-image-reconstruction",
+    "compatibility_index_complete": false,
+    "sensitive_content_hit_count": 0,
+    "sensitive_name_hits_present": true,
+    "overall_runtime_ok": false
+  },
+  "current_package": {
+    "zip_sha256": "211793877ca6ef6d3656d1c5defa73271dbeeef43b87d701b059468fa7948575",
+    "print_image_member_or_content_present": false,
+    "private_raw_present": false,
+    "rebuilt_after_runtime_failure": false
+  },
+  "protected_state": {
+    "additional_current_write": false,
+    "memory_write": false,
+    "other_skill_write": false,
+    "index_or_policy_write": false,
+    "restore_apply": false,
+    "delete": false,
+    "provider": false
+  },
+  "exact_next_boundary": {
+    "requires_new_exact_index_and_policy_authority": true,
+    "index_scope": "assign print-image-reconstruction to the existing passive compatibility index without creating a new active route",
+    "sensitive_name_scope": "classify current name-only hits under existing no-sensitive-content evidence without weakening the content scanner",
+    "may_not_modify_other_skills": true,
+    "may_not_rebuild_current": true,
+    "queue_retry_only_after_fresh_runtime_ok": true
+  }
+}
